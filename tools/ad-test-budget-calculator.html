@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad test budget calculator — break-even ROAS, break-even CPA and the test your spend can read</title>
+<meta name="description" content="Free calculator: your AOV, margin, CPM and conversion rate become break-even ROAS and CPA — then the impressions, clicks and dollars each ad test needs, and the smallest lift your monthly budget can actually detect. No login.">
+<link rel="canonical" href="https://hmadae.github.io/tools/ad-test-budget-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Redbrick Studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Redbrick Studio">
+<meta property="og:title" content="Ad test budget calculator — break-even ROAS, break-even CPA and the test your spend can read">
+<meta property="og:description" content="Your AOV, margin, CPM and conversion rate become break-even ROAS and CPA — then the samples each ad test needs, and the smallest lift your monthly budget can detect.">
+<meta property="og:url" content="https://hmadae.github.io/tools/ad-test-budget-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ad test budget calculator — break-even ROAS, CPA and sample size">
+<meta name="twitter:description" content="Free, no login: what one honest ad test costs at your budget, and how small a lift your spend can read.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-home.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:22ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:60ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);border:1px solid var(--rule);background:#fff;margin:32px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule)}
+.calc-out{padding:26px 26px 22px;background:var(--cream)}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.field{margin-bottom:13px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.derived{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);line-height:1.6}
+.derived b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:16px}
+.stat{background:#fff;padding:13px 14px}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.verdict{font-size:14px;line-height:1.6;color:var(--ink-soft);background:#fff;border:1px solid var(--rule);padding:14px 16px;margin-bottom:14px}
+.verdict p{margin:0 0 8px}
+.verdict p:last-child{margin-bottom:0}
+.verdict b{color:var(--ink)}
+.btn-row--tight{gap:8px;margin-top:4px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.table-mini th,.table-mini td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--rule)}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.table-mini td.n{white-space:nowrap}
+.pill{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border:1px solid}
+.pill.ok{color:var(--green);border-color:#bcd4c5;background:#eef5ef}
+.pill.mid{color:#8a5a10;border-color:#e6d3ae;background:#fbf4e6}
+.pill.no{color:#8f3823;border-color:#e8c4b8;background:#fbeee9}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.calc-mobile-hint{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:1fr}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ad Test Budget & Break-even ROAS Calculator","url":"https://hmadae.github.io/tools/ad-test-budget-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free calculator that turns average order value, gross margin, CPM, click-through and conversion rate into break-even ROAS and break-even CPA — then computes the impressions, clicks and dollars each ad test needs at 95% confidence and 80% power, and the smallest lift a monthly budget can detect.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Break-even ROAS from gross margin","Break-even CPA and break-even CPC","Sample size per ad variant at 95% confidence and 80% power","Cost and calendar days each test needs at your budget","The smallest lift your budget can detect, per metric","CSV and Markdown export of the plan"],"publisher":{"@type":"Organization","name":"Redbrick Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/index.html#tools"},{"@type":"ListItem","position":3,"name":"Ad test budget calculator"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much should I spend to test a Meta ad creative?","acceptedAnswer":{"@type":"Answer","text":"Put 15–20% of monthly ad spend in a separate testing lane — $75–$100 a month at $500, $450–$600 at $3,000 — and then check what that lane can measure, not how many ads it can buy. At a $2.50 CPM a hook-rate difference of ten points is readable for a few dollars per variant; a cost-per-purchase difference between two variants needs roughly 250 purchases per variant, which at a $37 cost per order is about $9,400 per variant. The lane decides which question you can ask."}},{"@type":"Question","name":"How is break-even ROAS calculated?","acceptedAnswer":{"@type":"Answer","text":"Break-even ROAS is 1 ÷ gross margin, where gross margin is the share of the order value left after product cost, shipping, payment fees and returns, before ad spend. At a 55% margin break-even ROAS is 1 ÷ 0.55 = 1.82, so every $1 of ads has to return $1.82 in revenue to leave nothing behind. Add your target profit on top of that: a 15-point profit target at a 55% margin means a target ROAS of 1 ÷ (0.55 − 0.15) = 2.50."}},{"@type":"Question","name":"What is the difference between break-even ROAS and break-even CPA?","acceptedAnswer":{"@type":"Answer","text":"They are the same number seen two ways. Break-even CPA = order value × gross margin, so an order of $68 at 55% margin can carry $37.40 of ad spend and no more. Break-even ROAS = 1 ÷ margin = 1.82 on that order, and $68 ÷ 1.82 is the same $37.40. Break-even CPC then divides the CPA by the conversion rate: at 2% conversion the page can pay $0.75 a click."}},{"@type":"Question","name":"How many impressions do I need per ad variant?","acceptedAnswer":{"@type":"Answer","text":"It depends on the metric, not on the platform. Detecting a move in hook rate from 25% to 31.25% — a 25% relative lift — needs about 809 impressions per variant at 95% confidence and 80% power. Detecting the same relative lift in click-through rate from 1.00% to 1.25% needs about 27,900 impressions per variant, because the baseline is thirty times smaller. The calculator computes this for your own numbers."}},{"@type":"Question","name":"Why does a conversion-rate test cost thousands of dollars?","acceptedAnswer":{"@type":"Answer","text":"Because the number is small. At a 2% conversion rate, a 25% relative lift means 2.00% versus 2.50% — half a percentage point — so each variant needs about 13,800 clicks before the difference is larger than sampling noise. At $0.30 a click that is roughly $4,100 per variant. Under about $3,000 a month in spend, conversion rate is a number you watch on the scale campaign, not a question you test per creative."}},{"@type":"Question","name":"Does this match the significance test in Ads Manager or Google Ads?","acceptedAnswer":{"@type":"Answer","text":"No, and it should not be treated as one. This calculator uses a two-proportion test at 95% confidence with 80% power and no correction for looking at results repeatedly; the platforms' own significance flags vary by product and change over time. Use the calculator to decide whether a test is worth running before you run it, and use the platform's numbers as one input to the decision rather than the verdict."}},{"@type":"Question","name":"Are my numbers stored or sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The arithmetic runs in your browser and nothing you type is submitted to a server or written to a cookie; the only thing that persists is whatever you type into the address bar with the copy-link button. There is no account and no email gate."}},{"@type":"Question","name":"What will this calculator not tell me?","acceptedAnswer":{"@type":"Answer","text":"It will not tell you whether your spend is incremental, what a customer is worth after the first order, how long an audience takes to fatigue, or what creative production costs. It assumes sessions are independent, that you are reading one primary metric, that variants get an even split and that your baseline figures are close to right. A conservative safety factor of 1.5 on the sample sizes covers most of the everyday noise."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Redbrick&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#kits">The kits</a>
+      <a href="../products/ecommerce-growth-bundle.html">Bundle $79</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../free-ecommerce-growth-checklist.html">Free checklist</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="../index.html#tools">Tools</a><span>/</span>Ad test budget calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · no login · runs in your browser</p>
+    <h1>What does one honest ad test cost?</h1>
+    <p class="lede">Your order value, margin, CPM and conversion rate become break-even ROAS and break-even CPA. Then the calculator works out how many impressions or clicks each variant needs, what that costs at your budget, and — the question most budget plans skip — how small a lift your monthly spend can actually detect.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>Your numbers</h2>
+
+        <div class="field">
+          <label for="spend">Monthly ad spend <span>USD</span></label>
+          <input id="spend" type="number" min="0" max="10000000" step="50" value="1200" inputmode="decimal">
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="lane">Testing lane <span>% of spend</span></label>
+            <input id="lane" type="number" min="1" max="100" step="1" value="20" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="variants">Variants <span>per test</span></label>
+            <input id="variants" type="number" min="2" max="8" step="1" value="3" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="aov">Average order value <span>USD</span></label>
+            <input id="aov" type="number" min="1" max="1000000" step="1" value="68" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="margin">Gross margin <span>% of order</span></label>
+            <input id="margin" type="number" min="1" max="100" step="1" value="55" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field">
+          <label for="mode">How you buy media</label>
+          <select id="mode">
+            <option value="cpm" selected>CPM + CTR (Meta, TikTok, programmatic)</option>
+            <option value="cpc">CPC + CTR (Google Search, Shopping)</option>
+          </select>
+        </div>
+        <div class="field-duo">
+          <div class="field" id="wrap-cpm">
+            <label for="cpm">CPM <span>USD / 1,000</span></label>
+            <input id="cpm" type="number" min="0.1" max="10000" step="0.1" value="3" inputmode="decimal">
+          </div>
+          <div class="field" id="wrap-cpc" style="display:none">
+            <label for="cpc">Cost per click <span>USD</span></label>
+            <input id="cpc" type="number" min="0.01" max="1000" step="0.01" value="0.30" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="ctr">Click-through rate <span>%</span></label>
+            <input id="ctr" type="number" min="0.01" max="100" step="0.01" value="1.0" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cvr">Conversion rate <span>% of clicks</span></label>
+            <input id="cvr" type="number" min="0.01" max="100" step="0.01" value="2.0" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="hook">Hook rate <span>% 3-sec views</span></label>
+            <input id="hook" type="number" min="0.01" max="100" step="0.5" value="25" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field">
+          <label for="lift">Lift you want to detect <span>relative, %</span></label>
+          <input id="lift" type="number" min="1" max="300" step="1" value="25" inputmode="decimal">
+        </div>
+
+        <p class="derived" id="derived">—</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>What your account can carry</h2>
+        <div class="stats" id="stats">—</div>
+        <div class="verdict" id="verdict">—</div>
+        <h2 style="margin-top:20px">What your lane can read</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="metric-table">
+            <thead><tr>
+              <th>Metric</th><th>Per variant</th><th>Cost / variant</th><th>All variants</th><th>In lane?</th><th>Smallest lift</th>
+            </tr></thead>
+            <tbody><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="table-note">—</p>
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" id="dl-csv" type="button">Download plan (CSV)</button>
+          <button class="btn btn--ghost btn--sm" id="dl-md" type="button">Markdown report</button>
+          <button class="btn btn--ghost btn--sm" id="copy-link" type="button">Copy link</button>
+        </div>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, the formulas are written out in "How the maths works" below and can be run by hand.</p></noscript>
+      </div>
+    </div>
+    <p class="calc-note">All figures in USD. The plan is a planning estimate, not a forecast: it prices the number of impressions and clicks a difference has to be read against, using the two-proportion test described below.</p>
+  </div>
+</section>
+
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">Most ad budgets are planned in two steps: pick a percentage for testing, then try to buy as many ads as the percentage allows. The first step is fine. The second is where small accounts lose money, because a test is not an ad — it is a decision that needs enough traffic to be decided. Below about $3,000 a month you can read whether a first frame stops a scroll, and you cannot read whether one creative sells more than another. The calculator's job is to show you that line before you spend against it.</p>
+
+    <h2>Break-even ROAS is a margin question wearing a media costume</h2>
+    <p>Break-even ROAS is 1 ÷ gross margin, where margin is what is left of the order after product, shipping, payment fees and returns — before ad spend. At 55% margin, break-even ROAS is 1.82. That is not a target; it is the point where the ad stops paying for itself. A target adds profit on top: to keep 15 points of profit at 55% margin, divide 1 by 0.40 and you need 2.50.</p>
+    <p>The same number in three shapes, for a $68 order at 55% margin:</p>
+    <div class="table-wrap"><table><thead><tr><th>Shape</th><th>Formula</th><th>This account</th><th>Read it as</th></tr></thead><tbody>
+      <tr><td>Break-even CPA</td><td>order value × margin</td><td>$37.40</td><td>the most you can pay for an order</td></tr>
+      <tr><td>Break-even ROAS</td><td>1 ÷ margin</td><td>1.82×</td><td>revenue per $1 of spend that leaves nothing behind</td></tr>
+      <tr><td>Break-even CPC</td><td>CPA × conversion rate</td><td>$0.75</td><td>the most a click can cost at 2% conversion</td></tr>
+    </tbody></table></div>
+    <p class="small">Fill in your own figures at the top and these three move together. If your actual CPC is above the break-even CPC, the problem is either the click price or the page — the calculator shows how much conversion rate the current click price needs.</p>
+
+    <h2>The four numbers a testing lane can read</h2>
+    <p>Every ad test measures a rate, and every rate has a size below which two variants look different by accident. That size is what sets the sample, and the sample sets the price. With the calculator's defaults — $1,200 a month, 20% lane, 3% CPM, 1% CTR, 2% conversion, 25% lift to detect — the four numbers a creative test can aim at cost wildly different amounts:</p>
+    <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Baseline → target</th><th>Per variant</th><th>All 3 variants</th><th>Verdict at a $240 lane</th></tr></thead><tbody>
+      <tr><td>Hook rate (3-sec views ÷ impressions)</td><td>25% → 31%</td><td>809 impressions</td><td>about $7</td><td>readable in a day</td></tr>
+      <tr><td>Click-through rate</td><td>1.00% → 1.25%</td><td>27,900 impressions</td><td>about $250</td><td>one month, just about</td></tr>
+      <tr><td>Landing-page conversion rate</td><td>2.00% → 2.50%</td><td>13,800 clicks</td><td>about $12,400</td><td>51 months of the lane</td></tr>
+      <tr><td>Cost per purchase</td><td>±25% between variants</td><td>251 purchases</td><td>about $28,000</td><td>not a question this budget asks</td></tr>
+    </tbody></table></div>
+    <p class="small">These are the calculator's own outputs at those defaults, not rounded folklore. Change one input and the last column changes: a $500 order value, a 70% margin or a 6% conversion rate can pull a purchase test inside reach, and a 6% lift target pushes the hook test out of it.</p>
+    <p>The practical reading is the order of the rows. Read the hook first, because it is cheap and it is the gate every later number passes through. Treat click-through as a monthly read rather than a weekly test. Watch conversion rate on the scale campaign, where the traffic is already being bought, instead of paying to build a second sample of it. And do not judge a creative by cost per purchase under about $3,000 a month — not because the number is uninteresting, but because you cannot afford the sample that would make it mean anything.</p>
+
+    <h2>Budget, calendar and the thing everyone forgets</h2>
+    <p>A test has three costs, and the lane usually only accounts for one. Media is the first: the calculator's "cost per variant" times variants. Time is the second: at a $240 lane the daily rate is $8, so a $250 click-through test is a month, and a test that takes a month answers a question about last month. Production is the third and, at small spend, frequently the largest: six hooks shot in-house cost an afternoon; six from a creator cost $150–$400 each, which at a 20% lane needs a $2,000+ monthly spend to fit.</p>
+    <p>So plan the lane as production plus media plus a fixed calendar slot, and write the decision before the test starts — "if hook A beats hook B on three-second views by 25%, next month's cold ads open with A". A test without that sentence is a spend, not a decision.</p>
+
+    <h2>How the maths works</h2>
+    <p>Sample sizes come from a two-proportion test: n per variant = (z<sub>0.975</sub> + z<sub>0.80</sub>)² × [p₁(1−p₁) + p₂(1−p₂)] ÷ (p₂ − p₁)², with z<sub>0.975</sub> = 1.95996 and z<sub>0.80</sub> = 0.84162, so 95% confidence and 80% power, two-sided. For cost per purchase the comparison is between two rates rather than two proportions and the calculator uses n = 2 × (z<sub>0.975</sub> + z<sub>0.80</sub>)² ÷ d², where d is the relative difference. The "smallest lift" column solves the same formula backwards for the budget you have per variant, by bisection.</p>
+    <p>Assumptions worth stating plainly: sessions are independent, variants get an even split, the baseline rates are close to right, and you are reading one primary metric. Looking at results every day and stopping when they look good inflates the false-positive rate far beyond 5%; decide the sample first and read it once. If your traffic is highly clustered — one placement, one audience, a retargeting pool — multiply the sample by about 1.5.</p>
+
+    <h2>What it will not do</h2>
+    <ul>
+      <li>Nothing here tells you whether the spend is incremental. A test can prove one creative beats another and still lose money against doing nothing.</li>
+      <li>It prices the first order only. If your repeat rate is high, the break-even CPA you can actually afford is higher than the calculator's — replace order value with 12-month customer value if you have the number.</li>
+      <li>It does not model fatigue, seasonality, auction shifts or a competitor launching in the same week.</li>
+      <li>It does not include production, and at small budgets production is often the larger half.</li>
+      <li>Its thresholds are not Meta's or Google's significance flags. Use it to decide whether a test is worth running, then read the platform's numbers as evidence rather than as a verdict.</li>
+    </ul>
+
+    <h2>Where this goes next</h2>
+    <p>The method behind the calculator is written out in <a href="../guides/meta-ads-creative-testing-budget.html">How much should you spend on Meta ads creative testing?</a> — the 15–20% lane, what a week can answer at each budget, and the kill rules. <a href="../guides/meta-ads-creative-testing-matrix.html">A creative testing matrix for small Meta budgets</a> puts the four metrics in the order they become readable, and the <a href="../products/meta-ads-creative-testing-kit.html">Meta Ads Creative Testing Kit</a> is the working version: the test calendar, the tracker and the decision log this calculator's output feeds into. If you want the competitor side of the same account — which ads a brand is running and for how long — the <a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a> pulls those as rows.</p>
+
+    <div class="cta-box">
+      <p class="kicker">The kit behind the method · $29 launch price</p>
+      <h2>Meta Ads Creative Testing Kit</h2>
+      <p>A 44-page playbook plus the test calendar, the variant tracker and the decision log — so the number this calculator gives you has somewhere to go.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn--accent" href="../products/meta-ads-creative-testing-kit.html">See what's in the kit →</a>
+        <a class="btn btn--ghost" href="../products/ecommerce-growth-bundle.html" style="color:#f5f2ea;border-color:#3a3733">The $79 bundle</a>
+      </div>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How much should I spend to test a Meta ad creative?</summary><div class="a"><p>Put 15–20% of monthly ad spend in a separate testing lane — $75–$100 a month at $500, $450–$600 at $3,000 — and then check what that lane can measure, not how many ads it can buy. At a $2.50 CPM a hook-rate difference of ten points is readable for a few dollars per variant; a cost-per-purchase difference between two variants needs roughly 250 purchases per variant, which at a $37 cost per order is about $9,400 per variant. The lane decides which question you can ask.</p></div></details>
+      <details><summary>How is break-even ROAS calculated?</summary><div class="a"><p>Break-even ROAS is 1 ÷ gross margin, where gross margin is the share of the order value left after product cost, shipping, payment fees and returns, before ad spend. At a 55% margin break-even ROAS is 1 ÷ 0.55 = 1.82, so every $1 of ads has to return $1.82 in revenue to leave nothing behind. Add your target profit on top of that: a 15-point profit target at a 55% margin means a target ROAS of 1 ÷ (0.55 − 0.15) = 2.50.</p></div></details>
+      <details><summary>What is the difference between break-even ROAS and break-even CPA?</summary><div class="a"><p>They are the same number seen two ways. Break-even CPA = order value × gross margin, so an order of $68 at 55% margin can carry $37.40 of ad spend and no more. Break-even ROAS = 1 ÷ margin = 1.82 on that order, and $68 ÷ 1.82 is the same $37.40. Break-even CPC then divides the CPA by the conversion rate: at 2% conversion the page can pay $0.75 a click.</p></div></details>
+      <details><summary>How many impressions do I need per ad variant?</summary><div class="a"><p>It depends on the metric, not on the platform. Detecting a move in hook rate from 25% to 31.25% — a 25% relative lift — needs about 809 impressions per variant at 95% confidence and 80% power. Detecting the same relative lift in click-through rate from 1.00% to 1.25% needs about 27,900 impressions per variant, because the baseline is thirty times smaller. The calculator computes this for your own numbers.</p></div></details>
+      <details><summary>Why does a conversion-rate test cost thousands of dollars?</summary><div class="a"><p>Because the number is small. At a 2% conversion rate, a 25% relative lift means 2.00% versus 2.50% — half a percentage point — so each variant needs about 13,800 clicks before the difference is larger than sampling noise. At $0.30 a click that is roughly $4,100 per variant. Under about $3,000 a month in spend, conversion rate is a number you watch on the scale campaign, not a question you test per creative.</p></div></details>
+      <details><summary>Does this match the significance test in Ads Manager or Google Ads?</summary><div class="a"><p>No, and it should not be treated as one. This calculator uses a two-proportion test at 95% confidence with 80% power and no correction for looking at results repeatedly; the platforms' own significance flags vary by product and change over time. Use the calculator to decide whether a test is worth running before you run it, and use the platform's numbers as one input to the decision rather than the verdict.</p></div></details>
+      <details><summary>Are my numbers stored or sent anywhere?</summary><div class="a"><p>No. The arithmetic runs in your browser and nothing you type is submitted to a server or written to a cookie; the only thing that persists is whatever you type into the address bar with the copy-link button. There is no account and no email gate.</p></div></details>
+      <details><summary>What will this calculator not tell me?</summary><div class="a"><p>It will not tell you whether your spend is incremental, what a customer is worth after the first order, how long an audience takes to fatigue, or what creative production costs. It assumes sessions are independent, that you are reading one primary metric, that variants get an even split and that your baseline figures are close to right. A conservative safety factor of 1.5 on the sample sizes covers most of the everyday noise.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Redbrick Studio. Planning arithmetic only — no company data is collected, and none of the figures are a guarantee of results. Prices on the shop pages are the current ones; the calculator charges nothing.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Redbrick Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Redbrick Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The kits</h4>
+        <ul>
+          <li><a href="../products/12-block-product-page-kit.html">Product page kit</a></li>
+          <li><a href="../products/meta-ads-creative-testing-kit.html">Meta ads kit</a></li>
+          <li><a href="../products/micro-influencer-campaign-playbook.html">Influencer playbook</a></li>
+          <li><a href="../products/small-team-ai-ops-system.html">AI ops system</a></li>
+          <li><a href="../products/ecommerce-growth-bundle.html">Bundle (kits 01–03) · $79</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Redbrick Studio · sold on Gumroad and Apify as Madae</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var ZA = 1.959964, ZB = 0.841621, Z2 = Math.pow(ZA + ZB, 2), DAYS = 30;
+
+  function $(id){ return document.getElementById(id); }
+  function val(id, def, min, max){
+    var v = parseFloat($(id).value);
+    if (!isFinite(v)) v = def;
+    if (v < min) v = min;
+    if (v > max) v = max;
+    return v;
+  }
+  function usd(n){
+    if (!isFinite(n)) return '—';
+    if (n >= 1000) return '$' + Math.round(n).toLocaleString('en-US');
+    var d = n >= 1 ? 2 : (n >= 0.1 ? 3 : 4);
+    var s = n.toFixed(d);
+    if (s.indexOf('.') > -1){
+      s = s.replace(/0+$/, '');
+      if (s.charAt(s.length - 1) === '.') s += '00';
+      if (s.split('.')[1].length === 1) s += '0';
+    }
+    return '$' + s;
+  }
+  function compact(n){
+    if (!isFinite(n)) return '—';
+    if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (n >= 10000) return Math.round(n / 1000).toLocaleString('en-US') + 'k';
+    return Math.round(n).toLocaleString('en-US');
+  }
+  function pct(p, dec){
+    if (!isFinite(p)) return '—';
+    dec = (dec === undefined) ? 1 : dec;
+    return (p * 100).toFixed(dec) + '%';
+  }
+  function months(days){ return days / DAYS; }
+  function timeText(days){
+    if (!isFinite(days)) return 'out of reach';
+    if (days < 1.5) return 'a day';
+    if (days < 45) return Math.round(days) + ' days';
+    var m = months(days);
+    if (m < 24) return m.toFixed(m < 10 ? 1 : 0) + ' months';
+    return Math.round(m) + ' months';
+  }
+  function propN(p1, lift){
+    var p2 = p1 * (1 + lift);
+    if (p2 > 0.9999) p2 = 0.9999;
+    var den = Math.pow(p2 - p1, 2);
+    if (den <= 0) return Infinity;
+    return Math.ceil(Z2 * (p1 * (1 - p1) + p2 * (1 - p2)) / den);
+  }
+  function rateN(lift){ return Math.ceil(2 * Z2 / Math.pow(lift, 2)); }
+
+  function readInputs(){
+    var mode = $('mode').value;
+    var ctr = val('ctr', 1, 0.01, 100) / 100;
+    var cpm, cpc;
+    if (mode === 'cpm'){ cpm = val('cpm', 3, 0.01, 100000); cpc = cpm / (1000 * ctr); }
+    else { cpc = val('cpc', 0.30, 0.0001, 100000); cpm = cpc * 1000 * ctr; }
+    return {
+      mode: mode,
+      spend: val('spend', 1200, 0, 10000000),
+      lane: val('lane', 20, 1, 100),
+      variants: Math.round(val('variants', 3, 2, 8)),
+      aov: val('aov', 68, 0.01, 1000000),
+      margin: val('margin', 55, 1, 100) / 100,
+      ctr: ctr,
+      cpm: cpm,
+      cpc: cpc,
+      cvr: val('cvr', 2, 0.01, 100) / 100,
+      hook: val('hook', 25, 0.01, 100) / 100,
+      lift: val('lift', 25, 1, 300) / 100
+    };
+  }
+
+  function compute(v){
+    var laneBudget = v.spend * v.lane / 100;
+    var daily = laneBudget / DAYS;
+    var beCPA = v.aov * v.margin;
+    var beROAS = 1 / v.margin;
+    var beCPC = beCPA * v.cvr;
+    var modelledROAS = (v.cvr * v.aov) / v.cpc;
+    var cvrNeeded = v.cpc / beCPA;
+
+    var defs = [
+      {name: 'Hook rate', sub: '3-second views ÷ impressions', unit: 'impressions', base: v.hook, cost: v.cpm / 1000, n: function(L){ return propN(v.hook, L); }, unitLabel: 'impressions'},
+      {name: 'Click-through rate', sub: 'clicks ÷ impressions', unit: 'impressions', base: v.ctr, cost: v.cpm / 1000, n: function(L){ return propN(v.ctr, L); }, unitLabel: 'impressions'},
+      {name: 'Conversion rate', sub: 'orders ÷ clicks, on the page', unit: 'clicks', base: v.cvr, cost: v.cpc, n: function(L){ return propN(v.cvr, L); }, unitLabel: 'clicks'},
+      {name: 'Cost per purchase', sub: 'relative difference between variants', unit: 'purchases', base: null, cost: beCPA, n: function(L){ return rateN(L); }, unitLabel: 'purchases'}
+    ];
+
+    var rows = defs.map(function(d){
+      var n = d.n(v.lift);
+      var costVariant = n * d.cost;
+      var total = costVariant * v.variants;
+      var fits = total <= laneBudget;
+      // smallest lift readable if the whole lane is spent on one test
+      var perVariantBudget = laneBudget / v.variants;
+      var smallest = null;
+      if (perVariantBudget > 0 && isFinite(n)) {
+        var lo = 0.002, hi = 3;
+        if (d.n(lo) * d.cost <= perVariantBudget) smallest = lo;
+        else if (d.n(hi) * d.cost > perVariantBudget) smallest = null;
+        else {
+          for (var i = 0; i < 80; i++){
+            var mid = (lo + hi) / 2;
+            if (d.n(mid) * d.cost <= perVariantBudget) hi = mid; else lo = mid;
+          }
+          smallest = hi;
+        }
+      }
+      return {
+        name: d.name, sub: d.sub, unitLabel: d.unitLabel,
+        base: d.base, n: n, costVariant: costVariant, total: total,
+        fits: fits, days: daily > 0 ? total / daily : Infinity,
+        smallest: smallest,
+        target: d.base === null ? null : d.base * (1 + v.lift)
+      };
+    });
+
+    return {laneBudget: laneBudget, daily: daily, beCPA: beCPA, beROAS: beROAS, beCPC: beCPC,
+            modelledROAS: modelledROAS, cvrNeeded: cvrNeeded, rows: rows, v: v};
+  }
+
+  function render(){
+    var v = readInputs();
+    var r = compute(v);
+
+    $('derived').innerHTML =
+      'CPC <b>' + usd(v.cpc, 3) + '</b> · CPM <b>' + usd(v.cpm, 2) + '</b> · ' +
+      'cost per order at break-even <b>' + usd(r.beCPA) + '</b> · ' +
+      'testing lane <b>' + usd(r.laneBudget) + '/mo</b> (' + usd(r.daily) + '/day)';
+
+    $('stats').innerHTML =
+      '<div class="stat"><div class="k">Break-even ROAS</div><div class="v">' + r.beROAS.toFixed(2) + '×</div><div class="s">1 ÷ ' + pct(v.margin, 0) + ' margin</div></div>' +
+      '<div class="stat"><div class="k">Break-even CPA</div><div class="v">' + usd(r.beCPA) + '</div><div class="s">order value × margin</div></div>' +
+      '<div class="stat"><div class="k">Break-even CPC</div><div class="v">' + usd(r.beCPC, 2) + '</div><div class="s">' + (v.cpc <= r.beCPC ? 'you pay ' + usd(v.cpc, 2) + ' — ' + usd(r.beCPC - v.cpc, 2) + ' of headroom' : 'you pay ' + usd(v.cpc, 2) + ' — ' + usd(v.cpc - r.beCPC, 2) + ' over the line') + '</div></div>' +
+      '<div class="stat"><div class="k">Modelled ROAS</div><div class="v">' + (isFinite(r.modelledROAS) ? r.modelledROAS.toFixed(2) + '×' : '—') + '</div><div class="s">at your CPC and conversion rate</div></div>';
+
+    var hook = r.rows[0], ctr = r.rows[1], cvr = r.rows[2], cpa = r.rows[3];
+    function line(row){
+      return '<p><b>' + row.name + '</b> at a ' + pct(v.lift, 0) + ' relative lift: ' +
+        compact(row.n) + ' ' + row.unitLabel + ' per variant, ' + usd(row.costVariant) +
+        ' per variant, ' + usd(row.total) + ' for ' + v.variants + ' — ' +
+        (row.fits ? 'inside the lane, about ' + timeText(row.days) + ' of it.' : timeText(row.days) + ' of the lane. Too big to run as a test.') + '</p>';
+    }
+    var verdict = '<p><b>Your lane is ' + usd(r.laneBudget) + ' a month (' + usd(r.daily) + ' a day).</b> ' +
+      'At your figures the account can carry ' + usd(r.beCPA) + ' an order and ' + usd(r.beCPC, 2) + ' a click.</p>' +
+      line(hook) + line(ctr) + line(cvr) + line(cpa);
+
+    var advice;
+    if (cvr.fits && cpa.fits) {
+      advice = '<p>Everything on the list is within the lane, which means the limit is not the budget but the number of decisions one month can hold. Run one test at a time.</p>';
+    } else if (hook.fits && !cvr.fits) {
+      advice = '<p><b>Read the hook, watch conversion.</b> Put the lane on first frames, take click-through as a monthly read on the scale campaign, and do not judge cost per purchase per variant at this spend.</p>';
+    } else {
+      advice = '<p><b>This lane is small for every creative question.</b> Either test fortnightly on one metric at a time, or raise the lane before adding variants — more variants split the same traffic and push every answer further away.</p>';
+    }
+    $('verdict').innerHTML = verdict + advice;
+
+    var body = r.rows.map(function(row){
+      var inLane = row.fits
+        ? '<span class="pill ok">yes</span>'
+        : (row.days <= 95 ? '<span class="pill mid">' + timeText(row.days) + '</span>' : '<span class="pill no">out of reach</span>');
+      var smallest = (row.smallest === null || row.smallest >= 1)
+        ? '<span style="color:#9c9ca4">out of reach</span>'
+        : (row.smallest <= 0.002 ? 'any lift' : pct(row.smallest, row.smallest < 0.1 ? 1 : 0) + ' lift');
+      return '<tr>' +
+        '<td><b>' + row.name + '</b><br><span style="color:#9c9ca4">' + row.sub + '</span></td>' +
+        '<td class="n">' + compact(row.n) + ' ' + row.unitLabel + '</td>' +
+        '<td class="n">' + usd(row.costVariant) + '</td>' +
+        '<td class="n">' + usd(row.total) + '</td>' +
+        '<td class="n">' + inLane + '</td>' +
+        '<td class="n">' + smallest + '</td>' +
+        '</tr>';
+    }).join('');
+    $('metric-table').getElementsByTagName('tbody')[0].innerHTML = body;
+    $('table-note').textContent = 'Sample sizes: two-proportion test at 95% confidence and 80% power, ' + v.variants +
+      ' variants, ' + pct(v.lift, 0) + ' relative lift. "Smallest lift" is what the whole lane per variant can detect.';
+
+    // keep the URL shareable
+    try {
+      var p = new URLSearchParams();
+      p.set('mode', v.mode); p.set('spend', v.spend); p.set('lane', v.lane); p.set('variants', v.variants);
+      p.set('aov', v.aov); p.set('margin', Math.round(v.margin * 100)); p.set('ctr', +(v.ctr * 100).toFixed(3));
+      p.set('cpm', +v.cpm.toFixed(3)); p.set('cpc', +v.cpc.toFixed(3));
+      p.set('cvr', +(v.cvr * 100).toFixed(3)); p.set('hook', +(v.hook * 100).toFixed(2)); p.set('lift', Math.round(v.lift * 100));
+      history.replaceState(null, '', '?' + p.toString());
+    } catch (e) {}
+    last = {v: v, r: r};
+  }
+
+  var last = null;
+
+  function planText(){
+    var v = last.v, r = last.r;
+    var lines = [];
+    lines.push('Ad test plan — Redbrick Studio calculator');
+    lines.push('Generated ' + new Date().toISOString().slice(0, 10));
+    lines.push('');
+    lines.push('Inputs');
+    lines.push('monthly_spend_usd,' + v.spend);
+    lines.push('testing_lane_pct,' + v.lane);
+    lines.push('testing_lane_usd,' + r.laneBudget.toFixed(2));
+    lines.push('average_order_value_usd,' + v.aov);
+    lines.push('gross_margin_pct,' + (v.margin * 100).toFixed(1));
+    lines.push('cpm_usd,' + v.cpm.toFixed(3));
+    lines.push('cpc_usd,' + v.cpc.toFixed(3));
+    lines.push('ctr_pct,' + (v.ctr * 100).toFixed(2));
+    lines.push('conversion_rate_pct,' + (v.cvr * 100).toFixed(2));
+    lines.push('hook_rate_pct,' + (v.hook * 100).toFixed(1));
+    lines.push('variants,' + v.variants);
+    lines.push('lift_to_detect_pct,' + (v.lift * 100).toFixed(0));
+    lines.push('');
+    lines.push('Outputs');
+    lines.push('break_even_roas,' + r.beROAS.toFixed(3));
+    lines.push('break_even_cpa_usd,' + r.beCPA.toFixed(2));
+    lines.push('break_even_cpc_usd,' + r.beCPC.toFixed(3));
+    lines.push('modelled_roas,' + r.modelledROAS.toFixed(3));
+    lines.push('');
+    lines.push('Test plan');
+    lines.push('metric,baseline_pct,target_pct,unit,units_per_variant,cost_per_variant_usd,total_cost_usd,fits_lane,smallest_detectable_lift_pct');
+    r.rows.forEach(function(row){
+      lines.push([
+        row.name,
+        row.base === null ? '' : (row.base * 100).toFixed(2),
+        row.target === null ? '' : (row.target * 100).toFixed(2),
+        row.unitLabel,
+        row.n,
+        row.costVariant.toFixed(2),
+        row.total.toFixed(2),
+        row.fits ? 'yes' : 'no',
+        row.smallest === null ? '' : (row.smallest * 100).toFixed(2)
+      ].join(','));
+    });
+    lines.push('');
+    lines.push('Method: two-proportion test, 95% confidence, 80% power, even split, one primary metric.');
+    return lines.join('\n');
+  }
+
+  function planMarkdown(){
+    var v = last.v, r = last.r;
+    var md = [];
+    md.push('# Ad test plan');
+    md.push('');
+    md.push('_Planning estimate from the Redbrick Studio ad test budget calculator — 95% confidence, 80% power, ' + v.variants + ' variants._');
+    md.push('');
+    md.push('## The account');
+    md.push('');
+    md.push('| Figure | Value |');
+    md.push('| --- | --- |');
+    md.push('| Monthly spend | ' + usd(v.spend) + ' |');
+    md.push('| Testing lane | ' + usd(r.laneBudget) + ' (' + v.lane + '% · ' + usd(r.daily) + ' a day) |');
+    md.push('| Average order value | ' + usd(v.aov) + ' |');
+    md.push('| Gross margin | ' + pct(v.margin, 0) + ' |');
+    md.push('| CPM / CTR / CPC | ' + usd(v.cpm, 2) + ' · ' + pct(v.ctr, 2) + ' · ' + usd(v.cpc, 2) + ' |');
+    md.push('| Break-even ROAS | ' + r.beROAS.toFixed(2) + '× |');
+    md.push('| Break-even CPA | ' + usd(r.beCPA) + ' |');
+    md.push('| Break-even CPC | ' + usd(r.beCPC, 2) + ' |');
+    md.push('');
+    md.push('## What the lane can read');
+    md.push('');
+    md.push('| Metric | Target | Per variant | Cost per variant | All variants | In lane | Smallest lift |');
+    md.push('| --- | --- | --- | --- | --- | --- | --- |');
+    r.rows.forEach(function(row){
+      var target = row.target === null ? '±' + (v.lift * 100).toFixed(0) + '%' : pct(row.base, 2) + ' → ' + pct(row.target, 2);
+      var smallest = row.smallest === null ? 'over 300%' : pct(row.smallest, 1);
+      md.push('| ' + row.name + ' | ' + target + ' | ' + compact(row.n) + ' ' + row.unitLabel + ' | ' + usd(row.costVariant) + ' | ' + usd(row.total) + ' | ' + (row.fits ? 'yes' : 'no') + ' | ' + smallest + ' |');
+    });
+    md.push('');
+    md.push('## Decision');
+    md.push('');
+    var hook = r.rows[0], cvr = r.rows[2];
+    md.push('- Hook rate at a ' + (v.lift * 100).toFixed(0) + '% lift costs ' + usd(hook.total) + ' for ' + v.variants + ' variants (' + (hook.fits ? 'inside the lane' : 'outside the lane') + ').');
+    md.push('- Conversion rate at the same lift costs ' + usd(cvr.total) + ' (' + (cvr.fits ? 'inside the lane' : 'outside the lane') + ').');
+    md.push('- ' + (cvr.fits ? 'Both are affordable; run one at a time.' : 'Test the hook; read conversion on the scale campaign.'));
+    md.push('');
+    md.push('Generated by https://hmadae.github.io/tools/ad-test-budget-calculator.html — free, nothing stored.');
+    return md.join('\n');
+  }
+
+  function download(name, text, mime){
+    var blob = new Blob([text], {type: mime || 'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  }
+
+  // mode switch
+  $('mode').addEventListener('change', function(){
+    var cpmMode = this.value === 'cpm';
+    $('wrap-cpm').style.display = cpmMode ? '' : 'none';
+    $('wrap-cpc').style.display = cpmMode ? 'none' : '';
+    render();
+  });
+
+  ['spend','lane','variants','aov','margin','ctr','cpm','cpc','cvr','hook','lift'].forEach(function(id){
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  $('dl-csv').addEventListener('click', function(){ download('ad-test-plan.csv', planText(), 'text/csv;charset=utf-8'); });
+  $('dl-md').addEventListener('click', function(){ download('ad-test-plan.md', planMarkdown(), 'text/markdown;charset=utf-8'); });
+  $('copy-link').addEventListener('click', function(){
+    var btn = this, url = location.href;
+    function done(){ btn.textContent = 'Link copied'; setTimeout(function(){ btn.textContent = 'Copy link'; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ window.prompt('Copy this link', url); });
+    else window.prompt('Copy this link', url);
+  });
+
+  // hydrate from query string
+  try {
+    var q = new URLSearchParams(location.search);
+    var map = {mode:'mode', spend:'spend', lane:'lane', variants:'variants', aov:'aov', margin:'margin', ctr:'ctr', cpm:'cpm', cpc:'cpc', cvr:'cvr', hook:'hook', lift:'lift'};
+    var any = false;
+    Object.keys(map).forEach(function(k){
+      if (q.has(k) && $(k)) { $(k).value = q.get(k); any = true; }
+    });
+    if (q.has('mode')) {
+      $('mode').value = q.get('mode');
+      var cpmMode = $('mode').value === 'cpm';
+      $('wrap-cpm').style.display = cpmMode ? '' : 'none';
+      $('wrap-cpc').style.display = cpmMode ? 'none' : '';
+    }
+  } catch (e) {}
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free ad account audit — paste your Ads Manager export, get cut / keep / scale calls</title>
+<meta name="description" content="Paste a Meta or Google Ads export and get an audit in your browser: cost per order against break-even, ROAS, click and conversion rates, a cut / keep / scale call per ad, wasted spend, and a Markdown report. No login, nothing uploaded.">
+<link rel="canonical" href="https://hmadae.github.io/tools/ad-account-audit.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Redbrick Studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Redbrick Studio">
+<meta property="og:title" content="Free ad account audit — paste your Ads Manager export, get cut / keep / scale calls">
+<meta property="og:description" content="Your spend, clicks, orders and revenue become a verdict per ad: cut, keep or scale — measured against your own break-even cost per order.">
+<meta property="og:url" content="https://hmadae.github.io/tools/ad-account-audit.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free ad account audit — cut, keep or scale, ad by ad">
+<meta name="twitter:description" content="Paste an Ads Manager export; get cost per order against break-even, wasted spend and a verdict per ad. Runs in your browser.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-home.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:24ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:62ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.audit{border:1px solid var(--rule);background:#fff;margin:30px 0 10px}
+.audit-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr);border-bottom:1px solid var(--rule)}
+.audit-paste{padding:22px 24px;border-right:1px solid var(--rule)}
+.audit-side{padding:22px 24px;background:var(--cream)}
+.audit h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:600}
+.field{margin-bottom:12px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px}
+.field input,.field select{width:100%;font:inherit;font-size:14.5px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+textarea#csv{width:100%;min-height:150px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.55;padding:11px 12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;resize:vertical}
+textarea#csv:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:4px}
+.map-grid .field{margin-bottom:0}
+.map-grid .field label{font-size:11px}
+.btn-row--tight{gap:8px;margin-top:12px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.audit-out{padding:24px 24px 26px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:16px}
+.stat{background:#fff;padding:12px 13px}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:24px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.verdict-line{font-size:14px;line-height:1.6;color:var(--ink-soft);background:var(--cream);border:1px solid var(--rule);padding:13px 15px;margin-bottom:16px}
+.verdict-line p{margin:0 0 7px}
+.verdict-line p:last-child{margin-bottom:0}
+table.audit-table{width:100%;border-collapse:collapse;font-size:13px}
+table.audit-table th,table.audit-table td{text-align:right;padding:9px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.audit-table th:first-child,table.audit-table td:first-child{text-align:left}
+table.audit-table th{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+table.audit-table td.n{white-space:nowrap}
+table.audit-table tr.rowcut td:first-child{box-shadow:inset 3px 0 0 #a8432a}
+table.audit-table tr.rowscale td:first-child{box-shadow:inset 3px 0 0 #2c6b45}
+.pill{display:inline-block;font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:2px 6px;border:1px solid;white-space:nowrap}
+.pill.scale{color:#1e4f33;border-color:#bcd4c5;background:#eef5ef}
+.pill.keep{color:#1f6b5f;border-color:#c3dad6;background:#eef6f5}
+.pill.watch{color:#8a5a10;border-color:#e6d3ae;background:#fbf4e6}
+.pill.cut{color:#8f3823;border-color:#e8c4b8;background:#fbeee9}
+.pill.na{color:var(--muted);border-color:var(--rule);background:#fff}
+.audit-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.err{font-size:12.5px;color:#8f3823;margin:8px 0 0}
+.rules{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:14px}
+.rules b{color:var(--ink-soft)}
+@media (max-width:860px){
+  .audit-top{grid-template-columns:1fr}
+  .audit-paste{border-right:0;border-bottom:1px solid var(--rule)}
+  .stats{grid-template-columns:1fr 1fr}
+  .map-grid{grid-template-columns:1fr}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ad Account Audit","url":"https://hmadae.github.io/tools/ad-account-audit.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; the pasted data never leaves the page.","description":"A free browser tool that audits an ad account from a pasted Ads Manager or Google Ads export: cost per order and ROAS per ad against your own break-even, click and conversion rates, a cut / keep / scale call, wasted spend and a Markdown report.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Paste a CSV or tab-separated Ads Manager export","Cost per order and ROAS per ad against your break-even","Cut / keep / scale verdict per ad, with the reason","Wasted spend and blended ROAS","CSV and Markdown export"],"publisher":{"@type":"Organization","name":"Redbrick Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/index.html#tools"},{"@type":"ListItem","position":3,"name":"Ad account audit"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What export should I paste?","acceptedAnswer":{"@type":"Answer","text":"Any table with one row per ad (or campaign or ad set) and columns for spend, clicks, orders and, if you have it, revenue. In Meta Ads Manager, run a report with Amount spent, Impressions, Link clicks, Purchases and Purchase conversion value, copy the table and paste it here; a tab-separated paste works as well as a CSV. Google Ads exports work the same way if the columns include Cost, Clicks, Conversions and Conversion value."}},{"@type":"Question","name":"Is my ad data uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The file is parsed by JavaScript inside your browser, and nothing is sent to a server, stored in a cookie or logged. Close the tab and the data is gone; only what you download is kept."}},{"@type":"Question","name":"How is the cut / keep / scale decision made?","acceptedAnswer":{"@type":"Answer","text":"Against your own break-even cost per order: order value times gross margin. An ad at or under 70% of break-even is a scale candidate, up to 100% is a keep, up to 130% while its spend is under four break-even orders is a watch, and beyond that — or any ad that has spent two break-even orders with no purchase — is a cut. The rules are printed on the page and every verdict shows its reason."}},{"@type":"Question","name":"Why does an ad with a good ROAS still get cut?","acceptedAnswer":{"@type":"Answer","text":"Usually because the spend is too small to mean anything. A single order at a $34 cost per order on $34 of spend is not a result; it is one order. The tool checks spend against the cost of a few break-even orders before it will recommend cutting or scaling, and it says 'not enough data' rather than pretending otherwise."}},{"@type":"Question","name":"Does it account for the profit of repeat purchases?","acceptedAnswer":{"@type":"Answer","text":"No. It prices the first order. If your customers repeat, enter a 12-month customer value as the order value and the break-even line moves to the right place — the honest way to do it is an order value you can defend, not an optimistic one."}},{"@type":"Question","name":"Can it read my whole account at once?","acceptedAnswer":{"@type":"Answer","text":"It reads whatever table you paste, so it can be one campaign or two hundred ads. Very large pastes are limited by your browser's memory rather than by the tool; a few thousand rows is comfortable. Ad sets and campaigns work if you rename the first column to the level you pasted."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Redbrick&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#kits">The kits</a>
+      <a href="../products/ecommerce-growth-bundle.html">Bundle $79</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../free-ecommerce-growth-checklist.html">Free checklist</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="../index.html#tools">Tools</a><span>/</span>Ad account audit</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · no login · runs in your browser</p>
+    <h1>Paste an Ads Manager export. Get a verdict per ad.</h1>
+    <p class="lede">Your export already knows the spend, the clicks and the orders. What it does not know is your break-even cost per order — so it cannot tell you which ads to cut. Enter your order value and margin, paste the table, and every ad gets cost per order, ROAS and a cut / keep / scale call with the reason attached.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">Your data stays in the tab</span>
+      <span class="badge">CSV or tab-separated</span>
+    </div>
+
+    <div class="audit" id="audit">
+      <div class="audit-top">
+        <div class="audit-paste">
+          <h2>1 · Paste the export</h2>
+          <textarea id="csv" spellcheck="false" placeholder="Ad name,Amount spent (USD),Impressions,Link clicks,Purchases,Purchase conversion value&#10;Hook A — unboxing,84.20,28000,290,4,268.00&#10;Hook B — founder,120.00,41000,350,3,204.00"></textarea>
+          <div class="btn-row btn-row--tight">
+            <button class="btn btn--accent btn--sm" id="run" type="button">Audit this table</button>
+            <button class="btn btn--ghost btn--sm" id="sample" type="button">Load sample data</button>
+            <button class="btn btn--ghost btn--sm" id="clear" type="button">Clear</button>
+          </div>
+          <p class="err" id="err" style="display:none"></p>
+          <p class="audit-note">Copied straight out of Ads Manager, a Google Sheet or a CSV file. Column names are matched automatically and can be corrected below.</p>
+        </div>
+        <div class="audit-side">
+          <h2>2 · Your economics</h2>
+          <div class="field-duo">
+            <div class="field">
+              <label for="aov">Order value <span>USD</span></label>
+              <input id="aov" type="number" min="1" max="1000000" step="1" value="68" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="margin">Gross margin <span>%</span></label>
+              <input id="margin" type="number" min="1" max="100" step="1" value="55" inputmode="decimal">
+            </div>
+          </div>
+          <div class="field">
+            <label for="revenue-mode">Revenue</label>
+            <select id="revenue-mode">
+              <option value="column" selected>From the export's revenue column</option>
+              <option value="estimate">Estimate it: orders × order value</option>
+            </select>
+          </div>
+          <p class="audit-note" id="be-line">—</p>
+          <div class="map-grid" id="map-grid" style="margin-top:14px"></div>
+        </div>
+      </div>
+
+      <div class="audit-out">
+        <h2>3 · The audit</h2>
+        <div class="stats" id="stats"><div class="stat"><div class="k">Waiting</div><div class="v">—</div><div class="s">Paste a table above</div></div></div>
+        <div class="verdict-line" id="summary"><p>Nothing audited yet. Paste your export and press <b>Audit this table</b>, or load the sample to see how it reads.</p></div>
+        <div class="table-wrap">
+          <table class="audit-table" id="tbl">
+            <thead><tr><th>Ad</th><th>Spend</th><th>Orders</th><th>Revenue</th><th>Cost / order</th><th>ROAS</th><th>CTR</th><th>CVR</th><th>Call</th></tr></thead>
+            <tbody><tr><td colspan="9" style="text-align:left;color:#9c9ca4">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="audit-note" id="tbl-note">—</p>
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" id="dl-csv" type="button">Download audit (CSV)</button>
+          <button class="btn btn--ghost btn--sm" id="dl-md" type="button">Markdown report</button>
+        </div>
+        <div class="rules">
+          <b>The rules, in the open.</b> Break-even cost per order = order value × gross margin. An ad at ≤70% of it is a <b>scale</b> candidate; ≤100% is <b>keep</b>; ≤130% with spend under four break-even orders is <b>watch</b>; above that, or any ad that has spent two break-even orders without a purchase, is <b>cut</b>. Under about one break-even order of spend the answer is <b>not enough data</b>, whatever the ratio says. Revenue comes from the export's value column, or from orders × order value when you choose to estimate it.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">An ads export is a spreadsheet full of ratios that are all true and mostly useless. ROAS of 2.4 sounds fine until you know that this account needs 1.82 to break even and 2.50 to keep a profit — and cost per order of $31 is only good news if break-even is $37. The missing ingredient is not data. It is your margin.</p>
+
+    <h2>What the audit adds to the export</h2>
+    <p>Three things the platform will not do for you. First, a break-even line from your own numbers, so every cost per order is read against something. Second, a spend floor: an ad with one order and a beautiful ROAS is not a winner yet, and the tool says so instead of ranking it first. Third, a decision per row — cut, watch, keep or scale — with the sentence that produced it, which is the difference between an audit and a chart.</p>
+    <div class="table-wrap"><table><thead><tr><th>Column</th><th>Where it comes from</th><th>What it is for</th></tr></thead><tbody>
+      <tr><td>Cost per order</td><td>spend ÷ purchases</td><td>the only number compared with break-even</td></tr>
+      <tr><td>ROAS</td><td>revenue ÷ spend</td><td>the same thing inverted; useful when revenue is real, not estimated</td></tr>
+      <tr><td>CTR</td><td>clicks ÷ impressions</td><td>whether the creative earns the click; below 0.6% usually means the offer, not the edit</td></tr>
+      <tr><td>CVR</td><td>purchases ÷ clicks</td><td>whether the page carries the traffic the ad bought</td></tr>
+      <tr><td>Call</td><td>cost per order against break-even, with a spend floor</td><td>what happens next Monday</td></tr>
+    </tbody></table></div>
+
+    <h2>A sample audit, read out loud</h2>
+    <p>The sample data is a fictional store at a $68 order value and 55% margin, so break-even cost per order is $37.40. Six ads, $1,000 of spend, and the pattern that shows up in most small accounts: one ad doing most of the work, two quietly losing money, and a static that has spent more than two break-even orders without selling anything.</p>
+    <div class="table-wrap"><table><thead><tr><th>Ad</th><th>Spend</th><th>Orders</th><th>Cost / order</th><th>ROAS</th><th>Call</th><th>Why</th></tr></thead><tbody>
+      <tr><td>UGC — 3 reasons</td><td>$340</td><td>14</td><td>$24.29</td><td>2.80</td><td>Scale</td><td>35% under break-even on the most spend — the one to feed</td></tr>
+      <tr><td>Hook A — unboxing, 9s</td><td>$84</td><td>4</td><td>$21.05</td><td>3.18</td><td>Scale</td><td>best cost per order in the account, but only $84 of proof</td></tr>
+      <tr><td>Hook C — problem/agitate</td><td>$211</td><td>7</td><td>$30.07</td><td>2.26</td><td>Keep</td><td>under break-even with real spend behind it</td></tr>
+      <tr><td>Hook B — founder talking head</td><td>$120</td><td>3</td><td>$40.00</td><td>1.70</td><td>Watch</td><td>7% over break-even on $120 — a small loss, not a verdict</td></tr>
+      <tr><td>Carousel — bundle</td><td>$150</td><td>2</td><td>$75.00</td><td>0.91</td><td>Cut</td><td>twice break-even; it is buying clicks the page cannot close</td></tr>
+      <tr><td>Static — price card</td><td>$95</td><td>0</td><td>—</td><td>—</td><td>Cut</td><td>two break-even orders of spend, no order</td></tr>
+    </tbody></table></div>
+    <p class="small">Those numbers are the sample table's own, computed by the tool. Notice that the two "scale" ads have very different amounts of evidence behind them: 14 orders is a pattern, 4 orders is a hint. Scaling on four orders is how a good week becomes a bad month.</p>
+
+    <h2>What an audit like this cannot see</h2>
+    <ul>
+      <li><b>Incrementality.</b> An ad can have a fine cost per order and still be paying for orders that would have happened anyway — brand search is the classic case.</li>
+      <li><b>Repeat value.</b> First-order CPA is the conservative reading. If a customer buys three times, the line should move; the audit only knows what you typed as order value.</li>
+      <li><b>Placement and audience effects.</b> A cheap order from a retargeting pool and a cheap order from cold traffic are not the same order, and the export rarely keeps them apart in one row.</li>
+      <li><b>Creative fatigue.</b> The verdict describes the period you pasted. A "keep" from three weeks ago says nothing about the frequency today.</li>
+      <li><b>Margins by product.</b> One blended margin is an average; a store selling a 70% product and a 30% product has two break-even lines and this tool has one.</li>
+    </ul>
+
+    <h2>What to do with the output</h2>
+    <p>Cut first, then decide. Cutting the two losing ads in the sample frees about $245 a month — which, at a 20% testing lane, is more than a month of hook tests. Then scale the ad with the most evidence, not the best ratio. Then put the freed spend where the next learnable question is: the ad that lost usually tells you which hook to test next, and <a href="ad-test-budget-calculator.html">the ad test budget calculator</a> tells you what that test costs and how small a lift your spend can read.</p>
+    <p>If the pattern is that clicks are cheap and orders are rare, the page is the bottleneck and no ad will fix it; the <a href="../guides/shopify-product-page-audit-checklist.html">Shopify product page audit</a> starts there. If the pattern is that one ad carries the whole account, that is a creative supply problem — the <a href="../products/meta-ads-creative-testing-kit.html">Meta Ads Creative Testing Kit</a> is the calendar and tracker for producing replacements before the winner dies, and the <a href="../products/ecommerce-growth-bundle.html">$79 bundle</a> adds the page and creator systems around it.</p>
+
+    <div class="cta-box">
+      <p class="kicker">The kit that keeps the account fed · $29 launch price</p>
+      <h2>Meta Ads Creative Testing Kit</h2>
+      <p>A 44-page playbook plus a test calendar, a variant tracker and a decision log — the paperwork behind every cut, keep and scale call on this page.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn--accent" href="../products/meta-ads-creative-testing-kit.html">See what's in the kit →</a>
+        <a class="btn btn--ghost" href="../products/ecommerce-growth-bundle.html" style="color:#f5f2ea;border-color:#3a3733">The $79 bundle</a>
+      </div>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>What export should I paste?</summary><div class="a"><p>Any table with one row per ad (or campaign or ad set) and columns for spend, clicks, orders and, if you have it, revenue. In Meta Ads Manager, run a report with Amount spent, Impressions, Link clicks, Purchases and Purchase conversion value, copy the table and paste it here; a tab-separated paste works as well as a CSV. Google Ads exports work the same way if the columns include Cost, Clicks, Conversions and Conversion value.</p></div></details>
+      <details><summary>Is my ad data uploaded anywhere?</summary><div class="a"><p>No. The file is parsed by JavaScript inside your browser, and nothing is sent to a server, stored in a cookie or logged. Close the tab and the data is gone; only what you download is kept.</p></div></details>
+      <details><summary>How is the cut / keep / scale decision made?</summary><div class="a"><p>Against your own break-even cost per order: order value times gross margin. An ad at or under 70% of break-even is a scale candidate, up to 100% is a keep, up to 130% while its spend is under four break-even orders is a watch, and beyond that — or any ad that has spent two break-even orders with no purchase — is a cut. The rules are printed on the page and every verdict shows its reason.</p></div></details>
+      <details><summary>Why does an ad with a good ROAS still get cut?</summary><div class="a"><p>Usually because the spend is too small to mean anything. A single order at a $34 cost per order on $34 of spend is not a result; it is one order. The tool checks spend against the cost of a few break-even orders before it will recommend cutting or scaling, and it says "not enough data" rather than pretending otherwise.</p></div></details>
+      <details><summary>Does it account for the profit of repeat purchases?</summary><div class="a"><p>No. It prices the first order. If your customers repeat, enter a 12-month customer value as the order value and the break-even line moves to the right place — the honest way to do it is an order value you can defend, not an optimistic one.</p></div></details>
+      <details><summary>Can it read my whole account at once?</summary><div class="a"><p>It reads whatever table you paste, so it can be one campaign or two hundred ads. Very large pastes are limited by your browser's memory rather than by the tool; a few thousand rows is comfortable. Ad sets and campaigns work if you rename the first column to the level you pasted.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Redbrick Studio. Runs entirely in your browser; no data is collected and no result is a guarantee. Sample data is fictional.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Redbrick Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Redbrick Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The kits</h4>
+        <ul>
+          <li><a href="../products/12-block-product-page-kit.html">Product page kit</a></li>
+          <li><a href="../products/meta-ads-creative-testing-kit.html">Meta ads kit</a></li>
+          <li><a href="../products/micro-influencer-campaign-playbook.html">Influencer playbook</a></li>
+          <li><a href="../products/small-team-ai-ops-system.html">AI ops system</a></li>
+          <li><a href="../products/ecommerce-growth-bundle.html">Bundle (kits 01–03) · $79</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Redbrick Studio · sold on Gumroad and Apify as Madae</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  function money(n){
+    if (!isFinite(n)) return '—';
+    if (n >= 1000) return '$' + Math.round(n).toLocaleString('en-US');
+    var d = n >= 1 ? 2 : (n >= 0.1 ? 3 : 4), s = n.toFixed(d);
+    if (s.indexOf('.') > -1){
+      s = s.replace(/0+$/, '');
+      if (s.charAt(s.length - 1) === '.') s += '00';
+      if (s.split('.')[1].length === 1) s += '0';
+    }
+    return '$' + s;
+  }
+  function pct(p, dec){
+    if (!isFinite(p)) return '—';
+    return (p * 100).toFixed(dec === undefined ? 2 : dec) + '%';
+  }
+  function num(s){
+    if (s === null || s === undefined) return NaN;
+    var t = String(s).trim().replace(/[$,\s]/g, '').replace(/%$/, '');
+    if (t === '' || t === '-') return NaN;
+    var neg = /^\(.*\)$/.test(t);
+    if (neg) t = t.slice(1, -1);
+    var v = parseFloat(t);
+    if (!isFinite(v)) return NaN;
+    return neg ? -v : v;
+  }
+
+  var COLUMNS = [
+    {key: 'name',     label: 'Name',       re: /^(ad|ad name|ad set|adset|campaign|creative|name|광고|이름)/i},
+    {key: 'spend',    label: 'Spend',      re: /(amount spent|spend|cost|지출|비용)/i},
+    {key: 'impressions', label: 'Impressions', re: /(impression|노출)/i},
+    {key: 'clicks',   label: 'Clicks',     re: /(link click|outbound click|clicks|클릭)/i},
+    {key: 'orders',   label: 'Orders',     re: /(purchase|conversion|result|order|구매|전환)/i},
+    {key: 'revenue',  label: 'Revenue',    re: /(conversion value|revenue|sales|value|매출)/i}
+  ];
+
+  var state = {header: [], rows: [], map: {}, audit: []};
+
+  function splitLine(line, d){
+    var out = [], cur = '', q = false;
+    for (var i = 0; i < line.length; i++){
+      var c = line.charAt(i);
+      if (q){
+        if (c === '"'){ if (line.charAt(i + 1) === '"'){ cur += '"'; i++; } else q = false; }
+        else cur += c;
+      } else {
+        if (c === '"') q = true;
+        else if (c === d){ out.push(cur); cur = ''; }
+        else cur += c;
+      }
+    }
+    out.push(cur);
+    return out;
+  }
+
+  function parse(text){
+    var lines = text.replace(/\r\n?/g, '\n').split('\n').filter(function(l){ return l.trim() !== ''; });
+    if (!lines.length) return null;
+    var tabs = (lines[0].match(/\t/g) || []).length;
+    var commas = (lines[0].match(/,/g) || []).length;
+    var semi = (lines[0].match(/;/g) || []).length;
+    var d = '\t';
+    if (commas > tabs && commas >= semi) d = ',';
+    else if (semi > tabs && semi > commas) d = ';';
+    var header = splitLine(lines[0], d);
+    // a header must contain at least one numeric-looking column or a known word; if not, treat row 1 as data
+    var looksHeader = header.some(function(h){ return isNaN(num(h)) && h.trim() !== ''; });
+    var rows = [];
+    for (var i = looksHeader ? 1 : 0; i < lines.length; i++){
+      var cells = splitLine(lines[i], d);
+      if (cells.join('').trim() === '') continue;
+      rows.push(cells);
+    }
+    return {header: looksHeader ? header : header.map(function(_, i){ return 'Column ' + (i + 1); }), rows: rows, delim: d};
+  }
+
+  function autoMap(header){
+    var map = {};
+    COLUMNS.forEach(function(col){
+      for (var i = 0; i < header.length; i++){
+        if (col.re.test(header[i]) && !Object.keys(map).some(function(k){ return map[k] === i; })){
+          map[col.key] = i;
+          break;
+        }
+      }
+    });
+    // prefer a revenue column that is not the same as orders
+    return map;
+  }
+
+  function renderMap(){
+    var html = '';
+    COLUMNS.forEach(function(col){
+      html += '<div class="field"><label for="map-' + col.key + '">' + col.label + '</label><select id="map-' + col.key + '">' +
+        '<option value="">—</option>';
+      state.header.forEach(function(h, i){
+        html += '<option value="' + i + '"' + (state.map[col.key] === i ? ' selected' : '') + '>' + h.replace(/</g, '&lt;') + '</option>';
+      });
+      html += '</select></div>';
+    });
+    $('map-grid').innerHTML = html;
+    COLUMNS.forEach(function(col){
+      $('map-' + col.key).addEventListener('change', function(){
+        var v = this.value === '' ? undefined : parseInt(this.value, 10);
+        if (v === undefined || isNaN(v)) delete state.map[col.key]; else state.map[col.key] = v;
+        run();
+      });
+    });
+  }
+
+  function cell(row, key){
+    var i = state.map[key];
+    if (i === undefined || i === null) return '';
+    return row[i];
+  }
+
+  function run(){
+    var aov = parseFloat($('aov').value), margin = parseFloat($('margin').value);
+    if (!isFinite(aov) || aov <= 0) aov = 68;
+    if (!isFinite(margin) || margin <= 0 || margin > 100) margin = 55;
+    var m = margin / 100;
+    var beCPA = aov * m;
+    $('be-line').innerHTML = 'Break-even cost per order <b>' + money(beCPA) + '</b> · break-even ROAS <b>' + (1 / m).toFixed(2) + '×</b> · one reliable order costs about <b>' + money(beCPA) + '</b> of media.';
+
+    if (!state.rows.length){
+      return;
+    }
+    var useEstimate = $('revenue-mode').value === 'estimate';
+    var hasRevenue = state.map.revenue !== undefined && !useEstimate;
+
+    var audit = state.rows.map(function(row){
+      var name = String(cell(row, 'name') || '').trim() || '(unnamed)';
+      var spend = num(cell(row, 'spend'));
+      var impressions = num(cell(row, 'impressions'));
+      var clicks = num(cell(row, 'clicks'));
+      var orders = num(cell(row, 'orders'));
+      var revenue = num(cell(row, 'revenue'));
+      if (!isFinite(spend)) spend = 0;
+      if (!isFinite(orders)) orders = 0;
+      if (!isFinite(clicks)) clicks = NaN;
+      if (!isFinite(impressions)) impressions = NaN;
+      if (!isFinite(revenue) && isFinite(orders)) revenue = orders * aov;
+      var cpa = orders > 0 ? spend / orders : NaN;
+      var roas = (spend > 0 && isFinite(revenue)) ? revenue / spend : NaN;
+      var ctr = (isFinite(clicks) && isFinite(impressions) && impressions > 0) ? clicks / impressions : NaN;
+      var cvr = (isFinite(clicks) && clicks > 0 && orders >= 0) ? orders / clicks : NaN;
+
+      var call, reason;
+      if (spend < beCPA){
+        call = 'na';
+        reason = 'under one break-even order of spend (' + money(beCPA) + ') — wait for more data';
+      } else if (orders === 0){
+        if (spend >= beCPA * 2){ call = 'cut'; reason = money(spend) + ' spent, two break-even orders, no order'; }
+        else { call = 'na'; reason = 'no order yet on ' + money(spend) + '; not enough to call'; }
+      } else if (cpa <= beCPA * 0.7){
+        call = 'scale'; reason = Math.round((1 - cpa / beCPA) * 100) + '% under break-even — ' + orders + ' order' + (orders === 1 ? '' : 's') + ' of evidence';
+      } else if (cpa <= beCPA){
+        call = 'keep'; reason = 'under break-even with ' + orders + ' order' + (orders === 1 ? '' : 's');
+      } else if (cpa <= beCPA * 1.3 && spend < beCPA * 4){
+        call = 'watch'; reason = Math.round((cpa / beCPA - 1) * 100) + '% over break-even on ' + money(spend) + ' — a small loss, not a verdict';
+      } else {
+        call = 'cut'; reason = Math.round((cpa / beCPA - 1) * 100) + '% over break-even';
+      }
+      return {name: name, spend: spend, orders: orders, revenue: revenue, cpa: cpa, roas: roas, ctr: ctr, cvr: cvr, call: call, reason: reason};
+    });
+
+    // summary
+    var totalSpend = 0, totalRevenue = 0, cutSpend = 0, scaleSpend = 0;
+    var counts = {scale: 0, keep: 0, watch: 0, cut: 0, na: 0};
+    audit.forEach(function(a){
+      totalSpend += a.spend;
+      if (isFinite(a.revenue)) totalRevenue += a.revenue;
+      counts[a.call] = (counts[a.call] || 0) + 1;
+      if (a.call === 'cut') cutSpend += a.spend;
+      if (a.call === 'scale') scaleSpend += a.spend;
+    });
+    var blendedRoas = totalSpend > 0 ? totalRevenue / totalSpend : NaN;
+    var blendedCpa = totalSpend > 0 ? totalSpend / audit.reduce(function(s, a){ return s + a.orders; }, 0) : NaN;
+
+    var best = audit.slice().filter(function(a){ return a.call !== 'na' && isFinite(a.cpa); })
+      .sort(function(a, b){ return a.cpa - b.cpa; })[0];
+    var worst = audit.slice().filter(function(a){ return a.call === 'cut'; })
+      .sort(function(a, b){ return b.spend - a.spend; })[0];
+
+    $('stats').innerHTML =
+      '<div class="stat"><div class="k">Spend</div><div class="v">' + money(totalSpend) + '</div><div class="s">' + audit.length + ' rows</div></div>' +
+      '<div class="stat"><div class="k">Blended ROAS</div><div class="v">' + (isFinite(blendedRoas) ? blendedRoas.toFixed(2) + '×' : '—') + '</div><div class="s">break-even ' + (1 / m).toFixed(2) + '×</div></div>' +
+      '<div class="stat"><div class="k">Blended cost / order</div><div class="v">' + (isFinite(blendedCpa) ? money(blendedCpa) : '—') + '</div><div class="s">break-even ' + money(beCPA) + '</div></div>' +
+      '<div class="stat"><div class="k">Spend in cut ads</div><div class="v">' + money(cutSpend) + '</div><div class="s">' + (counts.cut || 0) + ' ad' + ((counts.cut || 0) === 1 ? '' : 's') + ' to stop</div></div>';
+
+    var s = [];
+    s.push('<p><b>' + audit.length + ' rows, ' + money(totalSpend) + ' of spend.</b> Blended ROAS ' + (isFinite(blendedRoas) ? blendedRoas.toFixed(2) + '×' : '—') + ' against a break-even of ' + (1 / m).toFixed(2) + '×, and a blended cost per order of ' + (isFinite(blendedCpa) ? money(blendedCpa) : '—') + ' against ' + money(beCPA) + '.</p>');
+    if (best) s.push('<p><b>Most efficient:</b> ' + best.name.replace(/</g, '&lt;') + ' at ' + money(best.cpa) + ' per order — ' + best.reason + '.</p>');
+    if (worst) s.push('<p><b>Biggest loss:</b> ' + worst.name.replace(/</g, '&lt;') + ' has taken ' + money(worst.spend) + ' — ' + worst.reason + '.</p>');
+    s.push('<p>' + (cutSpend > 0
+      ? 'Stopping the ' + (counts.cut || 0) + ' cut ad' + ((counts.cut || 0) === 1 ? '' : 's') + ' frees ' + money(cutSpend) + ' a period — more than a month of hook tests on most small accounts. Move it to the next learnable question, not to the best ratio.'
+      : 'Nothing is losing money outright. The next question is whether the winners have enough evidence behind them to scale.') + '</p>');
+    if (!hasRevenue) s.push('<p class="audit-note" style="margin:0">Revenue is estimated as orders × ' + money(aov) + ', so ROAS here is an estimate, not the platform\'s reported value.</p>');
+    $('summary').innerHTML = s.join('');
+
+    var tbody = audit.map(function(a){
+      var cls = a.call === 'cut' ? 'rowcut' : (a.call === 'scale' ? 'rowscale' : '');
+      var labels = {scale: 'Scale', keep: 'Keep', watch: 'Watch', cut: 'Cut', na: 'Not enough data'};
+      return '<tr class="' + cls + '">' +
+        '<td><b>' + a.name.replace(/</g, '&lt;') + '</b><br><span style="color:#9c9ca4;font-size:11.5px">' + a.reason.replace(/</g, '&lt;') + '</span></td>' +
+        '<td class="n">' + money(a.spend) + '</td>' +
+        '<td class="n">' + (isFinite(a.orders) ? Math.round(a.orders) : '—') + '</td>' +
+        '<td class="n">' + (isFinite(a.revenue) ? money(a.revenue) : '—') + '</td>' +
+        '<td class="n">' + (isFinite(a.cpa) ? money(a.cpa) : '—') + '</td>' +
+        '<td class="n">' + (isFinite(a.roas) ? a.roas.toFixed(2) + '×' : '—') + '</td>' +
+        '<td class="n">' + (isFinite(a.ctr) ? pct(a.ctr, 2) : '—') + '</td>' +
+        '<td class="n">' + (isFinite(a.cvr) ? pct(a.cvr, 2) : '—') + '</td>' +
+        '<td class="n"><span class="pill ' + a.call + '">' + labels[a.call] + '</span></td>' +
+        '</tr>';
+    }).join('');
+    $('tbl').getElementsByTagName('tbody')[0].innerHTML = tbody;
+    $('tbl-note').textContent = 'Verdicts use break-even cost per order ' + money(beCPA) + ' (order value ' + money(aov) + ' × ' + Math.round(m * 100) + '% margin). ' + (hasRevenue ? 'Revenue from the export.' : 'Revenue estimated from orders.');
+
+    state.audit = audit;
+    state.ctx = {aov: aov, margin: m, beCPA: beCPA, totalSpend: totalSpend, totalRevenue: totalRevenue, blendedRoas: blendedRoas};
+  }
+
+  function ingest(text){
+    var parsed = parse(text);
+    if (!parsed || !parsed.rows.length){
+      $('err').textContent = 'Nothing to read. Paste the table including its header row.';
+      $('err').style.display = '';
+      return;
+    }
+    if (parsed.header.length < 2){
+      $('err').textContent = 'That looks like one column. Copy the whole table, or export it as CSV.';
+      $('err').style.display = '';
+      return;
+    }
+    $('err').style.display = 'none';
+    state.header = parsed.header;
+    state.rows = parsed.rows;
+    state.map = autoMap(parsed.header);
+    renderMap();
+    if (state.map.spend === undefined){
+      $('err').textContent = 'No spend column found — choose it under "Your economics" and the audit will re-run.';
+      $('err').style.display = '';
+    }
+    run();
+  }
+
+  var SAMPLE = 'Ad name\tAmount spent (USD)\tImpressions\tLink clicks\tPurchases\tPurchase conversion value\n' +
+    'UGC — 3 reasons\t340.00\t110000\t990\t14\t952.00\n' +
+    'Hook A — unboxing, 9s\t84.20\t28000\t290\t4\t268.00\n' +
+    'Hook C — problem/agitate\t210.50\t70000\t420\t7\t476.00\n' +
+    'Hook B — founder talking head\t120.00\t41000\t350\t3\t204.00\n' +
+    'Carousel — bundle\t150.00\t50000\t210\t2\t136.00\n' +
+    'Static — price card\t95.00\t24000\t88\t0\t0.00';
+
+  $('run').addEventListener('click', function(){ ingest($('csv').value); });
+  $('sample').addEventListener('click', function(){ $('csv').value = SAMPLE; ingest(SAMPLE); });
+  $('clear').addEventListener('click', function(){
+    $('csv').value = '';
+    state = {header: [], rows: [], map: {}, audit: []};
+    $('map-grid').innerHTML = '';
+    $('stats').innerHTML = '<div class="stat"><div class="k">Waiting</div><div class="v">—</div><div class="s">Paste a table above</div></div>';
+    $('summary').innerHTML = '<p>Nothing audited yet. Paste your export and press <b>Audit this table</b>, or load the sample to see how it reads.</p>';
+    $('tbl').getElementsByTagName('tbody')[0].innerHTML = '<tr><td colspan="9" style="text-align:left;color:#9c9ca4">—</td></tr>';
+    $('tbl-note').textContent = '—';
+    $('err').style.display = 'none';
+  });
+  $('aov').addEventListener('input', function(){ if (state.rows.length) run(); });
+  $('margin').addEventListener('input', function(){ if (state.rows.length) run(); });
+  $('revenue-mode').addEventListener('change', function(){ if (state.rows.length) run(); });
+
+  function download(name, text, mime){
+    var blob = new Blob([text], {type: mime || 'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  }
+
+  $('dl-csv').addEventListener('click', function(){
+    if (!state.audit.length) return;
+    var lines = ['ad,spend_usd,orders,revenue_usd,cost_per_order_usd,roas,ctr_pct,cvr_pct,call,reason'];
+    state.audit.forEach(function(a){
+      lines.push([a.name.replace(/,/g, ' '), a.spend.toFixed(2), a.orders, (isFinite(a.revenue) ? a.revenue.toFixed(2) : ''), (isFinite(a.cpa) ? a.cpa.toFixed(2) : ''), (isFinite(a.roas) ? a.roas.toFixed(3) : ''), (isFinite(a.ctr) ? (a.ctr * 100).toFixed(2) : ''), (isFinite(a.cvr) ? (a.cvr * 100).toFixed(2) : ''), a.call, a.reason.replace(/,/g, ';')].join(','));
+    });
+    download('ad-account-audit.csv', lines.join('\n'), 'text/csv;charset=utf-8');
+  });
+
+  $('dl-md').addEventListener('click', function(){
+    if (!state.audit.length) return;
+    var c = state.ctx, md = [];
+    md.push('# Ad account audit');
+    md.push('');
+    md.push('_' + new Date().toISOString().slice(0, 10) + ' · break-even cost per order ' + money(c.beCPA) + ' (order value ' + money(c.aov) + ' × ' + Math.round(c.margin * 100) + '% margin) · break-even ROAS ' + (1 / c.margin).toFixed(2) + '×._');
+    md.push('');
+    md.push('Spend ' + money(c.totalSpend) + ' · blended ROAS ' + (isFinite(c.blendedRoas) ? c.blendedRoas.toFixed(2) + '×' : '—') + '.');
+    md.push('');
+    md.push('| Ad | Spend | Orders | Revenue | Cost/order | ROAS | Call | Why |');
+    md.push('| --- | --- | --- | --- | --- | --- | --- | --- |');
+    state.audit.forEach(function(a){
+      md.push('| ' + a.name.replace(/\|/g, '/') + ' | ' + money(a.spend) + ' | ' + Math.round(a.orders) + ' | ' + (isFinite(a.revenue) ? money(a.revenue) : '—') + ' | ' + (isFinite(a.cpa) ? money(a.cpa) : '—') + ' | ' + (isFinite(a.roas) ? a.roas.toFixed(2) + '×' : '—') + ' | ' + a.call + ' | ' + a.reason.replace(/\|/g, '/') + ' |');
+    });
+    md.push('');
+    md.push('Rules: scale at ≤70% of break-even, keep to 100%, watch to 130% with spend under four break-even orders, cut beyond that or on two break-even orders without an order. Under one break-even order of spend nothing is called.');
+    md.push('');
+    md.push('Generated by https://hmadae.github.io/tools/ad-account-audit.html — free, nothing uploaded.');
+    download('ad-account-audit.md', md.join('\n'), 'text/markdown;charset=utf-8');
+  });
+
+  // first paint of the economics line
+  run();
+})();
+</script>
+</body>
+</html>
