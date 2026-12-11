@@ -325,7 +325,7 @@
   function usd(n){
     if (!isFinite(n)) return '—';
     if (n >= 1000) return '$' + Math.round(n).toLocaleString('en-US');
-    var d = n >= 1 ? 2 : (n >= 0.1 ? 3 : 4);
+    var d = n >= 0.1 ? 2 : 4;
     var s = n.toFixed(d);
     if (s.indexOf('.') > -1){
       s = s.replace(/0+$/, '');
@@ -337,7 +337,6 @@
   function compact(n){
     if (!isFinite(n)) return '—';
     if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
-    if (n >= 10000) return Math.round(n / 1000).toLocaleString('en-US') + 'k';
     return Math.round(n).toLocaleString('en-US');
   }
   function pct(p, dec){
@@ -454,7 +453,9 @@
       return '<p><b>' + row.name + '</b> at a ' + pct(v.lift, 0) + ' relative lift: ' +
         compact(row.n) + ' ' + row.unitLabel + ' per variant, ' + usd(row.costVariant) +
         ' per variant, ' + usd(row.total) + ' for ' + v.variants + ' — ' +
-        (row.fits ? 'inside the lane, about ' + timeText(row.days) + ' of it.' : timeText(row.days) + ' of the lane. Too big to run as a test.') + '</p>';
+        (row.fits ? 'inside the lane, about ' + timeText(row.days) + ' of it.'
+                  : (row.days <= 95 ? 'just past the lane — about ' + timeText(row.days) + ' of it, one test a month.'
+                                    : timeText(row.days) + ' of the lane. Too big to run as a test.')) + '</p>';
     }
     var verdict = '<p><b>Your lane is ' + usd(r.laneBudget) + ' a month (' + usd(r.daily) + ' a day).</b> ' +
       'At your figures the account can carry ' + usd(r.beCPA) + ' an order and ' + usd(r.beCPC, 2) + ' a click.</p>' +
