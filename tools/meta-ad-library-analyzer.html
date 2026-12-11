@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta Ad Library Analyzer — competitor ads from the Meta Ad Library</title>
+<meta name="description" content="An Apify actor that returns every ad a competitor runs as JSON or CSV — run dates, copy, landing page, hook and funnel tags. $2.00 / 1,000 results, $5 free to try.">
+<link rel="canonical" href="https://hmadae.github.io/tools/meta-ad-library-analyzer.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Redbrick Studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Redbrick Studio">
+<meta property="og:title" content="Meta Ad Library Analyzer — competitor ads from the Meta Ad Library">
+<meta property="og:description" content="An Apify actor that returns every ad a competitor runs as JSON or CSV — run dates, copy, landing page, hook and funnel tags. $2.00 / 1,000 results, $5 free to try.">
+<meta property="og:url" content="https://hmadae.github.io/tools/meta-ad-library-analyzer.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-apify-meta-ad-library-analyzer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meta Ad Library Analyzer — competitor ads from the Meta Ad Library">
+<meta name="twitter:description" content="An Apify actor that returns every ad a competitor runs as JSON or CSV — run dates, copy, landing page, hook and funnel tags. $2.00 / 1,000 results, $5 free to try.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-apify-meta-ad-library-analyzer.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Meta Ad Library Analyzer — Facebook & Instagram Ads","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Every ad a competitor is running, pulled from the public Meta Ad Library as structured JSON or CSV — with the hook and the funnel stage tagged for each ad.","url":"https://apify.com/illuminating_variscite/meta-ad-library-analyzer","image":"https://hmadae.github.io/assets/img/apify-meta-ad-library-analyzer-icon.png","author":{"@type":"Organization","name":"Madae Studio","url":"https://apify.com/illuminating_variscite"},"offers":{"@type":"AggregateOffer","lowPrice":"1.40","highPrice":"2.00","priceCurrency":"USD","offerCount":4,"url":"https://apify.com/illuminating_variscite/meta-ad-library-analyzer"},"featureList":["Meta Ad Library search by keyword, advertiser or page ID","Structured JSON and CSV output","Rule-based hook, angle and funnel tagging"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/index.html#tools"},{"@type":"ListItem","position":3,"name":"Meta Ad Library Analyzer"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the Meta Ad Library Analyzer return?","acceptedAnswer":{"@type":"Answer","text":"One row per unique ad, deduplicated by Meta's ad ID: advertiser and page ID, first and last seen dates, days running, full ad copy, headline, description, call to action, unwrapped landing URL, creative image and video URLs, media type, publisher platforms and language — plus a rule-based hook type, angle and funnel stage for each ad."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"$2.00 per 1,000 results on Apify's free plan, $1.80 on Bronze, $1.60 on Silver and $1.40 on Gold, plus a $0.00005 actor-start charge per GB of memory. Apify's free plan includes $5 of usage every month with no card, which covers roughly 2,000 results and the proxy and compute that come with them — enough to judge the data before paying."}},{"@type":"Question","name":"Do I need a Facebook account or a Meta API key?","acceptedAnswer":{"@type":"Answer","text":"No. The actor reads only the public Ad Library and never logs in. Some categories — political and issue ads, and EU transparency detail — are shown in full only to logged-in users, so those searches return less."}},{"@type":"Question","name":"Why did a run return no ads?","acceptedAnswer":{"@type":"Answer","text":"Usually the proxy. Meta serves the Ad Library page to a datacentre address but answers the ad request with an empty payload, so a datacentre run can report zero ads for a search that has hundreds; use the Apify Proxy RESIDENTIAL group, which is the default. The other causes are a query that is too narrow, the wrong country, or ACTIVE status on an advertiser with no current campaigns. Every run writes a SUMMARY that names the search that came back empty and repeats the proxy hint."}},{"@type":"Question","name":"Is it affiliated with Meta?","acceptedAnswer":{"@type":"Answer","text":"No. It is an independent tool that reads the public Ad Library, does not log in and does not post. Hook and funnel tags are deterministic rules over the ad copy, not an AI model, so the same ad always gets the same tags and the cost is zero on top of the results."}},{"@type":"Question","name":"Is it a replacement for the kits?","acceptedAnswer":{"@type":"Answer","text":"No — it is the data half. The kits are the method: what to write, what to test, what to brief. The actor tells you what competitors are running and which creatives they have kept paying for; the Meta Ads Creative Testing Kit decides what you do with that answer."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Redbrick&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#kits">The kits</a>
+      <a href="../products/ecommerce-growth-bundle.html">Bundle $79</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../free-ecommerce-growth-checklist.html">Free checklist</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="../index.html#tools">Tools</a><span>/</span>Meta Ad Library Analyzer</div>
+
+<section class="product-hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="kicker kicker--accent">Tool · Apify actor · Madae Studio</p>
+        <h1>You can screenshot a competitor's ads, or you can have the data.</h1>
+        <p class="lede">A public Apify actor by Madae Studio: keyword, advertiser or page-ID searches in any country, tagged by hook type, angle and funnel stage, from $1.40 per 1,000 results.</p>
+        <div class="specs"><div><div class="k">Platform</div><div class="v">Apify · public actor</div></div><div><div class="k">Pricing</div><div class="v">$2.00 / 1,000 results on the free plan, from $1.40 on paid plans</div></div><div><div class="k">To try it</div><div class="v">$5 of free usage each month, no card</div></div></div>
+      </div>
+      <aside class="buy-rail">
+        <img class="cover tool-icon" src="/assets/img/apify-meta-ad-library-analyzer-icon.png" alt="Meta Ad Library Analyzer icon" width="1024" height="1024">
+        <div class="rail-price"><span class="now">$1.40</span><span class="was" style="text-decoration:none">/ 1,000 results</span></div>
+        <p class="rail-note">From $1.40 on paid plans · $2.00 on the free plan · $5 free usage every month</p>
+        <div class="btn-row" style="margin-bottom:14px">
+          <a class="btn btn--accent" href="https://apify.com/illuminating_variscite/meta-ad-library-analyzer" rel="noopener" style="flex:1;text-align:center">Try it on Apify ↗</a>
+        </div>
+        <p class="tiny" style="margin:0">Opens apify.com. You need an Apify account; the free plan includes $5 of usage a month with no card.</p>
+        <ul class="rail-list">
+          <li><span>Search</span><span>Keyword · advertiser · page ID</span></li>
+          <li><span>Countries</span><span>Any the Ad Library covers</span></li>
+          <li><span>Output</span><span>JSON + CSV, one row per ad</span></li>
+          <li><span>Typical run</span><span>1–3 min · 30–300 ads</span></li>
+          <li><span>Login needed</span><span>None</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="article">
+  <div class="article-body">
+    <p class="lede" style="font-size:19px;margin-top:8px">The Meta Ad Library already shows every ad a brand is running in a country. What it does not give you is a table: you get a scrolling wall of cards, sorted by whatever Meta decided, with no run dates you can sort on and no read of what each creative is doing.</p>
+    <p>The Meta Ad Library Analyzer is an Apify actor that turns that wall into rows. Point it at a keyword, an advertiser name or a page ID, pick a country, and it returns one row per unique ad — advertiser, run dates, full copy, headline, CTA, landing URL, creative URLs — with the hook type, angle and funnel stage tagged for every ad by plain rules, not an LLM.</p>
+    <blockquote><p>The ads an advertiser keeps paying for are the closest thing to a public answer about what works.</p></blockquote>
+
+    <h2>What comes back</h2>
+    <div class="table-wrap"><table><thead><tr><th>Group</th><th>Fields</th></tr></thead><tbody><tr><td>Identity</td><td>ad archive id, ad id, page id, page name, page categories, page likes, search target</td></tr>
+<tr><td>Run history</td><td>start date, end date, is active, days running, collation count (how many near-identical ads were grouped)</td></tr>
+<tr><td>The ad</td><td>full copy, headline, description, CTA text and type, first line, media type, display format, card count, language</td></tr>
+<tr><td>Where it points</td><td>landing URL with Facebook's redirect unwrapped, snapshot permalink, library URL</td></tr>
+<tr><td>Creative</td><td>image URL, video URL where Meta exposes one, publisher platforms</td></tr>
+<tr><td>Creative analysis</td><td>primary hook, every matching hook tag, angle, funnel stage</td></tr>
+<tr><td>Copy stats</td><td>length, word count, emoji count, and whether it has a question, a price, a discount or a CTA</td></tr>
+<tr><td>Provenance</td><td>extraction source (JSON or recovered from rendered cards), scraped at</td></tr></tbody></table></div>
+    <p class="small">Rows are deduplicated by Meta's ad archive ID across every search in a run, so the same ad found twice is billed and stored once.</p>
+
+    <h2>The nineteen hook tags</h2>
+    <div class="table-wrap"><table><thead><tr><th>What the copy does</th><th>Tag</th></tr></thead><tbody><tr><td>Offer</td><td>discount · free_offer · urgency · scarcity · guarantee</td></tr>
+<tr><td>Proof</td><td>social_proof · testimonial · authority · statistic · before_after</td></tr>
+<tr><td>Attention</td><td>question · problem_agitation · how_to · curiosity · comparison · emoji_led · direct_address</td></tr>
+<tr><td>Brand</td><td>announcement · founder_story</td></tr></tbody></table></div>
+    <p class="small">Each primary hook collapses into one of seven angles — offer, risk reversal, social proof, engagement, pain point, education, brand — and each angle into a funnel stage: awareness, consideration or conversion. The rules run in English and Korean.</p>
+
+    <h2>The input, in brief</h2>
+    <div class="table-wrap"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td>search_queries · search_mode</td><td>Keywords matched against ad text, advertiser name and link URL, in any order or as an exact phrase</td></tr>
+<tr><td>advertiser_pages · page_ids</td><td>An advertiser search by page name or numeric ID; IDs are more precise for common brands</td></tr>
+<tr><td>country · active_status</td><td>One ISO country or ALL; ACTIVE for what competitors run today, ALL to include what they stopped</td></tr>
+<tr><td>date_from · date_to</td><td>Bounds on when the ad started running — the “what did they keep paying for” window</td></tr>
+<tr><td>media_type · ad_type · publisher_platforms · content_languages</td><td>Filter to video or image, special categories, one placement, or the language of the copy</td></tr>
+<tr><td>max_ads_per_target</td><td>Stop a search after this many unique ads, 1–5,000; 100 by default</td></tr>
+<tr><td>classify_creatives</td><td>Turn the hook, angle and funnel tags on or off (on by default)</td></tr>
+<tr><td>proxy_configuration</td><td>Use the Apify Proxy RESIDENTIAL group — this is the setting that decides whether a run returns ads at all</td></tr>
+<tr><td>concurrency · max_request_retries</td><td>Parallel searches (1–5) and retries per failed search</td></tr></tbody></table></div>
+    <p class="small">At least one of search_queries, advertiser_pages or page_ids is required. A bad input fails the run immediately with a message that names the exact field.</p>
+
+    <h2>What it costs</h2>
+    <div class="table-wrap"><table><thead><tr><th>Apify plan</th><th>Per 1,000 results</th></tr></thead><tbody><tr><td>Free</td><td>$2.00</td></tr>
+<tr><td>Bronze</td><td>$1.80</td></tr>
+<tr><td>Silver</td><td>$1.60</td></tr>
+<tr><td>Gold</td><td>$1.40</td></tr></tbody></table></div>
+    <p class="small">Plus a $0.00005 charge per GB of memory when the actor starts. The free plan includes $5 of usage every month with no card, which covers roughly 2,000 results and the proxy and compute around them; a first competitor audit of three brands is usually a few hundred results.</p>
+
+    <h2>What it will not do</h2>
+    <ul><li>Read anything private. It reads the public Ad Library only — no ad accounts, no audiences, no cookies, no login.</li>
+<li>Return spend or impressions for ordinary commercial ads. Meta publishes those for its transparency scope only, mainly EU political and issue ads.</li>
+<li>Guarantee a count. The Ad Library caps and samples what it serves; the actor cannot return ads the Library does not show, and 100–300 a search is typical.</li>
+<li>Survive every Meta change untouched. A major front-end change can reduce fields for a period; the dual extraction (JSON first, rendered cards second) exists to make that a degradation, not a dead run.</li>
+<li>Hand you the final page. Landing URLs can be cloaked or geo-redirected by the advertiser — the field is what the ad points to, not what a visitor in your country sees.</li></ul>
+
+    <h2>Why it is a scraper and not another dashboard</h2>
+    <p>A dashboard gives you one view of one brand for a monthly fee. This gives you the rows, in your own sheet or warehouse, so the same search can be re-run next month and diffed by ad ID: what is new, what was paused, what has been running for 200 days. That diff is the report a client actually pays for — and it is why the actor is priced per result rather than per seat.</p>
+
+    <h2>Questions</h2>
+    <div class="faq">
+<details><summary>What does the Meta Ad Library Analyzer return?</summary><div class="a"><p>One row per unique ad, deduplicated by Meta's ad ID: advertiser and page ID, first and last seen dates, days running, full ad copy, headline, description, call to action, unwrapped landing URL, creative image and video URLs, media type, publisher platforms and language — plus a rule-based hook type, angle and funnel stage for each ad.</p></div></details>
+<details><summary>How much does it cost?</summary><div class="a"><p>$2.00 per 1,000 results on Apify's free plan, $1.80 on Bronze, $1.60 on Silver and $1.40 on Gold, plus a $0.00005 actor-start charge per GB of memory. Apify's free plan includes $5 of usage every month with no card, which covers roughly 2,000 results and the proxy and compute that come with them — enough to judge the data before paying.</p></div></details>
+<details><summary>Do I need a Facebook account or a Meta API key?</summary><div class="a"><p>No. The actor reads only the public Ad Library and never logs in. Some categories — political and issue ads, and EU transparency detail — are shown in full only to logged-in users, so those searches return less.</p></div></details>
+<details><summary>Why did a run return no ads?</summary><div class="a"><p>Usually the proxy. Meta serves the Ad Library page to a datacentre address but answers the ad request with an empty payload, so a datacentre run can report zero ads for a search that has hundreds; use the Apify Proxy RESIDENTIAL group, which is the default. The other causes are a query that is too narrow, the wrong country, or ACTIVE status on an advertiser with no current campaigns. Every run writes a SUMMARY that names the search that came back empty and repeats the proxy hint.</p></div></details>
+<details><summary>Is it affiliated with Meta?</summary><div class="a"><p>No. It is an independent tool that reads the public Ad Library, does not log in and does not post. Hook and funnel tags are deterministic rules over the ad copy, not an AI model, so the same ad always gets the same tags and the cost is zero on top of the results.</p></div></details>
+<details><summary>Is it a replacement for the kits?</summary><div class="a"><p>No — it is the data half. The kits are the method: what to write, what to test, what to brief. The actor tells you what competitors are running and which creatives they have kept paying for; the Meta Ads Creative Testing Kit decides what you do with that answer.</p></div></details>
+</div>
+
+    <div class="cta-box">
+      <p class="kicker">Tool · Apify actor · from $1.40 / 1,000 results</p>
+      <h2>Meta Ad Library Analyzer — Facebook &amp; Instagram Ads</h2>
+      <p>Every ad a competitor is running, pulled from the public Meta Ad Library as structured JSON or CSV — with the hook and the funnel stage tagged for each ad.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn--accent" href="https://apify.com/illuminating_variscite/meta-ad-library-analyzer" rel="noopener">Try it on Apify · $5 free ↗</a>
+        <a class="btn btn--ghost" href="../products/meta-ads-creative-testing-kit.html" style="color:#f5f2ea;border-color:#3a3733">The kit that uses the data</a>
+        <a class="btn btn--ghost" href="../products/ecommerce-growth-bundle.html" style="color:#f5f2ea;border-color:#3a3733">The $79 bundle</a>
+      </div>
+    </div>
+
+    <div class="note">
+      <h3 style="margin-bottom:10px">Where the data goes next</h3>
+      <p class="small" style="margin-bottom:10px">The actor answers <em>what competitors run and what they keep running</em>. The <a href="../products/meta-ads-creative-testing-kit.html">Meta Ads Creative Testing Kit</a> answers what to do about it: 24 angles, 60 hooks, a four-week calendar and the kill number for each card.</p>
+      <p class="small" style="margin-bottom:0">All three document kits — the page, the ads, the creators — are <a href="../products/ecommerce-growth-bundle.html">$79 together instead of $147</a>.</p>
+    </div>
+    <p class="tiny" style="margin:26px 0 60px">Independent tool by Madae Studio; not affiliated with or endorsed by Meta. It reads only what the public Ad Library shows, does not log in and does not post. Prices are Apify's, in USD, and the actor page always shows the current price.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Redbrick Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Redbrick Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The kits</h4>
+        <ul>
+          <li><a href="../products/12-block-product-page-kit.html">Product page kit</a></li>
+          <li><a href="../products/meta-ads-creative-testing-kit.html">Meta ads kit</a></li>
+          <li><a href="../products/micro-influencer-campaign-playbook.html">Influencer playbook</a></li>
+          <li><a href="../products/small-team-ai-ops-system.html">AI ops system</a></li>
+          <li><a href="../products/ecommerce-growth-bundle.html">Bundle (kits 01–03) · $79</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="../tools/meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Redbrick Studio · sold on Gumroad and Apify as Madae</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
