@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Store &amp; Product Analyzer — competitor catalogue, prices and marketing stack</title>
+<meta name="description" content="An Apify actor that turns any public Shopify store into rows: every product's price, discount, stock and best-selling rank, plus the theme and 64 marketing apps detected. $1.00 / 1,000 products, $5 free.">
+<link rel="canonical" href="https://hmadae.github.io/tools/shopify-store-analyzer.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Redbrick Studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Redbrick Studio">
+<meta property="og:title" content="Shopify Store &amp; Product Analyzer — competitor catalogue, prices and marketing stack">
+<meta property="og:description" content="An Apify actor that turns any public Shopify store into rows: every product's price, discount, stock and best-selling rank, plus the theme and 64 marketing apps detected. $1.00 / 1,000 products, $5 free.">
+<meta property="og:url" content="https://hmadae.github.io/tools/shopify-store-analyzer.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-shopify-store-analyzer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shopify Store &amp; Product Analyzer — competitor catalogue, prices and marketing stack">
+<meta name="twitter:description" content="An Apify actor that turns any public Shopify store into rows: every product's price, discount, stock and best-selling rank, plus the theme and 64 marketing apps detected. $1.00 / 1,000 products, $5 free.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-shopify-store-analyzer.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Shopify Store & Product Analyzer — Catalogue, Prices & Marketing Stack","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Any public Shopify store as a table: every product with its price, discount, stock, options and best-selling rank — plus the theme, currency and the 64 marketing apps the store runs.","url":"https://apify.com/illuminating_variscite/shopify-store-analyzer","image":"https://hmadae.github.io/assets/img/apify-shopify-store-analyzer-icon.png","author":{"@type":"Organization","name":"Madae Studio","url":"https://apify.com/illuminating_variscite"},"offers":{"@type":"AggregateOffer","lowPrice":"0.70","highPrice":"1.00","priceCurrency":"USD","offerCount":4,"url":"https://apify.com/illuminating_variscite/shopify-store-analyzer"},"featureList":["Public Shopify catalogue as JSON or CSV, one row per product","Prices, compare-at prices, discounts and stock per variant","Best-selling order, theme and 64-app marketing stack detection"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/index.html#tools"},{"@type":"ListItem","position":3,"name":"Shopify Store & Product Analyzer"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the Shopify Store & Product Analyzer return?","acceptedAnswer":{"@type":"Answer","text":"One row per product, deduplicated by Shopify's product ID. Each row carries the store's identity (shop name, shop ID, myshopify domain, base currency, country, theme name) and the product's detail: title, handle, vendor, product type, tags, image URLs, product URL, lowest and highest variant price, compare-at price, deepest discount percent, variant count, how many variants are in stock, the size and colour options, primary SKU, best-selling rank, creation, update and publish dates, and the time of the scrape."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"$1.00 per 1,000 results on Apify's free plan, $0.90 on Bronze, $0.80 on Silver and $0.70 on Gold, plus a $0.00005 actor-start charge per GB of memory. The developer absorbs platform usage costs, so the result charge is the whole bill. Apify's free plan includes $5 of usage every month with no card — roughly 5,000 products, more than most competitor audits need."}},{"@type":"Question","name":"Which stores work?","acceptedAnswer":{"@type":"Answer","text":"Any public storefront that serves Shopify's standard product feed, including Shopify Plus. A store with a fully headless custom front end, or with the product feed closed, returns no rows — the run's SUMMARY names the store and the reason, and a password-protected store is reported as password-protected rather than retried."}},{"@type":"Question","name":"Is the best-selling rank real sales data?","acceptedAnswer":{"@type":"Answer","text":"No. It is the order of the store's own “all products, sort by best selling” collection, which Shopify computes from recent sales but the merchant controls. Treat it as the merchant's own ranking, not audited sales — it is still the closest public answer to what a store actually sells."}},{"@type":"Question","name":"Can it see every app and pixel a store runs?","acceptedAnswer":{"@type":"Answer","text":"Only the ones that load on the home page and the first product page, which is where most apps inject their script: 64 detectors across advertising, analytics, email and SMS, reviews, subscriptions, support, search, loyalty, payments, consent and retention. Pixels fired from a server-side container, apps that load only in the cart or checkout, and Conversions API calls are not visible. Every hit records the page and the exact snippet that proved it, so an empty stack means “nothing matched”, not “no marketing”."}},{"@type":"Question","name":"Do I need a Shopify account, API key or proxy?","acceptedAnswer":{"@type":"Answer","text":"None of the three. It reads only public storefront endpoints and never logs in, and a normal public feed is readable without a proxy. If a store answers a datacentre address with a bot challenge, re-run that store with the Apify Proxy RESIDENTIAL group."}},{"@type":"Question","name":"Is it affiliated with Shopify?","acceptedAnswer":{"@type":"Answer","text":"No. It is an independent tool by Madae Studio that reads public storefront data and is not affiliated with, endorsed by or supported by Shopify, or by any brand it analyses."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Redbrick&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#kits">The kits</a>
+      <a href="../products/ecommerce-growth-bundle.html">Bundle $79</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../free-ecommerce-growth-checklist.html">Free checklist</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="../index.html#tools">Tools</a><span>/</span>Shopify Store &amp; Product Analyzer</div>
+
+<section class="product-hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="kicker kicker--accent">Tool · Apify actor · Madae Studio</p>
+        <h1>You can scroll a competitor's store, or you can read its catalogue as a table.</h1>
+        <p class="lede">A public Apify actor by Madae Studio: point it at a store and get one row per product, in the store's own best-selling order, with the theme, currency and marketing stack attached — from $0.70 per 1,000 results.</p>
+        <div class="specs"><div><div class="k">Platform</div><div class="v">Apify · public actor</div></div><div><div class="k">Pricing</div><div class="v">$1.00 / 1,000 products on the free plan, from $0.70 on paid plans</div></div><div><div class="k">To try it</div><div class="v">$5 of free usage each month, no card</div></div></div>
+      </div>
+      <aside class="buy-rail">
+        <img class="cover tool-icon" src="/assets/img/apify-shopify-store-analyzer-icon.png" alt="Shopify Store &amp; Product Analyzer icon" width="1024" height="1024">
+        <div class="rail-price"><span class="now">$0.70</span><span class="was" style="text-decoration:none">/ 1,000 results</span></div>
+        <p class="rail-note">From $0.70 on paid plans · $1.00 on the free plan · $5 free usage every month</p>
+        <div class="btn-row" style="margin-bottom:14px">
+          <a class="btn btn--accent" href="https://apify.com/illuminating_variscite/shopify-store-analyzer" rel="noopener" style="flex:1;text-align:center">Try it on Apify ↗</a>
+        </div>
+        <p class="tiny" style="margin:0">Opens apify.com. You need an Apify account; the free plan includes $5 of usage a month with no card.</p>
+        <ul class="rail-list">
+          <li><span>Input</span><span>Any public Shopify store</span></li>
+          <li><span>Reads</span><span>Product feed + storefront HTML</span></li>
+          <li><span>Output</span><span>JSON + CSV, one row per product</span></li>
+          <li><span>Typical run</span><span>5–15 s · 50 products</span></li>
+          <li><span>Login needed</span><span>None</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+
+<div class="article">
+  <div class="article-body">
+    <p class="lede" style="font-size:19px;margin-top:8px">A Shopify storefront already publishes its catalogue: product titles, prices, the struck-through compare-at price, stock, options, images. It is written for a shopper, spread over a grid of cards, sorted by whatever the merchant chose — and after a dozen products you stop counting and start guessing.</p>
+    <p>The Shopify Store &amp; Product Analyzer is an Apify actor that turns that storefront into rows. Give it a domain and it reads the store's own product feed: one row per product, in the store's best-selling order, with the price range, the discount the merchant shows, how many variants are actually in stock, the size and colour options, the images — plus the shop's name, shop ID, currency, country, theme and the marketing apps and pixels the storefront loads.</p>
+    <blockquote><p>A storefront is a catalogue with a shop window in front of it. The catalogue was already public; the actor is the part that reads it.</p></blockquote>
+
+    <h2>What comes back</h2>
+    <div class="table-wrap"><table><thead><tr><th>Group</th><th>Fields</th></tr></thead><tbody><tr><td>Store identity</td><td>shop name, Shopify shop ID, myshopify domain, base currency, country, theme name and description</td></tr>
+<tr><td>The product</td><td>product ID, handle, title, vendor, product type, tags and tag count, product URL, image URLs and count</td></tr>
+<tr><td>Price architecture</td><td>lowest and highest variant price, compare-at price, deepest discount percent, currency</td></tr>
+<tr><td>Stock</td><td>variant count, variants in stock, in stock / sold out flags</td></tr>
+<tr><td>Options</td><td>size and colour runs as name → values, primary SKU</td></tr>
+<tr><td>Best-selling rank</td><td>position in the store's all-products best-selling order, and which endpoint produced the row</td></tr>
+<tr><td>Marketing stack</td><td>every detected app and pixel for the store, repeated on each row so a CSV can be grouped by store</td></tr>
+<tr><td>Provenance</td><td>created, updated and published dates per product, and the time of the scrape</td></tr></tbody></table></div>
+    <p class="small">Rows are deduplicated by Shopify's product ID, so a run can be diffed against last month's by the same key. A 1,000-product catalogue is about six requests.</p>
+
+    <h2>The 64 apps it can name</h2>
+    <div class="table-wrap"><table><thead><tr><th>Category</th><th>Apps detected on the storefront</th></tr></thead><tbody><tr><td>Advertising</td><td>Meta Pixel · TikTok Pixel · Google Ads · Pinterest Tag · Snapchat Pixel · Reddit Pixel · X Pixel · Criteo · Microsoft Advertising · LinkedIn Insight</td></tr>
+<tr><td>Analytics</td><td>GA4 · Universal Analytics · GTM · Hotjar · Microsoft Clarity · Segment · Mixpanel · Matomo · PostHog · Amplitude</td></tr>
+<tr><td>Email &amp; SMS</td><td>Klaviyo · Mailchimp · Omnisend · Attentive · Postscript · SMSBump · Recart · Justuno · Privy · OptiMonk</td></tr>
+<tr><td>Reviews</td><td>Yotpo · Judge.me · Stamped.io · Loox · Okendo · Reviews.io · Trustpilot · Bazaarvoice · PowerReviews</td></tr>
+<tr><td>Subscriptions</td><td>Recharge · Skio · Stay.ai · Bold · Loop</td></tr>
+<tr><td>Support</td><td>Gorgias · Zendesk · Intercom · Tidio · LiveChat</td></tr>
+<tr><td>Search</td><td>Algolia · Searchanise · Klevu · Doofinder</td></tr>
+<tr><td>Loyalty</td><td>Smile.io · LoyaltyLion</td></tr>
+<tr><td>Payments</td><td>Klarna · Affirm · Afterpay / Clearpay</td></tr>
+<tr><td>Consent · retention</td><td>OneTrust · Cookiebot · Termly · Tapcart · Route · Rebuy</td></tr></tbody></table></div>
+    <p class="small">Detection reads the home page and the first product page. Every hit is stored in the run's SUMMARY with the page and the exact snippet that proved it — so “this brand runs Klaviyo and Loox” is a claim you can show, not a guess.</p>
+
+    <h2>A verified run, not a demo</h2>
+    <div class="table-wrap"><table><thead><tr><th>Store</th><th>Products</th><th>Currency / country</th><th>Theme</th><th>Price range</th><th>On sale</th><th>Apps detected</th></tr></thead><tbody><tr><td>allbirds.com</td><td>15 · best-selling order</td><td>USD / US</td><td>DNAM Theme</td><td>$16 – $30</td><td>1 (42.3%)</td><td>6</td></tr>
+<tr><td>colourpop.com</td><td>15 · best-selling order</td><td>USD / US</td><td>Colourpop/Main</td><td>$7 – $70</td><td>0</td><td>15</td></tr></tbody></table></div>
+    <p class="small">Thirty products from two live stores in 24 seconds, read through the standard public feed on a default Apify run. ColourPop's rows carry Klaviyo, Loox, Okendo, Yotpo, Gorgias, Klevu, Klarna, Recart, Attentive and OneTrust; the same number of rows you would collect by hand in an afternoon.</p>
+
+    <h2>The input, in brief</h2>
+    <div class="table-wrap"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td>store_urls</td><td>The stores to analyse — brand.com, a full collection URL or brand.myshopify.com all resolve to the bare host</td></tr>
+<tr><td>max_products_per_store</td><td>Products per store, 1–5,000; 50 by default, taken in catalogue order</td></tr>
+<tr><td>include_bestsellers</td><td>Use the store's best-selling order (on by default); off = recently updated first</td></tr>
+<tr><td>detect_tech_stack</td><td>Read the home and first product page for pixels and apps; one extra request per store</td></tr>
+<tr><td>only_in_stock</td><td>Drop products where every variant is sold out</td></tr>
+<tr><td>include_variants · include_description</td><td>Add a variants array (SKU, option, price, availability) and the plain-text description</td></tr>
+<tr><td>proxy_configuration</td><td>Apify Proxy is on by default; switch the group to RESIDENTIAL if a store answers with a bot challenge</td></tr>
+<tr><td>concurrency · max_request_retries · request_delay_ms</td><td>Stores in parallel (1–8), retries per failed request, and the pause between requests to one store</td></tr></tbody></table></div>
+    <p class="small">At least one store is required. A domain that cannot be parsed — an IP address, a local host, a sentence — fails the run with a message naming the exact entry.</p>
+
+    <h2>What it costs</h2>
+    <div class="table-wrap"><table><thead><tr><th>Apify plan</th><th>Per 1,000 products</th></tr></thead><tbody><tr><td>Free</td><td>$1.00</td></tr>
+<tr><td>Bronze</td><td>$0.90</td></tr>
+<tr><td>Silver</td><td>$0.80</td></tr>
+<tr><td>Gold</td><td>$0.70</td></tr></tbody></table></div>
+    <p class="small">Plus a $0.00005 charge per GB of memory when the actor starts. Platform usage costs are absorbed by the developer, so the result charge is the whole bill. The free plan includes $5 of usage every month with no card — roughly 5,000 products, which covers a three-brand competitor audit several times over.</p>
+
+    <h2>What it will not do</h2>
+    <ul><li>Read anything private. It reads the public product feed and storefront HTML only — no orders, no customer data, no admin access, no login.</li>
+<li>See a headless or closed storefront. A store that hides /products.json or runs a fully custom front end returns nothing; the SUMMARY names it and says why.</li>
+<li>See cart- and checkout-only apps, or server-side pixels. Stack detection covers what loads on the home and product pages.</li>
+<li>Prove a discount is real. The compare-at price is what the merchant chooses to show; a permanent “was” price is a marketing decision, not a verified original price.</li>
+<li>Call best-selling rank audited sales. It is the merchant's own collection order, computed by Shopify but controlled by the store.</li></ul>
+
+    <h2>Why rows beat a browser tab</h2>
+    <p>A store's catalogue is a moving number: entry prices, discount depth, which sizes are sold out, how fast a launch climbed the best-seller list. Read by hand it is a snapshot; read as rows on the same product ID every week it becomes a diff — what got cheaper, what went on sale, what is quietly running out — and a diff is what a price audit, an assortment benchmark or a martech pitch is actually made of.</p>
+
+    <h2>Questions</h2>
+    <div class="faq">
+<details><summary>What does the Shopify Store &amp; Product Analyzer return?</summary><div class="a"><p>One row per product, deduplicated by Shopify's product ID. Each row carries the store's identity (shop name, shop ID, myshopify domain, base currency, country, theme name) and the product's detail: title, handle, vendor, product type, tags, image URLs, product URL, lowest and highest variant price, compare-at price, deepest discount percent, variant count, how many variants are in stock, the size and colour options, primary SKU, best-selling rank, creation, update and publish dates, and the time of the scrape.</p></div></details>
+<details><summary>How much does it cost?</summary><div class="a"><p>$1.00 per 1,000 results on Apify's free plan, $0.90 on Bronze, $0.80 on Silver and $0.70 on Gold, plus a $0.00005 actor-start charge per GB of memory. The developer absorbs platform usage costs, so the result charge is the whole bill. Apify's free plan includes $5 of usage every month with no card — roughly 5,000 products, more than most competitor audits need.</p></div></details>
+<details><summary>Which stores work?</summary><div class="a"><p>Any public storefront that serves Shopify's standard product feed, including Shopify Plus. A store with a fully headless custom front end, or with the product feed closed, returns no rows — the run's SUMMARY names the store and the reason, and a password-protected store is reported as password-protected rather than retried.</p></div></details>
+<details><summary>Is the best-selling rank real sales data?</summary><div class="a"><p>No. It is the order of the store's own “all products, sort by best selling” collection, which Shopify computes from recent sales but the merchant controls. Treat it as the merchant's own ranking, not audited sales — it is still the closest public answer to what a store actually sells.</p></div></details>
+<details><summary>Can it see every app and pixel a store runs?</summary><div class="a"><p>Only the ones that load on the home page and the first product page, which is where most apps inject their script: 64 detectors across advertising, analytics, email and SMS, reviews, subscriptions, support, search, loyalty, payments, consent and retention. Pixels fired from a server-side container, apps that load only in the cart or checkout, and Conversions API calls are not visible. Every hit records the page and the exact snippet that proved it, so an empty stack means “nothing matched”, not “no marketing”.</p></div></details>
+<details><summary>Do I need a Shopify account, API key or proxy?</summary><div class="a"><p>None of the three. It reads only public storefront endpoints and never logs in, and a normal public feed is readable without a proxy. If a store answers a datacentre address with a bot challenge, re-run that store with the Apify Proxy RESIDENTIAL group.</p></div></details>
+<details><summary>Is it affiliated with Shopify?</summary><div class="a"><p>No. It is an independent tool by Madae Studio that reads public storefront data and is not affiliated with, endorsed by or supported by Shopify, or by any brand it analyses.</p></div></details>
+</div>
+
+
+    <div class="cta-box">
+      <p class="kicker">Tool · Apify actor · from $0.70 / 1,000 results</p>
+      <h2>Shopify Store &amp; Product Analyzer — Catalogue, Prices &amp; Marketing Stack</h2>
+      <p>Any public Shopify store as a table: every product with its price, discount, stock, options and best-selling rank — plus the theme, currency and the 64 marketing apps the store runs.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn--accent" href="https://apify.com/illuminating_variscite/shopify-store-analyzer" rel="noopener">Try it on Apify · $5 free ↗</a>
+        <a class="btn btn--ghost" href="../products/12-block-product-page-kit.html" style="color:#f5f2ea;border-color:#3a3733">The kit that fixes the page</a>
+        <a class="btn btn--ghost" href="../products/ecommerce-growth-bundle.html" style="color:#f5f2ea;border-color:#3a3733">The $79 bundle</a>
+      </div>
+    </div>
+
+
+    <div class="note">
+      <h3 style="margin-bottom:10px">Where the data goes next</h3>
+      <p class="small" style="margin-bottom:10px">The actor tells you <em>what a competitor sells, at what price, and what they run the store on</em>. The <a href="../guides/shopify-product-page-audit-checklist.html">Shopify product page audit</a> turns one of those stores into a page you can fix, and the <a href="../products/12-block-product-page-kit.html">12-Block Product Page Kit</a> is the rewrite: twelve blocks, a 36-criterion score, forty prompts.</p>
+      <p class="small" style="margin-bottom:0">All three document kits — the page, the ads, the creators — are <a href="../products/ecommerce-growth-bundle.html">$79 together instead of $147</a>.</p>
+    </div>
+    <p class="tiny" style="margin:26px 0 60px">Independent tool by Madae Studio; not affiliated with, endorsed by or supported by Shopify, or by any brand it analyses. It reads only public storefront data, does not log in and does not add to cart. Prices are Apify's, in USD, and the actor page always shows the current price.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Redbrick Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Redbrick Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The kits</h4>
+        <ul>
+          <li><a href="../products/12-block-product-page-kit.html">Product page kit</a></li>
+          <li><a href="../products/meta-ads-creative-testing-kit.html">Meta ads kit</a></li>
+          <li><a href="../products/micro-influencer-campaign-playbook.html">Influencer playbook</a></li>
+          <li><a href="../products/small-team-ai-ops-system.html">AI ops system</a></li>
+          <li><a href="../products/ecommerce-growth-bundle.html">Bundle (kits 01–03) · $79</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="../tools/meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Redbrick Studio · sold on Gumroad and Apify as Madae</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
