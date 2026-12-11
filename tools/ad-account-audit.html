@@ -298,6 +298,10 @@ table.audit-table tr.rowscale td:first-child{box-shadow:inset 3px 0 0 #2c6b45}
     if (!isFinite(p)) return '—';
     return (p * 100).toFixed(dec === undefined ? 2 : dec) + '%';
   }
+  function todayISO(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
   function num(s){
     if (s === null || s === undefined) return NaN;
     var t = String(s).trim().replace(/[$,\s]/g, '').replace(/%$/, '');
@@ -577,7 +581,7 @@ table.audit-table tr.rowscale td:first-child{box-shadow:inset 3px 0 0 #2c6b45}
     var c = state.ctx, md = [];
     md.push('# Ad account audit');
     md.push('');
-    md.push('_' + new Date().toISOString().slice(0, 10) + ' · break-even cost per order ' + money(c.beCPA) + ' (order value ' + money(c.aov) + ' × ' + Math.round(c.margin * 100) + '% margin) · break-even ROAS ' + (1 / c.margin).toFixed(2) + '×._');
+    md.push('_' + todayISO() + ' · break-even cost per order ' + money(c.beCPA) + ' (order value ' + money(c.aov) + ' × ' + Math.round(c.margin * 100) + '% margin) · break-even ROAS ' + (1 / c.margin).toFixed(2) + '×._');
     md.push('');
     md.push('Spend ' + money(c.totalSpend) + ' · blended ROAS ' + (isFinite(c.blendedRoas) ? c.blendedRoas.toFixed(2) + '×' : '—') + '.');
     md.push('');

@@ -345,6 +345,10 @@
     return (p * 100).toFixed(dec) + '%';
   }
   function months(days){ return days / DAYS; }
+  function todayISO(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
   function timeText(days){
     if (!isFinite(days)) return 'out of reach';
     if (days < 1.5) return 'a day';
@@ -454,7 +458,7 @@
         compact(row.n) + ' ' + row.unitLabel + ' per variant, ' + usd(row.costVariant) +
         ' per variant, ' + usd(row.total) + ' for ' + v.variants + ' — ' +
         (row.fits ? 'inside the lane, about ' + timeText(row.days) + ' of it.'
-                  : (row.days <= 95 ? 'just past the lane — about ' + timeText(row.days) + ' of it, one test a month.'
+                  : (row.days <= 95 ? 'just past the lane: about ' + timeText(row.days) + ' of it, so one test a month.'
                                     : timeText(row.days) + ' of the lane. Too big to run as a test.')) + '</p>';
     }
     var verdict = '<p><b>Your lane is ' + usd(r.laneBudget) + ' a month (' + usd(r.daily) + ' a day).</b> ' +
@@ -509,7 +513,7 @@
     var v = last.v, r = last.r;
     var lines = [];
     lines.push('Ad test plan — Redbrick Studio calculator');
-    lines.push('Generated ' + new Date().toISOString().slice(0, 10));
+    lines.push('Generated ' + todayISO());
     lines.push('');
     lines.push('Inputs');
     lines.push('monthly_spend_usd,' + v.spend);
