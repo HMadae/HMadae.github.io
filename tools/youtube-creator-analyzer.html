@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Creator Analyzer — channel stats, view floor and views per day</title>
+<meta name="description" content="An Apify actor that turns a YouTube channel or a search term into rows: views, views per day, age and length per video, plus the median, view floor, upload cadence and activity. $1.50 / 1,000, $5 free.">
+<link rel="canonical" href="https://hmadae.github.io/tools/youtube-creator-analyzer.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="YouTube Creator Analyzer — channel stats, view floor and views per day">
+<meta property="og:description" content="An Apify actor that turns a YouTube channel or a search term into rows: views, views per day, age and length per video, plus the median, view floor, upload cadence and activity. $1.50 / 1,000, $5 free.">
+<meta property="og:url" content="https://hmadae.github.io/tools/youtube-creator-analyzer.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-youtube-creator-analyzer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YouTube Creator Analyzer — channel stats, view floor and views per day">
+<meta name="twitter:description" content="An Apify actor that turns a YouTube channel or a search term into rows: views, views per day, age and length per video, plus the median, view floor, upload cadence and activity. $1.50 / 1,000, $5 free.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-youtube-creator-analyzer.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"YouTube Creator Analyzer — Channel Stats, View Floor & Views per Day","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"A YouTube channel as a table: its last thirty videos with views, views per day, age and length, plus the numbers a sponsorship decision actually needs — median views, the view floor, upload cadence and whether the channel is still alive.","url":"https://apify.com/illuminating_variscite/youtube-creator-analyzer","image":"https://hmadae.github.io/assets/img/apify-youtube-creator-analyzer-icon.png","author":{"@type":"Organization","name":"Madae Studio","url":"https://apify.com/illuminating_variscite"},"offers":{"@type":"AggregateOffer","lowPrice":"1.05","highPrice":"1.50","priceCurrency":"USD","offerCount":4,"url":"https://apify.com/illuminating_variscite/youtube-creator-analyzer"},"featureList":["An @handle, a channel URL, a UC… ID or a search term as the input","One row per video, one per channel and one analysis row per target","Median and p25/p90 views, view floor, upload cadence, concentration and activity"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/index.html#tools"},{"@type":"ListItem","position":3,"name":"YouTube Creator Analyzer"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the YouTube Creator Analyzer return?","acceptedAnswer":{"@type":"Answer","text":"Four kinds of row in one dataset, told apart by record_type. One row per video: title, URL, views, views per day, relative and exact age, length, format (long-form or Shorts), thumbnail — and with include_video_details also the exact publication date, likes, comments, engagement rate and YouTube's paid-promotion label. One row per channel: channel ID, handle, name, subscribers, video count, lifetime views, join date, country and the links it lists. One analysis row per channel: median, mean, p25, p75 and p90 views, uploads in the last 30 and 90 days, median days between uploads, days since the last upload, activity, outlier videos, view concentration, Shorts vs long-form and views per subscriber. And one analysis row per search term: what the ranking videos are worth, how old they are, how many channels hold the page and what share the leading channel takes."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"$1.50 per 1,000 results on Apify's free plan, $1.35 on Bronze, $1.20 on Silver and $1.05 on Gold, plus a $0.00005 actor-start charge per GB of memory. A result is a row, so the verified run below — three channels and two search terms, 119 rows — bills at about $0.18. Apify's free plan includes $5 of usage every month with no card, which is roughly 3,300 results: about 25 such runs before a card is needed."}},{"@type":"Question","name":"Do I need a YouTube API key, OAuth or a Google account?","acceptedAnswer":{"@type":"Answer","text":"None of them. The actor calls the same public youtubei/v1 endpoints the YouTube web player calls, with the same WEB client context and no login, so there is no quota to manage and no key to leak. It also needs no proxy: the channel, Shorts and search pages answered without one in every test."}},{"@type":"Question","name":"Are the view counts exact?","acceptedAnswer":{"@type":"Answer","text":"Only under 100,000. YouTube rounds above that, and the actor keeps its exact wording in views_text so you can see what was rounded — 8.7M on the page is a range, not 8,700,000. Subscribers and lifetime views are YouTube's rounded figures exactly as a visitor sees them. Every median, p25/p90 and views per day in the analysis row is computed from the rows of the same run, so each number can be traced back to the videos it came from."}},{"@type":"Question","name":"What is the view floor, and why read a median instead of subscribers?","acceptedAnswer":{"@type":"Answer","text":"A subscriber count is a cumulative number that never goes down; a view count is what one video earns in the first days. The analysis row gives you the median recent views with p25 and p90 around it, which is the channel's floor and its normal range, and views per subscriber, which shows the gap between the two. In the verified run @TED uploads daily with 28.1M subscribers and still has a median video of 71,000 views — under 2% of its subscribers — and the actor says so in a plain-language note."}},{"@type":"Question","name":"Why did the likes and comments come back empty?","acceptedAnswer":{"@type":"Answer","text":"Because include_video_details was off, or because YouTube refused the watch-page reads. Likes, comments, exact dates and the paid-promotion label live on youtube.com/watch, which YouTube throttles per IP far harder than the channel and search pages: in testing an 8-video batch succeeded while a 20-video batch from the same address came back 403. The actor stops asking after three refusals in a row, keeps the rows complete without engagement, and names the reason in SUMMARY. Use it for batches of a few dozen, not hundreds."}},{"@type":"Question","name":"Can I use it to decide a sponsorship?","acceptedAnswer":{"@type":"Answer","text":"That is what it was built for: read activity and days_since_last_upload before you pay, read the median and p25 against the price you were quoted, and read top_video_share to see whether one viral video is carrying the channel. Pair it with a keyword run on the topic you want the post to reach — that is the page the video will land on, and its median age tells you how hard it is to enter. The paid-promotion label only fills in with include_video_details."}},{"@type":"Question","name":"Is it affiliated with YouTube or Google?","acceptedAnswer":{"@type":"Answer","text":"No. It is an independent tool by Madae Studio that reads only public YouTube pages, does not log in, does not comment, and is not affiliated with, endorsed by or supported by YouTube or Google. The endpoints are undocumented, so a YouTube front-end change can break a run; the parsers ignore unknown fields and surface a shape error instead of returning hollow rows."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#kits">The kits</a>
+      <a href="../products/ecommerce-growth-bundle.html">Bundle $79</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../free-ecommerce-growth-checklist.html">Free checklist</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="../index.html#tools">Tools</a><span>/</span>YouTube Creator Analyzer</div>
+
+<section class="product-hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="kicker kicker--accent">Tool · Apify actor · Madae Studio</p>
+        <h1>You can watch a creator's channel for an afternoon, or you can read thirty videos as one number.</h1>
+        <p class="lede">A public Apify actor by Madae Studio: give it an @handle, a channel URL or a search term and get every video it read as a row, with one analysis row per target — median and p25/p90 views, uploads in the last 30 and 90 days, the view floor, concentration, format mix and activity — from $1.05 per 1,000 results.</p>
+        <div class="specs"><div><div class="k">Platform</div><div class="v">Apify · public actor</div></div><div><div class="k">Pricing</div><div class="v">$1.50 / 1,000 results on the free plan, from $1.05 on paid plans</div></div><div><div class="k">To try it</div><div class="v">$5 of free usage each month, no card</div></div></div>
+      </div>
+      <aside class="buy-rail">
+        <img class="cover tool-icon" src="/assets/img/apify-youtube-creator-analyzer-icon.png" alt="YouTube Creator Analyzer icon" width="1024" height="1024">
+        <div class="rail-price"><span class="now">$1.05</span><span class="was" style="text-decoration:none">/ 1,000 results</span></div>
+        <p class="rail-note">From $1.05 on paid plans · $1.50 on the free plan · $5 free usage every month</p>
+        <div class="btn-row" style="margin-bottom:14px">
+          <a class="btn btn--accent" href="https://apify.com/illuminating_variscite/youtube-creator-analyzer" rel="noopener" style="flex:1;text-align:center">Try it on Apify ↗</a>
+        </div>
+        <p class="tiny" style="margin:0">Opens apify.com. You need an Apify account; the free plan includes $5 of usage a month with no card.</p>
+        <ul class="rail-list">
+          <li><span>Input</span><span>@handle · channel URL · search term</span></li>
+          <li><span>Reads</span><span>The public pages youtube.com uses</span></li>
+          <li><span>Output</span><span>JSON + CSV, one row per video</span></li>
+          <li><span>Typical run</span><span>5–15 s · 3 channels</span></li>
+          <li><span>Login needed</span><span>None</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+
+<div class="article">
+  <div class="article-body">
+    <p class="lede" style="font-size:19px;margin-top:8px">A creator's channel page answers the wrong question. It shows a subscriber count, a video count and a scroll of thumbnails sorted by whatever YouTube thinks you want; it does not show the view floor, the upload cadence, or whether the last six months of videos did a tenth of what the one viral video did. So a sponsorship decision gets made on the two numbers that are printed — followers and the last video — and a channel that peaked in 2023 looks exactly like one that peaked last month.</p>
+    <p>The YouTube Creator Analyzer is an Apify actor that turns a channel into rows. Give it an @handle, a channel URL, a UC… ID or a keyword, and it returns one row per video it read — title, views, views per day, age, length, format — plus a channel row, and one analysis row per target: median, mean, p25, p75 and p90 views, uploads in the last 30 and 90 days, median days between uploads, days since the last upload, activity, outlier videos, view concentration, Shorts versus long-form and views per subscriber. The verified run — three channels and two search terms — came back as 119 rows in 11.4 seconds across 14 requests, with no login, no API key and no proxy.</p>
+    <blockquote><p>A subscriber count never goes down. A view count is what one video earned in its first week — and that is the number you are actually buying.</p></blockquote>
+
+    <h2>What comes back</h2>
+    <div class="table-wrap"><table><thead><tr><th>Row type</th><th>Fields</th></tr></thead><tbody><tr><td>Video · the video</td><td>title, URL, video ID, position, thumbnail URL, length in seconds and as text, format (long-form or Shorts)</td></tr>
+<tr><td>Video · performance</td><td>views, YouTube's exact wording (views_text), views per day, relative age as printed and age in days</td></tr>
+<tr><td>Video · with details</td><td>exact publication date, likes, comments, engagement rate and the paid-promotion label — one extra request per video</td></tr>
+<tr><td>Channel · who it is</td><td>channel ID, handle, name, avatar, subscribers, video count, lifetime views, join date, country, listed links</td></tr>
+<tr><td>Analysis · distribution</td><td>videos and Shorts analysed, median, mean, p25, p75 and p90 views, view floor, outlier count and share</td></tr>
+<tr><td>Analysis · behaviour</td><td>uploads in the last 30 and 90 days, median days between uploads, days since the last upload, activity (active / slowing / dormant)</td></tr>
+<tr><td>Analysis · concentration</td><td>top-video share, format mix, median engagement, views per subscriber, and plain-language notes</td></tr>
+<tr><td>Search · the page</td><td>results read, median views, views per day and age, distinct channels, launches in the last 30 days, top channel's share</td></tr>
+<tr><td>SUMMARY</td><td>the same per-target numbers, plus hints that explain a thin, empty or blocked run</td></tr></tbody></table></div>
+    <p class="small">All row types sit in one dataset and are told apart by record_type, so a CSV can be pivoted by channel without joining files. Every median and percentile is computed from the rows of the same run, which means each number can be traced back to the videos behind it.</p>
+
+    <h2>The channels measured on 2026-12-12</h2>
+    <div class="table-wrap"><table><thead><tr><th>Target</th><th>Size</th><th>Read</th><th>Median views</th><th>What the analysis row says</th></tr></thead><tbody><tr><td>@mkbhd</td><td>21.5M subscribers · 5.95B lifetime views</td><td>15 videos + 12 Shorts</td><td>8.7M (p25 6.1M / p90 13.0M)</td><td>Active, last upload 5 days ago, a video every 9.2 days, long-form 56% / Shorts 44%</td></tr>
+<tr><td>@MrBeast</td><td>530M subscribers</td><td>15 + 12 Shorts</td><td>136M (p25 117.5M / p90 213.6M)</td><td>Active, last upload 13 days ago, a video every 30.4 days, one video takes 16.3% of the views</td></tr>
+<tr><td>@TED</td><td>28.1M subscribers</td><td>15 + 12 Shorts</td><td>71K (p25 59K / p90 167K)</td><td>Uploads daily — 15 videos in 30 days — yet the median video draws under 2% of subscribers</td></tr>
+<tr><td>best wireless earbuds</td><td>search · US · en</td><td>15 results</td><td>174,633 · 1,402 views/day</td><td>13 channels hold the page, median video 152 days old, the leading channel takes 31.9%</td></tr>
+<tr><td>mechanical keyboard review</td><td>search · US · en</td><td>15 results</td><td>384,750 · 1,747 views/day</td><td>11 channels, median video 304 days old, the leading channel takes 46% of the page's views</td></tr></tbody></table></div>
+    <p class="small">A separate 8-video run with include_video_details returned the watch-page numbers on the newest @mkbhd video: 8,195,766 views, 101,798 likes, 6,300 comments, published 2026-12-06, an engagement rate of 1.32%. That flag is for batches of a few dozen — YouTube throttles watch-page reads per IP, and the actor stops asking after three refusals rather than reporting zeros.</p>
+
+    <h2>The input, in brief</h2>
+    <div class="table-wrap"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td>channels</td><td>One channel per entry: @MrBeast, a channel URL (/@name, /channel/UC…, /c/, /user/) or a UC… ID</td></tr>
+<tr><td>keywords</td><td>YouTube search terms; each returns its results in YouTube's own relevance order</td></tr>
+<tr><td>max_videos_per_channel · max_videos_per_keyword</td><td>Videos read per channel (30 per page, newest first) and results per search (20 per page)</td></tr>
+<tr><td>include_shorts · max_shorts_per_channel</td><td>Read the Shorts tab too, so the analysis can compare formats; up to 48 per channel</td></tr>
+<tr><td>include_video_details</td><td>One extra request per video for the exact date, likes, comments, engagement rate and paid-promotion label</td></tr>
+<tr><td>include_channel_details</td><td>One extra request per channel for lifetime views, join date and the links it lists</td></tr>
+<tr><td>region · language</td><td>The country whose YouTube you are reading and the language of titles; a search term changes with the country, a channel does not</td></tr>
+<tr><td>concurrency · request_delay_ms · max_request_retries</td><td>Targets at a time (1–5), pause between requests (250 ms) and retries on a failed request</td></tr>
+<tr><td>proxy_configuration</td><td>Not needed — the public endpoints answer from Apify's own address; set it only to force a country</td></tr></tbody></table></div>
+    <p class="small">At least one channel or keyword is required. A channel with no public videos — Shorts-only, members-only or a hidden Videos tab — is not an error: it returns zero videos and says so in SUMMARY.</p>
+
+    <h2>What it costs</h2>
+    <div class="table-wrap"><table><thead><tr><th>Apify plan</th><th>Per 1,000 results</th></tr></thead><tbody><tr><td>Free</td><td>$1.50</td></tr>
+<tr><td>Bronze</td><td>$1.35</td></tr>
+<tr><td>Silver</td><td>$1.20</td></tr>
+<tr><td>Gold</td><td>$1.05</td></tr></tbody></table></div>
+    <p class="small">A result is a row, so the verified three-channel, two-search run — 119 rows — bills at about $0.18, plus the $0.00005 actor-start charge per GB. The $5 of monthly usage on Apify's free plan (no card) covers roughly 3,300 results, or about twenty-five runs of that size. A channel is two to three requests and a search term one per 20 results, with no proxy traffic, so the per-result price is nearly the whole bill.</p>
+
+    <h2>What it will not do</h2>
+    <ul><li>Give you exact views above 100,000. YouTube rounds them; views_text keeps the printed wording so you can see what was rounded.</li>
+<li>Date a Short. YouTube prints no date on the Shorts tab, so Shorts rows leave age_days and views_per_day empty. Views are there.</li>
+<li>Promise an exact age without details. Channel and search pages print relative text (“3 weeks ago”), which is converted to days and rounded; the watch page replaces it when include_video_details is on.</li>
+<li>Read likes and comments at scale. Watch-page reads are throttled per IP — an 8-video batch succeeded, a 20-video batch from the same address came back 403 — so the actor stops after three refusals and names it in SUMMARY.</li>
+<li>Return another country's search page. A keyword returns what YouTube serves in the region you ask for; the same channel is identical everywhere.</li>
+<li>See private numbers. Subscribers and lifetime views are YouTube's rounded public figures, and nothing behind a login — analytics, revenue, audience — is reachable.</li>
+<li>Survive a YouTube front-end change untouched. The endpoints are undocumented; the parsers ignore unknown fields and surface a shape error rather than returning hollow rows.</li></ul>
+
+    <h2>Why rows beat a channel page</h2>
+    <p>A channel page is a snapshot of the two numbers a creator wants you to see. Rows on the same channel read monthly are a diff: the view floor moving up or down, the upload cadence slipping, Shorts quietly becoming most of the output, one video carrying a quarter of the reach. That is what a creator audit, a rate negotiation or a “who should we send this to” list is made of — and it is the reason the actor is priced per result rather than per seat. Point the same run at five channels every month and the change between runs answers the question the channel page cannot.</p>
+
+    <h2>Questions</h2>
+    <div class="faq">
+<details><summary>What does the YouTube Creator Analyzer return?</summary><div class="a"><p>Four kinds of row in one dataset, told apart by record_type. One row per video: title, URL, views, views per day, relative and exact age, length, format (long-form or Shorts), thumbnail — and with include_video_details also the exact publication date, likes, comments, engagement rate and YouTube's paid-promotion label. One row per channel: channel ID, handle, name, subscribers, video count, lifetime views, join date, country and the links it lists. One analysis row per channel: median, mean, p25, p75 and p90 views, uploads in the last 30 and 90 days, median days between uploads, days since the last upload, activity, outlier videos, view concentration, Shorts vs long-form and views per subscriber. And one analysis row per search term: what the ranking videos are worth, how old they are, how many channels hold the page and what share the leading channel takes.</p></div></details>
+<details><summary>How much does it cost?</summary><div class="a"><p>$1.50 per 1,000 results on Apify's free plan, $1.35 on Bronze, $1.20 on Silver and $1.05 on Gold, plus a $0.00005 actor-start charge per GB of memory. A result is a row, so the verified run below — three channels and two search terms, 119 rows — bills at about $0.18. Apify's free plan includes $5 of usage every month with no card, which is roughly 3,300 results: about 25 such runs before a card is needed.</p></div></details>
+<details><summary>Do I need a YouTube API key, OAuth or a Google account?</summary><div class="a"><p>None of them. The actor calls the same public youtubei/v1 endpoints the YouTube web player calls, with the same WEB client context and no login, so there is no quota to manage and no key to leak. It also needs no proxy: the channel, Shorts and search pages answered without one in every test.</p></div></details>
+<details><summary>Are the view counts exact?</summary><div class="a"><p>Only under 100,000. YouTube rounds above that, and the actor keeps its exact wording in views_text so you can see what was rounded — 8.7M on the page is a range, not 8,700,000. Subscribers and lifetime views are YouTube's rounded figures exactly as a visitor sees them. Every median, p25/p90 and views per day in the analysis row is computed from the rows of the same run, so each number can be traced back to the videos it came from.</p></div></details>
+<details><summary>What is the view floor, and why read a median instead of subscribers?</summary><div class="a"><p>A subscriber count is a cumulative number that never goes down; a view count is what one video earns in the first days. The analysis row gives you the median recent views with p25 and p90 around it, which is the channel's floor and its normal range, and views per subscriber, which shows the gap between the two. In the verified run @TED uploads daily with 28.1M subscribers and still has a median video of 71,000 views — under 2% of its subscribers — and the actor says so in a plain-language note.</p></div></details>
+<details><summary>Why did the likes and comments come back empty?</summary><div class="a"><p>Because include_video_details was off, or because YouTube refused the watch-page reads. Likes, comments, exact dates and the paid-promotion label live on youtube.com/watch, which YouTube throttles per IP far harder than the channel and search pages: in testing an 8-video batch succeeded while a 20-video batch from the same address came back 403. The actor stops asking after three refusals in a row, keeps the rows complete without engagement, and names the reason in SUMMARY. Use it for batches of a few dozen, not hundreds.</p></div></details>
+<details><summary>Can I use it to decide a sponsorship?</summary><div class="a"><p>That is what it was built for: read activity and days_since_last_upload before you pay, read the median and p25 against the price you were quoted, and read top_video_share to see whether one viral video is carrying the channel. Pair it with a keyword run on the topic you want the post to reach — that is the page the video will land on, and its median age tells you how hard it is to enter. The paid-promotion label only fills in with include_video_details.</p></div></details>
+<details><summary>Is it affiliated with YouTube or Google?</summary><div class="a"><p>No. It is an independent tool by Madae Studio that reads only public YouTube pages, does not log in, does not comment, and is not affiliated with, endorsed by or supported by YouTube or Google. The endpoints are undocumented, so a YouTube front-end change can break a run; the parsers ignore unknown fields and surface a shape error instead of returning hollow rows.</p></div></details>
+</div>
+
+
+    <div class="cta-box">
+      <p class="kicker">Tool · Apify actor · from $1.05 / 1,000 results</p>
+      <h2>YouTube Creator Analyzer — Channel Stats, View Floor &amp; Views per Day</h2>
+      <p>A YouTube channel as a table: its last thirty videos with views, views per day, age and length, plus the numbers a sponsorship decision actually needs — median views, the view floor, upload cadence and whether the channel is still alive.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn--accent" href="https://apify.com/illuminating_variscite/youtube-creator-analyzer" rel="noopener">Try it on Apify · $5 free ↗</a>
+        <a class="btn btn--ghost" href="../products/micro-influencer-campaign-playbook.html" style="color:#f5f2ea;border-color:#3a3733">The kit that buys the posts</a>
+        <a class="btn btn--ghost" href="../products/ecommerce-growth-bundle.html" style="color:#f5f2ea;border-color:#3a3733">The $79 bundle</a>
+      </div>
+    </div>
+
+
+    <div class="note">
+      <h3 style="margin-bottom:10px">Where the data goes next</h3>
+      <p class="small" style="margin-bottom:10px">The actor answers <em>what a creator's videos actually earn</em>. The other half is the deal: the <a href="../products/micro-influencer-campaign-playbook.html">Micro-Influencer Campaign Playbook</a> is a 21-day workflow for 10k–100k creators — forty names, the audit, seven messages, five agreements and a written decision per creator — and the <a href="../guides/micro-influencer-seeding-vs-paid-posts.html">seeding-versus-paid guide</a> covers which one a channel like this deserves.</p>
+      <p class="small" style="margin-bottom:0">All three document kits — the page, the ads, the creators — are <a href="../products/ecommerce-growth-bundle.html">$79 together instead of $147</a>.</p>
+    </div>
+    <p class="tiny" style="margin:26px 0 60px">Independent tool by Madae Studio; not affiliated with, endorsed by or supported by YouTube or Google. It reads only public YouTube pages, does not log in and does not comment. Prices are Apify's, in USD, and the actor page always shows the current price.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The kits</h4>
+        <ul>
+          <li><a href="../products/12-block-product-page-kit.html">Product page kit</a></li>
+          <li><a href="../products/meta-ads-creative-testing-kit.html">Meta ads kit</a></li>
+          <li><a href="../products/micro-influencer-campaign-playbook.html">Influencer playbook</a></li>
+          <li><a href="../products/small-team-ai-ops-system.html">AI ops system</a></li>
+          <li><a href="../products/ecommerce-growth-bundle.html">Bundle (kits 01–03) · $79</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="../tools/meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="../tools/shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="../tools/google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="../tools/youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
