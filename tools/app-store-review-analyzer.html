@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Store &amp; Google Play Review Analyzer — ratings, review trends and complaint themes</title>
+<meta name="description" content="An Apify actor that turns any iOS or Android app's public reviews into rows and an analysis: rating mix, review velocity, sentiment trend, complaint themes, keywords and ASO search pages. $0.30 / 1,000 results, $5 free.">
+<link rel="canonical" href="https://hmadae.github.io/tools/app-store-review-analyzer.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="App Store &amp; Google Play Review Analyzer — ratings, review trends and complaint themes">
+<meta property="og:description" content="An Apify actor that turns any iOS or Android app's public reviews into rows and an analysis: rating mix, review velocity, sentiment trend, complaint themes, keywords and ASO search pages. $0.30 / 1,000 results, $5 free.">
+<meta property="og:url" content="https://hmadae.github.io/tools/app-store-review-analyzer.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-app-store-review-analyzer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="App Store &amp; Google Play Review Analyzer — ratings, review trends and complaint themes">
+<meta name="twitter:description" content="An Apify actor that turns any iOS or Android app's public reviews into rows and an analysis: rating mix, review velocity, sentiment trend, complaint themes, keywords and ASO search pages. $0.30 / 1,000 results, $5 free.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-app-store-review-analyzer.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"App Store & Google Play Review Analyzer — Ratings, Review Trends & Complaint Themes","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Any iOS or Android app's public reviews as rows, plus an analysis row per app: the rating mix, the share of one- and two-star reviews, review velocity, the sentiment trend, the complaint themes people actually write about and the words they use.","url":"https://apify.com/illuminating_variscite/app-store-review-analyzer","image":"https://hmadae.github.io/assets/img/apify-app-store-review-analyzer-icon.png","author":{"@type":"Organization","name":"Madae Studio","url":"https://apify.com/illuminating_variscite"},"offers":{"@type":"AggregateOffer","lowPrice":"0.21","highPrice":"0.30","priceCurrency":"USD","offerCount":4,"url":"https://apify.com/illuminating_variscite/app-store-review-analyzer"},"featureList":["App Store IDs, Play package names and full store URLs mixed in one run","One row per review, one per app and one analysis row per app, plus a comparison row","Rating mix, review velocity, sentiment trend, version breakdown and complaint themes","ASO keyword pages: the apps that rank for a term in each store"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/index.html#tools"},{"@type":"ListItem","position":3,"name":"App Store & Google Play Review Analyzer"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the App Store & Google Play Review Analyzer return?","acceptedAnswer":{"@type":"Answer","text":"Rows in one dataset, told apart by record_type. One row per app: name, developer, category, price, installs, the store rating average and count, the 5-to-1 star histogram, the current-version rating, version, release and update dates and screenshots. One row per review: stars, title, text, author, version, review date, helpful votes, the developer's reply and its date, a sentiment bucket and the themes it matched. One analysis row per app: rating mix, the share of 1–2 star reviews, reviews in the last 7, 30 and 90 days, the sentiment trend against everything older, a table of reviews per version, complaint and praise themes with quotes, complaint keywords, the developer reply rate, flags and a written verdict. With two apps or more, one comparison row puts them side by side; with search terms, one keyword row per term and one row per ranked app."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"$0.30 per 1,000 results on Apify's free plan, $0.27 on Bronze, $0.24 on Silver and $0.21 on Gold, plus a $0.00005 actor-start charge per GB of memory. A result is a row: the verified run below — three apps at 100 reviews each plus one search term in each store — came back as 328 rows and bills at about $0.10. Apify's free plan includes $5 of usage every month with no card, which is roughly 16,600 results or fifty runs of that size."}},{"@type":"Question","name":"Does it need an API key, a login or a proxy?","acceptedAnswer":{"@type":"Answer","text":"None of the three. It reads the same public App Store and Google Play endpoints a store page uses, which is why it is cheap to run and needs no browser. A proxy can be set if you want a particular exit country, but the stores answer Apify's own addresses without one."}},{"@type":"Question","name":"How many reviews can I get per app?","acceptedAnswer":{"@type":"Answer","text":"Up to 500 per app per run, and both stores can be mixed in one run. 100 is enough for the themes and the trend; use 300–500 when you want a deeper cut. The App Store serves 50 reviews a page and does not page through the full history; Google Play serves the same list its web page shows."}},{"@type":"Question","name":"Is the sentiment analysis AI-generated?","acceptedAnswer":{"@type":"Answer","text":"No. Sentiment is the store's own star rating — 1–2 stars negative, 3 mixed, 4–5 positive — and the themes are keyword rules over the review text, with English and Korean cues built in. The same input returns the same numbers, which is what makes a weekly rerun comparable, and unthemed_negative_share reports how much of the negative sample no rule caught instead of hiding it."}},{"@type":"Question","name":"Why does the analysis row disagree with the store rating?","acceptedAnswer":{"@type":"Answer","text":"Because one is a lifetime average and the other is a sample of recent reviews. Instagram's iOS app shows 4.69 from 29.8 million ratings; in its newest 100 reviews the average was 2.74, with 47% at one star. Both numbers are true, and the second is the one that tells you what people are writing this week. Every analysis row keeps reviews_sampled and the lifetime figures beside each other so the gap is visible."}},{"@type":"Question","name":"Can I use it for ASO keyword research?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add search_terms and each term returns the apps that rank for it in each store — rank, id, name, developer, rating, price, category — plus a summary of how strong that search page is: the median rating of the ranked apps, the share below 4.0 and the share that are free."}},{"@type":"Question","name":"Which countries and stores are supported?","acceptedAnswer":{"@type":"Answer","text":"Any App Store or Google Play storefront, through the country field (us, kr, gb, jp, de and so on), and both stores in the same run. Ratings, review sets and search results are per storefront, so pass the market you care about — the same app can have a different rating base and a different complaint mix in each one."}},{"@type":"Question","name":"Is it affiliated with Apple or Google?","acceptedAnswer":{"@type":"Answer","text":"No. It is an independent tool by Madae Studio that reads only public store data, does not log in, and is not affiliated with, endorsed by or supported by Apple, Google or any app it analyses. It reads no private analytics: downloads, revenue and user-level data are not public and are not returned."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#kits">The kits</a>
+      <a href="../products/ecommerce-growth-bundle.html">Bundle $79</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../free-ecommerce-growth-checklist.html">Free checklist</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="../index.html#tools">Tools</a><span>/</span>App Store &amp; Google Play Review Analyzer</div>
+
+<section class="product-hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="kicker kicker--accent">Tool · Apify actor · Madae Studio</p>
+        <h1>A store rating is one number for thirty million reviews. You can read them, or you can see what they add up to.</h1>
+        <p class="lede">A public Apify actor by Madae Studio: mix App Store IDs, Play package names and store URLs in one run and get every review as a row, one analysis row per app and a comparison row across them — rating mix, velocity, trend, version breakdown, complaint themes, developer reply rate and ASO keyword pages — from $0.21 per 1,000 results.</p>
+        <div class="specs"><div><div class="k">Platform</div><div class="v">Apify · public actor</div></div><div><div class="k">Pricing</div><div class="v">$0.30 / 1,000 results on the free plan, from $0.21 on paid plans</div></div><div><div class="k">To try it</div><div class="v">$5 of free usage each month, no card</div></div></div>
+      </div>
+      <aside class="buy-rail">
+        <img class="cover tool-icon" src="/assets/img/apify-app-store-review-analyzer-icon.png" alt="App Store &amp; Google Play Review Analyzer icon" width="1024" height="1024">
+        <div class="rail-price"><span class="now">$0.21</span><span class="was" style="text-decoration:none">/ 1,000 results</span></div>
+        <p class="rail-note">From $0.21 on paid plans · $0.30 on the free plan · $5 free usage every month</p>
+        <div class="btn-row" style="margin-bottom:14px">
+          <a class="btn btn--accent" href="https://apify.com/illuminating_variscite/app-store-review-analyzer" rel="noopener" style="flex:1;text-align:center">Try it on Apify ↗</a>
+        </div>
+        <p class="tiny" style="margin:0">Opens apify.com. You need an Apify account; the free plan includes $5 of usage a month with no card.</p>
+        <ul class="rail-list">
+          <li><span>Input</span><span>App Store ID · Play package · store URL</span></li>
+          <li><span>Reads</span><span>The public App Store and Play endpoints</span></li>
+          <li><span>Output</span><span>JSON + CSV, one row per review, app and analysis</span></li>
+          <li><span>Typical run</span><span>6 s · 3 apps · 300 reviews</span></li>
+          <li><span>Login needed</span><span>None</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+
+<div class="article">
+  <div class="article-body">
+    <p class="lede" style="font-size:19px;margin-top:8px">An app store answers the wrong question. It prints one lifetime rating — 4.69 from 29.8 million ratings — and then a feed of reviews sorted by whatever the store thinks is helpful. It does not say what the newest hundred reviews average, whether that number is falling, which release broke something, or what people are actually writing about. So a competitor review, a due-diligence call or an ASO decision gets made on the headline number, and an app with 4.7 stars and a 2.7-star month looks exactly like one that is genuinely loved.</p>
+    <p>The App Store &amp; Google Play Review Analyzer is an Apify actor that turns both stores into rows. Give it App Store IDs, Play package names or full store URLs — mixed in one run — and it returns one row per review, one row per app, one analysis row per app and a comparison row across them: the rating mix, the 1–2 star share, reviews in the last 7, 30 and 90 days, the sentiment trend, a table of reviews per version, complaint and praise themes with quotes, the complaint words customers use, the developer reply rate, flags and a written verdict. Add search terms and it returns ASO keyword pages as well. The verified run — Instagram and Duolingo on iOS, Duolingo on Android, 100 reviews each, plus one search term in each store — came back as 328 rows in 6.0 seconds, with no login, no API key and no proxy.</p>
+    <blockquote><p>The lifetime rating is what an app earned. The newest hundred reviews are what it is earning now — and only one of those numbers moves.</p></blockquote>
+
+    <h2>What comes back</h2>
+    <div class="table-wrap"><table><thead><tr><th>Row type</th><th>Fields</th></tr></thead><tbody><tr><td>app · one per app</td><td>name, developer, category, price, installs (Play), rating average and count, the 5-to-1 star histogram, current-version rating (iOS), version, release and update dates, description, screenshot URLs</td></tr>
+<tr><td>review · one per review</td><td>stars, title, text, author, app version, review date, helpful votes, developer reply and reply date (Play), sentiment bucket, the themes it matched</td></tr>
+<tr><td>app_analysis · one per app</td><td>rating mix, 1–2 star share, reviews in the last 7 / 30 / 90 days and per week, trend with the cut it used, reviews per version with each version's average, complaint themes with quotes, complaint keywords, praise themes, developer response rate and median reply time</td></tr>
+<tr><td>app_analysis · the reading</td><td>flags worth seeing first — a high one-star share, a falling trend, an app with no recent reviews, a developer who answers nobody — and one paragraph of verdict</td></tr>
+<tr><td>comparison · one per run</td><td>every app side by side: store rating, sample average, negative share, review flow, trend, top complaint and reply rate, with the cleanest and the noisiest reputation picked out</td></tr>
+<tr><td>keyword · one per term</td><td>apps that rank for the term, median rating, share below 4.0, share free, the top result and a one-line insight</td></tr>
+<tr><td>keyword_app · one per result</td><td>rank, app id, name, developer, rating, price and category for each app on that search page</td></tr>
+<tr><td>SUMMARY</td><td>the same per-target numbers in markdown, plus hints that explain a thin, empty or blocked run</td></tr></tbody></table></div>
+    <p class="small">All row types sit in one dataset and are told apart by record_type, so a CSV can be pivoted by app without joining files. Nothing in the analysis is generated: ratings and dates are read as the stores publish them, sentiment is the star rating bucketed, and themes are keyword rules — the same input always returns the same numbers, which is what makes a weekly rerun a diff.</p>
+
+    <h2>The apps measured on 2026-12-12</h2>
+    <div class="table-wrap"><table><thead><tr><th>Target</th><th>Store rating</th><th>Read</th><th>Sample average</th><th>What the analysis row says</th></tr></thead><tbody><tr><td>Instagram · iOS</td><td>4.69 (29.8M ratings)</td><td>100 reviews</td><td>2.74 · 54% 1–2★</td><td>Login &amp; account is the top complaint with 20 mentions; the negative words are account (23) and ban (12). The sample sits far below the lifetime rating.</td></tr>
+<tr><td>Duolingo · iOS</td><td>4.72 (5.68M ratings)</td><td>100 reviews</td><td>4.19 · 17% 1–2★</td><td>Pricing &amp; subscription leads the complaints (4); 12% one-star; the trend is stable around 4.2.</td></tr>
+<tr><td>Duolingo · Android</td><td>4.75 (52.7M ratings)</td><td>100 reviews</td><td>4.36 · 11% 1–2★</td><td>Declining — the newest half averages 4.16 against 4.56 for the older half — and Google Play shows the developer replies to 0% of reviews.</td></tr>
+<tr><td>“language learning” · both stores</td><td>9 iOS + 10 Android apps</td><td>19 keyword rows</td><td>median 4.74 / 4.64</td><td>No ranked app below 4.0 and every one free: a hard search page to enter, with Duolingo first in both stores.</td></tr></tbody></table></div>
+    <p class="small">The run is a single input: three apps, 100 reviews each, one search term, country US, concurrency 2. It returned 300 review rows, 3 app rows, 3 analysis rows, 1 comparison row, 2 keyword rows and 19 keyword_app rows — 328 in total, billed at about $0.10. Store ratings, review bases and keyword pages differ per storefront, so the same apps read in KR return a different sample.</p>
+
+    <h2>The input, in brief</h2>
+    <div class="table-wrap"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td>apps</td><td>One app per entry: an App Store URL, a Play URL, an App Store id (324684580) or a Play package (com.spotify.music). Both stores can be mixed.</td></tr>
+<tr><td>search_terms</td><td>ASO terms; each returns the ranked apps in each store plus a summary of that search page</td></tr>
+<tr><td>country · language</td><td>The storefront to read (us, kr, gb, jp, de…) and the Play interface language. Ratings, reviews and search results are per storefront.</td></tr>
+<tr><td>max_reviews_per_app</td><td>1–500 per app per run; the App Store serves 50 a page, Google Play up to a few hundred a call</td></tr>
+<tr><td>review_sort</td><td>most_recent for trend and velocity, most_helpful for the complaints other users actually see</td></tr>
+<tr><td>include_app_details · include_reviews</td><td>Push the app row and the review rows; turn reviews off for a rating-only report</td></tr>
+<tr><td>analyze_themes · max_quotes</td><td>Theme tagging, complaint keywords and up to N example quotes per theme</td></tr>
+<tr><td>max_apps_per_search</td><td>Ranked results kept per term and store (10 by default)</td></tr>
+<tr><td>concurrency · proxy_configuration</td><td>Apps collected in parallel; a proxy is optional and normally not needed</td></tr></tbody></table></div>
+    <p class="small">At least one app or search term is required. A hidden or thin app is not an error: it returns the rows it has, and the analysis row says the sample is small rather than reporting a trend it cannot support.</p>
+
+    <h2>What it costs</h2>
+    <div class="table-wrap"><table><thead><tr><th>Apify plan</th><th>Per 1,000 results</th></tr></thead><tbody><tr><td>Free</td><td>$0.30</td></tr>
+<tr><td>Bronze</td><td>$0.27</td></tr>
+<tr><td>Silver</td><td>$0.24</td></tr>
+<tr><td>Gold</td><td>$0.21</td></tr></tbody></table></div>
+    <p class="small">A result is a row, so the verified 328-row run — three apps at 100 reviews, one search term, both stores — bills at about $0.10, plus the $0.00005 actor-start charge per GB. One app at 100 reviews is 100 review rows plus one app and one analysis row: about $0.03. The $5 of monthly usage on Apify's free plan (no card) covers roughly 16,600 results, or fifty runs of the size above, and neither store charges the actor for a proxy it does not use.</p>
+
+    <h2>What it will not do</h2>
+    <ul><li>See private numbers. Downloads, revenue, retention and user-level data are not public; the actor reads store pages only.</li>
+<li>Page through an app's whole review history. The App Store feed serves the most recent or most helpful reviews of a storefront — 50 a page — and Google Play serves the same list its web page shows.</li>
+<li>Name the live version on Google Play. Play no longer publishes the current version string on the product page, so app.version can be null on Android while review rows still carry the version each reviewer used.</li>
+<li>Catch every complaint. Themes are keyword rules over the text, with English and Korean cues; an unusual phrasing is missed, and unthemed_negative_share tells you how much was missed instead of pretending it was zero.</li>
+<li>Read a review the store hides from anonymous visitors, or one behind a login.</li>
+<li>Mix storefronts in one analysis. Ratings, review bases and search results are per country, so pass the market you care about and compare runs rather than countries inside one run.</li>
+<li>Substitute for reading a few reviews. The themes point at what to read; the quotes and the review rows are there so you can.</li></ul>
+
+    <h2>Why a sample beats a headline rating</h2>
+    <p>A store rating is a cumulative number: it goes up slowly, down slowly, and it cannot tell you what happened after the last release. A sample of the newest hundred reviews is the opposite — it is small, it is current, and it is the only thing that moves week to week. Run the actor on the same three competitors every Monday and the diff is the report: whose sample average fell, whose one-star share doubled, which version is being reviewed badly, whether the complaints are about a price change or a bug, and how fast each developer answers. That is what a competitor review, a partnership check or an ASO decision is actually made of — and it is why the actor is priced per row rather than per seat, and why every number in the analysis row can be traced back to the reviews behind it.</p>
+
+    <h2>Questions</h2>
+    <div class="faq">
+<details><summary>What does the App Store &amp; Google Play Review Analyzer return?</summary><div class="a"><p>Rows in one dataset, told apart by record_type. One row per app: name, developer, category, price, installs, the store rating average and count, the 5-to-1 star histogram, the current-version rating, version, release and update dates and screenshots. One row per review: stars, title, text, author, version, review date, helpful votes, the developer's reply and its date, a sentiment bucket and the themes it matched. One analysis row per app: rating mix, the share of 1–2 star reviews, reviews in the last 7, 30 and 90 days, the sentiment trend against everything older, a table of reviews per version, complaint and praise themes with quotes, complaint keywords, the developer reply rate, flags and a written verdict. With two apps or more, one comparison row puts them side by side; with search terms, one keyword row per term and one row per ranked app.</p></div></details>
+<details><summary>How much does it cost?</summary><div class="a"><p>$0.30 per 1,000 results on Apify's free plan, $0.27 on Bronze, $0.24 on Silver and $0.21 on Gold, plus a $0.00005 actor-start charge per GB of memory. A result is a row: the verified run below — three apps at 100 reviews each plus one search term in each store — came back as 328 rows and bills at about $0.10. Apify's free plan includes $5 of usage every month with no card, which is roughly 16,600 results or fifty runs of that size.</p></div></details>
+<details><summary>Does it need an API key, a login or a proxy?</summary><div class="a"><p>None of the three. It reads the same public App Store and Google Play endpoints a store page uses, which is why it is cheap to run and needs no browser. A proxy can be set if you want a particular exit country, but the stores answer Apify's own addresses without one.</p></div></details>
+<details><summary>How many reviews can I get per app?</summary><div class="a"><p>Up to 500 per app per run, and both stores can be mixed in one run. 100 is enough for the themes and the trend; use 300–500 when you want a deeper cut. The App Store serves 50 reviews a page and does not page through the full history; Google Play serves the same list its web page shows.</p></div></details>
+<details><summary>Is the sentiment analysis AI-generated?</summary><div class="a"><p>No. Sentiment is the store's own star rating — 1–2 stars negative, 3 mixed, 4–5 positive — and the themes are keyword rules over the review text, with English and Korean cues built in. The same input returns the same numbers, which is what makes a weekly rerun comparable, and unthemed_negative_share reports how much of the negative sample no rule caught instead of hiding it.</p></div></details>
+<details><summary>Why does the analysis row disagree with the store rating?</summary><div class="a"><p>Because one is a lifetime average and the other is a sample of recent reviews. Instagram's iOS app shows 4.69 from 29.8 million ratings; in its newest 100 reviews the average was 2.74, with 47% at one star. Both numbers are true, and the second is the one that tells you what people are writing this week. Every analysis row keeps reviews_sampled and the lifetime figures beside each other so the gap is visible.</p></div></details>
+<details><summary>Can I use it for ASO keyword research?</summary><div class="a"><p>Yes. Add search_terms and each term returns the apps that rank for it in each store — rank, id, name, developer, rating, price, category — plus a summary of how strong that search page is: the median rating of the ranked apps, the share below 4.0 and the share that are free.</p></div></details>
+<details><summary>Which countries and stores are supported?</summary><div class="a"><p>Any App Store or Google Play storefront, through the country field (us, kr, gb, jp, de and so on), and both stores in the same run. Ratings, review sets and search results are per storefront, so pass the market you care about — the same app can have a different rating base and a different complaint mix in each one.</p></div></details>
+<details><summary>Is it affiliated with Apple or Google?</summary><div class="a"><p>No. It is an independent tool by Madae Studio that reads only public store data, does not log in, and is not affiliated with, endorsed by or supported by Apple, Google or any app it analyses. It reads no private analytics: downloads, revenue and user-level data are not public and are not returned.</p></div></details>
+</div>
+
+
+    <div class="cta-box">
+      <p class="kicker">Tool · Apify actor · from $0.21 / 1,000 results</p>
+      <h2>App Store &amp; Google Play Review Analyzer — Ratings, Review Trends &amp; Complaint Themes</h2>
+      <p>Any iOS or Android app's public reviews as rows, plus an analysis row per app: the rating mix, the share of one- and two-star reviews, review velocity, the sentiment trend, the complaint themes people actually write about and the words they use.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn--accent" href="https://apify.com/illuminating_variscite/app-store-review-analyzer" rel="noopener">Try it on Apify · $5 free ↗</a>
+        <a class="btn btn--ghost" href="../products/12-block-product-page-kit.html" style="color:#f5f2ea;border-color:#3a3733">The kit that fixes what the reviews name</a>
+        <a class="btn btn--ghost" href="../products/ecommerce-growth-bundle.html" style="color:#f5f2ea;border-color:#3a3733">The $79 bundle</a>
+      </div>
+    </div>
+
+
+    <div class="note">
+      <h3 style="margin-bottom:10px">Where the data goes next</h3>
+      <p class="small" style="margin-bottom:10px">The actor answers <em>what people complain about, in their words, and whether it is getting worse</em>. Fixing the thing they name is the other half: the <a href="../products/12-block-product-page-kit.html">12-Block Product Page Kit</a> is a twelve-block rewrite with a 36-criterion score — pricing, proof, objections and the checkout step included — and the <a href="../guides/shopify-product-page-audit-checklist.html">product page audit</a> is the free version of that checklist.</p>
+      <p class="small" style="margin-bottom:0">All three document kits — the page, the ads, the creators — are <a href="../products/ecommerce-growth-bundle.html">$79 together instead of $147</a>.</p>
+    </div>
+    <p class="tiny" style="margin:26px 0 60px">Independent tool by Madae Studio; not affiliated with, endorsed by or supported by Apple, Google or any app it analyses. It reads only public App Store and Google Play pages, does not log in and reads no private analytics. Prices are Apify's, in USD, and the actor page always shows the current price.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The kits</h4>
+        <ul>
+          <li><a href="../products/12-block-product-page-kit.html">Product page kit</a></li>
+          <li><a href="../products/meta-ads-creative-testing-kit.html">Meta ads kit</a></li>
+          <li><a href="../products/micro-influencer-campaign-playbook.html">Influencer playbook</a></li>
+          <li><a href="../products/small-team-ai-ops-system.html">AI ops system</a></li>
+          <li><a href="../products/ecommerce-growth-bundle.html">Bundle (kits 01–03) · $79</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="../tools/meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="../tools/shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="../tools/google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="../tools/youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
