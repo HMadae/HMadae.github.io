@@ -64,11 +64,11 @@
     <p class="small" style="margin-bottom:10px"><strong style="color:#16161a">The token stays in your shell.</strong> <code class="inline">export APIFY_TOKEN=…</code> — the cURL line reads it from there, the Python line takes it as an argument. Nothing on this page sends it anywhere, and no run reads your ad account or your store.</p>
     <p class="small" style="margin-bottom:0"><strong style="color:#16161a">Python.</strong> <code class="inline">pip install apify-client</code>. The cURL form needs nothing but curl and an Apify token.</p>
   </div>
-<div class="table-wrap"><table><thead><tr><th>Actor</th><th>You send</th><th>You get</th><th>One run</th><th>Usage cost</th></tr></thead><tbody><tr><td>01 · Meta Ad Library Analyzer</td><td>keyword · advertiser · page ID + country</td><td>one row per ad</td><td>36 s · $0.048</td><td>$0.048</td></tr>
-<tr><td>02 · Shopify Store &amp; Product Analyzer</td><td>store domains</td><td>one row per product</td><td>23.6 s · $0.0004</td><td>$0.0004</td></tr>
-<tr><td>03 · Google Ads Transparency Analyzer</td><td>domain · brand · advertiser ID + country</td><td>one row per creative + one per advertiser</td><td>10.8 s · $0.0001</td><td>$0.0001</td></tr>
-<tr><td>04 · YouTube Creator Analyzer</td><td>@handle · channel URL · search term</td><td>one row per video, plus channel and keyword rows</td><td>11.4 s · $0.0001</td><td>$0.0001</td></tr>
-<tr><td>05 · App Store &amp; Google Play Review Analyzer</td><td>app ID · Play package · search term</td><td>app, review and analysis rows</td><td>6.0 s · $0.002</td><td>$0.002</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Actor</th><th>You send</th><th>You get</th><th>One run</th><th>Usage cost</th></tr></thead><tbody><tr><td>01 · Meta Ad Library Analyzer</td><td>keyword · advertiser · page ID + country</td><td>one row per ad</td><td>5 ads · 36 s</td><td>$0.048</td></tr>
+<tr><td>02 · Shopify Store &amp; Product Analyzer</td><td>store domains</td><td>one row per product</td><td>30 products · 23.6 s</td><td>$0.0004</td></tr>
+<tr><td>03 · Google Ads Transparency Analyzer</td><td>domain · brand · advertiser ID + country</td><td>one row per creative + one per advertiser</td><td>123 rows (120 creatives + 3 advertiser summaries) · 10.8 s</td><td>$0.0001</td></tr>
+<tr><td>04 · YouTube Creator Analyzer</td><td>@handle · channel URL · search term</td><td>one row per video, plus channel and keyword rows</td><td>119 rows (111 videos) · 11.4 s</td><td>$0.0001</td></tr>
+<tr><td>05 · App Store &amp; Google Play Review Analyzer</td><td>app ID · Play package · search term</td><td>app, review and analysis rows</td><td>328 rows · 6.0 s</td><td>$0.002</td></tr></tbody></table></div>
   <p class="small" style="max-width:80ch;margin-top:14px">Two numbers per run, because they are two different things: <strong style="color:var(--ink)">usage cost</strong> is what Apify billed the developer account for compute and proxy, and the <strong style="color:var(--ink)">result charge</strong> is what those rows cost a buyer at the published price per 1,000. Each actor's own page carries the current price. One more habit: append <code class="inline">| jq '.[0]'</code> to the cURL line and read one row before you read a thousand.</p>
 </div>
 
@@ -111,7 +111,7 @@
 client = ApifyClient(&quot;APIFY_TOKEN&quot;)          # pip install apify-client
 rows = client.dataset(client.actor(&quot;illuminating_variscite/meta-ad-library-analyzer&quot;).call(
     run_input={ &quot;search_queries&quot;: [&quot;protein powder&quot;], &quot;country&quot;: &quot;US&quot;, &quot;active_status&quot;: &quot;ACTIVE&quot;, &quot;max_ads_per_target&quot;: 5 })[&quot;defaultDatasetId&quot;]).list_items().items</code></pre>
-  <p class="code-note">Runs the same input as the JSON above and leaves the items in rows. The call returns when the run finishes, so a 5-ad run is a few seconds.</p>
+  <p class="code-note">Runs the same input as the JSON above and leaves the items in rows. The call returns when the run finishes; the runs on this page took 6 to 36 seconds.</p>
 </div>
         <h3>cURL, three lines</h3>
         <div class="code">
@@ -185,7 +185,7 @@ rows = client.dataset(client.actor(&quot;illuminating_variscite/meta-ad-library-
 client = ApifyClient(&quot;APIFY_TOKEN&quot;)          # pip install apify-client
 rows = client.dataset(client.actor(&quot;illuminating_variscite/shopify-store-analyzer&quot;).call(
     run_input={ &quot;store_urls&quot;: [&quot;allbirds.com&quot;, &quot;colourpop.com&quot;], &quot;max_products_per_store&quot;: 15, &quot;include_bestsellers&quot;: true, &quot;detect_tech_stack&quot;: true })[&quot;defaultDatasetId&quot;]).list_items().items</code></pre>
-  <p class="code-note">Runs the same input as the JSON above and leaves the items in rows. The call returns when the run finishes, so a 5-ad run is a few seconds.</p>
+  <p class="code-note">Runs the same input as the JSON above and leaves the items in rows. The call returns when the run finishes; the runs on this page took 6 to 36 seconds.</p>
 </div>
         <h3>cURL, three lines</h3>
         <div class="code">
@@ -259,7 +259,7 @@ rows = client.dataset(client.actor(&quot;illuminating_variscite/shopify-store-an
 client = ApifyClient(&quot;APIFY_TOKEN&quot;)          # pip install apify-client
 rows = client.dataset(client.actor(&quot;illuminating_variscite/google-ads-transparency-analyzer&quot;).call(
     run_input={ &quot;targets&quot;: [&quot;allbirds.com&quot;, &quot;colourpop.com&quot;, &quot;squarespace.com&quot;], &quot;country&quot;: &quot;US&quot;, &quot;max_ads_per_target&quot;: 40 })[&quot;defaultDatasetId&quot;]).list_items().items</code></pre>
-  <p class="code-note">Runs the same input as the JSON above and leaves the items in rows. The call returns when the run finishes, so a 5-ad run is a few seconds.</p>
+  <p class="code-note">Runs the same input as the JSON above and leaves the items in rows. The call returns when the run finishes; the runs on this page took 6 to 36 seconds.</p>
 </div>
         <h3>cURL, three lines</h3>
         <div class="code">
@@ -330,7 +330,7 @@ rows = client.dataset(client.actor(&quot;illuminating_variscite/google-ads-trans
 client = ApifyClient(&quot;APIFY_TOKEN&quot;)          # pip install apify-client
 rows = client.dataset(client.actor(&quot;illuminating_variscite/youtube-creator-analyzer&quot;).call(
     run_input={ &quot;channels&quot;: [&quot;@mkbhd&quot;, &quot;@MrBeast&quot;, &quot;@TED&quot;], &quot;keywords&quot;: [&quot;best wireless earbuds&quot;, &quot;mechanical keyboard review&quot;], &quot;max_videos_per_channel&quot;: 15 })[&quot;defaultDatasetId&quot;]).list_items().items</code></pre>
-  <p class="code-note">Runs the same input as the JSON above and leaves the items in rows. The call returns when the run finishes, so a 5-ad run is a few seconds.</p>
+  <p class="code-note">Runs the same input as the JSON above and leaves the items in rows. The call returns when the run finishes; the runs on this page took 6 to 36 seconds.</p>
 </div>
         <h3>cURL, three lines</h3>
         <div class="code">
@@ -404,7 +404,7 @@ rows = client.dataset(client.actor(&quot;illuminating_variscite/youtube-creator-
 client = ApifyClient(&quot;APIFY_TOKEN&quot;)          # pip install apify-client
 rows = client.dataset(client.actor(&quot;illuminating_variscite/app-store-review-analyzer&quot;).call(
     run_input={ &quot;apps&quot;: [&quot;id570060128&quot;, &quot;id389801252&quot;, &quot;com.duolingo&quot;], &quot;search_terms&quot;: [&quot;language learning&quot;], &quot;country&quot;: &quot;us&quot;, &quot;max_reviews_per_app&quot;: 100 })[&quot;defaultDatasetId&quot;]).list_items().items</code></pre>
-  <p class="code-note">Runs the same input as the JSON above and leaves the items in rows. The call returns when the run finishes, so a 5-ad run is a few seconds.</p>
+  <p class="code-note">Runs the same input as the JSON above and leaves the items in rows. The call returns when the run finishes; the runs on this page took 6 to 36 seconds.</p>
 </div>
         <h3>cURL, three lines</h3>
         <div class="code">
