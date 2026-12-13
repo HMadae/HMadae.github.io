@@ -232,7 +232,7 @@
     <p>Use the revenue the ad platform will report, because that is what its ROAS divides. If the customer pays for shipping, that shipping belongs in the order value; if you discount, use the price after the discount; if you sell bundles, use the average of what people actually buy, not the sticker price of the cheapest item. A $58 order and a $92 order with identical percentage margins carry very different break-even CPAs, which is why a store can look healthy on ROAS and still lose money on small baskets: the payment fee's fixed part costs proportionally more there.</p>
 
     <h3>Product cost</h3>
-    <p>Landed cost per unit — the invoice, the inbound freight, the duty, the packaging you cannot reuse. Not the wholesale price of the cheapest supplier you have ever used. If two variants share an order, weight the cost by what actually ships. This is the input with the highest leverage on the answer: a 10% error here moves break-even ROAS by roughly 0.07× on the $58 order, and by more on a low-margin product.</p>
+    <p>Landed cost per unit — the invoice, the inbound freight, the duty, the packaging you cannot reuse. Not the wholesale price of the cheapest supplier you have ever used. If two variants share an order, weight the cost by what actually ships. This is the input with the highest leverage on the answer: a 10% error here moves break-even ROAS by about 0.10× on the $58 order, and by more on a low-margin product.</p>
 
     <h3>Payment fee</h3>
     <p>Card processors typically charge a percentage plus a fixed amount — 2.9% + $0.30 is the common consumer-card figure — and the calculator takes a single percentage. On a $58 order, 2.9% + $0.30 is an effective 3.4%; on a $20 order it is 4.4%. Convert before you type it: (0.029 × price + 0.30) ÷ price. Add the platform or checkout fee if it is charged per transaction too. If you sell in a currency other than USD, use your processor's cross-border rate, not its domestic one.</p>
@@ -533,8 +533,9 @@
       } else {
         r.className = 'plan-line warn';
         line = '<b>At ' + roas(p.roas) + ' you are below break-even.</b> On ' + usd(p.spend) + ' a month you lose about ' +
-          money(-pl.profitNow) + ', because each order returns ' + usd2(p.price * p.roas) + ' of revenue against ' + usd2(u.cm) +
-          ' of contribution — break-even is ' + roas(u.beRoas) + '. Cut the spend or fix the order economics before scaling.';
+          money(-pl.profitNow) + ': a ROAS of ' + roas(p.roas) + ' at a ' + pct(u.cmPct, 1) +
+          ' contribution margin returns ' + (p.roas * u.cmPct).toFixed(2) + ' of every $1 spent, and break-even is ' +
+          roas(u.beRoas) + '. Cut the spend or fix the order economics before scaling.';
       }
       r.innerHTML = line;
     } else {
