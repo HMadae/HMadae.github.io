@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad creative fatigue &amp; frequency calculator — when to rotate, not to raise the budget</title>
+<meta name="description" content="Free calculator: audience size, daily budget, CPM, frequency and the CTR and CPA from week one against today become the rate frequency is climbing, a Healthy / Watch / Rotate Now verdict, the daily cost of the decay, the rotation interval and the daily budget cap. No login.">
+<link rel="canonical" href="https://hmadae.github.io/tools/creative-fatigue-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Ad creative fatigue &amp; frequency calculator — when to rotate, not to raise the budget">
+<meta property="og:description" content="Frequency, CTR and CPA are three readings of the same decay. Get how fast frequency climbs, whether the creative is Healthy, on Watch or due for rotation, what the decay costs a day, and the rotation interval and budget cap.">
+<meta property="og:url" content="https://hmadae.github.io/tools/creative-fatigue-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-creative-fatigue-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ad creative fatigue &amp; frequency calculator">
+<meta name="twitter:description" content="Free, no login: how fast your audience is being burned, what the fatigue costs per day, and the day to rotate the creative.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-creative-fatigue-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:24ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:60ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule)}
+.calc-out{padding:26px 26px 22px;background:var(--cream)}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:26px;padding-top:20px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.derived{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);line-height:1.6}
+.derived b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:16px}
+.stat{background:#fff;padding:13px 14px}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:10px}
+.stage .pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.stage .pill--healthy{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.stage .pill--watch{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.stage .pill--rotate{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.plan-line{font-size:13px;line-height:1.65;color:var(--ink-soft);background:#fff;border:1px solid var(--rule);padding:13px 15px;margin-bottom:10px}
+.plan-line b{color:var(--ink)}
+.plan-line.warn{background:#fbeee9;border-color:#e8c4b8;color:#7a2f1c}
+.plan-line.good{background:#eef5ef;border-color:#bcd4c5;color:#204d33}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.table-mini th,.table-mini td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--rule)}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.table-mini td.n{white-space:nowrap}
+.table-mini tr.now td{background:#fff}
+.table-mini tr.over td{background:#fbeee9}
+.up{color:#8f3823}
+.down{color:var(--green)}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.demo{margin:28px 0 0;border:1px solid var(--rule);background:#fff}
+.demo video{display:block;width:100%;height:auto;aspect-ratio:1080/676;background:var(--cream)}
+.demo figcaption{font-size:11.5px;color:var(--muted);padding:9px 12px;border-top:1px solid var(--rule);margin:0;line-height:1.5}
+.demo figcaption b{color:var(--ink);font-weight:600}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:1fr}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ad Creative Fatigue & Frequency Calculator","url":"https://hmadae.github.io/tools/creative-fatigue-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free calculator that turns audience size, daily budget, CPM, frequency and the CTR and CPA from the first week against today into the rate frequency is climbing, a Healthy / Watch / Rotate Now verdict, the daily and monthly cost of the decay, the rotation interval and the daily budget cap.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Daily impressions, effective daily reach and the share of the audience served each day","Frequency gained per day and per week, and the days to the next frequency point","A 0-100 fatigue score and a Healthy / Watch / Rotate Now verdict","CTR decay per frequency point, cost per click then and now, and the delivery shortfall at today's CTR","CPA drift per frequency point and the day the CPA reaches your break-even","The rotate-by day: the earlier of a 20% CTR drop and the CPA reaching break-even","A weighted daily budget cap that holds frequency growth to half a point a week","A four-week projection of frequency, CTR, CPA, conversions and the fatigue premium","Three one-click presets: a new campaign, week four, and month two","CSV export and a shareable link"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/index.html#tools"},{"@type":"ListItem","position":3,"name":"Creative fatigue & frequency calculator"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I know when ad creative is fatigued?","acceptedAnswer":{"@type":"Answer","text":"Three readings of the same decay, none of them enough alone: frequency climbing while the audience stops growing, CTR falling against the same creative's first week, and CPA rising faster than the auction explains. The calculator scores the three against your own break-even. On the page's default account — 250,000 people, $300 a day, CPM $12.50, frequency 3.4, CTR 1.80% falling to 1.12%, CPA $24 rising to $38 — the score is 69 out of 100: Watch, with the CTR drop alone due to cost about $111 a day."}},{"@type":"Question","name":"What frequency is too high for Meta ads?","acceptedAnswer":{"@type":"Answer","text":"There is no universal number, but there is a shape. Below about 2 the audience is barely seen and frequency is cheap reach; 2 to 4 is where most cold-audience accounts still work; past 4.5 to 5 the same people are being shown the same asset enough times that CTR decay becomes the dominant cost. This calculator does not apply a fixed ceiling: it reads the frequency at which your own CTR has already fallen 20% from today and the frequency at which your CPA reaches break-even, and reports the earlier one."}},{"@type":"Question","name":"How much does a falling CTR cost?","acceptedAnswer":{"@type":"Answer","text":"Read it as cost per click, then as cost per order. On $300 a day and 24,000 impressions, a CTR of 1.80% buys 432 clicks — $0.69 each. At 1.12% the same $300 buys 269 clicks — $1.12 each, 61% more per click. If conversions fall with clicks, the 7.9 orders a day that used to cost $24 each cost $38 each, so the same orders cost about $111 a day more than they did in week one — $3,316 across 30 days."}},{"@type":"Question","name":"How often should ad creative be rotated?","acceptedAnswer":{"@type":"Answer","text":"Rotate on a trigger, not a calendar. The two triggers worth setting are a 20% CTR drop against the creative's own launch week and the day CPA reaches your break-even. On the default account the first trigger arrives in about 8 days at $300 a day and the second in about 12, so the rotation interval is 8 days — and a three-creative batch therefore buys 25 days, which means one finished creative every three days."}},{"@type":"Question","name":"Does raising the budget cause creative fatigue?","acceptedAnswer":{"@type":"Answer","text":"Raising the budget does not tire a creative; it compresses the time in which the same audience sees it. On 250,000 people at CPM $12.50, $300 a day adds about 0.67 frequency points a week; $500 a day adds about 1.12, so a creative that had three weeks of life has under two. The calculator returns the budget at which frequency growth stays at or under half a point a week — $223 a day on that account — and the honest options above it: more audience, more placements, or more creative."}},{"@type":"Question","name":"Is a falling CTR always creative fatigue?","acceptedAnswer":{"@type":"Answer","text":"No. A CTR can fall because of seasonality, a broken landing page, a placement mix change, a bid strategy change or an attribution change, and a frequency that looks high can come from a narrow but cheap audience that is still profitable. That is why the verdict here is forced to Rotate Now when CPA passes break-even regardless of the score, and why the page prints the arithmetic instead of a single grade."}},{"@type":"Question","name":"Why judge fatigue on CPA as well as CTR?","acceptedAnswer":{"@type":"Answer","text":"Because CTR is a leading indicator that can be gamed. A clickbait hook keeps CTR high while conversion collapses, and a good creative can lose CTR to the auction while CPA holds. CPA is what the account actually pays per order, so the rotate-by day is the earlier of the two triggers: a 20% CTR decline and the CPA reaching break-even. When they disagree, the CPA wins."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#kits">The kits</a>
+      <a href="../products/ecommerce-growth-bundle.html">Bundle $79</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../free-ecommerce-growth-checklist.html">Free checklist</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Creative fatigue &amp; frequency calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · no login · runs in your browser</p>
+    <h1>How much life is left in the creative?</h1>
+    <p class="lede">Frequency, CTR and CPA are three readings of one decay. Enter the audience, the daily spend and what the creative did in its first week against what it does now. The calculator returns how fast frequency is climbing, whether the creative is <strong>Healthy</strong>, on <strong>Watch</strong> or due for <strong>Rotate&nbsp;Now</strong>, what the decay costs a day, the day to rotate it, and the daily budget the audience can take without burning the next one too.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset" type="button" data-preset="new">New campaign</button>
+      <button class="preset is-on" type="button" data-preset="week4">Week four · watching</button>
+      <button class="preset" type="button" data-preset="burnt">Month two · burnt</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The audience and the spend</h2>
+
+        <div class="field">
+          <label for="aud">Addressable audience <span>people</span></label>
+          <input id="aud" type="number" min="1000" max="200000000" step="1000" value="250000" inputmode="numeric">
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="budget">Daily budget <span>USD</span></label>
+            <input id="budget" type="number" min="1" max="1000000" step="10" value="300" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="cpm">CPM <span>USD / 1,000 impr.</span></label>
+            <input id="cpm" type="number" min="0.5" max="500" step="0.1" value="12.5" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The creative, then and now</h2>
+
+        <div class="field">
+          <label for="freq">Frequency, now <span>impressions / person</span></label>
+          <input id="freq" type="number" min="1" max="40" step="0.1" value="3.4" inputmode="decimal">
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="ctr0">CTR, first week <span>% of impressions</span></label>
+            <input id="ctr0" type="number" min="0.01" max="30" step="0.01" value="1.80" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="ctr1">CTR, now <span>% of impressions</span></label>
+            <input id="ctr1" type="number" min="0.01" max="30" step="0.01" value="1.12" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cpa0">CPA, first week <span>USD</span></label>
+            <input id="cpa0" type="number" min="0.01" max="100000" step="0.5" value="24" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="cpa1">CPA, now <span>USD</span></label>
+            <input id="cpa1" type="number" min="0.01" max="100000" step="0.5" value="38" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">Your ceiling</h2>
+
+        <div class="field">
+          <label for="ceiling">Break-even CPA <span>what an order can pay</span></label>
+          <select id="ceiling">
+            <option value="margin" selected>Work it out from AOV × contribution margin</option>
+            <option value="known">I know my break-even CPA</option>
+          </select>
+        </div>
+        <div class="field-duo" id="ceiling-margin">
+          <div class="field">
+            <label for="aov">AOV <span>USD</span></label>
+            <input id="aov" type="number" min="1" max="100000" step="1" value="78" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="margin">Contribution margin <span>% of AOV</span></label>
+            <input id="margin" type="number" min="1" max="95" step="0.01" value="57.69" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field" id="ceiling-known" style="display:none">
+          <label for="be">Break-even CPA <span>USD</span></label>
+          <input id="be" type="number" min="0.01" max="100000" step="0.5" value="45" inputmode="decimal">
+        </div>
+
+        <p class="derived" id="derived">—</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>Where the creative is</h2>
+        <div class="stats" id="stats">
+          <div class="stat"><div class="k">Effective daily reach</div><div class="v">—</div></div>
+          <div class="stat"><div class="k">Frequency gain</div><div class="v">—</div></div>
+          <div class="stat"><div class="k">CTR vs first week</div><div class="v">—</div></div>
+          <div class="stat"><div class="k">Fatigue score</div><div class="v">—</div></div>
+        </div>
+
+        <div class="stage" id="stage">
+          <span class="pill pill--watch" id="stage-pill">—</span>
+          <p id="stage-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">What the decay costs</h2>
+        <div class="plan-line" id="ctr-line">—</div>
+        <div class="plan-line" id="cpa-line">—</div>
+
+        <h2 style="margin-top:20px">When to rotate, and how much to spend</h2>
+        <div class="plan-line" id="deadline-line">—</div>
+        <div class="plan-line" id="cap-line">—</div>
+
+        <h2 style="margin-top:20px">The next four weeks, if nothing changes</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="proj">
+            <thead><tr><th>Week</th><th>Frequency</th><th>CTR</th><th>CPA</th><th>Orders</th></tr></thead>
+            <tbody><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="proj-note">—</p>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" id="dl-csv" type="button">Download numbers (CSV)</button>
+          <button class="btn btn--ghost btn--sm" id="copy-link" type="button">Copy link</button>
+        </div>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out under “How the maths works” below and can be run by hand.</p></noscript>
+      </div>
+    </div>
+    <p class="calc-note">All figures in USD. Effective reach is impressions ÷ frequency — the number of people the spend serves a day, not the platform's de-duplicated unique reach. The projection continues today's decay linearly and is planning arithmetic, not a forecast.</p>
+  </div>
+</section>
+
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">Every account that scales eventually reports the same thing: the creative that worked in week one stops working in week four, and the budget that used to buy orders starts buying frequency. The usual answer is a new creative. The better answer is arithmetic first — how fast is this audience being consumed, what does the decay cost a day, and how many days of creative do I have in hand. That is what this page computes.</p>
+
+    <h2>Three readings of one decay</h2>
+    <p>Creative fatigue is not a property of a video. It is a property of a video shown to a particular audience a particular number of times. Three numbers move together, and each one alone misleads:</p>
+    <ul>
+      <li><strong>Frequency</strong> says how much of the audience has already been used. It rises mechanically with spend divided by audience: at $300 a day and a $12.50 CPM you buy 24,000 impressions a day, and across 250,000 people that is 0.096 of a frequency point every day — one full point every 10.4 days, whether or not anyone likes the ad.</li>
+      <li><strong>CTR</strong> says how the audience is answering. It is the fastest signal and the noisiest: a placement mix change or a headline variant moves it as much as tiredness does.</li>
+      <li><strong>CPA</strong> says what the account pays per order, which is the only one of the three that has to be satisfied at the end of the month. It moves last and it moves least gracefully.</li>
+    </ul>
+    <p>The page's default account is a real shape: 250,000 people in the audience, $300 a day, a $12.50 CPM, frequency at 3.4, CTR down from 1.80% to 1.12% against its own first week, CPA up from $24 to $38, and a break-even CPA of $45.00 from a $78 AOV at a 57.7% contribution margin. That is not a disaster yet. It is a countdown.</p>
+
+    <h2>What the numbers say before any judgement</h2>
+    <div class="table-wrap"><table><thead><tr><th>Reading</th><th>Value</th><th>What it means</th></tr></thead><tbody>
+      <tr><td>Impressions a day</td><td>24,000</td><td>$300 ÷ $12.50 CPM × 1,000</td></tr>
+      <tr><td>Effective daily reach</td><td>7,059 people</td><td>2.8% of the audience is served each day — the same 2.8% first</td></tr>
+      <tr><td>Frequency gain</td><td>+0.67 a week</td><td>One frequency point every 10.4 days; 5.0 reached in 16.7 days</td></tr>
+      <tr><td>CTR retention</td><td>62.2%</td><td>1.80% → 1.12%: 0.68 points, or 0.283 points per frequency point</td></tr>
+      <tr><td>Cost per click</td><td>$0.69 → $1.12</td><td>+61% for the same placement and the same audience</td></tr>
+      <tr><td>Orders a day</td><td>7.9</td><td>$300 ÷ $38; the same orders cost $300 instead of $190 in week one</td></tr>
+    </tbody></table></div>
+    <p>Nothing here needs a dashboard. It needs four numbers from the account and one from the P&amp;L, and the point of doing it on paper is that the answer is a date, not an opinion.</p>
+
+    <h2>Where the money goes when CTR halves</h2>
+    <p>A CTR drop is not a percentage; it is a change in the price of a click. Hold spend at $300 and impressions at 24,000: at 1.80% that is 432 clicks, at 1.12% it is 269. The same money now buys 163 fewer clicks, and the cost per click has risen from $0.69 to $1.12 — 61% more, with no change in the auction, the audience or the offer.</p>
+    <p>Carry it to orders and the number becomes legible. The 7.9 orders a day the account now buys cost $38 each. At the first-week CPA of $24, the same 7.9 orders would cost $190. The difference — about $111 a day, $3,316 across 30 days — is the fatigue premium: money the account pays for having shown the same creative to the same people too many times. It does not appear on any invoice, and it is usually larger than the cost of the creative that would have prevented it.</p>
+    <p>There is a second, quieter loss: the spend that is no longer buying new people. At frequency 3.4 with an effective reach of 7,059 a day, more than three impressions in four land on someone who has already seen the ad. That is not waste by itself — repetition is how advertising works — but it is the mechanism that turns a $300 day into 0.67 frequency points a week, and it is why the same creative that felt fresh at frequency 1.6 reads as wallpaper at 4.</p>
+
+    <h2>The four-week projection</h2>
+    <p>The calculator continues the decay the account is already showing. Frequency climbs at the budget's rate, CTR falls at its measured decay per frequency point (0.283 points), and CPA rises at its measured drift ($5.83 per point). Nothing else changes — no optimisation, no new creative:</p>
+    <div class="table-wrap"><table><thead><tr><th>Week</th><th>Frequency</th><th>CTR</th><th>CPA</th><th>Orders / week at $2,100</th><th>Fatigue premium</th></tr></thead><tbody>
+      <tr><td>Today</td><td>3.40</td><td>1.12%</td><td>$38.00</td><td>55</td><td>—</td></tr>
+      <tr><td>+1</td><td>4.07</td><td>0.93%</td><td>$41.92</td><td>50</td><td>$898</td></tr>
+      <tr class="over"><td>+2</td><td>4.74</td><td>0.74%</td><td>$45.84</td><td>46</td><td>$1,001</td></tr>
+      <tr class="over"><td>+3</td><td>5.42</td><td>0.55%</td><td>$49.76</td><td>42</td><td>$1,087</td></tr>
+      <tr class="over"><td>+4</td><td>6.09</td><td>0.36%</td><td>$53.68</td><td>39</td><td>$1,161</td></tr>
+    </tbody></table></div>
+    <p class="small">Fatigue premium = the week's orders × (the week's CPA − the first-week CPA). Weeks in red are past the $45.00 break-even CPA: every one of those orders loses money on contribution before fixed costs.</p>
+    <p>Two things in that table are worth more than the rest. The first is that the account crosses its break-even CPA in week two, not week four — the loss is not at the end of the decay, it is eight weeks earlier than the spreadsheet usually notices. The second is that the premium grows while the order count shrinks: by week four the account buys 39 orders for $2,100 where week one bought 55, so it is paying 41% more per order and getting 29% fewer of them.</p>
+
+    <h2>Healthy, Watch, Rotate Now — and what decides each</h2>
+    <p>The verdict is a weighted score of the three readings, 0 to 100, with one override:</p>
+    <div class="table-wrap"><table><thead><tr><th>Component</th><th>Weight</th><th>Full marks at</th></tr></thead><tbody>
+      <tr><td>Frequency pressure</td><td>40%</td><td>Frequency 5.0 and above</td></tr>
+      <tr><td>CTR decay</td><td>35%</td><td>CTR at 40% of its first-week level (60% lost)</td></tr>
+      <tr><td>CPA drift</td><td>25%</td><td>CPA 75% above its first-week level</td></tr>
+    </tbody></table></div>
+    <p>Under 40 is <strong>Healthy</strong>, 40 to 69 is <strong>Watch</strong>, 70 and above is <strong>Rotate Now</strong>. The override: if today's CPA is at or past your break-even CPA, the verdict is Rotate Now whatever the score says, because the account is already paying more for a click than an order can return. The default account scores 69 — frequency 3.4 of 5 (28 points), CTR at 62% of its first week (22), CPA up 58% (19) — which is Watch, on the edge, and one week of decay from Rotate Now.</p>
+    <p>Three accounts, three verdicts, same arithmetic:</p>
+    <div class="table-wrap"><table><thead><tr><th>Account</th><th>Frequency · CTR · CPA</th><th>Score</th><th>Verdict</th><th>Rotate by</th><th>Budget cap</th></tr></thead><tbody>
+      <tr><td>New campaign<br><span class="small">400,000 people · $250/day · $11 CPM</span></td><td>1.6 · 2.10% → 1.95% · $26 → $28</td><td>20</td><td>Healthy</td><td>day 27</td><td>$314</td></tr>
+      <tr><td>Week four<br><span class="small">250,000 people · $300/day · $12.50 CPM</span></td><td>3.4 · 1.80% → 1.12% · $24 → $38</td><td>69</td><td>Watch</td><td>day 8</td><td>$223</td></tr>
+      <tr class="over"><td>Month two<br><span class="small">180,000 people · $400/day · $14 CPM</span></td><td>6.2 · 2.00% → 0.68% · $22 → $64</td><td>100</td><td>Rotate Now</td><td>day 3</td><td>$180</td></tr>
+    </tbody></table></div>
+    <p class="small">Presets are illustrative shapes of each stage, not benchmarks: they show what the arithmetic looks like at the three moments, not what your account should achieve.</p>
+    <p>The third row is the one to study. Frequency 6.2 on a 180,000-person audience is not a creative problem; it is an audience that has been spent, and a $64 CPA on a $45 ceiling means every order is bought at a loss. The right move there is not a new video, it is less budget on that audience and more audience — which is exactly what the cap column says: $180 a day, not $400.</p>
+
+    <h2>How to set a rotation interval you can keep</h2>
+    <p>A rotation calendar built on habit — “we change creative every two weeks” — is either wasteful or too late, and there is no way to tell which from the calendar. Build it on the two triggers instead:</p>
+    <ul>
+      <li><strong>Trigger 1 · CTR.</strong> The day this creative's CTR falls another 20% below today's level. On the default account that is 0.90% and arrives at frequency 4.19, about 8 days at $300 a day.</li>
+      <li><strong>Trigger 2 · CPA.</strong> The day CPA reaches break-even. Here $45.00 arrives at frequency 4.60, about 12 days.</li>
+    </ul>
+    <p>Whichever comes first is the rotate-by day — 8 days here, so the rotation interval is 8 days, not the 12 the CPA alone would allow. The CTR trigger is deliberately the earlier one: waiting for CPA to confirm what CTR already said is how an account pays the premium for two weeks before acting on it.</p>
+    <p>Then size the creative runway. A rotation every 8 days with three creatives per rotation needs one finished creative every three days; that is a production cadence, and it is the number most accounts have never worked out. If it is not achievable, the honest conclusion is that the budget is too high for the audience, not that the creative team is too slow — which is what the next section is about.</p>
+
+    <h2>The daily budget cap</h2>
+    <p>Frequency growth is spend divided by audience. Turn it around and the same equation gives the budget an audience can absorb at a chosen rate:</p>
+    <p style="font-family:var(--mono,monospace);font-size:13.5px;background:var(--cream);border:1px solid var(--rule);padding:13px 15px">budget cap = 0.5 × CPM × audience ÷ 7,000</p>
+    <p>The 0.5 is a planning choice — half a frequency point a week, one point a fortnight — and it is worth stating plainly because it is the only judgement in the formula. At $12.50 and 250,000 people the cap is $223 a day; the account spends $300, so it is adding 0.67 points a week and will reach frequency 5 in 16.7 days. Every dollar above the cap buys frequency rather than reach.</p>
+    <p>There are only four honest answers to a cap that bites, and raising the budget is not one of them:</p>
+    <ol>
+      <li><strong>Widen the audience</strong> — a broader definition or a new geo is the only way the denominator grows. Doubling the audience from 250,000 to 500,000 doubles the cap.</li>
+      <li><strong>Add places to be seen</strong> — placements and channels are separate frequencies. The same person seeing you on Reels and in search is not the same frequency point.</li>
+      <li><strong>Add creative</strong> — three assets split the frequency between them; each is seen a third as often, which is why creative volume is a frequency lever before it is a testing lever.</li>
+      <li><strong>Spend less</strong> — hold the budget at the cap and let the auction, not the audience, be the constraint.</li>
+    </ol>
+    <p>What does not work is scaling into a capped audience and hoping the algorithm finds new people. It will find them, at a rising CPM, and the account will report a higher CPA that looks like a creative problem.</p>
+
+    <h2>How the maths works</h2>
+    <p>Ten lines, in this order:</p>
+    <ul>
+      <li>impressions a day = daily budget ÷ CPM × 1,000 · effective reach = impressions ÷ frequency</li>
+      <li>frequency gained a day = impressions ÷ audience · a week = 7 × that · days per point = 1 ÷ that</li>
+      <li>CTR decay per frequency point = (first-week CTR − today's CTR) ÷ (frequency − 1)</li>
+      <li>CPA drift per frequency point = (today's CPA − first-week CPA) ÷ (frequency − 1)</li>
+      <li>cost per click = budget ÷ (impressions × CTR) · at both CTRs</li>
+      <li>fatigue premium a day = orders a day × (today's CPA − first-week CPA)</li>
+      <li>days to the CTR trigger = (today's CTR × 20%) ÷ (decay per point × frequency gained a day)</li>
+      <li>days to the CPA trigger = (break-even CPA − today's CPA) ÷ (drift per point × frequency gained a day)</li>
+      <li>rotate by = the earlier of the two · break-even CPA = AOV × contribution margin</li>
+      <li>budget cap = 0.5 × CPM × audience ÷ 7,000</li>
+    </ul>
+    <p>Assumptions worth stating plainly: frequency is treated as an average across the whole audience, which it is; CTR and CPA are treated as moving linearly with frequency, which they are only over the range an account actually spends; the first week is taken as frequency 1.0, which is why the denominators use (frequency − 1); the audience is treated as fixed, so nothing here models a lookalike expansion mid-flight; and the projection carries today's decay forward, so it is a warning, not a forecast. Each is an approximation you can measure and replace — the calculator is only as honest as the inputs.</p>
+    <p>The same formulas run as code, with tests, in an open-source library: <a href="https://github.com/HMadae/ad-math-utils" rel="noopener">Inspect the exact JS/TS &amp; Python formulas on GitHub ↗</a>.</p>
+
+    <h2>What it will not do</h2>
+    <ul>
+      <li>It will not tell you whether a CTR decline is fatigue or seasonality. That is a holdout question, and the <a href="ad-test-budget-calculator.html">ad test budget calculator</a> says how much traffic the answer needs.</li>
+      <li>It will not judge the creative itself. A tired ad and a bad ad fail the same way in the data; this page only tells you when the data has turned.</li>
+      <li>It will not model a frequency cap set in the ad platform, audience overlap between ad sets, or a lookalike that refreshes weekly. Enter the audience the ad set actually reaches.</li>
+      <li>It will not replace a media plan. Fixed costs, production costs and the margin you keep live above the contribution line this page works on.</li>
+    </ul>
+
+    <h2>Where this goes next</h2>
+    <p>The rotation date sets the production cadence; the other four tools work the same account from the other side. The <a href="roas-breakeven-calculator.html">ROAS and break-even calculator</a> builds the break-even CPA this page divides by, from price, cost, shipping, fees and returns. The <a href="ad-account-audit.html">ad account audit</a> takes a pasted Ads Manager export and marks every ad against that ceiling, so the creative that is due for rotation is picked out by the data rather than by the calendar. The <a href="discount-bundle-ltv-calculator.html">discount, bundle and LTV:CAC calculator</a> prices the offer that buys back the margin the premium is eating. And the <a href="ad-test-budget-calculator.html">ad test budget calculator</a> sizes the new creative test — because rotating on day 8 only helps if the replacement was tested before it went live.</p>
+
+    <div class="next-strip">
+      <a href="roas-breakeven-calculator.html"><span>Free tool</span>ROAS &amp; break-even calculator — contribution margin, break-even ROAS and the ROAS your profit target needs</a>
+      <a href="ad-account-audit.html"><span>Free tool</span>Ad account audit — paste an Ads Manager export, get cut / keep / scale per ad</a>
+      <a href="ad-test-budget-calculator.html"><span>Free tool</span>Ad test budget calculator — what one honest test costs, and the smallest lift your budget can read</a>
+      <a href="discount-bundle-ltv-calculator.html"><span>Free tool</span>Discount, bundle &amp; LTV:CAC calculator — what a promotion leaves and what a customer is worth</a>
+    </div>
+
+    <div class="cta-box">
+      <p class="kicker">$0 · PDF + mini Excel · email only</p>
+      <h2>Keep the page, not the tab</h2>
+      <p>You just worked out the day this creative has to go. Here is the page you print next to the media plan — the six formulas behind these numbers, in the order they change the answer: contribution margin after refunds, break-even and target ROAS, break-even CPA, the sample a test needs, and the discount a margin can carry — plus a three-tab Excel that holds your own inputs. Free, no card.</p>
+      <div class="btn-row">
+        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the free cheatsheet ↗</a>
+        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-audit-starter-pack" rel="noopener">The working version — $6 with PH50</a>
+      </div>
+      <p class="cta-fine">Starter Pack keeps the numbers week to week (unit-economics tracker, sample size planner, 10-page store audit). Code <strong>PH50</strong> takes it from $12 to $6 until 22 December 2026.</p>
+    </div>
+
+    <div class="note">
+      <p class="kicker">The kit behind the numbers · $29 launch price</p>
+      <h3>Meta Ads Creative Testing Kit</h3>
+      <p>A rotation every eight days is only useful if there is something to rotate to. A 44-page playbook plus the test calendar, the variant tracker and the decision log — so the next hook is tested before the current one dies, and the rotation date comes with a replacement already measured. The first three kits together are $79 instead of $147, and with the launch code <strong>LAUNCH40</strong> they come to $47.40. The <strong>PH50</strong> code takes 50% off at Gumroad while its 20 uses last, to 22 December.</p>
+      <div class="btn-row">
+        <a class="btn" href="../products/meta-ads-creative-testing-kit.html">See what's in the kit →</a>
+        <a class="btn btn--ghost" href="../products/ecommerce-growth-bundle.html">The $79 bundle</a>
+      </div>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How do I know when ad creative is fatigued?</summary><div class="a"><p>Three readings of the same decay, none of them enough alone: frequency climbing while the audience stops growing, CTR falling against the same creative's first week, and CPA rising faster than the auction explains. The calculator scores the three against your own break-even. On the page's default account — 250,000 people, $300 a day, CPM $12.50, frequency 3.4, CTR 1.80% falling to 1.12%, CPA $24 rising to $38 — the score is 69 out of 100: Watch, with the CTR drop alone due to cost about $111 a day.</p></div></details>
+      <details><summary>What frequency is too high for Meta ads?</summary><div class="a"><p>There is no universal number, but there is a shape. Below about 2 the audience is barely seen and frequency is cheap reach; 2 to 4 is where most cold-audience accounts still work; past 4.5 to 5 the same people are being shown the same asset enough times that CTR decay becomes the dominant cost. This calculator does not apply a fixed ceiling: it reads the frequency at which your own CTR has already fallen 20% from today and the frequency at which your CPA reaches break-even, and reports the earlier one.</p></div></details>
+      <details><summary>How much does a falling CTR cost?</summary><div class="a"><p>Read it as cost per click, then as cost per order. On $300 a day and 24,000 impressions, a CTR of 1.80% buys 432 clicks — $0.69 each. At 1.12% the same $300 buys 269 clicks — $1.12 each, 61% more per click. If conversions fall with clicks, the 7.9 orders a day that used to cost $24 each cost $38 each, so the same orders cost about $111 a day more than they did in week one — $3,316 across 30 days.</p></div></details>
+      <details><summary>How often should ad creative be rotated?</summary><div class="a"><p>Rotate on a trigger, not a calendar. The two triggers worth setting are a 20% CTR drop against the creative's own launch week and the day CPA reaches your break-even. On the default account the first trigger arrives in about 8 days at $300 a day and the second in about 12, so the rotation interval is 8 days — and a three-creative batch therefore buys 25 days, which means one finished creative every three days.</p></div></details>
+      <details><summary>Does raising the budget cause creative fatigue?</summary><div class="a"><p>Raising the budget does not tire a creative; it compresses the time in which the same audience sees it. On 250,000 people at CPM $12.50, $300 a day adds about 0.67 frequency points a week; $500 a day adds about 1.12, so a creative that had three weeks of life has under two. The calculator returns the budget at which frequency growth stays at or under half a point a week — $223 a day on that account — and the honest options above it: more audience, more placements, or more creative.</p></div></details>
+      <details><summary>Is a falling CTR always creative fatigue?</summary><div class="a"><p>No. A CTR can fall because of seasonality, a broken landing page, a placement mix change, a bid strategy change or an attribution change, and a frequency that looks high can come from a narrow but cheap audience that is still profitable. That is why the verdict here is forced to Rotate Now when CPA passes break-even regardless of the score, and why the page prints the arithmetic instead of a single grade.</p></div></details>
+      <details><summary>Why judge fatigue on CPA as well as CTR?</summary><div class="a"><p>Because CTR is a leading indicator that can be gamed. A clickbait hook keeps CTR high while conversion collapses, and a good creative can lose CTR to the auction while CPA holds. CPA is what the account actually pays per order, so the rotate-by day is the earlier of the two triggers: a 20% CTR decline and the CPA reaching break-even. When they disagree, the CPA wins.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — no company data is collected, and none of the figures is a guarantee of results. Prices on the shop pages are the current ones; the calculator charges nothing.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The kits</h4>
+        <ul>
+          <li><a href="../products/12-block-product-page-kit.html">Product page kit</a></li>
+          <li><a href="../products/meta-ads-creative-testing-kit.html">Meta ads kit</a></li>
+          <li><a href="../products/micro-influencer-campaign-playbook.html">Influencer playbook</a></li>
+          <li><a href="../products/small-team-ai-ops-system.html">AI ops system</a></li>
+          <li><a href="../products/ecommerce-growth-bundle.html">Bundle (kits 01–03) · $79</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 5 free calculators + 5 actors</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function n(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function money(x, d){
+    if (!isFinite(x)) return '—';
+    d = (d === undefined) ? 0 : d;
+    return (x < 0 ? '−$' : '$') + Math.abs(x).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+  }
+  function pct(x, d){
+    if (!isFinite(x)) return '—';
+    d = (d === undefined) ? 1 : d;
+    return (x * 100).toFixed(d) + '%';
+  }
+  function num(x, d){
+    if (!isFinite(x)) return '—';
+    d = (d === undefined) ? 0 : d;
+    return x.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+  }
+  function clamp(x, lo, hi){ return Math.min(hi, Math.max(lo, x)); }
+  function days(x){ return isFinite(x) ? Math.max(0, x) : Infinity; }
+  function dayWord(x){ return isFinite(x) ? (x < 1 ? 'under a day' : (x < 2 ? '1 day' : Math.round(x) + ' days')) : '—'; }
+
+  var PRESETS = {
+    'new':     {aud: 400000, budget: 250, cpm: 11,   freq: 1.6, ctr0: 2.10, ctr1: 1.95, cpa0: 26, cpa1: 28, aov: 78, margin: 57.69, be: 45},
+    'week4':   {aud: 250000, budget: 300, cpm: 12.5, freq: 3.4, ctr0: 1.80, ctr1: 1.12, cpa0: 24, cpa1: 38, aov: 78, margin: 57.69, be: 45},
+    'burnt':   {aud: 180000, budget: 400, cpm: 14,   freq: 6.2, ctr0: 2.00, ctr1: 0.68, cpa0: 22, cpa1: 64, aov: 78, margin: 57.69, be: 45}
+  };
+
+  function inputs(){
+    var mode = $('ceiling').value;
+    var be = mode === 'known' ? n('be') : n('aov') * n('margin') / 100;
+    return {
+      aud: Math.max(1, n('aud')),
+      budget: Math.max(0.01, n('budget')),
+      cpm: Math.max(0.01, n('cpm')),
+      freq: Math.max(1, n('freq')),
+      ctr0: Math.max(0.001, n('ctr0')) / 100,
+      ctr1: Math.max(0.001, n('ctr1')) / 100,
+      cpa0: Math.max(0.01, n('cpa0')),
+      cpa1: Math.max(0.01, n('cpa1')),
+      be: Math.max(0.01, be)
+    };
+  }
+
+  function model(p){
+    var imprDay = p.budget / p.cpm * 1000;
+    var fpd = imprDay / p.aud;                 // frequency points a day
+    var fpw = fpd * 7;
+    var reach = imprDay / p.freq;
+    var daysPerPoint = 1 / fpd;
+    var retention = p.ctr1 / p.ctr0;
+    var span = Math.max(p.freq - 1, 0.1);
+    var ctrDecay = (p.ctr0 - p.ctr1) / span;   // CTR points lost per frequency point
+    var cpaDrift = (p.cpa1 - p.cpa0) / span;   // USD per frequency point
+    var clicks = imprDay * p.ctr1;
+    var clicks0 = imprDay * p.ctr0;
+    var cpc = p.budget / clicks;
+    var cpc0 = p.budget / clicks0;
+    var orders = p.budget / p.cpa1;
+    var premium = orders * (p.cpa1 - p.cpa0);
+    var head = p.be - p.cpa1;
+
+    // days until each trigger, at today's budget
+    var dToBe = (cpaDrift > 0 && head > 0) ? (head / cpaDrift) / fpd : Infinity;
+    var dToCtr = (ctrDecay > 0) ? ((p.ctr1 * 0.20) / ctrDecay) / fpd : Infinity;
+    var dTo5 = p.freq < 5 ? (5 - p.freq) / fpd : 0;
+    var deadline = Math.min(dToBe, dToCtr);
+    if (!isFinite(deadline)) deadline = dTo5;    // nothing decaying: fall back to the 5.0 line
+    var cap = 0.5 * p.cpm * p.aud / 7000;
+
+    var score = 100 * clamp(
+      0.40 * clamp(p.freq / 5, 0, 1) +
+      0.35 * clamp((1 - retention) / 0.6, 0, 1) +
+      0.25 * clamp(cpaDrift > 0 ? (p.cpa1 - p.cpa0) / p.cpa0 / 0.75 : 0, 0, 1), 0, 1);
+    score = Math.round(score);
+    var over = p.cpa1 >= p.be;
+    var stage = (over || score >= 70) ? 'rotate' : (score >= 40 ? 'watch' : 'healthy');
+
+    var proj = [];
+    for (var w = 1; w <= 4; w++){
+      var f = p.freq + w * fpw;
+      var c = Math.max(0.0005, p.ctr1 - ctrDecay * (f - p.freq));
+      var cp = p.cpa1 + cpaDrift * (f - p.freq);
+      var spend = p.budget * 7;
+      var ord = cp > 0 ? spend / cp : 0;
+      proj.push({f: f, c: c, cp: cp, spend: spend, ord: ord, prem: ord * (cp - p.cpa0)});
+    }
+
+    return {imprDay: imprDay, fpd: fpd, fpw: fpw, reach: reach, daysPerPoint: daysPerPoint,
+            retention: retention, ctrDecay: ctrDecay, cpaDrift: cpaDrift, cpc: cpc, cpc0: cpc0,
+            orders: orders, premium: premium, dToBe: dToBe, dToCtr: dToCtr, dTo5: dTo5,
+            deadline: deadline, cap: cap, score: score, stage: stage, over: over, head: head, proj: proj};
+  }
+
+  var STAGES = {
+    healthy: {label: 'Healthy', cls: 'pill--healthy'},
+    watch:   {label: 'Watch',   cls: 'pill--watch'},
+    rotate:  {label: 'Rotate Now', cls: 'pill--rotate'}
+  };
+
+  var last = null;
+
+  function render(){
+    var p = inputs();
+    var m = model(p);
+
+    $('derived').innerHTML = 'Break-even CPA <b>' + money(p.be, 2) + '</b> · today\'s CPA is <b>' +
+      pct(p.cpa1 / p.be, 0) + '</b> of it · <b>' + num(m.imprDay) + '</b> impressions a day · <b>' +
+      num(m.reach) + '</b> effective reach, <b>' + pct(m.reach / p.aud, 1) + '</b> of the audience';
+
+    // ---- stats
+    var stats = $('stats').children;
+    stats[0].querySelector('.v').textContent = num(m.reach);
+    stats[0].querySelector('.s').textContent = pct(m.reach / p.aud, 1) + ' of the audience, every day';
+    stats[1].querySelector('.v').textContent = '+' + m.fpw.toFixed(2);
+    stats[1].querySelector('.s').textContent = 'a week · one point every ' + (isFinite(m.daysPerPoint) ? num(m.daysPerPoint, 1) + ' days' : '—');
+    stats[2].querySelector('.v').textContent = pct(m.retention, 1);
+    stats[2].querySelector('.s').textContent = pct(p.ctr0, 2) + ' → ' + pct(p.ctr1, 2);
+    stats[3].querySelector('.v').textContent = m.score;
+    stats[3].querySelector('.s').textContent = STAGES[m.stage].label + ' · of 100';
+
+    // ---- stage
+    var st = STAGES[m.stage];
+    var pill = $('stage-pill');
+    pill.className = 'pill ' + st.cls;
+    pill.textContent = st.label;
+    var why = 'Frequency ' + num(p.freq, 1) + ' of 5.0 · CTR at ' + pct(m.retention, 0) +
+      ' of its first week · CPA ' + (p.cpa1 >= p.cpa0 ? '+' + pct((p.cpa1 - p.cpa0) / p.cpa0, 0) : pct((p.cpa1 - p.cpa0) / p.cpa0, 0)) +
+      ' against week one';
+    var say;
+    if (m.stage === 'healthy') {
+      say = '<b>Nothing to rotate yet.</b> The audience is still being reached and the creative is holding most of its first-week CTR. Keep the current creative, check the score again in a week, and watch the frequency line — the first thing to move will be the CTR trigger.';
+    } else if (m.stage === 'watch') {
+      say = '<b>Plan the replacement now.</b> The creative still converts, but the decay is measurable and the next rotation is a scheduling decision rather than an emergency. Have the next creative in review before day ' + (isFinite(m.deadline) ? Math.max(1, Math.round(m.deadline)) : '—') + '.';
+    } else {
+      say = '<b>Rotate the creative, not the budget.</b> ' + (m.over
+        ? 'Today\'s CPA of ' + money(p.cpa1, 2) + ' is at or past the ' + money(p.be, 2) + ' break-even, so every order is bought at a loss on contribution. Raising the budget now buys more of the same.'
+        : 'The score is past the rotation line: frequency and decay have used this creative up.');
+    }
+    $('stage-text').innerHTML = why + '. ' + say;
+
+    // ---- CTR line
+    var ctrLine = $('ctr-line');
+    var cpcChange = m.cpc0 > 0 ? (m.cpc / m.cpc0 - 1) : 0;
+    ctrLine.className = 'plan-line' + (cpcChange > 0.15 ? ' warn' : '');
+    ctrLine.innerHTML = '<b>Cost per click is ' + (cpcChange >= 0 ? 'up ' + pct(cpcChange, 0) : 'down ' + pct(-cpcChange, 0)) + '.</b> ' +
+      'At ' + pct(p.ctr0, 2) + ' the same ' + money(p.budget) + ' a day buys ' + num(m.imprDay * p.ctr0) +
+      ' clicks — ' + money(m.cpc0, 2) + ' each. At ' + pct(p.ctr1, 2) + ' it buys ' + num(m.imprDay * p.ctr1) +
+      ' — ' + money(m.cpc, 2) + ' each. ' + (m.ctrDecay > 0
+        ? 'Every frequency point costs about ' + (m.ctrDecay * 100).toFixed(3) + ' points of CTR.'
+        : 'CTR is holding or improving on frequency so far: no decay to project.');
+
+    // ---- CPA line
+    var cpaLine = $('cpa-line');
+    cpaLine.className = 'plan-line' + (m.over ? ' warn' : '');
+    cpaLine.innerHTML = '<b>The fatigue premium is ' + money(m.premium) + ' a day.</b> ' +
+      num(m.orders, 1) + ' orders a day at ' + money(p.cpa1, 2) + ' cost ' + money(p.budget) +
+      '; at the first-week CPA of ' + money(p.cpa0, 2) + ' the same orders would cost ' + money(m.orders * p.cpa0) +
+      '. That is ' + money(m.premium * 30) + ' across 30 days, and CPA drifts about ' + money(m.cpaDrift, 2) +
+      ' per frequency point.' + (m.over
+        ? ' It is already past the ' + money(p.be, 2) + ' break-even.'
+        : ' It reaches the ' + money(p.be, 2) + ' break-even in ' + dayWord(m.dToBe) + '.');
+
+    // ---- deadline line
+    var dlLine = $('deadline-line');
+    dlLine.className = 'plan-line' + (m.stage === 'rotate' ? ' warn' : (m.stage === 'healthy' ? ' good' : ''));
+    var triggers = [];
+    triggers.push(isFinite(m.dToCtr)
+      ? 'a 20% CTR drop (to ' + pct(p.ctr1 * 0.8, 2) + ') in ' + dayWord(m.dToCtr)
+      : 'no measurable CTR decay at this budget');
+    triggers.push(m.head <= 0
+      ? 'CPA already at or past the ' + money(p.be, 2) + ' break-even'
+      : (isFinite(m.dToBe)
+        ? 'CPA reaching ' + money(p.be, 2) + ' in ' + dayWord(m.dToBe)
+        : 'CPA holding below the ' + money(p.be, 2) + ' break-even'));
+    var cadence = isFinite(m.deadline) ? Math.max(1, Math.round(m.deadline / 3)) : NaN;
+    var calm = !isFinite(m.dToCtr) && !isFinite(m.dToBe);
+    dlLine.innerHTML = '<b>Rotate by day ' + (isFinite(m.deadline) ? Math.max(1, Math.round(m.deadline)) : '—') + '.</b> ' +
+      (calm ? 'Nothing is decaying yet, so the first trigger is frequency 5.0 in ' + dayWord(m.dTo5) + '. '
+            : 'Whichever comes first: ' + triggers.join(', ') + '. ') +
+      'Three creatives at that interval buy ' + (isFinite(m.deadline) ? Math.round(m.deadline * 3) : '—') +
+      ' days, so ' + (cadence === 1 ? 'one finished creative a day' : 'one finished creative every ' + cadence + ' days') + '. ' +
+      (calm ? '' : 'Frequency 5.0 arrives in ' + dayWord(m.dTo5) + '.');
+
+    // ---- cap line
+    var capLine = $('cap-line');
+    var ratio = p.budget / m.cap;
+    capLine.className = 'plan-line' + (ratio > 1.15 ? ' warn' : '');
+    capLine.innerHTML = '<b>The audience takes about ' + money(m.cap) + ' a day.</b> ' +
+      'Half a frequency point a week is 0.5 × ' + money(p.cpm, 2) + ' CPM × ' + num(p.aud) + ' people ÷ 7,000. ' +
+      'At ' + money(p.budget) + ' you are ' + (ratio >= 1 ? num(ratio, 1) + '× over it' : 'inside it') +
+      ' and adding ' + m.fpw.toFixed(2) + ' points a week.' +
+      (ratio > 1.15 ? ' Above the cap the extra spend buys frequency, not reach: widen the audience, add placements or add creative before the budget.' : ' There is room to scale this audience, provided the creative cadence can keep up.');
+
+    // ---- projection
+    var body = $('proj').getElementsByTagName('tbody')[0];
+    var html = '';
+    m.proj.forEach(function(row, i){
+      var cls = row.cp >= p.be ? 'over' : '';
+      html += '<tr class="' + cls + '"><td>+' + (i + 1) + '</td>' +
+        '<td class="n">' + row.f.toFixed(2) + '</td>' +
+        '<td class="n">' + pct(row.c, 2) + '</td>' +
+        '<td class="n">' + money(row.cp, 2) + '</td>' +
+        '<td class="n">' + num(row.ord, 0) + '</td></tr>';
+    });
+    body.innerHTML = html;
+    $('proj-note').textContent = 'Each week continues today\'s decay at the same budget: frequency +' + m.fpw.toFixed(2) +
+      ', CTR −' + (m.ctrDecay * 100).toFixed(3) + ' points per frequency point, CPA +' + money(m.cpaDrift, 2) +
+      ' per point. Rows in red are past the ' + money(p.be, 2) + ' break-even CPA.';
+
+    // shareable URL
+    try {
+      var q = new URLSearchParams();
+      q.set('a', p.aud); q.set('b', p.budget); q.set('cpm', p.cpm); q.set('f', p.freq);
+      q.set('c0', +(p.ctr0 * 100).toFixed(2)); q.set('c1', +(p.ctr1 * 100).toFixed(2));
+      q.set('p0', p.cpa0); q.set('p1', p.cpa1); q.set('be', +p.be.toFixed(2));
+      history.replaceState(null, '', '?' + q.toString());
+    } catch (e) {}
+
+    last = {p: p, m: m};
+  }
+
+  function csvText(){
+    var p = last.p, m = last.m;
+    var L = [];
+    L.push('Creative fatigue & frequency plan — Madae Studio calculator');
+    L.push('');
+    L.push('Inputs');
+    L.push('addressable_audience_people,' + p.aud);
+    L.push('daily_budget_usd,' + p.budget);
+    L.push('cpm_usd,' + p.cpm);
+    L.push('frequency_impressions_per_person,' + p.freq);
+    L.push('ctr_first_week_pct,' + (p.ctr0 * 100).toFixed(2));
+    L.push('ctr_now_pct,' + (p.ctr1 * 100).toFixed(2));
+    L.push('cpa_first_week_usd,' + p.cpa0);
+    L.push('cpa_now_usd,' + p.cpa1);
+    L.push('break_even_cpa_usd,' + p.be.toFixed(2));
+    L.push('');
+    L.push('Outputs');
+    L.push('impressions_per_day,' + m.imprDay.toFixed(0));
+    L.push('effective_daily_reach_people,' + m.reach.toFixed(0));
+    L.push('share_of_audience_per_day_pct,' + (m.reach / p.aud * 100).toFixed(2));
+    L.push('frequency_gain_per_day,' + m.fpd.toFixed(4));
+    L.push('frequency_gain_per_week,' + m.fpw.toFixed(4));
+    L.push('days_per_frequency_point,' + m.daysPerPoint.toFixed(2));
+    L.push('ctr_retention_pct,' + (m.retention * 100).toFixed(1));
+    L.push('ctr_decay_points_per_frequency,' + m.ctrDecay.toFixed(4));
+    L.push('cost_per_click_first_week_usd,' + m.cpc0.toFixed(4));
+    L.push('cost_per_click_now_usd,' + m.cpc.toFixed(4));
+    L.push('orders_per_day,' + m.orders.toFixed(2));
+    L.push('fatigue_premium_per_day_usd,' + m.premium.toFixed(2));
+    L.push('fatigue_premium_30_days_usd,' + (m.premium * 30).toFixed(2));
+    L.push('cpa_drift_per_frequency_point_usd,' + m.cpaDrift.toFixed(4));
+    L.push('days_to_ctr_trigger,' + (isFinite(m.dToCtr) ? m.dToCtr.toFixed(1) : ''));
+    L.push('days_to_break_even_cpa,' + (isFinite(m.dToBe) ? m.dToBe.toFixed(1) : ''));
+    L.push('rotate_by_day,' + (isFinite(m.deadline) ? m.deadline.toFixed(1) : ''));
+    L.push('days_to_frequency_5,' + (isFinite(m.dTo5) ? m.dTo5.toFixed(1) : ''));
+    L.push('daily_budget_cap_usd,' + m.cap.toFixed(2));
+    L.push('fatigue_score,' + m.score);
+    L.push('verdict,' + STAGES[m.stage].label);
+    L.push('');
+    L.push('Projection');
+    L.push('week,frequency,ctr_pct,cpa_usd,weekly_spend_usd,orders,fatigue_premium_usd');
+    m.proj.forEach(function(row, i){
+      L.push([i + 1, row.f.toFixed(2), (row.c * 100).toFixed(2), row.cp.toFixed(2),
+              row.spend.toFixed(2), row.ord.toFixed(1), row.prem.toFixed(2)].join(','));
+    });
+    L.push('');
+    L.push('Method: impressions/day = budget / CPM x 1000. Frequency gained a day = impressions / audience.');
+    L.push('Break-even CPA = AOV x contribution margin. Budget cap = 0.5 x CPM x audience / 7000.');
+    L.push('Rotate by = the earlier of a 20% CTR decline and CPA reaching break-even, at the current budget.');
+    return L.join('\n');
+  }
+
+  function download(name, text, mime){
+    var blob = new Blob([text], {type: mime || 'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  }
+
+  function toggleCeiling(){
+    var known = $('ceiling').value === 'known';
+    $('ceiling-margin').style.display = known ? 'none' : '';
+    $('ceiling-known').style.display = known ? '' : 'none';
+  }
+
+  var FIELDS = ['aud','budget','cpm','freq','ctr0','ctr1','cpa0','cpa1','aov','margin','be'];
+  FIELDS.forEach(function(id){
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  $('ceiling').addEventListener('change', function(){ toggleCeiling(); render(); });
+
+  var presetButtons = document.querySelectorAll('.preset');
+  Array.prototype.forEach.call(presetButtons, function(btn){
+    btn.addEventListener('click', function(){
+      var pr = PRESETS[btn.getAttribute('data-preset')];
+      if (!pr) return;
+      $('aud').value = pr.aud;
+      $('budget').value = pr.budget;
+      $('cpm').value = pr.cpm;
+      $('freq').value = pr.freq;
+      $('ctr0').value = pr.ctr0;
+      $('ctr1').value = pr.ctr1;
+      $('cpa0').value = pr.cpa0;
+      $('cpa1').value = pr.cpa1;
+      $('aov').value = pr.aov;
+      $('margin').value = pr.margin;
+      $('be').value = pr.be;
+      Array.prototype.forEach.call(presetButtons, function(b){ b.classList.remove('is-on'); });
+      btn.classList.add('is-on');
+      render();
+    });
+  });
+
+  $('dl-csv').addEventListener('click', function(){ download('creative-fatigue-plan.csv', csvText(), 'text/csv;charset=utf-8'); });
+  $('copy-link').addEventListener('click', function(){
+    var btn = this, url = location.href;
+    function done(){ btn.textContent = 'Link copied'; setTimeout(function(){ btn.textContent = 'Copy link'; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ window.prompt('Copy this link', url); });
+    else window.prompt('Copy this link', url);
+  });
+
+  // hydrate from the query string
+  try {
+    var q = new URLSearchParams(location.search);
+    var map = {a: 'aud', b: 'budget', cpm: 'cpm', f: 'freq', c0: 'ctr0', c1: 'ctr1', p0: 'cpa0', p1: 'cpa1'};
+    var any = false;
+    Object.keys(map).forEach(function(k){
+      if (q.has(k)) { $(map[k]).value = q.get(k); any = true; }
+    });
+    if (q.has('be')) { $('ceiling').value = 'known'; $('be').value = q.get('be'); any = true; }
+    if (any) {
+      Array.prototype.forEach.call(presetButtons, function(b){ b.classList.remove('is-on'); });
+      toggleCeiling();
+    }
+  } catch (e) {}
+
+  render();
+})();
+</script>
+</body>
+</html>
