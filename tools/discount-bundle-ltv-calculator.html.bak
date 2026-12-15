@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discount, bundle &amp; LTV:CAC calculator — what a discount actually leaves</title>
+<meta name="description" content="Free calculator: price, cost, shipping, fees and returns become contribution margin and break-even ROAS at any discount — then a 2- or 3-unit bundle shows what one shipment and one CAC change, and repeat orders turn contribution into LTV, LTV:CAC and payback. No login.">
+<link rel="canonical" href="https://hmadae.github.io/tools/discount-bundle-ltv-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Discount, bundle &amp; LTV:CAC calculator — what a discount actually leaves">
+<meta property="og:description" content="A 20% discount on a 54% margin order takes 34% of the contribution. See what every discount, bundle and CAC leaves — contribution, break-even ROAS, LTV:CAC and payback.">
+<meta property="og:url" content="https://hmadae.github.io/tools/discount-bundle-ltv-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-discount-bundle-ltv-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Discount, bundle &amp; LTV:CAC calculator">
+<meta name="twitter:description" content="Free, no login: what a discount, a 2- or 3-unit bundle and a repeat order actually leave — contribution margin, break-even ROAS, LTV:CAC and payback.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-discount-bundle-ltv-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:22ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:60ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule)}
+.calc-out{padding:26px 26px 22px;background:var(--cream)}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:26px;padding-top:20px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field input:disabled{color:var(--faint);background:#f7f5f0}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.disc-row{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.disc-row button{font:inherit;font-size:11.5px;padding:9px 0;border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft);cursor:pointer;border-radius:0;flex:1;text-align:center}
+.disc-row button:hover{border-color:var(--accent);color:var(--accent)}
+.disc-row button.is-on{border-color:var(--accent);background:var(--accent-tint);color:var(--accent)}
+.derived{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);line-height:1.6}
+.derived b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:16px}
+.stat{background:#fff;padding:13px 14px}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.plan-line{font-size:13px;line-height:1.65;color:var(--ink-soft);background:#fff;border:1px solid var(--rule);padding:13px 15px;margin-bottom:10px}
+.plan-line b{color:var(--ink)}
+.plan-line.warn{background:#fbeee9;border-color:#e8c4b8;color:#7a2f1c}
+.plan-line.good{background:#eef5ef;border-color:#bcd4c5;color:#204d33}
+.plan-line+.plan-line{margin-top:-1px}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.table-mini th,.table-mini td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--rule)}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.table-mini td.n{white-space:nowrap}
+.table-mini td.live{background:#fff;font-weight:600}
+.up{color:#8f3823}
+.down{color:var(--green)}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.demo{margin:28px auto 0;max-width:760px;border:1px solid var(--rule);background:#fff}
+.demo video{display:block;width:100%;height:auto;aspect-ratio:1080/676;background:var(--cream)}
+.demo figcaption{font-size:11.5px;color:var(--muted);padding:9px 12px;border-top:1px solid var(--rule);margin:0;line-height:1.5}
+.demo figcaption b{color:var(--ink);font-weight:600}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:1fr}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Discount, Bundle & LTV:CAC Calculator","url":"https://hmadae.github.io/tools/discount-bundle-ltv-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free calculator that turns list price, product cost, shipping, payment fees and returns into contribution margin and break-even ROAS at any discount, then models a 2- or 3-unit bundle to show what one shipment per order changes, and turns repeat orders and CAC into LTV, LTV:CAC and payback in months.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-11","availability":"https://schema.org/InStock"},"featureList":["Contribution margin and break-even ROAS at a 0%, 10%, 20%, 30% or custom discount","Per-unit and per-order contribution for 2- and 3-unit bundles, with an extra bundle discount","The deepest bundle discount a 2- or 3-unit bundle can carry before it earns less than separate orders","The discount at which contribution reaches zero","LTV on contribution and on revenue, LTV:CAC, the CAC at 3:1 and payback in months from repeat orders and repurchase cadence","A discount x bundle matrix of break-even ROAS"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/index.html#tools"},{"@type":"ListItem","position":3,"name":"Discount, bundle & LTV:CAC calculator"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does a 20% discount actually cost?","acceptedAnswer":{"@type":"Answer","text":"More than 20% of the profit. On a $58 order with $16 of product, $6.50 of shipping, 2.9% payment fees and 4% returns, contribution is $31.50. At 20% off the order value falls to $46.40 and contribution to $20.70 — 34% of the contribution gone for 20% of the price. Break-even ROAS rises from 1.84x to 2.24x, and you need 1.52 orders to earn what one full-price order earned."}},{"@type":"Question","name":"Do bundles make more money than separate orders?","acceptedAnswer":{"@type":"Answer","text":"A bundle earns what it saves. Two units in one parcel pay shipping, packaging and pick once instead of twice, so at the same price per unit a 2-unit bundle earns $47.90 against $41.40 for two separate 20%-off orders. That gap is the discount budget: with $6.50 of shipping per order, a 2-unit bundle can carry about 7.5% extra discount before it earns less than two orders, and a 3-unit bundle about 10%. Past that, the bundle buys average order value and nothing else."}},{"@type":"Question","name":"What is a good LTV:CAC ratio?","acceptedAnswer":{"@type":"Answer","text":"3:1 on contribution LTV is a common target and a workable one: at a $43.58 contribution per order, 1.2 repeat orders and a $32 CAC the ratio is 3.0. Read it on contribution, not revenue — 3:1 on revenue LTV is closer to 1.5:1 on contribution. Payback matters as much: $32 against $43.58 an order pays back in 0.7 of an order, or about 2.2 months at a three-month repurchase cycle."}},{"@type":"Question","name":"Which LTV should I use, revenue or contribution?","acceptedAnswer":{"@type":"Answer","text":"Contribution. Revenue LTV counts money that the product, the shipping, the payment fee and the returns have already spent. This calculator shows both and divides CAC by the contribution figure, because that is the cash the customer actually returns."}},{"@type":"Question","name":"How deep can a discount go before it destroys the margin?","acceptedAnswer":{"@type":"Answer","text":"Until contribution reaches zero: 1 - (product cost + shipping) / ((1 - return rate - payment fee) x price). At the defaults that is 58.3% off. That is the arithmetic ceiling, not a target: fixed costs, CAC and the profit you want live above it, so the working ceiling is lower by about the profit margin you keep."}},{"@type":"Question","name":"Does a discount pay for itself through repeat purchases?","acceptedAnswer":{"@type":"Answer","text":"Only if it buys more orders than it costs. A 20% discount cuts contribution per order from $31.50 to $20.70, so the same customer has to place 3.35 orders instead of 2.2 to leave the same lifetime contribution — 1.15 extra orders per customer, just to stand still. If your discount does not move repeat rate by that much, it is a transfer to the customer."}},{"@type":"Question","name":"Can I model a 3-for-2 offer?","acceptedAnswer":{"@type":"Answer","text":"Yes. A 3-for-2 is 33.3% off a three-unit bundle: set units per order to 3 and the extra bundle discount to 33.3%, with the sitewide discount at 0%. The calculator then shows the order value of two units and what the offer leaves after three units of product and one shipment."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#kits">The kits</a>
+      <a href="../products/ecommerce-growth-bundle.html">Bundle $79</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../free-ecommerce-growth-checklist.html">Free checklist</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="../index.html#tools">Tools</a><span>/</span>Discount, bundle &amp; LTV:CAC calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · no login · runs in your browser</p>
+    <h1>What does a discount actually leave you?</h1>
+    <p class="lede">A discount is not a price change; it is a margin decision that the ad account has to pay for. Enter one order — price, product cost, shipping, payment fee, returns — then the discount, the bundle size and the customer behind it. The calculator returns what is left per order, the break-even ROAS that discount now demands, the deepest bundle discount the numbers can carry, and what the customer is worth against a CAC.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="skincare">Skincare DTC</button>
+      <button class="preset" type="button" data-preset="apparel">Apparel 2-pack</button>
+      <button class="preset" type="button" data-preset="supplement">Supplement 3-pack</button>
+    </div>
+
+    <figure class="demo">
+      <video src="../assets/demo/tool-04-discount-bundle-ltv-demo.mp4" width="1080" height="676" autoplay loop muted playsinline preload="metadata" aria-label="Seven-second silent preview: the discount, bundle and LTV:CAC calculator changing the discount and bundle size"></video>
+      <figcaption><b>Seven seconds, no audio.</b> The calculator on this page moving the discount and the bundle size — the same fields are live just below.</figcaption>
+    </figure>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>One order, before the discount</h2>
+
+        <div class="field-duo">
+          <div class="field">
+            <label for="price">List price, one unit <span>USD</span></label>
+            <input id="price" type="number" min="1" max="100000" step="1" value="58" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="cogs">Product cost, one unit <span>USD</span></label>
+            <input id="cogs" type="number" min="0" max="100000" step="0.5" value="16" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="ship">Shipping per order <span>USD</span></label>
+            <input id="ship" type="number" min="0" max="200" step="0.5" value="6.5" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="fee">Payment fee <span>% of order</span></label>
+            <input id="fee" type="number" min="0" max="20" step="0.1" value="2.9" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field">
+          <label for="ret">Return rate <span>% of orders</span></label>
+          <input id="ret" type="number" min="0" max="90" step="0.5" value="4" inputmode="decimal">
+        </div>
+
+        <h2 class="grp">The discount and the bundle</h2>
+
+        <div class="disc-row" id="disc-row">
+          <button type="button" data-disc="0">0%</button>
+          <button type="button" data-disc="10">10%</button>
+          <button type="button" class="is-on" data-disc="20">20%</button>
+          <button type="button" data-disc="30">30%</button>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="disc">Discount <span>% off list</span></label>
+            <input id="disc" type="number" min="0" max="95" step="0.5" value="20" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="units">Units per order <span>bundle size</span></label>
+            <select id="units">
+              <option value="1">1 · single unit</option>
+              <option value="2" selected>2 · two-pack</option>
+              <option value="3">3 · three-pack</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bdisc">Extra bundle discount <span>% off, on top</span></label>
+          <input id="bdisc" type="number" min="0" max="60" step="0.5" value="5" inputmode="decimal">
+        </div>
+
+        <h2 class="grp">The customer behind the order</h2>
+
+        <div class="field-duo">
+          <div class="field">
+            <label for="repeats">Repeat orders <span>per customer</span></label>
+            <input id="repeats" type="number" min="0" max="40" step="0.1" value="1.2" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="months">Repurchase cycle <span>months</span></label>
+            <input id="months" type="number" min="0.5" max="36" step="0.5" value="3" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cac">CAC <span>USD per customer</span></label>
+            <input id="cac" type="number" min="0" max="100000" step="1" value="32" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="target">Profit you keep <span>% of revenue</span></label>
+            <input id="target" type="number" min="0" max="80" step="1" value="15" inputmode="decimal">
+          </div>
+        </div>
+
+        <p class="derived" id="derived">—</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>What one order leaves</h2>
+        <div class="stats" id="stats">
+          <div class="stat"><div class="k">Order value</div><div class="v">—</div></div>
+          <div class="stat"><div class="k">Contribution / order</div><div class="v">—</div></div>
+          <div class="stat"><div class="k">Contribution margin</div><div class="v">—</div></div>
+          <div class="stat"><div class="k">Break-even ROAS</div><div class="v">—</div></div>
+        </div>
+
+        <h2>The discount, priced</h2>
+        <div class="plan-line" id="disc-line">—</div>
+        <div class="plan-line" id="bundle-line">—</div>
+
+        <h2 style="margin-top:20px">What the customer is worth</h2>
+        <div class="stats" id="ltv-stats">
+          <div class="stat"><div class="k">LTV · contribution</div><div class="v">—</div></div>
+          <div class="stat"><div class="k">LTV · revenue</div><div class="v">—</div></div>
+          <div class="stat"><div class="k">LTV : CAC</div><div class="v">—</div></div>
+          <div class="stat"><div class="k">Payback</div><div class="v">—</div></div>
+        </div>
+        <div class="plan-line" id="ltv-line">—</div>
+
+        <h2 style="margin-top:20px">Every discount, every bundle</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="matrix">
+            <thead><tr><th>Discount</th><th>1 unit</th><th>2 units</th><th>3 units</th></tr></thead>
+            <tbody><tr><td colspan="4">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="matrix-note">—</p>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" id="dl-csv" type="button">Download numbers (CSV)</button>
+          <button class="btn btn--ghost btn--sm" id="copy-link" type="button">Copy link</button>
+        </div>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out under “How the maths works” below and can be run by hand.</p></noscript>
+      </div>
+    </div>
+    <p class="calc-note">All figures in USD, per order and per month of 30 days. Contribution is what the order leaves after product cost, shipping, payment fees and returns, before ad spend and before fixed costs. Planning arithmetic, not a forecast.</p>
+  </div>
+</section>
+
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">Every store runs discounts, and almost none of them know what a discount costs. The number on the banner is a percentage of the price; the number that decides whether the month works is a percentage of the contribution, and the two are never the same. On a 54% margin order, 20% off removes 34% of the contribution. Add a bundle and the arithmetic moves in the other direction, because a bundle ships once and a customer is acquired once. This page puts both on the same screen, then carries the result into LTV and CAC.</p>
+
+    <h2>A discount is a margin decision, not a price decision</h2>
+    <p>Take one order: $58 list price, $16 of landed product cost, $6.50 to ship and pack, 2.9% in payment fees, 4% of orders returned. Before any discount it leaves $31.50 — a 54.3% contribution margin, so break-even ROAS is 1.84×. Now run the same order through the four discounts a store actually uses:</p>
+    <div class="table-wrap"><table><thead><tr><th>Discount</th><th>Order value</th><th>Contribution</th><th>Margin</th><th>Break-even ROAS</th></tr></thead><tbody>
+      <tr><td>0%</td><td>$58.00</td><td>$31.50</td><td>54.3%</td><td>1.84×</td></tr>
+      <tr><td>10%</td><td>$52.20</td><td>$26.10</td><td>50.0%</td><td>2.00×</td></tr>
+      <tr><td>20%</td><td>$46.40</td><td>$20.70</td><td>44.6%</td><td>2.24×</td></tr>
+      <tr><td>30%</td><td>$40.60</td><td>$15.30</td><td>37.7%</td><td>2.65×</td></tr>
+    </tbody></table></div>
+    <p class="small">Product cost, shipping and fees stay where they were while the price moves. That is the whole mechanism: a discount cuts the top line and leaves the cost line intact, so it takes a larger share of the margin than of the price.</p>
+    <p>Read the 20% row twice. Revenue falls $11.60; contribution falls $10.80 — 34% of the contribution for 20% of the price. To earn what one full-price order earned, you need 1.52 orders at the discounted price, and the ROAS the ad account now has to clear is 2.24× instead of 1.84×. Nothing about the campaign changed; the promotion changed the arithmetic under it. That is why a store can report a record week of revenue and a worse month of profit, and why the same 20% banner that works in January is ruinous in a month when the auction is expensive.</p>
+    <p>The gap widens as the margin thins. At 30% off, break-even ROAS is 2.65× and the contribution is $15.30 — half of what it was, from a discount less than a third. A store that discounts to rescue a slow week is usually buying orders at a break-even ROAS it cannot reach, then calling the result a traffic problem.</p>
+
+    <h2>Bundles: the one discount that can raise the margin</h2>
+    <p>A bundle changes the cost side, not just the price side. Two units in one parcel pay shipping, packing and the picker once instead of twice; the payment fee scales with the value, so it does not help, but the fixed part of a per-order cost does. Set the same 20% sitewide discount and change only the bundle:</p>
+    <div class="table-wrap"><table><thead><tr><th>Order</th><th>Order value</th><th>Contribution</th><th>Contribution / unit</th><th>Shipping / unit</th><th>Break-even ROAS</th></tr></thead><tbody>
+      <tr><td>1 unit</td><td>$46.40</td><td>$20.70</td><td>$20.70</td><td>$6.50</td><td>2.24×</td></tr>
+      <tr><td>2 units, no extra discount</td><td>$92.80</td><td>$47.90</td><td>$23.95</td><td>$3.25</td><td>1.94×</td></tr>
+      <tr><td>2 units, 5% extra</td><td>$88.16</td><td>$43.58</td><td>$21.79</td><td>$3.25</td><td>2.02×</td></tr>
+      <tr><td>2 units, 15% extra</td><td>$78.88</td><td>$34.94</td><td>$17.47</td><td>$3.25</td><td>2.26×</td></tr>
+      <tr><td>3 units, 5% extra</td><td>$132.24</td><td>$68.62</td><td>$22.87</td><td>$2.17</td><td>1.93×</td></tr>
+    </tbody></table></div>
+    <p>Two things are happening at once, and they pull in opposite directions. The bundle halves the shipping per unit — $6.50 to $3.25 on a two-pack, $2.17 on a three-pack — which raises contribution per unit. The extra bundle discount lowers the price per unit, which lowers it. The bundle is worth doing only while the first effect is bigger than the second, and there is an exact point where they cross.</p>
+    <p>That point is the number worth remembering. A bundle can carry an extra discount of about (units − 1) × shipping ÷ (units × the order value after discount, less fees and returns). At $58 with $6.50 of shipping and 20% off, a two-pack can carry 7.5% extra before it earns less per order than two separate orders; a three-pack, 10.0%. Above that, the bundle still raises average order value — and it is still worth doing for the CAC reason below — but it is no longer paying for itself out of shipping. It is paying for itself out of acquisition.</p>
+    <p>This is where most bundle offers go wrong. A "buy 2, save 15%" on a store whose shipping costs $6.50 and whose price is $58 is 7.5 points past the free lunch: the bundle now costs $34.94 in contribution against $41.40 for the two separate orders it replaces. It might still convert better, and converting better is a real benefit — but it is a benefit you have to measure, not a saving you can assume. The calculator prints the crossing point for your numbers so the offer can be designed around it instead of discovered after a quarter of it.</p>
+
+    <h2>What the customer is worth, and why the bundle helps twice</h2>
+    <p>Contribution per order is only half of a unit economic. A customer who comes back is worth the contribution of every order, and CAC is paid once, per customer — not per order, and certainly not per unit. With the two-pack at 5% extra, 1.2 repeat orders per customer, a three-month repurchase cycle and a $32 CAC:</p>
+    <div class="table-wrap"><table><thead><tr><th>Repeat orders</th><th>LTV · contribution</th><th>LTV · revenue</th><th>LTV : CAC at $32</th></tr></thead><tbody>
+      <tr><td>0</td><td>$43.58</td><td>$88.16</td><td>1.36 : 1</td></tr>
+      <tr><td>1</td><td>$87.15</td><td>$176.32</td><td>2.72 : 1</td></tr>
+      <tr><td>1.2 (as entered)</td><td>$95.87</td><td>$193.95</td><td>3.00 : 1</td></tr>
+      <tr><td>2</td><td>$130.73</td><td>$264.48</td><td>4.09 : 1</td></tr>
+      <tr><td>3</td><td>$174.31</td><td>$352.64</td><td>5.45 : 1</td></tr>
+    </tbody></table></div>
+    <p>The ratio is 3.0 at the inputs as entered, and $32 pays back in 0.73 of an order — about 2.2 months at a three-month cycle. Both numbers matter, and they answer different questions. The ratio says whether the customer is worth acquiring at all over the lifetime you modelled; payback says whether the cash comes back before the next stock order. A 5:1 ratio with an 11-month payback is a store that will run out of cash while being technically profitable.</p>
+    <p>Now the second reason to bundle, which has nothing to do with shipping. The same customer, buying single units at 20% off, is worth $45.54 in contribution over 2.2 orders. Buying two-packs, the same customer is worth $95.87 — 2.1× as much at exactly the same CAC. A bundle does not make the customer more loyal; it makes each acquisition carry twice the margin, which is the same thing as halving CAC without touching the ad account. That is why bundling is the discount lever worth testing first, and why it is worth measuring separately from the percentage on the banner.</p>
+    <p>It is also why a discount is not automatically a customer-acquisition strategy. A 20% discount cuts contribution per order from $31.50 to $20.70, so a customer has to place 3.35 orders instead of 2.2 to leave the same lifetime contribution: 1.15 extra orders per customer, just to stand still. If the promotion does not move repeat rate by that much — and most do not — the discount is a transfer from the store to the customer, paid for out of the margin that was going to fund the next test.</p>
+
+    <h2>Three stores, three discount ceilings</h2>
+    <p>Every store has a discount level at which contribution reaches zero, and a bundle discount at which a bundle stops beating separate orders. Both are arithmetic, and they are far apart by category:</p>
+    <div class="table-wrap"><table><thead><tr><th>Store</th><th>Contribution margin</th><th>Break-even ROAS</th><th>Discount where contribution hits zero</th><th>2-unit bundle can carry</th></tr></thead><tbody>
+      <tr><td>Skincare · 4% returns</td><td>54.3%</td><td>1.84×</td><td>58.3% off</td><td>6.0% extra</td></tr>
+      <tr><td>Apparel · 22% returns</td><td>32.7%</td><td>3.06×</td><td>43.6% off</td><td>5.8% extra</td></tr>
+      <tr><td>Supplement · 6% returns</td><td>61.4%</td><td>1.63×</td><td>67.4% off</td><td>4.3% extra</td></tr>
+    </tbody></table></div>
+    <p class="small">Presets are illustrative, not benchmarks: they show the shape of each category's economics, not what your store should achieve.</p>
+    <p>The ceilings are not permission. That 58.3% is the point where the product cost, the shipping, the fee and the returns have eaten the entire contribution — before fixed costs, before CAC, before the profit you are in business to keep. A store that discounts at half its ceiling is already running on the hope of volume. The gap between "contribution is still positive" and "this discount pays for itself" is the whole subject of this page.</p>
+    <p>The bundle column is the more practical one, and it is smaller than most offers assume. A supplement store with $5 of shipping on a $64 product can offer about 4.3% extra off a two-pack before the bundle earns less than two separate orders; skincare and apparel can manage around 6%. Anything deeper is a bet on conversion, not a saving. If you are going to make that bet, make it with a test that can read the answer — the <a href="ad-test-budget-calculator.html">ad test budget calculator</a> says how much traffic the test needs before the difference is real.</p>
+
+    <h2>How the maths works</h2>
+    <p>Six lines, in this order:</p>
+    <ul>
+      <li>order value = units × list price × (1 − discount) × (1 − extra bundle discount)</li>
+      <li>contribution = order value × (1 − return rate) − units × product cost − shipping − fee% × order value</li>
+      <li>contribution margin = contribution ÷ order value · break-even ROAS = order value ÷ contribution</li>
+      <li>discount ceiling = 1 − (units × product cost + shipping) ÷ (units × list price × (1 − return rate − fee))</li>
+      <li>bundle discount the bundle can carry = (units − 1) × shipping ÷ (units × order value after discount × (1 − return rate − fee))</li>
+      <li>LTV = contribution × (1 + repeat orders) · LTV:CAC = LTV ÷ CAC · payback = CAC ÷ contribution × months between orders</li>
+    </ul>
+    <p>Assumptions worth stating plainly: a returned order gives back its revenue and keeps product cost, shipping and the fee; shipping is charged once per order and does not grow with the second or third unit; the payment fee is a flat percentage with no fixed part; every unit in a bundle is the same product at the same cost; repeat orders are an average, not a curve, and happen at a fixed interval. Each of those is an approximation you can measure and replace — the calculator is only as honest as the inputs.</p>
+    <p>The same formulas run as code, with tests, in an open-source library: <a href="https://github.com/HMadae/ad-math-utils" rel="noopener">Inspect the exact JS/TS &amp; Python formulas on GitHub ↗</a>.</p>
+
+    <h2>What it will not do</h2>
+    <ul>
+      <li>It will not tell you how much a discount lifts conversion. That is an elasticity question, and the only honest answer is a test on your own traffic.</li>
+      <li>It will not model a mixed basket, a gift-with-purchase or a tiered "spend $100, save $20" threshold. Approximate the first with a blended order value, and treat the rest as a discount with a threshold.</li>
+      <li>It will not price the second unit's different cost, such as a cheaper refill or a heavier parcel. Enter the average unit cost.</li>
+      <li>It will not replace your P&amp;L. Fixed costs — creative, tools, salaries — live above the line this page computes.</li>
+    </ul>
+
+    <h2>Where this goes next</h2>
+    <p>The discount sets the floor; the other four tools work the same numbers from the other side. The <a href="roas-breakeven-calculator.html">ROAS and break-even calculator</a> takes the same order without a bundle and adds a profit target, so the ROAS you need stops being a benchmark. The <a href="ad-test-budget-calculator.html">ad test budget calculator</a> turns a discount-versus-no-discount test into a sample size and a cost. The <a href="ad-account-audit.html">ad account audit</a> checks what a pasted export is actually buying against the floor this page just moved. And the <a href="creative-fatigue-calculator.html">creative fatigue &amp; frequency calculator</a> says when the offer that carries the discount runs out of audience. If the question is which structure an agency's spreadsheet gets wrong, <a href="../guides/roas-spreadsheet-vs-live-calculator.html">the spreadsheet-versus-calculator guide</a> walks through it line by line.</p>
+
+    <div class="next-strip">
+      <a href="roas-breakeven-calculator.html"><span>Free tool</span>ROAS &amp; break-even calculator — contribution margin, break-even ROAS and the ROAS your profit target needs</a>
+      <a href="ad-test-budget-calculator.html"><span>Free tool</span>Ad test budget calculator — what one honest test costs, and the smallest lift your budget can read</a>
+      <a href="ad-account-audit.html"><span>Free tool</span>Ad account audit — paste an Ads Manager export, get cut / keep / scale per ad</a>
+      <a href="creative-fatigue-calculator.html"><span>Free tool</span>Creative fatigue &amp; frequency calculator — how many days of life the creative has, and the budget its audience can take</a>
+    </div>
+
+    <div class="cta-box">
+      <p class="kicker">$0 · PDF + mini Excel · email only</p>
+      <h2>Keep the page, not the tab</h2>
+      <p>You just found what the discount leaves. Here is the page you print next to the price list — the six formulas behind these numbers, in the order they change the answer: contribution margin after refunds, break-even and target ROAS, break-even CPA, the sample a test needs, and the discount a margin can carry — plus a three-tab Excel that holds your own inputs. Free, no card.</p>
+      <div class="btn-row">
+        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the free cheatsheet ↗</a>
+        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-audit-starter-pack" rel="noopener">The working version — $6 with PH50</a>
+      </div>
+      <p class="cta-fine">Starter Pack keeps the numbers week to week (unit-economics tracker, sample size planner, 10-page store audit). Code <strong>PH50</strong> takes it from $12 to $6 until 22 December 2026.</p>
+    </div>
+
+    <div class="note">
+      <p class="kicker">The kit behind the numbers · $29 launch price</p>
+      <h3>Meta Ads Creative Testing Kit</h3>
+      <p>Once the discount has moved the floor, the budget has to test its way back above it. A 44-page playbook plus the test calendar, the variant tracker and the decision log — so the next promotion is measured instead of assumed. The first three kits together are $79 instead of $147, and with the launch code <strong>LAUNCH40</strong> they come to $47.40. The <strong>PH50</strong> code takes 50% off at Gumroad while its 20 uses last, to 22 December.</p>
+      <div class="btn-row">
+        <a class="btn" href="../products/meta-ads-creative-testing-kit.html">See what's in the kit →</a>
+        <a class="btn btn--ghost" href="../products/ecommerce-growth-bundle.html">The $79 bundle</a>
+      </div>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How much does a 20% discount actually cost?</summary><div class="a"><p>More than 20% of the profit. On a $58 order with $16 of product, $6.50 of shipping, 2.9% payment fees and 4% returns, contribution is $31.50. At 20% off the order value falls to $46.40 and contribution to $20.70 — 34% of the contribution gone for 20% of the price. Break-even ROAS rises from 1.84× to 2.24×, and you need 1.52 orders to earn what one full-price order earned.</p></div></details>
+      <details><summary>Do bundles make more money than separate orders?</summary><div class="a"><p>A bundle earns what it saves. Two units in one parcel pay shipping, packaging and pick once instead of twice, so at the same price per unit a 2-unit bundle earns $47.90 against $41.40 for two separate 20%-off orders. That gap is the discount budget: with $6.50 of shipping per order, a 2-unit bundle can carry about 7.5% extra discount before it earns less than two orders, and a 3-unit bundle about 10%. Past that, the bundle buys average order value and nothing else.</p></div></details>
+      <details><summary>What is a good LTV:CAC ratio?</summary><div class="a"><p>3:1 on contribution LTV is a common target and a workable one: at a $43.58 contribution per order, 1.2 repeat orders and a $32 CAC the ratio is 3.0. Read it on contribution, not revenue — 3:1 on revenue LTV is closer to 1.5:1 on contribution. Payback matters as much: $32 against $43.58 an order pays back in 0.7 of an order, or about 2.2 months at a three-month repurchase cycle.</p></div></details>
+      <details><summary>Which LTV should I use, revenue or contribution?</summary><div class="a"><p>Contribution. Revenue LTV counts money that the product, the shipping, the payment fee and the returns have already spent. This calculator shows both and divides CAC by the contribution figure, because that is the cash the customer actually returns.</p></div></details>
+      <details><summary>How deep can a discount go before it destroys the margin?</summary><div class="a"><p>Until contribution reaches zero: 1 − (product cost + shipping) ÷ ((1 − return rate − payment fee) × price). At the defaults that is 58.3% off. That is the arithmetic ceiling, not a target: fixed costs, CAC and the profit you want live above it, so the working ceiling is lower by about the profit margin you keep.</p></div></details>
+      <details><summary>Does a discount pay for itself through repeat purchases?</summary><div class="a"><p>Only if it buys more orders than it costs. A 20% discount cuts contribution per order from $31.50 to $20.70, so the same customer has to place 3.35 orders instead of 2.2 to leave the same lifetime contribution — 1.15 extra orders per customer, just to stand still. If your discount does not move repeat rate by that much, it is a transfer to the customer.</p></div></details>
+      <details><summary>Can I model a 3-for-2 offer?</summary><div class="a"><p>Yes. A 3-for-2 is 33.3% off a three-unit bundle: set units per order to 3 and the extra bundle discount to 33.3%, with the sitewide discount at 0%. The calculator then shows the order value of two units and what the offer leaves after three units of product and one shipment.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — no company data is collected, and none of the figures is a guarantee of results. Prices on the shop pages are the current ones; the calculator charges nothing.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The kits</h4>
+        <ul>
+          <li><a href="../products/12-block-product-page-kit.html">Product page kit</a></li>
+          <li><a href="../products/meta-ads-creative-testing-kit.html">Meta ads kit</a></li>
+          <li><a href="../products/micro-influencer-campaign-playbook.html">Influencer playbook</a></li>
+          <li><a href="../products/small-team-ai-ops-system.html">AI ops system</a></li>
+          <li><a href="../products/ecommerce-growth-bundle.html">Bundle (kits 01–03) · $79</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 5 free calculators + 5 actors</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var MONTH = 1;
+
+  var PRESETS = {
+    skincare:   {price: 58, cogs: 16, ship: 6.5, fee: 2.9, ret: 4,  disc: 20, units: 2, bdisc: 5,  repeats: 1.2, months: 3, cac: 32, target: 15},
+    apparel:    {price: 92, cogs: 31, ship: 8,   fee: 2.9, ret: 22, disc: 20, units: 2, bdisc: 5,  repeats: 0.8, months: 4, cac: 20, target: 10},
+    supplement: {price: 64, cogs: 14, ship: 5,   fee: 2.9, ret: 6,  disc: 15, units: 3, bdisc: 8,  repeats: 2.0, months: 1.5, cac: 70, target: 20}
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function val(id, def, min, max){
+    var v = parseFloat($(id).value);
+    if (!isFinite(v)) v = def;
+    if (v < min) v = min;
+    if (v > max) v = max;
+    return v;
+  }
+  function usd(n){
+    if (!isFinite(n)) return '—';
+    var neg = n < 0;
+    n = Math.abs(n);
+    var s = (n >= 1000) ? '$' + Math.round(n).toLocaleString('en-US') : '$' + n.toFixed(2);
+    return (neg ? '−' : '') + s;
+  }
+  function money(n){
+    if (!isFinite(n)) return '—';
+    return (n < 0 ? '−$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US');
+  }
+  function pct(x, dec){
+    if (!isFinite(x)) return '—';
+    dec = (dec === undefined) ? 1 : dec;
+    return (x * 100).toFixed(dec) + '%';
+  }
+  function mult(x){
+    if (!isFinite(x) || x <= 0) return '—';
+    return x.toFixed(2) + '×';
+  }
+  function ratio(x){
+    if (!isFinite(x)) return '—';
+    return x.toFixed(2) + ' : 1';
+  }
+  function num(n){ return isFinite(n) ? Math.round(n).toLocaleString('en-US') : '—'; }
+  function todayISO(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function unit(p){
+    var keep = 1 - p.ret - p.fee;                       // share of the order value left after returns and fees
+    var bd = (p.units > 1) ? p.bdisc : 0;
+    var aov = p.units * p.price * (1 - p.disc) * (1 - bd);
+    var cm = aov * keep - p.units * p.cogs - p.ship;
+    var margin = aov > 0 ? cm / aov : 0;
+    var be = cm > 0 ? aov / cm : Infinity;
+    var ceiling = (keep > 0) ? 1 - (p.units * p.cogs + p.ship) / (keep * p.units * p.price) : 0;
+    var carry = (p.units > 1 && keep > 0) ? (p.units - 1) * p.ship / (keep * p.units * p.price * (1 - p.disc)) : NaN;
+    var allow = margin - p.target;
+    return {
+      keep: keep, aov: aov, cm: cm, margin: margin, be: be, beCpa: cm,
+      perUnit: cm / p.units, shipUnit: p.ship / p.units, feeAmt: p.fee * aov,
+      ceiling: ceiling, carry: carry,
+      targetRoas: allow > 0 ? 1 / allow : Infinity
+    };
+  }
+
+  function customer(p, u){
+    var orders = 1 + p.repeats;
+    var ltvC = u.cm * orders;
+    var ltvR = u.aov * orders;
+    return {
+      orders: orders, ltvC: ltvC, ltvR: ltvR,
+      ratio: p.cac > 0 ? ltvC / p.cac : Infinity,
+      maxCac: ltvC / 3,
+      paybackOrders: u.cm > 0 ? p.cac / u.cm : Infinity,
+      paybackMonths: u.cm > 0 ? (p.cac / u.cm) * p.months : Infinity,
+      covered: u.cm > 0 && (p.cac / u.cm) <= orders
+    };
+  }
+
+  function readInputs(){
+    var p = {
+      price: val('price', 58, 0.01, 100000),
+      cogs: val('cogs', 16, 0, 100000),
+      ship: val('ship', 6.5, 0, 1000),
+      fee: val('fee', 2.9, 0, 20) / 100,
+      ret: val('ret', 4, 0, 90) / 100,
+      disc: val('disc', 20, 0, 95) / 100,
+      units: parseInt($('units').value, 10) || 1,
+      bdisc: val('bdisc', 5, 0, 60) / 100,
+      repeats: val('repeats', 1.2, 0, 40),
+      months: val('months', 3, 0.5, 36),
+      cac: val('cac', 32, 0, 100000),
+      target: val('target', 15, 0, 80) / 100
+    };
+    return p;
+  }
+
+  var last = null;
+
+  function render(){
+    var p = readInputs();
+    var u = unit(p);
+    var c = customer(p, u);
+
+    $('bdisc').disabled = (p.units === 1);
+    Array.prototype.forEach.call(document.querySelectorAll('#disc-row button'), function(b){
+      b.classList.toggle('is-on', Math.abs(parseFloat(b.getAttribute('data-disc')) - p.disc * 100) < 0.001);
+    });
+
+    $('derived').innerHTML =
+      'shipping <b>' + usd(u.shipUnit) + '</b> a unit · payment fee <b>' + usd(u.feeAmt) + '</b> an order · ' +
+      'kept after returns and fees <b>' + pct(u.keep, 1) + '</b> · ' +
+      'contribution <b>' + usd(u.perUnit) + '</b> a unit';
+
+    $('stats').innerHTML =
+      '<div class="stat"><div class="k">Order value</div><div class="v">' + usd(u.aov) + '</div>' +
+        '<div class="s">' + p.units + (p.units > 1 ? ' units' : ' unit') + ' at ' + pct(p.disc, 0) +
+        (p.units > 1 ? ' off, less ' + pct(p.bdisc, 0) + ' bundle' : ' off') + '</div></div>' +
+      '<div class="stat"><div class="k">Contribution / order</div><div class="v"' + (u.cm > 0 ? '' : ' style="color:#8f3823"') + '>' + usd(u.cm) + '</div>' +
+        '<div class="s">' + usd(u.perUnit) + ' a unit, after everything variable</div></div>' +
+      '<div class="stat"><div class="k">Contribution margin</div><div class="v"' + (u.cm > 0 ? '' : ' style="color:#8f3823"') + '>' + pct(u.margin, 1) + '</div>' +
+        '<div class="s">before ads and fixed costs</div></div>' +
+      '<div class="stat"><div class="k">Break-even ROAS</div><div class="v">' + mult(u.be) + '</div>' +
+        '<div class="s">' + (isFinite(u.targetRoas) ? mult(u.targetRoas) + ' keeps ' + pct(p.target, 0) : 'profit target not reachable') + '</div></div>';
+
+    // ---- the discount line
+    var full = unit(Object.assign({}, p, {disc: 0}));
+    var d = $('disc-line');
+    d.className = 'plan-line';
+    if (u.cm <= 0) {
+      d.className = 'plan-line warn';
+      d.innerHTML = '<b>At ' + pct(p.disc, 1) + ' off this order loses money before it is advertised.</b> ' +
+        'Contribution is ' + usd(u.cm) + ' an order: the product cost, the shipping, the fee and the returns now exceed what the order brings in. ' +
+        (u.ceiling > 0
+          ? 'The discount where contribution reaches zero is ' + pct(u.ceiling, 1) + ' off at this bundle size.'
+          : 'At list price this order is already under water, so no discount level fixes it — price, product cost, shipping or returns have to move.');
+    } else if (p.disc < 0.005) {
+      var ten = unit(Object.assign({}, p, {disc: 0.10}));
+      d.className = 'plan-line good';
+      d.innerHTML = '<b>No discount: this is the full-price floor.</b> The order leaves ' + usd(u.cm) +
+        ' — a ' + pct(u.margin, 1) + ' contribution margin, so break-even ROAS is ' + mult(u.be) + '. ' +
+        'The first 10% off would take ' + usd(u.cm - ten.cm) + ' of that and move the floor to ' + mult(ten.be) +
+        '; contribution reaches zero at ' + pct(u.ceiling, 1) + ' off.';
+    } else {
+      var lost = full.cm - u.cm;
+      var shareC = full.cm > 0 ? lost / full.cm : 0;
+      var ordersFor = u.cm > 0 ? full.cm / u.cm : Infinity;
+      d.innerHTML = '<b>' + pct(p.disc, 1) + ' off takes ' + usd(lost) + ' of contribution.</b> ' +
+        'That is ' + pct(shareC, 1) + ' of the contribution for ' + pct(p.disc, 1) + ' of the price, and break-even ROAS moves from ' +
+        mult(full.be) + ' to ' + mult(u.be) + '. ' +
+        (isFinite(ordersFor) ? 'You need ' + ordersFor.toFixed(2) + ' of these orders to earn what one full-price order earned. ' : '') +
+        'Contribution reaches zero at ' + pct(u.ceiling, 1) + ' off.';
+    }
+
+    // ---- the bundle line
+    var b = $('bundle-line');
+    b.className = 'plan-line';
+    if (p.units === 1) {
+      var two = unit(Object.assign({}, p, {units: 2, bdisc: 0}));
+      var three = unit(Object.assign({}, p, {units: 3, bdisc: 0}));
+      if (two.cm <= 0) {
+        b.className = 'plan-line warn';
+        b.innerHTML = '<b>At these numbers a two-pack loses money too: ' + usd(two.cm) + ' an order.</b> ' +
+          'Bundling does not rescue an order that is already under water — the extra unit carries its own product cost, ' +
+          'and one shipment does not cover the difference. Price, product cost, shipping or returns have to move first.';
+      } else {
+      b.innerHTML = '<b>A two-pack at the same price per unit earns ' + usd(two.cm) + '.</b> ' +
+        'That is ' + usd(two.cm - 2 * u.cm) + ' more than two separate orders, because you ship once instead of twice. ' +
+        'It can carry about ' + pct(two.carry, 1) + ' extra bundle discount before it earns less than two orders' +
+        (isFinite(three.carry) ? ', and a three-pack about ' + pct(three.carry, 1) : '') + '.';
+      }
+    } else {
+      var sep = 2 * u.cm;
+      var vs = u.cm - p.units * unit(Object.assign({}, p, {units: 1, bdisc: 0})).cm;
+      b.className = 'plan-line ' + (vs >= 0 ? 'good' : 'warn');
+      b.innerHTML = '<b>' + p.units + ' units in one parcel earn ' + usd(u.cm) + ', against ' + usd(p.units * unit(Object.assign({}, p, {units: 1, bdisc: 0})).cm) + ' as separate orders.</b> ' +
+        (vs >= 0
+          ? 'The bundle is ahead by ' + usd(vs) + ' an order: the shipping is paid once, and the ' + pct(p.bdisc, 1) + ' extra discount does not eat all of it. '
+          : 'The ' + pct(p.bdisc, 1) + ' extra discount costs more than the second shipment saves, so the bundle is behind by ' + usd(-vs) + ' an order. ') +
+        'This bundle can carry about ' + pct(u.carry || 0, 1) + ' extra discount before it stops beating separate orders; you are at ' + pct(p.bdisc, 1) + '.';
+    }
+
+    // ---- LTV
+    $('ltv-stats').innerHTML =
+      '<div class="stat"><div class="k">LTV · contribution</div><div class="v">' + usd(c.ltvC) + '</div>' +
+        '<div class="s">' + c.orders.toFixed(2) + ' orders a customer</div></div>' +
+      '<div class="stat"><div class="k">LTV · revenue</div><div class="v">' + usd(c.ltvR) + '</div>' +
+        '<div class="s">the same orders, before costs</div></div>' +
+      '<div class="stat"><div class="k">LTV : CAC</div><div class="v">' + (isFinite(c.ratio) ? c.ratio.toFixed(2) + '×' : '—') + '</div>' +
+        '<div class="s">' + usd(p.cac) + ' to acquire · 3:1 allows ' + usd(c.maxCac) + '</div></div>' +
+      '<div class="stat"><div class="k">Payback</div><div class="v">' + (isFinite(c.paybackMonths) ? c.paybackMonths.toFixed(1) + ' mo' : '—') + '</div>' +
+        '<div class="s">' + (isFinite(c.paybackOrders) ? c.paybackOrders.toFixed(2) + ' orders of contribution' : '—') + '</div></div>';
+
+    var l = $('ltv-line');
+    l.className = 'plan-line' + (c.covered ? '' : ' warn');
+    if (u.cm <= 0) {
+      l.innerHTML = '<b>No customer value to compute.</b> A negative contribution per order makes LTV negative however often the customer returns; fix the discount or the order economics first.';
+    } else if (!c.covered) {
+      l.innerHTML = '<b>CAC is not recovered inside the modelled lifetime.</b> ' + usd(p.cac) + ' against ' + usd(u.cm) +
+        ' an order needs ' + c.paybackOrders.toFixed(2) + ' orders, and the model gives a customer ' + c.orders.toFixed(2) +
+        '. Either CAC has to fall, contribution has to rise, or repeat orders have to be more than ' + p.repeats + '.';
+    } else {
+      var single = unit(Object.assign({}, p, {units: 1, bdisc: 0}));
+      l.innerHTML = '<b>At ' + usd(p.cac) + ' the customer returns ' + (isFinite(c.ratio) ? c.ratio.toFixed(2) + '×' : '—') + ' the CAC over ' + c.orders.toFixed(2) +
+        ' orders, in ' + c.paybackMonths.toFixed(1) + ' months.</b> ' +
+        (p.units > 1 && single.cm > 0
+          ? 'The same customer buying single units at this discount would be worth ' + usd(single.cm * c.orders) + ', so the bundle is worth ' +
+            ((u.cm * c.orders) / (single.cm * c.orders)).toFixed(2) + '× the lifetime contribution at the same CAC.'
+          : 'With one unit an order there is no bundle leverage left: the only levers are the discount, the offer and the repeat rate.');
+    }
+
+    // ---- matrix: break-even ROAS by discount and bundle
+    var discs = [0, 10, 20, 30];
+    var html = '';
+    discs.forEach(function(dd){
+      var cells = '';
+      [1, 2, 3].forEach(function(uu){
+        var cell = unit(Object.assign({}, p, {disc: dd / 100, units: uu}));
+        var live = (Math.abs(dd / 100 - p.disc) < 0.001 && uu === p.units) ? ' live' : '';
+        cells += '<td class="n' + live + '">' + mult(cell.be) + '</td>';
+      });
+      html += '<tr><td>' + dd + '% off</td>' + cells + '</tr>';
+    });
+    $('matrix').getElementsByTagName('tbody')[0].innerHTML = html;
+    $('matrix-note').textContent = 'Break-even ROAS for each discount and bundle size, using the shipping and bundle discount as entered' +
+      (p.units > 1 ? ' (' + pct(p.bdisc, 1) + ' extra on 2 and 3 units).' : '.') +
+      ' A dash means contribution is already negative at that price.';
+
+    // shareable URL
+    try {
+      var q = new URLSearchParams();
+      q.set('p', p.price); q.set('c', p.cogs); q.set('s', p.ship);
+      q.set('f', +(p.fee * 100).toFixed(2)); q.set('r', +(p.ret * 100).toFixed(2));
+      q.set('d', +(p.disc * 100).toFixed(2)); q.set('u', p.units); q.set('bd', +(p.bdisc * 100).toFixed(2));
+      q.set('rep', p.repeats); q.set('mo', p.months); q.set('cac', p.cac); q.set('t', +(p.target * 100).toFixed(0));
+      history.replaceState(null, '', '?' + q.toString());
+    } catch (e) {}
+
+    last = {p: p, u: u, c: c, full: full};
+  }
+
+  function csvText(){
+    var p = last.p, u = last.u, c = last.c, full = last.full;
+    var L = [];
+    L.push('Discount, bundle & LTV:CAC plan — Madae Studio calculator');
+    L.push('Generated ' + todayISO());
+    L.push('');
+    L.push('Inputs');
+    L.push('list_price_per_unit_usd,' + p.price);
+    L.push('product_cost_per_unit_usd,' + p.cogs);
+    L.push('shipping_and_packing_usd,' + p.ship);
+    L.push('payment_fee_pct,' + (p.fee * 100).toFixed(2));
+    L.push('return_rate_pct,' + (p.ret * 100).toFixed(2));
+    L.push('discount_pct,' + (p.disc * 100).toFixed(2));
+    L.push('units_per_order,' + p.units);
+    L.push('extra_bundle_discount_pct,' + (p.bdisc * 100).toFixed(2));
+    L.push('repeat_orders_per_customer,' + p.repeats);
+    L.push('months_between_orders,' + p.months);
+    L.push('cac_usd,' + p.cac);
+    L.push('profit_target_pct,' + (p.target * 100).toFixed(0));
+    L.push('');
+    L.push('This order');
+    L.push('order_value_usd,' + u.aov.toFixed(2));
+    L.push('payment_fee_per_order_usd,' + u.feeAmt.toFixed(2));
+    L.push('contribution_per_order_usd,' + u.cm.toFixed(2));
+    L.push('contribution_per_unit_usd,' + u.perUnit.toFixed(2));
+    L.push('shipping_per_unit_usd,' + u.shipUnit.toFixed(2));
+    L.push('contribution_margin_pct,' + (u.margin * 100).toFixed(2));
+    L.push('break_even_roas,' + (isFinite(u.be) ? u.be.toFixed(3) : ''));
+    L.push('target_roas,' + (isFinite(u.targetRoas) ? u.targetRoas.toFixed(3) : ''));
+    L.push('break_even_roas_at_full_price,' + (isFinite(full.be) ? full.be.toFixed(3) : ''));
+    L.push('discount_ceiling_pct,' + (u.ceiling * 100).toFixed(2));
+    L.push('bundle_discount_it_can_carry_pct,' + (isFinite(u.carry) ? (u.carry * 100).toFixed(2) : ''));
+    L.push('');
+    L.push('The customer');
+    L.push('orders_per_customer,' + c.orders.toFixed(2));
+    L.push('ltv_contribution_usd,' + c.ltvC.toFixed(2));
+    L.push('ltv_revenue_usd,' + c.ltvR.toFixed(2));
+    L.push('ltv_cac_ratio,' + (isFinite(c.ratio) ? c.ratio.toFixed(2) : ''));
+    L.push('cac_at_3_to_1_usd,' + c.maxCac.toFixed(2));
+    L.push('payback_orders,' + (isFinite(c.paybackOrders) ? c.paybackOrders.toFixed(2) : ''));
+    L.push('payback_months,' + (isFinite(c.paybackMonths) ? c.paybackMonths.toFixed(1) : ''));
+    L.push('');
+    L.push('Matrix: break-even ROAS');
+    L.push('discount_pct,1_unit,2_units,3_units');
+    [0, 10, 20, 30].forEach(function(dd){
+      var row = [dd];
+      [1, 2, 3].forEach(function(uu){
+        var cell = unit(Object.assign({}, p, {disc: dd / 100, units: uu}));
+        row.push(isFinite(cell.be) ? cell.be.toFixed(3) : '');
+      });
+      L.push(row.join(','));
+    });
+    L.push('');
+    L.push('Method: contribution = order value x (1 - return rate - fee%) - units x cost - shipping;');
+    L.push('break-even ROAS = order value / contribution; discount ceiling = 1 - (units x cost + shipping) / (units x price x (1 - return - fee));');
+    L.push('LTV = contribution x (1 + repeat orders); payback = CAC / contribution x months between orders.');
+    return L.join('\n');
+  }
+
+  function download(name, text, mime){
+    var blob = new Blob([text], {type: mime || 'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  }
+
+  var FIELDS = ['price','cogs','ship','fee','ret','disc','units','bdisc','repeats','months','cac','target'];
+  FIELDS.forEach(function(id){
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('#disc-row button'), function(btn){
+    btn.addEventListener('click', function(){
+      $('disc').value = btn.getAttribute('data-disc');
+      render();
+    });
+  });
+
+  var presetButtons = document.querySelectorAll('.preset');
+  Array.prototype.forEach.call(presetButtons, function(btn){
+    btn.addEventListener('click', function(){
+      var pr = PRESETS[btn.getAttribute('data-preset')];
+      if (!pr) return;
+      $('price').value = pr.price;
+      $('cogs').value = pr.cogs;
+      $('ship').value = pr.ship;
+      $('fee').value = pr.fee;
+      $('ret').value = pr.ret;
+      $('disc').value = pr.disc;
+      $('units').value = String(pr.units);
+      $('bdisc').value = pr.bdisc;
+      $('repeats').value = pr.repeats;
+      $('months').value = pr.months;
+      $('cac').value = pr.cac;
+      $('target').value = pr.target;
+      Array.prototype.forEach.call(presetButtons, function(b){ b.classList.remove('is-on'); });
+      btn.classList.add('is-on');
+      render();
+    });
+  });
+
+  $('dl-csv').addEventListener('click', function(){ download('discount-bundle-ltv-plan.csv', csvText(), 'text/csv;charset=utf-8'); });
+  $('copy-link').addEventListener('click', function(){
+    var btn = this, url = location.href;
+    function done(){ btn.textContent = 'Link copied'; setTimeout(function(){ btn.textContent = 'Copy link'; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ window.prompt('Copy this link', url); });
+    else window.prompt('Copy this link', url);
+  });
+
+  // hydrate from the query string
+  try {
+    var q = new URLSearchParams(location.search);
+    var map = {p: 'price', c: 'cogs', s: 'ship', f: 'fee', r: 'ret', d: 'disc', u: 'units', bd: 'bdisc',
+               rep: 'repeats', mo: 'months', cac: 'cac', t: 'target'};
+    var any = false;
+    Object.keys(map).forEach(function(k){
+      if (q.has(k)) { $(map[k]).value = q.get(k); any = true; }
+    });
+    if (any) {
+      Array.prototype.forEach.call(presetButtons, function(b){ b.classList.remove('is-on'); });
+    }
+  } catch (e) {}
+
+  render();
+})();
+</script>
+</body>
+</html>
