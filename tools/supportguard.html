@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SupportGuard — Support Chat Copilot (Chrome extension)</title>
+<meta name="description" content="SupportGuard keeps Meta, Google, TikTok, Amazon and Shopify support chats alive to the end: agent-reply alerts, 90/150-second unanswered warnings, self-diagnosis for 42 platform errors, 15 support templates with re-entry briefs, and a colour band for every account. Runs 100% locally — no server, no API, no AI.">
+<link rel="canonical" href="https://hmadae.github.io/tools/supportguard.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="SupportGuard — Support Chat Copilot (Chrome extension)">
+<meta property="og:description" content="Agent-reply alerts, 90/150-second unanswered warnings, 42-error self-diagnosis, 15 support templates with re-entry briefs, and a colour band for every account. 100% local — no server, no API.">
+<meta property="og:url" content="https://hmadae.github.io/tools/supportguard.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/supportguard-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SupportGuard — Support Chat Copilot (Chrome extension)">
+<meta name="twitter:description" content="Agent-reply alerts, 90/150-second unanswered warnings, 42-error self-diagnosis, 15 support templates with re-entry briefs, and a colour band for every account. 100% local — no server, no API.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/supportguard-og.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=2026-12-14">
+<style>
+/* SupportGuard page — extends the paper-and-ink site styles */
+.sg-hero{padding:40px 0 60px;border-bottom:1px solid var(--rule)}
+.sg-hero .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:start}
+.sg-hero h1{font-size:clamp(32px,4.4vw,50px)}
+.sg-hero .lede{margin-top:20px;font-size:19px}
+.sg-rail{border:1px solid var(--rule);background:#fff;padding:26px}
+.sg-rail .icon{width:72px;height:72px;border:1px solid var(--rule);border-radius:14px;margin-bottom:18px;background:#fff}
+.sg-rail .now{font-family:var(--serif);font-size:34px;line-height:1;display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.sg-rail .now span{font-family:var(--sans);font-size:14px;color:var(--muted)}
+.sg-btn-soon{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:1px solid var(--rule);background:#f4f2ed;color:var(--muted);font-size:14px;font-weight:600;letter-spacing:.02em;cursor:default}
+.sg-list{list-style:none;padding:16px 0 0;margin:18px 0 0;border-top:1px solid var(--rule);font-size:13.5px;color:var(--ink-soft)}
+.sg-list li{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.sg-list li span:last-child{color:var(--muted);text-align:right;flex:none}
+.sg-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;border-top:1px solid var(--rule);padding-top:24px;margin-top:30px}
+.sg-specs .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.sg-specs .v{font-size:14.5px;line-height:1.45}
+.sg-features{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:8px}
+.sg-feature{background:var(--paper);padding:26px 26px 24px}
+.sg-feature .n{font-family:var(--serif);font-size:30px;line-height:1;color:var(--accent);margin-bottom:12px}
+.sg-feature h3{margin-bottom:8px}
+.sg-feature p{font-size:15px;line-height:1.62;color:var(--ink-soft);margin:0}
+.sg-feature--wide{grid-column:1 / -1}
+.sg-shots{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:8px}
+.sg-shots figure{margin:0}
+.sg-shots img{border:1px solid var(--rule);background:#fff;width:100%}
+.sg-shots figcaption{font-size:13px;line-height:1.55;color:var(--muted);margin-top:10px}
+.sg-hosts{font-size:13.5px;line-height:1.9;color:var(--ink-soft);margin:0}
+.sg-hosts code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--cream);padding:2px 6px;border:1px solid var(--rule);border-radius:2px;white-space:nowrap}
+@media (max-width:860px){
+  .sg-hero .grid{grid-template-columns:1fr;gap:32px}
+  .sg-specs{grid-template-columns:1fr 1fr;gap:16px}
+  .sg-features{grid-template-columns:1fr}
+  .sg-shots{grid-template-columns:1fr}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SupportGuard — Support Chat Copilot","alternateName":"SupportGuard","applicationCategory":"BrowserApplication","operatingSystem":"Chrome 116+","url":"https://hmadae.github.io/tools/supportguard.html","description":"A Chrome extension for ad and seller support chats on Meta, Google, TikTok, Amazon and Shopify: agent-reply alerts, 90/150-second unanswered warnings, 42-error self-diagnosis, 15 support templates with re-entry briefs, and a colour band for every account. Runs 100% locally with no server or AI API.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-17","availability":"https://schema.org/InStock"},"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"},"privacyPolicy":"https://hmadae.github.io/tools/supportguard-privacy.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"SupportGuard"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is SupportGuard free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Version 0.1.0 is a free MVP: $0, no account, no subscription and no in-app purchase. The Chrome Web Store listing is coming soon; the finished MVP can be requested by email until it is live."}},{"@type":"Question","name":"Does SupportGuard send anything to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in the browser and is stored only in chrome.storage.local inside your browser profile. There is no server, no analytics, no remote code and no AI API; Settings → Reset stored data clears what is saved at any time."}},{"@type":"Question","name":"Can SupportGuard get my ad account flagged?","acceptedAnswer":{"@type":"Answer","text":"SupportGuard never types into a support chat, never presses send and never changes account settings or makes payments. Templates are copied and pasted by you, and page reading runs only when you press the button. It never reads cookies, session tokens or passwords."}},{"@type":"Question","name":"Which platforms does SupportGuard work on?","acceptedAnswer":{"@type":"Answer","text":"Six consoles only: business.facebook.com, adsmanager.facebook.com, ads.google.com, ads.tiktok.com, sellercentral.amazon.com and admin.shopify.com. No permission is requested for any other site."}},{"@type":"Question","name":"Does it need ChatGPT or an API key?","acceptedAnswer":{"@type":"Answer","text":"No. Self-diagnosis is a rule-based engine with 42 built-in error patterns for Meta, Google, TikTok, Amazon and Shopify. It answers instantly, works offline, and nothing you paste leaves the page."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#kits">The kits</a>
+      <a href="../products/ecommerce-growth-bundle.html">Bundle $79</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../free-ecommerce-growth-checklist.html">Free checklist</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Tools</a><span>/</span>SupportGuard</div>
+
+<section class="sg-hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="kicker kicker--accent">Chrome extension · free MVP v0.1.0 · Madae Studio</p>
+        <h1>SupportGuard — Support Chat Copilot</h1>
+        <p class="lede">Your ad account is restricted, the support chat puts you in a queue for thirty minutes, and you look away for two. SupportGuard keeps that conversation alive to the end.</p>
+        <div class="sg-specs">
+          <div><div class="k">Works on</div><div class="v">Meta · Google · TikTok · Amazon · Shopify consoles</div></div>
+          <div><div class="k">Data</div><div class="v">100% local — no server, no API, no AI</div></div>
+          <div><div class="k">Price</div><div class="v">$0 MVP · no account, no subscription</div></div>
+          <div><div class="k">Languages</div><div class="v">English · 한국어</div></div>
+        </div>
+      </div>
+      <aside class="sg-rail">
+        <img class="icon" src="../assets/img/supportguard-icon.png" alt="SupportGuard icon" width="128" height="128">
+        <div class="now">$0 <span>free MVP · v0.1.0</span></div>
+        <p class="rail-note">Chrome Web Store listing coming soon. The extension is finished and free — no account, no card, no in-app purchase.</p>
+        <div class="btn-row" style="margin-bottom:14px">
+          <span class="sg-btn-soon" aria-disabled="true" style="flex:1;text-align:center">Chrome Web Store — coming soon</span>
+        </div>
+        <div class="btn-row" style="margin-bottom:14px">
+          <a class="btn btn--accent" href="mailto:bgbg0606@gmail.com?subject=SupportGuard%20MVP" style="flex:1;text-align:center">Ask about the MVP by email</a>
+        </div>
+        <ul class="sg-list">
+          <li><span>Agent reply alert</span><span>Sound + desktop notification</span></li>
+          <li><span>Unanswered countdown</span><span>90 s caution · 150 s warning</span></li>
+          <li><span>Error self-diagnosis</span><span>42 platform errors</span></li>
+          <li><span>Support templates</span><span>15 · Korean and English</span></li>
+          <li><span>Account band</span><span>One colour per account ID</span></li>
+          <li><span>Supported hosts</span><span>6 consoles only</span></li>
+        </ul>
+        <p class="tiny" style="margin:14px 0 0">Privacy policy: <a href="https://hmadae.github.io/tools/supportguard-privacy.html">SupportGuard privacy policy ↗</a></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section style="padding:64px 0 8px">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker kicker--accent">The problem</p>
+      <h2>A support chat is fifteen minutes of waiting and three minutes of talking.</h2>
+      <p class="lede">When an ad account gets restricted or a payment fails, the platform's support chat opens in a queue. Step away and the session drops. When an agent finally connects, you have already forgotten what you checked — and the chat closes while you look it up. Reopen it and the context is gone.</p>
+    </div>
+    <div class="sg-features">
+      <article class="sg-feature">
+        <div class="n">01</div>
+        <h3>Wait defence and agent-reply alert</h3>
+        <p>SupportGuard detects the support chat, asks Chrome not to discard the waiting tab, and beeps plus sends a desktop notification the moment an agent replies, so you can work in another tab. Where no chat window can be found, a manual wait timer does the same job and reminds you every 10 minutes.</p>
+      </article>
+      <article class="sg-feature">
+        <div class="n">02</div>
+        <h3>90 / 150-second unanswered countdown</h3>
+        <p>An agent answers and you are checking a number in another tab. The countdown ticks every second after an agent reply: caution at 90 seconds, warning at 150 — colour and alert change with it, before the chat closes quietly. Typing in the chat box resets the timer.</p>
+      </article>
+      <article class="sg-feature">
+        <div class="n">03</div>
+        <h3>Self-diagnosis for 42 platform errors</h3>
+        <p>Payment declined, account restricted, pixel silent, listing suppressed. Built-in patterns for the errors Meta, Google, TikTok, Amazon and Shopify actually produce read the banner on screen or text you paste and return the likely cause, a checklist and where to look — before you spend queue time on a question you could answer yourself. Rule-based, so the answer is instant and nothing is uploaded.</p>
+      </article>
+      <article class="sg-feature">
+        <div class="n">04</div>
+        <h3>15 support templates and a re-entry brief</h3>
+        <p>Replies for the moments that get chats closed: first-macro pushback, escalation to the internal team, objection to closure before a fix, appeals and payout holds, in Korean and English with one-click copy. When a chat does close, it builds a re-entry brief (.md) with the URL, account, timestamp, diagnosis and your notes, so the next agent starts where the last one stopped.</p>
+      </article>
+      <article class="sg-feature sg-feature--wide">
+        <div class="n">05</div>
+        <h3>Account colour band — never edit the wrong account</h3>
+        <p>An agency moves between client accounts in one browser. SupportGuard draws a coloured band with your own label at the top of Ads Manager and Seller Central for every account ID you register, and a grey band for an account you have not — so a campaign edit never lands on the wrong client.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section style="padding:56px 0 8px">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker kicker--accent">Screenshots</p>
+      <h2>What it looks like while you work.</h2>
+      <p class="lede">The extension lives on the console page you already have open: a small wait widget in the corner and a colour band across the top. The interface switches between Korean and English.</p>
+    </div>
+    <div class="sg-shots">
+      <figure>
+        <img src="../assets/img/supportguard-01-account-band.png" alt="SupportGuard account colour band at the top of Meta Ads Manager and the wait widget in the corner" width="1280" height="800" loading="lazy">
+        <figcaption>Account band across the top of Meta Ads Manager, and the wait widget in the corner: waiting for an agent reply, with one-click start and brief copy.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/supportguard-03-diagnose.png" alt="SupportGuard self-diagnosis screen showing a Meta payment method error, its cause and a checklist" width="1280" height="800" loading="lazy">
+        <figcaption>Self-diagnosis: paste an error banner or read it from the page, and get the likely cause, a checklist and where to look — here, a declined payment method on Meta.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="cream" style="padding:64px 0 56px;margin-top:56px">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker kicker--accent">The line it never crosses</p>
+      <h2>100% local. No server, no API, no AI.</h2>
+      <p class="lede">SupportGuard is built so that using it cannot put an ad account at risk and cannot leak a conversation.</p>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3 style="margin-bottom:10px">What it never does</h3>
+        <ul style="font-size:15.5px;color:var(--ink-soft);line-height:1.7;padding-left:20px;margin:0">
+          <li>It never types into a support chat and never presses send.</li>
+          <li>It never changes account settings or makes payments.</li>
+          <li>It never reads cookies, session tokens, passwords or one-time codes.</li>
+          <li>It never sends chat content or account data anywhere. No AI API, no analytics, no remote code.</li>
+        </ul>
+        <p class="small" style="margin-top:16px">Templates are copied and pasted by you, and page reading runs only when you press the button. That line is not a missing feature — it is what keeps platform anti-automation systems and your ad accounts out of trouble.</p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:10px">Where your data lives</h3>
+        <p style="font-size:15.5px;color:var(--ink-soft)">Settings, account labels and a short activity log (last 40 events) stay in <code>chrome.storage.local</code> inside this browser profile. Pasted or scanned error text is matched in memory and not saved. Popup → Settings → <strong>Reset stored data</strong> clears everything at any time.</p>
+        <p style="font-size:15.5px;color:var(--ink-soft)">The full policy, in Korean and English, is the <a href="https://hmadae.github.io/tools/supportguard-privacy.html">SupportGuard privacy policy</a>.</p>
+        <h3 style="margin:22px 0 8px">Supported hosts — six, and no others</h3>
+        <p class="sg-hosts"><code>business.facebook.com</code> <code>adsmanager.facebook.com</code> <code>ads.google.com</code> <code>ads.tiktok.com</code> <code>sellercentral.amazon.com</code> <code>admin.shopify.com</code></p>
+        <p class="small" style="margin-top:10px">No permission is requested for any other site. Requires Chrome 116 or later.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:56px 0 8px">
+  <div class="wrap" style="max-width:820px">
+    <div class="section-head">
+      <p class="kicker kicker--accent">Questions</p>
+      <h2>Before you install.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Is SupportGuard free?</summary><div class="a"><p>Yes. Version 0.1.0 is a free MVP: $0, no account, no subscription and no in-app purchase. The Chrome Web Store listing is coming soon; until it is live, the finished MVP can be requested by email at <a href="mailto:bgbg0606@gmail.com">bgbg0606@gmail.com</a>.</p></div></details>
+      <details><summary>Does SupportGuard send anything to a server?</summary><div class="a"><p>No. Everything runs in the browser and is stored only in <code>chrome.storage.local</code> inside your browser profile. There is no server, no analytics, no remote code and no AI API; Settings → Reset stored data clears what is saved at any time. <a href="https://hmadae.github.io/tools/supportguard-privacy.html">Read the privacy policy</a>.</p></div></details>
+      <details><summary>Can SupportGuard get my ad account flagged?</summary><div class="a"><p>SupportGuard never types into a support chat, never presses send and never changes account settings or makes payments. Templates are copied and pasted by you, and page reading runs only when you press the button. It never reads cookies, session tokens or passwords.</p></div></details>
+      <details><summary>Which platforms does SupportGuard work on?</summary><div class="a"><p>Six consoles only: business.facebook.com, adsmanager.facebook.com, ads.google.com, ads.tiktok.com, sellercentral.amazon.com and admin.shopify.com. No permission is requested for any other site.</p></div></details>
+      <details><summary>Does it need ChatGPT or an API key?</summary><div class="a"><p>No. Self-diagnosis is a rule-based engine with 42 built-in error patterns for Meta, Google, TikTok, Amazon and Shopify. It answers instantly, works offline, and nothing you paste leaves the page.</p></div></details>
+      <details><summary>Who makes it?</summary><div class="a"><p>SupportGuard is published by Madae Studio, the studio behind the free ad-math calculators on this site. Questions, bug reports and early builds: <a href="mailto:bgbg0606@gmail.com">bgbg0606@gmail.com</a> or <a href="https://github.com/HMadae" rel="noopener">GitHub @HMadae</a>.</p></div></details>
+    </div>
+
+    <div class="cta-box" style="margin-top:40px">
+      <p class="kicker">Chrome Web Store listing coming soon · free MVP v0.1.0</p>
+      <h2>Stop losing support chats to the queue.</h2>
+      <p>SupportGuard is finished and free to use: agent-reply alerts, the 90/150-second countdown, 42-error self-diagnosis, 15 templates with re-entry briefs and the account colour band. No account, no server, no card.</p>
+      <div class="btn-row" style="margin-top:20px">
+        <a class="btn btn--accent" href="mailto:bgbg0606@gmail.com?subject=SupportGuard%20MVP">Email about the MVP →</a>
+        <a class="btn btn--ghost" href="https://github.com/HMadae" rel="noopener">GitHub @HMadae ↗</a>
+        <a class="btn btn--ghost" href="https://hmadae.github.io/tools/supportguard-privacy.html">Privacy policy ↗</a>
+      </div>
+      <p class="cta-fine">Madae Studio · bgbg0606@gmail.com · SupportGuard v0.1.0 · 2026-12-17</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The kits</h4>
+        <ul>
+          <li><a href="../products/12-block-product-page-kit.html">Product page kit</a></li>
+          <li><a href="../products/meta-ads-creative-testing-kit.html">Meta ads kit</a></li>
+          <li><a href="../products/micro-influencer-campaign-playbook.html">Influencer playbook</a></li>
+          <li><a href="../products/small-team-ai-ops-system.html">AI ops system</a></li>
+          <li><a href="../products/ecommerce-growth-bundle.html">Bundle (kits 01–03) · $79</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="../tools/">All tools — 5 free calculators + 5 actors</a></li>
+          <li><a href="../tools/roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="../tools/ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="../tools/ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="../tools/discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="../tools/creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="../tools/meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="../tools/shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="../tools/google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="../tools/youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="../tools/app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="../tools/supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
