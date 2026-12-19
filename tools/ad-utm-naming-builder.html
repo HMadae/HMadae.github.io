@@ -1,0 +1,1319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad UTM &amp; creative naming builder — Meta, Google and TikTok names that GA4 reads</title>
+<meta name="description" content="Free tool: build campaign, ad set and ad names for Meta, Google and TikTok from one taxonomy, normalize case and characters, see which GA4 default channel your UTM lands in, and generate the hook × format × audience matrix with copy-ready URLs, Meta Ads Manager and Google Ads Editor CSV. No login, nothing uploaded.">
+<link rel="canonical" href="https://hmadae.github.io/tools/ad-utm-naming-builder.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Ad UTM &amp; creative naming builder — Meta, Google and TikTok names that GA4 reads">
+<meta property="og:description" content="One taxonomy for campaign, ad set and creative names. Normalize what you typed, check the UTM against GA4's default channel rules, and export every hook × format × audience variation as URLs and bulk-sheet CSV.">
+<meta property="og:url" content="https://hmadae.github.io/tools/ad-utm-naming-builder.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-ad-utm-naming-builder.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ad UTM &amp; creative naming builder">
+<meta name="twitter:description" content="Free, no login: Meta, Google and TikTok campaign, ad set and ad names plus UTM URLs from one taxonomy — with a GA4 channel check and a bulk CSV.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-ad-utm-naming-builder.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- ad UTM & creative naming builder (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:24ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:62ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.86fr) minmax(0,1.14fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule)}
+.calc-out{padding:26px 26px 22px;background:var(--cream)}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:26px;padding-top:20px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.checks{display:grid;grid-template-columns:1fr;gap:1px;margin:2px 0 12px}
+.checks.checks--row{grid-template-columns:repeat(4,auto);gap:4px 16px;justify-content:start}
+.checks label{display:flex;gap:8px;align-items:flex-start;font-size:12.6px;line-height:1.45;color:var(--ink-soft);padding:3px 0;cursor:pointer}
+.checks input{margin:3px 0 0;accent-color:var(--accent);flex:none;width:14px;height:14px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.nrows{border:1px solid var(--rule);background:#fff;margin-bottom:8px}
+.nrow{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px 8px 13px;border-bottom:1px solid var(--rule)}
+.nrow:last-child{border-bottom:0}
+.nk{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:600;line-height:1.35}
+.nv{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink);overflow-wrap:anywhere;line-height:1.45}
+.nv--url{font-size:11.5px;color:var(--ink-soft)}
+.ncopy{font-family:var(--sans);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;border:1px solid var(--rule);background:#fff;color:var(--muted);padding:5px 8px;cursor:pointer;white-space:nowrap}
+.ncopy:hover{border-color:var(--accent);color:var(--accent)}
+.ncopy.is-done{border-color:var(--green);color:var(--green)}
+.ga4box{border:1px solid var(--rule);background:#fff;padding:13px 15px;margin-top:14px}
+.ga4box .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px}
+.ga4box p{margin:8px 0 0;font-size:12.8px;line-height:1.6;color:var(--ink-soft)}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;border:1px solid}
+.pill--healthy{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--watch{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--rotate{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.audit{list-style:none;margin:0;padding:0}
+.audit li{font-size:12.6px;line-height:1.55;color:var(--ink-soft);padding:7px 0 7px 22px;border-bottom:1px solid var(--rule);position:relative}
+.audit li:last-child{border-bottom:0}
+.audit li:before{position:absolute;left:2px;top:7px;font-weight:700;font-size:12px}
+.audit li.a-ok:before{content:"\2713";color:var(--green)}
+.audit li.a-warn:before{content:"!";color:#7a521c;left:5px}
+.audit li.a-bad:before{content:"\00d7";color:#8f3823;left:3px}
+.audit li.a-note:before{content:"\00b7";color:var(--muted);left:5px}
+.audit li b{color:var(--ink);font-weight:600}
+.mx-wrap{margin:20px 0 10px;border:1px solid var(--rule);background:#fff}
+.mx-head{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--rule);background:var(--cream)}
+.mx-sub{font-size:12.5px;color:var(--ink-soft);margin:0;line-height:1.5}
+.mx-scroll{overflow-x:auto;margin:0}
+.mx{width:100%;border-collapse:collapse;font-size:12px;margin:0}
+.mx th,.mx td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--rule);white-space:nowrap;vertical-align:middle}
+.mx th{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.mx td.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px}
+.mx td.num{color:var(--muted);width:34px}
+.mx tr:last-child td{border-bottom:0}
+.mx .rcopy{font:inherit;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border:1px solid var(--rule);background:#fff;color:var(--muted);padding:4px 7px;cursor:pointer}
+.mx .rcopy:hover{border-color:var(--accent);color:var(--accent)}
+.mx .rcopy.is-done{border-color:var(--green);color:var(--green)}
+.mx-more{padding:9px 20px 12px;font-size:11.5px;color:var(--faint);margin:0;border-top:1px solid var(--rule)}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:1fr}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .checks.checks--row{grid-template-columns:1fr 1fr}
+  .nrow{grid-template-columns:1fr auto}
+  .nk{grid-column:1 / -1}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ad UTM & Creative Naming Builder","url":"https://hmadae.github.io/tools/ad-utm-naming-builder.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser tool for Meta, Google and TikTok performance marketers that builds the campaign, ad set or ad group and ad name from one naming taxonomy, normalizes case, spaces and special characters, checks the utm_source, utm_medium and utm_campaign against Google Analytics 4 default channel grouping rules, and writes a hook x format x audience matrix as copy-ready UTM URLs, a generic CSV, a Meta Ads Manager sheet and a Google Ads Editor CSV. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-19","availability":"https://schema.org/InStock"},"featureList":["Three-level naming for Meta (campaign, ad set, ad), Google Ads (campaign, ad group, ad) and TikTok (campaign, ad group, creative)","Automatic normalization of case, spaces, accents and punctuation in every token and every UTM value","A live GA4 default channel check using the documented rules: the paid-medium pattern, source category lists, the Paid Shopping campaign-name rule and cross-network","Warnings for the utm_medium and utm_source choices that send paid traffic to Organic Social, Paid Other or Unassigned","A hook x format x audience x version variation matrix with one-click copy for every URL","Static lower-case UTM URLs and platform-macro URLs for Meta, Google ValueTrack and TikTok macros","Downloads: the full matrix CSV, a Meta Ads Manager sheet with Campaign Name, Ad Set Name, Ad Name, Link and URL Tags columns, and a Google Ads Editor CSV with Campaign, Ad group, Ad name, Final URL and Final URL suffix","Destination URL cleanup: existing utm_ parameters are stripped and other query parameters and the fragment are kept","Four format toggles (UGC, Static, Carousel, Video), any number of hook codes, versions and ad sets","Three one-click presets: Meta offer launch, Google search build, TikTok retargeting test","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Ad UTM & creative naming builder"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should a campaign name look like on Meta, Google and TikTok?","acceptedAnswer":{"@type":"Answer","text":"Build it from the same fields in the same order on every platform. Meta: TYPE_OBJECTIVE_GEO_YYYY-MM_OFFER, for example LAUNCH_CONV_US_2026-11_BF26. Google Ads adds the campaign type in front: SRCH_PROSP_CONV_US_2026-11_BF26. TikTok uses the Meta template. Fields are joined with an underscore and a multi-word value inside a field uses a hyphen, so BROAD_ADVPLUS_CONV splits cleanly into audience, placement and optimization. The ad set or ad group carries the audience (or the keyword theme and match type), and the ad name carries format, hook code and version: UGC_H01_v1."}},{"@type":"Question","name":"Why does GA4 put my paid traffic in Organic Social or Paid Other?","acceptedAnswer":{"@type":"Answer","text":"Because GA4 does not know the visit came from an ad — it applies rules to utm_source and utm_medium. Organic Social: the medium does not match the paid pattern ^(.*cp.*|ppc|retargeting|paid.*)$, for example utm_medium=social or utm_medium=fb_ads, while the source is a social site such as facebook. Paid Other: the medium is paid but the source is on none of Google's lists, for example utm_source=meta-ads. Use facebook, instagram or tiktok as the source and paid_social as the medium and the same click lands in Paid Social."}},{"@type":"Question","name":"Which utm_medium values does GA4 treat as paid?","acceptedAnswer":{"@type":"Answer","text":"The documented pattern is ^(.*cp.*|ppc|retargeting|paid.*)$ — case-insensitive. A medium matches when it contains the letters cp anywhere (cpc, cpm), is ppc or retargeting, or starts with paid (paid, paid_social, paid-social, paid_video). It does not match social, fb_ads, meta or email. With a social source the matching medium gives Paid Social, with a search source Paid Search, with a video source Paid Video, and with an unknown source Paid Other. The builder runs this check on every render and names the channel it lands in."}},{"@type":"Question","name":"Should utm_campaign be the same string as the campaign name?","acceptedAnswer":{"@type":"Answer","text":"Yes — that is the point of one taxonomy. In the static URL the builder lowercases the campaign name, so LAUNCH_CONV_US_2026-11_BF26 becomes utm_campaign=launch_conv_us_2026-11_bf26, and utm_content is the lowercased ad name. If you use the platform-macro URL instead, Meta and TikTok fill the name exactly as written, capitals included. Both work; mixing them does not, because GA4 dimension values are case-sensitive and one campaign would become two rows."}},{"@type":"Question","name":"What is the difference between the static URL and the macro URL?","acceptedAnswer":{"@type":"Answer","text":"The static URL contains the values from this page and behaves identically on every platform and in every export. The macro URL leaves the campaign, term and content slots to the platform: Meta fills \u007b\u007bcampaign.name\u007d\u007d, \u007b\u007badset.name\u007d\u007d and \u007b\u007bad.name\u007d\u007d; Google ValueTrack fills \u007bcampaignid\u007d, \u007bkeyword\u007d and \u007bcreative\u007d; TikTok fills __CAMPAIGN_NAME__, __AID_NAME__ and __CID_NAME__. Name macros on Meta and TikTok freeze at first publish and do not change if you rename the object later, and Google has no campaign-name ValueTrack token — so the macro URL is best when the names are final and you want the platform to keep them in sync."}},{"@type":"Question","name":"How do I get these names into Meta Ads Manager?","acceptedAnswer":{"@type":"Answer","text":"Download the Meta Ads Manager CSV from the matrix: its columns are Campaign Name, Ad Set Name, Ad Name, Link and URL Tags, the names Meta's own export uses for the website URL and the URL parameters field. The dependable route is to export one working ad as .xlsx, copy its row once per new ad, clear Ad ID on the new rows, keep Campaign ID and Ad Set ID when the ads belong to that ad set, paste in the new Ad Name, Link and URL Tags, set the status to paused and import through More → Import ads in bulk. Imported ads arrive as drafts and spend nothing until you publish them."}},{"@type":"Question","name":"Which columns does Google Ads Editor expect?","acceptedAnswer":{"@type":"Answer","text":"Google Ads Editor reads CSV files whose first row is the header, and it recognises standard headers regardless of capitalisation or spaces: Campaign, Ad group, Ad name, Campaign type, Campaign status, Ad group status, Status, Final URL and Final URL suffix. The builder writes those columns and marks every row Paused so the import can be reviewed before posting. Put the UTM string in Final URL suffix, not in Final URL, and remember that ValueTrack macros such as \u007bkeyword\u007d are replaced in the suffix but not in a link pasted elsewhere."}},{"@type":"Question","name":"Does this tool send my URLs or data anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is computed in the page by JavaScript from what you type: there is no account, no upload, no cookie and no analytics. The copy buttons read the text from the page itself and the CSV files are built in memory in your browser. Close the tab and nothing is kept."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#kits">The kits</a>
+      <a href="../products/ecommerce-growth-bundle.html">Bundle $79</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../free-ecommerce-growth-checklist.html">Free checklist</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Ad UTM &amp; creative naming builder</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · no login · runs in your browser</p>
+    <h1>Name it once, so the report writes itself.</h1>
+    <p class="lede">A campaign gets named three times: in Ads Manager, in the spreadsheet someone exports on Friday, and in the UTM somebody typed by hand. When those three disagree by one character, GA4 gives you a second row and the month stops adding up. Enter the campaign, the audience and the creative once. This page builds the <strong>three-level name</strong> for Meta, Google or TikTok, cleans up what you typed, tells you which <strong>GA4 default channel</strong> the link will land in, and writes every <strong>hook × format × audience</strong> variation out as a matrix you can paste into Meta Ads Manager or Google Ads Editor.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="meta">Meta · BF26 offer launch</button>
+      <button class="preset" type="button" data-preset="google">Google · search build</button>
+      <button class="preset" type="button" data-preset="tiktok">TikTok · retargeting test</button>
+    </div>
+
+    <div class="calc-panel" id="builder">
+      <div class="calc-in">
+        <h2>The campaign</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="platform">Channel <span>where the ad runs</span></label>
+            <select id="platform">
+              <option value="meta" selected>Meta Ads (Facebook · Instagram)</option>
+              <option value="google">Google Ads</option>
+              <option value="tiktok">TikTok Ads</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ctype">Campaign type <span>funnel stage</span></label>
+            <select id="ctype">
+              <option value="prospecting">Prospecting — PROSP</option>
+              <option value="retargeting">Retargeting — RTG</option>
+              <option value="launch" selected>Launch / offer — LAUNCH</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="month">Month <span>YYYY-MM</span></label>
+            <input id="month" type="text" value="2026-11" autocomplete="off" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="offer">Offer / campaign code <span>e.g. BF26</span></label>
+            <input id="offer" type="text" value="bf26" autocomplete="off">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="geo">Geo <span>US, US-CA, KR…</span></label>
+            <input id="geo" type="text" value="US" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="objective">Objective <span>the conversion counted</span></label>
+            <select id="objective">
+              <option value="conv" selected>Sales / conversions — CONV</option>
+              <option value="atc">Add to cart — ATC</option>
+              <option value="ic">Initiate checkout — IC</option>
+              <option value="lead">Leads — LEAD</option>
+              <option value="traffic">Traffic — TRAFFIC</option>
+              <option value="thruplay">Video views — THRUPLAY</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" id="gtype-wrap" style="display:none">
+          <label for="gtype">Google campaign type <span>first token of the campaign name</span></label>
+          <select id="gtype">
+            <option value="search" selected>Search — SRCH</option>
+            <option value="shopping">Shopping — SHOP</option>
+            <option value="pmax">Performance Max — PMAX</option>
+            <option value="display">Display — DISP</option>
+            <option value="video">Video (YouTube) — VID</option>
+          </select>
+        </div>
+
+        <div class="field" id="place-wrap">
+          <label for="place">Placement <span>goes into the ad set name</span></label>
+          <select id="place">
+            <option value="advplus" selected>Advantage+ (all placements) — ADVPLUS</option>
+            <option value="core">Feed · Stories · Reels — FEED-STORIES-REELS</option>
+            <option value="feed">Feed only — FEED</option>
+            <option value="stories">Stories only — STORIES</option>
+            <option value="reels">Reels only — REELS</option>
+            <option value="an">Audience Network — AUDIENCE-NETWORK</option>
+          </select>
+        </div>
+
+        <div class="field" id="match-wrap" style="display:none">
+          <label for="matchtype">Match type <span>last token of the ad group name</span></label>
+          <select id="matchtype">
+            <option value="exact" selected>Exact — EXACT</option>
+            <option value="phrase">Phrase — PHRASE</option>
+            <option value="broad">Broad — BROAD</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="adgroups"><span class="lbl-txt" id="adgroups-lbl">Ad sets (audiences)</span> <span>comma-separated · one row each</span></label>
+          <input id="adgroups" type="text" value="broad, lal-1pct-purch, rtg-30d" autocomplete="off">
+        </div>
+
+        <h2 class="grp">The creative matrix</h2>
+        <div class="field">
+          <label>Formats <span>tick each one you will ship</span></label>
+          <div class="checks checks--row">
+            <label><input type="checkbox" id="fmtugc" checked> UGC</label>
+            <label><input type="checkbox" id="fmtstatic" checked> Static</label>
+            <label><input type="checkbox" id="fmtcarousel"> Carousel</label>
+            <label><input type="checkbox" id="fmtvideo"> Video</label>
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="hooks">Hook codes <span>comma-separated</span></label>
+            <input id="hooks" type="text" value="h01, h02, h03" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="versions">Versions <span>v1, v2…</span></label>
+            <input id="versions" type="text" value="v1" autocomplete="off">
+          </div>
+        </div>
+
+        <h2 class="grp">The landing page and the tags</h2>
+        <div class="field">
+          <label for="url">Destination URL <span>landing page — no UTM needed</span></label>
+          <input id="url" type="text" value="https://example.com/products/best-seller" autocomplete="off">
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="src">utm_source <span>the platform</span></label>
+            <input id="src" type="text" value="facebook" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="med">utm_medium <span>GA4 reads this one</span></label>
+            <input id="med" type="text" value="paid_social" autocomplete="off">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="camp">utm_campaign <span>tokens allowed</span></label>
+            <input id="camp" type="text" value="{campaign}" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="cont">utm_content <span>tokens allowed</span></label>
+            <input id="cont" type="text" value="{ad}" autocomplete="off">
+          </div>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="term" checked> Include utm_term — the ad set name on Meta/TikTok, {keyword} in the Google macro URL</label>
+          <label><input type="checkbox" id="dyn" checked> Also build the platform-macro URL (Meta &#123;&#123;…&#125;&#125;, Google &#123;…&#125;, TikTok __…__)</label>
+        </div>
+        <p class="calc-note">Tokens you can use in utm_campaign and utm_content: {campaign} {adset} {ad} {format} {hook} {version} {type} {objective} {geo} {month} {offer}. The value is lowercased, spaces and punctuation become a hyphen, and underscores stay. <strong>utm_source and utm_medium are case-sensitive in GA4</strong> — this page lowercases them for you.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>Your names and links · first variation</h2>
+        <div class="nrows">
+          <div class="nrow">
+            <div class="nk">Campaign name</div>
+            <div class="nv" id="out-campaign">—</div>
+            <button class="ncopy" type="button" data-copy="out-campaign">Copy</button>
+          </div>
+          <div class="nrow">
+            <div class="nk" id="outset-lbl">Ad set name</div>
+            <div class="nv" id="out-adset">—</div>
+            <button class="ncopy" type="button" data-copy="out-adset">Copy</button>
+          </div>
+          <div class="nrow">
+            <div class="nk">Ad name</div>
+            <div class="nv" id="out-ad">—</div>
+            <button class="ncopy" type="button" data-copy="out-ad">Copy</button>
+          </div>
+          <div class="nrow">
+            <div class="nk">UTM URL</div>
+            <div class="nv nv--url" id="out-url">—</div>
+            <button class="ncopy" type="button" data-copy="out-url">Copy</button>
+          </div>
+          <div class="nrow" id="macro-row">
+            <div class="nk">Macro URL</div>
+            <div class="nv nv--url" id="out-macro">—</div>
+            <button class="ncopy" type="button" data-copy="out-macro">Copy</button>
+          </div>
+        </div>
+        <p class="calc-note" id="out-note">—</p>
+
+        <div class="ga4box">
+          <p class="k">GA4 default channel for this link</p>
+          <div><span class="pill pill--healthy" id="ga4-pill">—</span></div>
+          <p id="ga4-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Pre-flight checks</h2>
+        <ul class="audit" id="audit"><li>—</li></ul>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · $14.50 with PH50</p>
+          <p class="res-next__t">A consistent name is the start; the test plan behind it is what the <b>Meta Ads Creative Testing Kit</b> is built for — 44 pages, 60 hooks, a 28-day test calendar and the variant tracker that the hook codes on this page drop into. <b>$14.50</b> with code PH50 until 22 December, $29 after.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/meta-ads-creative-testing-kit/PH50" rel="noopener">See what's in the kit — $14.50 →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or take the free $0+ cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-wrap" id="matrix">
+      <div class="mx-head">
+        <div>
+          <p class="kicker kicker--accent" style="margin:0 0 4px">The variation matrix</p>
+          <p class="mx-sub" id="mx-count">—</p>
+        </div>
+        <div class="btn-row btn-row--tight" style="margin:0">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-urls">Copy all URLs</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="dl-csv">Download matrix CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="dl-meta">Meta Ads Manager CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="dl-google">Google Ads Editor CSV</button>
+        </div>
+      </div>
+      <div class="mx-scroll">
+        <table class="mx" id="mx-table">
+          <thead><tr><th>#</th><th id="mx-col-adset">Ad set / ad group</th><th>Format</th><th>Hook</th><th>Ad name</th><th>utm_term</th><th>utm_content</th><th>URL</th></tr></thead>
+          <tbody id="mx-body"><tr><td colspan="8">—</td></tr></tbody>
+        </table>
+      </div>
+      <p class="mx-more" id="mx-note">—</p>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    <p class="calc-note">The matrix CSV has one row per variation with the full static URL. The Meta sheet uses Meta's export column names (Campaign Name, Ad Set Name, Ad Name, Link, URL Tags); the Google sheet uses Google Ads Editor's column headers (Campaign, Ad group, Ad name, Campaign type, Campaign status, Ad group status, Status, Final URL, Final URL suffix). Every row is exported as Paused. Nothing on this page is uploaded or stored.</p>
+    <noscript><p class="calc-note" style="color:#8f3823">The builder needs JavaScript. With it off, the naming templates and the GA4 rules are written out under the article below and can be applied by hand.</p></noscript>
+  </div>
+</section>
+
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">Every performance marketer has met the Friday spreadsheet: the campaign that looked fine in Ads Manager shows up twice in GA4, once in Paid Social and once in Organic Social, and a third of the month's budget has no row at all. The cause is rarely the media buying. It is a name. A space where the convention says an underscore, a capital letter, a medium spelled <em>social</em> instead of <em>paid_social</em> — one character, and the join between the ad account and the analytics account is gone. This page builds the names and the link from a single set of fields, and checks the link against the rules Google actually publishes for GA4's default channel group.</p>
+
+    <h2>Why naming is a data problem</h2>
+    <p>Naming conventions are usually written as a style guide and enforced by nobody. That is because a style guide cannot tell you what breaks. A convention written as a rule does: every token has one meaning, every value has one case, and the UTM link is generated from the same tokens as the name in Ads Manager — so the Ads Manager row and the GA4 row are the same string, not two strings that look alike.</p>
+    <p>Three things go wrong when they are built by hand, and all three are expensive in a different way:</p>
+    <ul>
+      <li><strong>A character that GA4 treats as a new value.</strong> GA4 dimensions are case-sensitive strings. <code>Paid_Social</code> and <code>paid_social</code> are two different mediums; <code>BF26</code> and <code>bf26</code> are two different campaigns. Nothing errors. The report just splits.</li>
+      <li><strong>A medium GA4 never reads as paid.</strong> GA4 does not know a visit came from an ad. It applies a pattern to <code>utm_medium</code> and the visit lands in Organic Social or Unassigned — next to your organic posts, at a paid CPC.</li>
+      <li><strong>A source that is not on Google's list.</strong> With a paid medium, the channel comes from the category of the <code>utm_source</code>. <code>facebook</code> is on the social-sites list, so <code>facebook + paid_social</code> is Paid Social. <code>meta-ads + paid_social</code> is not on any list, so the same money is filed under Paid Other.</li>
+    </ul>
+
+    <h2>One taxonomy, three levels</h2>
+    <p>The template has one job per level: the campaign name says <em>what</em> and <em>when</em>, the ad set (Google: ad group) says <em>who</em> and <em>where</em>, and the ad name says <em>which creative</em>. Fields are joined with an underscore; a multi-word value inside a field uses a hyphen; tokens are uppercase; the version stays lower-case <code>v1</code>. Every character is URL-safe, so the same tokens can be pasted into Ads Manager and into a UTM without a second convention.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Channel</th><th>Campaign name</th><th>Ad set / ad group name</th><th>Ad name</th></tr></thead>
+        <tbody>
+          <tr><td><b>Meta</b></td><td><code>{TYPE}_{OBJECTIVE}_{GEO}_{YYYY-MM}_{OFFER}</code><br><span class="small">LAUNCH_CONV_US_2026-11_BF26</span></td><td><code>{AUDIENCE}_{PLACEMENT}_{OPTIMIZATION}</code><br><span class="small">BROAD_ADVPLUS_CONV</span></td><td><code>{FORMAT}_{HOOK}_{VERSION}</code><br><span class="small">UGC_H01_v1</span></td></tr>
+          <tr><td><b>Google Ads</b></td><td><code>{GTYPE}_{TYPE}_{OBJECTIVE}_{GEO}_{YYYY-MM}_{OFFER}</code><br><span class="small">SRCH_PROSP_CONV_US_2026-11_BF26</span></td><td><code>{THEME}_{MATCH}</code><br><span class="small">BRAND_EXACT</span></td><td><code>{FORMAT}_{HOOK}_{VERSION}</code><br><span class="small">STATIC_H01_v1</span></td></tr>
+          <tr><td><b>TikTok</b></td><td><code>{TYPE}_{OBJECTIVE}_{GEO}_{YYYY-MM}_{OFFER}</code><br><span class="small">RTG_CONV_US_2026-11_BF26</span></td><td><code>{AUDIENCE}_{PLACEMENT}_{OPTIMIZATION}</code><br><span class="small">RTG-30D_TIKTOK_CONV</span></td><td><code>{FORMAT}_{HOOK}_{VERSION}</code><br><span class="small">UGC_H01_v1</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Token values the builder uses — type: PROSP / RTG / LAUNCH · objective: CONV / ATC / IC / LEAD / TRAFFIC / THRUPLAY · Google campaign type: SRCH / SHOP / PMAX / DISP / VID · Meta placement: ADVPLUS / FEED-STORIES-REELS / FEED / STORIES / REELS / AUDIENCE-NETWORK · TikTok placement: TIKTOK / TIKTOK-PANGLE · format: UGC / STATIC / CAROUSEL / VIDEO · match type: EXACT / PHRASE / BROAD.</p>
+    <p>The date lives in the campaign name, not the ad name, so a creative that keeps running into next month can be duplicated with a new campaign date without renaming the asset. The hook is a code (<code>H01</code>), not a sentence: the hook library holds the sentence, and the code is what fits in a column and a URL. And the version is not decoration — <code>UGC_H01_v1</code> and <code>UGC_H01_v2</code> are the two rows you will compare on day eight when the first one dies (the <a href="creative-fatigue-calculator.html">creative fatigue calculator</a> works out that day).</p>
+
+    <h2>Normalization: what the builder does to what you typed</h2>
+    <p>Copy-paste from a deck, a brief or an Excel cell is where most broken tokens come from — a non-breaking space, a curly apostrophe, a full-width plus sign, an accent borrowed from a product name. Before anything is built, the builder normalizes every token and every UTM value. The rules are fixed, and the pre-flight list shows each value that changed.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>What you typed</th><th>Stored as</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td><code>lal 1% purchasers</code></td><td><code>LAL-1-PURCHASERS</code></td><td>Spaces and punctuation collapse to one hyphen; the value stays one token.</td></tr>
+          <tr><td><code>Advantage+</code></td><td><code>ADVANTAGE-PLUS</code></td><td><code>+</code> is a space in a query string — spelled out so it survives a URL and a CSV.</td></tr>
+          <tr><td><code>Q&amp;A</code></td><td><code>Q-AND-A</code></td><td><code>&amp;</code> starts a new parameter in a URL — never leave it in a name.</td></tr>
+          <tr><td><code>2026/11</code> or <code>2026.11</code></td><td><code>2026-11</code></td><td>One date format, sortable and readable.</td></tr>
+          <tr><td><code>  Paid  Social </code></td><td><code>paid-social</code></td><td>Lowercased, trimmed, runs of whitespace become one hyphen.</td></tr>
+          <tr><td><code>Café</code></td><td><code>CAFE</code></td><td>Accents are decomposed and dropped so the value is identical in every export.</td></tr>
+          <tr><td><code>[BF26]</code> / <code>BF26 — sale</code></td><td><code>BF26-SALE</code></td><td>Brackets, dashes and em dashes are all separators; nothing is deleted silently — the result is shown.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Two things are deliberately <em>not</em> changed: spaces inside <code>utm_source</code>/<code>utm_medium</code> become hyphens rather than underscores (because the builder cannot know whether you meant <code>paid_social</code> or <code>paid-social</code>), and underscores stay. That is why the medium field starts as <code>paid_social</code> already set. If you type <code>paid social</code> the result <code>paid-social</code> still matches GA4's paid pattern — but pick one spelling for the whole account, because the two are different rows in every report.</p>
+
+    <h2>GA4 default channel grouping: the pattern that decides "paid"</h2>
+    <p>Google's help page lists the default channel definitions as rules on source, medium and campaign name. They are not editable, they are not case-sensitive, and they are evaluated in the order listed. Three of those rules do almost all the work for a performance marketer:</p>
+    <ol>
+      <li><strong>The paid-medium pattern.</strong> A medium counts as paid when it matches <code>^(.*cp.*|ppc|retargeting|paid.*)$</code> — in plain words: it contains <code>cp</code> anywhere, or is <code>ppc</code> or <code>retargeting</code>, or starts with <code>paid</code>. So <code>cpc</code>, <code>cpm</code>, <code>ppc</code>, <code>retargeting</code>, <code>paid</code>, <code>paid_social</code> and <code>paid-social</code> all pass. <code>social</code>, <code>fb_ads</code> and <code>meta</code> do not.</li>
+      <li><strong>The source category decides which paid channel.</strong> Paid Search, Paid Social and Paid Video each need a paid medium <em>and</em> a source on Google's list for that category: <code>facebook</code>, <code>instagram</code> and <code>tiktok</code> are social sites; <code>google</code> and <code>bing</code> are search sites; <code>youtube.com</code> is a video site. A paid medium with a source on no list falls to <strong>Paid Other</strong>.</li>
+      <li><strong>The campaign name can override the category.</strong> A paid visit whose campaign name matches <code>^(.*(([^a-df-z]|^)shop|shopping).*)$</code> is filed as <strong>Paid Shopping</strong> before Paid Search or Paid Social is even checked. In practice: a campaign coded <code>shop-bf26</code>, or named with the word <em>shopping</em>, goes to Paid Shopping. A campaign whose name contains <code>cross-network</code> goes to Cross-network.</li>
+    </ol>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>utm_source</th><th>utm_medium</th><th>GA4 default channel</th><th>What happened</th></tr></thead>
+        <tbody>
+          <tr><td><code>facebook</code></td><td><code>paid_social</code></td><td><b>Paid Social</b></td><td>Social source + medium starts with <code>paid</code>.</td></tr>
+          <tr class="over"><td><code>facebook</code></td><td><code>social</code></td><td>Organic Social</td><td>The medium is on the organic-social list, not the paid pattern — your ad sits beside free posts.</td></tr>
+          <tr class="over"><td><code>meta-ads</code></td><td><code>paid_social</code></td><td>Paid Other</td><td>Paid medium, but <code>meta-ads</code> is not on Google's social-sites list.</td></tr>
+          <tr><td><code>google</code></td><td><code>paid_social</code></td><td>Paid Search</td><td>With a paid medium the channel follows the <em>source</em> category — <code>google</code> is a search site — not the medium's name.</td></tr>
+          <tr><td><code>tiktok</code></td><td><code>paid_social</code></td><td>Paid Social</td><td><code>tiktok</code> is on the social-sites list; the medium matches the paid pattern.</td></tr>
+          <tr><td><code>youtube</code></td><td><code>paid_video</code></td><td>Paid Video</td><td>Video source + paid medium.</td></tr>
+          <tr class="over"><td><code>facebook</code></td><td><code>paid_social</code></td><td>Paid Shopping</td><td>…if <code>utm_campaign</code> contains <code>shop</code> or <code>shopping</code> (e.g. <code>shop_bf26</code>): the campaign-name rule fires first.</td></tr>
+          <tr><td><code>newsletter</code></td><td><code>cpm</code></td><td>Display</td><td><code>cpm</code> is on the Display medium list, and the source is on no list that could claim it as paid first.</td></tr>
+          <tr><td><code>facebook</code></td><td><code>fb_ads</code></td><td>Organic Social</td><td><code>fb_ads</code> contains no <code>cp</code>, is not <code>ppc</code>/<code>retargeting</code> and does not start with <code>paid</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Rules quoted from Google Analytics Help, “Default channel group” (manual-traffic definitions), read 19 December 2026. Google says the definitions may evolve — the builder carries the same pattern and lists, in the same order.</p>
+    <p>There is one more case that matters for Google Ads: when auto-tagging is on, clicks carry a <code>gclid</code>, GA4 recognises the traffic as coming from Google Ads, and the channel is decided from the campaign type and ad network in the linked account — not from manual UTMs. For Google Ads traffic the UTM is still useful in exports and for anything that reads the URL directly, but do not expect it to move a Google Ads visit out of Paid Search.</p>
+
+    <h2>Static URL or macro URL — pick one and stay with it</h2>
+    <p>Every variation has two links. The <strong>static URL</strong> carries the lowercased names from this page — <code>utm_campaign=launch_conv_us_2026-11_bf26</code>, <code>utm_content=ugc_h01_v1</code>. The <strong>macro URL</strong> leaves those three slots to the platform, which fills them at click time from its own fields:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Channel</th><th>Macro URL slots</th><th>The catch</th></tr></thead>
+        <tbody>
+          <tr><td><b>Meta</b></td><td><code>&#123;&#123;campaign.name&#125;&#125;</code> · <code>&#123;&#123;adset.name&#125;&#125;</code> · <code>&#123;&#123;ad.name&#125;&#125;</code></td><td><code>&#123;&#123;ad.name&#125;&#125;</code> and the other name macros are fixed to the name at first publish — rename the ad later and the URL keeps the old name. ID macros (<code>&#123;&#123;ad.id&#125;&#125;</code>, <code>&#123;&#123;campaign.id&#125;&#125;</code>) never drift. And the name macro returns the name exactly as written, capitals included — so a macro URL's <code>utm_campaign</code> is <code>LAUNCH_CONV_…</code>, not <code>launch_conv_…</code>.</td></tr>
+          <tr><td><b>Google</b></td><td><code>&#123;campaignid&#125;</code> · <code>&#123;keyword&#125;</code> · <code>&#123;creative&#125;</code> (ValueTrack)</td><td>ValueTrack has no campaign-name token, so the macro URL trades the readable name for the numeric ID. Google replaces these in the Final URL suffix and in the tracking template, not in a link you paste in an email.</td></tr>
+          <tr><td><b>TikTok</b></td><td><code>__CAMPAIGN_NAME__</code> · <code>__AID_NAME__</code> · <code>__CID_NAME__</code></td><td>Macros use double underscores on both sides — one underscore and the macro lands in the URL as written. <code>__AID__</code> is the ad group, not the ad; <code>__CID__</code> is the creative, not the campaign. In upgraded Smart+ campaigns the ad is <code>__ADID_V2_NAME__</code>. Turn off TikTok's auto-attach if you paste your own template, or you get two <code>utm_source</code> values.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The static URL and the macro URL do not produce the same strings, so use one style across the account. A campaign that ran half its ads with <code>launch_conv_us_2026-11_bf26</code> and half with <code>LAUNCH_CONV_US_2026-11_BF26</code> is two campaigns in GA4. The static URL is the default here because it is identical on every platform, readable in an export, and works in a bulk sheet where macros are not evaluated.</p>
+
+    <h2>Putting the names into Meta Ads Manager and Google Ads Editor</h2>
+    <p>Both platforms already accept a spreadsheet of names; the builder writes the columns each one expects. Neither sheet creates a finished campaign on its own — naming and tracking are the columns you are filling, and the objective, budget, targeting and creative copy stay in your own template. What the files save is the retyping and the typos.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Meta Ads Manager export column</th><th>What it gets</th><th>Where it sits in Ads Manager</th></tr></thead>
+        <tbody>
+          <tr><td><code>Campaign Name</code></td><td>LAUNCH_CONV_US_2026-11_BF26</td><td>Campaigns tab → Name</td></tr>
+          <tr><td><code>Ad Set Name</code></td><td>BROAD_ADVPLUS_CONV</td><td>Ad sets tab → Name</td></tr>
+          <tr><td><code>Ad Name</code></td><td>UGC_H01_v1</td><td>Ads tab → Name</td></tr>
+          <tr><td><code>Link</code></td><td>https://example.com/products/best-seller</td><td>Website URL — keep the UTMs out of it</td></tr>
+          <tr><td><code>URL Tags</code></td><td>utm_source=facebook&amp;utm_medium=paid_social&amp;…</td><td>URL parameters — the query string only, no <code>?</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Meta's own import template calls the website URL <em>Link</em> and the URL parameters field <em>URL Tags</em>, and it is the export that names its columns, not the interface. The path that fails least: build one ad by hand, export it as .xlsx, copy the row once per new ad, clear <em>Ad ID</em> on the new rows (keep <em>Campaign ID</em> and <em>Ad Set ID</em> when the ads go into an existing ad set), change only <em>Ad Name</em>, <em>Link</em> and <em>URL Tags</em>, set the status to the paused value your own export shows, then <em>More → Import ads in bulk</em>. Imported ads arrive as drafts, so nothing spends until you publish.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Google Ads Editor CSV column</th><th>What it gets</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td><code>Campaign</code></td><td>SRCH_PROSP_CONV_US_2026-11_BF26</td><td>Campaign name</td></tr>
+          <tr><td><code>Ad group</code></td><td>BRAND_EXACT</td><td>Ad group name</td></tr>
+          <tr><td><code>Ad name</code></td><td>STATIC_H01_v1</td><td>Editor's own “Ad name” column</td></tr>
+          <tr><td><code>Final URL</code></td><td>https://example.com/collections/best-sellers</td><td>No UTM in the URL itself</td></tr>
+          <tr><td><code>Final URL suffix</code></td><td>utm_source=google&amp;utm_medium=cpc&amp;…</td><td>Where the tags go; ValueTrack macros are replaced here</td></tr>
+          <tr><td><code>Campaign type</code>, <code>Campaign status</code>, <code>Ad group status</code>, <code>Status</code></td><td>Search · Paused · Paused · Paused</td><td>Editor stops on an error, not a warning — paused lets you review first</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Google Ads Editor matches those column headers regardless of capitalisation or spaces, treats the first row as the header, and uses default campaign settings when a settings column is missing or unreadable — check the imported campaign before posting. Meta's and Google's help pages are the source for every column name above.</p>
+
+    <h2>A worked example: the Meta preset on this page</h2>
+    <p>The default preset is an offer launch on Meta — <code>LAUNCH_CONV_US_2026-11_BF26</code>, three ad sets, two formats, three hooks, one version. That is 3 × 2 × 3 × 1 = <strong>18 variations</strong>, from one set of fields:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Level</th><th>Value</th><th>Built from</th></tr></thead>
+        <tbody>
+          <tr><td>Campaign</td><td><code>LAUNCH_CONV_US_2026-11_BF26</code></td><td>type · objective · geo · month · offer</td></tr>
+          <tr><td>Ad set 1</td><td><code>BROAD_ADVPLUS_CONV</code></td><td>audience · placement · optimization</td></tr>
+          <tr><td>Ad set 2</td><td><code>LAL-1PCT-PURCH_ADVPLUS_CONV</code></td><td>“lal-1pct-purch” → one token</td></tr>
+          <tr><td>Ad set 3</td><td><code>RTG-30D_ADVPLUS_CONV</code></td><td>“rtg-30d” → one token</td></tr>
+          <tr><td>Ad</td><td><code>UGC_H01_v1</code> … <code>STATIC_H03_v1</code></td><td>format · hook · version (6 per ad set)</td></tr>
+          <tr><td>UTM URL</td><td><code>…/best-seller?utm_source=facebook&amp;utm_medium=paid_social&amp;utm_campaign=launch_conv_us_2026-11_bf26&amp;utm_term=broad_advplus_conv&amp;utm_content=ugc_h01_v1</code></td><td>names, lowercased — the same string the report will join on</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The GA4 check on that link reads: <strong>Paid Social</strong> — <code>facebook</code> is on Google's social-sites list and <code>paid_social</code> starts with <code>paid</code>. Now change one thing: put <code>social</code> in <code>utm_medium</code> and the same $300 a day is filed as <strong>Organic Social</strong>; put <code>meta-ads</code> in <code>utm_source</code> and it is <strong>Paid Other</strong>. The pre-flight list says which of the two you just did, and what to type instead.</p>
+
+    <h2>What this builder will not do</h2>
+    <ul>
+      <li>It will not create, edit or upload anything in Ads Manager, Google Ads or TikTok — you copy the row or download the CSV and import it yourself.</li>
+      <li>It does not know which source categories Google will add tomorrow; the pattern and lists are the published rules as read on 19 December 2026 and are written out above so you can check them.</li>
+      <li>It will not judge whether the campaign structure is right. Whether three ad sets or six, one hook or twelve, is a media-planning question — the test calendar in the Meta Ads kit and the <a href="ad-test-budget-calculator.html">ad test budget calculator</a> are for that.</li>
+      <li>It stores nothing: no account, no cookie, no analytics. Close the tab and the fields are gone.</li>
+    </ul>
+
+    <div class="next-strip">
+      <a href="ad-test-budget-calculator.html"><span>Free tool</span>Ad test budget calculator — what one honest test costs at your budget, and how small a lift it can read</a>
+      <a href="creative-fatigue-calculator.html"><span>Free tool</span>Creative fatigue &amp; frequency calculator — the day this creative has to go, and the budget its audience can take</a>
+      <a href="ad-account-audit.html"><span>Free tool</span>Ad account audit — paste an Ads Manager export, get cut / keep / scale per ad</a>
+      <a href="roas-breakeven-calculator.html"><span>Free tool</span>ROAS &amp; break-even calculator — the floor the campaign has to hit</a>
+    </div>
+
+    <div class="cta-box">
+      <p class="kicker">Product Hunt launch · code PH50 · 50% off until 22 December 2026</p>
+      <h2>The naming is the easy half. The test calendar is the other half.</h2>
+      <p>The <strong>Meta Ads Creative Testing Kit</strong> is 44 pages and 60 hooks, a 28-day test calendar, a variant tracker and a decision log — the hook codes you just wrote into the ad names are what the tracker expects to see. $29, or $14.50 with code PH50 at checkout until 22 December 2026. And if you only want the arithmetic, the 2026 E-commerce Ad Math Cheatsheet is $0+ on Gumroad — six formulas on one A4 page, no card.</p>
+      <div class="btn-row" style="margin-top:20px">
+        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/meta-ads-creative-testing-kit/PH50" rel="noopener">See the kit — $14.50 →</a>
+        <a class="btn btn--ghost" href="../products/meta-ads-creative-testing-kit.html">What's in the kit →</a>
+        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0+ cheatsheet ↗</a>
+      </div>
+      <p class="cta-fine">PH50 is already in the kit link and shows at checkout: $29 → $14.50. It runs until 22 December 2026 while the launch allocation lasts, and every kit carries a 30-day refund.</p>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>What should a campaign name look like on Meta, Google and TikTok?</summary><div class="a"><p>Build it from the same fields in the same order on every platform. Meta: TYPE_OBJECTIVE_GEO_YYYY-MM_OFFER, for example LAUNCH_CONV_US_2026-11_BF26. Google Ads adds the campaign type in front: SRCH_PROSP_CONV_US_2026-11_BF26. TikTok uses the Meta template. Fields are joined with an underscore and a multi-word value inside a field uses a hyphen, so BROAD_ADVPLUS_CONV splits cleanly into audience, placement and optimization. The ad set or ad group carries the audience (or the keyword theme and match type), and the ad name carries format, hook code and version: UGC_H01_v1.</p></div></details>
+      <details><summary>Why does GA4 put my paid traffic in Organic Social or Paid Other?</summary><div class="a"><p>Because GA4 does not know the visit came from an ad — it applies rules to utm_source and utm_medium. Organic Social: the medium does not match the paid pattern ^(.*cp.*|ppc|retargeting|paid.*)$, for example utm_medium=social or utm_medium=fb_ads, while the source is a social site such as facebook. Paid Other: the medium is paid but the source is on none of Google's lists, for example utm_source=meta-ads. Use facebook, instagram or tiktok as the source and paid_social as the medium and the same click lands in Paid Social.</p></div></details>
+      <details><summary>Which utm_medium values does GA4 treat as paid?</summary><div class="a"><p>The documented pattern is ^(.*cp.*|ppc|retargeting|paid.*)$ — case-insensitive. A medium matches when it contains the letters cp anywhere (cpc, cpm), is ppc or retargeting, or starts with paid (paid, paid_social, paid-social, paid_video). It does not match social, fb_ads, meta or email. With a social source the matching medium gives Paid Social, with a search source Paid Search, with a video source Paid Video, and with an unknown source Paid Other. The builder runs this check on every render and names the channel it lands in.</p></div></details>
+      <details><summary>Should utm_campaign be the same string as the campaign name?</summary><div class="a"><p>Yes — that is the point of one taxonomy. In the static URL the builder lowercases the campaign name, so LAUNCH_CONV_US_2026-11_BF26 becomes utm_campaign=launch_conv_us_2026-11_bf26, and utm_content is the lowercased ad name. If you use the platform-macro URL instead, Meta and TikTok fill the name exactly as written, capitals included. Both work; mixing them does not, because GA4 dimension values are case-sensitive and one campaign would become two rows.</p></div></details>
+      <details><summary>What is the difference between the static URL and the macro URL?</summary><div class="a"><p>The static URL contains the values from this page and behaves identically on every platform and in every export. The macro URL leaves the campaign, term and content slots to the platform: Meta fills &#123;&#123;campaign.name&#125;&#125;, &#123;&#123;adset.name&#125;&#125; and &#123;&#123;ad.name&#125;&#125;; Google ValueTrack fills {campaignid}, {keyword} and {creative}; TikTok fills __CAMPAIGN_NAME__, __AID_NAME__ and __CID_NAME__. Name macros on Meta and TikTok freeze at first publish and do not change if you rename the object later, and Google has no campaign-name ValueTrack token — so the macro URL is best when the names are final and you want the platform to keep them in sync.</p></div></details>
+      <details><summary>How do I get these names into Meta Ads Manager?</summary><div class="a"><p>Download the Meta Ads Manager CSV from the matrix: its columns are Campaign Name, Ad Set Name, Ad Name, Link and URL Tags, the names Meta's own export uses for the website URL and the URL parameters field. The dependable route is to export one working ad as .xlsx, copy its row once per new ad, clear Ad ID on the new rows, keep Campaign ID and Ad Set ID when the ads belong to that ad set, paste in the new Ad Name, Link and URL Tags, set the status to paused and import through More → Import ads in bulk. Imported ads arrive as drafts and spend nothing until you publish them.</p></div></details>
+      <details><summary>Which columns does Google Ads Editor expect?</summary><div class="a"><p>Google Ads Editor reads CSV files whose first row is the header, and it recognises standard headers regardless of capitalisation or spaces: Campaign, Ad group, Ad name, Campaign type, Campaign status, Ad group status, Status, Final URL and Final URL suffix. The builder writes those columns and marks every row Paused so the import can be reviewed before posting. Put the UTM string in Final URL suffix, not in Final URL, and remember that ValueTrack macros such as {keyword} are replaced in the suffix but not in a link pasted elsewhere.</p></div></details>
+      <details><summary>Does this tool send my URLs or data anywhere?</summary><div class="a"><p>No. Everything is computed in the page by JavaScript from what you type: there is no account, no upload, no cookie and no analytics. The copy buttons read the text from the page itself and the CSV files are built in memory in your browser. Close the tab and nothing is kept.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Naming and tracking arithmetic only — no account data is collected and nothing here guarantees a platform outcome. GA4 default channel rules are quoted from Google Analytics Help as read on 19 December 2026 and may change; Meta, Google, TikTok and YouTube are trademarks of their owners.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The kits</h4>
+        <ul>
+          <li><a href="../products/12-block-product-page-kit.html">Product page kit</a></li>
+          <li><a href="../products/meta-ads-creative-testing-kit.html">Meta ads kit</a></li>
+          <li><a href="../products/micro-influencer-campaign-playbook.html">Influencer playbook</a></li>
+          <li><a href="../products/small-team-ai-ops-system.html">AI ops system</a></li>
+          <li><a href="../products/ecommerce-growth-bundle.html">Bundle (kits 01–03) · $79</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 8 free tools + 5 actors</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  var TYPE = {prospecting: 'PROSP', retargeting: 'RTG', launch: 'LAUNCH'};
+  var OBJ = {conv: 'CONV', atc: 'ATC', ic: 'IC', lead: 'LEAD', traffic: 'TRAFFIC', thruplay: 'THRUPLAY'};
+  var GT = {search: 'SRCH', shopping: 'SHOP', pmax: 'PMAX', display: 'DISP', video: 'VID'};
+  var GT_LABEL = {search: 'Search', shopping: 'Shopping', pmax: 'Performance Max', display: 'Display', video: 'Video'};
+  var MATCH = {exact: 'EXACT', phrase: 'PHRASE', broad: 'BROAD'};
+  var FMT = [['fmtugc', 'UGC'], ['fmtstatic', 'STATIC'], ['fmtcarousel', 'CAROUSEL'], ['fmtvideo', 'VIDEO']];
+  var PLACE_META = [['advplus', 'ADVPLUS', 'Advantage+ (all placements)'], ['core', 'FEED-STORIES-REELS', 'Feed · Stories · Reels'], ['feed', 'FEED', 'Feed only'], ['stories', 'STORIES', 'Stories only'], ['reels', 'REELS', 'Reels only'], ['an', 'AUDIENCE-NETWORK', 'Audience Network']];
+  var PLACE_TIKTOK = [['tiktok', 'TIKTOK', 'TikTok only'], ['pangle', 'TIKTOK-PANGLE', 'TikTok + Pangle']];
+  var SRC_DEF = {meta: 'facebook', google: 'google', tiktok: 'tiktok'};
+  var MED_DEF = {meta: 'paid_social', google: 'cpc', tiktok: 'paid_social'};
+
+  var PRESETS = {
+    meta: {platform: 'meta', ctype: 'launch', month: '2026-11', offer: 'bf26', geo: 'US', objective: 'conv',
+           gtype: 'search', place: 'advplus', matchtype: 'exact',
+           adgroups: 'broad, lal-1pct-purch, rtg-30d', fmts: ['fmtugc', 'fmtstatic'], hooks: 'h01, h02, h03',
+           versions: 'v1', url: 'https://example.com/products/best-seller', src: 'facebook', med: 'paid_social',
+           term: true, dyn: true, camp: '{campaign}', cont: '{ad}'},
+    google: {platform: 'google', ctype: 'prospecting', month: '2026-11', offer: 'bf26', geo: 'US', objective: 'conv',
+             gtype: 'search', place: 'advplus', matchtype: 'exact',
+             adgroups: 'brand, nonbrand-head, competitor', fmts: ['fmtstatic'], hooks: 'h01, h02',
+             versions: 'v1', url: 'https://example.com/collections/best-sellers', src: 'google', med: 'cpc',
+             term: true, dyn: true, camp: '{campaign}', cont: '{ad}'},
+    tiktok: {platform: 'tiktok', ctype: 'retargeting', month: '2026-11', offer: 'bf26', geo: 'US', objective: 'conv',
+             gtype: 'search', place: 'tiktok', matchtype: 'exact',
+             adgroups: 'rtg-30d, rtg-90d, eng-365d', fmts: ['fmtugc', 'fmtvideo'], hooks: 'h01, h02',
+             versions: 'v1, v2', url: 'https://example.com/products/best-seller', src: 'tiktok', med: 'paid_social',
+             term: true, dyn: true, camp: '{campaign}', cont: '{ad}'}
+  };
+
+  /* ---- normalization ---- */
+  function stripAccents(s){
+    try { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC'); }
+    catch (e) { return s; }
+  }
+  function tidy(s){
+    s = String(s == null ? '' : s);
+    s = stripAccents(s);
+    s = s.replace(/[\u200B-\u200D\uFEFF\u00A0\u2000-\u200A\u202F\u205F\u3000]/g, ' ');
+    return s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+  }
+  /* a name token: uppercase, letters and digits only, every run of anything else becomes one hyphen */
+  function tok(s, upper){
+    s = tidy(s);
+    s = s.replace(/&/g, ' and ').replace(/\+/g, ' plus ');
+    s = s.replace(/['"`]/g, '');
+    s = s.replace(/[^\w\p{L}\p{N}]+/gu, '-');
+    s = s.replace(/_/g, '-').replace(/-{2,}/g, '-').replace(/^-+|-+$/g, '');
+    return upper ? s.toUpperCase() : s.toLowerCase();
+  }
+  /* a UTM value: lowercase, keeps underscores, everything else becomes one hyphen */
+  function utmVal(s){
+    s = tidy(s);
+    s = s.replace(/[^A-Za-z0-9_\p{L}\p{N}]+/gu, '-');
+    s = s.replace(/-{2,}/g, '-').replace(/_{2,}/g, '_').replace(/^[-_]+|[-_]+$/g, '');
+    return s.toLowerCase();
+  }
+  function normMonth(s){
+    s = String(s == null ? '' : s).trim();
+    var m = s.match(/^(\d{4})[\/.\-\s]?(\d{1,2})$/);
+    if (m) { var mm = parseInt(m[2], 10); if (mm >= 1 && mm <= 12) return m[1] + '-' + ('0' + mm).slice(-2); }
+    return tok(s, false);
+  }
+  function normVer(s){
+    s = String(s == null ? '' : s).trim();
+    var m = s.match(/^v?(\d+(?:\.\d+)?)$/i);
+    return m ? ('v' + m[1]) : tok(s, false);
+  }
+  function listOf(s){
+    var out = [], parts = String(s == null ? '' : s).split(/[,;\n]+/);
+    for (var i = 0; i < parts.length; i++) { var t = parts[i].trim(); if (t) out.push(t); }
+    return out;
+  }
+  function encVal(v){
+    return encodeURIComponent(String(v)).replace(/%7B/gi, '{').replace(/%7D/gi, '}');
+  }
+
+  /* ---- URL handling ---- */
+  function parseUrl(raw){
+    var out = {ok: false, base: '', raw: [], removed: [], hash: '', addedScheme: false, error: '', isHttp: false};
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) { out.error = 'Add a destination URL.'; return out; }
+    if (!/^[a-z][a-z0-9+.\-]*:\/\//i.test(s)) {
+      if (/^[^\s\/]+\.[a-z]{2,}/i.test(s)) { s = 'https://' + s; out.addedScheme = true; }
+      else { out.error = 'The destination URL needs a full address, like https://example.com/page.'; return out; }
+    }
+    var hi = s.indexOf('#');
+    if (hi >= 0) { out.hash = s.slice(hi); s = s.slice(0, hi); }
+    var qi = s.indexOf('?');
+    var base = qi >= 0 ? s.slice(0, qi) : s;
+    var q = qi >= 0 ? s.slice(qi + 1) : '';
+    if (!/^https?:\/\/[^\s\/?#]+\.[^\s\/?#]+/i.test(base)) { out.error = 'That does not read as a full URL — check the domain.'; return out; }
+    out.base = base;
+    out.isHttp = /^http:\/\//i.test(base);
+    if (q) {
+      var parts = q.split('&');
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        if (!p) continue;
+        var eq = p.indexOf('=');
+        var k = eq >= 0 ? p.slice(0, eq) : p;
+        var kd = k;
+        try { kd = decodeURIComponent(k); } catch (e) { kd = k; }
+        if (/^utm_/i.test(kd)) { out.removed.push(kd); continue; }
+        out.raw.push(p);
+      }
+    }
+    out.ok = true;
+    return out;
+  }
+  function urlWith(parsed, pairs){
+    var q = parsed.raw.slice(0);
+    for (var j = 0; j < pairs.length; j++) q.push(pairs[j][0] + '=' + encVal(pairs[j][1]));
+    return parsed.base + (q.length ? '?' + q.join('&') : '') + parsed.hash;
+  }
+  function baseUrl(parsed){
+    return parsed.base + (parsed.raw.length ? '?' + parsed.raw.join('&') : '') + parsed.hash;
+  }
+  function queryString(pairs){
+    var q = [];
+    for (var j = 0; j < pairs.length; j++) q.push(pairs[j][0] + '=' + encVal(pairs[j][1]));
+    return q.join('&');
+  }
+
+  /* ---- GA4 default channel grouping (documented rules, listed order) ---- */
+  var RE_PAID = /^(.*cp.*|ppc|retargeting|paid.*)$/i;
+  var RE_SHOP_CAMP = /^(.*(([^a-df-z]|^)shop|shopping).*)$/i;
+  var DISPLAY_MEDIA = {display: 1, banner: 1, expandable: 1, interstitial: 1, cpm: 1};
+  var OSOC_MEDIA = {'social': 1, 'social-network': 1, 'social-media': 1, 'sm': 1, 'social network': 1, 'social media': 1};
+  var SOC_SRC = {facebook: 1, fb: 1, instagram: 1, ig: 1, tiktok: 1, linkedin: 1, twitter: 1, x: 1, pinterest: 1, reddit: 1, snapchat: 1, threads: 1, 'l.facebook.com': 1, 'm.facebook.com': 1, 'l.instagram.com': 1};
+  var SEARCH_SRC = {google: 1, bing: 1, yahoo: 1, baidu: 1, duckduckgo: 1, naver: 1, yandex: 1, ecosia: 1, aol: 1, ask: 1};
+  var VIDEO_SRC = {youtube: 1, 'youtube.com': 1, vimeo: 1, twitch: 1, dailymotion: 1, hulu: 1};
+  var SHOP_SRC = {amazon: 1, ebay: 1, etsy: 1, walmart: 1, target: 1, 'shopping.google.com': 1};
+
+  function classify(src, med, camp){
+    src = String(src || '').toLowerCase(); med = String(med || '').toLowerCase(); camp = String(camp || '').toLowerCase();
+    if ((src === '' || src === '(direct)' || src === 'direct') && (med === '' || med === '(none)' || med === '(not set)' || med === 'none' || med === 'direct')) return 'Direct';
+    if (camp.indexOf('cross-network') >= 0) return 'Cross-network';
+    var paid = RE_PAID.test(med);
+    var shopCamp = RE_SHOP_CAMP.test(camp);
+    if ((SHOP_SRC[src] || shopCamp) && paid) return 'Paid Shopping';
+    if (SEARCH_SRC[src] && paid) return 'Paid Search';
+    if (SOC_SRC[src] && paid) return 'Paid Social';
+    if (VIDEO_SRC[src] && paid) return 'Paid Video';
+    if (DISPLAY_MEDIA[med]) return 'Display';
+    if (paid) return 'Paid Other';
+    if (SHOP_SRC[src] || shopCamp) return 'Organic Shopping';
+    if (SOC_SRC[src] || OSOC_MEDIA[med]) return 'Organic Social';
+    if (VIDEO_SRC[src] || med.indexOf('video') >= 0) return 'Organic Video';
+    if (SEARCH_SRC[src] || med === 'organic') return 'Organic Search';
+    if (med === 'referral' || med === 'app' || med === 'link') return 'Referral';
+    if (/^(email|e-mail|e_mail|e mail)$/.test(med)) return 'Email';
+    if (med === 'affiliate') return 'Affiliates';
+    if (med === 'audio') return 'Audio';
+    if (med === 'sms') return 'SMS';
+    return 'Unassigned';
+  }
+
+  /* ---- state, names, rows ---- */
+  function readState(){
+    var st = {};
+    st.platform = $('platform').value;
+    st.ctype = $('ctype').value;
+    st.month = normMonth($('month').value);
+    st.offer = tok($('offer').value, true);
+    st.geo = tok($('geo').value, true);
+    st.objective = $('objective').value;
+    st.gtype = $('gtype').value;
+    st.place = $('place').value;
+    st.matchtype = $('matchtype').value;
+    st.adgroupsRaw = listOf($('adgroups').value);
+    st.adgroups = st.adgroupsRaw.map(function(x){ return tok(x, true); }).filter(function(x){ return x !== ''; });
+    st.formats = [];
+    for (var i = 0; i < FMT.length; i++) { if ($(FMT[i][0]).checked) st.formats.push(FMT[i][1]); }
+    st.hooksRaw = listOf($('hooks').value);
+    st.hooks = st.hooksRaw.map(function(x){ return tok(x, true); }).filter(function(x){ return x !== ''; });
+    st.versRaw = listOf($('versions').value);
+    st.vers = st.versRaw.map(normVer).filter(function(x){ return x !== ''; });
+    st.urlRaw = $('url').value;
+    st.srcRaw = $('src').value; st.src = utmVal($('src').value);
+    st.medRaw = $('med').value; st.med = utmVal($('med').value);
+    st.campTpl = $('camp').value; st.contTpl = $('cont').value;
+    st.term = !!$('term').checked;
+    st.dyn = !!$('dyn').checked;
+    return st;
+  }
+
+  function placeToken(st){
+    if (st.platform === 'tiktok') return st.place === 'pangle' ? 'TIKTOK-PANGLE' : 'TIKTOK';
+    var map = {advplus: 'ADVPLUS', core: 'FEED-STORIES-REELS', feed: 'FEED', stories: 'STORIES', reels: 'REELS', an: 'AUDIENCE-NETWORK'};
+    return map[st.place] || 'ADVPLUS';
+  }
+  function campaignName(st){
+    if (st.platform === 'google') return [GT[st.gtype] || 'SRCH', TYPE[st.ctype] || '', OBJ[st.objective] || '', st.geo, st.month, st.offer].filter(function(x){ return x; }).join('_');
+    return [TYPE[st.ctype] || '', OBJ[st.objective] || '', st.geo, st.month, st.offer].filter(function(x){ return x; }).join('_');
+  }
+  function adsetName(st, aud){
+    if (st.platform === 'google') return [aud, MATCH[st.matchtype] || 'EXACT'].filter(function(x){ return x; }).join('_');
+    return [aud, placeToken(st), OBJ[st.objective] || ''].filter(function(x){ return x; }).join('_');
+  }
+  function tmplValue(tpl, row){
+    var v = String(tpl == null ? '' : tpl).trim();
+    if (!v) return '';
+    v = v.replace(/\{campaign\}/gi, row.campaign.toLowerCase())
+         .replace(/\{adset\}/gi, (row.adset || '').toLowerCase())
+         .replace(/\{ad\}/gi, (row.ad || '').toLowerCase())
+         .replace(/\{format\}/gi, (row.fmt || '').toLowerCase())
+         .replace(/\{hook\}/gi, (row.hook || '').toLowerCase())
+         .replace(/\{version\}/gi, (row.ver || '').toLowerCase())
+         .replace(/\{type\}/gi, (row.type || '').toLowerCase())
+         .replace(/\{objective\}/gi, (row.objective || '').toLowerCase())
+         .replace(/\{geo\}/gi, (row.geo || '').toLowerCase())
+         .replace(/\{month\}/gi, (row.month || '').toLowerCase())
+         .replace(/\{offer\}/gi, (row.offer || '').toLowerCase());
+    return utmVal(v);
+  }
+  var ROW_CAP = 400;
+  function buildRows(st){
+    var camp = campaignName(st);
+    var out = [], total = 0, capped = false;
+    for (var a = 0; a < st.adgroups.length; a++) {
+      var aset = adsetName(st, st.adgroups[a]);
+      for (var f = 0; f < st.formats.length; f++) {
+        for (var h = 0; h < st.hooks.length; h++) {
+          for (var v = 0; v < st.vers.length; v++) {
+            total++;
+            if (out.length >= ROW_CAP) { capped = true; continue; }
+            var row = {aud: st.adgroups[a], adset: aset, fmt: st.formats[f], hook: st.hooks[h], ver: st.vers[v],
+                       ad: st.formats[f] + '_' + st.hooks[h] + '_' + st.vers[v], campaign: camp,
+                       type: TYPE[st.ctype] || '', objective: OBJ[st.objective] || '', geo: st.geo, month: st.month, offer: st.offer};
+            row.utmCampaign = tmplValue(st.campTpl, row) || camp.toLowerCase();
+            row.utmContent = tmplValue(st.contTpl, row) || row.ad.toLowerCase();
+            out.push(row);
+          }
+        }
+      }
+    }
+    return {rows: out, total: total, capped: capped, campaign: camp};
+  }
+
+  function staticPairs(st, row){
+    var p = [];
+    if (st.src) p.push(['utm_source', st.src]);
+    if (st.med) p.push(['utm_medium', st.med]);
+    if (row.utmCampaign) p.push(['utm_campaign', row.utmCampaign]);
+    if (st.term && row.adset) p.push(['utm_term', row.adset.toLowerCase()]);
+    if (row.utmContent) p.push(['utm_content', row.utmContent]);
+    return p;
+  }
+  function macroPairs(st, row){
+    var L = '{', R = '}', LB = L + L, RB = R + R;
+    var p = [];
+    if (st.src) p.push(['utm_source', st.src]);
+    if (st.med) p.push(['utm_medium', st.med]);
+    if (st.platform === 'meta') {
+      p.push(['utm_campaign', LB + 'campaign.name' + RB]);
+      if (st.term) p.push(['utm_term', LB + 'adset.name' + RB]);
+      p.push(['utm_content', LB + 'ad.name' + RB]);
+    } else if (st.platform === 'google') {
+      p.push(['utm_campaign', L + 'campaignid' + R]);
+      if (st.term) p.push(['utm_term', L + 'keyword' + R]);
+      p.push(['utm_content', L + 'creative' + R]);
+    } else {
+      p.push(['utm_campaign', '__CAMPAIGN_NAME__']);
+      if (st.term) p.push(['utm_term', '__AID_NAME__']);
+      p.push(['utm_content', '__CID_NAME__']);
+    }
+    return p;
+  }
+
+  /* ---- chips & copy ---- */
+  function copyText(text, btn){
+    function done(){
+      if (btn) {
+        var old = btn.getAttribute('data-label') || btn.textContent;
+        btn.setAttribute('data-label', old);
+        btn.textContent = 'Copied';
+        btn.classList.add('is-done');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('is-done'); }, 1600);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ window.prompt('Copy this', text); });
+    } else if (window.prompt) {
+      window.prompt('Copy this', text);
+    }
+    if (btn) done();
+  }
+
+  function render(){
+    var st = readState();
+    var built = buildRows(st);
+    var rows = built.rows, camp = built.campaign;
+    var parsed = parseUrl(st.urlRaw);
+    var first = rows.length ? rows[0] : null;
+
+    var elCamp = $('out-campaign'), elAdset = $('out-adset'), elAd = $('out-ad'), elUrl = $('out-url'), elMacro = $('out-macro');
+    elCamp.textContent = camp || '—';
+    if (first) {
+      elAdset.textContent = first.adset || '—';
+      elAd.textContent = first.ad;
+    } else {
+      elAdset.textContent = '—'; elAd.textContent = '—';
+    }
+
+    var firstUrl = '', firstMacro = '', firstPairs = [];
+    if (first && parsed.ok) {
+      firstPairs = staticPairs(st, first);
+      firstUrl = urlWith(parsed, firstPairs);
+      elUrl.textContent = firstUrl;
+      if (st.dyn) {
+        firstMacro = urlWith(parsed, macroPairs(st, first));
+        elMacro.textContent = firstMacro;
+        $('macro-row').style.display = '';
+      } else {
+        elMacro.textContent = '—';
+        $('macro-row').style.display = 'none';
+      }
+    } else {
+      elUrl.textContent = parsed.ok ? '—' : parsed.error;
+      elMacro.textContent = '—';
+    }
+
+    /* note under the names */
+    var noteBits = [];
+    if (parsed.ok) {
+      if (st.dyn && st.platform === 'meta') noteBits.push('The macro URL returns the Meta name exactly as written (' + (camp || 'name') + '), while the static URL is lowercased (' + (camp || 'name').toLowerCase() + '). Pick one style for the whole account — mixing them splits one campaign into two GA4 rows.');
+      if (st.dyn && st.platform === 'google') noteBits.push('On Google Ads with auto-tagging on, GA4 takes the channel from the Ads link (campaign type and network) rather than from these UTMs; the UTM still travels in exports and in the Final URL suffix.');
+      if (st.dyn && st.platform === 'tiktok') noteBits.push('TikTok macros use double underscores on both sides: __AID__ is the ad group and __CID__ is the creative. Turn off auto-attach if you paste the template, or you get two utm_source values.');
+      if (!st.dyn) noteBits.push('Macro URL is off — only the static, lowercase URL is built.');
+    } else {
+      noteBits.push(parsed.error);
+    }
+    $('out-note').textContent = noteBits.join(' ');
+
+    /* GA4 classification — the rule reads utm_campaign (the Campaign Name dimension), not the Ads Manager name */
+    var utmCamp = first ? first.utmCampaign : '';
+    var ch = classify(st.src, st.med, utmCamp);
+    var pill = $('ga4-pill');
+    var paidLike = (ch === 'Paid Social' || ch === 'Paid Search' || ch === 'Paid Video' || ch === 'Paid Shopping' || ch === 'Paid Other' || ch === 'Display');
+    pill.textContent = ch;
+    var pillCls = 'pill--rotate';
+    if (ch === 'Paid Social' || ch === 'Paid Search' || ch === 'Paid Video') pillCls = 'pill--healthy';
+    else if (ch === 'Paid Other' || ch === 'Display' || ch === 'Paid Shopping') pillCls = 'pill--watch';
+    else if (ch === 'Paid') pillCls = 'pill--watch';
+    pill.className = 'pill ' + pillCls;
+    $('ga4-text').innerHTML = classifyText(st, ch, utmCamp);
+
+    /* pre-flight list */
+    var items = auditItems(st, built, parsed, ch, firstUrl, firstMacro);
+    var html = [];
+    for (var i = 0; i < items.length; i++) html.push('<li class="a-' + items[i].cls + '">' + items[i].html + '</li>');
+    $('audit').innerHTML = html.join('');
+
+    /* matrix */
+    renderMatrix(st, built, parsed, firstUrl);
+
+    /* labels */
+    $('outset-lbl').textContent = st.platform === 'google' ? 'Ad group name' : 'Ad set name';
+    $('mx-col-adset').textContent = st.platform === 'google' ? 'Ad group' : 'Ad set';
+  }
+
+  function classifyText(st, ch, camp){
+    var src = esc(st.src), med = esc(st.med), rawSrc = esc(st.srcRaw.trim()), rawMed = esc(st.medRaw.trim());
+    var campL = (camp || '').toLowerCase();
+    var paid = RE_PAID.test(st.med);
+    var out = '';
+    if (ch === 'Paid Social') out = '<b>' + src + '</b> is on the social-sites list and <b>' + med + '</b> matches the paid-medium pattern <code>^(.*cp.*|ppc|retargeting|paid.*)$</code>, so GA4 files this under Paid Social.';
+    else if (ch === 'Paid Search') out = '<b>' + src + '</b> is on the search-sites list and <b>' + med + '</b> matches the paid-medium pattern, so GA4 files this under Paid Search.';
+    else if (ch === 'Paid Video') out = '<b>' + src + '</b> is on the video-sites list and <b>' + med + '</b> matches the paid-medium pattern, so GA4 files this under Paid Video.';
+    else if (ch === 'Paid Shopping') {
+      if (RE_SHOP_CAMP.test(campL)) out = 'The utm_campaign value <b>' + esc(campL) + '</b> contains <code>shop</code> / <code>shopping</code> and the medium is paid, so GA4’s Paid Shopping rule fires before Paid Social or Paid Search — change the campaign code (for example <code>bf26</code> rather than <code>shop-bf26</code>) to land in Paid Social.';
+      else out = '<b>' + src + '</b> is on the shopping-sites list and <b>' + med + '</b> matches the paid-medium pattern → Paid Shopping.';
+    }
+    else if (ch === 'Paid Other') out = '<b>' + src + '</b> is on none of GA4’s source lists (search, social, video, shopping). A paid medium therefore falls to Paid Other instead of Paid Social. Use <b>facebook</b> or <b>instagram</b> for Meta, <b>tiktok</b> for TikTok, <b>google</b> for Google.';
+    else if (ch === 'Display') out = 'The medium <b>' + med + '</b> is on the Display list (display, banner, expandable, interstitial, cpm) and the source does not claim a paid category first → Display.';
+    else if (ch === 'Organic Social') out = '<b>' + med + '</b> does not match the paid-medium pattern <code>^(.*cp.*|ppc|retargeting|paid.*)$</code>, so a social source or a medium such as social lands in Organic Social — paid spend shown beside free posts. A paid Meta or TikTok medium is <b>paid_social</b>.';
+    else if (ch === 'Organic Search') out = '<b>' + med + '</b> is not a paid medium. <b>' + src + '</b> is on the search-sites list, so GA4 puts this in Organic Search. For paid search the medium is <b>cpc</b>.';
+    else if (ch === 'Organic Video') out = 'The medium <b>' + med + '</b> reads as video, not paid → Organic Video. Use <b>paid_video</b> (or cpc on a video source) for paid.';
+    else if (ch === 'Cross-network') out = 'The campaign name contains <code>cross-network</code>, which GA4 matches first → Cross-network.';
+    else if (ch === 'Direct') out = 'There is no source and no medium, so GA4 files the visit as Direct.';
+    else if (ch === 'Unassigned') out = 'No GA4 default channel rule matches <b>' + src + '</b> / <b>' + med + '</b> → Unassigned. Check the source spelling against GA4’s source lists and the medium against the paid pattern.';
+    else out = 'GA4 files this under <b>' + esc(ch) + '</b>.';
+    if (st.platform === 'google' && paid) out += ' Note: with Google Ads auto-tagging on, the Ads link sets the channel from campaign type and ad network — these UTMs do not override it for Google Ads clicks.';
+    else if (src !== rawSrc || med !== rawMed) out += ' (Normalized from “' + rawSrc + '” / “' + rawMed + '”.)';
+    return out;
+  }
+
+  function auditItems(st, built, parsed, ch, firstUrl, firstMacro){
+    var items = [], rows = built.rows, total = built.total;
+    function add(cls, html){ items.push({cls: cls, html: html}); }
+    var src = esc(st.src), med = esc(st.med);
+    var utmCamp = rows.length ? rows[0].utmCampaign : '';
+    var utmCampL = utmCamp.toLowerCase();
+    var camp = esc(utmCamp);
+
+    /* 1. required fields */
+    if (!st.src || !st.med) add('bad', 'utm_source and utm_medium are both required — without them GA4 files the visit as Direct or Unassigned.');
+    if (!st.adgroups.length) add('bad', 'Add at least one ' + (st.platform === 'google' ? 'ad group (keyword theme)' : 'ad set (audience)') + '.');
+    if (!st.formats.length) add('bad', 'Tick at least one format (UGC, Static, Carousel or Video).');
+    if (!st.hooks.length) add('bad', 'Add at least one hook code.');
+    if (!st.vers.length) add('bad', 'Add at least one version, e.g. v1.');
+
+    /* 2. GA4 channel outcome */
+    if (ch === 'Paid Social' || ch === 'Paid Search' || ch === 'Paid Video') add('ok', 'GA4 default channel: <b>' + ch + '</b> — the link passes the published rule for this channel.');
+    else if (ch === 'Paid Other') add('bad', 'GA4 default channel would be <b>Paid Other</b>: ' + src + ' is not on Google’s source lists. Change utm_source to facebook, instagram or tiktok (social), or google (search).');
+    else if (ch === 'Paid Shopping') {
+      if (RE_SHOP_CAMP.test(utmCampL)) add('warn', 'GA4 would file this as <b>Paid Shopping</b>: the utm_campaign value <b>' + camp + '</b> contains <code>shop</code> and the Paid Shopping rule reads utm_campaign before the source. Change the utm_campaign template or the campaign code to avoid it.');
+      else add('ok', 'GA4 default channel: <b>Paid Shopping</b> (shopping source + paid medium).');
+    }
+    else if (ch === 'Display') add('warn', 'GA4 default channel: <b>Display</b> — the medium “' + med + '” is on the Display list. If you meant paid social, use paid_social.');
+    else add('bad', 'GA4 default channel would be <b>' + esc(ch) + '</b>, not a paid channel: utm_medium “' + med + '” does not match the paid pattern <code>^(.*cp.*|ppc|retargeting|paid.*)$</code>. Use paid_social for Meta and TikTok, cpc for Google Search.');
+
+    /* 3. specific medium notes */
+    if (RE_PAID.test(st.med) && st.med !== 'paid_social' && st.med !== 'cpc' && st.platform !== 'google') add('note', '“' + med + '” passes the paid pattern, but <b>paid_social</b> is the value that keeps Meta and TikTok apart from Google’s cpc in a medium-level report.');
+    if (st.platform === 'google' && st.med === 'paid_social') add('note', 'Google does not mind paid_social, but GA4 will still file it as Paid Search because <b>google</b> is the search source. Use cpc so it reads the same way in every export.');
+    if (st.platform === 'meta' && /^instagram$/.test(st.src) && st.place === 'advplus') add('note', 'You are on Meta’s Advantage+ placement with utm_source=instagram — Advantage+ also serves on Facebook and Messenger, so <b>facebook</b> is the honest source; use instagram only for an Instagram-only placement.');
+
+    /* 4. cross-network / shop name */
+    if (RE_SHOP_CAMP.test(utmCampL) && ch !== 'Paid Shopping') add('warn', 'The utm_campaign value <b>' + camp + '</b> contains <code>shop</code> / <code>shopping</code> — with a paid medium GA4 would file it as <b>Paid Shopping</b> instead of ' + esc(ch) + '.');
+    if (utmCampL.indexOf('cross-network') >= 0) add('warn', 'The utm_campaign value contains <code>cross-network</code>, which GA4 matches first and files under Cross-network.');
+
+    /* 5. normalization report */
+    var changes = [];
+    if (st.geo && st.geo !== String($('geo').value).trim()) changes.push('“' + esc(String($('geo').value).trim()) + '” → ' + esc(st.geo));
+    if (st.offer && st.offer !== String($('offer').value).trim()) changes.push('“' + esc(String($('offer').value).trim()) + '” → ' + esc(st.offer));
+    for (var i = 0; i < st.adgroupsRaw.length; i++) {
+      var t = tok(st.adgroupsRaw[i], true);
+      if (t && t !== st.adgroupsRaw[i].trim()) changes.push('“' + esc(st.adgroupsRaw[i].trim()) + '” → ' + esc(t));
+    }
+    for (var h = 0; h < st.hooksRaw.length; h++) {
+      var ht = tok(st.hooksRaw[h], true);
+      if (ht && ht !== st.hooksRaw[h].trim()) changes.push('“' + esc(st.hooksRaw[h].trim()) + '” → ' + esc(ht));
+    }
+    if ($('month').value && st.month !== String($('month').value).trim()) changes.push('“' + esc(String($('month').value).trim()) + '” → ' + esc(st.month));
+    if (st.src !== String($('src').value).trim()) changes.push('utm_source “' + esc(String($('src').value).trim()) + '” → ' + src);
+    if (st.med !== String($('med').value).trim()) changes.push('utm_medium “' + esc(String($('med').value).trim()) + '” → ' + med);
+    if (changes.length) add('note', 'Normalized → ' + changes.slice(0, 8).join(' · ') + (changes.length > 8 ? ' · …' : '') + '.');
+    else add('ok', 'Case and characters: every token and UTM value is already in the canonical form.');
+
+    /* 6. destination URL */
+    if (!parsed.ok) add('bad', esc(parsed.error));
+    else {
+      if (parsed.removed.length) add('warn', 'Removed ' + parsed.removed.length + ' existing utm_ parameter' + (parsed.removed.length === 1 ? '' : 's') + ' from the destination URL (' + esc(parsed.removed.join(', ')) + '). One link, one set of tags — the old value would have competed with the new one.');
+      if (parsed.addedScheme) add('note', 'No scheme was given — https:// was added in front of the domain.');
+      if (parsed.isHttp) add('note', 'The destination is <b>http://</b>. Use https:// so the referrer and the tag survive the redirect.');
+      if (parsed.hash) add('note', 'The <code>' + esc(parsed.hash) + '</code> fragment is kept after the query string; GA4 still reads the UTMs that precede it.');
+      if (parsed.raw.length) add('note', parsed.raw.length + ' non-tracking query parameter' + (parsed.raw.length === 1 ? '' : 's') + ' already in the URL kept in place and before the UTMs.');
+      if (!parsed.removed.length && !parsed.raw.length && !parsed.addedScheme && !parsed.isHttp && !parsed.hash) add('ok', 'Destination URL is clean: no existing utm_ parameters to remove.');
+    }
+
+    /* 7. name length and volume */
+    if ((built.campaign || '').length > 58) add('note', 'The campaign name is ' + built.campaign.length + ' characters — long names get clipped in Ads Manager columns and some exports.');
+    if (total > ROW_CAP) add('warn', 'This is ' + total + ' variations; the page and the CSVs stop at the first ' + ROW_CAP + '. Narrow the hooks or versions.');
+    else if (total > 120) add('note', total + ' variations — a lot to check by eye. The CSV has all of them.');
+    if (total > 0 && rows.length) {
+      var uniq = {}, dup = 0;
+      for (var r = 0; r < rows.length; r++) {
+        var key = rows[r].adset + '|' + rows[r].utmContent;
+        if (uniq[key]) dup++;
+        uniq[key] = 1;
+      }
+      if (dup) add('warn', dup + ' duplicate (ad set, utm_content) pair' + (dup === 1 ? '' : 's') + ' — check the utm_content template: two rows with the same content value merge in GA4.');
+      else if (total > 0) add('ok', total + ' unique variation' + (total === 1 ? '' : 's') + ' — each (ad set, utm_content) pair appears once. utm_content carries the ad name, utm_term carries the ad set.');
+    }
+    if (st.dyn) {
+      if (st.platform === 'meta') { var LB2 = '{' + '{', RB2 = '}' + '}'; add('note', 'Meta name macros freeze at first publish: rename the ad later and ' + LB2 + 'ad.name' + RB2 + ' keeps the old name. If you rename often, switch utm_content to ' + LB2 + 'ad.id' + RB2 + '.'); }
+      if (st.platform === 'google') add('note', 'Google has no campaign-name ValueTrack token, so the macro URL uses {campaignid}, {keyword} and {creative}. GA4 will then show IDs, not your names.');
+      if (st.platform === 'tiktok') add('note', 'TikTok: __AID_NAME__ is the ad group name and __CID_NAME__ is the creative name. On upgraded Smart+ campaigns use __ADID_V2_NAME__ for the ad.');
+    }
+    return items;
+  }
+
+  function csvCell(v){
+    v = String(v == null ? '' : v);
+    return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+  function csvLine(arr){ return arr.map(csvCell).join(','); }
+
+  function renderMatrix(st, built, parsed, firstUrl){
+    var rows = built.rows, total = built.total;
+    var body = [];
+    var adsetCol = st.platform === 'google' ? 'Ad group' : 'Ad set';
+    if (!rows.length) {
+      $('mx-body').innerHTML = '<tr><td colspan="8">—</td></tr>';
+      $('mx-count').textContent = 'No variations yet — add an ad set, a format and a hook code.';
+      $('mx-note').textContent = '';
+      return;
+    }
+    var shown = 0;
+    for (var i = 0; i < rows.length && i < 200; i++) {
+      var r = rows[i];
+      var u = parsed.ok ? urlWith(parsed, staticPairs(st, r)) : '';
+      body.push('<tr><td class="num">' + (i + 1) + '</td><td class="mono">' + esc(r.adset) + '</td><td>' + esc(r.fmt) + '</td><td class="mono">' + esc(r.hook) + '</td><td class="mono">' + esc(r.ad) + '</td><td class="mono">' + esc(st.term ? r.adset.toLowerCase() : '—') + '</td><td class="mono">' + esc(r.utmContent) + '</td><td><button class="rcopy" type="button" data-u="' + i + '" title="' + esc(u) + '">Copy URL</button></td></tr>');
+      shown++;
+    }
+    $('mx-body').innerHTML = body.join('');
+    var counts = st.adgroups.length + (st.platform === 'google' ? ' ad groups × ' : ' ad sets × ') + st.formats.length + (st.formats.length === 1 ? ' format × ' : ' formats × ') + st.hooks.length + (st.hooks.length === 1 ? ' hook × ' : ' hooks × ') + st.vers.length + (st.vers.length === 1 ? ' version' : ' versions') + ' = ' + rows.length + (built.capped ? ' shown of ' + total : '') + ' rows.';
+    $('mx-count').textContent = counts + ' utm_campaign is the same on every row: ' + (rows[0] ? rows[0].utmCampaign : '');
+    var notes = [];
+    if (rows.length > shown) notes.push('Showing the first ' + shown + ' of ' + rows.length + ' rows — the CSV files contain all of them.');
+    if (built.capped) notes.push('Capped at ' + ROW_CAP + ' rows.');
+    notes.push('“Copy URL” copies the static UTM URL for that row. The CSV downloads contain every row with the base Link and the URL Tags string.');
+    $('mx-note').textContent = notes.join(' ');
+  }
+
+  /* ---- CSV builders ---- */
+  function rowsUrls(st, parsed){
+    var out = [];
+    for (var i = 0; i < st.rows.length; i++) out.push(urlWith(parsed, staticPairs(st, st.rows[i])));
+    return out;
+  }
+  function csvMatrix(st, built, parsed){
+    var L = [];
+    L.push(csvLine(['campaign', 'ad_set_or_adgroup', 'ad', 'format', 'hook', 'version', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'final_url']));
+    for (var i = 0; i < built.rows.length; i++) {
+      var r = built.rows[i];
+      var term = st.term ? r.adset.toLowerCase() : '';
+      L.push(csvLine([r.campaign, r.adset, r.ad, r.fmt, r.hook, r.ver, st.src, st.med, r.utmCampaign, term, r.utmContent,
+                      parsed.ok ? urlWith(parsed, staticPairs(st, r)) : '']));
+    }
+    L.push('');
+    L.push(csvLine(['# rule', 'fields joined with _ ; a multi-word token uses - ; static UTM values lowercased']));
+    L.push(csvLine(['# ga4_channel', classify(st.src, st.med, built.rows.length ? built.rows[0].utmCampaign : '')]));
+    return L.join('\n');
+  }
+  function csvMeta(st, built, parsed){
+    var L = [];
+    L.push(csvLine(['Campaign Name', 'Ad Set Name', 'Ad Name', 'Link', 'URL Tags']));
+    var link = parsed.ok ? baseUrl(parsed) : '';
+    for (var i = 0; i < built.rows.length; i++) {
+      var r = built.rows[i];
+      L.push(csvLine([r.campaign, r.adset, r.ad, link, parsed.ok ? queryString(staticPairs(st, r)) : '']));
+    }
+    return L.join('\n');
+  }
+  function csvGoogle(st, built, parsed){
+    var L = [];
+    L.push(csvLine(['Campaign', 'Ad group', 'Ad name', 'Campaign type', 'Campaign status', 'Ad group status', 'Status', 'Final URL', 'Final URL suffix']));
+    var link = parsed.ok ? baseUrl(parsed) : '';
+    var ctype = GT_LABEL[st.gtype] || 'Search';
+    for (var i = 0; i < built.rows.length; i++) {
+      var r = built.rows[i];
+      L.push(csvLine([r.campaign, r.adset, r.ad, ctype, 'Paused', 'Paused', 'Paused', link, parsed.ok ? queryString(staticPairs(st, r)) : '']));
+    }
+    return L.join('\n');
+  }
+
+  function download(name, text, mime){
+    var blob = new Blob([text], {type: mime || 'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function toast(msg){
+    var t = $('toast'); if (!t) return;
+    t.textContent = msg;
+    setTimeout(function(){ if (t.textContent === msg) t.textContent = ''; }, 2400);
+  }
+
+  /* ---- presets & platform UI ---- */
+  function syncPlatformUI(keepDefaultSource){
+    var p = $('platform').value;
+    var sel = $('place');
+    var opts = p === 'tiktok' ? PLACE_TIKTOK : PLACE_META;
+    var cur = sel.value;
+    var html = '';
+    for (var i = 0; i < opts.length; i++) html += '<option value="' + opts[i][0] + '">' + opts[i][2] + ' — ' + opts[i][1] + '</option>';
+    sel.innerHTML = html;
+    var ok = false;
+    for (var j = 0; j < opts.length; j++) if (opts[j][0] === cur) ok = true;
+    sel.value = ok ? cur : opts[0][0];
+    $('gtype-wrap').style.display = p === 'google' ? '' : 'none';
+    $('place-wrap').style.display = p === 'google' ? 'none' : '';
+    $('match-wrap').style.display = p === 'google' ? '' : 'none';
+    $('adgroups-lbl').textContent = p === 'google' ? 'Ad groups (keyword themes)' : 'Ad sets (audiences)';
+    var hint = p === 'google' ? 'brand, nonbrand-head, competitor' : (p === 'tiktok' ? 'rtg-30d, rtg-90d, eng-365d' : 'broad, lal-1pct-purch, rtg-30d');
+    if ($('adgroups').setAttribute) $('adgroups').setAttribute('placeholder', hint);
+  }
+
+  function applyPreset(name){
+    var p = PRESETS[name] || PRESETS.meta;
+    $('platform').value = p.platform;
+    $('ctype').value = p.ctype;
+    $('month').value = p.month;
+    $('offer').value = p.offer;
+    $('geo').value = p.geo;
+    $('objective').value = p.objective;
+    $('gtype').value = p.gtype;
+    $('matchtype').value = p.matchtype;
+    syncPlatformUI();
+    $('place').value = p.place;
+    $('adgroups').value = p.adgroups;
+    for (var i = 0; i < FMT.length; i++) $(FMT[i][0]).checked = p.fmts.indexOf(FMT[i][0]) >= 0;
+    $('hooks').value = p.hooks;
+    $('versions').value = p.versions;
+    $('url').value = p.url;
+    $('src').value = p.src;
+    $('med').value = p.med;
+    $('term').checked = p.term;
+    $('dyn').checked = p.dyn;
+    $('camp').value = p.camp;
+    $('cont').value = p.cont;
+    var btns = document.querySelectorAll('.preset');
+    for (var b = 0; b < btns.length; b++) {
+      btns[b].className = btns[b].getAttribute && btns[b].getAttribute('data-preset') === name ? 'preset is-on' : 'preset';
+    }
+  }
+
+  /* ---- events ---- */
+  var FIELDS = ['platform', 'ctype', 'month', 'offer', 'geo', 'objective', 'gtype', 'place', 'matchtype', 'adgroups', 'hooks', 'versions', 'url', 'src', 'med', 'camp', 'cont'];
+  for (var fi = 0; fi < FIELDS.length; fi++) {
+    (function(id){ $(id).addEventListener('input', render); $(id).addEventListener('change', render); })(FIELDS[fi]);
+  }
+  for (var ci = 0; ci < FMT.length; ci++) $(FMT[ci][0]).addEventListener('change', render);
+  $('term').addEventListener('change', render);
+  $('dyn').addEventListener('change', render);
+
+  var prevPlatform = $('platform').value;
+  $('platform').addEventListener('change', function(){
+    var np = $('platform').value;
+    if ($('src').value === SRC_DEF[prevPlatform] && $('med').value === MED_DEF[prevPlatform]) {
+      $('src').value = SRC_DEF[np];
+      $('med').value = MED_DEF[np];
+    }
+    prevPlatform = np;
+    syncPlatformUI();
+    render();
+  });
+
+  var presetButtons = document.querySelectorAll('.preset');
+  for (var pb = 0; pb < presetButtons.length; pb++) {
+    (function(btn){
+      btn.addEventListener('click', function(){
+        var name = btn.getAttribute('data-preset');
+        applyPreset(name);
+        prevPlatform = $('platform').value;
+        render();
+      });
+    })(presetButtons[pb]);
+  }
+
+  /* copy buttons in the result column */
+  var copyBtns = document.querySelectorAll('.ncopy');
+  for (var cb = 0; cb < copyBtns.length; cb++) {
+    (function(btn){
+      btn.addEventListener('click', function(){
+        var src = $(btn.getAttribute('data-copy'));
+        if (src) copyText(src.textContent, btn);
+      });
+    })(copyBtns[cb]);
+  }
+
+  /* per-row copy (delegated) */
+  $('mx-body').addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.className || String(t.className).indexOf('rcopy') < 0) return;
+    var i = parseInt(t.getAttribute('data-u'), 10);
+    var st = readState();
+    var built = buildRows(st);
+    var parsed = parseUrl(st.urlRaw);
+    if (parsed.ok && built.rows[i]) { copyText(urlWith(parsed, staticPairs(st, built.rows[i])), null); toast('URL ' + (i + 1) + ' copied'); }
+  });
+
+  $('copy-urls').addEventListener('click', function(){
+    var st = readState();
+    var built = buildRows(st);
+    var parsed = parseUrl(st.urlRaw);
+    if (!parsed.ok) { toast(parsed.error); return; }
+    var urls = [];
+    for (var i = 0; i < built.rows.length; i++) urls.push(urlWith(parsed, staticPairs(st, built.rows[i])));
+    copyText(urls.join('\n'), null);
+    toast(urls.length + ' static URLs copied, one per line');
+  });
+
+  $('dl-csv').addEventListener('click', function(){
+    var st = readState(), built = buildRows(st), parsed = parseUrl(st.urlRaw);
+    download('utm-naming-matrix.csv', csvMatrix(st, built, parsed), 'text/csv;charset=utf-8');
+  });
+  $('dl-meta').addEventListener('click', function(){
+    var st = readState(), built = buildRows(st), parsed = parseUrl(st.urlRaw);
+    download('meta-ads-manager-naming.csv', csvMeta(st, built, parsed), 'text/csv;charset=utf-8');
+  });
+  $('dl-google').addEventListener('click', function(){
+    var st = readState(), built = buildRows(st), parsed = parseUrl(st.urlRaw);
+    download('google-ads-editor-naming.csv', csvGoogle(st, built, parsed), 'text/csv;charset=utf-8');
+  });
+
+  /* ---- init: ?p=gap preset -> apply, else meta ---- */
+  var startName = 'meta';
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q && q.get && q.get('p')) startName = q.get('p');
+  } catch (e) {}
+  if (!PRESETS[startName]) startName = 'meta';
+  applyPreset(startName);
+  prevPlatform = $('platform').value;
+  render();
+
+})();
+</script>
+</body>
+</html>

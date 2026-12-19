@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription spend &amp; cash runway calculator — what your subscriptions cost you a year, and what happens if income drops</title>
+<meta name="description" content="Free calculator: list your monthly subscriptions, essential costs, income and cash. Get the monthly and annual subscription total by category, your fixed-cost load, how many months of runway your cash buys, income −30% / −50% stress tests, a cancellation order, and the break-even month for switching monthly to annual. No login, nothing uploaded.">
+<link rel="canonical" href="https://hmadae.github.io/tools/subscription-runway-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Subscription spend &amp; cash runway calculator — what your subscriptions cost you a year, and what happens if income drops">
+<meta property="og:description" content="Monthly and annual subscription totals by category, fixed-cost load, runway in months, income −30% / −50% stress tests, a cancellation order and the monthly-to-annual break-even month — in the browser, nothing uploaded.">
+<meta property="og:url" content="https://hmadae.github.io/tools/subscription-runway-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-subscription-runway-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Subscription spend &amp; cash runway calculator">
+<meta name="twitter:description" content="Free, no login: what your subscriptions cost a year, how many months your cash buys, the income-drop stress test and the monthly-to-annual break-even.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-subscription-runway-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- subscription spend & runway calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:24ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:62ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule)}
+.calc-out{padding:26px 26px 22px;background:var(--cream)}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:26px;padding-top:20px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.subs{border:1px solid var(--rule);background:#fff}
+.sub-head,.sub-row{display:grid;grid-template-columns:minmax(0,1.5fr) 1.05fr 0.72fr 0.95fr 26px;gap:5px;align-items:center;padding:5px 7px;border-bottom:1px solid var(--rule)}
+.sub-head{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--cream);padding:7px}
+.sub-row:last-child{border-bottom:0}
+.sub-row input,.sub-row select{width:100%;font:inherit;font-size:12.5px;padding:5px 6px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.sub-row .cost{text-align:right}
+.sub-del{font:inherit;font-size:16px;line-height:1;border:0;background:none;color:var(--faint);cursor:pointer;padding:2px}
+.sub-del:hover{color:var(--accent)}
+.sub-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px}
+.sub-total{font-size:12.5px;color:var(--ink-soft)}
+.sub-total b{color:var(--ink);font-weight:600}
+.derived{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);line-height:1.6}
+.derived b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:16px}
+.stat{background:#fff;padding:13px 14px}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:10px}
+.stage .pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.stage .pill--healthy{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.stage .pill--watch{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.stage .pill--rotate{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.plan-line{font-size:13px;line-height:1.65;color:var(--ink-soft);background:#fff;border:1px solid var(--rule);padding:13px 15px;margin-bottom:10px}
+.plan-line b{color:var(--ink)}
+.plan-line.warn{background:#fbeee9;border-color:#e8c4b8;color:#7a2f1c}
+.plan-line.good{background:#eef5ef;border-color:#bcd4c5;color:#204d33}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.table-mini th,.table-mini td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--rule)}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.table-mini td.n{white-space:nowrap}
+.table-mini tr.now td{background:#fff}
+.table-mini tr.over td{background:#fbeee9}
+.table-mini tfoot td{font-weight:600;color:var(--ink);border-top:2px solid var(--rule);border-bottom:0}
+.table-mini td.l{text-align:left}
+.tier{display:inline-block;font-size:9px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;padding:3px 5px;border:1px solid var(--rule);white-space:nowrap}
+.tier--essential{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.tier--useful{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.tier--discretionary{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.plan-mark{font-weight:700}
+.plan-mark.yes{color:#8f3823}
+.bar{display:inline-block;width:64px;height:6px;background:var(--rule);vertical-align:middle;margin-right:6px}
+.bar i{display:block;height:6px;background:var(--accent)}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:1fr}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .sub-head{display:none}
+  .sub-row{grid-template-columns:1fr 1fr;padding:8px 7px}
+  .sub-row .name{grid-column:1 / -1}
+  .sub-row .sub-del{grid-column:1 / -1;justify-self:end}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Subscription Spend & Cash Runway Calculator","url":"https://hmadae.github.io/tools/subscription-runway-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for individuals, freelancers and solo business owners. List monthly subscriptions by category and importance, essential living costs, income and cash; get the monthly and annual subscription total, the fixed-cost load against income, the cash runway in months, income -30% / -50% / zero stress tests, a cancellation priority plan with the runway each cut buys, and the break-even month and yearly saving for switching a monthly plan to annual. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-19","availability":"https://schema.org/InStock"},"featureList":["An editable list of subscriptions with category, monthly cost and importance, plus three one-click presets","Monthly and annual subscription totals and the share of income they take","Category breakdown with share of subscription spend and annual cost","Fixed-cost load: essentials plus subscriptions as a share of monthly income, with a diagnosis band","Cash runway in months: cash divided by the monthly shortfall after income","Surplus mode: when income covers the month, the savings rate and the months to a six-month buffer","Stress test at income -30%, -50% and zero: net burn, runway, runway after cutting discretionary items, and the cut needed to hold six months of runway","A cancellation priority plan: discretionary first, highest cost first, then useful, essential last — with the runway months each cut buys","Monthly-to-annual switch: annual price at a chosen discount, the break-even month, and the yearly saving for the subscriptions you keep","Three presets (freelancer, solo e-commerce store, household), copy summary, runs entirely in the browser"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Subscription spend & cash runway calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate my monthly subscription total and what it costs a year?","acceptedAnswer":{"@type":"Answer","text":"Add the monthly price of every plan that renews — streaming, software, cloud storage, gym, memberships — and multiply by 12 for the annual figure. On the page's default preset the ten subscriptions add up to $208.93 a month and $2,507.16 a year; the category table splits it (Software & AI $104.99, Streaming $31.98, Fitness & health $39.99, Cloud & storage $19.98, Music & audio $11.99)."}},{"@type":"Question","name":"What is a good cash runway, and how is it calculated?","acceptedAnswer":{"@type":"Answer","text":"Runway is cash divided by the monthly shortfall: essentials plus subscriptions minus income. If income covers the month there is no shortfall and the calculator reports a surplus and the savings rate instead. The usual bands are 3–6 months for a salaried household and 6–12 for a freelancer or a one-person business; under 3 months is fragile. On the default preset the month runs a $241.07 surplus, but at zero income $3,200 divided by $2,158.93 is 1.5 months."}},{"@type":"Question","name":"What happens to my runway if income drops 30% or 50%?","acceptedAnswer":{"@type":"Answer","text":"The stress table recomputes the burn at income × 0.7 and × 0.5 and divides cash by it, then shows the same runway after cutting every subscription you marked Discretionary, and the monthly cut needed to hold six months of runway. On the default preset, income −30% gives a $478.93 burn and 6.7 months; −50% gives $958.93 and 3.3 months. Cutting the $83.96 of discretionary subscriptions lifts them to 8.1 and 3.7 months."}},{"@type":"Question","name":"Which subscriptions should I cancel first?","acceptedAnswer":{"@type":"Answer","text":"Discretionary ones first, highest cost first within that tier; then Useful; Essential last. The Importance column is your judgement, not the calculator's — mark what you would actually cancel before you mark what you use. The page ranks the list in that order, marks the items that fill your cut target, and shows how many runway months the cut buys."}},{"@type":"Question","name":"Is switching from monthly to annual worth it, and when does it break even?","acceptedAnswer":{"@type":"Answer","text":"Annual price divided by monthly price is the break-even month. Two months free is about 16.7% off, which is 12 × 0.833 = 10 months: the annual plan is cheaper only if you keep the service at least ten months. At 20% off it is 9.6 months, at 25% off 9 months. Switch the subscriptions you are sure you keep; for Discretionary ones, cancel rather than commit twelve months. The saving is real but the annual price leaves your cash on day one, so check the runway after the prepayment."}},{"@type":"Question","name":"Should I include rent, food and utilities in the subscription total?","acceptedAnswer":{"@type":"Answer","text":"No — rent, food, utilities, transport and insurance go in Essential living costs, and only plans that recur as subscriptions go in the subscription list. The calculator adds the two together for the fixed-cost load, because both are committed before any variable spending. Keeping them apart is what lets you see the subscription share on its own: on the default preset it is $208.93 of $2,400 income, 8.7%."}},{"@type":"Question","name":"What is a healthy fixed-cost load as a share of income?","acceptedAnswer":{"@type":"Answer","text":"As a rule of thumb, under 50% of after-tax income in essentials and subscriptions leaves room to save; 50–65% is watchful; 65–80% is stretched; above 80% the month is committed before variable spending and tax. On the default preset $1,950 + $208.93 is $2,158.93 of $2,400, or 90.0% — the surplus is only $241.07 a month, which is why the zero-income runway is so short."}},{"@type":"Question","name":"Does this calculator send my financial data anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is computed in the page by JavaScript from what you type: no account, no upload, no cookie and no analytics. There is no connection to a bank, a card or a subscription service. Close the tab and nothing is kept."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#kits">The kits</a>
+      <a href="../products/ecommerce-growth-bundle.html">Bundle $79</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../free-ecommerce-growth-checklist.html">Free checklist</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Subscription spend &amp; cash runway calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free calculator · no login · runs in your browser</p>
+    <h1>What your subscriptions cost you a year, and how many months your cash buys.</h1>
+    <p class="lede">Nobody decides to spend $209 a month on subscriptions. It arrives: one $10 plan in January, a $60 tool you needed for one project, a streaming bundle, a gym you go to in May. List them once — name, category, cost, and whether you would actually cancel — and this page does the arithmetic you never get around to: the <strong>monthly and annual total</strong>, the <strong>share of your income</strong> they take, your <strong>runway in months</strong> if income stops, what happens at <strong>−30% and −50% income</strong>, which to cancel first, and the month a <strong>monthly-to-annual switch</strong> breaks even.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="freelancer">Freelancer · lean quarter</button>
+      <button class="preset" type="button" data-preset="store">Solo store · slow month</button>
+      <button class="preset" type="button" data-preset="household">Household · two incomes</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The month</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="income">Monthly income, after tax <span>USD · leave blank for none</span></label>
+            <input id="income" type="number" min="0" max="10000000" step="10" value="2400" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="cash">Cash / emergency fund <span>USD · what is available</span></label>
+            <input id="cash" type="number" min="0" max="100000000" step="100" value="3200" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field">
+          <label for="ess">Essential living costs a month <span>rent, food, utilities, transport, insurance — not subscriptions</span></label>
+          <input id="ess" type="number" min="0" max="10000000" step="10" value="1950" inputmode="decimal">
+        </div>
+
+        <h2 class="grp">Subscriptions</h2>
+        <div class="subs" id="subs">
+          <div class="sub-head"><span>Subscription</span><span>Category</span><span>USD / mo</span><span>Importance</span><span></span></div>
+          <div id="sub-rows"></div>
+        </div>
+        <div class="sub-foot">
+          <button class="btn btn--ghost btn--sm" type="button" id="add-sub">+ Add a subscription</button>
+          <span class="sub-total" id="sub-total">—</span>
+        </div>
+
+        <h2 class="grp">The two what-ifs</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cutpct">Cancel enough to cut <span>% of subscription spend</span></label>
+            <input id="cutpct" type="number" min="0" max="100" step="5" value="25" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="adisc">Annual plan discount <span>% off 12 × monthly</span></label>
+            <input id="adisc" type="number" min="0" max="90" step="0.1" value="16.7" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note">Two months free on an annual plan is 16.7% off 12 monthly payments. Most annual plans sit between 15% and 25% — use the number on the pricing page you are looking at.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>Where the month stands</h2>
+        <div class="stats">
+          <div class="stat"><div class="k">Subscriptions a month</div><div class="v" id="st-sub-v">—</div><div class="s" id="st-sub-s">—</div></div>
+          <div class="stat"><div class="k">Net monthly burn</div><div class="v" id="st-burn-v">—</div><div class="s" id="st-burn-s">—</div></div>
+          <div class="stat"><div class="k">Cash runway</div><div class="v" id="st-run-v">—</div><div class="s" id="st-run-s">—</div></div>
+          <div class="stat"><div class="k">Fixed-cost load</div><div class="v" id="st-load-v">—</div><div class="s" id="st-load-s">—</div></div>
+        </div>
+
+        <div class="stage" id="stage">
+          <span class="pill pill--watch" id="stage-pill">—</span>
+          <p id="stage-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Where the subscription money goes</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="cat-table">
+            <thead><tr><th>Category</th><th>Subs</th><th>Monthly</th><th>Share</th><th>Annual</th></tr></thead>
+            <tbody id="cat-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="cat-note">—</p>
+
+        <h2 style="margin-top:20px">Stress test: what if income falls</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="stress-table">
+            <thead><tr><th>Scenario</th><th>Income</th><th>Net burn</th><th>Runway</th><th>After cutting discretionary</th><th>Cut to hold 6 mo</th></tr></thead>
+            <tbody id="stress-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="stress-note">—</p>
+
+        <h2 style="margin-top:20px">The cancellation order</h2>
+        <div class="plan-line" id="cut-text">—</div>
+        <div class="table-wrap">
+          <table class="table-mini" id="cut-table">
+            <thead><tr><th>#</th><th class="l">Subscription</th><th class="l">Importance</th><th>Monthly</th><th>Running cut</th><th>In plan</th></tr></thead>
+            <tbody id="cut-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="cut-note">—</p>
+
+        <h2 style="margin-top:20px">Monthly → annual: the break-even month</h2>
+        <div class="plan-line" id="annual-text">—</div>
+        <div class="table-wrap">
+          <table class="table-mini" id="annual-table">
+            <thead><tr><th class="l">Subscription</th><th>Monthly</th><th>Annual plan</th><th>Break-even</th><th>Saves / yr</th></tr></thead>
+            <tbody id="annual-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="annual-note">—</p>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-summary">Copy summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out under “How the maths works” below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · $9 on Gumroad · Deluxe $14</p>
+          <p class="res-next__t">The calculator is one reading of this month. The <b>2027 Personal Finance &amp; Net Worth Dashboard</b> keeps twelve months of income, fixed costs, spending, saving and net worth in one Excel file, with a weekly budget check across all 53 weeks and a portfolio and dividend tracker in the $14 Deluxe. <b>$9</b> (Deluxe $14); no subscription of its own, and it does not connect to any account.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/2027-finance-dashboard" rel="noopener">See the 2027 dashboard — $9 →</a>
+            <a class="btn btn--ghost btn--sm" href="./">All free tools ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures in USD. Runway is planning arithmetic on the numbers you enter: it does not model taxes, irregular income, interest, or annual plans being paid upfront. Edit every amount to match your own statements — the presets are illustrative shapes, not benchmarks.</p>
+  </div>
+</section>
+
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A subscription is a price that repeats, and that is the whole problem: each one is small enough to approve on a Tuesday, and together they become a fixed cost you treat like rent. The point of listing them is not to feel bad about the streaming bundle. It is that the total is the number that decides how many months your cash buys when the income side changes — and the income side does change, for freelancers and solo stores more than anyone. This page turns a list of subscriptions, your essentials, your income and your cash into the two or three numbers that answer the question.</p>
+
+    <h2>The four numbers, and how each is calculated</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Number</th><th>Formula</th><th>What it answers</th></tr></thead>
+        <tbody>
+          <tr><td><b>Subscriptions a month</b></td><td>Σ monthly cost of every subscription</td><td>What the repeating plans cost, before anything else. The same figure × 12 is the annual leak.</td></tr>
+          <tr><td><b>Fixed-cost load</b></td><td>(essentials + subscriptions) ÷ income</td><td>How much of the month is already committed before groceries you choose. The bands below are a rule of thumb, not a rule.</td></tr>
+          <tr><td><b>Net monthly burn</b></td><td>essentials + subscriptions − income</td><td>What the month costs after income. When income covers it, the result is a surplus instead of a burn.</td></tr>
+          <tr><td><b>Cash runway</b></td><td>cash ÷ net burn</td><td>Months your cash covers the gap at the current burn before new income arrives.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The runway number is deliberately harsh: it assumes income stops and nothing gets cut. That is why the zero-income case appears in the stress table on every run — it is the honest worst case, and the only one that does not depend on a guess about how much income falls. With income entered, the runway of the month is the number that assumes the income keeps arriving — useful, but the stress rows are the ones worth planning against.</p>
+
+    <h2>What a runway of 3, 6 or 12 months means</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Runway</th><th>Verdict</th><th>Who it is enough for</th></tr></thead>
+        <tbody>
+          <tr><td>12 months or more</td><td><b>Fortress</b></td><td>A freelance year, a slow season, a launch that misses. You can say no to a client you should not take.</td></tr>
+          <tr><td>6 to 12 months</td><td><b>Safe</b></td><td>Enough to replace a lost client or find the next order with a clear head.</td></tr>
+          <tr><td>3 to 6 months</td><td><b>Tight</b></td><td>One bad quarter from decisions made for you. The time to cut, not to wait.</td></tr>
+          <tr><td>Under 3 months</td><td><b>Fragile</b></td><td>One invoice, one machine repair or one quiet month away from borrowing. Cut today.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">A salaried household is usually told 3–6 months of expenses is enough. A freelancer or a one-person business should hold 6–12, because both the income and the demand can fall at the same time and there is no employer's notice period. The bands are guidance, not a regulation: what matters is that you know which band you are in and what it costs to move one step up.</p>
+    <p>The <b>fixed-cost load</b> looks at the same month from the other side. Under 50% of income in essentials and subscriptions leaves room to save and to absorb a bad month; 50–65% is watchful; 65–80% is stretched; over 80% the month is fully spoken for before any variable spending or tax. The subscriptions' own slice of that is shown in the first stat card, and the category table says which category it sits in.</p>
+
+    <h2>Stress test: income −30%, −50%, and stops</h2>
+    <p>The stress table recomputes the burn and the runway at three lower incomes. Each row has three readings: the runway if you change nothing, the runway after cutting every subscription you marked <em>Discretionary</em>, and the monthly cut it would take to hold six months of runway at that income. The third column is the one that usually surprises: at −30% the runway rarely needs a new habit — it needs two cancellations.</p>
+    <p>On the default preset (a freelancer: $2,400 in, $1,950 essentials, $208.93 of subscriptions, $3,200 in cash) the month runs a surplus of $241.07 — so the runway is not measured today. At −30% income the burn turns to $478.93 and the cash buys 6.7 months; cutting the $83.96 of discretionary subscriptions lifts that to 8.1. At −50% the burn is $958.93 and the runway is 3.3 months; the same cuts give 3.7. If the income stopped altogether, $3,200 ÷ $2,158.93 is 1.5 months — that is the number to fix first.</p>
+
+    <h2>The cancellation order is not the biggest bill first</h2>
+    <p>The plan sorts every subscription by what it costs you to keep it: <b>Discretionary</b> first (highest cost first inside the tier), then <b>Useful</b>, then <b>Essential</b> last. Cancelling a work tool you use every day to save $60 is a bad trade even though it is the biggest line; cancelling a $40 gym you marked Discretionary is the cheapest saving on the page. The tool never decides what is essential — you do, in the Importance column. When the cut target runs past the discretionary tier, the plan says so and keeps going into Useful, and if it reaches Essential it flags that the target is now costing you something you said you need.</p>
+    <p>What one more cancellation is worth in runway is not linear. If cash is C and the current burn is B, cancelling a subscription of c a month changes the runway from C ÷ B to C ÷ (B − c): on the default preset's $3,200 of cash, a $17.99 plan against a $478.93 burn buys 0.3 of a month (6.68 → 6.94 months); the same $17.99 against a $200 burn buys 1.6 months (16.0 → 17.6). The table shows the running cut, and the note under it names the next item and the runway it would add — so you can stop at the point where the next cancellation is no longer worth what you give up.</p>
+
+    <h2>Monthly to annual: the break-even month</h2>
+    <p>An annual plan is a prepayment. If the annual price is A and the monthly price is m, the annual plan starts beating the monthly one at month A ÷ m. With the usual “two months free” offer, A = 10m, so the break-even is <b>month 10</b> — the annual plan is cheaper if and only if you would have kept the subscription at least ten months. At 20% off, break-even is month 9.6; at 25% off, month 9; at 30% off, month 8.4. The yearly saving is 12m − A — $250.44 for the default preset's Essential-and-Useful subscriptions at 16.7% off.</p>
+    <p>Two facts stop the saving from being free. First, the annual price leaves your cash on day one — it is cash you no longer have for the runway, and the calculator shows the runway as it stands, not the dip after a prepayment. Second, break-even is a bet that you keep the subscription: cancel in month 6 on a 16.7% annual plan and you have paid for more than six months of a service you used for five. That is why the plan lists Discretionary items separately: for something you are not sure you will keep, the right move is to cancel, not to commit twelve months for a discount. Switch to annual the things you are <em>certain</em> you keep past the break-even month.</p>
+
+    <h2>What this calculator will not do</h2>
+    <ul>
+      <li>It will not look at your bank or card statements — enter the amounts yourself; there is no connection and nothing is uploaded.</li>
+      <li>It does not model taxes, quarterly tax payments, variable or irregular income, or interest on the cash. Use your after-tax monthly income and add a tax line to essentials if you pay it yourself.</li>
+      <li>It treats annual plans at their monthly equivalent when summing a category — the upfront cash effect is described, not simulated in the runway.</li>
+      <li>It is not financial advice, and the bands are rules of thumb. If you are in debt or behind on a payment, the order of operations is a conversation with someone who can see the whole picture.</li>
+    </ul>
+
+    <div class="next-strip">
+      <a href="./"><span>All tools</span>Every tool on one page — the free calculators, the naming builder, the brief builder and five Apify actors</a>
+      <a href="ad-account-audit.html"><span>Free tool</span>Ad account audit — for a solo store: sort the live ad rows before the next month's spend</a>
+      <a href="roas-breakeven-calculator.html"><span>Free tool</span>ROAS &amp; break-even calculator — what an order has to earn to pay for the ads that brought it</a>
+    </div>
+
+    <div class="cta-box">
+      <p class="kicker">New for 2027 · Excel · $9 / $14</p>
+      <h2>This is one month. The dashboard is twelve.</h2>
+      <p>The <strong>2027 Personal Finance &amp; Net Worth Dashboard</strong> keeps the same numbers for a whole year: twelve months of income, fixed costs, spending, saving and net worth in one Excel file, a weekly budget check across all 53 weeks, and a portfolio and dividend tracker in the $14 Deluxe. It does not connect to any bank or store, and there is no subscription of its own.</p>
+      <div class="btn-row" style="margin-top:20px">
+        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/2027-finance-dashboard" rel="noopener">See the dashboard — $9 →</a>
+        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/2027-finance-dashboard" rel="noopener">Deluxe — $14 ↗</a>
+      </div>
+      <p class="cta-fine">$9 standard · $14 Deluxe · one-time purchase on Gumroad · 30-day refund</p>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How do I calculate my monthly subscription total and what it costs a year?</summary><div class="a"><p>Add the monthly price of every plan that renews — streaming, software, cloud storage, gym, memberships — and multiply by 12 for the annual figure. On the page's default preset the ten subscriptions add up to $208.93 a month and $2,507.16 a year; the category table splits it (Software &amp; AI $104.99, Streaming $31.98, Fitness &amp; health $39.99, Cloud &amp; storage $19.98, Music &amp; audio $11.99).</p></div></details>
+      <details><summary>What is a good cash runway, and how is it calculated?</summary><div class="a"><p>Runway is cash divided by the monthly shortfall: essentials plus subscriptions minus income. If income covers the month there is no shortfall and the calculator reports a surplus and the savings rate instead. The usual bands are 3–6 months for a salaried household and 6–12 for a freelancer or a one-person business; under 3 months is fragile. On the default preset the month runs a $241.07 surplus, but at zero income $3,200 divided by $2,158.93 is 1.5 months.</p></div></details>
+      <details><summary>What happens to my runway if income drops 30% or 50%?</summary><div class="a"><p>The stress table recomputes the burn at income × 0.7 and × 0.5 and divides cash by it, then shows the same runway after cutting every subscription you marked Discretionary, and the monthly cut needed to hold six months of runway. On the default preset, income −30% gives a $478.93 burn and 6.7 months; −50% gives $958.93 and 3.3 months. Cutting the $83.96 of discretionary subscriptions lifts them to 8.1 and 3.7 months.</p></div></details>
+      <details><summary>Which subscriptions should I cancel first?</summary><div class="a"><p>Discretionary ones first, highest cost first within that tier; then Useful; Essential last. The Importance column is your judgement, not the calculator's — mark what you would actually cancel before you mark what you use. The page ranks the list in that order, marks the items that fill your cut target, and shows how many runway months the cut buys.</p></div></details>
+      <details><summary>Is switching from monthly to annual worth it, and when does it break even?</summary><div class="a"><p>Annual price divided by monthly price is the break-even month. Two months free is about 16.7% off, which is 12 × 0.833 = 10 months: the annual plan is cheaper only if you keep the service at least ten months. At 20% off it is 9.6 months, at 25% off 9 months. Switch the subscriptions you are sure you keep; for Discretionary ones, cancel rather than commit twelve months. The saving is real but the annual price leaves your cash on day one, so check the runway after the prepayment.</p></div></details>
+      <details><summary>Should I include rent, food and utilities in the subscription total?</summary><div class="a"><p>No — rent, food, utilities, transport and insurance go in Essential living costs, and only plans that recur as subscriptions go in the subscription list. The calculator adds the two together for the fixed-cost load, because both are committed before any variable spending. Keeping them apart is what lets you see the subscription share on its own: on the default preset it is $208.93 of $2,400 income, 8.7%.</p></div></details>
+      <details><summary>What is a healthy fixed-cost load as a share of income?</summary><div class="a"><p>As a rule of thumb, under 50% of after-tax income in essentials and subscriptions leaves room to save; 50–65% is watchful; 65–80% is stretched; above 80% the month is committed before variable spending and tax. On the default preset $1,950 + $208.93 is $2,158.93 of $2,400, or 90.0% — the surplus is only $241.07 a month, which is why the zero-income runway is so short.</p></div></details>
+      <details><summary>Does this calculator send my financial data anywhere?</summary><div class="a"><p>No. Everything is computed in the page by JavaScript from what you type: no account, no upload, no cookie and no analytics. There is no connection to a bank, a card or a subscription service. Close the tab and nothing is kept.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free calculator by Madae Studio. Planning arithmetic only — not financial advice, no data is collected, and none of the figures is a promise of a result. Preset prices are illustrative and should be replaced with your own statements.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The kits</h4>
+        <ul>
+          <li><a href="../products/12-block-product-page-kit.html">Product page kit</a></li>
+          <li><a href="../products/meta-ads-creative-testing-kit.html">Meta ads kit</a></li>
+          <li><a href="../products/micro-influencer-campaign-playbook.html">Influencer playbook</a></li>
+          <li><a href="../products/small-team-ai-ops-system.html">AI ops system</a></li>
+          <li><a href="../products/ecommerce-growth-bundle.html">Bundle (kits 01–03) · $79</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 8 free tools + 5 actors</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+
+  var CATS = ['Streaming', 'Music & audio', 'Software & AI', 'Cloud & storage', 'Fitness & health', 'News & reading', 'Learning', 'Shopping & delivery', 'Other'];
+  var TIERS = [['essential', 'Essential'], ['useful', 'Useful'], ['discretionary', 'Discretionary']];
+  var TIER_LABEL = {essential: 'Essential', useful: 'Useful', discretionary: 'Discretionary'};
+  var TIER_ORDER = {discretionary: 0, useful: 1, essential: 2};
+
+  var PRESETS = {
+    freelancer: {
+      income: 2400, ess: 1950, cash: 3200, cutpct: 25, adisc: 16.7,
+      subs: [
+        ['Adobe Creative Cloud', 'Software & AI', 59.99, 'essential'],
+        ['ChatGPT Plus', 'Software & AI', 20.00, 'useful'],
+        ['Canva Pro', 'Software & AI', 15.00, 'useful'],
+        ['Notion Plus', 'Software & AI', 10.00, 'useful'],
+        ['Google One 2 TB', 'Cloud & storage', 9.99, 'useful'],
+        ['iCloud+ 2 TB', 'Cloud & storage', 9.99, 'useful'],
+        ['Netflix Standard', 'Streaming', 17.99, 'discretionary'],
+        ['Spotify Premium', 'Music & audio', 11.99, 'discretionary'],
+        ['YouTube Premium', 'Streaming', 13.99, 'discretionary'],
+        ['Gym membership', 'Fitness & health', 39.99, 'discretionary']
+      ]
+    },
+    store: {
+      income: 1950, ess: 1900, cash: 1250, cutpct: 25, adisc: 16.7,
+      subs: [
+        ['Shopify Basic', 'Software & AI', 39.00, 'essential'],
+        ['Google Workspace', 'Software & AI', 7.20, 'essential'],
+        ['QuickBooks Online', 'Software & AI', 35.00, 'essential'],
+        ['Klaviyo', 'Software & AI', 45.00, 'useful'],
+        ['Canva Pro', 'Software & AI', 15.00, 'useful'],
+        ['ChatGPT Plus', 'Software & AI', 20.00, 'useful'],
+        ['Adobe Creative Cloud', 'Software & AI', 59.99, 'useful'],
+        ['Figma Professional', 'Software & AI', 15.00, 'useful'],
+        ['Notion Plus', 'Software & AI', 10.00, 'useful'],
+        ['Zoom Pro', 'Software & AI', 15.99, 'useful']
+      ]
+    },
+    household: {
+      income: 6600, ess: 4200, cash: 16800, cutpct: 25, adisc: 16.7,
+      subs: [
+        ['Netflix Standard', 'Streaming', 17.99, 'discretionary'],
+        ['Disney+', 'Streaming', 13.99, 'discretionary'],
+        ['YouTube Premium', 'Streaming', 13.99, 'discretionary'],
+        ['Spotify Family', 'Music & audio', 19.99, 'discretionary'],
+        ['Amazon Prime', 'Shopping & delivery', 14.99, 'useful'],
+        ['iCloud+ 2 TB', 'Cloud & storage', 9.99, 'useful'],
+        ['Google One 100 GB', 'Cloud & storage', 1.99, 'useful'],
+        ['Gym membership', 'Fitness & health', 49.99, 'discretionary'],
+        ['New York Times Digital', 'News & reading', 17.00, 'discretionary']
+      ]
+    }
+  };
+
+  var SUBS = [];
+
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 2;
+    var neg = x < 0; x = Math.abs(x);
+    var parts = x.toFixed(d).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−$' : '$') + parts.join('.');
+  }
+  function usd0(x){ return usd(x, 0); }
+  function pc(x, d){ if (x == null || !isFinite(x)) return '—'; return (x * 100).toFixed(d == null ? 1 : d) + '%'; }
+  function mo(x){ if (x == null || !isFinite(x)) return '—'; return (x >= 100 ? x.toFixed(0) : x.toFixed(1)) + ' mo'; }
+
+  function costOf(s){ var v = parseFloat(s.cost); return isFinite(v) && v > 0 ? v : 0; }
+
+  function totals(){
+    var S = 0, D = 0, U = 0, K = 0, n = 0;
+    for (var i = 0; i < SUBS.length; i++) {
+      var c = costOf(SUBS[i]);
+      if (c <= 0) continue;
+      n++; S += c;
+      if (SUBS[i].tier === 'discretionary') D += c; else if (SUBS[i].tier === 'useful') U += c; else K += c;
+    }
+    var I = Math.max(0, num('income')), E = Math.max(0, num('ess')), C = Math.max(0, num('cash'));
+    var spend = E + S;
+    var burn = I > 0 ? spend - I : spend;
+    return {S: S, D: D, U: U, K: K, n: n, I: I, E: E, C: C, spend: spend, burn: burn};
+  }
+
+  function runway(C, burn){ return burn > 0 ? C / burn : null; }
+
+  function stageOf(T){
+    var R = runway(T.C, T.burn);
+    if (T.burn <= 0) return {key: 'positive', label: 'Cash-flow positive', cls: 'pill--healthy', R: null};
+    if (R >= 12) return {key: 'fortress', label: 'Fortress · 12+ months', cls: 'pill--healthy', R: R};
+    if (R >= 6) return {key: 'safe', label: 'Safe · 6–12 months', cls: 'pill--healthy', R: R};
+    if (R >= 3) return {key: 'tight', label: 'Tight · 3–6 months', cls: 'pill--watch', R: R};
+    return {key: 'fragile', label: 'Fragile · under 3 months', cls: 'pill--rotate', R: R};
+  }
+
+  /* ---- subscription rows ---- */
+  function catOptions(sel){
+    var h = '';
+    for (var i = 0; i < CATS.length; i++) h += '<option value="' + esc(CATS[i]) + '"' + (CATS[i] === sel ? ' selected' : '') + '>' + esc(CATS[i]) + '</option>';
+    return h;
+  }
+  function tierOptions(sel){
+    var h = '';
+    for (var i = 0; i < TIERS.length; i++) h += '<option value="' + TIERS[i][0] + '"' + (TIERS[i][0] === sel ? ' selected' : '') + '>' + TIERS[i][1] + '</option>';
+    return h;
+  }
+  function renderRows(){
+    var h = [];
+    for (var i = 0; i < SUBS.length; i++) {
+      var s = SUBS[i];
+      h.push('<div class="sub-row" data-i="' + i + '">' +
+        '<input class="name" type="text" data-f="name" value="' + esc(s.name) + '" aria-label="Subscription name" autocomplete="off">' +
+        '<select data-f="cat" aria-label="Category">' + catOptions(s.cat) + '</select>' +
+        '<input class="cost" type="number" min="0" step="0.01" data-f="cost" value="' + esc(s.cost) + '" aria-label="Monthly cost in USD" inputmode="decimal">' +
+        '<select data-f="tier" aria-label="Importance">' + tierOptions(s.tier) + '</select>' +
+        '<button class="sub-del" type="button" data-del="' + i + '" aria-label="Remove subscription">×</button>' +
+      '</div>');
+    }
+    $('sub-rows').innerHTML = h.join('');
+  }
+  function onSubEdit(e){
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var f = t.getAttribute('data-f');
+    if (!f) return;
+    var el = t, i = -1;
+    while (el && el.getAttribute) {
+      var di = el.getAttribute('data-i');
+      if (di !== null && di !== '') { i = parseInt(di, 10); break; }
+      el = el.parentNode;
+    }
+    if (i < 0 || !SUBS[i]) return;
+    if (f === 'cost') SUBS[i].cost = t.value; else SUBS[i][f] = t.value;
+    render();
+  }
+  function onSubClick(e){
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var di = t.getAttribute('data-del');
+    if (di === null || di === '') return;
+    var i = parseInt(di, 10);
+    if (isNaN(i) || !SUBS[i]) return;
+    SUBS.splice(i, 1);
+    renderRows();
+    render();
+  }
+
+  function applyPreset(name){
+    var p = PRESETS[name] || PRESETS.freelancer;
+    $('income').value = p.income;
+    $('ess').value = p.ess;
+    $('cash').value = p.cash;
+    $('cutpct').value = p.cutpct;
+    $('adisc').value = p.adisc;
+    SUBS = [];
+    for (var i = 0; i < p.subs.length; i++) SUBS.push({name: p.subs[i][0], cat: p.subs[i][1], cost: p.subs[i][2], tier: p.subs[i][3]});
+    var btns = document.querySelectorAll('.preset');
+    for (var b = 0; b < btns.length; b++) {
+      btns[b].className = btns[b].getAttribute && btns[b].getAttribute('data-preset') === name ? 'preset is-on' : 'preset';
+    }
+    renderRows();
+  }
+
+  /* ---- render ---- */
+  function render(){
+    var T = totals();
+    var I = T.I, E = T.E, C = T.C, S = T.S, D = T.D, U = T.U, K = T.K, spend = T.spend, burn = T.burn;
+    var R = runway(C, burn);
+    var stg = stageOf(T);
+
+    $('sub-total').innerHTML = '<b>' + usd(S) + '</b> a month across ' + T.n + (T.n === 1 ? ' subscription' : ' subscriptions') + ' · <b>' + usd(S * 12) + '</b> a year';
+
+    /* stat cards */
+    $('st-sub-v').textContent = usd(S);
+    $('st-sub-s').textContent = usd(S * 12) + ' a year' + (I > 0 ? ' · ' + pc(S / I) + ' of income' : '');
+    if (burn > 0) {
+      $('st-burn-v').textContent = usd(burn);
+      $('st-burn-s').textContent = I > 0 ? usd(spend) + ' spend − ' + usd(I) + ' income' : 'no income entered — essentials + subscriptions';
+    } else {
+      $('st-burn-v').textContent = '+' + usd(-burn);
+      $('st-burn-s').textContent = 'surplus (savings rate ' + pc((-burn) / I) + ')';
+    }
+    if (burn > 0) {
+      $('st-run-v').textContent = mo(R);
+      $('st-run-s').textContent = usd(C) + ' cash ÷ ' + usd(burn) + ' burn';
+    } else {
+      $('st-run-v').textContent = 'No burn';
+      $('st-run-s').textContent = 'at zero income: ' + mo(C / spend) + ' (' + usd(C) + ' ÷ ' + usd(spend) + ')';
+    }
+    if (I > 0) {
+      var load = spend / I;
+      $('st-load-v').textContent = pc(load);
+      $('st-load-s').textContent = usd(spend) + ' of ' + usd(I) + ' income — ' + loadBand(load);
+    } else {
+      $('st-load-v').textContent = '—';
+      $('st-load-s').textContent = 'add monthly income to see the fixed-cost load';
+    }
+
+    /* stage text */
+    $('stage-pill').textContent = stg.label;
+    $('stage-pill').className = 'pill ' + stg.cls;
+    $('stage-text').innerHTML = stageText(T, stg);
+
+    /* categories */
+    renderCats(T);
+
+    /* stress */
+    renderStress(T);
+
+    /* cancellation */
+    renderCut(T);
+
+    /* annual */
+    renderAnnual(T);
+
+    /* summary for copy */
+    LAST_SUMMARY = summaryText(T, stg);
+  }
+
+  function loadBand(x){
+    if (x < 0.5) return 'room';
+    if (x < 0.65) return 'watchful';
+    if (x < 0.80) return 'stretched';
+    return 'over 80% — fragile';
+  }
+
+  function stageText(T, stg){
+    var I = T.I, C = T.C, burn = T.burn, spend = T.spend, R = stg.R;
+    var b = [];
+    if (burn <= 0) {
+      var surplus = -burn;
+      var six = spend * 6;
+      var gap = six - C;
+      var rate = surplus / I;
+      b.push('Income covers essentials and subscriptions with <b>' + usd(surplus) + ' left over</b> — a savings rate of ' + pc(rate) + ' of income.');
+      if (gap <= 0) b.push('Six months of spending is ' + usd(six) + ' and your cash already covers it (' + mo(C / spend) + ' at zero income).');
+      else {
+        var months = gap / surplus;
+        b.push('Six months of spending is ' + usd(six) + '; you are at ' + usd(C) + ', and saving ' + usd(surplus) + ' a month closes the ' + usd(gap) + ' gap in about <b>' + months.toFixed(1) + ' months</b>.');
+      }
+      b.push('At zero income the cash covers <b>' + mo(C / spend) + '</b> (' + usd(C) + ' ÷ ' + usd(spend) + ').');
+      return b.join(' ');
+    }
+    b.push('Cash <b>' + usd(C) + '</b> ÷ net burn <b>' + usd(burn) + '</b> = <b>' + mo(R) + '</b> of runway.');
+    var target = stg.key === 'fragile' ? 3 : stg.key === 'tight' ? 6 : stg.key === 'safe' ? 12 : 0;
+    if (target > 0) {
+      var needCash = target * burn - C;
+      var needCut = burn - C / target;
+      b.push('To reach ' + target + ' months without new income you would need <b>' + usd(needCash) + ' more cash</b>, or <b>' + usd(needCut) + ' a month</b> off the burn' + (needCut <= T.D ? ' — the discretionary subscriptions (' + usd(T.D) + ') cover it.' : (T.D > 0 ? ' — discretionary subscriptions are ' + usd(T.D) + ', so ' + usd(needCut - T.D) + ' more would have to come from somewhere else.' : '.')));
+    } else if (I > 0) {
+      var allowed = spend - C / 6;
+      if (allowed < I) {
+        var drop = (1 - allowed / I);
+        b.push('Income could fall <b>' + pc(drop) + '</b> (to ' + usd(allowed) + ') before runway drops under 6 months.');
+      } else {
+        b.push('Even a full stop of income leaves 6 months or more.');
+      }
+    }
+    return b.join(' ');
+  }
+
+  function renderCats(T){
+    var S = T.S, by = {}, n = {};
+    for (var i = 0; i < SUBS.length; i++) {
+      var c = costOf(SUBS[i]); if (c <= 0) continue;
+      var k = SUBS[i].cat || 'Other';
+      by[k] = (by[k] || 0) + c; n[k] = (n[k] || 0) + 1;
+    }
+    var keys = Object.keys(by).sort(function(a, b){ return by[b] - by[a]; });
+    if (!keys.length || S <= 0) {
+      $('cat-body').innerHTML = '<tr><td colspan="5">No subscriptions with a cost yet.</td></tr>';
+      $('cat-note').textContent = 'Add a subscription row to see the category split.';
+      return;
+    }
+    var rows = [];
+    for (var j = 0; j < keys.length; j++) {
+      var k2 = keys[j], share = by[k2] / S;
+      rows.push('<tr><td class="l">' + esc(k2) + '</td><td>' + n[k2] + '</td><td class="n">' + usd(by[k2]) + '</td><td class="n"><span class="bar"><i style="width:' + (share * 100).toFixed(1) + '%"></i></span>' + pc(share) + '</td><td class="n">' + usd(by[k2] * 12) + '</td></tr>');
+    }
+    rows.push('<tr><td class="l"><b>Total</b></td><td>' + T.n + '</td><td class="n"><b>' + usd(S) + '</b></td><td class="n">100%</td><td class="n"><b>' + usd(S * 12) + '</b></td></tr>');
+    $('cat-body').innerHTML = rows.join('');
+    var top = keys[0];
+    var note = '<b>' + esc(top) + '</b> is the biggest category at ' + usd(by[top]) + ' a month (' + pc(by[top] / S) + ' of the subscription spend, ' + usd(by[top] * 12) + ' a year).';
+    if (T.I > 0) note += ' Subscriptions take ' + pc(S / T.I) + ' of income — ' + usd(S * 12) + ' a year.';
+    note += ' Discretionary ' + usd(T.D) + ' · Useful ' + usd(T.U) + ' · Essential ' + usd(T.K) + '.';
+    $('cat-note').innerHTML = note;
+  }
+
+  function renderStress(T){
+    var I = T.I, E = T.E, C = T.C, S = T.S, D = T.D, spend = T.spend;
+    var rows = [];
+    if (I <= 0) {
+      var burn0 = spend, R0 = C / burn0;
+      rows.push('<tr class="now"><td class="l">No income (as entered)</td><td>' + usd(0) + '</td><td>' + usd(burn0) + '</td><td>' + mo(R0) + '</td><td>' + mo(C / (burn0 - D)) + '</td><td>' + (Math.max(0, burn0 - C / 6) <= 0 ? 'none needed' : usd(Math.max(0, burn0 - C / 6))) + '</td></tr>');
+      $('stress-body').innerHTML = rows.join('');
+      $('stress-note').textContent = 'Income is blank, so only the zero-income row is shown. Enter a monthly income to run the −30% and −50% scenarios.';
+      return;
+    }
+    var sc = [['Today', 1], ['Income −30%', 0.7], ['Income −50%', 0.5], ['Income stops', 0]];
+    for (var i = 0; i < sc.length; i++) {
+      var inc = I * sc[i][1];
+      var burn = spend - inc;
+      var R = burn > 0 ? C / burn : null;
+      var burnD = burn - D;
+      var RD = burnD > 0 ? C / burnD : null;
+      var need = burn - C / 6;
+      var cls = (R != null && R < 3) ? ' class="over"' : (i === 0 ? ' class="now"' : '');
+      rows.push('<tr' + cls + '><td class="l">' + sc[i][0] + '</td><td>' + usd(inc) + '</td><td>' + (burn > 0 ? usd(burn) : '+' + usd(-burn) + ' surplus') + '</td><td>' + (R == null ? '—' : mo(R)) + '</td><td>' + (RD == null ? '—' : mo(RD)) + '</td><td>' + (need <= 0 ? 'none needed' : usd(need) + (need > D ? ' (over discretionary)' : '')) + '</td></tr>');
+    }
+    $('stress-body').innerHTML = rows.join('');
+    var i30 = I * 0.7, b30 = spend - i30, r30 = C / b30, r30d = (b30 - D) > 0 ? C / (b30 - D) : null;
+    var i50 = I * 0.5, b50 = spend - i50, r50 = C / b50, r50d = (b50 - D) > 0 ? C / (b50 - D) : null;
+    var note = (b30 > 0 ? 'At −30% income the burn is ' + usd(b30) + ' and the runway ' + mo(r30) : 'At −30% income the month still runs a surplus of ' + usd(-b30) + ' — no burn')
+      + (D > 0 && r30d != null ? ' — ' + mo(r30d) + ' after cutting the ' + usd(D) + ' of discretionary subscriptions' : (D > 0 ? '' : ' (no discretionary subscriptions to cut)')) + '.';
+    note += ' At −50%: ' + (b50 > 0 ? usd(b50) + ' burn, ' + mo(r50) + (D > 0 && r50d != null ? ' → ' + mo(r50d) + ' after the same cut' : '') : 'still a surplus') + '.';
+    note += ' At zero income: ' + mo(C / spend) + '. "Cut to hold 6 mo" is the monthly cut needed to keep six months of runway at that income level' + (D > 0 ? '; Discretionary is ' + usd(D) + '.' : '.');
+    $('stress-note').textContent = note;
+  }
+
+  function sortedSubs(){
+    var arr = [];
+    for (var i = 0; i < SUBS.length; i++) { var c = costOf(SUBS[i]); if (c > 0) arr.push({i: i, name: SUBS[i].name, cat: SUBS[i].cat, tier: SUBS[i].tier, cost: c}); }
+    arr.sort(function(a, b){
+      if (TIER_ORDER[a.tier] !== TIER_ORDER[b.tier]) return TIER_ORDER[a.tier] - TIER_ORDER[b.tier];
+      if (b.cost !== a.cost) return b.cost - a.cost;
+      return String(a.name).localeCompare(String(b.name));
+    });
+    return arr;
+  }
+
+  function renderCut(T){
+    var order = sortedSubs();
+    var pct = Math.min(100, Math.max(0, num('cutpct')));
+    var target = T.S * pct / 100;
+    if (!order.length) {
+      $('cut-body').innerHTML = '<tr><td colspan="6">No subscriptions with a cost yet.</td></tr>';
+      $('cut-text').textContent = 'Add a subscription to see the cancellation order.';
+      $('cut-note').textContent = '';
+      return;
+    }
+    var cum = 0, planN = 0, planNames = [], touchesEssential = false, touchesUseful = false, rows = [];
+    for (var i = 0; i < order.length; i++) {
+      var s = order[i];
+      var inPlan = target > 0 && cum < target - 1e-9;
+      if (inPlan) {
+        cum += s.cost; planN++; planNames.push(s.name);
+        if (s.tier === 'essential') touchesEssential = true;
+        if (s.tier === 'useful') touchesUseful = true;
+      }
+      rows.push('<tr><td class="num">' + (i + 1) + '</td><td class="l">' + esc(s.name) + '</td><td class="l"><span class="tier tier--' + esc(s.tier) + '">' + TIER_LABEL[s.tier] + '</span></td><td class="n">' + usd(s.cost) + '</td><td class="n">' + (inPlan ? usd(cum) : '—') + '</td><td class="plan-mark ' + (inPlan ? 'yes' : '') + '">' + (inPlan ? '✓ cancel' : '—') + '</td></tr>');
+    }
+    $('cut-body').innerHTML = rows.join('');
+
+    if (target <= 0) {
+      $('cut-text').textContent = 'Set a cut target above 0% to see which subscriptions go first.';
+    } else if (cum <= 0) {
+      $('cut-text').textContent = 'No subscription has a cost to cut yet.';
+    } else {
+      var S2 = Math.max(0, T.S - cum);
+      var burn2 = T.I > 0 ? (T.E + S2 - T.I) : (T.E + S2);
+      var R1 = runway(T.C, T.burn), R2 = runway(T.C, burn2);
+      var parts = [];
+      parts.push('Cutting <b>' + planN + '</b> subscription' + (planN === 1 ? '' : 's') + ' (' + esc(planNames.join(', ')) + ') frees <b>' + usd(cum) + ' a month</b> — ' + usd(cum * 12) + ' a year.');
+      parts.push('Subscription spend falls from ' + usd(T.S) + ' to ' + usd(S2) + ' a month.');
+      if (T.burn > 0 && burn2 > 0) parts.push('Net burn falls from ' + usd(T.burn) + ' to ' + usd(burn2) + ' and runway rises from <b>' + mo(R1) + '</b> to <b>' + mo(R2) + '</b> (+' + (R2 - R1).toFixed(1) + ' mo).');
+      else if (T.burn > 0 && burn2 <= 0) parts.push('The burn is gone: the month now runs a surplus of ' + usd(-burn2) + ' (was a burn of ' + usd(T.burn) + ').');
+      else if (T.burn <= 0 && burn2 > 0) parts.push('The surplus falls to a burn of ' + usd(burn2) + '.');
+      else parts.push('The surplus rises from ' + usd(-T.burn) + ' to ' + usd(-burn2) + ' a month.');
+      if (T.I > 0) {
+        var inc30 = T.I * 0.7;
+        var b30 = T.E + T.S - inc30, b30c = T.E + S2 - inc30;
+        if (b30 > 0) parts.push('At −30% income, runway goes from ' + mo(T.C / b30) + ' to ' + mo(b30c > 0 ? T.C / b30c : null) + '.');
+      }
+      if (touchesEssential) parts.push('<b>This target reaches the Essential tier</b> — you are cancelling something you marked as needed. Lower the target, or raise income first.');
+      else if (touchesUseful) parts.push(T.D > 0 ? 'The target runs past Discretionary (' + usd(T.D) + ') and into Useful — check each one you are giving up.' : 'There are no Discretionary subscriptions on this list, so the target goes straight into Useful — check each one you are giving up.');
+      $('cut-text').innerHTML = parts.join(' ');
+    }
+    if (target > 0 && cum > 0) $('cut-text').className = (touchesEssential ? 'plan-line warn' : (T.burn > 0 && (T.E + Math.max(0, T.S - cum) - T.I) <= 0 ? 'plan-line good' : 'plan-line'));
+    else $('cut-text').className = 'plan-line';
+
+    /* note: what the next cancellation is worth */
+    var next = null;
+    for (var j = planN; j < order.length; j++) { if (order[j].cost > 0) { next = order[j]; break; } }
+    var note = 'Order: Discretionary first (highest cost first inside the tier), then Useful, Essential last. Change the Importance column to change the order.';
+    if (next && target > 0 && cum > 0) {
+      var S2n = Math.max(0, T.S - cum);
+      var S3 = Math.max(0, S2n - next.cost);
+      var burnNow = T.I > 0 ? (T.E + S2n - T.I) : (T.E + S2n);
+      var burnNext = T.I > 0 ? (T.E + S3 - T.I) : (T.E + S3);
+      if (burnNow > 0 && burnNext > 0) {
+        note += ' Cancel ' + next.name + ' (' + usd(next.cost) + ') next: the runway adds ' + ((T.C / burnNext) - (T.C / burnNow)).toFixed(1) + ' mo (' + mo(T.C / burnNow) + ' → ' + mo(T.C / burnNext) + ').';
+      } else if (T.I > 0) {
+        var r30a = T.C / (T.E + S2n - T.I * 0.7), r30b = T.C / (T.E + S3 - T.I * 0.7);
+        note += ' Cancel ' + next.name + ' (' + usd(next.cost) + ') next: at −30% income the runway adds ' + (r30b - r30a).toFixed(1) + ' mo (' + mo(r30a) + ' → ' + mo(r30b) + ').';
+      } else {
+        note += ' Cancel ' + next.name + ' (' + usd(next.cost) + ') next: zero-income runway adds ' + ((T.C / (T.E + S3)) - (T.C / (T.E + S2n))).toFixed(1) + ' mo.';
+      }
+    }
+    $('cut-note').textContent = note;
+  }
+
+  function renderAnnual(T){
+    var d = Math.min(90, Math.max(0, num('adisc')));
+    var f = d / 100;
+    var k = 12 * (1 - f);
+    var order = sortedSubs().slice().sort(function(a, b){ return b.cost - a.cost; });
+    if (!order.length) {
+      $('annual-body').innerHTML = '<tr><td colspan="5">No subscriptions with a cost yet.</td></tr>';
+      $('annual-text').textContent = 'Add a subscription to compare its monthly and annual plan.';
+      $('annual-note').textContent = '';
+      return;
+    }
+    if (d <= 0) {
+      $('annual-body').innerHTML = '<tr><td colspan="5">Set an annual discount above 0%.</td></tr>';
+      $('annual-text').textContent = 'Enter the discount your annual plan gives against 12 monthly payments — two months free is about 16.7%.';
+      $('annual-note').textContent = '';
+      return;
+    }
+    var rows = [], keepSaves = 0, allSaves = 0, keepMo = 0;
+    for (var i = 0; i < order.length; i++) {
+      var s = order[i], m = s.cost;
+      var annual = m * 12 * (1 - f);
+      var saves = m * 12 - annual;
+      allSaves += saves;
+      if (s.tier !== 'discretionary') { keepSaves += saves; keepMo += m; }
+      var tag = s.tier === 'discretionary' ? ' <span class="tier tier--discretionary">cancel first</span>' : '';
+      rows.push('<tr><td class="l">' + esc(s.name) + tag + '</td><td class="n">' + usd(m) + '</td><td class="n">' + usd(annual) + '</td><td class="n">month ' + k.toFixed(1) + '</td><td class="n">' + usd(saves) + '</td></tr>');
+    }
+    $('annual-body').innerHTML = rows.join('');
+
+    var t = [];
+    t.push('At <b>' + d.toFixed(1) + '% off</b>, the annual plan costs ' + k.toFixed(1) + ' months of the monthly price: <b>break-even is month ' + k.toFixed(1) + '</b> — cheaper from month ' + (Math.ceil(k) + 1) + ' on.');
+    t.push('Switching every Essential and Useful subscription (' + usd(keepMo) + ' a month) saves <b>' + usd(keepSaves) + ' a year</b>' + (allSaves > keepSaves ? ' (all subscriptions: ' + usd(allSaves) + ')' : '') + '.');
+    if (T.burn > 0 && keepSaves > 0) {
+      var burnA = T.burn - keepSaves / 12;
+      if (burnA > 0) t.push('That is ' + usd(keepSaves / 12) + ' a month off the burn: runway goes from ' + mo(T.C / T.burn) + ' to ' + mo(T.C / burnA) + '.');
+      else t.push('That is ' + usd(keepSaves / 12) + ' a month off the burn — more than the burn itself.');
+    }
+    $('annual-text').innerHTML = t.join(' ');
+
+    var note = 'The catch: an annual plan is paid on day one. Switching the keepers costs ' + usd(keepMo * 12 * (1 - f)) + ' of cash today, before the monthly saving shows up — more than a month of the ' + usd(keepMo) + ' they cost now. And break-even is a bet you keep it: cancel before month ' + k.toFixed(1) + ' and the monthly plan would have been cheaper. For Discretionary items, cancel instead of committing twelve months.';
+    $('annual-note').textContent = note;
+  }
+
+  var LAST_SUMMARY = '';
+  function summaryText(T, stg){
+    var L = [];
+    L.push('Subscription spend & runway summary');
+    L.push('Subscriptions: ' + usd(T.S) + '/mo, ' + usd(T.S * 12) + '/yr across ' + T.n + ' subscriptions');
+    L.push('Essentials: ' + usd(T.E) + '/mo; income: ' + usd(T.I) + '/mo; cash: ' + usd(T.C));
+    L.push('Net monthly burn: ' + (T.burn > 0 ? usd(T.burn) : '+' + usd(-T.burn) + ' surplus'));
+    L.push('Runway: ' + stg.label + (stg.R != null ? ' (' + stg.R.toFixed(1) + ' months)' : ''));
+    L.push('Zero-income runway: ' + (T.C / T.spend).toFixed(1) + ' months');
+    L.push('Discretionary ' + usd(T.D) + ' / Useful ' + usd(T.U) + ' / Essential ' + usd(T.K));
+    L.push('Method: burn = essentials + subscriptions - income; runway = cash / burn.');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var t = $('toast'); if (!t) return;
+    t.textContent = msg;
+    setTimeout(function(){ if (t.textContent === msg) t.textContent = ''; }, 2400);
+  }
+  function copyText(text, btn){
+    function done(){ if (btn) { btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy summary'; }, 1600); } }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ if (window.prompt) window.prompt('Copy this', text); });
+    else if (window.prompt) window.prompt('Copy this', text);
+    done();
+  }
+
+  /* ---- events ---- */
+  var FIELDS = ['income', 'ess', 'cash', 'cutpct', 'adisc'];
+  for (var fi = 0; fi < FIELDS.length; fi++) {
+    (function(id){ $(id).addEventListener('input', render); $(id).addEventListener('change', render); })(FIELDS[fi]);
+  }
+  $('sub-rows').addEventListener('input', onSubEdit);
+  $('sub-rows').addEventListener('change', onSubEdit);
+  $('sub-rows').addEventListener('click', onSubClick);
+  $('add-sub').addEventListener('click', function(){
+    SUBS.push({name: 'New subscription', cat: 'Other', cost: 0, tier: 'discretionary'});
+    renderRows();
+    render();
+  });
+  var presetButtons = document.querySelectorAll('.preset');
+  for (var pb = 0; pb < presetButtons.length; pb++) {
+    (function(btn){
+      btn.addEventListener('click', function(){
+        applyPreset(btn.getAttribute('data-preset'));
+        render();
+      });
+    })(presetButtons[pb]);
+  }
+  $('copy-summary').addEventListener('click', function(){ copyText(LAST_SUMMARY, this); toast('Summary copied'); });
+
+  /* ---- init ---- */
+  var startName = 'freelancer';
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q && q.get && q.get('p')) startName = q.get('p');
+  } catch (e) {}
+  if (!PRESETS[startName]) startName = 'freelancer';
+  applyPreset(startName);
+  render();
+
+})();
+</script>
+</body>
+</html>
