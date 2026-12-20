@@ -96,8 +96,8 @@
 .tier--discretionary{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
 .plan-mark{font-weight:700}
 .plan-mark.yes{color:#8f3823}
-.bar{display:inline-block;width:64px;height:6px;background:var(--rule);vertical-align:middle;margin-right:6px}
-.bar i{display:block;height:6px;background:var(--accent)}
+.share-bar{display:inline-block;width:64px;height:6px;background:var(--rule);vertical-align:middle;margin-right:6px}
+.share-bar i{display:block;height:6px;background:var(--accent)}
 .btn-row--tight{gap:8px;margin-top:14px}
 .btn--sm{font-size:12px;padding:9px 13px}
 .calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
@@ -109,6 +109,20 @@
   .sub-row{grid-template-columns:1fr 1fr;padding:8px 7px}
   .sub-row .name{grid-column:1 / -1}
   .sub-row .sub-del{grid-column:1 / -1;justify-self:end}
+}
+
+/* — 2026-12-20 mobile overflow fix: let single-column grids shrink and labels wrap — */
+@media (max-width:860px){
+  .calc-panel,.sb-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in,.calc-out,.sb-in,.sb-out,.audit-paste,.audit-side{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select,.field textarea{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .sub-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .sub-row .name,.sub-row .sub-del{min-width:0}
 }
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Subscription Spend & Cash Runway Calculator","url":"https://hmadae.github.io/tools/subscription-runway-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for individuals, freelancers and solo business owners. List monthly subscriptions by category and importance, essential living costs, income and cash; get the monthly and annual subscription total, the fixed-cost load against income, the cash runway in months, income -30% / -50% / zero stress tests, a cancellation priority plan with the runway each cut buys, and the break-even month and yearly saving for switching a monthly plan to annual. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-19","availability":"https://schema.org/InStock"},"featureList":["An editable list of subscriptions with category, monthly cost and importance, plus three one-click presets","Monthly and annual subscription totals and the share of income they take","Category breakdown with share of subscription spend and annual cost","Fixed-cost load: essentials plus subscriptions as a share of monthly income, with a diagnosis band","Cash runway in months: cash divided by the monthly shortfall after income","Surplus mode: when income covers the month, the savings rate and the months to a six-month buffer","Stress test at income -30%, -50% and zero: net burn, runway, runway after cutting discretionary items, and the cut needed to hold six months of runway","A cancellation priority plan: discretionary first, highest cost first, then useful, essential last — with the runway months each cut buys","Monthly-to-annual switch: annual price at a chosen discount, the break-even month, and the yearly saving for the subscriptions you keep","Three presets (freelancer, solo e-commerce store, household), copy summary, runs entirely in the browser"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
@@ -701,7 +715,7 @@
     var rows = [];
     for (var j = 0; j < keys.length; j++) {
       var k2 = keys[j], share = by[k2] / S;
-      rows.push('<tr><td class="l">' + esc(k2) + '</td><td>' + n[k2] + '</td><td class="n">' + usd(by[k2]) + '</td><td class="n"><span class="bar"><i style="width:' + (share * 100).toFixed(1) + '%"></i></span>' + pc(share) + '</td><td class="n">' + usd(by[k2] * 12) + '</td></tr>');
+      rows.push('<tr><td class="l">' + esc(k2) + '</td><td>' + n[k2] + '</td><td class="n">' + usd(by[k2]) + '</td><td class="n"><span class="share-bar"><i style="width:' + (share * 100).toFixed(1) + '%"></i></span>' + pc(share) + '</td><td class="n">' + usd(by[k2] * 12) + '</td></tr>');
     }
     rows.push('<tr><td class="l"><b>Total</b></td><td>' + T.n + '</td><td class="n"><b>' + usd(S) + '</b></td><td class="n">100%</td><td class="n"><b>' + usd(S * 12) + '</b></td></tr>');
     $('cat-body').innerHTML = rows.join('');
