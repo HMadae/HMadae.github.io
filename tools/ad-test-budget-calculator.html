@@ -691,13 +691,15 @@
     for (var t = 0; t <= 4; t++){
       var xv = xMax * t / 4;
       svg += '<line x1="' + X(xv).toFixed(1) + '" y1="' + T + '" x2="' + X(xv).toFixed(1) + '" y2="' + (T + plotH) + '" stroke="#f4f1eb"></line>';
-      svg += '<text x="' + X(xv).toFixed(1) + '" y="' + (H - B + 17) + '" text-anchor="middle" font-size="10.5" fill="#8c8880">' + (xv >= 1000 ? '$' + (xv / 1000).toFixed(xv % 1000 ? 1 : 0) + 'k' : '$' + Math.round(xv)) + '</text>';
+      // the last tick sits on the right edge of the viewBox: right-align its label so larger budgets cannot clip it
+      svg += '<text x="' + X(xv).toFixed(1) + '" y="' + (H - B + 17) + '" text-anchor="' + (t === 4 ? 'end' : 'middle') + '" font-size="10.5" fill="#8c8880">' + (xv >= 1000 ? '$' + (xv / 1000).toFixed(xv % 1000 ? 1 : 0) + 'k' : '$' + Math.round(xv)) + '</text>';
     }
     svg += '<line x1="' + L + '" y1="' + (T + plotH) + '" x2="' + (W - R) + '" y2="' + (T + plotH) + '" stroke="#dcd9d3"></line>';
     svg += '<text x="' + L + '" y="' + (T - 10) + '" font-size="10.5" fill="#8e8981">Smallest detectable lift (log scale) against the monthly testing budget</text>';
     var xl = X(r.laneBudget);
     svg += '<line x1="' + xl.toFixed(1) + '" y1="' + T + '" x2="' + xl.toFixed(1) + '" y2="' + (T + plotH) + '" stroke="#1c1b1a" stroke-dasharray="4 3"></line>';
-    svg += '<text x="' + Math.min(W - R - 90, xl + 5).toFixed(1) + '" y="' + (T + 11) + '" font-size="10.5" fill="#1c1b1a">your lane ' + usd(r.laneBudget) + '</text>';
+    // lane label on the top row, right-aligned: at low budgets the curves run along the top of the plot, so an in-plot label gets struck through
+    svg += '<text x="' + (W - R) + '" y="' + (T - 10) + '" text-anchor="end" font-size="10.5" fill="#1c1b1a">your lane ' + usd(r.laneBudget) + '</text>';
     r.rows.forEach(function(row){
       var d = '';
       for (var i = 0; i <= 40; i++){

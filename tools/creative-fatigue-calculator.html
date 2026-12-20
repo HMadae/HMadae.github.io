@@ -1041,9 +1041,15 @@ textarea#weekly-csv{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Con
     }
     svg += '<line x1="' + L + '" y1="' + (T + plotH) + '" x2="' + (W - R) + '" y2="' + (T + plotH) + '" stroke="#dcd9d3" stroke-width="1"></line>';
     if (m.mode === 'weekly'){
-      for (var xi = 0; xi < nn; xi++) svg += '<text x="' + X(xi).toFixed(1) + '" y="' + (H - B + 17) + '" text-anchor="middle" font-size="10.5" fill="#8c8880">' + esc(m.rows[xi].week) + '</text>';
-      svg += '<text x="' + X(nn).toFixed(1) + '" y="' + (H - B + 17) + '" text-anchor="middle" font-size="10.5" fill="#b6b1a8">+1</text>';
-      svg += '<text x="' + X(nn + 1).toFixed(1) + '" y="' + (H - B + 17) + '" text-anchor="middle" font-size="10.5" fill="#b6b1a8">+2</text>';
+      // thin the week labels so they never collide: keep the latest week and step back from it
+      var maxWk = 0;
+      m.rows.forEach(function(r){ if (r.week && r.week.length > maxWk) maxWk = r.week.length; });
+      var lstep = Math.max(1, Math.ceil((maxWk * 5.8 + 10) / (plotW / xMax)));
+      for (var xi = nn - 1; xi >= 0; xi -= lstep) svg += '<text x="' + X(xi).toFixed(1) + '" y="' + (H - B + 17) + '" text-anchor="middle" font-size="10.5" fill="#8c8880">' + esc(m.rows[xi].week) + '</text>';
+      if (plotW / xMax >= maxWk * 2.9 + 14){
+        svg += '<text x="' + X(nn).toFixed(1) + '" y="' + (H - B + 17) + '" text-anchor="middle" font-size="10.5" fill="#b6b1a8">+1</text>';
+        svg += '<text x="' + X(nn + 1).toFixed(1) + '" y="' + (H - B + 17) + '" text-anchor="middle" font-size="10.5" fill="#b6b1a8">+2</text>';
+      }
     } else {
       ['Now', '+1', '+2', '+3', '+4'].forEach(function(lb, i2){
         svg += '<text x="' + X(i2).toFixed(1) + '" y="' + (H - B + 17) + '" text-anchor="middle" font-size="10.5" fill="#8c8880">' + lb + '</text>';
@@ -1083,7 +1089,11 @@ textarea#weekly-csv{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Con
     var ty = Y(trigger);
     if (ty >= T && ty <= T + plotH){
       svg += '<line x1="' + L + '" y1="' + ty.toFixed(1) + '" x2="' + (W - R) + '" y2="' + ty.toFixed(1) + '" stroke="#8a5a10" stroke-width="1.2" stroke-dasharray="5 4"></line>';
-      svg += '<text x="' + (W - R) + '" y="' + Math.max(T + 8, ty - 6).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#8a5a10">−20% trigger · ' + (trigger * 100).toFixed(2) + '%</text>';
+      // the trigger legend sits on the top row, right-aligned: inside the plot it was crossed by the projection line
+      var tleg = '−20% trigger · ' + (trigger * 100).toFixed(2) + '%';
+      var tlw = tleg.length * 5.9 + 4;
+      svg += '<line x1="' + Math.max(L + 150, W - R - tlw - 24).toFixed(1) + '" y1="' + (T - 17) + '" x2="' + (W - R - tlw - 8).toFixed(1) + '" y2="' + (T - 17) + '" stroke="#8a5a10" stroke-width="1.2" stroke-dasharray="4 3"></line>';
+      svg += '<text x="' + (W - R) + '" y="' + (T - 13) + '" text-anchor="end" font-size="10.5" fill="#8a5a10">' + tleg + '</text>';
     }
     svg += '<line x1="' + X(xNow).toFixed(1) + '" y1="' + T + '" x2="' + X(xNow).toFixed(1) + '" y2="' + (T + plotH) + '" stroke="#c9c4bb" stroke-width="1" stroke-dasharray="2 3"></line>';
     svg += '</svg>';

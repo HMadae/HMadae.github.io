@@ -715,7 +715,7 @@
 
   // SVG bar chart: contribution per order for the three scenarios, with the profit-target line.
   function barChart(p, u, scen){
-    var W = 640, H = 252, L = 58, R = 14, T = 30, B = 50;
+    var W = 640, H = 268, L = 58, R = 14, T = 54, B = 50;
     var maxV = 0, minV = 0;
     scen.forEach(function(s){ if (isFinite(s.u.cm)) { if (s.u.cm > maxV) maxV = s.u.cm; if (s.u.cm < minV) minV = s.u.cm; } });
     var need = u.gross * p.target;
@@ -727,15 +727,11 @@
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Contribution per order in the best, base and worst scenarios, against the profit target">';
     svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
     svg += '<line x1="' + L + '" y1="' + y(0).toFixed(1) + '" x2="' + (W - R) + '" y2="' + y(0).toFixed(1) + '" stroke="#dcd9d3" stroke-width="1"></line>';
-    var yn = y(need);
-    if (yn >= T - 1 && yn <= H - B + 1) {
-      svg += '<line x1="' + L + '" y1="' + yn.toFixed(1) + '" x2="' + (W - R) + '" y2="' + yn.toFixed(1) + '" stroke="#8a5a10" stroke-width="1.2" stroke-dasharray="5 4"></line>';
-      svg += '<text x="' + (W - R) + '" y="' + Math.max(T - 6, yn - 6).toFixed(1) + '" text-anchor="end" font-size="11" fill="#8a5a10">profit target ' + usd2(need) + ' / order</text>';
-    }
     var n = scen.length, gap = 30;
     var bw = Math.min(130, (plotW - gap * (n + 1)) / n);
     var startX = L + (plotW - (n * bw + (n - 1) * gap)) / 2;
     var cols = {worst: '#a8432a', base: '#1c1b1a', best: '#2c6b45'};
+    // bars first, so the profit-target line and every label are drawn on top of them
     scen.forEach(function(s, i){
       var x = startX + i * (bw + gap);
       var v = s.u.cm;
@@ -744,15 +740,36 @@
       if (hh < 1 && isFinite(v)) hh = 1;
       if (!isFinite(v)) hh = 0;
       svg += '<rect x="' + x.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + cols[s.k] + '"></rect>';
+    });
+    var yn = y(need);
+    var showNeed = (yn >= T - 1 && yn <= H - B + 1);
+    if (showNeed) {
+      svg += '<line x1="' + L + '" y1="' + yn.toFixed(1) + '" x2="' + (W - R) + '" y2="' + yn.toFixed(1) + '" stroke="#8a5a10" stroke-width="1.2" stroke-dasharray="5 4"></line>';
+    }
+    scen.forEach(function(s, i){
+      var x = startX + i * (bw + gap);
+      var v = s.u.cm;
+      var top = y(Math.max(v, 0));
+      var hh = Math.abs(y(v) - y(0));
+      if (hh < 1 && isFinite(v)) hh = 1;
+      if (!isFinite(v)) hh = 0;
       var ly, lf = '#1c1b1a';
-      if (v >= 0) { ly = top - 7; }
+      if (!(v < 0)) { ly = top - 7; }
       else if (hh >= 18) { ly = Math.min(top + hh - 5, H - B - 4); lf = '#ffffff'; }
-      else { ly = top + hh + 14; }
+      else { ly = Math.min(top + hh + 14, H - B - 4); }
       svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="12.5" font-weight="600" fill="' + lf + '">' + (isFinite(v) ? usd2(v) : '—') + '</text>';
       svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - B + 17) + '" text-anchor="middle" font-size="11.5" fill="#1c1b1a">' + s.label + '</text>';
       svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - B + 32) + '" text-anchor="middle" font-size="10.5" fill="#8e8981">BE ROAS ' + roas(s.u.beRoas) + '</text>';
     });
-    svg += '<text x="' + L + '" y="' + (T - 12) + '" font-size="10.5" fill="#8e8981">Contribution per order, USD</text>';
+    // Top row above the plot: axis title left, profit-target legend right, so neither can touch the bars or their value labels.
+    svg += '<text x="' + L + '" y="16" font-size="10.5" fill="#8e8981">Contribution per order, USD</text>';
+    if (showNeed) {
+      var tl = 'profit target ' + usd2(need) + ' / order';
+      var tw = tl.length * 5.9 + 4;
+      var lx2 = W - R - tw - 8, lx1 = Math.max(L + 170, lx2 - 16);
+      svg += '<line x1="' + lx1.toFixed(1) + '" y1="12" x2="' + lx2.toFixed(1) + '" y2="12" stroke="#8a5a10" stroke-width="1.2" stroke-dasharray="4 3"></line>';
+      svg += '<text x="' + (W - R) + '" y="16" text-anchor="end" font-size="10.5" fill="#8a5a10">' + tl + '</text>';
+    }
     svg += '</svg>';
     return svg;
   }
