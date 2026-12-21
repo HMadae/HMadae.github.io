@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative hook &amp; thumbstop rate analyzer — find the leak: hook vs body/hold vs offer/LP, with CPA bridge and benchmark lines</title>
+<meta name="description" content="Free creative hook and Thumbstop Rate analyzer for Meta and TikTok short-form ads: enter impressions, spend, 3-second video views, ThruPlay / 15-second views, link clicks, orders, AOV, margin and your hook CPA threshold. Get the Thumbstop Rate, Hold Rate, Hook→click and click→order rates against Meta Feed, Meta Reels and TikTok benchmark lines, an automatic diagnosis (hook problem, body/hold problem or offer/LP problem), a funnel waterfall, a CPA bridge, this week's creative test priority, a sample-size gate, shareable URL and JSON. No login, nothing uploaded.">
+<link rel="canonical" href="https://hmadae.github.io/tools/creative-hook-thumbstop-analyzer.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Creative hook &amp; thumbstop rate analyzer — hook vs body/hold vs offer/LP">
+<meta property="og:description" content="Thumbstop Rate, Hold Rate, Hook→click and click→order become a diagnosis: where the ad leaks, what each fix is worth in orders, a funnel waterfall, a CPA bridge and this week's test priority — in the browser, nothing uploaded.">
+<meta property="og:url" content="https://hmadae.github.io/tools/creative-hook-thumbstop-analyzer.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-creative-hook-thumbstop-analyzer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Creative hook &amp; thumbstop rate analyzer — hook vs body/hold vs offer/LP">
+<meta name="twitter:description" content="Free, no login: enter the funnel from impressions to orders and get the gate that is eating your CPA — Thumbstop, Hold, Hook→click or Offer/LP — with a waterfall, a CPA bridge and the week's test priority.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-creative-hook-thumbstop-analyzer.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- Creative hook & thumbstop rate analyzer (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:24ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:62ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:26px;padding-top:20px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.wrap{white-space:normal;line-height:1.35}
+.table-mini td.lft{text-align:left}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.bench-table td:nth-child(2){font-weight:600}
+#prio-table th:nth-child(2),#prio-table td:nth-child(2){text-align:left}
+#prio-table th:nth-child(3),#prio-table td:nth-child(3){text-align:right}
+#prio-table th:nth-child(4),#prio-table td:nth-child(4){text-align:left}
+#prio-table td{padding-top:9px;padding-bottom:9px}
+.prio-sub{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4;white-space:normal}
+.prio-sub b{color:var(--ink-soft)}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .table-mini .c-upside{display:none}
+  .gate-row{grid-template-columns:86px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:26px;line-height:1.1;margin:4px 0 6px}
+  #print-summary .pr-k{font-size:9.5px;letter-spacing:.12em;color:#6e6a63;margin:0 0 4px}
+  #print-summary .pr-meta{font-size:11px;color:#6e6a63;margin:0 0 10px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:10.5px;margin:0 0 10px}
+  #print-summary th,#print-summary td{text-align:left;padding:3px 5px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:11px;line-height:1.55;border:1px solid #dcd9d3;padding:8px 10px;margin:0 0 10px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:6px 8px 2px;margin:0 0 10px;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto}
+  #print-summary .pr-fine{font-size:9px;color:#6e6a63;line-height:1.5;margin:8px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Creative Hook & Thumbstop Rate Analyzer","url":"https://hmadae.github.io/tools/creative-hook-thumbstop-analyzer.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser diagnostic for Meta and TikTok short-form video ads. Enter impressions, spend, 3-second video views (2-second on TikTok), ThruPlay or 15-second views (6-second on TikTok), link clicks, orders, AOV, gross margin and a hook CPA threshold. Get the Thumbstop Rate, Hold Rate, Hook→click and click→order rates against Meta Feed, Meta Reels and TikTok benchmark lines, an automatic leak diagnosis (hook, body/hold, offer/LP or CPM/margin), a funnel waterfall, a CPA bridge, this week's creative test priority, a sample-size gate with 95% Wilson ranges, shareable URL parameters, JSON export and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-21","availability":"https://schema.org/InStock"},"featureList":["Inputs: platform profile (Meta Feed, Meta Reels, TikTok), impressions, spend, 3-second video views (2-second on TikTok), ThruPlay or 15-second views (6-second on TikTok), link clicks, orders, AOV, gross margin and hook CPA threshold","Thumbstop Rate (3-second views ÷ impressions), Hold Rate (ThruPlay ÷ 3-second views), Hook→click (link clicks ÷ 3-second views) and Click→order (orders ÷ link clicks) compared with the platform good line and floor","Automatic leak diagnosis: hook problem, body/hold problem, offer/LP problem, or CPM/margin problem, with the biggest leak named and the rest queued","Extra orders, revenue and contribution if each gate alone reaches its good line on the same impressions; orders at good lines and the CPA at good lines","Hook cost ceiling (threshold CPA × Hook→click × Click→order) beside the cost paid per 3-second view, and the Thumbstop Rate required to hit the threshold at today's CPM","An SVG funnel waterfall per 1,000 impressions (log-height step-down with the drop at each gate) and an SVG CPA bridge from today's CPA to every gate at its good line","Benchmark check against Meta Feed (25% / 20% / 6.0% / 2.5%), Meta Reels (30% / 22% / 5.0% / 2.0%) and TikTok (30% / 20% / 2.5% / 1.6%) with good-line and floor bands","This week's creative test priority: rank, test, what to change, upside and the metric and sample gate to call it at","Sample-size gate: NOISY below 1,000 impressions or 250 three-second views, DIRECTIONAL below 100 clicks or 10 orders, READABLE above all four, with 95% Wilson ranges on Thumbstop and Click→order and the CPA range","Share link (all inputs in URL parameters), Copy JSON, Copy Markdown summary and Print summary","Five presets: Meta Reels hook leak, Meta Feed hold leak, Meta Feed offer/LP leak, a healthy Meta Reels winner and a TikTok hold leak","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Creative hook & thumbstop rate analyzer"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good Thumbstop Rate?","acceptedAnswer":{"@type":"Answer","text":"It depends on the platform, the placement and your own account. No platform publishes an official benchmark; in 2026 agency data the median hook rate on Meta sat around 20.9% per ad (Biddyco, 479 ads) and 30.5% per brand (MHI Media, 60 DTC brands), with Billo's 88,329-ad average at 25.4%. Jetfuel reports roughly 23% in Feed and 30% in Reels; TikTok's 2-second view rate has been reported at a median near 27% to 33%. This tool uses 25% good / 15% floor for Meta Feed, 30% / 18% for Meta Reels and 30% / 15% for TikTok (2-second views). On the default preset the ad sits at 11.0% against a 30% Reels line — a hook leak."}},{"@type":"Question","name":"How are Thumbstop Rate and Hold Rate calculated?","acceptedAnswer":{"@type":"Answer","text":"Thumbstop (hook) rate = 3-second video plays ÷ impressions. Hold rate = ThruPlay (a play to completion, or at least 15 seconds) ÷ 3-second video plays. On TikTok the nearest columns are 2-second video views ÷ impressions for the hook and 6-second views ÷ 2-second views for the hold. Denominator matters: some tools divide ThruPlay by impressions, which gives numbers five to ten times smaller. On the default preset 27,500 hooks from 250,000 impressions is an 11.0% Thumbstop Rate, and 6,050 ThruPlays from 27,500 hooks is a 22.0% Hold Rate."}},{"@type":"Question","name":"What is the Hook CPA threshold, and what is the hook cost ceiling?","acceptedAnswer":{"@type":"Answer","text":"The Hook CPA threshold is the most one order from a hooked viewer may cost — your target CPA or the kill line you let a test run to. The tool compares today's CPA with it, converts it into the most one 3-second view may cost (hook cost ceiling = threshold CPA × Hook→click × Click→order) and into the Thumbstop Rate you would need at today's CPM and downstream rates (required Thumbstop = CPM ÷ (1,000 × threshold × Hook→click × Click→order)). On the default preset: threshold $36.00, ceiling $0.0497 a view against $0.1309 paid, and a required Thumbstop Rate of 28.9%. The break-even CPA beside it is AOV × gross margin = $68 × 54% = $36.72."}},{"@type":"Question","name":"How does the tool decide between a hook, body/hold or offer/LP leak?","acceptedAnswer":{"@type":"Answer","text":"Each gate is compared with the good line for the platform you picked. The tool prices what each gate would add on the same impressions if it alone reached its good line (extra orders = orders × good ÷ current − 1). The largest gap names the diagnosis: Thumbstop points to the hook; a short Hold Rate or Hook→click points to the body and CTA; a short Click→order points to the offer and landing page. If every gate is at its good line and CPA is still over the threshold, the verdict is a CPM or margin problem. On the default preset the hook would add 65.6 orders (CPA $94.74 → $34.74); the body and offer are already at their good lines."}},{"@type":"Question","name":"Why does the tool say NOISY or DIRECTIONAL instead of giving a verdict?","acceptedAnswer":{"@type":"Answer","text":"Because a thumbstop rate from a few hundred impressions is mostly variance. The sample gate reads a creative only after 1,000 impressions and 250 three-second views (NOISY below that), and calls it DIRECTIONAL until 100 link clicks and 10 orders. Above all four it is READABLE. It also prints a 95% Wilson range: on the default preset the 38 orders on 1,512 clicks put Click→order between 1.84% and 3.43% and CPA between $69.40 and $129.65. The 1,000 / 250 / 100 / 10 gates are planning rules of thumb, not a proof."}},{"@type":"Question","name":"What should I test this week?","acceptedAnswer":{"@type":"Answer","text":"Start with the biggest gate gap in the priority table. For a hook leak, re-cut the first three seconds — a new first frame, a 3–5 word on-screen promise, or a new hook angle — and leave the body alone; read the new hook after 1,000 impressions against the good line. For a body leak, trim to 10–15 seconds, move the proof before :05 and put the CTA on screen by :08. For an offer/LP leak, make the landing-page H1 repeat the hook and show price, shipping and returns before checkout. One variable per hook, one new hook a week, and never edit the winner."}},{"@type":"Question","name":"Why does my Hold Rate differ from another tool's?","acceptedAnswer":{"@type":"Answer","text":"Check the denominator and the video length. This tool divides ThruPlay (or 15-second views) by 3-second views; other tools divide by impressions or by reach, which gives a very different number. A ThruPlay is a completion for a video shorter than 15 seconds and only the first 15 seconds of a longer one, so compare hold rates between ads of similar length. And on TikTok the nearest column is 6-second views ÷ 2-second views, which counts a shorter window and also counts an engagement in the first 6 seconds — do not compare it directly with a Meta hold rate."}},{"@type":"Question","name":"Can I share the inputs, export JSON or print a summary?","acceptedAnswer":{"@type":"Answer","text":"Yes, all three happen in the page. Copy share link encodes every input in the URL parameters (for example ?pf=reels&imp=250000&...) so opening the link restores the same calculation. Copy JSON gives inputs, outputs, the gate and the leak list together for a spreadsheet or a ticket. Print summary opens the browser print dialog on a one-page view with the inputs, outputs, verdict, both charts and the priority table. Nothing is uploaded: no account, no cookie and no analytics."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit OS</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Client Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Creative hook &amp; thumbstop rate analyzer</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · no login · runs in your browser</p>
+    <h1>The ad stopped the scroll. Then what? Find the gate that is eating your CPA.</h1>
+    <p class="lede">Every short-form ad runs the same three gates between an impression and an order: the <strong>first three seconds</strong> (Thumbstop Rate), the <strong>body that has to keep people watching</strong> (Hold Rate) and the <strong>click plus the page it lands on</strong> (Hook→click and Click→order). Enter the numbers from Ads Manager or TikTok Ads Manager and this page says where the money leaks — a <strong>hook problem</strong>, a <strong>body/hold problem</strong> or an <strong>offer/LP problem</strong> — what it costs you per order, which gate to fix first this week and what to change. With a <strong>funnel waterfall</strong>, a <strong>CPA bridge</strong>, a platform benchmark check (Meta Feed / Reels vs TikTok) and a shareable URL / JSON.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="hook">Skincare · Reels hook leak</button>
+      <button class="preset" type="button" data-preset="hold">Fitness app · Feed hold leak</button>
+      <button class="preset" type="button" data-preset="offer">Home goods · Offer / LP leak</button>
+      <button class="preset" type="button" data-preset="winner">Skincare · Reels winner</button>
+      <button class="preset" type="button" data-preset="tiktok">Beauty · TikTok hold leak</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The ad</h2>
+        <div class="field">
+          <label for="pf">Platform &amp; placement <span>sets the good lines</span></label>
+          <select id="pf">
+            <option value="feed">Meta Feed</option>
+            <option value="reels" selected>Meta Reels</option>
+            <option value="tiktok">TikTok</option>
+          </select>
+          <p class="calc-note" id="pf-note" style="margin:6px 0 0">—</p>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="imp">Impressions <span>count</span></label>
+            <input id="imp" type="number" min="0" max="1000000000" step="1000" value="250000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="sp">Spend <span>USD</span></label>
+            <input id="sp" type="number" min="0" max="100000000" step="50" value="3600" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The first three seconds</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="v3" id="v3-label">3-second video views <span>the hooks</span></label>
+            <input id="v3" type="number" min="0" max="1000000000" step="500" value="27500" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="tp" id="tp-label">ThruPlay / 15-second views <span>the holds</span></label>
+            <input id="tp" type="number" min="0" max="1000000000" step="100" value="6050" inputmode="numeric">
+          </div>
+        </div>
+        <p class="calc-note" id="defs-note" style="margin:-2px 0 4px">—</p>
+
+        <h2 class="grp">The click and the order</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cl">Link clicks <span>outbound</span></label>
+            <input id="cl" type="number" min="0" max="1000000000" step="10" value="1512" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="ord">Orders <span>purchases</span></label>
+            <input id="ord" type="number" min="0" max="100000000" step="1" value="38" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="aov">AOV <span>USD</span></label>
+            <input id="aov" type="number" min="0" max="1000000" step="1" value="68" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="gm">Gross margin <span>% of AOV</span></label>
+            <input id="gm" type="number" min="0" max="100" step="1" value="54" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field">
+          <label for="thr">Hook CPA threshold <span>USD · the most one hooked order may cost</span></label>
+          <input id="thr" type="number" min="0" max="100000" step="1" value="36" inputmode="decimal">
+        </div>
+        <p class="calc-note" style="margin:-4px 0 0">Thumbstop Rate = 3-second video views ÷ impressions · Hold Rate = ThruPlay (or 15-second views) ÷ 3-second views · Hook→click = link clicks ÷ 3-second views · Click→order = orders ÷ link clicks. Gross margin is what a sale leaves after COGS, fulfilment, payment fees and refunds — so contribution per order = AOV × gross margin, and break-even CPA equals that contribution.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The diagnosis</h2>
+        <div class="stats">
+          <div class="stat" id="stat-hook"><div class="k">Thumbstop rate</div><div class="v" id="st-hook">—</div><div class="s" id="st-hook-s">—</div></div>
+          <div class="stat" id="stat-hold"><div class="k">Hold rate</div><div class="v" id="st-hold">—</div><div class="s" id="st-hold-s">—</div></div>
+          <div class="stat" id="stat-hc"><div class="k">Hook → click</div><div class="v" id="st-hc">—</div><div class="s" id="st-hc-s">—</div></div>
+          <div class="stat" id="stat-cvr"><div class="k">Click → order (Offer/LP)</div><div class="v" id="st-cvr">—</div><div class="s" id="st-cvr-s">—</div></div>
+          <div class="stat" id="stat-cpa"><div class="k">CPA</div><div class="v" id="st-cpa">—</div><div class="s" id="st-cpa-s">—</div></div>
+          <div class="stat" id="stat-be"><div class="k">Break-even CPA</div><div class="v" id="st-be">—</div><div class="s" id="st-be-s">—</div></div>
+          <div class="stat" id="stat-ceil"><div class="k">Hook cost ceiling</div><div class="v" id="st-ceil">—</div><div class="s" id="st-ceil-s">—</div></div>
+          <div class="stat" id="stat-goodord"><div class="k">Orders at good lines</div><div class="v" id="st-goodord">—</div><div class="s" id="st-goodord-s">—</div></div>
+        </div>
+
+        <div class="stage" id="stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gate">
+          <span class="pill pill--warn" id="gate-pill">SAMPLE GATE</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Funnel waterfall — every 1,000 impressions</h2>
+        <div class="chart" id="wf-chart">—</div>
+        <p class="calc-note" id="wf-note">—</p>
+
+        <h2 style="margin-top:20px">CPA bridge — today to every gate at its good line</h2>
+        <div class="chart" id="cpa-chart">—</div>
+        <p class="calc-note" id="cpa-note">—</p>
+
+        <h2 style="margin-top:20px">Benchmark check — your gate against the good line</h2>
+        <div class="table-wrap">
+          <table class="table-mini bench-table" id="bench-table">
+            <thead><tr><th>Gate</th><th>You</th><th>Good / floor</th><th>Status</th></tr></thead>
+            <tbody id="bench-body"><tr><td colspan="4">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="bench-note">—</p>
+
+        <h2 style="margin-top:20px">This week's creative test priority</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="prio-table">
+            <thead><tr><th>#</th><th>Test this week</th><th class="c-upside">Upside</th><th>Watch / call it at</th></tr></thead>
+            <tbody id="prio-body"><tr><td colspan="4">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="prio-note">—</p>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The analyzer needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Creative Test Autopilot · $29</p>
+          <p class="res-next__t">This analyzer diagnoses one ad at a time. <b>Creative Test Autopilot</b> is the weekly decision system behind it: a 10-tab workbook and Apps Script that walk every Meta creative down your funnel — hook, CTR, CVR, CPA — and return <b>KILL / KEEP / SCALE / NEED_DATA</b> with the reason written out. Hook rate is read at 1,000 impressions, CTR at 2,000, CVR after 100 clicks; every row gets a fatigue swap date and a Monday 8:00 digest. Includes the 54-page Meta Ads Creative Testing Kit: 24 angle cards, 4 three-cut storyboards and the 60-hook library. <b>$29</b>, instant download.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/creative-test-autopilot" rel="noopener">See Creative Test Autopilot — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures in USD and plain arithmetic on the numbers you enter. It does not read an ad account, does not model attribution, incrementality or creative length, and the benchmark lines are planning references — not platform statistics. Press a preset to see a worked diagnosis, then replace every number with your own.</p>
+  </div>
+</section>
+
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">"The hook is bad." "The creative is fatigued." "The landing page doesn't convert." Three diagnoses, three completely different fixes, and on Monday morning every one of them is a guess. A short-form ad shows you exactly which gate failed if you read four rates in order: the share who stop for three seconds, the share of those who stay to a ThruPlay, the share of hooked viewers who click, and the share of clicks that become orders. This page turns those four numbers into one verdict and the week's test list.</p>
+
+    <h2>What the numbers mean</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Number</th><th>Formula</th><th>What it tells you</th></tr></thead>
+        <tbody>
+          <tr><td><b>Thumbstop Rate</b> (hook rate)</td><td>3-second video plays ÷ impressions</td><td>Did the first three seconds stop the scroll? On TikTok the platform column is 2-second video views — same idea, one second earlier.</td></tr>
+          <tr><td><b>Hold Rate</b></td><td>ThruPlay (or 15-second views) ÷ 3-second views</td><td>Did the body keep the people the hook stopped? On TikTok the nearest column is 6-second views ÷ 2-second views.</td></tr>
+          <tr><td><b>Hook → click</b></td><td>link clicks ÷ 3-second views</td><td>Of the people who stopped, how many acted? This is the CTA and the offer spoken inside the video.</td></tr>
+          <tr><td><b>Click → order</b> (Offer/LP)</td><td>orders ÷ link clicks</td><td>Did the page, the price and the checkout close the click the ad earned?</td></tr>
+          <tr><td><b>CPA</b></td><td>spend ÷ orders</td><td>What one order cost all-in on this ad.</td></tr>
+          <tr><td><b>Break-even CPA</b></td><td>AOV × gross margin</td><td>Contribution per order: the most you can pay for an order and still break even.</td></tr>
+          <tr><td><b>Hook CPA threshold</b></td><td>an input you set</td><td>The most one order from a hooked viewer may cost — usually your target CPA, or the kill line you are willing to let a test run to.</td></tr>
+          <tr><td><b>Hook cost ceiling</b></td><td>threshold CPA × hook→click × click→order</td><td>The most one 3-second view may cost and still land at your threshold. Compare it with spend ÷ 3-second views.</td></tr>
+          <tr><td><b>Required Thumbstop Rate</b></td><td>CPM ÷ (1,000 × threshold CPA × hook→click × click→order)</td><td>The hook rate you would need at today's CPM, click rate and conversion rate to hit the threshold — and whether a hook alone can get you there.</td></tr>
+          <tr><td><b>Orders at good lines</b></td><td>orders × every gate's lift to its good line</td><td>What the same impressions would return if no gate stayed under its benchmark line.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Worked example: the default preset, walked through</h2>
+    <p>On the default preset a skincare brand runs a UGC Reel on Meta Reels: <b>250,000 impressions</b> for <b>$3,600</b> (CPM $14.40). 27,500 people watch three seconds, 6,050 reach a ThruPlay, 1,512 click through, and 38 orders come in at a $68 AOV and a 54% gross margin.</p>
+    <ul>
+      <li><b>Thumbstop Rate:</b> 27,500 ÷ 250,000 = <b>11.0%</b>. The Meta Reels good line is 30% (floor 18%) — 19.0 points short.</li>
+      <li><b>Hold Rate:</b> 6,050 ÷ 27,500 = <b>22.0%</b>. Good line 22% — the body holds the people the hook stopped.</li>
+      <li><b>Hook → click:</b> 1,512 ÷ 27,500 = <b>5.5%</b>. Good line 5.0% — the CTA is not the problem.</li>
+      <li><b>Click → order:</b> 38 ÷ 1,512 = <b>2.51%</b>. Good line 2.0% — the page closes.</li>
+      <li><b>CPA:</b> $3,600 ÷ 38 = <b>$94.74</b> against a <b>$36.00</b> hook CPA threshold. Contribution per order is $68 × 54% = <b>$36.72</b>, so break-even CPA is $36.72.</li>
+      <li><b>Pass the hook to its 30% good line</b> on the same impressions: 27,500 → 75,000 hooks (×2.727) → <b>103.6 orders</b>, CPA <b>$34.74</b> — under the $36 threshold. That is +65.6 orders, +$4,462 of revenue and +$2,410 of contribution.</li>
+      <li><b>Required Thumbstop:</b> $14.40 ÷ (1,000 × $36 × 5.50% × 2.51%) = <b>28.9%</b>. The good line gets you there with 1.1 points to spare.</li>
+      <li><b>Hook cost ceiling:</b> $36 × 5.50% × 2.51% = <b>$0.0497</b> per 3-second view. You are paying $3,600 ÷ 27,500 = <b>$0.1309</b> — 2.6× the ceiling.</li>
+    </ul>
+    <p>The verdict writes itself: a hook leak. Do not touch the body or the offer this week — re-cut the first three seconds.</p>
+
+    <h2>Three leaks, three different fixes</h2>
+    <p>Every gate below its good line is scored by how many extra orders it would add on the same impressions if it alone reached its good line. The biggest one names the diagnosis; the others become the next tests in the queue.</p>
+    <p><b>Hook leak — re-cut the first 3 seconds.</b> Thumbstop is below its good line (and below the floor). The fix is in the opening frame: start on the result or the problem in one visual, put a 3–5 word promise on screen in the first second, or change the hook angle. Do not rewrite the body or the offer until the new hook has 1,000 impressions. A new hook is one variable, not a new ad.</p>
+    <p><b>Body / hold leak — tighten the 3–15s body.</b> The hook is at its good line but Hold Rate or Hook→click is not. People stopped and left. Trim the ad to 10–15 seconds, move the proof or demo before :05, add a pattern interrupt (cut, zoom, text) every 3–4 seconds, and say the next step on screen by :08. On the <b>Meta Feed hold-leak preset</b> the hook is exactly at its 25% good line, but Hold Rate is 10.0% against 20% and Hook→click is 3.0% against 6.0%. Lifting Hook→click to 6.0% more than doubles orders (31 → 62) and takes CPA from $77.42 to $38.71; lifting Hold and Click→order to their good lines as well gets to 67.5 orders and $35.56.</p>
+    <p><b>Offer / LP leak — the click is fine, the page isn't.</b> Hook, Hold and Hook→click are all at their good lines, but Click→order is under its good line and under the break-even CVR at your threshold. The fix is after the click: make the landing-page H1 repeat the promise of the first three seconds, show price, shipping and returns before the checkout button, and get the mobile LCP under 2.5 seconds. On the <b>Home goods offer-leak preset</b>, Thumbstop 25%, Hold 22% and Hook→click 6.0% all clear the Meta Feed lines, but Click→order is 1.20% against 2.5% — and against the 2.22% break-even CVR at $36. Lifting it to 2.5% adds 29.3 orders and takes CPA from $66.67 to $32.00.</p>
+    <p><b>CPM / margin leak — the funnel is clean, the economics aren't.</b> If every gate is at or above its good line and CPA is still over the threshold, the creative is not the leak: the CPM is too high or the contribution per order is too low. Renegotiate delivery or raise AOV (bundle, shipping threshold) before you shoot another hook.</p>
+    <p><b>Where Hold Rate fits.</b> Hold Rate is a body check, not a step in the CPA arithmetic: a click can happen before a ThruPlay, so orders run through impressions × Thumbstop × Hook→click × Click→order. Hold tells you whether the body is burning the people the hook earned — when it is under its good line, re-cut the 3–15-second stretch before you touch the offer.</p>
+
+    <h2>The benchmark profiles: Meta Feed vs Meta Reels vs TikTok</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Gate</th><th>Meta Feed</th><th>Meta Reels</th><th>TikTok</th></tr></thead>
+        <tbody>
+          <tr><td><b>Thumbstop Rate</b><br><span class="small">3s views ÷ impressions · TikTok: 2s views ÷ impressions</span></td><td>25% good<br>15% floor</td><td>30% good<br>18% floor</td><td>30% good<br>15% floor</td></tr>
+          <tr><td><b>Hold Rate</b><br><span class="small">ThruPlay or 15s ÷ 3s views · TikTok: 6s ÷ 2s views</span></td><td>20% good<br>12% floor</td><td>22% good<br>14% floor</td><td>20% good<br>12% floor</td></tr>
+          <tr><td><b>Hook → click</b><br><span class="small">link clicks ÷ 3s views</span></td><td>6.0% good<br>3.0% floor</td><td>5.0% good<br>2.5% floor</td><td>2.5% good<br>1.2% floor</td></tr>
+          <tr><td><b>Click → order</b><br><span class="small">orders ÷ link clicks</span></td><td>2.5% good<br>1.5% floor</td><td>2.0% good<br>1.2% floor</td><td>1.6% good<br>1.0% floor</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>Where the lines come from.</b> No platform publishes an official hook or hold benchmark, so these are planning lines set from published 2026 agency data, and you should replace them with your own 30–90 day account median when you have one. Hook rate: Billo's H1 2026 dataset of 88,329 sales-objective Meta video ads averaged 25.4%; Biddyco's 479 Meta video ads had a median of 20.9% per ad (middle half 14.2–30.4%); MHI Media's 60 DTC brands had a median of 30.5% per brand; Jetfuel puts the median near 23% in Feed and 30% in Reels. TikTok's 2-second view rate has been reported at a median near 27% (AdSights) to 33% (Benly) — one second earlier, so never compare it directly with a Meta number. Hold rate: Biddyco's median ThruPlay ÷ 3-second views was 22% across the same 479 ads. Click→order: Triple Whale and Lebesgue put the TikTok ecommerce median at 1.56–1.92% of clicks; Meta link CTR on video ad-days runs around 2.0% of impressions in MHI's panel, which with a ~25–30% hook rate puts Hook→click in the 5–6% range. Good is the line above which an ad is not the leak; floor is the line below which it is a rebuild.</p>
+
+    <h2>The sample gate: why 800 impressions cannot tell you anything</h2>
+    <p>The tool does not let you read a thumbstop rate from a single morning. Below <b>1,000 impressions</b> or <b>250 three-second views</b> the verdict is <b>NOISY</b>; below <b>100 link clicks</b> or <b>10 orders</b> it is <b>DIRECTIONAL</b>; above all four it is <b>READABLE</b>. Those are the same gates the Creative Test Autopilot workbook uses to read a creative: hook rate at 1,000 impressions, CTR at 2,000 and CVR after 100 clicks.</p>
+    <p>It also prints the 95% Wilson range on the two rates that move most: on the default preset, 27,500 hooks from 250,000 impressions put Thumbstop at 10.89–11.12% — already decided. On 1,050 impressions a 12% hook could be anywhere from 10% to 14%, which is the difference between "short" and "normal". The 38 orders on 1,512 clicks put Click→order at 1.84–3.43%, so the CPA range is <b>$69.40 to $129.65</b>. One more week of spend narrows that faster than any argument does.</p>
+
+    <h2>How the two charts read</h2>
+    <p>The <b>funnel waterfall</b> shows every 1,000 impressions falling through the gates: 1,000 impressions → 110 hooks (11.0%) → 6.05 link clicks (0.60% of impressions) → 0.15 orders (0.015%). The bars use a log scale so the click and order steps stay visible; the labels are the exact counts. The red drops are the people lost at each gate.</p>
+    <p>The <b>CPA bridge</b> starts at today's CPA and subtracts the effect of lifting each gate to its good line. On the default preset: $94.74 → hook to 30% → $34.74, under the $36.00 threshold. When the end bar is green you can reach the threshold with creative work; when it is still red, the funnel is not the whole problem. Hold rate is drawn as a note, not a bar, for the reason above.</p>
+
+    <h2>What this analyzer will not do</h2>
+    <ul>
+      <li>It does not read an ad account. Impressions, spend, views, clicks and orders are numbers you paste in from Ads Manager, TikTok Ads Manager or your store.</li>
+      <li>It does not model attribution, incrementality, frequency, creative length or repeat purchases. A ThruPlay on an 11-second video is a completion; on a 40-second video it is only the first 15 seconds — compare ads of similar length.</li>
+      <li>It does not treat Hold Rate as a path to orders. Clicks can happen before a ThruPlay, so the order arithmetic runs through Thumbstop, Hook→click and Click→order; Hold is the body check.</li>
+      <li>The benchmark lines are planning references built from published agency samples, not platform-published data. Your own account median over the last 30–90 days is the better line.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    <div class="next-strip">
+      <a href="./"><span>All tools</span>Every tool on one page — twelve free calculators, builders and checkers plus five Apify actors</a>
+      <a href="../guides/meta-ads-creative-testing-matrix.html"><span>Guide</span>A creative testing matrix for small Meta budgets — which hook, angle and format to test first</a>
+      <a href="creative-fatigue-calculator.html"><span>Free calculator</span>Creative fatigue &amp; frequency calculator — the day the hook that works now stops working</a>
+      <a href="ad-test-budget-calculator.html"><span>Free calculator</span>Ad test budget calculator — the impressions and clicks a variant needs at 95% confidence and 80% power</a>
+      <a href="landing-page-cro-checker.html"><span>Free tool</span>Landing page CRO checker — the page the click lands on when the leak is Offer/LP</a>
+      <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — the contribution margin and break-even CPA behind the threshold</a>
+    </div>
+
+    <div class="cta-box cta-box--offer">
+      <p class="kicker">Creative Test Autopilot · $29 · Excel + Google Sheets + Apps Script</p>
+      <h2>Turn this one diagnosis into the weekly creative test that fixes the hook.</h2>
+      <p>This analyzer reads one ad in one sitting. <strong>Creative Test Autopilot</strong> is the working version: a 10-tab workbook and Apps Script that take your Meta Ads Manager export and walk every creative down the same funnel — hook rate, CTR, CVR, CPA — returning KILL, KEEP, SCALE or NEED_DATA with the reason written out in plain English. Hook rate is read at 1,000 impressions, CTR at 2,000, CVR after 100 clicks; the kill and scale lines adapt to your target CPA, baseline ROAS and daily budget. It adds a fatigue swap date, a UGC brief generator for the next shoot, a Monday 8:00 digest and the 54-page Meta Ads Creative Testing Kit with 24 angle cards and a 60-hook library. Nothing logs in to Meta: you paste your own CSV export.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/creative-test-autopilot" rel="noopener">See Creative Test Autopilot — $29 →</a>
+        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+      </div>
+      <p class="cta-fine">One-time purchase on Gumroad: $29, instant download, 30-day refund. The checkout always shows the current price.</p>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>What is a good Thumbstop Rate?</summary><div class="a"><p>It depends on the platform, the placement and your own account. No platform publishes an official benchmark; in 2026 agency data the median hook rate on Meta sat around 20.9% per ad (Biddyco, 479 ads) and 30.5% per brand (MHI Media, 60 DTC brands), with Billo's 88,329-ad average at 25.4%. Jetfuel reports roughly 23% in Feed and 30% in Reels; TikTok's 2-second view rate has been reported at a median near 27% to 33%. This tool uses 25% good / 15% floor for Meta Feed, 30% / 18% for Meta Reels and 30% / 15% for TikTok (2-second views). On the default preset the ad sits at 11.0% against a 30% Reels line — a hook leak.</p></div></details>
+      <details><summary>How are Thumbstop Rate and Hold Rate calculated?</summary><div class="a"><p>Thumbstop (hook) rate = 3-second video plays ÷ impressions. Hold rate = ThruPlay (a play to completion, or at least 15 seconds) ÷ 3-second video plays. On TikTok the nearest columns are 2-second video views ÷ impressions for the hook and 6-second views ÷ 2-second views for the hold. Denominator matters: some tools divide ThruPlay by impressions, which gives numbers five to ten times smaller. On the default preset 27,500 hooks from 250,000 impressions is an 11.0% Thumbstop Rate, and 6,050 ThruPlays from 27,500 hooks is a 22.0% Hold Rate.</p></div></details>
+      <details><summary>What is the Hook CPA threshold, and what is the hook cost ceiling?</summary><div class="a"><p>The Hook CPA threshold is the most one order from a hooked viewer may cost — your target CPA or the kill line you let a test run to. The tool compares today's CPA with it, converts it into the most one 3-second view may cost (hook cost ceiling = threshold CPA × Hook→click × Click→order) and into the Thumbstop Rate you would need at today's CPM and downstream rates (required Thumbstop = CPM ÷ (1,000 × threshold × Hook→click × Click→order)). On the default preset: threshold $36.00, ceiling $0.0497 a view against $0.1309 paid, and a required Thumbstop Rate of 28.9%. The break-even CPA beside it is AOV × gross margin = $68 × 54% = $36.72.</p></div></details>
+      <details><summary>How does the tool decide between a hook, body/hold or offer/LP leak?</summary><div class="a"><p>Each gate is compared with the good line for the platform you picked. The tool prices what each gate would add on the same impressions if it alone reached its good line (extra orders = orders × good ÷ current − 1). The largest gap names the diagnosis: Thumbstop points to the hook; a short Hold Rate or Hook→click points to the body and CTA; a short Click→order points to the offer and landing page. If every gate is at its good line and CPA is still over the threshold, the verdict is a CPM or margin problem. On the default preset the hook would add 65.6 orders (CPA $94.74 → $34.74); the body and offer are already at their good lines.</p></div></details>
+      <details><summary>Why does the tool say NOISY or DIRECTIONAL instead of giving a verdict?</summary><div class="a"><p>Because a thumbstop rate from a few hundred impressions is mostly variance. The sample gate reads a creative only after 1,000 impressions and 250 three-second views (NOISY below that), and calls it DIRECTIONAL until 100 link clicks and 10 orders. Above all four it is READABLE. It also prints a 95% Wilson range: on the default preset the 38 orders on 1,512 clicks put Click→order between 1.84% and 3.43% and CPA between $69.40 and $129.65. The 1,000 / 250 / 100 / 10 gates are planning rules of thumb, not a proof.</p></div></details>
+      <details><summary>What should I test this week?</summary><div class="a"><p>Start with the biggest gate gap in the priority table. For a hook leak, re-cut the first three seconds — a new first frame, a 3–5 word on-screen promise, or a new hook angle — and leave the body alone; read the new hook after 1,000 impressions against the good line. For a body leak, trim to 10–15 seconds, move the proof before :05 and put the CTA on screen by :08. For an offer/LP leak, make the landing-page H1 repeat the hook and show price, shipping and returns before checkout. One variable per hook, one new hook a week, and never edit the winner.</p></div></details>
+      <details><summary>Why does my Hold Rate differ from another tool's?</summary><div class="a"><p>Check the denominator and the video length. This tool divides ThruPlay (or 15-second views) by 3-second views; other tools divide by impressions or by reach, which gives a very different number. A ThruPlay is a completion for a video shorter than 15 seconds and only the first 15 seconds of a longer one, so compare hold rates between ads of similar length. And on TikTok the nearest column is 6-second views ÷ 2-second views, which counts a shorter window and also counts an engagement in the first 6 seconds — do not compare it directly with a Meta hold rate.</p></div></details>
+      <details><summary>Can I share the inputs, export JSON or print a summary?</summary><div class="a"><p>Yes, all three happen in the page. Copy share link encodes every input in the URL parameters (for example ?pf=reels&amp;imp=250000&amp;...) so opening the link restores the same calculation. Copy JSON gives inputs, outputs, the gate and the leak list together for a spreadsheet or a ticket. Print summary opens the browser print dialog on a one-page view with the inputs, outputs, verdict, both charts and the priority table. Nothing is uploaded: no account, no cookie and no analytics.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the numbers are only as good as the ones you type. The benchmark profiles and sample gates are judgement calls written out in full, and the page stays editable so you can argue with them.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="./#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 12 free tools + 5 actors</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · CREATIVE HOOK &amp; THUMBSTOP RATE ANALYZER</p>
+  <p class="pr-title">Hook, hold or offer — the leak, in one page</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The ad</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The diagnosis</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="chart" id="pr-wf"></div>
+  <div class="chart" id="pr-cpa"></div>
+  <table><thead><tr><th>#</th><th>Test this week</th><th>Watch / call it at</th></tr></thead><tbody id="pr-prio"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. The benchmark good lines and the sample gate (1,000 impressions, 250 three-second views, 100 clicks, 10 orders) are planning assumptions. hmadae.github.io/tools/creative-hook-thumbstop-analyzer.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){ return String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function grp1(n){ var a = Math.abs(n).toFixed(1).split('.'); a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return (n < 0 ? '−' : '') + a.join('.'); }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0, a = Math.abs(x).toFixed(d).split('.');
+    a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−$' : '$') + a.join('.');
+  }
+  function usdC(x){ if (x == null || !isFinite(x)) return '—'; return '$' + (Math.abs(x) < 0.1 ? x.toFixed(4) : x.toFixed(3)); }
+  function signedUsd(x){ if (x == null || !isFinite(x)) return '—'; return (x < 0 ? '−$' : '+$') + grp(x); }
+  function signedUsd1(x){ if (x == null || !isFinite(x)) return '—'; var a = Math.abs(x).toFixed(1).split('.'); a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return (x < 0 ? '−$' : '+$') + a.join('.'); }
+  function fmtPct(x, d){ if (x == null || !isFinite(x)) return '—'; return x.toFixed(d == null ? 2 : d).replace('-', '−') + '%'; }
+  function ord1(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(1); }
+  function ord2(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(2); }
+  function mult(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(2) + '×'; }
+  function cdFmt(v){ if (v >= 100) return v.toFixed(0); if (v >= 10) return v.toFixed(1); if (v >= 1) return v.toFixed(2); if (v >= 0.1) return v.toFixed(3); return v.toFixed(4); }
+
+  var PROFILES = {
+    feed: {name: 'Meta Feed', short: 'Feed', hook: 25, hookFloor: 15, hold: 20, holdFloor: 12, click: 6.0, clickFloor: 3.0, cvr: 2.5, cvrFloor: 1.5,
+      v3: '3-second video plays', tp: 'ThruPlay / 15-second views',
+      note: 'Meta Feed: hook = 3-second video plays ÷ impressions · hold = ThruPlay ÷ 3-second plays · hook→click = link clicks ÷ 3-second plays.'},
+    reels: {name: 'Meta Reels', short: 'Reels', hook: 30, hookFloor: 18, hold: 22, holdFloor: 14, click: 5.0, clickFloor: 2.5, cvr: 2.0, cvrFloor: 1.2,
+      v3: '3-second video plays', tp: 'ThruPlay / 15-second views',
+      note: 'Meta Reels: hook = 3-second video plays ÷ impressions · hold = ThruPlay ÷ 3-second plays · hook→click = link clicks ÷ 3-second plays.'},
+    tiktok: {name: 'TikTok', short: 'TikTok', hook: 30, hookFloor: 15, hold: 20, holdFloor: 12, click: 2.5, clickFloor: 1.2, cvr: 1.6, cvrFloor: 1.0,
+      v3: '2-second video views', tp: '6-second video views',
+      note: 'TikTok reports 2-second and 6-second video views, not 3-second plays: enter 2-second views as the hooks and 6-second views as the holds so the TikTok lines match the columns you copy.'}
+  };
+
+  var PRESETS = {
+    hook:   {pf: 'reels',  imp: 250000, sp: 3600, v3: 27500, tp: 6050, cl: 1512, ord: 38, aov: 68, gm: 54, thr: 36},
+    hold:   {pf: 'feed',   imp: 180000, sp: 2400, v3: 45000, tp: 4500, cl: 1350, ord: 31, aov: 68, gm: 54, thr: 36},
+    offer:  {pf: 'feed',   imp: 150000, sp: 1800, v3: 37500, tp: 8250, cl: 2250, ord: 27, aov: 68, gm: 54, thr: 36},
+    winner: {pf: 'reels',  imp: 300000, sp: 4200, v3: 96000, tp: 22080, cl: 5280, ord: 132, aov: 68, gm: 54, thr: 36},
+    tiktok: {pf: 'tiktok', imp: 450000, sp: 1800, v3: 135000, tp: 13500, cl: 2700, ord: 43, aov: 68, gm: 54, thr: 36}
+  };
+
+  var FIELD_IDS = ['imp', 'sp', 'v3', 'tp', 'cl', 'ord', 'aov', 'gm', 'thr'];
+  var QMAP = {imp: 'imp', sp: 'sp', v3: 'v3', tp: 'tp', cl: 'cl', ord: 'ord', aov: 'aov', gm: 'gm', thr: 'thr'};
+  var GATE_IMP = 1000, GATE_V3 = 250, GATE_CL = 100, GATE_ORD = 10;
+  var LAST = null;
+
+  function readInputs(){
+    var p = PROFILES[$('pf').value] ? $('pf').value : 'reels';
+    return {pf: p, imp: Math.max(0, num('imp')), sp: Math.max(0, num('sp')), v3: Math.max(0, num('v3')), tp: Math.max(0, num('tp')),
+      cl: Math.max(0, num('cl')), ord: Math.max(0, num('ord')), aov: Math.max(0, num('aov')), gm: clamp(num('gm'), 0, 100), thr: Math.max(0, num('thr'))};
+  }
+
+  function calcCore(inp){
+    var P = PROFILES[inp.pf] || PROFILES.reels;
+    var T = inp.imp > 0 ? inp.v3 / inp.imp * 100 : null;
+    var H = inp.v3 > 0 ? inp.tp / inp.v3 * 100 : null;
+    var C = inp.v3 > 0 ? inp.cl / inp.v3 * 100 : null;
+    var V = inp.cl > 0 ? inp.ord / inp.cl * 100 : null;
+    var cpm = inp.imp > 0 ? inp.sp / inp.imp * 1000 : null;
+    var cpa = inp.ord > 0 ? inp.sp / inp.ord : null;
+    var cpv3 = inp.v3 > 0 ? inp.sp / inp.v3 : null;
+    var cpc = inp.cl > 0 ? inp.sp / inp.cl : null;
+    var rev = inp.ord * inp.aov;
+    var cpo = inp.aov * inp.gm / 100;
+    var be = cpo;
+    var beCvr = (cpc != null && inp.thr > 0) ? cpc / inp.thr * 100 : null;
+    var reqT = (cpm != null && inp.thr > 0 && C != null && V != null) ? cpm / (1000 * inp.thr * (C / 100) * (V / 100)) * 100 : null;
+    var ceil = (inp.thr > 0 && C != null && V != null) ? inp.thr * (C / 100) * (V / 100) : null;
+    var ordersPer1k = inp.imp > 0 ? inp.ord / inp.imp * 1000 : null;
+    var needOrdersPer1k = (inp.thr > 0 && cpm != null) ? cpm / inp.thr : null;
+    var profit = rev * inp.gm / 100 - inp.sp;
+    return {P: P, inp: inp, T: T, H: H, C: C, V: V, cpm: cpm, cpa: cpa, cpv3: cpv3, cpc: cpc, rev: rev, cpo: cpo, be: be,
+      beCvr: beCvr, reqT: reqT, ceil: ceil, ordersPer1k: ordersPer1k, needOrdersPer1k: needOrdersPer1k, profit: profit};
+  }
+
+  function compute(inp){
+    var m = calcCore(inp);
+    var P = m.P;
+    // one-lever gaps to the good line (orders on the same impressions)
+    function gap(cur, good){ return (cur == null || good == null) ? 0 : Math.max(0, good - cur); }
+    var hGap = gap(m.T, P.hook), hoGap = gap(m.H, P.hold), cGap = gap(m.C, P.click), vGap = gap(m.V, P.cvr);
+    var eh = (hGap > 0 && m.T > 0) ? inp.ord * (P.hook / m.T - 1) : 0;
+    var ec = (cGap > 0 && m.C > 0) ? inp.ord * (P.click / m.C - 1) : 0;
+    var ev = (vGap > 0 && m.V > 0) ? inp.ord * (P.cvr / m.V - 1) : 0;
+    var mh = 1, mc = 1, mv = 1;
+    if (hGap > 0 && m.T > 0) mh = P.hook / m.T;
+    if (cGap > 0 && m.C > 0) mc = P.click / m.C;
+    if (vGap > 0 && m.V > 0) mv = P.cvr / m.V;
+    var allMult = mh * mc * mv;
+    var goodOrders = inp.ord * allMult;
+    var goodCpa = goodOrders > 0 ? inp.sp / goodOrders : null;
+    var goodExtra = goodOrders - inp.ord;
+    function pack(cur, good, floor, pts, extra, multv, cpaAfter){
+      return {cur: cur, good: good, floor: floor, gap: pts, extra: extra, mult: multv, cpaAfter: cpaAfter,
+        extraRev: extra * inp.aov, extraContrib: extra * m.cpo,
+        status: (cur == null) ? 'na' : (cur >= good ? 'good' : (cur >= floor ? 'watch' : 'leak'))};
+    }
+    m.leaks = {
+      hook: pack(m.T, P.hook, P.hookFloor, hGap, eh, mh, eh > 0 ? inp.sp / (inp.ord + eh) : m.cpa),
+      hold: pack(m.H, P.hold, P.holdFloor, hoGap, 0, 1, null),
+      click: pack(m.C, P.click, P.clickFloor, cGap, ec, mc, ec > 0 ? inp.sp / (inp.ord + ec) : m.cpa),
+      cvr: pack(m.V, P.cvr, P.cvrFloor, vGap, ev, mv, ev > 0 ? inp.sp / (inp.ord + ev) : m.cpa)
+    };
+    m.goodOrders = goodOrders;
+    m.goodCpa = goodCpa;
+    m.goodExtra = goodExtra;
+    m.goodExtraRev = goodExtra * inp.aov;
+    m.goodExtraContrib = goodExtra * m.cpo;
+
+    // Wilson 95% ranges on thumbstop (v3 / imp) and click→order (ord / cl)
+    m.ci = null;
+    if (inp.imp > 0 && inp.cl > 0) {
+      var z = 1.96, z2 = z * z;
+      function wilson(k, n){
+        if (n <= 0) return null;
+        var p = clamp(k / n, 0, 1), den = 1 + z2 / n;
+        var center = (p + z2 / (2 * n)) / den;
+        var half = z * Math.sqrt(p * (1 - p) / n + z2 / (4 * n * n)) / den;
+        return {lo: Math.max(0, center - half) * 100, hi: Math.min(1, center + half) * 100};
+      }
+      var wT = wilson(inp.v3, inp.imp), wV = wilson(inp.ord, inp.cl);
+      var cpaLo = (wV && wV.hi > 0) ? inp.sp / (inp.cl * wV.hi / 100) : null;
+      var cpaHi = (wV && wV.lo > 0) ? inp.sp / (inp.cl * wV.lo / 100) : null;
+      m.ci = {tLo: wT.lo, tHi: wT.hi, vLo: wV.lo, vHi: wV.hi, cpaLo: cpaLo, cpaHi: cpaHi};
+    }
+    return m;
+  }
+
+  function gateOf(m){
+    var iOk = m.inp.imp >= GATE_IMP, vOk = m.inp.v3 >= GATE_V3, cOk = m.inp.cl >= GATE_CL, oOk = m.inp.ord >= GATE_ORD;
+    if (!iOk || !vOk) return {status: 'NOISY', cls: 'pill--bad', iOk: iOk, vOk: vOk, cOk: cOk, oOk: oOk};
+    if (!cOk || !oOk) return {status: 'DIRECTIONAL', cls: 'pill--warn', iOk: iOk, vOk: vOk, cOk: cOk, oOk: oOk};
+    return {status: 'READABLE', cls: 'pill--good', iOk: iOk, vOk: vOk, cOk: cOk, oOk: oOk};
+  }
+
+  function primaryLeak(m){
+    var L = m.leaks;
+    var eh = L.hook.gap > 0 ? L.hook.extra : -1;
+    var ec = L.click.gap > 0 ? L.click.extra : -1;
+    var ev = L.cvr.gap > 0 ? L.cvr.extra : -1;
+    if (eh >= ec && eh >= ev && eh > 0) return 'hook';
+    if (L.hold.gap > 0) return 'hold';
+    if (L.click.gap > 0) return 'click';
+    if (L.cvr.gap > 0) return 'cvr';
+    return null;
+  }
+
+  function primaryLabel(m){
+    var k = primaryLeak(m);
+    if (k === 'hook') return 'HOOK';
+    if (k === 'hold') return 'BODY / HOLD';
+    if (k === 'click') return 'BODY / CTA';
+    if (k === 'cvr') return 'OFFER / LP';
+    return 'CPM / MARGIN';
+  }
+
+  function verdictOf(m){
+    var inp = m.inp, L = m.leaks;
+    if (inp.imp <= 0 || inp.sp <= 0 || inp.v3 <= 0 || inp.cl <= 0 || inp.ord <= 0) return {pill: 'NOT ENOUGH INPUT TO JUDGE', cls: 'pill--warn'};
+    if (inp.v3 > inp.imp || inp.tp > inp.v3 || inp.cl > inp.v3 || inp.ord > inp.cl) return {pill: 'CHECK THE INPUTS — A STAGE IS LARGER THAN THE ONE ABOVE IT', cls: 'pill--warn'};
+    if (m.gate.status === 'NOISY') return {pill: 'NOISY — DO NOT CALL IT YET', cls: 'pill--warn'};
+    var anyGap = L.hook.gap > 0 || L.hold.gap > 0 || L.click.gap > 0 || L.cvr.gap > 0;
+    if (m.cpa != null && m.cpa <= inp.thr) {
+      if (!anyGap) return {pill: 'HEALTHY — SCALE IN STEPS', cls: 'pill--good'};
+      return {pill: 'WITHIN THRESHOLD — FIX THE ' + primaryLabel(m) + ' LEAK NEXT', cls: m.gate.status === 'READABLE' ? 'pill--good' : 'pill--warn'};
+    }
+    if (!anyGap) return {pill: 'CPM / MARGIN LEAK — THE FUNNEL IS CLEAN, THE ECONOMICS ARE NOT', cls: 'pill--bad'};
+    var k = primaryLeak(m);
+    if (k === 'hook') return {pill: 'HOOK LEAK — RE-CUT THE FIRST 3 SECONDS', cls: 'pill--bad'};
+    if (k === 'hold') return {pill: 'BODY / HOLD LEAK — TIGHTEN THE 3–15s BODY', cls: 'pill--bad'};
+    if (k === 'click') return {pill: 'BODY / CTA LEAK — THE HOLD IS THERE, THE CLICK ISN\'T', cls: 'pill--bad'};
+    if (k === 'cvr') return {pill: 'OFFER / LP LEAK — THE CLICK IS FINE, THE PAGE ISN\'T', cls: 'pill--bad'};
+    return {pill: 'OVER THRESHOLD — SEE THE GATES BELOW', cls: 'pill--bad'};
+  }
+
+  function verdictHtml(m){
+    var P = m.P, inp = m.inp, L = m.leaks;
+    if (inp.imp <= 0 || inp.sp <= 0 || inp.v3 <= 0 || inp.cl <= 0 || inp.ord <= 0) {
+      return 'Enter impressions, spend, 3-second views, link clicks and orders — without the funnel there is nothing to diagnose. AOV, gross margin and the threshold then turn the rates into money.';
+    }
+    var s = '';
+    if (inp.v3 > inp.imp || inp.tp > inp.v3 || inp.cl > inp.v3 || inp.ord > inp.cl) {
+      s += '<b>Check the columns:</b> ';
+      if (inp.v3 > inp.imp) s += '3-second views (' + grp(inp.v3) + ') is larger than impressions (' + grp(inp.imp) + '). ';
+      if (inp.tp > inp.v3) s += 'ThruPlay / 15-second views (' + grp(inp.tp) + ') is larger than 3-second views (' + grp(inp.v3) + '). ';
+      if (inp.cl > inp.v3) s += 'Link clicks (' + grp(inp.cl) + ') are larger than 3-second views (' + grp(inp.v3) + '). ';
+      if (inp.ord > inp.cl) s += 'Orders (' + grp(inp.ord) + ') are larger than link clicks (' + grp(inp.cl) + '). ';
+      s += 'Paste the same date range and placement for every column — the rates below compare one stage with the one above it. ';
+    }
+    var hookWord = inp.pf === 'tiktok' ? '2-second views' : '3-second views';
+    s += '<b>' + esc(P.name) + '</b> · ' + grp(inp.imp) + ' impressions at ' + usd(m.cpm, 2) + ' CPM → ' + grp(inp.v3) + ' ' + hookWord + ' (<b>' + fmtPct(m.T, 1) + '</b> Thumbstop vs a ' + fmtPct(P.hook, 0) + ' good line, ' + fmtPct(P.hookFloor, 0) + ' floor) → ' + grp(inp.cl) + ' link clicks (Hook→click <b>' + fmtPct(m.C, 2) + '</b> vs ' + fmtPct(P.click, 1) + ') → ' + grp(inp.ord) + ' orders (Click→order <b>' + fmtPct(m.V, 2) + '</b> vs ' + fmtPct(P.cvr, 1) + '). Hold to ThruPlay is <b>' + fmtPct(m.H, 1) + '</b> (good line ' + fmtPct(P.hold, 0) + ', floor ' + fmtPct(P.holdFloor, 0) + '). ';
+    s += 'Spend ' + usd(inp.sp) + ' → <b>CPA ' + usd(m.cpa, 2) + '</b> against your ' + usd(inp.thr, 2) + ' hook CPA threshold (break-even ' + usd(m.be, 2) + ' from ' + usd(inp.aov, 2) + ' × ' + inp.gm + '% = ' + usd(m.cpo, 2) + ' contribution per order). ';
+
+    var k = primaryLeak(m);
+    if (k === 'hook') {
+      s += 'The biggest leak is the <b>first three seconds</b>: lifting Thumbstop to its ' + fmtPct(P.hook, 0) + ' good line on the same impressions adds <b>' + ord1(L.hook.extra) + ' orders</b> and takes CPA to <b>' + usd(L.hook.cpaAfter, 2) + '</b> (' + (L.hook.cpaAfter <= inp.thr ? 'under' : 'still above') + ' your ' + usd(inp.thr, 2) + ' threshold). ';
+    } else if (k === 'hold') {
+      s += 'The hook stops them (' + fmtPct(m.T, 1) + ' vs ' + fmtPct(P.hook, 0) + '), but the <b>body loses them</b>: Hold is ' + fmtPct(m.H, 1) + ' against ' + fmtPct(P.hold, 0) + ' and Hook→click is ' + fmtPct(m.C, 2) + ' against ' + fmtPct(P.click, 1) + '. Re-cut the 3–15-second stretch: bring the payoff before :05 and put the CTA on screen by :08. ';
+      if (L.click.extra > 0) s += 'Lifting Hook→click to ' + fmtPct(P.click, 1) + ' adds <b>' + ord1(L.click.extra) + ' orders</b> and takes CPA to <b>' + usd(L.click.cpaAfter, 2) + '</b>. ';
+      s += 'With every gate at its good line the same impressions return <b>' + ord1(m.goodOrders) + ' orders</b> at a <b>' + usd(m.goodCpa, 2) + '</b> CPA. ';
+    } else if (k === 'click') {
+      s += 'The hook holds (' + fmtPct(m.T, 1) + ' vs ' + fmtPct(P.hook, 0) + ') but the <b>CTA does not earn the click</b>: Hook→click is ' + fmtPct(m.C, 2) + ' against a ' + fmtPct(P.click, 1) + ' good line. Name the next step on screen by :08 and again at the end. ';
+      s += 'Lifting Hook→click to its good line adds <b>' + ord1(L.click.extra) + ' orders</b> and takes CPA to <b>' + usd(L.click.cpaAfter, 2) + '</b>. ';
+    } else if (k === 'cvr') {
+      s += 'The creative earns the click (Thumbstop ' + fmtPct(m.T, 1) + ' vs ' + fmtPct(P.hook, 0) + ', Hook→click ' + fmtPct(m.C, 2) + ' vs ' + fmtPct(P.click, 1) + ') but the <b>click does not become an order</b>: ' + fmtPct(m.V, 2) + ' against a ' + fmtPct(P.cvr, 1) + ' good line' + (m.beCvr != null ? ', and ' + (m.V < m.beCvr ? 'below' : 'above') + ' the ' + fmtPct(m.beCvr, 2) + ' break-even CVR at your ' + usd(inp.thr, 2) + ' threshold' : '') + '. Fix the page and the offer before you cut another hook. ';
+      s += 'Lifting Click→order to its good line adds <b>' + ord1(L.cvr.extra) + ' orders</b> and takes CPA to <b>' + usd(L.cvr.cpaAfter, 2) + '</b>. ';
+    } else {
+      var anyGap = L.hook.gap > 0 || L.hold.gap > 0 || L.click.gap > 0 || L.cvr.gap > 0;
+      if (!anyGap && m.cpa != null && m.cpa > inp.thr) {
+        s += 'Every gate is at or above its good line, so the creative is not the leak: CPA is over the threshold because CPM is ' + usd(m.cpm, 2) + ' or contribution per order is ' + usd(m.cpo, 2) + '. Renegotiate delivery or raise AOV before you blame the ad. ';
+      } else if (!anyGap) {
+        s += 'Every gate is at or above its good line and CPA is under your threshold — scale in steps: +20–30% budget every 2–3 days while CPA stays under the line, and ship one new hook a week. ';
+      }
+    }
+
+    if (m.reqT != null) {
+      s += 'At today\'s hook→click (' + fmtPct(m.C, 2) + '), click→order (' + fmtPct(m.V, 2) + ') and CPM (' + usd(m.cpm, 2) + '), you would need a <b>' + fmtPct(m.reqT, 1) + '</b> Thumbstop Rate to hit ' + usd(inp.thr, 2) + ' — you are at ' + fmtPct(m.T, 1) + '. ';
+    }
+    if (m.ceil != null) {
+      s += 'The most one 3-second view may cost at that threshold is <b>' + usdC(m.ceil) + '</b>; you are paying ' + usdC(m.cpv3) + '.';
+    }
+    if (m.gate && m.gate.status === 'NOISY') s += ' The sample is below the gate — treat the diagnosis as a direction, not a number to scale on.';
+    return s;
+  }
+
+  function gateRows(m, gate){
+    var iW = Math.min(100, m.inp.imp / GATE_IMP * 100);
+    var vW = Math.min(100, m.inp.v3 / GATE_V3 * 100);
+    var cW = Math.min(100, m.inp.cl / GATE_CL * 100);
+    var oW = Math.min(100, m.inp.ord / GATE_ORD * 100);
+    var h = '';
+    h += '<div class="gate-row' + (gate.iOk ? '' : ' is-fail') + '"><span class="gate-name">Impressions</span><span class="gate-bar"><i style="width:' + iW.toFixed(1) + '%"></i></span><span class="gate-val">' + grp(m.inp.imp) + ' / ' + GATE_IMP + ' min</span></div>';
+    h += '<div class="gate-row' + (gate.vOk ? '' : ' is-fail') + '"><span class="gate-name">3-sec views' + (m.inp.pf === 'tiktok' ? ' (2s)' : '') + '</span><span class="gate-bar"><i style="width:' + vW.toFixed(1) + '%"></i></span><span class="gate-val">' + grp(m.inp.v3) + ' / ' + GATE_V3 + ' min</span></div>';
+    h += '<div class="gate-row' + (gate.cOk ? '' : ' is-fail') + '"><span class="gate-name">Link clicks</span><span class="gate-bar"><i style="width:' + cW.toFixed(1) + '%"></i></span><span class="gate-val">' + grp(m.inp.cl) + ' / ' + GATE_CL + ' min</span></div>';
+    h += '<div class="gate-row' + (gate.oOk ? '' : ' is-fail') + '"><span class="gate-name">Orders</span><span class="gate-bar"><i style="width:' + oW.toFixed(1) + '%"></i></span><span class="gate-val">' + grp(m.inp.ord) + ' / ' + GATE_ORD + ' min</span></div>';
+    return h;
+  }
+
+  function gateText(m, gate){
+    if (m.inp.imp <= 0 || m.inp.v3 <= 0) {
+      return 'The gate needs at least ' + GATE_IMP + ' impressions and ' + GATE_V3 + ' three-second views before a hook rate is worth reading, then ' + GATE_CL + ' clicks and ' + GATE_ORD + ' orders. Enter the funnel to see where the sample stands.';
+    }
+    var ci = m.ci ? ' The 95% Wilson range is Thumbstop <b>' + fmtPct(m.ci.tLo) + '–' + fmtPct(m.ci.tHi) + '</b> and Click→order <b>' + fmtPct(m.ci.vLo) + '–' + fmtPct(m.ci.vHi) + '</b> → CPA <b>' + usd(m.ci.cpaLo, 2) + ' to ' + usd(m.ci.cpaHi, 2) + '</b>.' : '';
+    if (gate.status === 'NOISY') {
+      var fails = [];
+      if (!gate.iOk) fails.push('<b>' + grp(m.inp.imp) + ' impressions</b> is below the ' + GATE_IMP + ' gate');
+      if (!gate.vOk) fails.push('<b>' + grp(m.inp.v3) + ' three-second views</b> is below the ' + GATE_V3 + ' gate');
+      return fails.join(' and ') + '.' + ci + ' Too noisy to call: let the ad reach ' + GATE_IMP + ' impressions and ' + GATE_V3 + ' three-second views before you cut or scale it.';
+    }
+    if (gate.status === 'DIRECTIONAL') {
+      var fy = [];
+      if (!gate.cOk) fy.push('<b>' + grp(m.inp.cl) + ' clicks</b> is under ' + GATE_CL);
+      if (!gate.oOk) fy.push('<b>' + grp(m.inp.ord) + ' orders</b> is under ' + GATE_ORD);
+      return 'The impression gate passes (' + grp(m.inp.imp) + ' impressions, ' + grp(m.inp.v3) + ' three-second views) but ' + fy.join(' and ') + '.' + ci + ' Directional only — let it run to ' + GATE_CL + ' clicks and ' + GATE_ORD + ' orders before you call it.';
+    }
+    return 'All four gates pass: ' + grp(m.inp.imp) + ' impressions (≥ ' + GATE_IMP + '), ' + grp(m.inp.v3) + ' three-second views (≥ ' + GATE_V3 + '), ' + grp(m.inp.cl) + ' clicks (≥ ' + GATE_CL + ') and ' + grp(m.inp.ord) + ' orders (≥ ' + GATE_ORD + ').' + ci + ' Readable — re-check after the next cut.';
+  }
+
+  // ---------------- funnel waterfall (log-height step-down) ----------------
+  function wfSvg(m, compact){
+    var inp = m.inp;
+    var impr = 1000;
+    var hooks = inp.imp > 0 ? inp.v3 / inp.imp * 1000 : 0;
+    var clicks = inp.imp > 0 ? inp.cl / inp.imp * 1000 : 0;
+    var orders = inp.imp > 0 ? inp.ord / inp.imp * 1000 : 0;
+    var steps = [
+      {kind: 'start', val: impr, name: compact ? ['Impr.'] : ['Impressions'], sub: ['1,000', '100%']},
+      {kind: 'drop', val: impr - hooks, name: ['No hook'], sub: ['−' + ord1(m.T) + ' pts']},
+      {kind: 'stage', val: hooks, name: ['3-sec hooks'], cname: ['Hooks'], sub: [fmtPct(m.T, 1), 'of imp.']},
+      {kind: 'drop', val: hooks - clicks, name: ['No click'], sub: [compact ? '−' + cdFmt(hooks - clicks) : '−' + ord2(hooks - clicks) + ' /1k']},
+      {kind: 'stage', val: clicks, name: ['Link clicks'], cname: ['Clicks'], sub: [compact ? cdFmt(clicks) : ord2(clicks) + ' /1k', fmtPct(inp.imp > 0 ? inp.cl / inp.imp * 100 : 0, 2)]},
+      {kind: 'drop', val: clicks - orders, name: ['No order'], sub: [compact ? '−' + cdFmt(clicks - orders) : '−' + cdFmt(clicks - orders) + ' /1k']},
+      {kind: 'end', val: orders, name: ['Orders'], sub: [compact ? cdFmt(orders) : cdFmt(orders) + ' /1k', fmtPct(inp.imp > 0 ? inp.ord / inp.imp * 100 : 0, 3)]}
+    ];
+    var W = compact ? 340 : 620;
+    var H = compact ? 228 : 266;
+    var top = compact ? 34 : 42, bottom = compact ? 180 : 206, padX = compact ? 2 : 4;
+    var maxV = impr, logMax = Math.log(1 + maxV);
+    function y(v){ return bottom - (Math.log(1 + Math.max(0, v)) / logMax) * (bottom - top); }
+    var n = steps.length, colW = (W - padX * 2) / n, bw = Math.min(compact ? 26 : 50, colW * 0.62);
+    function cx(i){ return padX + colW * i + colW / 2; }
+    var aria = 'Funnel waterfall per 1,000 impressions: 1,000 impressions, ' + ord1(m.T) + '% stop for 3 seconds (' + ord1(hooks) + ' hooks), ' + ord2(clicks) + ' link clicks and ' + cdFmt(orders) + ' orders. Log scale. Hold rate ' + fmtPct(m.H, 1) + '.';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    if (compact) s += '<text x="0" y="10" font-size="7.5" fill="#8e8981" letter-spacing="0.7">FUNNEL PER 1,000 IMPRESSIONS · LOG HEIGHT</text>';
+    else s += '<text x="0" y="14" font-size="10" fill="#8e8981" letter-spacing="1.2">FUNNEL PER 1,000 IMPRESSIONS · LOG HEIGHT · RED = DROPPED AT THE GATE</text>';
+    s += '<line x1="' + padX + '" y1="' + bottom + '" x2="' + (W - padX) + '" y2="' + bottom + '" stroke="#dcd9d3" stroke-width="1"></line>';
+    var valueF = compact ? 8.6 : 11.5;
+    var labelF = compact ? 8 : 10.5;
+    steps.forEach(function(st, i){
+      var x = cx(i);
+      var col, y1, y2, valTxt, txtFill;
+      if (st.kind === 'start') {
+        col = '#3a3a40'; y1 = y(st.val); y2 = y(0);
+        valTxt = '1,000'; txtFill = '#16161a';
+        s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, y2 - y1).toFixed(1) + '" fill="' + col + '"></rect>';
+        s += '<text x="' + x.toFixed(1) + '" y="' + (y1 - (compact ? 4 : 5)).toFixed(1) + '" text-anchor="middle" font-size="' + valueF + '" font-weight="600" fill="' + txtFill + '">' + esc(valTxt) + '</text>';
+      } else if (st.kind === 'drop') {
+        var prevVal = steps[i - 1].val;
+        var nextVal = steps[i + 1].val;
+        col = '#a8432a'; y1 = y(prevVal); y2 = y(nextVal);
+        s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, y2 - y1).toFixed(1) + '" fill="' + col + '" opacity="0.82"></rect>';
+        s += '<line x1="' + (x - bw / 2).toFixed(1) + '" y1="' + y(prevVal).toFixed(1) + '" x2="' + (x + bw / 2).toFixed(1) + '" y2="' + y(prevVal).toFixed(1) + '" stroke="#c9c5bd" stroke-width="1" stroke-dasharray="3 3"></line>';
+        var d = st.val;
+        valTxt = '−' + (d >= 100 ? grp(d) : cdFmt(d));
+        s += '<text x="' + x.toFixed(1) + '" y="' + (y(prevVal) - (compact ? 4 : 5)).toFixed(1) + '" text-anchor="middle" font-size="' + valueF + '" font-weight="600" fill="#8f3823">' + esc(valTxt) + '</text>';
+      } else if (st.kind === 'stage') {
+        col = '#3a3a40'; y1 = y(st.val); y2 = y(0);
+        s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, y2 - y1).toFixed(1) + '" fill="' + col + '"></rect>';
+        valTxt = st.val >= 100 ? grp(st.val) : cdFmt(st.val);
+        s += '<text x="' + x.toFixed(1) + '" y="' + (y1 - (compact ? 4 : 5)).toFixed(1) + '" text-anchor="middle" font-size="' + valueF + '" font-weight="600" fill="#16161a">' + esc(valTxt) + '</text>';
+      } else {
+        col = '#204d33'; y1 = y(st.val); y2 = y(0);
+        s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, y2 - y1).toFixed(1) + '" fill="' + col + '"></rect>';
+        valTxt = cdFmt(st.val);
+        s += '<text x="' + x.toFixed(1) + '" y="' + (y1 - (compact ? 4 : 5)).toFixed(1) + '" text-anchor="middle" font-size="' + valueF + '" font-weight="600" fill="#204d33">' + esc(valTxt) + '</text>';
+      }
+      var nm = compact ? (st.cname || st.name) : st.name;
+      s += '<text x="' + x.toFixed(1) + '" y="' + (bottom + (compact ? 12 : 15)) + '" text-anchor="middle" font-size="' + (compact ? 8 : 10.5) + '" fill="' + ((st.kind === 'start' || st.kind === 'end') ? '#3a3a40' : '#6e6a63') + '"' + ((st.kind === 'start' || st.kind === 'end') ? ' font-weight="600"' : '') + '>' + esc(nm[0]) + '</text>';
+      s += '<text x="' + x.toFixed(1) + '" y="' + (bottom + (compact ? 23 : 29)) + '" text-anchor="middle" font-size="' + (compact ? 7.2 : 9.2) + '" fill="#8e8981">' + esc(st.sub[0]) + '</text>';
+      if (st.kind !== 'drop') s += '<text x="' + x.toFixed(1) + '" y="' + (bottom + (compact ? 33 : 42)) + '" text-anchor="middle" font-size="' + (compact ? 7.2 : 9.2) + '" fill="#8e8981">' + esc(st.sub[1]) + '</text>';
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  // ---------------- CPA bridge waterfall ----------------
+  function cpaSteps(m){
+    var inp = m.inp, L = m.leaks;
+    var steps = [];
+    if (m.cpa == null) return steps;
+    steps.push({kind: 'start', val: m.cpa, name: ['CPA today'], sub: []});
+    var cur = m.cpa;
+    if (L.hook.gap > 0 && m.T > 0) { var nh = cur / (L.hook.mult || 1); steps.push({kind: 'drop', val: cur - nh, from: cur, to: nh, name: ['Hook to ' + Math.round(m.P.hook) + '%'], sub: ['Thumbstop']}); cur = nh; }
+    if (L.click.gap > 0 && m.C > 0) { var nc = cur / (L.click.mult || 1); steps.push({kind: 'drop', val: cur - nc, from: cur, to: nc, name: ['Hook→click ' + (m.P.click % 1 ? m.P.click.toFixed(1) : m.P.click) + '%'], sub: ['CTA']}); cur = nc; }
+    if (L.cvr.gap > 0 && m.V > 0) { var nv = cur / (L.cvr.mult || 1); steps.push({kind: 'drop', val: cur - nv, from: cur, to: nv, name: ['Click→order ' + m.P.cvr + '%'], sub: ['Offer/LP']}); cur = nv; }
+    steps.push({kind: 'end', val: cur, name: ['CPA at good lines'], sub: []});
+    return steps;
+  }
+
+  function cpaSvg(m, compact){
+    var steps = cpaSteps(m);
+    if (!steps.length) {
+      return '<svg viewBox="0 0 ' + (compact ? 340 : 620) + ' ' + (compact ? 90 : 110) + '" role="img" aria-label="Enter spend, impressions and orders to see the CPA bridge."><text x="8" y="30" font-size="11" fill="#8e8981">Enter spend and orders to see the CPA bridge.</text></svg>';
+    }
+    var W = compact ? 340 : 620;
+    var H = compact ? 220 : 252;
+    var top = compact ? 40 : 50, bottom = compact ? 168 : 192, padX = compact ? 4 : 8;
+    var thr = m.inp.thr || 0;
+    var yMax = Math.max(m.cpa || 0, thr, 1) * 1.10;
+    function y(v){ return bottom - clamp(v, 0, yMax) / yMax * (bottom - top); }
+    var n = steps.length, colW = (W - padX * 2) / n, bw = Math.min(compact ? 30 : 56, colW * 0.58);
+    function cx(i){ return padX + colW * i + colW / 2; }
+    var aria = 'CPA bridge: ' + steps.map(function(st){ return (st.kind === 'drop' ? 'minus ' : '') + st.name.join(' ') + ' ' + usd(st.val, 2); }).join('; ') + '.' + (thr ? ' Threshold ' + usd(thr, 2) + '.' : '');
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    if (compact) s += '<text x="0" y="10" font-size="7.5" fill="#8e8981" letter-spacing="0.7">CPA BRIDGE · DASHED LINE = THRESHOLD ' + esc(usd(thr)) + '</text>';
+    else s += '<text x="0" y="14" font-size="10" fill="#8e8981" letter-spacing="1.2">CPA BRIDGE · TODAY\'S CPA → GOOD LINES · DASHED LINE = THRESHOLD ' + esc(usd(thr)) + '</text>';
+    s += '<line x1="' + padX + '" y1="' + bottom + '" x2="' + (W - padX) + '" y2="' + bottom + '" stroke="#dcd9d3" stroke-width="1"></line>';
+    if (thr > 0) {
+      var yt = y(thr);
+      s += '<line x1="' + padX + '" y1="' + yt.toFixed(1) + '" x2="' + (W - padX) + '" y2="' + yt.toFixed(1) + '" stroke="#16161a" stroke-width="1" stroke-dasharray="5 3"></line>';
+    }
+    var valueF = compact ? 8.6 : 11.5;
+    var prevRight = null;
+    steps.forEach(function(st, i){
+      var x = cx(i), yv = y(st.val), col, valTxt, txtFill, yTop, yBot;
+      if (st.kind === 'start') {
+        col = '#3a3a40'; yTop = yv; yBot = y(0);
+        s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, yBot - yTop).toFixed(1) + '" fill="' + col + '"></rect>';
+        valTxt = usd(st.val, 2); txtFill = '#16161a';
+        s += '<text x="' + x.toFixed(1) + '" y="' + (yTop - (compact ? 4 : 5)).toFixed(1) + '" text-anchor="middle" font-size="' + valueF + '" font-weight="600" fill="' + txtFill + '">' + esc(valTxt) + '</text>';
+        prevRight = x + bw / 2;
+      } else if (st.kind === 'drop') {
+        col = '#a8432a';
+        yTop = y(st.from); yBot = y(st.to);
+        if (prevRight != null) s += '<line x1="' + prevRight.toFixed(1) + '" y1="' + y(st.from).toFixed(1) + '" x2="' + (x - bw / 2).toFixed(1) + '" y2="' + y(st.from).toFixed(1) + '" stroke="#c9c5bd" stroke-width="1" stroke-dasharray="3 3"></line>';
+        s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, yBot - yTop).toFixed(1) + '" fill="' + col + '" opacity="0.82"></rect>';
+        valTxt = '−' + usd(st.val, 2);
+        s += '<text x="' + x.toFixed(1) + '" y="' + (yTop - (compact ? 4 : 5)).toFixed(1) + '" text-anchor="middle" font-size="' + valueF + '" font-weight="600" fill="#8f3823">' + esc(valTxt) + '</text>';
+        prevRight = x + bw / 2;
+      } else {
+        var under = st.val <= thr;
+        col = under ? '#204d33' : '#a8432a';
+        yTop = yv; yBot = y(0);
+        if (prevRight != null) s += '<line x1="' + prevRight.toFixed(1) + '" y1="' + y(st.val).toFixed(1) + '" x2="' + (x - bw / 2).toFixed(1) + '" y2="' + y(st.val).toFixed(1) + '" stroke="#c9c5bd" stroke-width="1" stroke-dasharray="3 3"></line>';
+        s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, yBot - yTop).toFixed(1) + '" fill="' + col + '"></rect>';
+        valTxt = usd(st.val, 2);
+        s += '<text x="' + x.toFixed(1) + '" y="' + (yTop - (compact ? 4 : 5)).toFixed(1) + '" text-anchor="middle" font-size="' + valueF + '" font-weight="600" fill="' + (under ? '#204d33' : '#8f3823') + '">' + esc(valTxt) + '</text>';
+      }
+      // bottom labels (short)
+      var n1 = st.name[0], n2 = st.name[1] || st.sub[0] || '';
+      s += '<text x="' + x.toFixed(1) + '" y="' + (bottom + (compact ? 12 : 15)) + '" text-anchor="middle" font-size="' + (compact ? 7.7 : 10) + '" fill="' + ((st.kind === 'start' || st.kind === 'end') ? '#3a3a40' : '#6e6a63') + '"' + ((st.kind === 'start' || st.kind === 'end') ? ' font-weight="600"' : '') + '>' + esc(n1) + '</text>';
+      if (n2) s += '<text x="' + x.toFixed(1) + '" y="' + (bottom + (compact ? 22 : 28)) + '" text-anchor="middle" font-size="' + (compact ? 7.4 : 9.4) + '" fill="#8e8981">' + esc(n2) + '</text>';
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function benchRows(m){
+    var P = m.P, L = m.leaks;
+    var rows = [
+      {name: 'Thumbstop', cur: m.T, good: P.hook, floor: P.hookFloor, le: L.hook},
+      {name: 'Hold', cur: m.H, good: P.hold, floor: P.holdFloor, le: L.hold},
+      {name: 'Hook → click', cur: m.C, good: P.click, floor: P.clickFloor, le: L.click},
+      {name: 'Click → order', cur: m.V, good: P.cvr, floor: P.cvrFloor, le: L.cvr}
+    ];
+    var h = '';
+    rows.forEach(function(r){
+      var cls = r.le.status === 'good' ? 'pos' : (r.le.status === 'watch' ? 'warn' : (r.le.status === 'leak' ? 'neg' : ''));
+      var st = r.le.status === 'good' ? 'GOOD — clears ' + fmtPct(r.good, 1).replace('.0%', '%') : (r.le.status === 'watch' ? 'WATCH — short ' + ord1(r.le.gap) + ' pts' : 'LEAK — under ' + fmtPct(r.floor, 1).replace('.0%', '%') + ' floor');
+      h += '<tr><td class="wrap">' + r.name + '</td><td>' + fmtPct(r.cur, 2) + '</td><td>' + fmtPct(r.good, 1).replace('.0%', '%') + ' <span style="color:var(--faint)">/ ' + fmtPct(r.floor, 1).replace('.0%', '%') + '</span></td><td class="wrap lft ' + cls + '">' + st + '</td></tr>';
+    });
+    return h;
+  }
+
+  function benchNote(m){
+    var P = m.P;
+    return 'Good line = the ' + P.name + ' planning line; the second number is the floor. All three profiles, good line (Thumbstop / Hold / Hook→click / Click→order): Meta Feed 25% / 20% / 6.0% / 2.5% · Meta Reels 30% / 22% / 5.0% / 2.0% · TikTok 30% / 20% / 2.5% / 1.6% (TikTok on 2-second and 6-second views). Benchmarks are planning references built from published 2026 agency data, not platform statistics — your own 30–90 day median is the better line.';
+  }
+
+  function priorityRows(m){
+    var P = m.P, L = m.leaks, inp = m.inp, rows = [];
+    if (inp.imp <= 0 || inp.sp <= 0 || inp.v3 <= 0 || inp.cl <= 0 || inp.ord <= 0) return rows;
+    function up(l){ return l && l.extra > 1e-9 ? '+' + ord1(l.extra) + ' orders · ' + signedUsd(l.extraContrib) + ' contrib.' : ''; }
+    if (m.gate.status === 'NOISY') {
+      rows.push({t: 'Let the ad reach the gate first', a: '<b>Below 1,000 impressions or 250 three-second views nothing is readable.</b> Do not cut or scale on this sample: run it to ' + GATE_IMP + ' impressions and ' + GATE_V3 + ' three-second views first.', u: '', w: 'Sample gate', g: GATE_IMP + ' imp · ' + GATE_V3 + ' 3-sec views'});
+    }
+    var anyGap = L.hook.gap > 0 || L.hold.gap > 0 || L.click.gap > 0 || L.cvr.gap > 0;
+    var healthy = m.cpa != null && m.cpa <= inp.thr && !anyGap;
+    if (healthy) {
+      rows.push({t: 'Scale the winner in steps', a: 'Raise budget 20–30% every 2–3 days while CPA stays at or under ' + usd(inp.thr, 2) + '. Duplicate — don’t edit — the ad that is working.', u: '', w: 'CPA', g: '≤ ' + usd(inp.thr, 2)});
+      rows.push({t: 'Ship one new hook a week', a: 'One new first-three-seconds cut or angle on the same body. Keep the winner untouched as the control.', u: '', w: 'Thumbstop', g: '≥ ' + fmtPct(P.hook, 0).replace('.0%', '%') + ' on ≥ 1,000 imp'});
+      rows.push({t: 'Watch hold and frequency', a: 'Rotate when Hold drops under ' + fmtPct(P.holdFloor, 0).replace('.0%', '%') + ' or frequency climbs past 4× in 7 days. Read the fatigue calculator for the rotate-by day.', u: '', w: 'Hold · frequency', g: '≥ ' + fmtPct(P.hold, 0).replace('.0%', '%') + ' · freq ≤ 4'});
+      return rows;
+    }
+    if (L.hook.gap > 0) {
+      rows.push({t: 'Re-cut the first 3 seconds', a: '<b>New first frame: open on the result or the problem in one visual</b> — no logo, no slow build. Keep the body and the offer as they are.', u: up(L.hook), w: 'Thumbstop', g: '≥ ' + fmtPct(P.hook, 0).replace('.0%', '%') + ' · from ' + fmtPct(m.T, 1) + ' · 1,000 imp'});
+    }
+    if (L.hold.gap > 0) {
+      rows.push({t: 'Cut the middle to keep the hold', a: '<b>Trim to 10–15 s; move the proof or demo to before :05</b>; add a pattern interrupt (cut, zoom, text) every 3–4 s.', u: '', w: 'Hold (ThruPlay ÷ 3s)', g: '≥ ' + fmtPct(P.hold, 0).replace('.0%', '%') + ' · from ' + fmtPct(m.H, 1) + ' · 1,000 imp'});
+    }
+    if (L.click.gap > 0) {
+      rows.push({t: 'Put the click on screen by :08', a: '<b>Say the next step out loud and write it on screen by :08 and again at the end.</b> One CTA, one offer.', u: up(L.click), w: 'Hook→click', g: '≥ ' + fmtPct(P.click, 1) + ' · from ' + fmtPct(m.C, 2) + ' · 1,000 imp'});
+    }
+    if (L.cvr.gap > 0) {
+      rows.push({t: 'Make the landing page repeat the hook', a: '<b>H1 = the promise of the first three seconds;</b> price, shipping and returns before checkout; 390px LCP ≤ 2.5 s.', u: up(L.cvr), w: 'Click→order', g: '≥ ' + fmtPct(P.cvr, 1) + ' · from ' + fmtPct(m.V, 2) + ' · 100 clicks'});
+    }
+    if (!anyGap) {
+      rows.push({t: 'Fix the economics, not the creative', a: 'Every gate is at its good line: CPA is over the threshold because CPM is ' + usd(m.cpm, 2) + ' or contribution per order is ' + usd(m.cpo, 2) + '. Renegotiate delivery or raise AOV (bundle, shipping threshold).', u: '', w: 'CPM · AOV', g: 'CPA ≤ ' + usd(inp.thr, 2)});
+    }
+    if (L.hook.gap > 0 && rows.length < 4) {
+      rows.push({t: 'Change the hook angle (same product)', a: 'Run one new premise against the leak: problem first, myth, before/after, or POV. One variable per hook — the old hook stays as the control.', u: '', w: 'Thumbstop', g: '≥ ' + fmtPct(P.hook, 0).replace('.0%', '%') + ' · beat the old hook'});
+    }
+    if (L.hook.gap > 0 && rows.length < 5) {
+      rows.push({t: 'Rewrite the hook text (3–5 words)', a: 'One promise on screen in the first second. If the first frame already stops them, the text does not need to carry it alone.', u: '', w: 'Thumbstop', g: '≥ ' + fmtPct(P.hook, 0).replace('.0%', '%') + ' · 1,000 imp'});
+    }
+    return rows.slice(0, 4);
+  }
+
+  function prioHtml(rows){
+    var h = '';
+    rows.forEach(function(r, i){
+      h += '<tr><td>' + (i + 1) + '</td><td class="wrap"><b>' + esc(r.t) + '</b><span class="prio-sub">' + r.a + '</span></td>'
+        + '<td class="c-upside ' + (r.u ? 'pos' : '') + '">' + (r.u ? esc(r.u) : '—') + '</td>'
+        + '<td class="wrap lft"><b>' + esc(r.w) + '</b><span class="prio-sub">' + esc(r.g) + '</span></td></tr>';
+    });
+    return h || '<tr><td colspan="4">—</td></tr>';
+  }
+
+  function shareParams(m){
+    var i = m.inp, parts = [];
+    parts.push('pf=' + encodeURIComponent(i.pf));
+    parts.push('imp=' + i.imp); parts.push('sp=' + i.sp); parts.push('v3=' + i.v3); parts.push('tp=' + i.tp);
+    parts.push('cl=' + i.cl); parts.push('ord=' + i.ord); parts.push('aov=' + i.aov); parts.push('gm=' + i.gm); parts.push('thr=' + i.thr);
+    return parts.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(m){
+    var i = m.inp, r2 = function(x){ return x == null ? null : Math.round(x * 100) / 100; };
+    function leak(k, name){ var l = m.leaks[k]; return {gate: name, currentPct: r2(l.cur), goodPct: l.good, floorPct: l.floor, gapPts: r2(l.gap), extraOrders: r2(l.extra), extraRevenueUsd: r2(l.extraRev), extraContributionUsd: r2(l.extraContrib)}; }
+    return {
+      tool: 'creative-hook-thumbstop-analyzer', version: '2026-12-21',
+      generated: (new Date()).toISOString().slice(0, 10),
+      data: {platform: i.pf, platformName: m.P.name, impressions: i.imp, spendUsd: i.sp, threeSecondViews: i.v3, thruplaysOr15s: i.tp,
+        linkClicks: i.cl, orders: i.ord, aovUsd: i.aov, grossMarginPct: i.gm, hookCpaThresholdUsd: i.thr},
+      outputs: {thumbstopRatePct: r2(m.T), holdRatePct: r2(m.H), hookToClickPct: r2(m.C), clickToOrderPct: r2(m.V), cpmUsd: r2(m.cpm), cpaUsd: r2(m.cpa),
+        costPer3sViewUsd: m.cpv3 == null ? null : Math.round(m.cpv3 * 10000) / 10000, hookCostCeilingUsd: m.ceil == null ? null : Math.round(m.ceil * 10000) / 10000,
+        requiredThumbstopPct: r2(m.reqT), breakEvenCpaUsd: r2(m.be), contributionPerOrderUsd: r2(m.cpo), breakEvenCvrAtThresholdPct: r2(m.beCvr),
+        ordersAtGoodLines: r2(m.goodOrders), extraOrdersAtGoodLines: r2(m.goodExtra), extraRevenueAtGoodLinesUsd: r2(m.goodExtraRev), extraContributionAtGoodLinesUsd: r2(m.goodExtraContrib), cpaAtGoodLinesUsd: r2(m.goodCpa),
+        profitAfterSpendUsd: r2(m.profit)},
+      leaks: [leak('hook', 'Thumbstop'), leak('hold', 'Hold'), leak('click', 'Hook→click'), leak('cvr', 'Click→order')],
+      verdict: m.verdict ? m.verdict.pill : null,
+      primaryLeak: primaryLabel(m),
+      gate: {status: m.gate ? m.gate.status : null, minImpressions: GATE_IMP, minThreeSecondViews: GATE_V3, minClicks: GATE_CL, minOrders: GATE_ORD,
+        thumbstopCi95LowPct: m.ci ? r2(m.ci.tLo) : null, thumbstopCi95HighPct: m.ci ? r2(m.ci.tHi) : null,
+        clickToOrderCi95LowPct: m.ci ? r2(m.ci.vLo) : null, clickToOrderCi95HighPct: m.ci ? r2(m.ci.vHi) : null,
+        cpaCi95LowUsd: m.ci ? r2(m.ci.cpaLo) : null, cpaCi95HighUsd: m.ci ? r2(m.ci.cpaHi) : null},
+      shareUrl: shareUrl()
+    };
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var m = LAST, i = m.inp, L = [];
+    L.push('**Creative Hook & Thumbstop Rate — ' + m.P.name + '**');
+    L.push('');
+    L.push(grp(i.imp) + ' impressions · ' + usd(i.sp) + ' spend · ' + grp(i.v3) + ' three-second views · ' + grp(i.tp) + ' holds · ' + grp(i.cl) + ' clicks · ' + grp(i.ord) + ' orders');
+    L.push('Thumbstop ' + fmtPct(m.T, 2) + ' (good ' + fmtPct(m.P.hook, 0).replace('.0%', '%') + ', floor ' + fmtPct(m.P.hookFloor, 0).replace('.0%', '%') + ') · Hold ' + fmtPct(m.H, 2) + ' (good ' + fmtPct(m.P.hold, 0).replace('.0%', '%') + ') · Hook→click ' + fmtPct(m.C, 2) + ' (good ' + fmtPct(m.P.click, 1) + ') · Click→order ' + fmtPct(m.V, 2) + ' (good ' + fmtPct(m.P.cvr, 1) + ')');
+    L.push('CPA ' + usd(m.cpa, 2) + ' vs threshold ' + usd(i.thr, 2) + ' · break-even CPA ' + usd(m.be, 2) + ' · CPM ' + usd(m.cpm, 2));
+    L.push('**Verdict: ' + (m.verdict ? m.verdict.pill : '—') + '**');
+    L.push('Required Thumbstop ' + fmtPct(m.reqT, 1) + ' · hook cost ceiling ' + usdC(m.ceil) + ' vs paid ' + usdC(m.cpv3) + ' per 3-second view');
+    L.push('Orders at good lines ' + ord1(m.goodOrders) + ' (' + (m.goodExtra > 0 ? '+' : '') + ord1(m.goodExtra) + ' orders · ' + signedUsd(m.goodExtraContrib) + ' contribution) → CPA ' + usd(m.goodCpa, 2));
+    L.push('Sample gate: ' + (m.gate ? m.gate.status : '—') + ' (impressions ' + grp(i.imp) + '/' + GATE_IMP + ' · 3-sec views ' + grp(i.v3) + '/' + GATE_V3 + ' · clicks ' + grp(i.cl) + '/' + GATE_CL + ' · orders ' + grp(i.ord) + '/' + GATE_ORD + ')');
+    if (m.ci) L.push('95% ranges: Thumbstop ' + fmtPct(m.ci.tLo) + '–' + fmtPct(m.ci.tHi) + ' · Click→order ' + fmtPct(m.ci.vLo) + '–' + fmtPct(m.ci.vHi) + ' → CPA ' + usd(m.ci.cpaLo, 2) + '–' + usd(m.ci.cpaHi, 2));
+    L.push('');
+    L.push('**This week\'s test priority**');
+    priorityRows(m).forEach(function(r, k){ L.push((k + 1) + '. **' + r.t + '** — ' + r.a.replace(/<[^>]+>/g, '') + ' (' + r.w + ': ' + r.g + ')' + (r.u ? ' · ' + r.u : '')); });
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Creative Hook & Thumbstop Rate Analyzer — https://hmadae.github.io/tools/creative-hook-thumbstop-analyzer.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else { fallbackCopy(t, okMsg); }
+  }
+
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) btns[i].className = (name && btns[i].getAttribute('data-preset') === name) ? 'preset is-on' : 'preset';
+  }
+
+  function syncProfileFields(){
+    var key = $('pf').value, P = PROFILES[key] || PROFILES.reels;
+    $('pf-note').textContent = P.note;
+    $('defs-note').textContent = 'Thumbstop Rate = ' + P.v3 + ' ÷ impressions · Hold Rate = ' + P.tp + ' ÷ ' + (key === 'tiktok' ? '2-second views' : '3-second views') + ' · Hook→click = link clicks ÷ ' + (key === 'tiktok' ? '2-second views' : '3-second views') + '.';
+    $('v3-label').innerHTML = (key === 'tiktok' ? '2-second video views' : '3-second video views') + ' <span>the hooks</span>';
+    $('tp-label').innerHTML = (key === 'tiktok' ? '6-second video views' : 'ThruPlay / 15-second views') + ' <span>the holds</span>';
+  }
+
+  function applyConfig(c){
+    $('pf').value = PROFILES[c.pf] ? c.pf : 'reels';
+    FIELD_IDS.forEach(function(id){ if (c[id] != null) $(id).value = c[id]; });
+    syncProfileFields();
+  }
+
+  function render(){
+    syncProfileFields();
+    var inp = readInputs();
+    var m = compute(inp);
+    m.gate = gateOf(m);
+    m.verdict = verdictOf(m);
+    var v = m.verdict, gate = m.gate, L = m.leaks, P = m.P;
+    LAST = m;
+
+    // stats
+    $('st-hook').textContent = fmtPct(m.T, 1);
+    $('st-hook-s').textContent = 'good ' + fmtPct(P.hook, 0).replace('.0%', '%') + ' · floor ' + fmtPct(P.hookFloor, 0).replace('.0%', '%') + (L.hook.gap > 0 ? ' · short ' + ord1(L.hook.gap) + ' pts' : ' · clears');
+    $('stat-hook').className = 'stat' + (L.hook.gap > 0 ? (L.hook.status === 'leak' ? ' is-neg' : '') : ' is-pos');
+
+    $('st-hold').textContent = fmtPct(m.H, 1);
+    $('st-hold-s').textContent = 'good ' + fmtPct(P.hold, 0).replace('.0%', '%') + ' · floor ' + fmtPct(P.holdFloor, 0).replace('.0%', '%') + (L.hold.gap > 0 ? ' · short ' + ord1(L.hold.gap) + ' pts' : ' · clears');
+    $('stat-hold').className = 'stat' + (L.hold.gap > 0 ? (L.hold.status === 'leak' ? ' is-neg' : '') : ' is-pos');
+
+    $('st-hc').textContent = fmtPct(m.C, 2);
+    $('st-hc-s').textContent = 'good ' + fmtPct(P.click, 1) + ' · floor ' + fmtPct(P.clickFloor, 1) + (L.click.gap > 0 ? ' · short ' + ord1(L.click.gap) + ' pts' : ' · clears');
+    $('stat-hc').className = 'stat' + (L.click.gap > 0 ? (L.click.status === 'leak' ? ' is-neg' : '') : ' is-pos');
+
+    $('st-cvr').textContent = fmtPct(m.V, 2);
+    $('st-cvr-s').textContent = 'good ' + fmtPct(P.cvr, 1) + ' · break-even at threshold ' + fmtPct(m.beCvr, 2);
+    $('stat-cvr').className = 'stat' + (L.cvr.gap > 0 ? ' is-neg' : ' is-pos');
+
+    $('st-cpa').textContent = m.cpa != null ? usd(m.cpa, 2) : '—';
+    $('st-cpa-s').textContent = m.cpa != null ? 'threshold ' + usd(inp.thr, 2) + ' · ' + (m.cpa <= inp.thr ? 'under by ' + usd(inp.thr - m.cpa, 2) : 'over by ' + usd(m.cpa - inp.thr, 2)) + ' · CPM ' + usd(m.cpm, 2) : 'no orders yet';
+    $('stat-cpa').className = 'stat' + (m.cpa != null && m.cpa > inp.thr ? ' is-neg' : ' is-pos');
+
+    $('st-be').textContent = usd(m.be, 2);
+    $('st-be-s').textContent = usd(inp.aov, 2) + ' × ' + inp.gm + '% = ' + usd(m.cpo, 2) + ' contribution per order · profit after spend ' + signedUsd(m.profit);
+
+    $('st-ceil').textContent = m.ceil != null ? usdC(m.ceil) : '—';
+    $('st-ceil-s').textContent = m.cpv3 != null ? 'paid ' + usdC(m.cpv3) + ' per 3-sec view · ' + (m.ceil > 0 ? (m.cpv3 / m.ceil).toFixed(1) + '× the ceiling' : '—') : '—';
+
+    $('st-goodord').textContent = ord1(m.goodOrders);
+    $('st-goodord-s').textContent = m.goodExtra > 0 ? '+' + ord1(m.goodExtra) + ' orders · ' + signedUsd(m.goodExtraContrib) + ' contribution → CPA ' + usd(m.goodCpa, 2) : 'every gate already at its good line';
+
+    $('verdict-pill').textContent = v.pill;
+    $('verdict-pill').className = 'pill ' + v.cls;
+    $('verdict-text').innerHTML = verdictHtml(m);
+
+    $('gate-pill').textContent = 'SAMPLE GATE · ' + gate.status;
+    $('gate-pill').className = 'pill ' + gate.cls;
+    $('gate-rows').innerHTML = gateRows(m, gate);
+    $('gate-text').innerHTML = gateText(m, gate);
+
+    // charts: compact when host is narrow (< 400px)
+    var wfHost = $('wf-chart'), cpaHost = $('cpa-chart');
+    var compact = (wfHost && wfHost.clientWidth && wfHost.clientWidth < 400) || (cpaHost && cpaHost.clientWidth && cpaHost.clientWidth < 400);
+    var wfHtml = wfSvg(m, compact);
+    var cpaHtml = cpaSvg(m, compact);
+    wfHost.innerHTML = wfHtml;
+    cpaHost.innerHTML = cpaHtml;
+
+    var hooksPer1k = inp.imp > 0 ? inp.v3 / inp.imp * 1000 : 0, clicksPer1k = inp.imp > 0 ? inp.cl / inp.imp * 1000 : 0, ordersPer1k = inp.imp > 0 ? inp.ord / inp.imp * 1000 : 0;
+    $('wf-note').textContent = 'Per 1,000 impressions: 1,000 → ' + ord1(hooksPer1k) + ' hooks (' + fmtPct(m.T, 1) + ') → ' + ord2(clicksPer1k) + ' link clicks (' + fmtPct(inp.imp > 0 ? inp.cl / inp.imp * 100 : 0, 2) + ' of impressions) → ' + cdFmt(ordersPer1k) + ' orders (' + fmtPct(inp.imp > 0 ? inp.ord / inp.imp * 100 : 0, 3) + '). Bar heights are log-scaled so the click and order steps stay visible; labels are the exact counts. Hold to ThruPlay is ' + fmtPct(m.H, 1) + ' of hooks (body check: ' + (L.hold.gap > 0 ? 'short ' + ord1(L.hold.gap) + ' pts' : 'at or above its good line') + ').';
+
+    if (m.cpa == null) {
+      $('cpa-note').textContent = 'Enter spend and orders to see the CPA bridge.';
+    } else {
+      var parts = ['Today ' + usd(m.cpa, 2)];
+      if (L.hook.gap > 0) parts.push('Thumbstop to ' + fmtPct(P.hook, 0).replace('.0%', '%') + ' → ' + usd(L.hook.cpaAfter, 2));
+      if (L.click.gap > 0) parts.push('Hook→click to ' + fmtPct(P.click, 1) + ' → ' + usd(L.click.cpaAfter, 2));
+      if (L.cvr.gap > 0) parts.push('Click→order to ' + fmtPct(P.cvr, 1) + ' → ' + usd(L.cvr.cpaAfter, 2));
+      parts.push('every gate at its good line → ' + usd(m.goodCpa, 2));
+      $('cpa-note').textContent = parts.join(' · ') + '. Threshold ' + usd(inp.thr, 2) + (m.goodCpa != null ? (m.goodCpa <= inp.thr ? ' — green end bar: creative work can reach it.' : ' — even at the good lines the CPA stays above the threshold: CPM or margin has to move too.') : '') + ' Hold rate (' + fmtPct(m.H, 1) + ' vs ' + fmtPct(P.hold, 0).replace('.0%', '%') + ') is a body check and does not enter this bridge.';
+    }
+
+    $('bench-body').innerHTML = benchRows(m);
+    $('bench-note').textContent = benchNote(m);
+
+    var pr = priorityRows(m);
+    $('prio-body').innerHTML = prioHtml(pr);
+    $('prio-note').textContent = 'One variable per hook, one new hook a week. Upside = extra orders on the same impressions and spend if that gate alone reaches its good line; contribution uses your ' + usd(m.cpo, 2) + ' per order. Read the hook at 1,000 impressions, CTR at 2,000 and CVR after 100 clicks.';
+
+    renderPrint(m, v, pr, wfHtml, cpaHtml);
+  }
+
+  function renderPrint(m, v, pr, wfHtml, cpaHtml){
+    var i = m.inp, P = m.P;
+    var inRows = [
+      ['Platform', P.name], ['Impressions', grp(i.imp)], ['Spend', usd(i.sp, 2)], ['3-second views' + (i.pf === 'tiktok' ? ' (2s)' : ''), grp(i.v3)],
+      ['ThruPlay / 15s views' + (i.pf === 'tiktok' ? ' (6s)' : ''), grp(i.tp)], ['Link clicks', grp(i.cl)], ['Orders', grp(i.ord)],
+      ['AOV', usd(i.aov, 2)], ['Gross margin', i.gm + '%'], ['Hook CPA threshold', usd(i.thr, 2)]
+    ];
+    var outRows = [
+      ['Thumbstop Rate', fmtPct(m.T, 2) + ' (good ' + fmtPct(P.hook, 0).replace('.0%', '%') + ')'], ['Hold Rate', fmtPct(m.H, 2) + ' (good ' + fmtPct(P.hold, 0).replace('.0%', '%') + ')'],
+      ['Hook → click', fmtPct(m.C, 2) + ' (good ' + fmtPct(P.click, 1) + ')'], ['Click → order', fmtPct(m.V, 2) + ' (good ' + fmtPct(P.cvr, 1) + ')'],
+      ['CPA', usd(m.cpa, 2) + ' vs threshold ' + usd(i.thr, 2)], ['Break-even CPA', usd(m.be, 2)],
+      ['CPM', usd(m.cpm, 2)], ['Cost per 3-sec view', usdC(m.cpv3) + ' (ceiling ' + usdC(m.ceil) + ')'],
+      ['Required Thumbstop', fmtPct(m.reqT, 1)], ['Orders at good lines', ord1(m.goodOrders) + ' (' + signedUsd1(m.goodExtra) + ') → CPA ' + usd(m.goodCpa, 2)],
+      ['Sample gate', (m.gate ? m.gate.status : '—') + ' — ' + grp(i.imp) + ' imp · ' + grp(i.v3) + ' views · ' + grp(i.cl) + ' clicks · ' + grp(i.ord) + ' orders']
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    $('pr-meta').textContent = 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (v ? v.pill : '—') + ' · figures in USD';
+    $('pr-in').innerHTML = tb(inRows);
+    $('pr-out').innerHTML = tb(outRows);
+    $('pr-verdict').innerHTML = '<b>' + esc(v.pill) + '</b> — ' + verdictHtml(m) + ' ' + gateText(m, m.gate);
+    $('pr-wf').innerHTML = wfHtml;
+    $('pr-cpa').innerHTML = cpaHtml;
+    var ph = '';
+    pr.forEach(function(r, k){ ph += '<tr><td>' + (k + 1) + '</td><td>' + esc(r.t) + ' — ' + r.a.replace(/<[^>]+>/g, '') + '</td><td>' + esc(r.w + ': ' + r.g) + '</td></tr>'; });
+    $('pr-prio').innerHTML = ph;
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'hook', changed = false, cfg = {}, k;
+    for (k in PRESETS.hook) cfg[k] = PRESETS.hook[k];
+    if (params) {
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      var pf = params.get('pf');
+      if (pf && PROFILES[pf]) { cfg.pf = pf; changed = true; }
+      for (var key in QMAP) {
+        if (Object.prototype.hasOwnProperty.call(QMAP, key) && params.get(key) !== null) {
+          var val = parseFloat(params.get(key));
+          if (isFinite(val)) { cfg[QMAP[key]] = val; changed = true; }
+        }
+      }
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'hook')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) {
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    ['pf'].concat(FIELD_IDS).forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ if (id === 'pf') highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ if (id === 'pf') highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs and outputs together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client report.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__hook = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute, calcCore: calcCore,
+    shareUrl: shareUrl, json: jsonExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery, priority: priorityRows};
+
+  init();
+})();
+</script>
+</body>
+</html>
