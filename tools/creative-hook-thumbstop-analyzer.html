@@ -711,16 +711,18 @@
       return 'Enter impressions, spend, 3-second views, link clicks and orders — without the funnel there is nothing to diagnose. AOV, gross margin and the threshold then turn the rates into money.';
     }
     var s = '';
+    var hookWord = inp.pf === 'tiktok' ? '2-second views' : '3-second views';
+    var holdWord = inp.pf === 'tiktok' ? '6-second views' : 'ThruPlay';
+    var viewWord = inp.pf === 'tiktok' ? '2-second view' : '3-second view';
     if (inp.v3 > inp.imp || inp.tp > inp.v3 || inp.cl > inp.v3 || inp.ord > inp.cl) {
       s += '<b>Check the columns:</b> ';
-      if (inp.v3 > inp.imp) s += '3-second views (' + grp(inp.v3) + ') is larger than impressions (' + grp(inp.imp) + '). ';
-      if (inp.tp > inp.v3) s += 'ThruPlay / 15-second views (' + grp(inp.tp) + ') is larger than 3-second views (' + grp(inp.v3) + '). ';
-      if (inp.cl > inp.v3) s += 'Link clicks (' + grp(inp.cl) + ') are larger than 3-second views (' + grp(inp.v3) + '). ';
+      if (inp.v3 > inp.imp) s += hookWord + ' (' + grp(inp.v3) + ') is larger than impressions (' + grp(inp.imp) + '). ';
+      if (inp.tp > inp.v3) s += holdWord + ' (' + grp(inp.tp) + ') is larger than ' + hookWord + ' (' + grp(inp.v3) + '). ';
+      if (inp.cl > inp.v3) s += 'Link clicks (' + grp(inp.cl) + ') are larger than ' + hookWord + ' (' + grp(inp.v3) + '). ';
       if (inp.ord > inp.cl) s += 'Orders (' + grp(inp.ord) + ') are larger than link clicks (' + grp(inp.cl) + '). ';
       s += 'Paste the same date range and placement for every column — the rates below compare one stage with the one above it. ';
     }
-    var hookWord = inp.pf === 'tiktok' ? '2-second views' : '3-second views';
-    s += '<b>' + esc(P.name) + '</b> · ' + grp(inp.imp) + ' impressions at ' + usd(m.cpm, 2) + ' CPM → ' + grp(inp.v3) + ' ' + hookWord + ' (<b>' + fmtPct(m.T, 1) + '</b> Thumbstop vs a ' + fmtPct(P.hook, 0) + ' good line, ' + fmtPct(P.hookFloor, 0) + ' floor) → ' + grp(inp.cl) + ' link clicks (Hook→click <b>' + fmtPct(m.C, 2) + '</b> vs ' + fmtPct(P.click, 1) + ') → ' + grp(inp.ord) + ' orders (Click→order <b>' + fmtPct(m.V, 2) + '</b> vs ' + fmtPct(P.cvr, 1) + '). Hold to ThruPlay is <b>' + fmtPct(m.H, 1) + '</b> (good line ' + fmtPct(P.hold, 0) + ', floor ' + fmtPct(P.holdFloor, 0) + '). ';
+    s += '<b>' + esc(P.name) + '</b> · ' + grp(inp.imp) + ' impressions at ' + usd(m.cpm, 2) + ' CPM → ' + grp(inp.v3) + ' ' + hookWord + ' (<b>' + fmtPct(m.T, 1) + '</b> Thumbstop vs a ' + fmtPct(P.hook, 0) + ' good line, ' + fmtPct(P.hookFloor, 0) + ' floor) → ' + grp(inp.cl) + ' link clicks (Hook→click <b>' + fmtPct(m.C, 2) + '</b> vs ' + fmtPct(P.click, 1) + ') → ' + grp(inp.ord) + ' orders (Click→order <b>' + fmtPct(m.V, 2) + '</b> vs ' + fmtPct(P.cvr, 1) + '). Hold to ' + holdWord + ' is <b>' + fmtPct(m.H, 1) + '</b> (good line ' + fmtPct(P.hold, 0) + ', floor ' + fmtPct(P.holdFloor, 0) + '). ';
     s += 'Spend ' + usd(inp.sp) + ' → <b>CPA ' + usd(m.cpa, 2) + '</b> against your ' + usd(inp.thr, 2) + ' hook CPA threshold (break-even ' + usd(m.be, 2) + ' from ' + usd(inp.aov, 2) + ' × ' + inp.gm + '% = ' + usd(m.cpo, 2) + ' contribution per order). ';
 
     var k = primaryLeak(m);
@@ -749,7 +751,7 @@
       s += 'At today\'s hook→click (' + fmtPct(m.C, 2) + '), click→order (' + fmtPct(m.V, 2) + ') and CPM (' + usd(m.cpm, 2) + '), you would need a <b>' + fmtPct(m.reqT, 1) + '</b> Thumbstop Rate to hit ' + usd(inp.thr, 2) + ' — you are at ' + fmtPct(m.T, 1) + '. ';
     }
     if (m.ceil != null) {
-      s += 'The most one 3-second view may cost at that threshold is <b>' + usdC(m.ceil) + '</b>; you are paying ' + usdC(m.cpv3) + '.';
+      s += 'The most one ' + viewWord + ' may cost at that threshold is <b>' + usdC(m.ceil) + '</b>; you are paying ' + usdC(m.cpv3) + '.';
     }
     if (m.gate && m.gate.status === 'NOISY') s += ' The sample is below the gate — treat the diagnosis as a direction, not a number to scale on.';
     return s;
@@ -1133,7 +1135,7 @@
     $('st-be-s').textContent = usd(inp.aov, 2) + ' × ' + inp.gm + '% = ' + usd(m.cpo, 2) + ' contribution per order · profit after spend ' + signedUsd(m.profit);
 
     $('st-ceil').textContent = m.ceil != null ? usdC(m.ceil) : '—';
-    $('st-ceil-s').textContent = m.cpv3 != null ? 'paid ' + usdC(m.cpv3) + ' per 3-sec view · ' + (m.ceil > 0 ? (m.cpv3 / m.ceil).toFixed(1) + '× the ceiling' : '—') : '—';
+    $('st-ceil-s').textContent = m.cpv3 != null ? 'paid ' + usdC(m.cpv3) + ' per ' + (inp.pf === 'tiktok' ? '2-sec' : '3-sec') + ' view · ' + (m.ceil > 0 ? (m.cpv3 / m.ceil).toFixed(1) + '× the ceiling' : '—') : '—';
 
     $('st-goodord').textContent = ord1(m.goodOrders);
     $('st-goodord-s').textContent = m.goodExtra > 0 ? '+' + ord1(m.goodExtra) + ' orders · ' + signedUsd(m.goodExtraContrib) + ' contribution → CPA ' + usd(m.goodCpa, 2) : 'every gate already at its good line';
