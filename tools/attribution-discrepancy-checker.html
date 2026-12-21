@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta vs GA4 attribution discrepancy checker — split the gap in dollars and find the ROAS to budget on</title>
+<meta name="description" content="Free attribution discrepancy checker: enter Meta or TikTok Ads Manager conversions, revenue and ROAS, GA4 conversions and revenue, and your Shopify or backend orders and net revenue, plus the retargeting share, 1-day view share, cookie/iOS consent rate and returns settings. Get the gap split into view-through, cookie loss, UTM/Direct misattribution and returns in dollars, a waterfall chart, the true blended MER, the safe ROAS line from your contribution margin, a verdict on which number to budget on, and a copyable Markdown summary. No login, nothing uploaded.">
+<link rel="canonical" href="https://hmadae.github.io/tools/attribution-discrepancy-checker.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Meta vs GA4 attribution discrepancy checker — split the gap in dollars and find the ROAS to budget on">
+<meta property="og:description" content="Meta says 6.00× ROAS, GA4 says 3.63×, your backend says 4.67×. Split the gap into view-through, cookie loss, UTM/Direct and returns in dollars, see the waterfall, and get the blended MER and safe ROAS line to run the budget on — in the browser, nothing uploaded.">
+<meta property="og:url" content="https://hmadae.github.io/tools/attribution-discrepancy-checker.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-attribution-discrepancy-checker.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meta vs GA4 attribution discrepancy checker — where the orders went">
+<meta name="twitter:description" content="Free, no login: split the Meta/TikTok vs GA4 vs Shopify gap into four causes in dollars, see the waterfall and the safe ROAS line, and copy a Markdown summary.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-attribution-discrepancy-checker.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- attribution discrepancy checker (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:26ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule)}
+.calc-out{padding:26px 26px 22px;background:var(--cream)}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:26px;padding-top:20px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.togs{margin-top:4px}
+.tog{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;align-items:start;padding:9px 0;border-top:1px solid var(--rule);cursor:pointer}
+.tog:last-child{border-bottom:1px solid var(--rule)}
+.tog input{width:16px;height:16px;margin:1px 0 0;accent-color:var(--accent)}
+.tog b{display:block;font-size:12.5px;font-weight:500;color:var(--ink);line-height:1.4}
+.tog span span{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:1px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.cause{border:1px solid var(--rule);background:#fff;padding:12px 14px;margin-bottom:8px}
+.cause-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.cause-rank{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--accent);padding:3px 6px}
+.cause-cat{font-size:11px;color:var(--muted)}
+.cause-amt{margin-left:auto;font-family:var(--serif);font-size:21px;line-height:1;color:var(--ink);white-space:nowrap}
+.cause-share{font-size:11px;color:var(--muted);white-space:nowrap}
+.cause-t{font-size:14px;font-weight:600;color:var(--ink);margin:0 0 3px;line-height:1.35}
+.cause-d{font-size:12.5px;line-height:1.5;color:var(--muted);margin:0 0 5px}
+.cause-f{font-size:12.5px;line-height:1.55;color:var(--ink-soft);margin:0}
+.cause-f b{color:var(--accent)}
+.cause--zero .cause-amt,.cause--zero .cause-t{color:var(--muted)}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini tr.now td{background:#fff;font-weight:600}
+.table-mini td.ok{color:#204d33}
+.table-mini td.no{color:#8f3823}
+.table-mini td.neg{color:#8f3823}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.calc-note b{color:var(--ink-soft)}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .table-mini .c-conv,.table-mini .c-cpa{display:none}
+  .cause-amt{font-size:18px}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Meta vs GA4 Attribution Discrepancy Checker","url":"https://hmadae.github.io/tools/attribution-discrepancy-checker.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser checker for the gap between Meta or TikTok Ads Manager, GA4 and the Shopify or backend truth. Enter the ad spend, the platform conversions, revenue and ROAS, the GA4 conversions and revenue, and the actual orders and net revenue; then the retargeting share, the 1-day view share, the cookie and iOS consent rate, the return rate and whether the platform or GA4 deduct returns and discount codes. Get the platform overstatement split into view-through, cross-device and cookie loss, UTM and Direct misattribution and cancelled or returned orders in dollars, a waterfall chart, the true blended MER, the safe ROAS line from your contribution margin, a verdict on which number to budget on, and one-click Markdown for Slack or Notion. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-21","availability":"https://schema.org/InStock"},"featureList":["Three receipts: Meta or TikTok Ads Manager conversions and revenue with ROAS, GA4 conversions and revenue with ROAS, and actual Shopify or backend orders and net revenue with blended MER","Overstatement split into four causes in dollars: view-through overstatement, cross-device and cookie loss, UTM or Direct misattribution and cancelled or returned orders not deducted","An SVG waterfall chart from the platform-reported revenue down the four causes to the actual backend revenue, with GA4 reported as a reference line","True blended MER (actual net revenue divided by ad spend), platform overstatement in dollars and percent of platform revenue, and GA4 coverage of actual revenue, before and after refunds","Safe ROAS line from the contribution margin and a net profit target (1 / (margin - target)), with the break-even ROAS (1 / margin) beside it","An SVG ROAS ladder that plots GA4, the blended MER and the platform against the safe and break-even lines","Verdict on which number to run the budget decision on, based on where the safe ROAS line sits inside the GA4 to platform band","Selector inputs for retargeting share, 1-day view share, cookie and iOS consent rate, return rate, discount depth, and whether the platform deducts returns, reports pre-discount values or GA4 deducts refunds","A three-source comparison table with conversions, revenue, ROAS, CPA and distance to the safe line, plus GA4 net of refunds","One-click Markdown summary for Slack or Notion","Three one-click presets: skincare on Meta and GA4, an impulse buy on TikTok with heavy view-through, and clean reconciled books","Runs entirely in the browser - no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Meta vs GA4 attribution discrepancy checker"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does Meta report more conversions than GA4?","acceptedAnswer":{"@type":"Answer","text":"Because the platform counts on its own pixel and its own window — 7-day click plus 1-day view, with modelled and cross-device conversions filling the cookie gaps — while GA4 only attributes the last non-direct click it can see with a usable cookie, and files untagged paid traffic under Direct or Organic. On the default preset the platform claims $108,000 against $84,000 actually booked (22.2% over) while GA4 sees $65,400, 77.9% of actual."}},{"@type":"Question","name":"Which number should I use for budget decisions?","acceptedAnswer":{"@type":"Answer","text":"The blended MER — actual net revenue divided by total ad spend — compared with the safe ROAS line. On the default preset that is 4.67× against a 3.70× line. Use the platform ROAS to rank creatives against each other inside one account and GA4 for on-site behaviour; a single platform's ROAS is a claim, the backend is the bank."}},{"@type":"Question","name":"What is a safe ROAS line, and how does it differ from break-even ROAS?","acceptedAnswer":{"@type":"Answer","text":"Break-even ROAS is 1 ÷ contribution margin: at 42%, 1 ÷ 0.42 = 2.38×, the point where an order earns exactly what the click cost. The safe line is 1 ÷ (contribution margin − net profit target): at 42% margin and a 15% net profit target, 1 ÷ 0.27 = 3.70×, the point where the account keeps the profit it said it wanted. Between the two you are above water but below your own target."}},{"@type":"Question","name":"How is the gap split into the four causes?","acceptedAnswer":{"@type":"Answer","text":"The gap is measured, not modelled: platform revenue − backend net revenue, $24,000 on the default preset. Six inputs set four weights — view-through share × (1 + retargeting share) = 0.195; (1 − consent) × (1 − view-through share) = 0.323; retargeting share × consent × (1 − view-through share) = 0.158; return rate plus discount depth where the platform keeps returns or reports pre-discount = 0.070. The weights sum to 0.746 and each cause takes gap × weight ÷ 0.746: $6,272 view-through, $10,390 cross-device / cookie, $5,086 UTM / Direct and $2,252 returns. The four always add up to the gap to the dollar."}},{"@type":"Question","name":"What counts as the cookie / iOS consent rate?","acceptedAnswer":{"@type":"Answer","text":"The share of sessions where analytics can still tie the visit to the ad click: consent granted through Consent Mode, the cookie not blocked by iOS ATT or Safari ITP, and not a cross-device checkout. On the default preset it is 62% — the other 38% is where GA4 loses the order outright and the platform fills the same hole with modelled or cross-device credit."}},{"@type":"Question","name":"Should I switch off view-through attribution?","acceptedAnswer":{"@type":"Answer","text":"For budget decisions, yes: report on 7-day click (click-only) and treat 1-day view as an upper-bound planning number. View-through credit is largest on retargeting audiences, who were already in the funnel — that is why the weighting multiplies the view-through share by 1 + the retargeting share. Switching the reporting view does not change what happened; it changes what you count as bought."}},{"@type":"Question","name":"Why don't the four causes match my pixel logs?","acceptedAnswer":{"@type":"Answer","text":"They are a model built from the inputs you type, not a reading of your accounts. The split gives the priority order for a tracking audit: if cross-device / cookie holds the biggest share (43.3% on the default preset), start with Consent Mode v2 and server-side events; if returns do, start with refund events and net-of-discount purchase values."}},{"@type":"Question","name":"Does this checker send my numbers anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is computed in the page by your browser: no account, no upload, no cookie and no analytics. The three presets are worked examples — replace every number with your own and the split, the waterfall and the verdict recompute on your data."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#kits">Products</a>
+      <a href="../products/ad-profit-os.html">Ad Profit OS</a>
+      <a href="../products/creative-test-autopilot.html">Test Autopilot</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown Kit</a>
+      <a href="../products/white-label-client-report-kit.html">Report Kit</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../free-ecommerce-growth-checklist.html">Free checklist</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Attribution discrepancy checker</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · no login · runs in your browser</p>
+    <h1>Meta says 6× ROAS. GA4 says 3.6×. Your backend knows which one is true.</h1>
+    <p class="lede">Ads Manager, GA4 and your Shopify backend count the same month three different ways. Enter the three numbers and the mix behind them — retargeting share, 7-day click vs 1-day view, cookie and iOS consent, returns and discount codes — and this page splits the <strong>gap into four causes in dollars</strong>, draws the <strong>waterfall</strong>, and gives you the <strong>true blended MER</strong>, the <strong>safe ROAS line</strong> and the verdict on which number to run the budget decision on — plus a Markdown summary you can paste into Slack or a client report.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="skincare">Skincare · Meta + GA4</button>
+      <button class="preset" type="button" data-preset="tiktok">Impulse buy · TikTok</button>
+      <button class="preset" type="button" data-preset="reconciled">Clean books · reconciled</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The three receipts</h2>
+        <div class="field">
+          <label for="spend">Ad spend — Meta + TikTok <span>USD · same period</span></label>
+          <input id="spend" type="number" min="0" max="100000000" step="100" value="18000" inputmode="decimal">
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="pconv">Platform conversions <span>Meta / TikTok</span></label>
+            <input id="pconv" type="number" min="0" max="100000000" step="1" value="1260" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="prev">Platform revenue <span>USD</span></label>
+            <input id="prev" type="number" min="0" max="100000000" step="100" value="108000" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="gconv">GA4 conversions <span>purchases</span></label>
+            <input id="gconv" type="number" min="0" max="100000000" step="1" value="760" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="grev">GA4 revenue <span>USD</span></label>
+            <input id="grev" type="number" min="0" max="100000000" step="100" value="65400" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="aord">Actual orders <span>Shopify / backend</span></label>
+            <input id="aord" type="number" min="0" max="100000000" step="1" value="1000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="arev">Actual net revenue <span>USD · after refunds</span></label>
+            <input id="arev" type="number" min="0" max="100000000" step="100" value="84000" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:-2px 0 13px">Auto ratios: platform ROAS <b id="mini-proas">—</b> · GA4 ROAS <b id="mini-groas">—</b> · actual blended MER <b id="mini-mer">—</b>. Enter revenue once per source — the ratio is computed here.</p>
+
+        <h2 class="grp">Why the numbers disagree</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="retshare">Retargeting share <span>% of platform revenue</span></label>
+            <input id="retshare" type="number" min="0" max="100" step="1" value="30" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="viewshare">View-through share <span>% · 1-day view</span></label>
+            <input id="viewshare" type="number" min="0" max="100" step="1" value="15" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="consent">Cookie / iOS consent <span>%</span></label>
+            <input id="consent" type="number" min="0" max="100" step="1" value="62" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="retrate">Returns / cancellations <span>% of revenue</span></label>
+            <input id="retrate" type="number" min="0" max="100" step="0.5" value="7" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="discrate">Discount depth <span>% of orders</span></label>
+            <input id="discrate" type="number" min="0" max="100" step="1" value="10" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="margin">Contribution margin <span>%</span></label>
+            <input id="margin" type="number" min="0" max="100" step="1" value="42" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:-2px 0 10px">Retargeting = warm-audience revenue inside the platform's number; view-through = the 1-day-view slice (the rest is 7-day click); consent = share of sessions where a cookie or consent mode still ties the visit to the ad click; discount depth = average discount code taken; margin = what an order leaves after COGS, shipping and payment fees (%).</p>
+        <div class="togs">
+          <label class="tog" for="pdeduct"><input type="checkbox" id="pdeduct"><span><b>Platform already deducts cancelled and returned orders</b><span>Leave off: Meta and TikTok count the order at checkout and keep it.</span></span></label>
+          <label class="tog" for="grossdisc"><input type="checkbox" id="grossdisc"><span><b>Platform value includes discount codes (reports pre-discount)</b><span>On when the pixel value is set before the code is applied.</span></span></label>
+          <label class="tog" for="gdeduct"><input type="checkbox" id="gdeduct"><span><b>GA4 deducts refunds</b><span>Leave off: GA4 counts the purchase event and never hears about the refund.</span></span></label>
+        </div>
+
+        <h2 class="grp">The line the ad has to clear</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="target">Net profit target <span>% of revenue</span></label>
+            <input id="target" type="number" min="0" max="100" step="1" value="15" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="safe-mini">Safe ROAS line <span>auto</span></label>
+            <input id="safe-mini" type="text" value="—" readonly tabindex="-1" aria-label="Safe ROAS line (auto)">
+          </div>
+        </div>
+        <p class="calc-note" id="line-note">—</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The verdict</h2>
+        <div class="stats">
+          <div class="stat"><div class="k">True blended MER</div><div class="v" id="st-mer">—</div><div class="s" id="st-mer-s">—</div></div>
+          <div class="stat"><div class="k">Platform overstatement</div><div class="v" id="st-over">—</div><div class="s" id="st-over-s">—</div></div>
+          <div class="stat"><div class="k">GA4 coverage of actual</div><div class="v" id="st-cov">—</div><div class="s" id="st-cov-s">—</div></div>
+          <div class="stat"><div class="k">Safe ROAS line</div><div class="v" id="st-safe">—</div><div class="s" id="st-safe-s">—</div></div>
+          <div class="stat"><div class="k">True CPA</div><div class="v" id="st-cpa">—</div><div class="s" id="st-cpa-s">—</div></div>
+          <div class="stat"><div class="k">ROAS spread (platform − GA4)</div><div class="v" id="st-spread">—</div><div class="s" id="st-spread-s">—</div></div>
+        </div>
+
+        <div class="stage" id="stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Where the platform's number goes</h2>
+        <div class="chart" id="wf-chart">—</div>
+        <p class="calc-note" id="wf-note">—</p>
+
+        <h2 style="margin-top:20px">ROAS ladder against the safe line</h2>
+        <div class="chart" id="band-chart">—</div>
+        <p class="calc-note" id="band-note">—</p>
+
+        <h2 style="margin-top:20px">The gap, split into four causes</h2>
+        <div id="cause-list">—</div>
+        <p class="calc-note" id="cause-note">—</p>
+
+        <h2 style="margin-top:20px">Three numbers, one month</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="src-table">
+            <thead><tr><th>Source</th><th class="c-conv">Orders / conv</th><th>Revenue</th><th>ROAS</th><th class="c-cpa">CPA</th><th>vs safe line</th></tr></thead>
+            <tbody id="src-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="src-note">—</p>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-summary">Copy Markdown summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The checker needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo</p>
+          <p class="res-next__t">This page splits one month's gap once. <b>Ad Profit OS</b> sets your break-even ROAS from six numbers, judges every campaign and creative from a pasted Meta, Google Ads or TikTok export against that floor, keeps a fatigue date and a test planner beside it, and emails an 8:00 digest. <b>$29</b> Solo, <b>$49</b> Agency.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures in USD and plain arithmetic on the numbers you enter. The four-way split is a planning model built from your mix inputs, not a reading of your pixel or your logs — treat it as the priority order for a tracking audit, not an audited account. Press a preset to see a worked example, then replace every number with your own.</p>
+  </div>
+</section>
+
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A month can close with three different revenue numbers for the same ads. Meta's Ads Manager reports $108,000 on $18,000 of spend — a 6.00× ROAS. GA4 reports $65,400 — 3.63×. Shopify's backend booked 1,000 orders and $84,000 after refunds — a blended MER of 4.67×. None of the three is lying: each one counts a different thing. This page shows exactly where the difference goes in dollars, which of the three numbers the budget decision should run on, and the ROAS line the ad has to clear at your real contribution margin.</p>
+
+    <h2>What each number actually measures</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Source</th><th>What it counts</th><th>What it adds or misses</th></tr></thead>
+        <tbody>
+          <tr><td><b>Platform</b><br>Meta / TikTok Ads Manager</td><td>A conversion when its pixel or Conversions API ties an order to a click (7-day click) or to an impression (1-day view), on that platform's own claim.</td><td>Adds view-through, modelled and cross-device credit; keeps orders that are later refunded or cancelled; reports pre-discount value if the pixel is set that way. Nothing it can model looks unverified.</td></tr>
+          <tr><td><b>GA4</b></td><td>The order goes to the last non-direct click, only when the session carried a usable cookie or consent and the campaign parameters arrived intact.</td><td>Loses iOS ATT and consent-declined sessions, cross-device checkouts and direct revisits; files untagged paid traffic under Direct or Organic; does not subtract refunds.</td></tr>
+          <tr><td><b>Backend</b><br>Shopify / actual</td><td>Every order that was actually paid — after discount codes, after refunds and cancellations.</td><td>Sees no channel at all. It is the total, not the paid share — which is exactly why it is the number the bank agrees with.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>The arithmetic, walked through</h2>
+    <p>On the default preset — a skincare store spending $18,000 a month on Meta, with the platform reporting 1,260 conversions and $108,000, GA4 reporting 760 conversions and $65,400, and the backend booking 1,000 orders and $84,000 net — the page produces five numbers.</p>
+    <ul>
+      <li><b>Platform overstatement:</b> $108,000 − $84,000 = <b>$24,000</b>, or 22.2% of what the platform reports.</li>
+      <li><b>GA4 coverage:</b> $65,400 is <b>77.9%</b> of the $84,000 actual — and 72.4% ($60,822) once the refunds GA4 does not deduct are taken out at the 7% return rate.</li>
+      <li><b>The gap, split four ways:</b> view-through $6,272 (26.1%) · cross-device / cookie $10,390 (43.3%) · UTM / Direct $5,086 (21.2%) · cancelled / returns $2,252 (9.4%). They add up to $24,000.</li>
+      <li><b>ROAS ladder:</b> platform 6.00× · blended MER 4.67× · GA4 3.63×. The safe line is <b>3.70×</b> — 42% contribution margin and a 15% net profit target; break-even is 2.38×.</li>
+      <li><b>Verdict:</b> the 3.70× safe line sits inside the 3.63×–6.00× band. GA4 alone would tell you to cut, the platform would tell you to scale — the blended MER (4.67×, 26% above the line) is the number to run the budget on.</li>
+    </ul>
+    <p>Two details matter more than the headline. First, the gap is measured, not modelled: platform revenue minus backend revenue. What the six mix inputs set is the share of that gap each cause explains. Second, the backend number is a total, not a paid total — the blended MER assumes every dollar of revenue gets the same credit, which is why it is the conservative line to clear rather than the most flattering one.</p>
+
+    <h2>The four causes and how they are weighted</h2>
+    <p>Each cause has a weight built from the mix inputs — retargeting share (r), view-through share (v), cookie / iOS consent rate (c), return rate (ρ) and discount depth (δ). Each cause then takes <b>gap × its weight ÷ the sum of all four weights</b>, so the four bars always add up to the gap to the dollar.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Cause</th><th>Weight from your inputs</th><th>Default preset</th><th>Share of the $24,000 gap</th></tr></thead>
+        <tbody>
+          <tr><td><b>View-through overstatement</b></td><td>v × (1 + r)</td><td>0.15 × 1.30 = 0.195</td><td>26.1% · $6,272</td></tr>
+          <tr><td><b>Cross-device / cookie loss</b></td><td>(1 − c) × (1 − v)</td><td>0.38 × 0.85 = 0.323</td><td>43.3% · $10,390</td></tr>
+          <tr><td><b>UTM / Direct misattribution</b></td><td>r × c × (1 − v)</td><td>0.30 × 0.62 × 0.85 = 0.158</td><td>21.2% · $5,086</td></tr>
+          <tr><td><b>Cancelled / returns not deducted</b></td><td>ρ (if the platform keeps returns) + δ (if it reports pre-discount)</td><td>0.07 + 0 = 0.070</td><td>9.4% · $2,252</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The weights sum to 0.746 on the default preset, and each cause takes $24,000 × its weight ÷ 0.746. Three of the formulas carry a judgement worth naming. View-through is multiplied by 1 + retargeting share because view-through credit lands hardest on warm audiences, whose conversion was already in the funnel. Cookie loss is applied to the click-attributed slice, not the whole revenue, because view-through was already removed. UTM / Direct misattribution needs a cookie to exist (c) and a returning visitor to skip the tagged link (r), so it only takes the retargeting slice of cookie-visible click revenue. If you disagree with a weight, change the input it is built from — the split recomputes.</p>
+
+    <h2>Which number to run the budget on</h2>
+    <p>The platform number is a claim; GA4 is a minimum; the backend is the bank. The rule that decides the budget is simple: compare the <b>blended MER</b> — actual net revenue ÷ total ad spend — with the <b>safe ROAS line</b>, and look at where the safe line falls inside the band from GA4 to the platform.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Where the safe line falls</th><th>What it means</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td><b>Below GA4</b> (every count clears)</td><td>Even the strictest count clears the line. The source you pick does not change the decision.</td><td>Scale. Run the budget on the blended MER; use platform ROAS to rank creative, GA4 for on-site behaviour.</td></tr>
+          <tr><td><b>Between GA4 and MER</b></td><td>GA4 says cut, the backend says the account clears.</td><td>Use the blended MER. Do not let GA4 alone shrink a profitable budget.</td></tr>
+          <tr><td><b>Between MER and platform</b></td><td>The platform says scale, the backend says no.</td><td>Do not scale on the platform's ROAS. Fix the overstatement or cut to what the backend confirms.</td></tr>
+          <tr><td><b>Above the platform</b></td><td>Every count loses money at this margin.</td><td>Cut spend; raise AOV, margin or conversion before touching attribution.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The platform number is still useful for one job: ranking creatives against each other inside the same account, because the same overstatement is applied to each line. GA4 is for on-site behaviour — which page, which step, which device. Neither is the revenue number you put in front of the owner of the bank account: that is the blended MER.</p>
+
+    <h2>The safe ROAS line: break-even plus the profit you said you wanted</h2>
+    <p>Two lines come out of your contribution margin. The <b>break-even ROAS</b> is 1 ÷ contribution margin: at 42%, 1 ÷ 0.42 = <b>2.38×</b>. At 2.38× every dollar of revenue contributes exactly what the ad dollar cost — you are working for the platform. The <b>safe ROAS line</b> is 1 ÷ (contribution margin − net profit target): at a 42% margin and a 15% net margin target, 1 ÷ 0.27 = <b>3.70×</b>. At 3.70× the account keeps the 15% net margin it said it wanted after the media bill.</p>
+    <p>Use the real contribution margin — after COGS, shipping and payment fees, with returns already out of the revenue you entered. A margin typed in from last year's spreadsheet or from the gross margin line is the most common way a calculator flatters an account.</p>
+
+    <h2>How to read the confidence band</h2>
+    <p>The three numbers bracket the truth: GA4's 3.63× is the floor, the platform's 6.00× the ceiling, and the backend's 4.67× the point estimate. Treat the band from GA4 to the platform as the honest confidence interval for what "paid ROAS" might be this month, then ask one question — which side of the safe line does the band land on?</p>
+    <ul>
+      <li><b>The whole band is above the line.</b> The decision does not depend on attribution: scale, and keep the gap on a watch list.</li>
+      <li><b>The band straddles the line.</b> Only the backend number can make the call. This is the default preset: GA4 3.63× is below 3.70×, the platform 6.00× is far above it, the blended MER 4.67× is the one that clears it.</li>
+      <li><b>The whole band is below the line.</b> No attribution fix saves the month; the fix is spend, offer or margin.</li>
+    </ul>
+
+    <h2>How to close each gap</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Cause</th><th>What to change</th><th>Where to look</th></tr></thead>
+        <tbody>
+          <tr><td><b>View-through</b></td><td>Report the 7-day-click-only figure and put that in the budget; keep 1-day view as an upper-bound planning number.</td><td>Ads Manager → Columns → Attribution setting (7-day click / 1-day view vs 7-day click).</td></tr>
+          <tr><td><b>Cross-device / cookie</b></td><td>Consent Mode v2 in advanced mode, server-side events (Meta Conversions API, TikTok Events API), a first-party domain; read GA4 modelled conversions as a range, not a revenue line.</td><td>Meta Events Manager, TikTok Events Manager, GA4 Admin → Data streams.</td></tr>
+          <tr><td><b>UTM / Direct</b></td><td>Put utm_source, utm_medium and utm_campaign on every paid link, bio link and email; watch the Direct / Unassigned share move with spend days.</td><td>GA4 → Traffic acquisition; the free <a href="ad-utm-naming-builder.html">ad UTM &amp; creative naming builder</a> writes the links.</td></tr>
+          <tr><td><b>Returns / discount codes</b></td><td>Send refund and cancellation events back to the platform, set the purchase value to the amount paid after the code, and compare against net revenue.</td><td>Meta Conversions API refund events, TikTok events, Shopify order webhooks.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What this checker will not do</h2>
+    <ul>
+      <li>It does not connect to your ad account, GA4 property or store. You type the numbers you have, and nothing you type leaves the page — no account, no upload, no cookie and no analytics.</li>
+      <li>The four-way split is a model from six mix inputs, not a reading of your pixel, your logs or your customer journeys. It gives you a priority order; the pixel debugger and event logs give you proof.</li>
+      <li>It prices one month. Seasonality, a new campaign or a promo week moves the mix, so re-run it when the mix moves.</li>
+      <li>The safe line is arithmetic on your margin and target, not a promise of profit.</li>
+      <li>It assumes one currency: enter every figure in the same one.</li>
+    </ul>
+
+    <div class="next-strip">
+      <a href="./"><span>All tools</span>Every tool on one page — free calculators, builders and five Apify actors</a>
+      <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — the contribution margin and break-even ROAS behind the safe line on this page</a>
+      <a href="ad-utm-naming-builder.html"><span>Free tool</span>Ad UTM &amp; creative naming builder — clean Meta, Google and TikTok links so GA4 stops filing paid orders under Direct</a>
+      <a href="ad-account-audit.html"><span>Free tool</span>Ad account audit — paste an Ads Manager export, get a cut / keep / scale verdict per ad</a>
+      <a href="landing-page-cro-checker.html"><span>Free tool</span>Landing page CRO checker — the page the click lands on: 18 checks, leaked revenue and the top 3 fixes</a>
+      <a href="../guides/free-ad-analytics-vs-paid-dashboards.html"><span>Guide</span>Do you need a $300 a month attribution dashboard?</a>
+      <a href="../guides/ecommerce-roas-benchmarks.html"><span>Guide</span>E-commerce ROAS benchmarks by category — every input printed</a>
+    </div>
+
+    <div class="cta-box cta-box--offer">
+      <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel</p>
+      <h2>Stop reconciling three dashboards by hand.</h2>
+      <p>This checker splits one month's gap once. <strong>Ad Profit OS</strong> keeps the media side honest every day: six numbers set your break-even and target ROAS, a pasted Meta, Google Ads or TikTok export is judged SCALE / KEEP / CUT on every campaign and creative against that floor, a fatigue date and a test planner sit beside it, and an HTML digest lands in your inbox at 8:00 every morning. CSV import runs from a Google Sheets menu; nothing logs in to your ad account.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+      </div>
+      <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (one store) or $49 Agency (up to 5 client accounts, white-label Looker Studio setup guide). The checkout always shows the current price; 30-day refund.</p>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Why does Meta report more conversions than GA4?</summary><div class="a"><p>Because the platform counts on its own pixel and its own window — 7-day click plus 1-day view, with modelled and cross-device conversions filling the cookie gaps — while GA4 only attributes the last non-direct click it can see with a usable cookie, and files untagged paid traffic under Direct or Organic. On the default preset the platform claims $108,000 against $84,000 actually booked (22.2% over) while GA4 sees $65,400, 77.9% of actual.</p></div></details>
+      <details><summary>Which number should I use for budget decisions?</summary><div class="a"><p>The blended MER — actual net revenue divided by total ad spend — compared with the safe ROAS line. On the default preset that is 4.67× against a 3.70× line. Use the platform ROAS to rank creatives against each other inside one account and GA4 for on-site behaviour; a single platform's ROAS is a claim, the backend is the bank.</p></div></details>
+      <details><summary>What is a safe ROAS line, and how does it differ from break-even ROAS?</summary><div class="a"><p>Break-even ROAS is 1 ÷ contribution margin: at 42%, 1 ÷ 0.42 = 2.38×, the point where an order earns exactly what the click cost. The safe line is 1 ÷ (contribution margin − net profit target): at 42% margin and a 15% net profit target, 1 ÷ 0.27 = 3.70×, the point where the account keeps the profit it said it wanted. Between the two you are above water but below your own target.</p></div></details>
+      <details><summary>How is the gap split into the four causes?</summary><div class="a"><p>The gap is measured, not modelled: platform revenue − backend net revenue, $24,000 on the default preset. Six inputs set four weights — view-through share × (1 + retargeting share) = 0.195; (1 − consent) × (1 − view-through share) = 0.323; retargeting share × consent × (1 − view-through share) = 0.158; return rate plus discount depth where the platform keeps returns or reports pre-discount = 0.070. The weights sum to 0.746 and each cause takes gap × weight ÷ 0.746: $6,272 view-through, $10,390 cross-device / cookie, $5,086 UTM / Direct and $2,252 returns. The four always add up to the gap to the dollar.</p></div></details>
+      <details><summary>What counts as the cookie / iOS consent rate?</summary><div class="a"><p>The share of sessions where analytics can still tie the visit to the ad click: consent granted through Consent Mode, the cookie not blocked by iOS ATT or Safari ITP, and not a cross-device checkout. On the default preset it is 62% — the other 38% is where GA4 loses the order outright and the platform fills the same hole with modelled or cross-device credit.</p></div></details>
+      <details><summary>Should I switch off view-through attribution?</summary><div class="a"><p>For budget decisions, yes: report on 7-day click (click-only) and treat 1-day view as an upper-bound planning number. View-through credit is largest on retargeting audiences, who were already in the funnel — that is why the weighting multiplies the view-through share by 1 + the retargeting share. Switching the reporting view does not change what happened; it changes what you count as bought.</p></div></details>
+      <details><summary>Why don't the four causes match my pixel logs?</summary><div class="a"><p>They are a model built from the inputs you type, not a reading of your accounts. The split gives the priority order for a tracking audit: if cross-device / cookie holds the biggest share (43.3% on the default preset), start with Consent Mode v2 and server-side events; if returns do, start with refund events and net-of-discount purchase values.</p></div></details>
+      <details><summary>Does this checker send my numbers anywhere?</summary><div class="a"><p>No. Everything is computed in the page by your browser: no account, no upload, no cookie and no analytics. The three presets are worked examples — replace every number with your own and the split, the waterfall and the verdict recompute on your data.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the figures are only as good as the numbers you type. The four weights and the safe line are judgement calls written out in full, and the page stays editable so you can argue with them.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="./#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 10 free tools + 5 actors</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function num(id){ var el = $(id); if (!el) return 0; var v = parseFloat(el.value); return isFinite(v) ? v : 0; }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){ return String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0, a = Math.abs(x).toFixed(d).split('.');
+    a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−$' : '$') + a.join('.');
+  }
+  function signedUsd(x){ if (x == null || !isFinite(x)) return '—'; return (x < 0 ? '−$' : '+$') + grp(x); }
+  function fmtPct(x, d){ if (x == null || !isFinite(x)) return '—'; return x.toFixed(d == null ? 1 : d) + '%'; }
+  function mult(x, d){ if (x == null || !isFinite(x)) return '—'; return x.toFixed(d == null ? 2 : d) + '×'; }
+  function kUsd(x){
+    var neg = x < 0, a = Math.abs(x), s;
+    if (a >= 1000000) s = '$' + (a / 1000000).toFixed(1) + 'M';
+    else if (a >= 100000) s = '$' + Math.round(a / 1000) + 'k';
+    else if (a >= 1000) s = '$' + (a / 1000).toFixed(1) + 'k';
+    else s = '$' + Math.round(a);
+    return (neg ? '−' : '') + s;
+  }
+  function signedK(x){
+    var a = Math.abs(x);
+    return (x < 0 ? '−' : '+') + kUsd(a).replace('$', '$');
+  }
+
+  var CAUSES = [
+    {id: 'vt', rank: 'Cause 1', name: 'View-through overstatement', short: 'View-through', short2: ['View-', 'through'],
+     rule: 'view-through share × (1 + retargeting share)',
+     d: 'The 1-day-view slice of platform-reported revenue: orders the platform credits to an ad impression, not a click. It lands hardest on retargeting, where the viewer was already in your funnel.',
+     f: 'Report the 7-day-click-only figure and put that in the budget; treat 1-day view as an upper-bound planning number. Ads Manager → Columns → Attribution setting.'},
+    {id: 'cd', rank: 'Cause 2', name: 'Cross-device / cookie loss', short: 'Cookie / cross-device', short2: ['Cookie /', 'device'],
+     rule: '(1 − cookie / iOS consent rate) × (1 − view-through share)',
+     d: 'Where consent is declined, iOS ATT blocks the cookie, or the buyer checks out on another device, GA4 loses the order outright — and the platform fills the same gap with modelled or cross-device credit. One missing cookie widens the gap from both sides.',
+     f: 'Turn on Consent Mode v2, send server-side events (Meta Conversions API, TikTok Events API), and read GA4 modelled conversions as a range, never as a channel revenue line.'},
+    {id: 'ud', rank: 'Cause 3', name: 'UTM / Direct misattribution', short: 'UTM / Direct', short2: ['UTM /', 'Direct'],
+     rule: 'retargeting share × cookie / iOS consent rate × (1 − view-through share)',
+     d: 'Warm and returning buyers rarely arrive on a fresh UTM-tagged link: they type the domain, tap a saved tab or come from an in-app browser. GA4 files the order under Direct or Organic while the platform still claims it.',
+     f: 'Keep utm_source, utm_medium and utm_campaign on every paid link, bio link and email, and watch the Direct / Unassigned share move with spend days. The free ad UTM naming builder writes the links.'},
+    {id: 'cr', rank: 'Cause 4', name: 'Cancelled / returns not deducted', short: 'Cancelled / returns', short2: ['Returns'],
+     rule: 'return rate if the platform keeps returns + discount depth if it reports pre-discount',
+     d: 'The platform counts the order at checkout and never hears about the refund; if the pixel value is set before the discount code, the discount sits in the claim too. Your backend revenue already has both taken out.',
+     f: 'Send refund and cancellation events back to the platform, set the purchase value to the amount paid after the code, and compare against net revenue. Meta Conversions API, TikTok events, Shopify order webhooks.'}
+  ];
+  var CIDS = ['vt', 'cd', 'ud', 'cr'];
+
+  var PRESETS = {
+    skincare: {spend: 18000, pconv: 1260, prev: 108000, gconv: 760, grev: 65400, aord: 1000, arev: 84000,
+               retshare: 30, viewshare: 15, consent: 62, retrate: 7, discrate: 10,
+               margin: 42, target: 15, pdeduct: false, grossdisc: false, gdeduct: false},
+    tiktok:   {spend: 9000, pconv: 640, prev: 43200, gconv: 300, grev: 16500, aord: 350, arev: 19600,
+               retshare: 20, viewshare: 32, consent: 55, retrate: 11, discrate: 15,
+               margin: 48, target: 10, pdeduct: false, grossdisc: true, gdeduct: false},
+    reconciled: {spend: 12000, pconv: 1020, prev: 51000, gconv: 900, grev: 45000, aord: 940, arev: 47000,
+               retshare: 15, viewshare: 6, consent: 85, retrate: 3, discrate: 5,
+               margin: 55, target: 10, pdeduct: true, grossdisc: false, gdeduct: true}
+  };
+
+  var LAST = null;
+
+  function allocDollars(gap, w, sumW){
+    var ex = {}, fl = {}, frac = [], total = 0;
+    CIDS.forEach(function(k){
+      ex[k] = gap * w[k] / sumW;
+      fl[k] = Math.floor(ex[k] + 1e-9);
+      frac.push([k, ex[k] - fl[k]]);
+      total += fl[k];
+    });
+    var target = Math.round(gap), left = target - total;
+    frac.sort(function(a, b){ return b[1] - a[1]; });
+    var i = 0;
+    while (left > 0 && frac.length && i < 400) { fl[frac[i % frac.length][0]] += 1; left -= 1; i += 1; }
+    while (left < 0 && i < 800) {
+      for (var j = 0; j < frac.length && left < 0; j++) {
+        var kk = frac[frac.length - 1 - j][0];
+        if (fl[kk] > 0) { fl[kk] -= 1; left += 1; }
+      }
+      i += 1;
+    }
+    return fl;
+  }
+
+  function compute(){
+    var spend = Math.max(0, num('spend'));
+    var pconv = Math.max(0, num('pconv')), prev = Math.max(0, num('prev'));
+    var gconv = Math.max(0, num('gconv')), grev = Math.max(0, num('grev'));
+    var aord = Math.max(0, num('aord')), arev = Math.max(0, num('arev'));
+    var r = clamp(num('retshare'), 0, 100) / 100;
+    var v = clamp(num('viewshare'), 0, 100) / 100;
+    var c = clamp(num('consent'), 0, 100) / 100;
+    var rho = clamp(num('retrate'), 0, 100) / 100;
+    var delta = clamp(num('discrate'), 0, 100) / 100;
+    var margin = clamp(num('margin'), 0, 100) / 100;
+    var target = clamp(num('target'), 0, 100) / 100;
+    var pdeduct = $('pdeduct').checked, grossdisc = $('grossdisc').checked, gdeduct = $('gdeduct').checked;
+
+    var pROAS = spend > 0 ? prev / spend : null;
+    var gROAS = spend > 0 ? grev / spend : null;
+    var mROAS = spend > 0 ? arev / spend : null;
+    var pCPA = pconv > 0 ? spend / pconv : null;
+    var gCPA = gconv > 0 ? spend / gconv : null;
+    var aCPA = aord > 0 ? spend / aord : null;
+    var over = prev - arev;
+    var overPct = prev > 0 ? over / prev * 100 : null;
+    var cov = arev > 0 ? grev / arev * 100 : null;
+    var grevNet = grev * (gdeduct ? 1 : Math.max(0, 1 - rho));
+    var covNet = arev > 0 ? grevNet / arev * 100 : null;
+    var gconvNet = gconv * (gdeduct ? 1 : Math.max(0, 1 - rho));
+    var gROASNet = spend > 0 ? grevNet / spend : null;
+    var gCPANet = gconvNet > 0 ? spend / gconvNet : null;
+    var beROAS = margin > 0 ? 1 / margin : null;
+    var safeROAS = (margin - target) > 0 ? 1 / (margin - target) : null;
+    var spread = (pROAS != null && gROAS != null) ? pROAS - gROAS : null;
+
+    var w = {vt: v * (1 + r), cd: (1 - c) * (1 - v), ud: r * c * (1 - v),
+             cr: (pdeduct ? 0 : rho) + (grossdisc ? delta : 0)};
+    var sumW = w.vt + w.cd + w.ud + w.cr;
+    var even = false;
+    if (sumW <= 0) { w = {vt: 1, cd: 1, ud: 1, cr: 1}; sumW = 4; even = true; }
+    var gap = Math.max(0, over);
+    var amt = allocDollars(gap, w, sumW);
+    var shares = {};
+    CIDS.forEach(function(k){ shares[k] = gap > 0 ? amt[k] / gap * 100 : 0; });
+
+    var m = {spend: spend, pconv: pconv, prev: prev, gconv: gconv, grev: grev, aord: aord, arev: arev,
+             r: r, v: v, c: c, rho: rho, delta: delta, margin: margin, target: target,
+             pdeduct: pdeduct, grossdisc: grossdisc, gdeduct: gdeduct,
+             pROAS: pROAS, gROAS: gROAS, mROAS: mROAS, pCPA: pCPA, gCPA: gCPA, aCPA: aCPA,
+             over: over, overPct: overPct, gap: gap, cov: cov, grevNet: grevNet, covNet: covNet,
+             gconvNet: gconvNet, gROASNet: gROASNet, gCPANet: gCPANet,
+             beROAS: beROAS, safeROAS: safeROAS, spread: spread, w: w, sumW: sumW, even: even,
+             amt: amt, shares: shares};
+    m.verdict = verdictOf(m);
+    return m;
+  }
+
+  function topCause(m){
+    var best = 'cd', bv = -1;
+    CIDS.forEach(function(k){ if (m.amt[k] > bv) { bv = m.amt[k]; best = k; } });
+    for (var i = 0; i < CAUSES.length; i++) if (CAUSES[i].id === best) return CAUSES[i];
+    return CAUSES[1];
+  }
+
+  function verdictOf(m){
+    if (m.safeROAS == null) {
+      return {pill: 'SET A MARGIN AND TARGET', cls: 'pill--warn',
+              text: 'The safe ROAS line needs a contribution margin higher than your net profit target. Set both above and the verdict computes on your numbers.'};
+    }
+    if (m.pROAS == null || m.mROAS == null || m.gROAS == null) {
+      return {pill: 'ENTER SPEND AND REVENUE', cls: 'pill--warn',
+              text: 'Enter the ad spend and the revenue each source reports, and the band from GA4 to the platform against the safe line appears here.'};
+    }
+    var safe = m.safeROAS, be = m.beROAS;
+    var low = m.gROAS, mid = m.mROAS, high = m.pROAS;
+    var tc = topCause(m);
+    if (m.over <= 0) {
+      return {pill: 'PLATFORM BELOW BACKEND', cls: 'pill--warn',
+              text: 'Platform reports ' + usd(m.prev) + ' — no higher than the ' + usd(m.arev) + ' the backend booked, so there is no overstatement to split. That usually means the pixel or API is missing orders (consent, server events, a broken purchase event) or the backend number includes revenue the platform never sees. GA4 coverage is ' + fmtPct(m.cov) + ' of pre-refund revenue. Check tracking before trusting either number.'};
+    }
+    var allClear = low >= safe;
+    var merClears = mid >= safe;
+    var platformClears = high >= safe;
+    var abovePct = (mid / safe - 1) * 100;
+    var belowPct = (1 - mid / safe) * 100;
+    var netPhrase = (!m.gdeduct && m.covNet != null)
+      ? ' (' + fmtPct(m.covNet) + ' once the refunds it does not deduct are taken out)'
+      : '';
+    var base = 'Platform reports ' + usd(m.prev) + ' — ' + usd(m.over) + ' (' + fmtPct(m.overPct) + ') more than the ' + usd(m.arev) + ' your backend booked. GA4 sees ' + usd(m.grev) + ', ' + fmtPct(m.cov) + ' of actual' + netPhrase + '. ';
+    if (allClear) {
+      return {pill: 'ALL COUNTS CLEAR THE LINE', cls: 'pill--good',
+              text: base + 'The whole band — GA4 ' + mult(low) + ' to platform ' + mult(high) + ' — sits above your ' + mult(safe) + ' safe line, so the source you pick does not change the decision: scale. The blended MER of ' + mult(mid) + ' clears the line by ' + abovePct.toFixed(0) + '%. Run the budget on it, use the platform ROAS to rank creatives, and keep the gap on a watch list — its largest cause is ' + tc.name.toLowerCase() + ' (' + fmtPct(m.shares[tc.id]) + ').'};
+    }
+    if (merClears && !allClear) {
+      return {pill: 'USE THE BLENDED MER', cls: 'pill--good',
+              text: base + 'The credible band runs from GA4 ' + mult(low) + ' to platform ' + mult(high) + ', and your ' + mult(safe) + ' safe line sits inside it: GA4 alone would tell you to cut, the platform would tell you to scale. The blended MER of ' + mult(mid) + ' is the number that clears the line (' + abovePct.toFixed(0) + '% above it) — run the budget decision on it, use the platform ROAS only to rank creatives and GA4 for on-site behaviour. The largest cause of the gap is ' + tc.name.toLowerCase() + ' (' + fmtPct(m.shares[tc.id]) + ').'};
+    }
+    if (platformClears && !merClears) {
+      return {pill: 'PLATFORM OVERSTATES — DO NOT SCALE', cls: 'pill--bad',
+              text: base + 'Platform ROAS ' + mult(high) + ' clears your ' + mult(safe) + ' safe line — but the backend does not: ' + mult(mid) + ' is ' + belowPct.toFixed(0) + '% below the line, and GA4 (' + mult(low) + ') agrees with the backend, not the platform. Do not scale on the platform number. Fix the overstatement first — the largest cause is ' + tc.name.toLowerCase() + ' (' + fmtPct(m.shares[tc.id]) + ', ' + usd(m.amt[tc.id]) + ') — or cut to the campaigns the backend confirms.'};
+    }
+    return {pill: 'BELOW THE LINE ON EVERY COUNT', cls: 'pill--bad',
+            text: base + 'Every count sits below your ' + mult(safe) + ' safe line — GA4 ' + mult(low) + ', blended MER ' + mult(mid) + ', platform ' + mult(high) + ' (break-even is ' + mult(be) + '). The ' + usd(m.over) + ' gap is not what to fix first: at this margin no attribution repair makes the account profitable. Cut spend, or raise AOV, margin or conversion, then re-run.'};
+  }
+
+  function wfCols(compact){
+    return compact
+      ? [['Platform'], ['View-', 'through'], ['Cookie'], ['UTM /', 'Direct'], ['Returns'], ['Actual']]
+      : [['Platform', 'reported'], ['View-through', 'overstatement'], ['Cookie /', 'cross-device'], ['UTM / Direct', 'misattribution'], ['Cancelled /', 'returns'], ['Actual', 'Shopify']];
+  }
+
+  function wfSvgWide(m){
+    var W = 620, H = 286, top = 46, bottom = 226, padX = 6;
+    var maxV = Math.max(m.prev, m.arev, 1);
+    function y(v){ return bottom - (clamp(v, 0, maxV) / maxV) * (bottom - top); }
+    var colW = (W - padX * 2) / 6, bw = 54;
+    function cx(i){ return padX + colW * i + colW / 2; }
+    var cols = wfCols(false);
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(m.wfAria) + '">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    s += '<text x="0" y="12" font-size="10" fill="#8e8981" letter-spacing="1.2">PLATFORM → ACTUAL · DOLLARS AT STAKE, ONE MONTH</text>';
+    s += '<line x1="' + padX + '" y1="' + bottom + '" x2="' + (W - padX) + '" y2="' + bottom + '" stroke="#dcd9d3" stroke-width="1"></line>';
+    var yg = y(m.grev);
+    s += '<line x1="' + padX + '" y1="' + yg.toFixed(1) + '" x2="' + (W - padX) + '" y2="' + yg.toFixed(1) + '" stroke="#8e8981" stroke-width="1.1" stroke-dasharray="5 4"></line>';
+    var run = m.prev;
+    s += '<rect x="' + (cx(0) - bw / 2).toFixed(1) + '" y="' + y(run).toFixed(1) + '" width="' + bw + '" height="' + Math.max(0, bottom - y(run)).toFixed(1) + '" fill="#3a3a40"></rect>';
+    s += '<text x="' + cx(0).toFixed(1) + '" y="' + (y(run) - 6).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#16161a">' + usd(m.prev) + '</text>';
+    var prevRight = cx(0) + bw / 2;
+    for (var i = 0; i < 4; i++) {
+      var amt = m.amt[CIDS[i]], next = run - amt, c2 = cx(i + 1);
+      s += '<line x1="' + prevRight.toFixed(1) + '" y1="' + y(run).toFixed(1) + '" x2="' + (c2 - bw / 2).toFixed(1) + '" y2="' + y(run).toFixed(1) + '" stroke="#c9c5bd" stroke-width="1" stroke-dasharray="3 3"></line>';
+      if (amt > 0) {
+        var yTop = y(run), yBot = y(next);
+        s += '<rect x="' + (c2 - bw / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw + '" height="' + Math.max(1, yBot - yTop).toFixed(1) + '" fill="#a8432a"></rect>';
+        s += '<text x="' + c2.toFixed(1) + '" y="' + (yTop - 6).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#8f3823">−' + usd(amt) + '</text>';
+      } else {
+        s += '<text x="' + c2.toFixed(1) + '" y="' + (y(run) - 6).toFixed(1) + '" text-anchor="middle" font-size="11" fill="#9c9ca4">$0</text>';
+      }
+      prevRight = c2 + bw / 2;
+      run = next;
+    }
+    s += '<line x1="' + prevRight.toFixed(1) + '" y1="' + y(Math.max(0, run)).toFixed(1) + '" x2="' + (cx(5) - bw / 2).toFixed(1) + '" y2="' + y(Math.max(0, run)).toFixed(1) + '" stroke="#c9c5bd" stroke-width="1" stroke-dasharray="3 3"></line>';
+    s += '<rect x="' + (cx(5) - bw / 2).toFixed(1) + '" y="' + y(m.arev).toFixed(1) + '" width="' + bw + '" height="' + Math.max(0, bottom - y(m.arev)).toFixed(1) + '" fill="#204d33"></rect>';
+    s += '<text x="' + cx(5).toFixed(1) + '" y="' + (y(m.arev) - 6).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#204d33">' + usd(m.arev) + '</text>';
+    var glx = cx(0) + bw / 2 + 6;
+    s += '<rect x="' + (glx - 2).toFixed(1) + '" y="' + (yg - 14).toFixed(1) + '" width="122" height="15" fill="#ffffff" opacity="0.9"></rect>';
+    s += '<text x="' + glx.toFixed(1) + '" y="' + (yg - 3).toFixed(1) + '" font-size="11" fill="#6e6a63">GA4 reported ' + usd(m.grev) + '</text>';
+    cols.forEach(function(lines, i){
+      var x = cx(i), strong = (i === 0 || i === 5);
+      lines.forEach(function(t, j){
+        s += '<text x="' + x.toFixed(1) + '" y="' + (bottom + 17 + j * 13) + '" text-anchor="middle" font-size="11" fill="' + (strong ? '#3a3a40' : '#6e6a63') + '"' + (strong ? ' font-weight="600"' : '') + '>' + esc(t) + '</text>';
+      });
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function wfSvgCompact(m){
+    var W = 340, H = 226, top = 40, bottom = 186, padX = 2;
+    var maxV = Math.max(m.prev, m.arev, 1);
+    function y(v){ return bottom - (clamp(v, 0, maxV) / maxV) * (bottom - top); }
+    var colW = (W - padX * 2) / 6, bw = 30;
+    function cx(i){ return padX + colW * i + colW / 2; }
+    var cols = wfCols(true);
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(m.wfAria) + '">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    s += '<text x="0" y="11" font-size="8" fill="#8e8981" letter-spacing="1">PLATFORM → ACTUAL · ONE MONTH</text>';
+    s += '<line x1="' + padX + '" y1="' + bottom + '" x2="' + (W - padX) + '" y2="' + bottom + '" stroke="#dcd9d3" stroke-width="1"></line>';
+    var yg = y(m.grev);
+    s += '<line x1="' + padX + '" y1="' + yg.toFixed(1) + '" x2="' + (W - padX) + '" y2="' + yg.toFixed(1) + '" stroke="#8e8981" stroke-width="1" stroke-dasharray="4 3"></line>';
+    var run = m.prev;
+    s += '<rect x="' + (cx(0) - bw / 2).toFixed(1) + '" y="' + y(run).toFixed(1) + '" width="' + bw + '" height="' + Math.max(0, bottom - y(run)).toFixed(1) + '" fill="#3a3a40"></rect>';
+    s += '<text x="' + cx(0).toFixed(1) + '" y="' + (y(run) - 5).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="600" fill="#16161a">' + kUsd(m.prev) + '</text>';
+    var prevRight = cx(0) + bw / 2;
+    for (var i = 0; i < 4; i++) {
+      var amt = m.amt[CIDS[i]], next = run - amt, c2 = cx(i + 1);
+      s += '<line x1="' + prevRight.toFixed(1) + '" y1="' + y(run).toFixed(1) + '" x2="' + (c2 - bw / 2).toFixed(1) + '" y2="' + y(run).toFixed(1) + '" stroke="#c9c5bd" stroke-width="1" stroke-dasharray="2 2"></line>';
+      if (amt > 0) {
+        var yTop = y(run), yBot = y(next);
+        s += '<rect x="' + (c2 - bw / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw + '" height="' + Math.max(1, yBot - yTop).toFixed(1) + '" fill="#a8432a"></rect>';
+        s += '<text x="' + c2.toFixed(1) + '" y="' + (yTop - 5).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8f3823">−' + kUsd(amt) + '</text>';
+      } else {
+        s += '<text x="' + c2.toFixed(1) + '" y="' + (y(run) - 5).toFixed(1) + '" text-anchor="middle" font-size="8.5" fill="#9c9ca4">$0</text>';
+      }
+      prevRight = c2 + bw / 2;
+      run = next;
+    }
+    s += '<line x1="' + prevRight.toFixed(1) + '" y1="' + y(Math.max(0, run)).toFixed(1) + '" x2="' + (cx(5) - bw / 2).toFixed(1) + '" y2="' + y(Math.max(0, run)).toFixed(1) + '" stroke="#c9c5bd" stroke-width="1" stroke-dasharray="2 2"></line>';
+    s += '<rect x="' + (cx(5) - bw / 2).toFixed(1) + '" y="' + y(m.arev).toFixed(1) + '" width="' + bw + '" height="' + Math.max(0, bottom - y(m.arev)).toFixed(1) + '" fill="#204d33"></rect>';
+    s += '<text x="' + cx(5).toFixed(1) + '" y="' + (y(m.arev) - 5).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="600" fill="#204d33">' + kUsd(m.arev) + '</text>';
+    var glx = cx(0) + bw / 2 + 4;
+    s += '<rect x="' + (glx - 1).toFixed(1) + '" y="' + (yg - 11).toFixed(1) + '" width="54" height="11" fill="#ffffff" opacity="0.9"></rect>';
+    s += '<text x="' + glx.toFixed(1) + '" y="' + (yg - 2).toFixed(1) + '" font-size="8" fill="#6e6a63">GA4 ' + kUsd(m.grev) + '</text>';
+    cols.forEach(function(lines, i){
+      var x = cx(i), strong = (i === 0 || i === 5);
+      lines.forEach(function(t, j){
+        s += '<text x="' + x.toFixed(1) + '" y="' + (bottom + 14 + j * 11) + '" text-anchor="middle" font-size="8.5" fill="' + (strong ? '#3a3a40' : '#6e6a63') + '"' + (strong ? ' font-weight="600"' : '') + '>' + esc(t) + '</text>';
+      });
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function bandSvgCore(m, compact){
+    var W = compact ? 340 : 620, H = compact ? 186 : 190;
+    var labW = compact ? 86 : 152, x0 = labW + (compact ? 2 : 6), x1 = compact ? 282 : 522;
+    var rows = [
+      {name: 'GA4 reported', short: 'GA4', v: m.gROAS, col: '#8c8880'},
+      {name: 'Blended MER (actual)', short: 'MER actual', v: m.mROAS, col: '#204d33'},
+      {name: 'Platform reported', short: 'Platform', v: m.pROAS, col: '#3a3a40'}
+    ];
+    var maxV = Math.max(m.gROAS || 0, m.mROAS || 0, m.pROAS || 0, m.safeROAS || 0, m.beROAS || 0) * 1.06;
+    if (!(maxV > 0)) maxV = 1;
+    function x(v){ return x0 + (clamp(v, 0, maxV) / maxV) * (x1 - x0); }
+    var ys = compact ? [54, 92, 130] : [52, 92, 132], bh = compact ? 16 : 20;
+    var yTop = compact ? 40 : 40, yBot = compact ? 152 : 158;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(m.bandAria) + '">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    // credible band shading from GA4 to platform
+    var bl = Math.min(m.gROAS || 0, m.pROAS || 0), br = Math.max(m.gROAS || 0, m.pROAS || 0);
+    s += '<rect x="' + x(bl).toFixed(1) + '" y="' + yTop + '" width="' + Math.max(1, x(br) - x(bl)).toFixed(1) + '" height="' + (yBot - yTop) + '" fill="#f4f1ec"></rect>';
+    // break-even and safe lines
+    if (m.beROAS != null) {
+      var xb = x(m.beROAS);
+      s += '<line x1="' + xb.toFixed(1) + '" y1="' + yTop + '" x2="' + xb.toFixed(1) + '" y2="' + yBot + '" stroke="#9c9ca4" stroke-width="1.2" stroke-dasharray="2 3"></line>';
+      var lb = 'Break-even ' + mult(m.beROAS);
+      var bAnchor = (xb + (compact ? 4 : 5) + lb.length * (compact ? 4.6 : 6.2) > W) ? 'end' : 'start';
+      s += '<text x="' + (xb + (bAnchor === 'end' ? -4 : (compact ? 4 : 5))).toFixed(1) + '" y="' + (compact ? 27 : 28) + '" text-anchor="' + bAnchor + '" font-size="' + (compact ? 8.5 : 11) + '" fill="#6e6a63">' + lb + '</text>';
+    }
+    if (m.safeROAS != null) {
+      var xs = x(m.safeROAS);
+      s += '<line x1="' + xs.toFixed(1) + '" y1="' + yTop + '" x2="' + xs.toFixed(1) + '" y2="' + yBot + '" stroke="#a8432a" stroke-width="1.5" stroke-dasharray="5 3"></line>';
+      var ls = 'Safe ' + mult(m.safeROAS);
+      var sAnchor = (xs + (compact ? 4 : 5) + ls.length * (compact ? 4.6 : 6.2) > W) ? 'end' : 'start';
+      s += '<text x="' + (xs + (sAnchor === 'end' ? -4 : (compact ? 4 : 5))).toFixed(1) + '" y="' + (compact ? 13 : 14) + '" text-anchor="' + sAnchor + '" font-size="' + (compact ? 8.5 : 11) + '" font-weight="600" fill="#a8432a">' + ls + '</text>';
+    }
+    // bottom axis
+    s += '<line x1="' + x0 + '" y1="' + yBot + '" x2="' + x1 + '" y2="' + yBot + '" stroke="#dcd9d3" stroke-width="1"></line>';
+    var ticks = [0, maxV / 2, maxV];
+    ticks.forEach(function(t){
+      var xt = x(t);
+      s += '<line x1="' + xt.toFixed(1) + '" y1="' + yBot + '" x2="' + xt.toFixed(1) + '" y2="' + (yBot + 4) + '" stroke="#dcd9d3" stroke-width="1"></line>';
+      s += '<text x="' + xt.toFixed(1) + '" y="' + (yBot + (compact ? 14 : 16)) + '" text-anchor="middle" font-size="' + (compact ? 8 : 10.5) + '" fill="#8c8880">' + t.toFixed(1) + '×</text>';
+    });
+    // rows
+    rows.forEach(function(r, i){
+      var y = ys[i], vv = r.v;
+      var label = compact ? r.short : r.name;
+      s += '<text x="0" y="' + (y + (compact ? 12 : 14)) + '" font-size="' + (compact ? 9.5 : 13) + '" fill="' + (i === 1 ? '#204d33' : '#3a3a40') + '"' + (i === 1 ? ' font-weight="600"' : '') + '>' + esc(label) + '</text>';
+      if (vv != null && isFinite(vv)) {
+        var wpx = Math.max(1, x(vv) - x0);
+        s += '<rect x="' + x0 + '" y="' + y + '" width="' + wpx.toFixed(1) + '" height="' + bh + '" fill="' + r.col + '"></rect>';
+        s += '<text x="' + (x1 + (compact ? 4 : 8)) + '" y="' + (y + (compact ? 12 : 14)) + '" font-size="' + (compact ? 10.5 : 14) + '" font-weight="600" fill="' + (i === 1 ? '#204d33' : '#16161a') + '">' + mult(vv) + '</text>';
+      } else {
+        s += '<text x="' + (x1 + (compact ? 4 : 8)) + '" y="' + (y + (compact ? 12 : 14)) + '" font-size="' + (compact ? 10.5 : 13.5) + '" fill="#9c9ca4">—</text>';
+      }
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function render(){
+    var m = compute();
+    var hostW = $('wf-chart') && $('wf-chart').clientWidth ? $('wf-chart').clientWidth : 620;
+    var compactWf = hostW > 0 && hostW < 400;
+    var compactBand = hostW > 0 && hostW < 400;
+
+    // mini ratios in the form
+    $('mini-proas').textContent = mult(m.pROAS);
+    $('mini-groas').textContent = mult(m.gROAS);
+    $('mini-mer').textContent = mult(m.mROAS);
+    $('safe-mini').value = m.safeROAS != null ? mult(m.safeROAS) : '—';
+    $('line-note').innerHTML = m.beROAS != null
+      ? 'Break-even ROAS <b>' + mult(m.beROAS) + '</b> (1 ÷ ' + Math.round(m.margin * 100) + '% margin) · safe line <b>' + (m.safeROAS != null ? mult(m.safeROAS) : '—') + '</b> (1 ÷ (' + Math.round(m.margin * 100) + '% − ' + Math.round(m.target * 100) + '%)). At the safe line the account keeps its ' + Math.round(m.target * 100) + '% net margin after the media bill.'
+      : 'The safe line needs a contribution margin higher than the net profit target (currently ' + Math.round(m.margin * 100) + '% vs ' + Math.round(m.target * 100) + '%).';
+
+    // stats
+    $('st-mer').textContent = mult(m.mROAS);
+    $('st-mer-s').textContent = 'GA4 ' + mult(m.gROAS) + ' · platform ' + mult(m.pROAS) + ' · actual ' + usd(m.arev) + ' ÷ ' + usd(m.spend) + ' spend';
+    $('st-over').textContent = m.over > 0 ? usd(m.over) : usd(0);
+    $('st-over-s').textContent = m.over > 0
+      ? fmtPct(m.overPct) + ' of the ' + usd(m.prev) + ' the platform reports' + (m.over > 0 ? '' : '')
+      : 'platform reports no more than the backend booked';
+    $('st-cov').textContent = fmtPct(m.cov);
+    $('st-cov-s').textContent = 'GA4 ' + usd(m.grev) + ' vs actual ' + usd(m.arev) + (m.gdeduct ? ' · refunds deducted' : ' · ' + fmtPct(m.covNet) + ' net of refunds');
+    $('st-safe').textContent = m.safeROAS != null ? mult(m.safeROAS) : '—';
+    $('st-safe-s').textContent = m.beROAS != null
+      ? 'break-even ' + mult(m.beROAS) + ' · ' + Math.round(m.margin * 100) + '% margin, ' + Math.round(m.target * 100) + '% net target'
+      : 'margin must exceed the net profit target';
+    $('st-cpa').textContent = m.aCPA != null ? usd(m.aCPA, 2) : '—';
+    $('st-cpa-s').textContent = 'platform ' + (m.pCPA != null ? usd(m.pCPA, 2) : '—') + ' · GA4 ' + (m.gCPA != null ? usd(m.gCPA, 2) : '—');
+    $('st-spread').textContent = m.spread != null ? mult(m.spread) : '—';
+    $('st-spread-s').textContent = 'platform ' + mult(m.pROAS) + ' − GA4 ' + mult(m.gROAS) + ' — the width of the credible band';
+
+    var pill = $('verdict-pill');
+    pill.textContent = m.verdict.pill;
+    pill.className = 'pill ' + m.verdict.cls;
+    $('verdict-text').innerHTML = m.verdict.text;
+
+    // waterfall
+    m.wfAria = 'Waterfall from platform-reported revenue ' + usd(m.prev) + ' down four causes to actual revenue ' + usd(m.arev) + ': ' +
+      CAUSES.map(function(c){ return c.short + ' ' + usd(m.amt[c.id]); }).join(', ') + '. GA4 reported ' + usd(m.grev) + '.';
+    $('wf-chart').innerHTML = compactWf ? wfSvgCompact(m) : wfSvgWide(m);
+    $('wf-note').innerHTML = m.gap > 0
+      ? 'Platform <b>' + usd(m.prev) + '</b> − view-through <b>' + usd(m.amt.vt) + '</b> − cookie <b>' + usd(m.amt.cd) + '</b> − UTM / Direct <b>' + usd(m.amt.ud) + '</b> − returns <b>' + usd(m.amt.cr) + '</b> = actual <b>' + usd(m.arev) + '</b>. Dashed line = GA4 reported <b>' + usd(m.grev) + '</b>. The four causes are allocated from the measured ' + usd(m.gap) + ' gap by the weights printed on the cards below.'
+      : 'Platform reports ' + usd(m.prev) + ' and the backend ' + usd(m.arev) + ': there is no platform overstatement to split in these numbers. Check the pixel and server events before reading the split.';
+
+    // ROAS band
+    m.bandAria = 'ROAS ladder: GA4 ' + mult(m.gROAS) + ', blended MER ' + mult(m.mROAS) + ', platform ' + mult(m.pROAS) + '; safe line ' + mult(m.safeROAS) + ', break-even ' + mult(m.beROAS) + '.';
+    $('band-chart').innerHTML = compactBand ? bandSvgCore(m, true) : bandSvgCore(m, false);
+    $('band-note').innerHTML = (m.safeROAS != null && m.gROAS != null && m.pROAS != null)
+      ? 'Shaded = the credible band from GA4 (<b>' + mult(m.gROAS) + '</b>) to the platform (<b>' + mult(m.pROAS) + '</b>); the point is the blended MER (<b>' + mult(m.mROAS) + '</b>). Dashed accent = safe line <b>' + mult(m.safeROAS) + '</b>; dotted = break-even <b>' + mult(m.beROAS) + '</b>. The whole band is ' + (m.gROAS >= m.safeROAS ? 'above the safe line — the decision does not depend on the source.' : (m.pROAS < m.safeROAS ? 'below the safe line — every count loses money.' : 'split by the safe line — only the backend MER can make the call.'))
+      : 'Set the contribution margin and net profit target to place the safe line against the three ROAS values.';
+
+    // cause cards
+    var ch = '';
+    CAUSES.forEach(function(c, i){
+      var a = m.amt[c.id], sh = m.shares[c.id];
+      ch += '<div class="cause' + (a > 0 ? '' : ' cause--zero') + '">'
+          + '<div class="cause-h"><span class="cause-rank">' + c.rank + '</span>'
+          + '<span class="cause-cat">' + esc(c.name) + ' · ' + fmtPct(sh) + ' of the gap</span>'
+          + '<span class="cause-amt">' + usd(a) + '</span></div>'
+          + '<p class="cause-t">' + esc(c.name) + ' — ' + esc(c.short) + '</p>'
+          + '<p class="cause-d">' + esc(c.d) + '</p>'
+          + '<p class="cause-f"><b>Weight:</b> ' + esc(c.rule) + ' = ' + m.w[c.id].toFixed(3) + ' ÷ ' + m.sumW.toFixed(3) + '. <b>Check:</b> ' + esc(c.f) + '</p>'
+          + '</div>';
+    });
+    $('cause-list').innerHTML = ch;
+    $('cause-note').innerHTML = m.gap > 0
+      ? (m.even
+          ? 'Your inputs leave every cause weight at zero, so the ' + usd(m.gap) + ' gap is split evenly across the four causes. '
+          : 'Weights sum to <b>' + m.sumW.toFixed(3) + '</b> and each cause takes ' + usd(m.gap) + ' × weight ÷ ' + m.sumW.toFixed(3) + ' — the four add up to the gap exactly. ') +
+        'Weights are a model of how the overstatement is built from the mix you entered, not a reading of your pixel: use the order as the priority list for a tracking audit.'
+      : 'There is no positive platform gap to allocate, so every cause shows $0.';
+
+    // source table
+    var rows = [
+      {name: 'Platform reported', conv: m.pconv, rev: m.prev, roas: m.pROAS, cpa: m.pCPA, cls: ''},
+      {name: 'GA4 reported', conv: m.gconv, rev: m.grev, roas: m.gROAS, cpa: m.gCPA, cls: ''}
+    ];
+    if (!m.gdeduct && m.grev > 0 && m.rho > 0) {
+      rows.push({name: 'GA4 net of refunds*', conv: m.gconvNet, rev: m.grevNet, roas: m.gROASNet, cpa: m.gCPANet, cls: ''});
+    }
+    rows.push({name: 'Actual (Shopify / backend)', conv: m.aord, rev: m.arev, roas: m.mROAS, cpa: m.aCPA, cls: 'now'});
+    var th = '';
+    rows.forEach(function(r){
+      var vs = '—', vcls = '';
+      if (r.roas != null && m.safeROAS != null) {
+        var d = (r.roas / m.safeROAS - 1) * 100;
+        vs = (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(0) + '%';
+        vcls = d >= 0 ? ' class="ok"' : ' class="no"';
+      }
+      th += '<tr class="' + r.cls + '"><td>' + esc(r.name) + '</td>'
+          + '<td class="c-conv">' + grp(r.conv) + '</td>'
+          + '<td>' + usd(r.rev) + '</td>'
+          + '<td>' + mult(r.roas) + '</td>'
+          + '<td class="c-cpa">' + (r.cpa != null ? usd(r.cpa, 2) : '—') + '</td>'
+          + '<td' + vcls + '>' + vs + '</td></tr>';
+    });
+    $('src-body').innerHTML = th;
+    $('src-note').innerHTML = '*GA4 net of refunds removes the ' + Math.round(m.rho * 100) + '% return rate from the GA4 purchase count and revenue — GA4 does not deduct refunds itself. “vs safe line” is ROAS ÷ ' + (m.safeROAS != null ? mult(m.safeROAS) : '—') + ' − 1. CPA = spend ÷ conversions. Blended MER = actual net revenue ÷ total ad spend (' + usd(m.spend) + ').';
+
+    LAST = m;
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var m = LAST, L = [];
+    var names = {};
+    for (var i = 0; i < CAUSES.length; i++) names[CAUSES[i].id] = CAUSES[i].name;
+    L.push('**Attribution Discrepancy Checkup — Meta vs GA4 vs backend**');
+    L.push('');
+    L.push('ROAS: platform **' + mult(m.pROAS) + '** · GA4 ' + mult(m.gROAS) + ' · blended MER (actual) **' + mult(m.mROAS) + '** (' + usd(m.arev) + ' ÷ ' + usd(m.spend) + ' spend)');
+    if (m.over > 0) {
+      L.push('Platform overstatement: **' + usd(m.over) + '** (' + fmtPct(m.overPct) + ' of platform revenue) · GA4 coverage: ' + fmtPct(m.cov) + (m.gdeduct ? '' : ' (' + fmtPct(m.covNet) + ' net of refunds)'));
+    } else {
+      L.push('Platform overstatement: none — the platform reports ' + usd(m.prev) + ' against ' + usd(m.arev) + ' booked by the backend · GA4 coverage: ' + fmtPct(m.cov) + (m.gdeduct ? '' : ' (' + fmtPct(m.covNet) + ' net of refunds)'));
+    }
+    L.push('Safe ROAS line: **' + mult(m.safeROAS) + '** (break-even ' + mult(m.beROAS) + ' · ' + Math.round(m.margin * 100) + '% margin, ' + Math.round(m.target * 100) + '% net profit target)');
+    L.push('Verdict: **' + m.verdict.pill + '** — ' + m.verdict.text.replace(/\*\*/g, ''));
+    L.push('');
+    if (m.gap > 0) {
+      L.push('**Gap split — ' + usd(m.gap) + '**');
+      CAUSES.forEach(function(c){ L.push('- ' + c.name + ': ' + usd(m.amt[c.id]) + ' (' + fmtPct(m.shares[c.id]) + ')'); });
+      L.push('');
+    }
+    L.push('Sources: platform ' + grp(m.pconv) + ' conv / ' + usd(m.prev) + ' · GA4 ' + grp(m.gconv) + ' / ' + usd(m.grev) + ' · actual ' + grp(m.aord) + ' orders / ' + usd(m.arev) + ' net');
+    L.push('Mix: retargeting ' + Math.round(m.r * 100) + '% · view-through ' + Math.round(m.v * 100) + '% · cookie/iOS consent ' + Math.round(m.c * 100) + '% · returns ' + (m.rho * 100).toFixed(1).replace(/\.0$/, '') + '% · discount ' + Math.round(m.delta * 100) + '%' + (m.pdeduct ? ' · platform deducts returns' : ' · platform keeps returns') + (m.grossdisc ? ' · platform reports pre-discount' : '') + (m.gdeduct ? ' · GA4 deducts refunds' : ''));
+    L.push('Free Meta vs GA4 Attribution Discrepancy Checker — https://hmadae.github.io/tools/attribution-discrepancy-checker.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2600);
+  }
+  function fallbackCopy(t){
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? 'Copied — paste it into Slack or Notion.' : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){ toast('Copied — paste it into Slack or Notion.'); }, function(){ fallbackCopy(t); });
+    } else {
+      fallbackCopy(t);
+    }
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    ['spend', 'pconv', 'prev', 'gconv', 'grev', 'aord', 'arev', 'retshare', 'viewshare', 'consent', 'retrate', 'discrate', 'margin', 'target'].forEach(function(k){
+      var el = $(k);
+      if (el) el.value = p[k];
+    });
+    $('pdeduct').checked = !!p.pdeduct;
+    $('grossdisc').checked = !!p.grossdisc;
+    $('gdeduct').checked = !!p.gdeduct;
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].className = btns[i].getAttribute('data-preset') === name ? 'preset is-on' : 'preset';
+    }
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) {
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    ['spend', 'pconv', 'prev', 'gconv', 'grev', 'aord', 'arev', 'retshare', 'viewshare', 'consent', 'retrate', 'discrate', 'margin', 'target'].forEach(function(id){
+      var el = $(id);
+      el.addEventListener('input', function(){ render(); });
+      el.addEventListener('change', function(){ render(); });
+    });
+    ['pdeduct', 'grossdisc', 'gdeduct'].forEach(function(id){
+      $(id).addEventListener('change', function(){ render(); });
+    });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown()); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    var p = null;
+    try { p = new URLSearchParams(location.search).get('p'); } catch (e) {}
+    if (p && PRESETS[p]) loadPreset(p); else loadPreset('skincare');
+  }
+
+  window.__attr = {loadPreset: loadPreset, render: render, summary: summaryMarkdown, state: function(){ return LAST; }};
+
+  init();
+})();
+</script>
+</body>
+</html>
