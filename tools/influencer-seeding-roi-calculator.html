@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UGC &amp; influencer seeding ROI calculator — effective seeding CPA, MER, contribution profit and break-even post rate</title>
+<meta name="description" content="Free UGC and influencer seeding ROI calculator: pick the seeding model (product seeding, flat fee + affiliate, hybrid), enter creators shipped, COGS + shipping, flat fee, affiliate commission, whitelisting rate, boosting budget and ROAS, post rate, views, CTR, CVR, AOV and gross margin. Get the effective seeding CPA, seeding MER, contribution profit, break-even CVR and break-even post rate, cash outlay vs inventory cost, a sample-size gate, a post rate × CVR heatmap, a waterfall and a shareable URL / JSON. No login, nothing uploaded.">
+<link rel="canonical" href="https://hmadae.github.io/tools/influencer-seeding-roi-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="UGC &amp; influencer seeding ROI calculator — effective seeding CPA, MER and break-even post rate">
+<meta property="og:description" content="Enter the seeding model, shipment economics and funnel: get the effective seeding CPA, MER, contribution profit, break-even CVR and post rate, cash outlay vs inventory cost, a sample gate, a post rate × CVR heatmap and a waterfall — in the browser, nothing uploaded.">
+<meta property="og:url" content="https://hmadae.github.io/tools/influencer-seeding-roi-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-influencer-seeding-roi-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UGC &amp; influencer seeding ROI calculator — effective CPA, MER, break-even post rate">
+<meta name="twitter:description" content="Free, no login: price a gifting or paid seeding program all-in — effective seeding CPA, MER, contribution profit, break-even CVR and post rate, cash outlay vs inventory cost, heatmap and waterfall.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-influencer-seeding-roi-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- UGC & influencer seeding ROI calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:24ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:62ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule)}
+.calc-out{padding:26px 26px 22px;background:var(--cream)}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:26px;padding-top:20px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field input.is-off{background:var(--cream);color:var(--faint);cursor:not-allowed}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.wrap{white-space:normal;line-height:1.35}
+.table-mini td.basis{white-space:normal;line-height:1.35;color:var(--muted);font-size:11.5px;text-align:left}
+.table-mini tr.total td{font-weight:600;background:#fcfbf8}
+.table-mini tr.zero td{color:var(--faint)}
+.table-mini tr.now td{background:#fff;font-weight:600}
+.table-mini tr.tgt td{background:#eef5ef}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.scn-sub{display:block;font-weight:400;font-size:10.5px;color:var(--muted);margin-top:1px}
+.split-bar{display:flex;height:14px;border:1px solid var(--rule);background:var(--cream);margin:4px 0 6px}
+.split-bar i{display:block;height:100%}
+.split-bar .inv{background:#8c6a3f}
+.split-bar .cash{background:#a8432a}
+.split-legend{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.split-legend b{color:var(--ink);font-weight:600}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .table-mini .c-basis,.table-mini .c-posts,.table-mini .c-rev{display:none}
+  .gate-row{grid-template-columns:86px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:26px;line-height:1.1;margin:4px 0 6px}
+  #print-summary .pr-k{font-size:9.5px;letter-spacing:.12em;color:#6e6a63;margin:0 0 4px}
+  #print-summary .pr-meta{font-size:11px;color:#6e6a63;margin:0 0 10px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:10.5px;margin:0 0 10px}
+  #print-summary th,#print-summary td{text-align:left;padding:3px 5px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:11px;line-height:1.55;border:1px solid #dcd9d3;padding:8px 10px;margin:0 0 10px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:6px 8px 2px;margin:0 0 10px;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto}
+  #print-summary .pr-fine{font-size:9px;color:#6e6a63;line-height:1.5;margin:8px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"UGC & Influencer Seeding ROI Calculator","url":"https://hmadae.github.io/tools/influencer-seeding-roi-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for UGC and influencer product-seeding programs. Pick the seeding model (Product Seeding, Flat Fee + Affiliate, Hybrid), enter creators shipped, product COGS and shipping, flat fee per post, affiliate commission, whitelisting rate and paid usage fee, boosting budget and boost ROAS, post rate, average views, CTR, CVR, AOV and gross margin. Get the effective seeding CPA, seeding MER, contribution profit, cash outlay versus inventory cost, break-even conversion rate, break-even post rate, a sample-size gate on creators and clicks, a post rate × CVR contribution-profit heatmap, a gross-profit-to-contribution waterfall, shareable URL parameters, JSON export and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-21","availability":"https://schema.org/InStock"},"featureList":["Three seeding models: Product seeding (inventory only), Flat fee + affiliate (cash only), Hybrid (product + flat fee + affiliate + boosting)","Inputs: creators shipped, post rate, product COGS, shipping and fulfillment, flat fee per post, affiliate commission, whitelisting rate, paid usage fee, boosting budget, boost ROAS, average views per post, CTR, CVR, AOV and gross margin","Effective seeding CPA (all-in investment divided by orders) and cash-only CPA beside gross profit per order","Seeding MER (revenue divided by all-in investment) and cash MER (revenue divided by cash outlay)","Contribution profit after inventory cost and every cash line, with its percent of revenue","Cash outlay vs inventory cost split: COGS of gifted units separated from shipping, flat fees, paid usage fees, affiliate commission and the boosting budget","Break-even conversion rate (with boosted gross profit included) and break-even post rate (solved from contribution = 0)","Sample-size gate: warns below 20 creators or 500 clicks, directional below 30 orders, readable above all three, with a 95% Wilson range on CVR and contribution","An SVG heatmap of contribution profit across post rate (columns) and conversion rate (rows), with today's cell outlined","An SVG waterfall from gross profit through inventory and each cash cost line to contribution profit","A cost-line table with basis, amount and share, plus a three-lever scenario table","Copy share link (all inputs encoded in URL parameters), Copy JSON (inputs and outputs), Copy Markdown summary and Print summary","Three one-click presets: skincare product seeding, an 8-creator hybrid pilot, and fashion flat fee + affiliate","Runs entirely in the browser - no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"UGC & influencer seeding ROI calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What ROI should an influencer seeding program return?","acceptedAnswer":{"@type":"Answer","text":"There is no universal number — the only honest benchmark is your own break-even. A seeding program is worth running when contribution profit is positive after inventory and every cash line, which is the same as saying the effective seeding CPA is below gross profit per order. On the default preset the all-in investment is $1,627.50 for 42.77 orders — $38.05 an order against $59.56 of gross profit, +$21.50 net, a 2.52× seeding MER and +$920 contribution. Change the margin, the post rate or the fee and the break-even moves with them; a benchmark ROAS copied from another brand does not."}},{"@type":"Question","name":"How is the effective seeding CPA calculated?","acceptedAnswer":{"@type":"Answer","text":"Effective seeding CPA = (inventory cost + cash outlay) ÷ orders. On the default preset that is ($480 + $1,147.50) ÷ 42.77 = $38.05. The cash-only CPA divides only the cash outlay: $1,147.50 ÷ 42.77 = $26.83. The $11.22 difference is the $8 COGS of every gifted unit — product that left the warehouse whether or not the creator posted. Compare the all-in number with gross profit per order ($59.56 here), not with revenue."}},{"@type":"Question","name":"What is the difference between cash outlay and inventory cost?","acceptedAnswer":{"@type":"Answer","text":"Inventory cost is the COGS of the units you gave away: creators shipped × product COGS ($60 × $8 = $480 on the default preset), paid for every creator shipped, posted or not. Cash outlay is everything that leaves the bank: shipping and fulfillment ($300), flat fees, paid usage fees ($247.50), affiliate commission and the boosting budget ($600) — $1,147.50 here, 70.5% of the $1,627.50 total investment. Shipping is counted as cash, not inventory; the two together are the all-in investment the CPA is built on."}},{"@type":"Question","name":"How does the break-even conversion rate work?","acceptedAnswer":{"@type":"Answer","text":"Break-even CVR is the conversion rate at which the program earns exactly zero. Break-even orders = (fixed costs − gross profit from the boosted revenue) ÷ (AOV × (gross margin − affiliate commission)); break-even CVR = break-even orders ÷ clicks. On the default preset: fixed costs $1,627.50, boosted gross profit $1,200 × 62% = $744, so (1,627.50 − 744) ÷ ($68 × 62%) = 20.96 orders, and 20.96 ÷ 2,673 clicks = 0.78%. You are at 1.60%. On the 8-creator pilot preset the break-even CVR is 2.26% against 1.40% today."}},{"@type":"Question","name":"How does the break-even post rate work?","acceptedAnswer":{"@type":"Answer","text":"It solves contribution = 0 for the number of published posts, holding views, CTR and CVR fixed. Each post has to return more than its own flat fee and expected paid usage fee: on the default preset a post returns 4,500 × 1.8% × 1.6% × $68 = $88.13 of organic revenue, $54.64 at 62% margin, less $7.50 of expected usage fee = $47.14; the $636 left after boosted gross profit ÷ $47.14 = 13.5 posts, 22.5% of the 60 creators shipped (you are at 55%). When a flat fee is large against what one post earns, no post rate clears — the Wellness pilot needs 67.1 posts from 8 creators, a rate above 100% — and the calculator says so instead of printing a number you could never hit."}},{"@type":"Question","name":"Why does the calculator warn about a small sample?","acceptedAnswer":{"@type":"Answer","text":"Because a seeding result from a handful of creators is mostly variance. The calculator gates on three numbers: at least 20 creators shipped, 500 clicks and 30 orders. Below 20 creators or 500 clicks the verdict is NOISY; between that and 30 orders it is DIRECTIONAL; above all three it is READABLE. It also prints the 95% Wilson interval on the CVR you entered. On the 8-creator pilot (400 clicks, 5.6 orders) CVR could be 0.63%–3.10%, which puts contribution between −$222 and +$115 — the sign is not settled. On the default preset, 42.77 orders on 2,673 clicks give 1.19%–2.15% and +$457 to +$1,539. The thresholds are planning rules of thumb, not a proof."}},{"@type":"Question","name":"How are whitelisting and boosting counted?","acceptedAnswer":{"@type":"Answer","text":"Whitelisting rate is the share of published posts you license to run as ads (15% of 33 posts = 4.95 licensed posts on the default preset). Each licensed post carries the paid usage fee ($50 → $247.50). The boosting budget counts as cash outlay only when at least one post is licensed; boosted revenue = boosting budget × boost ROAS ($600 × 2.0 = $1,200) and earns your gross margin like any other sale. Affiliate commission is charged on organic seeded revenue only, not on boosted ad revenue. Boost ROAS is an assumption you set — the tool does not read an ad account."}},{"@type":"Question","name":"Can I share the inputs, export JSON or print a summary?","acceptedAnswer":{"@type":"Answer","text":"Yes, all three happen in the page. Copy share link encodes every input as URL parameters (for example ?m=hybrid&n=40&...) so opening the link restores the same calculation. Copy JSON gives the inputs and the computed outputs together for a spreadsheet or a ticket. Print summary opens the browser print dialog on a one-page print view with the inputs, outputs, verdict, both charts and the lever table. Nothing is uploaded: no account, no cookie and no analytics."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#kits">Products</a>
+      <a href="../products/ad-profit-os.html">Ad Profit OS</a>
+      <a href="../products/creative-test-autopilot.html">Test Autopilot</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown Kit</a>
+      <a href="../products/white-label-client-report-kit.html">Report Kit</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit Kit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO Kit</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../free-ecommerce-growth-checklist.html">Free checklist</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>UGC &amp; influencer seeding ROI calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · no login · runs in your browser</p>
+    <h1>Free product is never free. Price the seeding program the way the P&amp;L does.</h1>
+    <p class="lede">Product seeding looks like the cheapest channel in the plan — no CPM, no bid, just a box on a courier van. Then the product leaves the warehouse whether or not anyone posts, the flat fee is paid per published post, the commission comes off every order and the best posts get paid amplification on top. Pick the <strong>seeding model</strong>, enter the shipment economics and the funnel, and this page returns the <strong>effective seeding CPA</strong>, the <strong>seeding MER</strong>, the <strong>contribution profit</strong>, the <strong>cash outlay vs inventory cost split</strong>, the <strong>break-even CVR and break-even post rate</strong> and a <strong>sample-size gate</strong> that says when the numbers are still noise — plus a <strong>heatmap</strong>, a <strong>waterfall</strong> and a shareable URL / JSON.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="product">Skincare · Product seeding</button>
+      <button class="preset" type="button" data-preset="pilot">Wellness · Hybrid pilot (8)</button>
+      <button class="preset" type="button" data-preset="fee">Fashion · Flat fee + affiliate</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The seeding program</h2>
+        <div class="field">
+          <label for="model">Seeding model <span>what you pay for</span></label>
+          <select id="model">
+            <option value="product" selected>Product seeding — product only</option>
+            <option value="fee">Flat fee + affiliate — no product shipped</option>
+            <option value="hybrid">Hybrid — product + flat fee + affiliate</option>
+          </select>
+          <p class="calc-note" id="model-note" style="margin:6px 0 0">—</p>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="creators">Creators shipped <span>count</span></label>
+            <input id="creators" type="number" min="0" max="100000" step="1" value="60" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="postrate">Post rate <span>% of shipped</span></label>
+            <input id="postrate" type="number" min="0" max="100" step="1" value="55" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cogs">Product COGS <span>USD / unit</span></label>
+            <input id="cogs" type="number" min="0" max="100000" step="0.5" value="8" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="ship">Shipping &amp; fulfillment <span>USD / unit</span></label>
+            <input id="ship" type="number" min="0" max="100000" step="0.5" value="5" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="fee">Flat fee <span>USD / published post</span></label>
+            <input id="fee" type="number" min="0" max="100000" step="5" value="120" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="aff">Affiliate commission <span>% organic</span></label>
+            <input id="aff" type="number" min="0" max="100" step="1" value="0" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="wl">Whitelisting / paid usage <span>% of posts</span></label>
+            <input id="wl" type="number" min="0" max="100" step="1" value="15" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="wlfee">Paid usage fee <span>USD / licensed post</span></label>
+            <input id="wlfee" type="number" min="0" max="100000" step="5" value="50" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="boost">Boosting budget <span>USD</span></label>
+            <input id="boost" type="number" min="0" max="10000000" step="50" value="600" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="broas">Boost ROAS <span>× on boost spend</span></label>
+            <input id="broas" type="number" min="0" max="100" step="0.1" value="2" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:-2px 0 4px">Whitelisting = the share of published posts you license to run as ads. Paid usage fees and the boosting budget count only against licensed posts — a 0% whitelisting rate switches boosting off.</p>
+
+        <h2 class="grp">The content funnel</h2>
+        <div class="field">
+          <label for="views">Average views per post <span>organic</span></label>
+          <input id="views" type="number" min="0" max="100000000" step="100" value="4500" inputmode="numeric">
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="ctr">Click-through rate <span>% of views</span></label>
+            <input id="ctr" type="number" min="0" max="100" step="0.1" value="1.8" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="cvr">Conversion rate <span>% of clicks</span></label>
+            <input id="cvr" type="number" min="0" max="100" step="0.1" value="1.6" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The store economics</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="aov">AOV <span>USD</span></label>
+            <input id="aov" type="number" min="0" max="1000000" step="1" value="68" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="gm">Gross margin <span>% of revenue</span></label>
+            <input id="gm" type="number" min="0" max="100" step="1" value="62" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:-2px 0 0">Post rate = creators who publish ÷ creators shipped · CTR = clicks ÷ views · CVR = orders ÷ clicks · gross margin = what a sale leaves after product cost, payment fees and outbound shipping on the sold order (the gifted unit is counted separately as inventory). Affiliate commission is charged on organic seeded revenue only, not on boosted ad revenue.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The diagnosis</h2>
+        <div class="stats">
+          <div class="stat"><div class="k">Contribution profit</div><div class="v" id="st-profit">—</div><div class="s" id="st-profit-s">—</div></div>
+          <div class="stat"><div class="k">Effective seeding CPA</div><div class="v" id="st-cpa">—</div><div class="s" id="st-cpa-s">—</div></div>
+          <div class="stat"><div class="k">Seeding MER (all-in)</div><div class="v" id="st-mer">—</div><div class="s" id="st-mer-s">—</div></div>
+          <div class="stat"><div class="k">Cash outlay</div><div class="v" id="st-cash">—</div><div class="s" id="st-cash-s">—</div></div>
+          <div class="stat"><div class="k">Inventory cost</div><div class="v" id="st-inv">—</div><div class="s" id="st-inv-s">—</div></div>
+          <div class="stat"><div class="k">Break-even CVR</div><div class="v" id="st-becvr">—</div><div class="s" id="st-becvr-s">—</div></div>
+          <div class="stat"><div class="k">Break-even post rate</div><div class="v" id="st-berate">—</div><div class="s" id="st-berate-s">—</div></div>
+          <div class="stat"><div class="k">Total revenue</div><div class="v" id="st-rev">—</div><div class="s" id="st-rev-s">—</div></div>
+        </div>
+
+        <div class="stage" id="stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gate">
+          <span class="pill pill--warn" id="gate-pill">SAMPLE GATE</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Post rate × CVR — contribution profit</h2>
+        <div class="chart" id="map-chart">—</div>
+        <p class="calc-note" id="map-note">—</p>
+
+        <h2 style="margin-top:20px">Gross profit → contribution profit</h2>
+        <div class="chart" id="wf-chart">—</div>
+        <p class="calc-note" id="wf-note">—</p>
+
+        <h2 style="margin-top:20px">Where the money goes</h2>
+        <div id="split">—</div>
+        <div class="table-wrap">
+          <table class="table-mini" id="cost-table">
+            <thead><tr><th>Cost line</th><th class="c-basis">Basis</th><th>Amount</th><th>Share</th></tr></thead>
+            <tbody id="cost-body"><tr><td colspan="4">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="cost-note">—</p>
+
+        <h2 style="margin-top:20px">Three levers, holding everything else</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Scenario</th><th class="c-posts">Posts</th><th>Orders</th><th class="c-rev">Revenue</th><th>Contribution</th><th>CPA</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <!-- CTA: Ad Profit Suite while the 7th kit is in production; swap both links when it ships. -->
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit Suite · $89 Solo / $109 Agency</p>
+          <p class="res-next__t">This calculator prices one seeding program in your browser. <b>Ad Profit Suite</b> is the working version: Competitor Ad Teardown Kit → Creative Test Autopilot → Ad Profit OS → White-Label Client Report Kit in one loop — break-even ROAS from six numbers, SCALE / KEEP / CUT on every campaign and creative, a fatigue date, a Monday digest and 36 kit files plus a 5-page Suite guide in 7 download files. <b>$89</b> Solo, <b>$109</b> Agency — $136 / $156 bought separately, save $47.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://hmadae.github.io/products/ad-profit-suite.html" rel="noopener">See Ad Profit Suite — $89 →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures in USD and plain arithmetic on the numbers you enter. It does not price taxes, repeat purchases or LTV, or the hours spent managing creators, and the boost ROAS and sample gates are planning assumptions — not a promise. Press a preset to see a worked example, then replace every number with your own.</p>
+  </div>
+</section>
+
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A seeding program does not fail loudly. It fails quietly in three places: the product that shipped to creators who never posted, the flat fee paid for a post that was worth less than the fee, and the report that quoted a CPA built only on cash and forgot the inventory. This page prices all of it on one line — what the program cost all-in, what it returned, where the break-even sits on both gates (conversion rate and post rate), and whether the sample is large enough that the number means anything yet.</p>
+
+    <h2>What the numbers mean</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Number</th><th>Formula</th><th>What it tells you</th></tr></thead>
+        <tbody>
+          <tr><td><b>Posts</b></td><td>creators shipped × post rate</td><td>How many published posts the shipment actually produced — the first number gifting programs overestimate.</td></tr>
+          <tr><td><b>Views → clicks → orders</b></td><td>posts × average views; × CTR; × CVR</td><td>The funnel every seeded post runs through before it becomes an order.</td></tr>
+          <tr><td><b>Revenue</b></td><td>organic orders × AOV + boosting budget × boost ROAS</td><td>Organic seeded sales plus the sales behind whitelisted posts you paid to amplify.</td></tr>
+          <tr><td><b>Gross profit</b></td><td>revenue × gross margin</td><td>What the sales leave after product cost, payment fees and outbound shipping on the sold orders.</td></tr>
+          <tr><td><b>Inventory cost</b></td><td>creators shipped × product COGS</td><td>The goods you gave away, at cost — paid for every creator shipped, posted or not.</td></tr>
+          <tr><td><b>Cash outlay</b></td><td>shipping + flat fees + paid usage fees + affiliate commission + boosting budget</td><td>Cash that actually leaves the bank. Shipping sits here, not in inventory.</td></tr>
+          <tr><td><b>Total investment</b></td><td>inventory cost + cash outlay</td><td>The all-in cost of the program — the number the seeding CPA is built on.</td></tr>
+          <tr><td><b>Contribution profit</b></td><td>gross profit − total investment</td><td>What the seeding program adds (or takes) after everything is paid for.</td></tr>
+          <tr><td><b>Effective seeding CPA</b></td><td>total investment ÷ orders</td><td>All-in cost per order, gifted product included. Compare it with gross profit per order, not with AOV.</td></tr>
+          <tr><td><b>Seeding MER</b></td><td>revenue ÷ total investment</td><td>Revenue returned per $1 of all-in spend. Cash MER divides by cash outlay only.</td></tr>
+          <tr><td><b>Break-even CVR</b></td><td>break-even orders ÷ clicks; break-even orders = (fixed costs − boosted gross profit) ÷ (AOV × (gross margin − affiliate %))</td><td>The conversion rate at which the program earns exactly zero, with today's posts, views and CTR held fixed.</td></tr>
+          <tr><td><b>Break-even post rate</b></td><td>break-even posts ÷ creators shipped (contribution = 0 solved for posts)</td><td>How many of the shipped creators have to publish before the program breaks even.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Worked example: the default preset, walked through</h2>
+    <p>On the default preset a skincare brand ships its $68 product to <b>60 creators</b> at <b>$8 COGS</b> and <b>$5 shipping</b> (product seeding: no flat fee, no affiliate commission). 55% of them post, each post averages 4,500 organic views at 1.8% CTR and 1.6% CVR, 15% of the posts are whitelisted at $50 each, and a $600 boosting budget runs at a 2.0× ROAS. The gross margin is 62%.</p>
+    <ul>
+      <li><b>Funnel:</b> 60 × 55% = 33 posts → 33 × 4,500 = 148,500 views → × 1.8% = 2,673 clicks → × 1.6% = 42.77 orders → × $68 = <b>$2,908</b> organic revenue.</li>
+      <li><b>Boost:</b> 33 × 15% = 4.95 licensed posts carry the $600 budget at 2.0× = <b>$1,200</b> boosted revenue. Total revenue <b>$4,108</b>, gross profit $4,108 × 62% = <b>$2,547</b>.</li>
+      <li><b>Inventory cost:</b> 60 × $8 = <b>$480</b>. <b>Cash outlay:</b> shipping 60 × $5 = $300 + paid usage 4.95 × $50 = $248 + boosting $600 = <b>$1,148</b>. Total investment <b>$1,628</b>.</li>
+      <li><b>Contribution profit:</b> $2,547 − $1,628 = <b>+$920</b>, 22.4% of revenue. <b>Effective seeding CPA</b> $1,628 ÷ 42.77 = <b>$38.05</b> against $59.56 gross profit an order — $21.50 net per order. Seeding MER 2.52× (cash-only 3.58×).</li>
+      <li><b>Break-even:</b> CVR <b>0.78%</b> (20.96 orders on the same 2,673 clicks) and post rate <b>22.5%</b> (13.5 posts of 60). Today's 1.60% and 55% clear both by roughly 2.4×.</li>
+      <li><b>Sample gate:</b> 60 creators and 2,673 clicks pass both gates; the 95% CVR range is 1.19–2.15%, which puts contribution between <b>+$457</b> and <b>+$1,539</b>.</li>
+    </ul>
+
+    <h2>Cash outlay vs inventory cost: why the cash-only CPA lies</h2>
+    <p>Gifted product feels free and is not. <b>Inventory cost</b> is the COGS of every unit that left the warehouse — 60 × $8 = $480 on the default preset — and it is paid whether the creator posts or not. <b>Cash outlay</b> is everything that left the bank: shipping, flat fees, paid usage fees, affiliate commission and the boosting budget — $1,148 here, <b>70.5%</b> of the $1,628 investment.</p>
+    <p>The all-in <b>effective seeding CPA</b> is $38.05; the cash-only CPA is $1,147.50 ÷ 42.77 = <b>$26.83</b>. Quote the cash-only number to yourself and you are hiding $480 of product in a drawer. The two lines are printed side by side in every tool that quotes a CPA, and the all-in one is the one to compare with gross profit per order.</p>
+
+    <h2>Two break-evens: conversion rate and post rate</h2>
+    <p>A seeding program has two independent gates, and a plan only works when it clears both.</p>
+    <p><b>The conversion gate</b> holds the content and clicks fixed: break-even orders = (fixed costs − gross profit from boosted revenue) ÷ (AOV × (gross margin − affiliate commission)), then break-even CVR = break-even orders ÷ clicks. On the default preset: fixed costs $1,627.50, boosted gross profit $1,200 × 62% = $744, so (1,627.50 − 744) ÷ ($68 × 62%) = 20.96 orders, and 20.96 ÷ 2,673 clicks = <b>0.78%</b>.</p>
+    <p><b>The post-rate gate</b> holds views, CTR and CVR fixed and solves contribution = 0 for the number of posts: each post has to earn more than its own flat fee and expected usage fee. On the default preset one post returns 4,500 × 1.8% × 1.6% × $68 = $88.13 of organic revenue, $54.64 at 62% margin, less $7.50 of expected usage fee = $47.14. The $636 left after boosted gross profit ÷ $47.14 = 13.5 posts — <b>22.5%</b> of the 60 creators shipped, against 55% today.</p>
+    <p>When a flat fee is large against what one post earns, no post rate clears. On the <b>Wellness hybrid pilot</b> preset — 8 creators, a $30 flat fee per post, 25% whitelisting at $25 and a $100 boost — one post still contributes $1.87, but the fixed base of $126 needs 67.1 posts from 8 creators, a post rate above 100%. The calculator prints that instead of a number you could never hit.</p>
+
+    <h2>The sample gate: why 8 creators cannot tell you anything</h2>
+    <p>On the pilot preset, contribution is <b>−$116</b> from 8 creators and 400 clicks. That is not a verdict. The calculator gates on three numbers — at least <b>20 creators shipped</b>, <b>500 clicks</b> and <b>30 orders</b> — and labels the result NOISY below the first two, DIRECTIONAL below the third and READABLE above all three.</p>
+    <p>It also prints the 95% Wilson interval on the CVR you entered. On the pilot preset, 5.6 orders on 400 clicks put CVR anywhere from 0.63% to 3.10%, which puts contribution anywhere from <b>−$222 to +$115</b> — the sign is not settled. On the default preset, 42.77 orders on 2,673 clicks give 1.19–2.15% and <b>+$457 to +$1,539</b>: still wide enough that one cohort is a direction, not a decision. The 20 / 500 / 30 thresholds are planning rules of thumb, not a statistical proof.</p>
+
+    <h2>How the two charts read</h2>
+    <p>The <b>heatmap</b> puts post rate on the columns and conversion rate on the rows and colours every cell by contribution profit, using the rest of your inputs as they stand. The outlined cell is today. A row of red on the left and green on the right says post rate is your lever; a column of red at the bottom says conversion is.</p>
+    <p>The <b>waterfall</b> starts at gross profit and subtracts each cost line in turn: inventory cost in brown, cash lines in red, ending at contribution profit in green when positive or red when negative. When the final bar sits below the zero line, the program is losing money after inventory and cash.</p>
+
+    <h2>What this calculator will not do</h2>
+    <ul>
+      <li>It does not read a creator's dashboard, a post's analytics or an ad account. Average views, CTR, CVR and boost ROAS are numbers you enter — the tool is only as good as they are.</li>
+      <li>It does not model repeat purchases, LTV, returns, discounts or taxes. It prices the first order.</li>
+      <li>It charges affiliate commission on organic seeded revenue only, not on boosted ad revenue, and it assumes every order is attributed to the program.</li>
+      <li>The sample gates are rules of thumb. They flag the obvious noise; they do not replace a proper test design.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    <div class="next-strip">
+      <a href="./"><span>All tools</span>Every tool on one page — eleven free calculators, builders and checkers plus five Apify actors</a>
+      <a href="../guides/micro-influencer-seeding-vs-paid-posts.html"><span>Guide</span>Micro-influencer seeding vs paid posts — when seeding beats a paid post and when it wastes product</a>
+      <a href="discount-bundle-ltv-calculator.html"><span>Free calculator</span>Discount, bundle &amp; LTV:CAC calculator — what the margin behind this AOV actually leaves</a>
+      <a href="ad-test-budget-calculator.html"><span>Free calculator</span>Ad test budget calculator — the sample size a CVR test needs at 95% confidence and 80% power</a>
+      <a href="landing-page-cro-checker.html"><span>Free tool</span>Landing page CRO checker — the page the seeded clicks land on</a>
+      <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — the contribution margin and break-even ROAS behind the seeding numbers</a>
+    </div>
+
+    <div class="cta-box cta-box--offer">
+      <p class="kicker">Ad Profit Suite · $89 Solo / $109 Agency · 4 kits + 5-page Suite guide</p>
+      <h2>Make the seeding number part of the months you already run.</h2>
+      <p>This calculator is one program in one sitting. <strong>Ad Profit Suite</strong> is the working system behind it: Competitor Ad Teardown Kit → Creative Test Autopilot → Ad Profit OS → White-Label Client Report Kit in one loop — break-even ROAS from six numbers, SCALE / KEEP / CUT on every campaign and creative, a fatigue date, a Monday 8:00 digest, competitor ad teardowns and a white-label client report, across 36 kit files plus a 5-page Suite guide in 7 download files. Nothing logs in to your ad account or store: you paste your own exports.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn--accent" href="https://hmadae.github.io/products/ad-profit-suite.html" rel="noopener">See Ad Profit Suite — $89 →</a>
+        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+      </div>
+      <p class="cta-fine">One-time purchase on Gumroad: $89 Solo or $109 Agency, against $136 / $156 bought separately — save $47 either way. The checkout always shows the current price; 30-day refund.</p>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>What ROI should an influencer seeding program return?</summary><div class="a"><p>There is no universal number — the only honest benchmark is your own break-even. A seeding program is worth running when contribution profit is positive after inventory and every cash line, which is the same as saying the effective seeding CPA is below gross profit per order. On the default preset the all-in investment is $1,627.50 for 42.77 orders — $38.05 an order against $59.56 of gross profit, +$21.50 net, a 2.52× seeding MER and +$920 contribution. Change the margin, the post rate or the fee and the break-even moves with them; a benchmark ROAS copied from another brand does not.</p></div></details>
+      <details><summary>How is the effective seeding CPA calculated?</summary><div class="a"><p>Effective seeding CPA = (inventory cost + cash outlay) ÷ orders. On the default preset that is ($480 + $1,147.50) ÷ 42.77 = $38.05. The cash-only CPA divides only the cash outlay: $1,147.50 ÷ 42.77 = $26.83. The $11.22 difference is the $8 COGS of every gifted unit — product that left the warehouse whether or not the creator posted. Compare the all-in number with gross profit per order ($59.56 here), not with revenue.</p></div></details>
+      <details><summary>What is the difference between cash outlay and inventory cost?</summary><div class="a"><p>Inventory cost is the COGS of the units you gave away: creators shipped × product COGS ($60 × $8 = $480 on the default preset), paid for every creator shipped, posted or not. Cash outlay is everything that leaves the bank: shipping and fulfillment ($300), flat fees, paid usage fees ($247.50), affiliate commission and the boosting budget ($600) — $1,147.50 here, 70.5% of the $1,627.50 total investment. Shipping is counted as cash, not inventory; the two together are the all-in investment the CPA is built on.</p></div></details>
+      <details><summary>How does the break-even conversion rate work?</summary><div class="a"><p>Break-even CVR is the conversion rate at which the program earns exactly zero. Break-even orders = (fixed costs − gross profit from the boosted revenue) ÷ (AOV × (gross margin − affiliate commission)); break-even CVR = break-even orders ÷ clicks. On the default preset: fixed costs $1,627.50, boosted gross profit $1,200 × 62% = $744, so (1,627.50 − 744) ÷ ($68 × 62%) = 20.96 orders, and 20.96 ÷ 2,673 clicks = 0.78%. You are at 1.60%. On the 8-creator pilot preset the break-even CVR is 2.26% against 1.40% today.</p></div></details>
+      <details><summary>How does the break-even post rate work?</summary><div class="a"><p>It solves contribution = 0 for the number of published posts, holding views, CTR and CVR fixed. Each post has to return more than its own flat fee and expected paid usage fee: on the default preset a post returns 4,500 × 1.8% × 1.6% × $68 = $88.13 of organic revenue, $54.64 at 62% margin, less $7.50 of expected usage fee = $47.14; the $636 left after boosted gross profit ÷ $47.14 = 13.5 posts, 22.5% of the 60 creators shipped (you are at 55%). When a flat fee is large against what one post earns, no post rate clears — the Wellness pilot needs 67.1 posts from 8 creators, a rate above 100% — and the calculator says so instead of printing a number you could never hit.</p></div></details>
+      <details><summary>Why does the calculator warn about a small sample?</summary><div class="a"><p>Because a seeding result from a handful of creators is mostly variance. The calculator gates on three numbers: at least 20 creators shipped, 500 clicks and 30 orders. Below 20 creators or 500 clicks the verdict is NOISY; between that and 30 orders it is DIRECTIONAL; above all three it is READABLE. It also prints the 95% Wilson interval on the CVR you entered. On the 8-creator pilot (400 clicks, 5.6 orders) CVR could be 0.63%–3.10%, which puts contribution between −$222 and +$115 — the sign is not settled. On the default preset, 42.77 orders on 2,673 clicks give 1.19%–2.15% and +$457 to +$1,539. The thresholds are planning rules of thumb, not a proof.</p></div></details>
+      <details><summary>How are whitelisting and boosting counted?</summary><div class="a"><p>Whitelisting rate is the share of published posts you license to run as ads (15% of 33 posts = 4.95 licensed posts on the default preset). Each licensed post carries the paid usage fee ($50 → $247.50). The boosting budget counts as cash outlay only when at least one post is licensed; boosted revenue = boosting budget × boost ROAS ($600 × 2.0 = $1,200) and earns your gross margin like any other sale. Affiliate commission is charged on organic seeded revenue only, not on boosted ad revenue. Boost ROAS is an assumption you set — the tool does not read an ad account.</p></div></details>
+      <details><summary>Can I share the inputs, export JSON or print a summary?</summary><div class="a"><p>Yes, all three happen in the page. Copy share link encodes every input as URL parameters (for example ?m=hybrid&amp;n=40&amp;...) so opening the link restores the same calculation. Copy JSON gives the inputs and the computed outputs together for a spreadsheet or a ticket. Print summary opens the browser print dialog on a one-page print view with the inputs, outputs, verdict, both charts and the lever table. Nothing is uploaded: no account, no cookie and no analytics.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the figures are only as good as the numbers you type. The boost ROAS and the sample gates are judgement calls written out in full, and the page stays editable so you can argue with them.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="./#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 11 free tools + 5 actors</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · UGC &amp; INFLUENCER SEEDING ROI CALCULATOR</p>
+  <p class="pr-title">Seeding ROI summary</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">Program inputs</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The numbers</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="chart" id="pr-map"></div>
+  <div class="chart" id="pr-wf"></div>
+  <table><thead><tr><th>Lever</th><th>Posts</th><th>Orders</th><th>Revenue</th><th>Contribution</th><th>CPA</th></tr></thead><tbody id="pr-levers"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. The sample gates (20 creators, 500 clicks, 30 orders) and the boost ROAS are assumptions. hmadae.github.io/tools/influencer-seeding-roi-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){ return String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0, a = Math.abs(x).toFixed(d).split('.');
+    a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−$' : '$') + a.join('.');
+  }
+  function signedUsd(x){ if (x == null || !isFinite(x)) return '—'; return (x < 0 ? '−$' : '+$') + grp(x); }
+  function fmtPct(x, d){ if (x == null || !isFinite(x)) return '—'; return x.toFixed(d == null ? 2 : d).replace('-', '−') + '%'; }
+  function signedUsd2(x){ if (x == null || !isFinite(x)) return '—'; var a = Math.abs(x).toFixed(2).split('.'); a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return (x < 0 ? '−$' : '+$') + a.join('.'); }
+  function ord1(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(1); }
+  function mult(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(2) + '×'; }
+  function kUsd(x){
+    if (x == null || !isFinite(x)) return '—';
+    var neg = x < 0, a = Math.abs(x), s;
+    if (a >= 10000) s = '$' + Math.round(a / 1000) + 'k';
+    else if (a >= 1000) s = '$' + (a / 1000).toFixed(1) + 'k';
+    else s = '$' + Math.round(a);
+    return (neg ? '−' : '') + s;
+  }
+  function signedK(x){ if (x == null || !isFinite(x)) return '—'; return (x < 0 ? '−' : '+') + kUsd(Math.abs(x)); }
+  function cdFmt(v){ if (v >= 10) return v.toFixed(0); if (Math.abs(v * 10 - Math.round(v * 10)) < 1e-9) return v.toFixed(1); return v.toFixed(2); }
+
+  var MODELS = {
+    product: {name: 'Product seeding', ship: true, fee: false,
+      note: 'Product seeding charges inventory only: COGS + shipping for every creator shipped, no flat fee. Affiliate commission applies only if you enter a rate above 0%.'},
+    fee: {name: 'Flat fee + affiliate', ship: false, fee: true,
+      note: 'Flat fee + affiliate ships no product: you pay the flat fee per published post and the affiliate commission on attributed organic revenue. Inventory cost is $0.'},
+    hybrid: {name: 'Hybrid — product + flat fee + affiliate', ship: true, fee: true,
+      note: 'Hybrid ships the product to every creator (COGS + shipping) and pays posting creators the flat fee plus affiliate commission on attributed organic revenue.'}
+  };
+
+  var PRESETS = {
+    product: {model: 'product', creators: 60, cogs: 8, ship: 5, fee: 120, aff: 0, wl: 15, wlfee: 50, boost: 600, broas: 2.0,
+              postrate: 55, views: 4500, ctr: 1.8, cvr: 1.6, aov: 68, gm: 62},
+    pilot:   {model: 'hybrid', creators: 8, cogs: 11, ship: 6, fee: 30, aff: 12, wl: 25, wlfee: 25, boost: 100, broas: 1.9,
+              postrate: 62.5, views: 5000, ctr: 1.6, cvr: 1.4, aov: 74, gm: 58},
+    fee:     {model: 'fee', creators: 30, cogs: 12, ship: 6, fee: 60, aff: 15, wl: 25, wlfee: 50, boost: 1000, broas: 1.5,
+              postrate: 70, views: 12000, ctr: 2.2, cvr: 1.5, aov: 62, gm: 60}
+  };
+
+  var FIELD_IDS = ['creators', 'cogs', 'ship', 'fee', 'aff', 'wl', 'wlfee', 'boost', 'broas', 'postrate', 'views', 'ctr', 'cvr', 'aov', 'gm'];
+  var QMAP = {n: 'creators', cogs: 'cogs', ship: 'ship', fee: 'fee', aff: 'aff', wl: 'wl', wlf: 'wlfee', boost: 'boost', br: 'broas',
+              pr: 'postrate', v: 'views', ctr: 'ctr', cvr: 'cvr', aov: 'aov', gm: 'gm'};
+  var GATE_CREATORS = 20, GATE_CLICKS = 500, GATE_ORDERS = 30;
+  var LAST = null;
+
+  function readInputs(){
+    var md = $('model').value;
+    return {model: MODELS[md] ? md : 'product',
+      creators: Math.max(0, num('creators')), cogs: Math.max(0, num('cogs')), ship: Math.max(0, num('ship')),
+      fee: Math.max(0, num('fee')), aff: clamp(num('aff'), 0, 100), wl: clamp(num('wl'), 0, 100),
+      wlfee: Math.max(0, num('wlfee')), boost: Math.max(0, num('boost')), broas: Math.max(0, num('broas')),
+      postrate: clamp(num('postrate'), 0, 100), views: Math.max(0, num('views')), ctr: clamp(num('ctr'), 0, 100),
+      cvr: clamp(num('cvr'), 0, 100), aov: Math.max(0, num('aov')), gm: clamp(num('gm'), 0, 100)};
+  }
+
+  function withScn(inp, postrate, cvr){
+    var y = {}, k;
+    for (k in inp) if (Object.prototype.hasOwnProperty.call(inp, k)) y[k] = inp[k];
+    y.postrate = postrate; y.cvr = cvr;
+    return y;
+  }
+
+  function calcCore(inp){
+    var M = MODELS[inp.model] || MODELS.product;
+    var g = inp.gm / 100, affr = inp.aff / 100;
+    var creators = inp.creators;
+    var posts = creators * inp.postrate / 100;
+    var views = posts * inp.views;
+    var clicks = views * inp.ctr / 100;
+    var orders = clicks * inp.cvr / 100;
+    var orgRev = orders * inp.aov;
+    var wlPosts = posts * inp.wl / 100;
+    var usage = wlPosts * inp.wlfee;
+    var flat = M.fee ? posts * inp.fee : 0;
+    var inv = M.ship ? creators * inp.cogs : 0;
+    var ship = M.ship ? creators * inp.ship : 0;
+    var commission = orgRev * affr;
+    var boostOn = wlPosts > 0;
+    var boost = boostOn ? inp.boost : 0;
+    var boostRev = boost * inp.broas;
+    var cash = ship + flat + usage + commission + boost;
+    var total = inv + cash;
+    var rev = orgRev + boostRev;
+    var gp = rev * g;
+    var contrib = gp - total;
+    var cpa = orders > 0 ? total / orders : null;
+    var cashCpa = orders > 0 ? cash / orders : null;
+    var mer = total > 0 ? rev / total : null;
+    var cashMer = cash > 0 ? rev / cash : null;
+    var gpPerOrder = orders > 0 ? gp / orders : null;
+    var netPerOrder = orders > 0 ? contrib / orders : null;
+    var contribMargin = rev > 0 ? contrib / rev * 100 : null;
+    var fixed = inv + ship + flat + usage + boost;
+    var ocpo = inp.aov * (g - affr);
+    var need = fixed - boostRev * g;
+    var beOrders = ocpo > 0 ? (need > 0 ? need / ocpo : 0) : null;
+    var beCVR = (beOrders != null && clicks > 0) ? beOrders / clicks * 100 : null;
+    var rpp = inp.views * inp.ctr / 100 * inp.cvr / 100 * inp.aov;
+    var kPerPost = rpp * (g - affr) - (M.fee ? inp.fee : 0) - (inp.wl / 100) * inp.wlfee;
+    var fixedNoPosts = (M.ship ? creators * (inp.cogs + inp.ship) : 0) + boost - boostRev * g;
+    var bePosts = null, beRate = null, beRateOver = false;
+    if (kPerPost > 0 && fixedNoPosts > 0) {
+      bePosts = fixedNoPosts / kPerPost;
+      beRate = creators > 0 ? bePosts / creators * 100 : null;
+      if (beRate != null && beRate > 100) beRateOver = true;
+    } else if (fixedNoPosts <= 0 && creators > 0) {
+      bePosts = 0; beRate = 0;
+    }
+    return {model: inp.model, M: M, inp: inp, g: g, affr: affr, creators: creators, posts: posts, views: views, clicks: clicks,
+      orders: orders, orgRev: orgRev, wlPosts: wlPosts, usage: usage, flat: flat, inv: inv, ship: ship, commission: commission,
+      boostOn: boostOn, boost: boost, boostRev: boostRev, cash: cash, total: total, rev: rev, gp: gp, contrib: contrib,
+      cpa: cpa, cashCpa: cashCpa, mer: mer, cashMer: cashMer, gpPerOrder: gpPerOrder, netPerOrder: netPerOrder,
+      contribMargin: contribMargin, fixed: fixed, beOrders: beOrders, beCVR: beCVR, rpp: rpp, kPerPost: kPerPost,
+      fixedNoPosts: fixedNoPosts, bePosts: bePosts, beRate: beRate, beRateOver: beRateOver};
+  }
+
+  function compute(inp){
+    var m = calcCore(inp);
+    m.ci = null;
+    if (m.clicks > 0) {
+      var z = 1.96, n = m.clicks, p = clamp(m.orders / m.clicks, 0, 1), z2 = z * z;
+      var den = 1 + z2 / n;
+      var center = (p + z2 / (2 * n)) / den;
+      var half = z * Math.sqrt(p * (1 - p) / n + z2 / (4 * n * n)) / den;
+      var lo = Math.max(0, center - half) * 100, hi = Math.min(1, center + half) * 100;
+      m.ci = {lo: lo, hi: hi,
+        lowProfit: calcCore(withScn(inp, inp.postrate, lo)).contrib,
+        highProfit: calcCore(withScn(inp, inp.postrate, hi)).contrib};
+    }
+    return m;
+  }
+
+  function gateOf(m){
+    var cOk = m.inp.creators >= GATE_CREATORS;
+    var kOk = m.clicks >= GATE_CLICKS;
+    var oOk = m.orders >= GATE_ORDERS;
+    if (!cOk || !kOk) return {status: 'NOISY', cls: 'pill--bad', cOk: cOk, kOk: kOk, oOk: oOk};
+    if (!oOk) return {status: 'DIRECTIONAL', cls: 'pill--warn', cOk: cOk, kOk: kOk, oOk: oOk};
+    return {status: 'READABLE', cls: 'pill--good', cOk: cOk, kOk: kOk, oOk: oOk};
+  }
+
+  function verdictOf(m){
+    var gate = m.gate;
+    if (m.inp.creators <= 0 || m.clicks <= 0 || m.total <= 0) return {pill: 'NOT ENOUGH INPUT TO JUDGE', cls: 'pill--warn'};
+    if (m.contrib > 0) {
+      if (gate.status === 'READABLE') return {pill: 'PROFITABLE — READABLE, SCALE IN STEPS', cls: 'pill--good'};
+      return {pill: 'PROFITABLE — BUT THE SAMPLE IS THIN', cls: 'pill--warn'};
+    }
+    if (gate.status === 'NOISY') return {pill: 'NOISY — DO NOT CALL IT YET', cls: 'pill--warn'};
+    var cvrShort = (m.beCVR != null && m.inp.cvr < m.beCVR - 0.005);
+    var rateShort = (m.beRate == null) || m.beRateOver || (m.inp.postrate < m.beRate - 0.05);
+    if (m.beRate == null) return {pill: 'LOSING — EACH POST COSTS MORE THAN IT RETURNS', cls: 'pill--bad'};
+    if (cvrShort && rateShort) return {pill: 'LOSING — POST RATE AND CVR BOTH SHORT', cls: 'pill--bad'};
+    if (cvrShort) return {pill: 'LOSING — CVR BELOW BREAK-EVEN', cls: 'pill--bad'};
+    if (rateShort) return {pill: 'LOSING — POST RATE BELOW BREAK-EVEN', cls: 'pill--bad'};
+    return {pill: 'LOSING — COSTS EXCEED GROSS PROFIT', cls: 'pill--bad'};
+  }
+
+  function biggestLine(m){
+    var lines = [
+      {name: 'flat fees', val: m.flat}, {name: 'the boosting budget', val: m.boost},
+      {name: 'shipping & fulfillment', val: m.ship}, {name: 'paid usage fees', val: m.usage},
+      {name: 'affiliate commission', val: m.commission}, {name: 'inventory cost', val: m.inv}
+    ];
+    var best = lines[0];
+    for (var i = 1; i < lines.length; i++) if (lines[i].val > best.val) best = lines[i];
+    return best;
+  }
+
+  function verdictHtml(m){
+    var inp = m.inp, s = '';
+    if (m.inp.creators <= 0 || m.clicks <= 0 || m.total <= 0) {
+      return 'Enter at least one creator, the post rate, average views and a cost line (COGS or a fee) — the calculator needs a shipment and a funnel before it can judge anything.';
+    }
+    var big = biggestLine(m);
+    s += '<b>' + esc(m.M.name) + '</b> · ' + grp(inp.creators) + ' creators shipped → ' + ord1(m.posts) + ' posts → ' + grp(m.clicks) + ' clicks → ' + ord1(m.orders) + ' orders. ';
+    s += 'Revenue <b>' + usd(m.rev) + '</b> (organic ' + usd(m.orgRev) + ' + boosted ' + usd(m.boostRev) + ') leaves <b>' + usd(m.gp) + '</b> gross profit at ' + inp.gm.toFixed(0) + '%. ';
+    s += 'All-in investment <b>' + usd(m.total) + '</b> — inventory ' + usd(m.inv) + ' + cash outlay ' + usd(m.cash) + ' (largest line: ' + big.name + ' ' + usd(big.val) + ') — so contribution is <b>' + signedUsd(m.contrib) + '</b>';
+    if (m.cpa != null) {
+      s += ': effective seeding CPA <b>' + usd(m.cpa, 2) + '</b> against ' + usd(m.gpPerOrder, 2) + ' gross profit an order (' + signedUsd2(m.netPerOrder) + ' net).';
+    } else {
+      s += '.';
+    }
+    var parts = [];
+    if (m.beCVR != null) parts.push('<b>' + fmtPct(m.beCVR) + '</b> CVR (you are at ' + fmtPct(inp.cvr) + ')');
+    if (m.beRateOver && m.bePosts != null) parts.push('a post rate above 100% — it needs ' + ord1(m.bePosts) + ' posts from ' + grp(inp.creators) + ' creators');
+    else if (m.beRate != null) parts.push('<b>' + fmtPct(m.beRate, 1) + '</b> post rate (you are at ' + fmtPct(inp.postrate, 1) + ')');
+    else parts.push('no post rate up to 100% that clears (each post loses ' + usd(-m.kPerPost, 2) + ' before fixed costs)');
+    s += ' Break-even sits at ' + parts.join(' and ') + '.';
+    if (m.contrib <= 0) {
+      s += ' Every order costs ' + usd(m.cpa, 2) + ' and leaves ' + usd(m.gpPerOrder, 2) + ' of gross profit: ' + signedUsd2(m.netPerOrder) + ' a net loss an order.';
+    }
+    if (m.gate && m.gate.status === 'NOISY') s += ' The sample is below the gate — treat this as a hypothesis, not a number to scale on.';
+    return s;
+  }
+
+  function gateRows(m, gate){
+    var cW = Math.min(100, m.inp.creators / GATE_CREATORS * 100);
+    var kW = Math.min(100, m.clicks / GATE_CLICKS * 100);
+    var h = '';
+    h += '<div class="gate-row' + (gate.cOk ? '' : ' is-fail') + '"><span class="gate-name">Creators shipped</span><span class="gate-bar"><i style="width:' + cW.toFixed(1) + '%"></i></span><span class="gate-val">' + grp(m.inp.creators) + ' / ' + GATE_CREATORS + ' min</span></div>';
+    h += '<div class="gate-row' + (gate.kOk ? '' : ' is-fail') + '"><span class="gate-name">Clicks</span><span class="gate-bar"><i style="width:' + kW.toFixed(1) + '%"></i></span><span class="gate-val">' + grp(m.clicks) + ' / ' + GATE_CLICKS + ' min</span></div>';
+    return h;
+  }
+
+  function gateText(m, gate){
+    if (m.inp.creators <= 0 || m.clicks <= 0) {
+      return 'The gate needs at least ' + GATE_CREATORS + ' creators shipped and ' + GATE_CLICKS + ' clicks before a result is worth reading. Enter creators, post rate, views and CTR to see where the sample stands.';
+    }
+    var ci = m.ci ? ' At ' + grp(m.clicks) + ' clicks and ' + ord1(m.orders) + ' orders the 95% CVR range is <b>' + fmtPct(m.ci.lo) + '–' + fmtPct(m.ci.hi) + '</b> → contribution <b>' + signedUsd(m.ci.lowProfit) + ' to ' + signedUsd(m.ci.highProfit) + '</b>.' : '';
+    if (gate.status === 'NOISY') {
+      var fails = [];
+      if (!gate.cOk) fails.push('<b>' + grp(m.inp.creators) + ' creators</b> is below the ' + GATE_CREATORS + '-creator gate');
+      if (!gate.kOk) fails.push('<b>' + grp(m.clicks) + ' clicks</b> is below the ' + GATE_CLICKS + '-click gate');
+      return fails.join(' and ') + '.' + ci + ' Too noisy to call: run at least ' + GATE_CREATORS + ' creators and ' + GATE_CLICKS + ' clicks before scaling or killing the program.';
+    }
+    if (gate.status === 'DIRECTIONAL') {
+      return 'Both gates pass (' + grp(m.inp.creators) + ' creators, ' + grp(m.clicks) + ' clicks) but <b>' + ord1(m.orders) + ' orders</b> is under ' + GATE_ORDERS + '.' + ci + ' Directional only — another 10–15 creators will tighten the range.';
+    }
+    return 'Both gates pass: ' + grp(m.inp.creators) + ' creators (≥ ' + GATE_CREATORS + ') and ' + grp(m.clicks) + ' clicks (≥ ' + GATE_CLICKS + '), ' + ord1(m.orders) + ' orders.' + ci + ' Readable — re-check after the next cohort.';
+  }
+
+  function prGrid(pr){
+    pr = clamp(pr, 1, 100);
+    var arr;
+    if (pr * 1.5 <= 100) arr = [0.5, 0.75, 1, 1.25, 1.5].map(function(k){ return Math.round(pr * k); });
+    else {
+      var lo = Math.max(5, Math.round(pr * 0.5));
+      arr = [0, 0.25, 0.5, 0.75, 1].map(function(t){ return Math.round(lo + (100 - lo) * t); });
+    }
+    for (var i = 1; i < arr.length; i++) if (arr[i] <= arr[i - 1]) arr[i] = arr[i - 1] + 1;
+    if (arr[arr.length - 1] > 100) {
+      var over = arr[arr.length - 1] - 100;
+      for (var j = 0; j < arr.length; j++) arr[j] = Math.max(1, arr[j] - over);
+      for (var q = arr.length - 2; q >= 0; q--) if (arr[q] >= arr[q + 1]) arr[q] = Math.max(1, arr[q + 1] - 1);
+    }
+    return arr;
+  }
+  function cvrGrid(cvr){
+    var base = Math.max(0.1, cvr);
+    return [0.5, 0.75, 1, 1.25, 1.5].map(function(k){ return Math.min(100, Math.round(base * k * 100) / 100); });
+  }
+  function blend(c1, c2, t){
+    var r = Math.round(c1[0] + (c2[0] - c1[0]) * t), g = Math.round(c1[1] + (c2[1] - c1[1]) * t), b = Math.round(c1[2] + (c2[2] - c1[2]) * t);
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+
+  function mapSvg(m, compact){
+    var inp = m.inp;
+    var cols = prGrid(inp.postrate), rows = cvrGrid(inp.cvr);
+    var W = compact ? 340 : 620;
+    var x0 = compact ? 40 : 52;
+    var y0 = compact ? 30 : 40;
+    var cw = (W - x0) / cols.length;
+    var chh = compact ? 34 : 40;
+    var H = y0 + chh * rows.length + (compact ? 38 : 46);
+    var vals = [], maxAbs = 1, r, c, v;
+    for (r = 0; r < rows.length; r++) {
+      vals[r] = [];
+      for (c = 0; c < cols.length; c++) {
+        v = calcCore(withScn(inp, cols[c], rows[r])).contrib;
+        vals[r][c] = v;
+        if (Math.abs(v) > maxAbs) maxAbs = Math.abs(v);
+      }
+    }
+    var ci = 0, ri = 0, best = 1e9, dd;
+    for (c = 0; c < cols.length; c++) { dd = Math.abs(cols[c] - inp.postrate); if (dd < best) { best = dd; ci = c; } }
+    best = 1e9;
+    for (r = 0; r < rows.length; r++) { dd = Math.abs(rows[r] - inp.cvr); if (dd < best) { best = dd; ri = r; } }
+    var aria = 'Contribution profit heatmap by post rate and conversion rate. Today: post rate ' + inp.postrate + '%, CVR ' + inp.cvr + '%, contribution ' + signedUsd(m.contrib) + '. Columns: ' + cols.join('%, ') + '% post rate. Rows: ' + rows.join('%, ') + '% CVR.';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    if (compact) {
+      s += '<text x="0" y="10" font-size="7.5" fill="#8e8981" letter-spacing="0.7">CONTRIBUTION PROFIT · COLUMNS = POST RATE</text>';
+      s += '<text x="0" y="20" font-size="7.5" fill="#8e8981" letter-spacing="0.7">ROWS = CVR ↓ · OUTLINE = TODAY</text>';
+    } else {
+      s += '<text x="0" y="14" font-size="10" fill="#8e8981" letter-spacing="1.2">CONTRIBUTION PROFIT · COLUMNS = POST RATE · ROWS = CVR ↓ · OUTLINE = TODAY</text>';
+      s += '<text x="0" y="' + (y0 - 8) + '" font-size="8.5" fill="#8e8981" letter-spacing="0.5">CVR</text>';
+    }
+    for (var rr = 0; rr < rows.length; rr++) {
+      var rIdx = rows.length - 1 - rr;
+      var y = y0 + rr * chh;
+      s += '<text x="' + (x0 - 6) + '" y="' + (y + chh / 2 + 3.5).toFixed(1) + '" text-anchor="end" font-size="' + (compact ? 8.5 : 10.5) + '" fill="' + (rIdx === ri ? '#16161a' : '#6e6a63') + '"' + (rIdx === ri ? ' font-weight="600"' : '') + '>' + cdFmt(rows[rIdx]) + '%</text>';
+      for (c = 0; c < cols.length; c++) {
+        var x = x0 + c * cw;
+        v = vals[rIdx][c];
+        var t = Math.min(1, Math.abs(v) / maxAbs);
+        var fill = v >= 0 ? blend([255, 255, 255], [31, 90, 60], 0.08 + t * 0.80) : blend([255, 255, 255], [168, 67, 42], 0.08 + t * 0.80);
+        var dark = t > 0.55;
+        s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + cw.toFixed(1) + '" height="' + chh + '" fill="' + fill + '" stroke="#ffffff" stroke-width="1.5"></rect>';
+        s += '<text x="' + (x + cw / 2).toFixed(1) + '" y="' + (y + chh / 2 + 3.5).toFixed(1) + '" text-anchor="middle" font-size="' + (compact ? 9 : 11.5) + '" font-weight="600" fill="' + (dark ? '#ffffff' : '#16161a') + '">' + signedK(v) + '</text>';
+      }
+      if (rIdx === ri) {
+        var ox = x0 + ci * cw;
+        s += '<rect x="' + (ox + 1.5).toFixed(1) + '" y="' + (y + 1.5).toFixed(1) + '" width="' + (cw - 3).toFixed(1) + '" height="' + (chh - 3) + '" fill="none" stroke="#16161a" stroke-width="2"></rect>';
+      }
+    }
+    var ly = y0 + chh * rows.length;
+    for (c = 0; c < cols.length; c++) {
+      var cx = x0 + c * cw + cw / 2;
+      s += '<text x="' + cx.toFixed(1) + '" y="' + (ly + (compact ? 13 : 16)) + '" text-anchor="middle" font-size="' + (compact ? 9 : 11) + '" fill="' + (c === ci ? '#16161a' : '#6e6a63') + '"' + (c === ci ? ' font-weight="600"' : '') + '>' + Math.round(cols[c]) + '%</text>';
+    }
+    s += '<text x="' + (x0 + (W - x0) / 2).toFixed(1) + '" y="' + (ly + (compact ? 27 : 34)) + '" text-anchor="middle" font-size="' + (compact ? 7.5 : 9.5) + '" fill="#8e8981" letter-spacing="0.6">POST RATE →</text>';
+    s += '</svg>';
+    return s;
+  }
+
+  function wfSteps(m){
+    var st = [];
+    st.push({key: 'gp', wide: ['Gross', 'profit'], small: ['Gross', 'profit'], val: m.gp, kind: 'start'});
+    if (m.inv > 0) st.push({key: 'inv', wide: ['Inventory', 'cost'], small: ['Invent.', 'cost'], val: m.inv, kind: 'inv'});
+    if (m.ship > 0) st.push({key: 'ship', wide: ['Shipping', '& fulfil.'], small: ['Ship-', 'ping'], val: m.ship, kind: 'cash'});
+    if (m.flat > 0) st.push({key: 'flat', wide: ['Flat', 'fees'], small: ['Flat', 'fees'], val: m.flat, kind: 'cash'});
+    if (m.usage > 0) st.push({key: 'usage', wide: ['Paid usage', 'fees'], small: ['Usage', 'fees'], val: m.usage, kind: 'cash'});
+    if (m.commission > 0) st.push({key: 'comm', wide: ['Affiliate', 'commission'], small: ['Affil.', 'comm.'], val: m.commission, kind: 'cash'});
+    if (m.boost > 0) st.push({key: 'boost', wide: ['Boosting', 'budget'], small: ['Boost', 'budget'], val: m.boost, kind: 'cash'});
+    st.push({key: 'contrib', wide: ['Contribution', 'profit'], small: ['Contri-', 'bution'], val: m.contrib, kind: 'end'});
+    return st;
+  }
+
+  function wfSvg(m, compact){
+    var steps = wfSteps(m);
+    var n = steps.length;
+    var W = compact ? 340 : 620;
+    var H = compact ? 240 : 286;
+    var top = compact ? 42 : 52, bottom = compact ? 194 : 232, padX = compact ? 2 : 6;
+    var yMin = Math.min(0, m.contrib), yMax = Math.max(m.gp, m.inv + m.cash, 1);
+    if (yMax - yMin < 1e-9) yMax = yMin + 1;
+    function y(v){ return bottom - (clamp(v, yMin, yMax) - yMin) / (yMax - yMin) * (bottom - top); }
+    var colW = (W - padX * 2) / n, bw = Math.min(compact ? 30 : 54, colW * 0.62);
+    function cx(i){ return padX + colW * i + colW / 2; }
+    var aria = 'Waterfall from gross profit to contribution profit: ' + steps.map(function(s){ return (s.kind === 'start' || s.kind === 'end' ? '' : 'minus ') + s.wide.join(' ') + ' ' + usd(s.val); }).join('; ') + '.';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    if (compact) s += '<text x="0" y="10" font-size="7.5" fill="#8e8981" letter-spacing="0.7">GROSS PROFIT → MINUS COST LINES → CONTRIBUTION</text>';
+    else s += '<text x="0" y="14" font-size="10" fill="#8e8981" letter-spacing="1.2">GROSS PROFIT → MINUS INVENTORY (BROWN) AND CASH LINES (RED) → CONTRIBUTION PROFIT</text>';
+    s += '<line x1="' + padX + '" y1="' + bottom + '" x2="' + (W - padX) + '" y2="' + bottom + '" stroke="#dcd9d3" stroke-width="1"></line>';
+    if (yMin < 0) {
+      var yz = y(0);
+      s += '<line x1="' + padX + '" y1="' + yz.toFixed(1) + '" x2="' + (W - padX) + '" y2="' + yz.toFixed(1) + '" stroke="#9c9ca4" stroke-width="1" stroke-dasharray="4 4"></line>';
+    }
+    var run = m.gp, prevRight = null;
+    var LABEL_F = compact ? 8.5 : 11.5;
+    steps.forEach(function(st, i){
+      var x = cx(i);
+      var col = st.kind === 'start' ? '#3a3a40' : (st.kind === 'inv' ? '#8c6a3f' : (st.kind === 'cash' ? '#a8432a' : (st.val >= 0 ? '#204d33' : '#a8432a')));
+      var yTop, yBot, txt, txtFill, ty;
+      if (st.kind === 'start') {
+        yTop = y(st.val); yBot = y(0);
+        if (st.val !== 0) s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0.6, yBot - yTop).toFixed(1) + '" fill="' + col + '"></rect>';
+        txt = compact ? kUsd(st.val) : usd(st.val);
+        txtFill = '#16161a'; ty = yTop - (compact ? 5 : 6);
+        prevRight = x + bw / 2;
+        run = st.val;
+      } else if (st.kind === 'end') {
+        var y0v = y(0), ycv = y(st.val);
+        yTop = Math.min(y0v, ycv); yBot = Math.max(y0v, ycv);
+        if (st.val !== 0) s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0.6, yBot - yTop).toFixed(1) + '" fill="' + col + '"></rect>';
+        txt = compact ? ((st.val < 0 ? '−' : '+') + kUsd(Math.abs(st.val))) : signedUsd(st.val);
+        txtFill = st.val >= 0 ? '#204d33' : '#8f3823';
+        ty = (st.val >= 0 ? ycv : y0v) - (compact ? 5 : 6);
+        if (prevRight != null) s += '<line x1="' + prevRight.toFixed(1) + '" y1="' + y(run).toFixed(1) + '" x2="' + (x - bw / 2).toFixed(1) + '" y2="' + y(run).toFixed(1) + '" stroke="#c9c5bd" stroke-width="1" stroke-dasharray="3 3"></line>';
+      } else {
+        var next = run - st.val;
+        s += '<line x1="' + prevRight.toFixed(1) + '" y1="' + y(run).toFixed(1) + '" x2="' + (x - bw / 2).toFixed(1) + '" y2="' + y(run).toFixed(1) + '" stroke="#c9c5bd" stroke-width="1" stroke-dasharray="3 3"></line>';
+        yTop = y(run); yBot = y(next);
+        s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, yBot - yTop).toFixed(1) + '" fill="' + col + '"></rect>';
+        txt = (compact ? '−' + kUsd(st.val) : '−' + usd(st.val));
+        txtFill = st.kind === 'inv' ? '#6e522f' : '#8f3823'; ty = yTop - (compact ? 5 : 6);
+        prevRight = x + bw / 2;
+        run = next;
+      }
+      s += '<text x="' + x.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" font-size="' + LABEL_F + '" font-weight="600" fill="' + txtFill + '">' + esc(txt) + '</text>';
+      var lines = compact ? st.small : st.wide;
+      lines.forEach(function(t, j){
+        s += '<text x="' + x.toFixed(1) + '" y="' + (bottom + (compact ? 13 : 16) + j * (compact ? 10 : 13)) + '" text-anchor="middle" font-size="' + (compact ? 8 : 10.5) + '" fill="' + (st.kind === 'start' || st.kind === 'end' ? '#3a3a40' : '#6e6a63') + '"' + (st.kind === 'start' || st.kind === 'end' ? ' font-weight="600"' : '') + '>' + esc(t) + '</text>';
+      });
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function costRows(m){
+    var inp = m.inp, M = m.M;
+    var rows = [
+      {name: 'Inventory — product COGS', basis: grp(inp.creators) + ' creators shipped × ' + usd(inp.cogs, 2), val: m.inv, zero: !M.ship},
+      {name: 'Shipping &amp; fulfillment', basis: grp(inp.creators) + ' shipped × ' + usd(inp.ship, 2), val: m.ship, zero: !M.ship || m.ship <= 0},
+      {name: 'Flat fees', basis: ord1(m.posts) + ' posts × ' + usd(inp.fee, 2), val: m.flat, zero: !M.fee || m.flat <= 0},
+      {name: 'Paid usage (whitelisting)', basis: ord1(m.wlPosts) + ' licensed posts × ' + usd(inp.wlfee, 2), val: m.usage, zero: m.usage <= 0},
+      {name: 'Affiliate commission', basis: cdFmt(inp.aff) + '% × ' + usd(m.orgRev) + ' organic revenue', val: m.commission, zero: m.commission <= 0},
+      {name: 'Boosting budget', basis: m.boostOn ? 'at ' + mult(inp.broas) + ' on ' + ord1(m.wlPosts) + ' licensed posts' : 'off — whitelisting rate is 0%', val: m.boost, zero: m.boost <= 0}
+    ];
+    return rows;
+  }
+
+  function levers(m){
+    var inp = m.inp;
+    var list = [
+      {name: 'Today', sub: fmtPct(inp.postrate, 1) + ' post · ' + fmtPct(inp.cvr), pr: inp.postrate, cvr: inp.cvr, cls: 'now'},
+      {name: 'Post rate +10 pts', pr: Math.min(100, inp.postrate + 10), cvr: inp.cvr, cls: ''},
+      {name: 'CVR ×1.25', pr: inp.postrate, cvr: Math.min(100, inp.cvr * 1.25), cls: ''},
+      {name: 'Both', pr: Math.min(100, inp.postrate + 10), cvr: Math.min(100, inp.cvr * 1.25), cls: 'tgt'}
+    ];
+    list.forEach(function(r){
+      var q = calcCore(withScn(inp, r.pr, r.cvr));
+      r.posts = q.posts; r.orders = q.orders; r.rev = q.rev; r.contrib = q.contrib; r.cpa = q.cpa;
+      r.sub = fmtPct(r.pr, 1) + ' post · ' + fmtPct(r.cvr);
+    });
+    return list;
+  }
+
+  function shareParams(m){
+    var i = m.inp, parts = [];
+    parts.push('m=' + encodeURIComponent(i.model));
+    parts.push('n=' + i.creators); parts.push('cogs=' + i.cogs); parts.push('ship=' + i.ship); parts.push('fee=' + i.fee);
+    parts.push('aff=' + i.aff); parts.push('wl=' + i.wl); parts.push('wlf=' + i.wlfee); parts.push('boost=' + i.boost);
+    parts.push('br=' + i.broas); parts.push('pr=' + i.postrate); parts.push('v=' + i.views); parts.push('ctr=' + i.ctr);
+    parts.push('cvr=' + i.cvr); parts.push('aov=' + i.aov); parts.push('gm=' + i.gm);
+    return parts.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(m){
+    var i = m.inp, r2 = function(x){ return x == null ? null : Math.round(x * 100) / 100; };
+    return {
+      tool: 'ugc-influencer-seeding-roi-calculator', version: '2026-12-21',
+      generated: (new Date()).toISOString().slice(0, 10),
+      data: {
+        model: i.model, modelName: m.M.name, creatorsShipped: i.creators, postRatePct: i.postrate, avgViewsPerPost: i.views,
+        ctrPct: i.ctr, cvrPct: i.cvr, aovUsd: i.aov, grossMarginPct: i.gm, productCogsUsd: i.cogs, shippingPerUnitUsd: i.ship,
+        flatFeePerPostUsd: i.fee, affiliateCommissionPct: i.aff, whitelistingRatePct: i.wl, paidUsageFeeUsd: i.wlfee,
+        boostingBudgetUsd: i.boost, boostRoasX: i.broas
+      },
+      outputs: {
+        posts: r2(m.posts), views: r2(m.views), clicks: r2(m.clicks), orders: r2(m.orders),
+        organicRevenue: r2(m.orgRev), boostedRevenue: r2(m.boostRev), revenue: r2(m.rev), grossProfit: r2(m.gp),
+        inventoryCost: r2(m.inv), shippingCost: r2(m.ship), flatFees: r2(m.flat), paidUsageFees: r2(m.usage),
+        affiliateCommission: r2(m.commission), boostingBudgetUsed: r2(m.boost), cashOutlay: r2(m.cash), totalInvestment: r2(m.total),
+        contributionProfit: r2(m.contrib), contributionMarginPct: r2(m.contribMargin), effectiveSeedingCpa: r2(m.cpa), cashCpa: r2(m.cashCpa),
+        seedingMer: r2(m.mer), cashMer: r2(m.cashMer), grossProfitPerOrder: r2(m.gpPerOrder), netProfitPerOrder: r2(m.netPerOrder),
+        breakEvenCvrPct: r2(m.beCVR), breakEvenPostRatePct: r2(m.beRate), breakEvenPosts: r2(m.bePosts), breakEvenOrders: r2(m.beOrders)
+      },
+      verdict: m.verdict ? m.verdict.pill : null,
+      gate: {status: m.gate ? m.gate.status : null, minCreators: GATE_CREATORS, minClicks: GATE_CLICKS, readableOrders: GATE_ORDERS,
+        ci95CvrLowPct: m.ci ? r2(m.ci.lo) : null, ci95CvrHighPct: m.ci ? r2(m.ci.hi) : null,
+        contributionLow: m.ci ? r2(m.ci.lowProfit) : null, contributionHigh: m.ci ? r2(m.ci.highProfit) : null},
+      shareUrl: shareUrl()
+    };
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var m = LAST, i = m.inp, L = [];
+    L.push('**UGC & Influencer Seeding ROI — ' + m.M.name + '**');
+    L.push('');
+    L.push(grp(i.creators) + ' creators shipped → ' + ord1(m.posts) + ' posts → ' + grp(m.clicks) + ' clicks → ' + ord1(m.orders) + ' orders');
+    L.push('Revenue ' + usd(m.rev) + ' (organic ' + usd(m.orgRev) + ' + boosted ' + usd(m.boostRev) + ') · gross profit ' + usd(m.gp) + ' (' + i.gm.toFixed(0) + '% margin)');
+    L.push('Inventory cost ' + usd(m.inv) + ' · cash outlay ' + usd(m.cash) + ' · total investment ' + usd(m.total));
+    L.push('**Contribution profit: ' + signedUsd(m.contrib) + '**' + (m.contribMargin != null ? ' (' + fmtPct(m.contribMargin, 1) + ' of revenue)' : ''));
+    L.push('Effective seeding CPA ' + usd(m.cpa, 2) + ' · cash CPA ' + usd(m.cashCpa, 2) + ' · MER ' + mult(m.mer) + ' (cash ' + mult(m.cashMer) + ') · net per order ' + signedUsd(m.netPerOrder));
+    L.push('Break-even CVR ' + fmtPct(m.beCVR) + ' (today ' + fmtPct(i.cvr) + ') · break-even post rate ' + (m.beRateOver ? '>100%' : fmtPct(m.beRate, 1)) + ' (today ' + fmtPct(i.postrate, 1) + ')');
+    L.push('Verdict: ' + (m.verdict ? m.verdict.pill : '—'));
+    L.push('Sample gate: ' + (m.gate ? m.gate.status : '—') + ' (creators ' + grp(i.creators) + '/' + GATE_CREATORS + ' · clicks ' + grp(m.clicks) + '/' + GATE_CLICKS + ')' + (m.ci ? ' · 95% CVR ' + fmtPct(m.ci.lo) + '–' + fmtPct(m.ci.hi) + ' → ' + signedUsd(m.ci.lowProfit) + ' to ' + signedUsd(m.ci.highProfit) : ''));
+    L.push('');
+    L.push('**Where the money goes**');
+    costRows(m).forEach(function(r){ if (!r.zero) L.push('- ' + r.name.replace(/&amp;/g, '&') + ': ' + usd(r.val)); });
+    L.push('- Total investment: ' + usd(m.total) + ' (inventory ' + usd(m.inv) + ' + cash outlay ' + usd(m.cash) + ')');
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free UGC & Influencer Seeding ROI Calculator — https://hmadae.github.io/tools/influencer-seeding-roi-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else {
+      fallbackCopy(t, okMsg);
+    }
+  }
+
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) btns[i].className = (name && btns[i].getAttribute('data-preset') === name) ? 'preset is-on' : 'preset';
+  }
+
+  function syncModelFields(){
+    var md = $('model').value, M = MODELS[md] || MODELS.product;
+    $('model-note').textContent = M.note;
+    var cogs = $('cogs'), ship = $('ship'), fee = $('fee');
+    cogs.disabled = !M.ship; ship.disabled = !M.ship; fee.disabled = !M.fee;
+    cogs.className = M.ship ? '' : 'is-off'; ship.className = M.ship ? '' : 'is-off'; fee.className = M.fee ? '' : 'is-off';
+  }
+
+  function applyConfig(c){
+    $('model').value = MODELS[c.model] ? c.model : 'product';
+    FIELD_IDS.forEach(function(id){ if (c[id] != null) $(id).value = c[id]; });
+    syncModelFields();
+  }
+
+  function render(){
+    syncModelFields();
+    var inp = readInputs();
+    var m = compute(inp);
+    m.gate = gateOf(m);
+    m.verdict = verdictOf(m);
+    var v = m.verdict, gate = m.gate;
+    LAST = m;
+
+    // stats
+    $('st-profit').textContent = signedUsd(m.contrib);
+    $('st-profit-s').textContent = m.contribMargin != null ? fmtPct(m.contribMargin, 1) + ' of ' + usd(m.rev) + ' revenue · gross profit ' + usd(m.gp) : '—';
+
+    $('st-cpa').textContent = m.cpa != null ? usd(m.cpa, 2) : '—';
+    $('st-cpa-s').textContent = m.cpa != null ? 'cash CPA ' + usd(m.cashCpa, 2) + ' · gross profit/order ' + usd(m.gpPerOrder, 2) : 'no orders yet';
+
+    $('st-mer').textContent = m.mer != null ? mult(m.mer) : '—';
+    $('st-mer-s').textContent = m.mer != null ? 'cash-only ' + mult(m.cashMer) + ' · ' + usd(m.rev) + ' ÷ ' + usd(m.total) : '—';
+
+    $('st-cash').textContent = usd(m.cash);
+    $('st-cash-s').textContent = m.total > 0 ? fmtPct(m.cash / m.total * 100, 1) + ' of investment · largest: ' + biggestLine(m).name : '—';
+
+    $('st-inv').textContent = usd(m.inv);
+    $('st-inv-s').textContent = m.M.ship ? grp(inp.creators) + ' × ' + usd(inp.cogs, 2) + ' COGS · shipping ' + usd(m.ship) + ' is cash' : 'not shipped in this model';
+
+    $('st-becvr').textContent = fmtPct(m.beCVR);
+    if (m.beCVR != null) {
+      $('st-becvr-s').textContent = 'today ' + fmtPct(inp.cvr) + (inp.cvr >= m.beCVR ? ' · clears by ' + (inp.cvr - m.beCVR).toFixed(2) + ' pts' : ' · short by ' + (m.beCVR - inp.cvr).toFixed(2) + ' pts') + ' · ' + ord1(m.beOrders) + ' orders';
+    } else {
+      $('st-becvr-s').textContent = 'clicks or margin are zero';
+    }
+
+    if (m.beRateOver && m.bePosts != null) {
+      $('st-berate').textContent = '>100%';
+      $('st-berate-s').textContent = 'needs ' + ord1(m.bePosts) + ' posts from ' + grp(inp.creators) + ' creators · today ' + fmtPct(inp.postrate, 1);
+    } else if (m.beRate != null) {
+      $('st-berate').textContent = fmtPct(m.beRate, 1);
+      $('st-berate-s').textContent = 'today ' + fmtPct(inp.postrate, 1) + ' · ' + (m.bePosts > 0 ? ord1(m.bePosts) + ' posts from ' + grp(inp.creators) : 'cleared from the first post');
+    } else {
+      $('st-berate').textContent = '—';
+      $('st-berate-s').textContent = 'each post loses ' + usd(-m.kPerPost, 2) + ' before fixed costs';
+    }
+
+    $('st-rev').textContent = usd(m.rev);
+    $('st-rev-s').textContent = 'organic ' + usd(m.orgRev) + ' + boosted ' + usd(m.boostRev) + ' · ' + grp(m.clicks) + ' clicks';
+
+    $('verdict-pill').textContent = v.pill;
+    $('verdict-pill').className = 'pill ' + v.cls;
+    $('verdict-text').innerHTML = verdictHtml(m);
+
+    $('gate-pill').textContent = 'SAMPLE GATE · ' + gate.status;
+    $('gate-pill').className = 'pill ' + gate.cls;
+    $('gate-rows').innerHTML = gateRows(m, gate);
+    $('gate-text').innerHTML = gateText(m, gate);
+
+    // charts
+    var compact = false;
+    var mapHost = $('map-chart');
+    if (mapHost && mapHost.clientWidth) compact = mapHost.clientWidth < 400;
+    var mapHtml = mapSvg(m, compact);
+    var wfHtml = wfSvg(m, compact);
+    mapHost.innerHTML = mapHtml;
+    $('wf-chart').innerHTML = wfHtml;
+
+    $('map-note').textContent = 'Columns: post rate (today ' + fmtPct(inp.postrate, 1) + ') · rows: CVR (today ' + fmtPct(inp.cvr) + '). Each cell is contribution profit with every other input held as entered; green = profit, red = loss, the outlined cell is today.';
+    $('wf-note').textContent = 'Gross profit ' + usd(m.gp) + ' → ' + ((m.inv > 0 && m.cash > 0) ? ('minus inventory cost ' + usd(m.inv) + ' (brown) and cash lines ' + usd(m.cash) + ' (red; shipping, flat fees, paid usage, affiliate commission, boosting)') : (m.inv > 0 ? ('minus inventory cost ' + usd(m.inv) + ' (brown)') : (m.cash > 0 ? ('minus cash lines ' + usd(m.cash) + ' (red; shipping, flat fees, paid usage, affiliate commission, boosting)') : 'no cost lines'))) + ' → contribution profit ' + signedUsd(m.contrib) + '.';
+
+    // split + cost table
+    var invShare = m.total > 0 ? m.inv / m.total * 100 : 0, cashShare = m.total > 0 ? m.cash / m.total * 100 : 0;
+    var sp = '<div class="split-bar"><i class="inv" style="width:' + invShare.toFixed(1) + '%"></i><i class="cash" style="width:' + cashShare.toFixed(1) + '%"></i></div>';
+    sp += '<div class="split-legend"><span><b>Inventory cost</b> ' + usd(m.inv) + ' · ' + fmtPct(invShare, 1) + '</span><span><b>Cash outlay</b> ' + usd(m.cash) + ' · ' + fmtPct(cashShare, 1) + '</span></div>';
+    $('split').innerHTML = sp;
+
+    var ch = '', rows = costRows(m);
+    rows.forEach(function(r){
+      var share = m.total > 0 ? r.val / m.total * 100 : 0;
+      ch += '<tr' + (r.zero ? ' class="zero"' : '') + '><td class="wrap">' + r.name + '</td><td class="basis c-basis">' + r.basis + '</td><td>' + usd(r.val) + '</td><td>' + fmtPct(share, 1) + '</td></tr>';
+    });
+    ch += '<tr class="total"><td>Total investment</td><td class="basis c-basis">inventory ' + usd(m.inv) + ' + cash outlay ' + usd(m.cash) + '</td><td>' + usd(m.total) + '</td><td>100.0%</td></tr>';
+    $('cost-body').innerHTML = ch;
+    var cn = 'Inventory cost = COGS of gifted units (' + grp(inp.creators) + ' shipped, posted or not). Cash outlay = shipping + flat fees + paid usage fees + affiliate commission + boosting budget.';
+    if (!m.boostOn && inp.boost > 0) cn += ' Boosting budget ignored: whitelisting is 0%, so no post is licensed to boost.';
+    if (inp.creators > 0 && inp.boost > 0 && m.boostOn && inp.wl > 0 && m.wlPosts < 1) cn += ' Fewer than one licensed post at this whitelisting rate — rounding is not applied.';
+    $('cost-note').textContent = cn;
+
+    // levers
+    var lv = levers(m), lh = '';
+    lv.forEach(function(r){
+      lh += '<tr class="' + r.cls + '"><td class="wrap">' + esc(r.name) + '<span class="scn-sub">' + fmtPct(r.pr, 1) + ' post · ' + fmtPct(r.cvr) + ' CVR</span></td>'
+          + '<td class="c-posts">' + ord1(r.posts) + '</td><td>' + ord1(r.orders) + '</td><td class="c-rev">' + usd(r.rev) + '</td>'
+          + '<td class="' + (r.contrib < 0 ? 'neg' : 'pos') + '">' + signedUsd(r.contrib) + '</td><td>' + (r.cpa != null ? usd(r.cpa, 2) : '—') + '</td></tr>';
+    });
+    $('lever-body').innerHTML = lh;
+    $('lever-note').textContent = 'Each row re-runs the model with only the post rate and CVR shown changed; views, CTR, AOV, margin, fees, whitelisting and the boost budget stay as entered. Contribution is after inventory and every cash line.';
+
+    renderPrint(m, v, lv, mapHtml, wfHtml);
+  }
+
+  function renderPrint(m, v, lv, mapHtml, wfHtml){
+    var i = m.inp;
+    var inRows = [
+      ['Seeding model', m.M.name], ['Creators shipped', grp(i.creators)], ['Post rate', fmtPct(i.postrate, 1)],
+      ['Product COGS / unit', usd(i.cogs, 2)], ['Shipping / unit', usd(i.ship, 2)], ['Flat fee / post', usd(i.fee, 2)],
+      ['Affiliate commission', fmtPct(i.aff, 1)], ['Whitelisting rate', fmtPct(i.wl, 1)], ['Paid usage fee / post', usd(i.wlfee, 2)],
+      ['Boosting budget', usd(i.boost, 2)], ['Boost ROAS', mult(i.broas)], ['Avg views / post', grp(i.views)],
+      ['CTR', fmtPct(i.ctr, 2)], ['CVR', fmtPct(i.cvr, 2)], ['AOV', usd(i.aov, 2)], ['Gross margin', fmtPct(i.gm, 1)]
+    ];
+    var outRows = [
+      ['Posts', ord1(m.posts)], ['Clicks', grp(m.clicks)], ['Orders', ord1(m.orders)],
+      ['Revenue (organic + boosted)', usd(m.rev) + ' (' + usd(m.orgRev) + ' + ' + usd(m.boostRev) + ')'],
+      ['Gross profit', usd(m.gp)], ['Inventory cost', usd(m.inv)], ['Cash outlay', usd(m.cash)], ['Total investment', usd(m.total)],
+      ['Contribution profit', signedUsd(m.contrib) + (m.contribMargin != null ? ' (' + fmtPct(m.contribMargin, 1) + ')' : '')],
+      ['Effective seeding CPA', usd(m.cpa, 2) + ' (cash ' + usd(m.cashCpa, 2) + ')'], ['Seeding MER (cash)', mult(m.mer) + ' (' + mult(m.cashMer) + ')'],
+      ['Net profit / order', signedUsd2(m.netPerOrder)], ['Break-even CVR', fmtPct(m.beCVR) + ' (today ' + fmtPct(i.cvr) + ')'],
+      ['Break-even post rate', (m.beRateOver ? '>100%' : fmtPct(m.beRate, 1)) + ' (today ' + fmtPct(i.postrate, 1) + ')'],
+      ['Sample gate', (m.gate ? m.gate.status : '—') + ' — creators ' + grp(i.creators) + '/' + GATE_CREATORS + ', clicks ' + grp(m.clicks) + '/' + GATE_CLICKS]
+    ];
+    function tb(rows){
+      var h = '';
+      rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; });
+      return h;
+    }
+    $('pr-meta').textContent = 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (LAST && LAST.verdict ? LAST.verdict.pill : '—') + ' · figures in USD';
+    $('pr-in').innerHTML = tb(inRows);
+    $('pr-out').innerHTML = tb(outRows);
+    $('pr-verdict').innerHTML = '<b>' + esc(v.pill) + '</b> — ' + verdictHtml(m) + ' ' + gateText(m, m.gate);
+    $('pr-map').innerHTML = mapHtml;
+    $('pr-wf').innerHTML = wfHtml;
+    var lh = '';
+    lv.forEach(function(r){
+      lh += '<tr><td>' + esc(r.name) + ' (' + fmtPct(r.pr, 1) + ' post, ' + fmtPct(r.cvr) + ' CVR)</td><td class="num">' + ord1(r.posts) + '</td><td class="num">' + ord1(r.orders) + '</td><td class="num">' + usd(r.rev) + '</td><td class="num">' + signedUsd(r.contrib) + '</td><td class="num">' + (r.cpa != null ? usd(r.cpa, 2) : '—') + '</td></tr>';
+    });
+    $('pr-levers').innerHTML = lh;
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'product', changed = false;
+    var cfg = {}, k;
+    for (k in PRESETS.product) cfg[k] = PRESETS.product[k];
+    if (params) {
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      var md = params.get('m');
+      if (md && MODELS[md]) { cfg.model = md; changed = true; }
+      for (var key in QMAP) {
+        if (Object.prototype.hasOwnProperty.call(QMAP, key) && params.get(key) !== null) {
+          var val = parseFloat(params.get(key));
+          if (isFinite(val)) { cfg[QMAP[key]] = val; changed = true; }
+        }
+      }
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'product')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) {
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    ['model'].concat(FIELD_IDS).forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ if (id === 'model') highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ if (id === 'model') highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs and outputs together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client report.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__seed = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute, calcCore: calcCore,
+    shareUrl: shareUrl, json: jsonExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+</script>
+</body>
+</html>
