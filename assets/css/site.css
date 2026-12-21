@@ -99,14 +99,18 @@ section.night .lede,section.night .small{color:#b8b3aa}
 /* ---------- product cards ---------- */
 .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-/* Five product cards (2026-12-21, 5 kits): 3 across on the first row, 2 wider cards on the second. */
-.grid-kits{display:grid;grid-template-columns:repeat(6,1fr);gap:28px}
-.grid-kits>.card{grid-column:span 2;min-width:0}
-/* Six cards: two equal rows of three at every desktop width. */
+/* Seven product cards (2026-12-21, 7 kits): cards 1-3 span 4 of 12 columns (3 across on the first row),
+   cards 4-7 span 3 (4 across on the second row); 1 column below 860px. */
+.grid-kits{display:grid;grid-template-columns:repeat(12,1fr);gap:28px 22px}
+.grid-kits>.card{grid-column:span 4;min-width:0}
+.grid-kits>.card:nth-child(n+4){grid-column:span 3}
 /* Narrow cards in the 3-across row: keep the price and the link on one line each instead of breaking mid-label. */
 .grid-kits .card .foot{flex-wrap:wrap;gap:8px 12px}
 .grid-kits .card .price{font-size:20px;white-space:nowrap}
 .grid-kits .card .more{margin-left:auto;white-space:nowrap}
+/* The 4-across row is ~240px per card at 1080: slightly tighter padding and price so the foot fits. */
+.grid-kits>.card:nth-child(n+4) .card-body{padding:22px 20px 24px}
+.grid-kits>.card:nth-child(n+4) .price{font-size:18px}
 .card{
   background:#fff;border:1px solid var(--rule);display:flex;flex-direction:column;
 }
@@ -218,7 +222,7 @@ tbody tr:nth-child(even){background:var(--cream)}
 .rail-list{list-style:none;padding:16px 0 0;margin:18px 0 0;border-top:1px solid var(--rule);font-size:13.5px;color:var(--ink-soft)}
 .rail-list li{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
 .rail-list li span:first-child{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}
-.rail-list li span:last-child{color:var(--muted);text-align:right;flex:1 1 0;min-width:0}
+.rail-list li span:last-child{color:var(--muted);text-align:right;flex:1 1 45%;min-width:0;overflow-wrap:anywhere}
 /* ---------- launch code ---------- */
 .launch-band{background:var(--night);padding:0 0 46px}
 .launch-box{
@@ -372,7 +376,9 @@ code.inline{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fon
   .hero-grid{grid-template-columns:1fr;gap:36px}
   .hero{padding-bottom:64px}
   .grid-2,.grid-3,.grid-kits,.guides,.free{grid-template-columns:1fr}
-  .grid-kits>.card{grid-column:auto}
+  .grid-kits>.card,.grid-kits>.card:nth-child(n+4){grid-column:auto}
+  .grid-kits>.card:nth-child(n+4) .card-body{padding:24px 26px 26px}
+  .grid-kits>.card:nth-child(n+4) .price{font-size:20px}
   .tool-grid{grid-template-columns:1fr}
   .bundle-band{grid-template-columns:1fr;gap:36px}
   .tool-card{grid-template-columns:1fr;gap:24px}
