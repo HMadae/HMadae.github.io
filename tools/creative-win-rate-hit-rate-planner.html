@@ -1,0 +1,1476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative win-rate &amp; hit-rate planner — how many creatives to test, the chance of a hit and the break-even hit rate</title>
+<meta name="description" content="Free creative win-rate and hit-rate planner: enter creatives tested, wins and hits to get the hit rate with a 95% Wilson range, a 30-day chance of at least one hit, the creatives a month that hold your live winners, the cost per hit and the break-even hit rate.">
+<link rel="canonical" href="https://hmadae.github.io/tools/creative-win-rate-hit-rate-planner.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Creative win-rate &amp; hit-rate planner — how many creatives to test and the break-even hit rate">
+<meta property="og:description" content="40 creatives tested → 12 wins (30.0%) → 6 hits (15.0%). 8 creatives a month is a 72.8% chance of a hit, 1.2 hits against 1.0 replacements for a 3-creative pool — and $3.75 back per $1 over the hit's life. See the volume, the chance and the break-even hit rate.">
+<meta property="og:url" content="https://hmadae.github.io/tools/creative-win-rate-hit-rate-planner.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-creative-win-rate-hit-rate-planner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Creative win-rate &amp; hit-rate planner — how many creatives to test and the break-even hit rate">
+<meta name="twitter:description" content="Free, no login: creatives tested, wins and hits become your win rate and hit rate with a 95% Wilson range, the chance of at least one hit this month, the creatives a month that hold the live pool, the cost per hit and the break-even hit rate.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-creative-win-rate-hit-rate-planner.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- Creative win-rate & hit-rate planner (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage--match{background:inherit}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-bar i.is-warnbar{background:#b47a22}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.wrap{white-space:normal;line-height:1.35}
+.table-mini td.lft{text-align:left}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-plan td{background:#fff8f0}
+.table-mini tr.is-plan td:first-child b{color:var(--accent)}
+.prio-sub{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4;white-space:normal}
+.prio-sub b{color:var(--ink-soft)}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:92px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:26px;line-height:1.1;margin:4px 0 6px}
+  #print-summary .pr-k{font-size:9.5px;letter-spacing:.12em;color:#6e6a63;margin:0 0 4px}
+  #print-summary .pr-meta{font-size:11px;color:#6e6a63;margin:0 0 10px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:10.5px;margin:0 0 10px}
+  #print-summary th,#print-summary td{text-align:left;padding:3px 5px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:11px;line-height:1.55;border:1px solid #dcd9d3;padding:8px 10px;margin:0 0 10px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:6px 8px 2px;margin:0 0 10px;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto}
+  #print-summary .pr-fine{font-size:9px;color:#6e6a63;line-height:1.5;margin:8px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Creative Win-Rate & Hit-Rate Planner","url":"https://hmadae.github.io/tools/creative-win-rate-hit-rate-planner.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser planner for a creative testing pipeline. Enter the look-back counts (creatives tested, wins that beat the control, hits that took budget), the live pool (winning creatives live, months a creative lasts), the monthly volume and confidence target, and the cost and value of a creative. Get the win rate and hit rate with a 95% Wilson range, the chance of at least one hit this month, the creatives needed for a confidence target, the hits a month your live pool needs, the pool balance and months to empty, the cost per hit and per win, the return per $1 over a hit's life, the break-even hit rate, volume rows, two charts, Fix #1 and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-22","availability":"https://schema.org/InStock"},"featureList":["Inputs: creatives tested, wins (beat the control) and hits (top performers that took budget), live winning creatives, months a winning creative lasts, creatives tested a month, confidence target, production cost and test spend per creative, contribution a hit adds per month","Win rate and hit rate from the look-back with a 95% Wilson interval and a 20-test sample gate","Chance of at least one hit this month = 1 − (1 − hit rate)^creatives, and the creatives needed for the confidence target","The live pool: replacements needed a month = live winners ÷ months a creative lasts; pool balance; months to empty; creatives a month to hold the pool","Money: cost per creative = production + test spend; cost per hit = cost per creative ÷ hit rate; lifetime value of a hit = contribution a month × months live; return per $1; break-even hit rate = cost per creative ÷ lifetime value","A six-column table of monthly test volumes: hits, wins, pool balance, chance of a hit, test cost a month and net over the hit's life","An SVG chance curve (chance of at least one hit by creatives tested, hit and win lines, confidence target) and an SVG return-by-hit-rate chart (break-even crossing, 95% Wilson band, your rate)","Five gates (sample size, hit rate vs break-even, hits vs replacements, chance of a hit, return per $1), Fix #1 and three checks","Copy CSV, Copy JSON, Copy Markdown summary, Copy share link (inputs in the URL) and a printable one-page summary","Five presets: a steady pipeline, dry months, a draining pool, testing at a loss and a thin sample","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Creative win-rate & hit-rate planner"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between a win rate and a hit rate?","acceptedAnswer":{"@type":"Answer","text":"A win is a creative that beats the control at a readable sample — lower CPA or higher ROAS than the ad it was tested against. A hit is a win that went on to carry budget as a top performer for at least a month. Hits are always a subset of wins, so the win rate is the ceiling and the hit rate is the one that matters for a live pool. On the default look-back, 40 creatives tested, 12 wins and 6 hits is a 30.0% win rate and a 15.0% hit rate."}},{"@type":"Question","name":"How many creatives do I need to test for a 90% chance of a hit?","acceptedAnswer":{"@type":"Answer","text":"Solve 1 − (1 − q)^m = 0.90 for m: m = ln(0.10) ÷ ln(1 − q), rounded up. At a 15.0% hit rate that is ln(0.10) ÷ ln(0.85) = 14.2, so 15 creatives. At the 8.3% hit rate in the Supplements preset it is 27 creatives. The confidence target is an input (90% by default, 50% to 99% allowed), and the same formula on the win rate gives the creatives for a chance of at least one win — 7 on the default 30.0% win rate."}},{"@type":"Question","name":"How is the chance of at least one hit in a month calculated?","acceptedAnswer":{"@type":"Answer","text":"One minus the chance that every creative misses: 1 − (1 − q)^m, where q is the hit rate and m is the creatives tested in the month. On the default, 8 creatives at a 15.0% hit rate is 1 − 0.85^8 = 72.8%; at the same volume a 30.0% win rate gives a 94.2% chance of at least one win. On the Supplements preset, 2 creatives at 8.3% is only 16.0% — a dry month is the more likely outcome."}},{"@type":"Question","name":"Why does the planner show a Wilson range instead of one hit rate?","acceptedAnswer":{"@type":"Answer","text":"Because a rate from a handful of tests is a range, not a point. The 95% Wilson interval is the standard interval for a proportion from small counts: 6 hits in 40 tests is a 15.0% point estimate with a range of 7.1% to 29.1%, and 2 hits in 9 tests is 22.2% with a range of 6.3% to 54.7%. The planner also checks the plan at the bottom of the range: on the Electronics preset the chance of a hit this month falls from 82.8% to 36.7% there. Twenty tested creatives is the sample gate; below it the page says the sample is thin."}},{"@type":"Question","name":"How many hits a month does my live pool need?","acceptedAnswer":{"@type":"Answer","text":"Live winning creatives ÷ the months a winner lasts. Three live winners that each last 3 months need 1.0 replacement hit a month; six winners that each last 2 months (the Apparel preset) need 3.0 a month, and 6 creatives at a 10.0% hit rate deliver only 0.6, so the pool empties in about 2.5 months. The creatives a month to hold the pool are replacements ÷ hit rate — 30 creatives in that preset, 6.7 on the default."}},{"@type":"Question","name":"What is the break-even hit rate?","acceptedAnswer":{"@type":"Answer","text":"Cost per creative (production plus test spend) ÷ the lifetime value of a hit (contribution a hit adds a month × months it stays live). On the default, $220 + $380 = $600 against $5,000 × 3 = $15,000 gives a 4.0% break-even hit rate; your 15.0% returns 3.75× per $1. On the Home goods preset, $1,000 per creative against $2,000 × 3 = $6,000 gives a 16.7% break-even against a 13.3% hit rate — 0.80× per $1, so each creative tested loses money at that rate."}},{"@type":"Question","name":"How is the cost per hit calculated, and what counts as a hit?","acceptedAnswer":{"@type":"Answer","text":"Cost per hit is cost per creative ÷ hit rate: $600 ÷ 15.0% = $4,000 on the default, against $15,000 of lifetime value; cost per win is $600 ÷ 30.0% = $2,000. A hit is a creative that beat the control at a readable sample and then carried budget as a top performer — a top performer that took budget, not just a test winner. You set that definition and count every tested creative against it in the same look-back window."}},{"@type":"Question","name":"Does the planner connect to my ad account?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type from your own test log and P&L — nothing is uploaded, no login, no cookie. Copy share link puts every input in the URL, Copy CSV hands the volume table to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist. It does not model correlation between creatives, auction seasonality or attribution."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit OS</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Client Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Creative win-rate &amp; hit-rate planner</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · no login · runs in your browser</p>
+    <h1>How many creatives does it take to find a winner?</h1>
+    <p class="lede">You tested <strong>40 creatives</strong> last quarter: <strong>12 beat the control</strong> and <strong>6 became hits</strong> — the top performers that carried budget. That is a <strong>30.0% win rate</strong> and a <strong>15.0% hit rate</strong>. This planner turns those two counts into a month: the <strong>chance of at least one hit</strong> at your volume, the hits a month your <strong>live pool</strong> needs just to stand still, the <strong>cost per hit</strong> against the contribution it adds, and the <strong>break-even hit rate</strong> below which the programme loses money. Two charts, a volume table and one Fix #1.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="steady">Skincare · steady pipeline</button>
+      <button class="preset" type="button" data-preset="dry">Supplements · dry months</button>
+      <button class="preset" type="button" data-preset="drain">Apparel · pool draining</button>
+      <button class="preset" type="button" data-preset="loss">Home goods · testing at a loss</button>
+      <button class="preset" type="button" data-preset="thin">Electronics · thin sample</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>Last look-back — your own tests</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="n">Creatives tested <span>count</span></label>
+            <input id="n" type="number" min="1" max="2000" step="1" value="40" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="w">Beat the control <span>wins</span></label>
+            <input id="w" type="number" min="0" max="2000" step="1" value="12" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label for="h">Became hits <span>top performers that carried budget</span></label>
+          <input id="h" type="number" min="0" max="2000" step="1" value="6" inputmode="numeric">
+        </div>
+
+        <h2 class="grp">The live pool</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="live">Winning creatives live <span>carrying budget now</span></label>
+            <input id="live" type="number" min="0" max="500" step="1" value="3" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="life">Months a winner lasts <span>before fatigue</span></label>
+            <input id="life" type="number" min="0.5" max="60" step="0.5" value="3" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">This month's test plan</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="m">Creatives a month <span>count · your capacity</span></label>
+            <input id="m" type="number" min="1" max="200" step="1" value="8" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="conf">Confidence target <span>% · for one hit</span></label>
+            <input id="conf" type="number" min="50" max="99" step="1" value="90" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">Cost and value</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="prod">Production cost <span>USD / creative</span></label>
+            <input id="prod" type="number" min="0" max="100000" step="10" value="220" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="tcost">Test spend to read it <span>USD / creative</span></label>
+            <input id="tcost" type="number" min="0" max="100000" step="10" value="380" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field">
+          <label for="val">Contribution a hit adds <span>USD / month while live</span></label>
+          <input id="val" type="number" min="0" max="1000000" step="100" value="5000" inputmode="decimal">
+        </div>
+        <p class="calc-note" style="margin:-4px 0 0">A <b>win</b> beats the control at a readable sample. A <b>hit</b> is a win that went on to carry budget as a top performer — hits are always a subset of wins. Win rate = wins ÷ creatives tested; hit rate = hits ÷ creatives tested, each with a 95% Wilson interval. Chance of at least one hit in a month = 1 − (1 − hit rate)<sup>creatives a month</sup>. Replacements = live winners ÷ months a winner lasts. Cost per creative = production + test spend. Lifetime value of a hit = contribution a hit adds × months live. Return per $1 = hit rate × lifetime value ÷ cost per creative; the break-even hit rate is where that equals 1×.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The pipeline</h2>
+        <div class="stats">
+          <div class="stat" id="stat-hitr"><div class="k">Hit rate · look-back</div><div class="v" id="st-hitr">—</div><div class="s" id="st-hitr-s">—</div></div>
+          <div class="stat" id="stat-winr"><div class="k">Win rate · look-back</div><div class="v" id="st-winr">—</div><div class="s" id="st-winr-s">—</div></div>
+          <div class="stat" id="stat-hits"><div class="k">Hits a month</div><div class="v" id="st-hits">—</div><div class="s" id="st-hits-s">—</div></div>
+          <div class="stat" id="stat-chance"><div class="k">Chance of ≥1 hit</div><div class="v" id="st-chance">—</div><div class="s" id="st-chance-s">—</div></div>
+          <div class="stat" id="stat-repl"><div class="k">Replacements needed</div><div class="v" id="st-repl">—</div><div class="s" id="st-repl-s">—</div></div>
+          <div class="stat" id="stat-pool"><div class="k">Pool balance</div><div class="v" id="st-pool">—</div><div class="s" id="st-pool-s">—</div></div>
+          <div class="stat" id="stat-roi"><div class="k">Return per $1</div><div class="v" id="st-roi">—</div><div class="s" id="st-roi-s">—</div></div>
+          <div class="stat" id="stat-cph"><div class="k">Cost per hit</div><div class="v" id="st-cph">—</div><div class="s" id="st-cph-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Chance of at least one hit by creatives tested</h2>
+        <div class="chart" id="chance-chart">—</div>
+        <p class="calc-note" id="chance-note">—</p>
+
+        <h2 style="margin-top:20px">Return per $1 by hit rate — where break-even sits</h2>
+        <div class="chart" id="roi-chart">—</div>
+        <p class="calc-note" id="roi-note">—</p>
+
+        <h2 style="margin-top:20px">What each test volume does in a month</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="volume-table">
+            <thead><tr><th>Creatives / mo</th><th>Hits / mo</th><th>Pool balance</th><th>Chance of a hit</th><th>Test cost / mo</th><th>Net over hit life</th></tr></thead>
+            <tbody id="volume-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="volume-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month's three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Creative Test Autopilot · $29</p>
+          <p class="res-next__t">This planner tells you how many creatives a month to test and what a hit has to be worth. <b>Creative Test Autopilot</b> is the weekly log behind it: drop in your Meta Ads Manager export and every creative gets <b>KILL / KEEP / SCALE / NEED_DATA</b> with the reason written out, a fatigue swap date, a UGC brief for next week's angles, the 54-page Meta Ads Creative Testing Kit (24 angle cards, 60 hooks) and a Monday 8:00 digest. <b>$29</b>, instant download.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/creative-test-autopilot" rel="noopener">See Creative Test Autopilot — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures in USD and plain arithmetic on the numbers you enter. It does not read an ad account. The win and hit counts, the months a winner lasts and the contribution a hit adds are your own assumptions written out in full — press a preset to see a worked pipeline, then replace every number with your own.</p>
+  </div>
+</section>
+
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">Every performance marketer can tell you how many creatives they shipped last quarter. Very few can tell you what a winner costs, whether this month's volume is likely to produce one, or how many hits a month their live winners need just to stand still. The two counts you already have — how many creatives beat the control, and how many went on to carry budget — answer all three, once you write the arithmetic down.</p>
+
+    <h2>A creative pipeline is three questions, not one</h2>
+    <p>Creative testing fails in three different ways, and they are easy to confuse because they all look like “our ads stopped working”. Separate them and each has its own number:</p>
+    <ul>
+      <li><b>Will this month produce a hit?</b> — a probability question. With a hit rate and a monthly volume, the chance of at least one hit this month is 1 − (1 − hit rate)<sup>creatives</sup>.</li>
+      <li><b>Does the flow keep the live pool alive?</b> — a replacement question. A pool of live winners that each last a few months needs a steady flow of new hits, and the flow is your volume × hit rate.</li>
+      <li><b>Does a creative pay for itself?</b> — a unit-economics question. Production plus test spend per creative, divided by the lifetime value of a hit, is the break-even hit rate.</li>
+    </ul>
+    <p>The presets on this page show one failure each: Supplements has a hit rate it cannot afford to run at that volume (dry months), Apparel has a hit rate but too few creatives to feed its pool (draining), Home goods makes plenty of winners but pays too much for each hit (a loss), and Electronics has a great-looking rate from nine tests (too thin to trust). The default, Skincare, is the one where all three hold.</p>
+
+    <h2>Win rate and hit rate are not the same number</h2>
+    <p>A <b>win</b> is a creative that beats the control at a readable sample: lower CPA, or a higher ROAS, than the ad it was tested against. A <b>hit</b> is a win that went on to carry budget as a top performer — the one-line idea that becomes the account's main ad for the next few months. Hits are always a subset of wins, and the gap between the two rates is the most under-read number in a creative programme: a 40% win rate with a 13% hit rate is not a healthy pipeline, it is a lot of small improvements that never became a winner.</p>
+    <p>Both rates come from your own look-back: creatives tested, how many beat the control, how many became hits. On the default look-back, 12 wins out of 40 tested is a 30.0% win rate and 6 hits is a 15.0% hit rate. But a rate from 40 tests is still a range, which is why the planner shows the 95% Wilson interval beside it: 6 of 40 is a hit rate anywhere from <b>7.1% to 29.1%</b>, and 12 of 40 is a win rate from 18.1% to 45.4%. Twenty tested creatives is the sample gate: below that, the page calls the rate thin and shows you what the plan looks like at the bottom of the range.</p>
+
+    <h2>The chance of at least one hit — and the volume that makes it likely</h2>
+    <p>If each creative has a hit rate <i>q</i>, the chance that at least one of <i>m</i> creatives is a hit is one minus the chance that all of them miss:</p>
+    <p style="font-family:var(--serif);font-size:21px;line-height:1.4;text-align:center;margin:18px 0">chance = 1 − (1 − q)<sup>m</sup> &nbsp;&nbsp;·&nbsp;&nbsp; m for a c% chance = ln(1 − c) ÷ ln(1 − q)</p>
+    <p>On the default: an 8-creative month at a 15.0% hit rate is a <b>72.8%</b> chance of at least one hit (94.2% for at least one win, at the 30.0% win rate). If you want a 90% chance of at least one hit, solve for <i>m</i>: ln(0.10) ÷ ln(0.85) = 14.2, so <b>15 creatives</b> — or 7 for a 90% chance of at least one win.</p>
+    <p>Supplements is the same arithmetic with a worse input: 24 tested, 5 wins, 2 hits is an 8.3% hit rate, and at 2 creatives a month the chance of a hit is just <b>16.0%</b> — a dry month is the likely outcome. Reaching 90% at that hit rate takes 27 creatives. The fix is either volume (27 a month) or a higher hit rate (a 23.7% hit rate would reach 90% at the same two creatives a month) — the planner prints both.</p>
+
+    <h2>The pool: replacements, drain and the month the winners run out</h2>
+    <p>Winners do not last forever. A live pool of <i>live</i> winning creatives, each good for <i>L</i> months before fatigue, loses <i>live ÷ L</i> winners a month. That is the replacement number the monthly hit flow has to clear.</p>
+    <ul>
+      <li><b>Default (Skincare):</b> 3 live winners ÷ 3 months = <b>1.0 replacement a month</b>. At 8 creatives and a 15.0% hit rate you produce <b>1.2 hits a month</b> — a surplus of 0.2, and the pool settles at 1.2 × 3 = 3.6 live winners.</li>
+      <li><b>Apparel (draining):</b> 6 live winners ÷ 2 months = <b>3.0 replacements a month</b>. At 6 creatives and a 10.0% hit rate you produce <b>0.6 hits a month</b> — a gap of 2.4, so the 6-creative pool empties in about <b>2.5 months</b>. Holding it needs 3.0 ÷ 10% = <b>30 creatives a month</b>. Lifting the winner's life from 2 months to 3 cuts the need to 2.0 a month (20 creatives); feeding the pool to 0.6 hits a month instead means running about 2 live winners, not 6.</li>
+    </ul>
+    <p>That is the part most creative dashboards skip: a good hit rate at the wrong volume still runs the pool down, and you usually notice it in the month the fatigue actually lands.</p>
+
+    <h2>Does a creative pay for itself? The break-even hit rate</h2>
+    <p>Cost per creative is production plus the media spend it takes to read it — on the default, $220 to make plus $380 to test = <b>$600</b>. A hit adds something every month it is live: the default assumes <b>$5,000 a month</b> of contribution over the creative it replaced, for 3 months, so its lifetime value is <b>$15,000</b>. Divide cost by lifetime value and you get the hit rate at which a creative merely breaks even:</p>
+    <p style="font-family:var(--serif);font-size:21px;line-height:1.4;text-align:center;margin:18px 0">break-even hit rate = cost per creative ÷ (contribution a month × months live) &nbsp;&nbsp;·&nbsp;&nbsp; return per $1 = hit rate × lifetime value ÷ cost per creative</p>
+    <ul>
+      <li><b>Default:</b> $600 ÷ $15,000 = a <b>4.0%</b> break-even hit rate against your 15.0% → <b>3.75× back per $1</b>. Cost per hit: $600 ÷ 15.0% = <b>$4,000</b> (against $15,000 of lifetime value); cost per win: $2,000. A month of testing costs $4,800 and returns $18,000 over the hits' life — $13,200 net.</li>
+      <li><b>Home goods (a loss):</b> $480 + $520 = $1,000 per creative and $2,000 × 3 = $6,000 of lifetime value put break-even at <b>16.7%</b> against a 13.3% hit rate → <b>0.80×</b> per $1. Cost per hit $7,500 against $6,000 of value: the month's $6,000 of testing returns $4,800 over the hits' life, a $1,200 loss. Volume does not fix this — it multiplies it.</li>
+    </ul>
+    <p>Halving test spend on the Home goods numbers moves break-even from 16.7% to 12.3%; halving production moves it to 12.7%. Same hit rate, same value per hit, a different answer — which is the point of putting the cost in the same calculation as the rate.</p>
+
+    <h2>Worked example — the default preset, line by line</h2>
+    <p><b>Skincare:</b> 40 creatives tested → 12 wins (30.0%) → 6 hits (15.0%). 3 winners live, each lasting 3 months. 8 creatives a month, 90% confidence target. $220 production + $380 test spend per creative, $5,000 contribution a hit adds per month.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Question</th><th>Number</th><th>Reads as</th></tr></thead>
+        <tbody>
+          <tr><td><b>This month's chance of a hit</b></td><td>72.8%</td><td>1 − 0.85<sup>8</sup>; 94.2% for at least one win; 15 creatives for 90%</td></tr>
+          <tr><td><b>Hits a month</b></td><td>1.2</td><td>8 × 15.0%, against 1.0 replacement for the 3-creative pool</td></tr>
+          <tr><td><b>Pool balance</b></td><td>+0.2 a month</td><td>Pool settles at 3.6 live winners</td></tr>
+          <tr><td><b>Cost per hit</b></td><td>$4,000</td><td>$600 ÷ 15.0%, against $15,000 lifetime value</td></tr>
+          <tr><td><b>Break-even hit rate</b></td><td>4.0%</td><td>Your 15.0% clears it even at the low end of the Wilson range (7.1%)</td></tr>
+          <tr><td><b>Return per $1</b></td><td>3.75×</td><td>$4,800 a month in → $18,000 over the hits' life, $13,200 net</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The other presets show the same arithmetic under one failure each: <b>Supplements</b> (24 tested → 2 hits, 2 creatives a month → 16.0% chance of a hit, 27 creatives for 90%, pool holds only because one winner lasts 8 months); <b>Apparel</b> (2.5 months to an empty pool, 30 creatives a month to hold it); <b>Home goods</b> (a 40% win rate, a 13.3% hit rate and an 0.80× return); <b>Electronics</b> (9 tests → 22.2% hit rate with a 6.3%–54.7% Wilson range; at the low end the chance of a hit falls from 82.8% to 36.7%).</p>
+
+    <h2>How the two charts read</h2>
+    <p>The <b>chance curve</b> draws 1 − (1 − hit rate)<sup>N</sup> across creatives tested: the dark line is your hit rate, the grey line your win rate, and the dashed line is your confidence target (90% by default). The dot marks your monthly volume. On the default: 8 creatives sits at 72.8%, the curve crosses 90% at 15 creatives, and the win-rate line gets there at 7.</p>
+    <p>The <b>return chart</b> draws return per $1 across hit rates: a straight line from the origin through your lifetime value per hit, crossing the dashed 1× line exactly at the break-even hit rate ($600 ÷ $15,000 = 4.0%). The shaded band is the 95% Wilson range of your hit rate — 7.1% to 29.1% on the default, or 1.77× to 7.27× per $1 — and the dot is your observed 15.0% at 3.75×. When the whole band sits above 1×, the programme works even at the pessimistic end of your own data.</p>
+
+    <h2>What this planner will not do</h2>
+    <ul>
+      <li>It does not read a Meta, TikTok or Google Ads account. Every number is one you type from your own test log and P&amp;L.</li>
+      <li>It does not decide what counts as a win or a hit for you — you set those definitions and count them the same way every month.</li>
+      <li>The contribution a hit adds and the months a winner lasts are two assumptions. The page shows what changes when you change them; it does not verify them.</li>
+      <li>It treats creatives as independent draws. In reality angles, hooks and formats share a theme, so one strong angle can lift several “tests” at once — the Wilson range does not model that correlation.</li>
+      <li>It does not model testing budget caps, auction seasonality, or which creative wins; the hook and thumbstop analyzer reads a running ad, and the ad test budget calculator sizes the sample a single test needs.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    <div class="next-strip">
+      <a href="./"><span>All tools</span>Every tool on one page — fifteen free calculators, builders and checkers plus five Apify actors</a>
+      <a href="creative-hook-thumbstop-analyzer.html"><span>Free tool</span>Creative hook &amp; thumbstop rate analyzer — Thumbstop, Hold, Hook→click and Click→order against Meta Feed, Reels and TikTok lines</a>
+      <a href="ad-test-budget-calculator.html"><span>Free calculator</span>Ad test budget calculator — what one honest creative test costs and the smallest lift it can read</a>
+      <a href="creative-fatigue-calculator.html"><span>Free calculator</span>Creative fatigue &amp; frequency calculator — the day the creative that carries the budget is due for rotation</a>
+      <a href="meta-ads-scaling-pacing-calculator.html"><span>Free tool</span>Meta Ads scaling &amp; budget pacing calculator — the 20% step ladder, the CPA ceiling and the month pacing check</a>
+      <a href="cpa-spike-diagnoser.html"><span>Free tool</span>Meta Ads CPA spike &amp; funnel diagnoser — split a CPA change across CPM, CTR, LPV rate and CVR in dollars</a>
+    </div>
+
+    <div class="cta-box cta-box--offer">
+      <p class="kicker">Creative Test Autopilot · $29 · Excel + Google Sheets + Apps Script</p>
+      <h2>Count the hits here. Judge every creative there.</h2>
+      <p>This planner turns your win and hit counts into a monthly plan. <strong>Creative Test Autopilot</strong> is the weekly engine behind them: paste a Meta Ads Manager export and every creative is walked down your gates — hook rate at 1,000 impressions, CTR at 2,000, CVR at 100 clicks, CPA at your minimum purchases — and gets <strong>KILL / KEEP / SCALE / NEED_DATA</strong> with the reason written out. It adds a fatigue swap date, the 28-day Ship / Cut / Decide calendar, a UGC brief generator with 60 hooks and 24 angle cards, a Monday 8:00 digest, and the 54-page Meta Ads Creative Testing Kit. Nothing logs in to Meta: you paste your own CSV export.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/creative-test-autopilot" rel="noopener">See Creative Test Autopilot — $29 →</a>
+        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+      </div>
+      <p class="cta-fine">One-time purchase on Gumroad: $29, instant download, 30-day refund. The checkout always shows the current price.</p>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>What is the difference between a win rate and a hit rate?</summary><div class="a"><p>A win is a creative that beats the control at a readable sample — lower CPA or higher ROAS than the ad it was tested against. A hit is a win that went on to carry budget as a top performer for at least a month. Hits are always a subset of wins, so the win rate is the ceiling and the hit rate is the one that matters for a live pool. On the default look-back, 40 creatives tested, 12 wins and 6 hits is a 30.0% win rate and a 15.0% hit rate.</p></div></details>
+      <details><summary>How many creatives do I need to test for a 90% chance of a hit?</summary><div class="a"><p>Solve 1 − (1 − q)^m = 0.90 for m: m = ln(0.10) ÷ ln(1 − q), rounded up. At a 15.0% hit rate that is ln(0.10) ÷ ln(0.85) = 14.2, so 15 creatives. At the 8.3% hit rate in the Supplements preset it is 27 creatives. The confidence target is an input (90% by default, 50% to 99% allowed), and the same formula on the win rate gives the creatives for a chance of at least one win — 7 on the default 30.0% win rate.</p></div></details>
+      <details><summary>How is the chance of at least one hit in a month calculated?</summary><div class="a"><p>One minus the chance that every creative misses: 1 − (1 − q)^m, where q is the hit rate and m is the creatives tested in the month. On the default, 8 creatives at a 15.0% hit rate is 1 − 0.85^8 = 72.8%; at the same volume a 30.0% win rate gives a 94.2% chance of at least one win. On the Supplements preset, 2 creatives at 8.3% is only 16.0% — a dry month is the more likely outcome.</p></div></details>
+      <details><summary>Why does the planner show a Wilson range instead of one hit rate?</summary><div class="a"><p>Because a rate from a handful of tests is a range, not a point. The 95% Wilson interval is the standard interval for a proportion from small counts: 6 hits in 40 tests is a 15.0% point estimate with a range of 7.1% to 29.1%, and 2 hits in 9 tests is 22.2% with a range of 6.3% to 54.7%. The planner also checks the plan at the bottom of the range: on the Electronics preset the chance of a hit this month falls from 82.8% to 36.7% there. Twenty tested creatives is the sample gate; below it the page says the sample is thin.</p></div></details>
+      <details><summary>How many hits a month does my live pool need?</summary><div class="a"><p>Live winning creatives ÷ the months a winner lasts. Three live winners that each last 3 months need 1.0 replacement hit a month; six winners that each last 2 months (the Apparel preset) need 3.0 a month, and 6 creatives at a 10.0% hit rate deliver only 0.6, so the pool empties in about 2.5 months. The creatives a month to hold the pool are replacements ÷ hit rate — 30 creatives in that preset, 6.7 on the default.</p></div></details>
+      <details><summary>What is the break-even hit rate?</summary><div class="a"><p>Cost per creative (production plus test spend) ÷ the lifetime value of a hit (contribution a hit adds a month × months it stays live). On the default, $220 + $380 = $600 against $5,000 × 3 = $15,000 gives a 4.0% break-even hit rate; your 15.0% returns 3.75× per $1. On the Home goods preset, $1,000 per creative against $2,000 × 3 = $6,000 gives a 16.7% break-even against a 13.3% hit rate — 0.80× per $1, so each creative tested loses money at that rate.</p></div></details>
+      <details><summary>How is the cost per hit calculated, and what counts as a hit?</summary><div class="a"><p>Cost per hit is cost per creative ÷ hit rate: $600 ÷ 15.0% = $4,000 on the default, against $15,000 of lifetime value; cost per win is $600 ÷ 30.0% = $2,000. A hit is a creative that beat the control at a readable sample and then carried budget as a top performer — a top performer that took budget, not just a test winner. You set that definition and count every tested creative against it in the same look-back window.</p></div></details>
+      <details><summary>Does the planner connect to my ad account?</summary><div class="a"><p>No. Every number is one you type from your own test log and P&amp;L — nothing is uploaded, no login, no cookie. Copy share link puts every input in the URL, Copy CSV hands the volume table to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist. It does not model correlation between creatives, auction seasonality or attribution.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the numbers are only as good as the ones you type. Win and hit definitions, the months a winner lasts and the contribution a hit adds are your judgement calls written out in full, and the page stays editable so you can argue with them.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 15 free tools + 5 actors</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · CREATIVE WIN-RATE &amp; HIT-RATE PLANNER</p>
+  <p class="pr-title">The pipeline, the chance and the break-even hit rate</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">Look-back, pool and plan</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The pipeline</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="chart" id="pr-chance"></div>
+  <div class="chart" id="pr-roi"></div>
+  <table><thead><tr><th>Creatives / mo</th><th>Hits / mo</th><th>Pool balance</th><th>Chance of a hit</th><th>Cost / mo</th><th>Net over hit life</th></tr></thead><tbody id="pr-volume"></tbody></table>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month's three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. Win and hit definitions, the months a winner lasts and the contribution a hit adds are your own assumptions. hmadae.github.io/tools/creative-win-rate-hit-rate-planner.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){ return String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function absUsd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var a = Math.abs(x).toFixed(d).split('.');
+    a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return '$' + a.join('.');
+  }
+  function usd(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 0; return (x < 0 ? '−' : '') + absUsd(x, d); }
+  function sgnUsd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 2;
+    if (Math.abs(x) < Math.pow(10, -d) / 2) return absUsd(0, d);
+    return (x < 0 ? '−' : '+') + absUsd(x, d);
+  }
+  function pct(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 1; return x.toFixed(d).replace('-', '−') + '%'; }
+  function xm(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 2; return x.toFixed(d).replace('-', '−') + '×'; }
+  function ord1(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(1).replace('-', '−'); }
+  function fmt1(x){ if (x == null || !isFinite(x)) return '—'; return (Math.abs(x - Math.round(x)) < 1e-9) ? String(Math.round(x)) : x.toFixed(1); }
+  function rt(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 1; return (x * 100).toFixed(d).replace('-', '−') + '%'; }
+  function sgnNum(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 1; if (Math.abs(x) < Math.pow(10, -d) / 2) return (0).toFixed(d); return (x < 0 ? '−' : '+') + Math.abs(x).toFixed(d); }
+  function plu(n, w){ return n + ' ' + w + (Math.abs(n - 1) < 1e-9 ? '' : 's'); }
+  function tw(s, fs){ return String(s).length * fs * 0.56; }
+  function lw(n){ return n + ' live winner' + (n === 1 ? '' : 's'); }
+  function art(s){ var t = String(s); return (/^(8|18|80|81|82|83|84|85|86|87|88|89)/.test(t) ? 'an ' : 'a ') + t; }
+
+  var SAMPLE_GATE = 20;   // planning gate: fewer tested creatives than this is a range, not a rate
+  var DRY_LINE = 0.5;     // a month below a coin flip's chance of a hit is called a dry month
+  var CI_Z = 1.96;        // 95% Wilson interval
+
+  var FIELD_IDS = ['n', 'w', 'h', 'live', 'life', 'm', 'prod', 'tcost', 'val', 'conf'];
+
+  var PRESETS = {
+    steady: {n: 40, w: 12, h: 6, live: 3, life: 3, m: 8, prod: 220, tcost: 380, val: 5000, conf: 90},
+    dry:    {n: 24, w: 5,  h: 2, live: 1, life: 8, m: 2, prod: 350, tcost: 450, val: 4500, conf: 90},
+    drain:  {n: 30, w: 6,  h: 3, live: 6, life: 2, m: 6, prod: 280, tcost: 420, val: 5500, conf: 90},
+    loss:   {n: 30, w: 12, h: 4, live: 2, life: 3, m: 6, prod: 480, tcost: 520, val: 2000, conf: 90},
+    thin:   {n: 9,  w: 5,  h: 2, live: 1, life: 4, m: 7, prod: 300, tcost: 400, val: 4000, conf: 90}
+  };
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? Math.max(0, v) : 0;
+    });
+    return o;
+  }
+
+  function wilson(k, n, z){
+    if (!(n > 0)) return {lo: 0, hi: 1};
+    var p = k / n;
+    var den = 1 + z * z / n;
+    var c = (p + z * z / (2 * n)) / den;
+    var half = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den;
+    return {lo: Math.max(0, c - half), hi: Math.min(1, c + half)};
+  }
+
+  function volumeRows(M){
+    var cands = [];
+    function add(v, label){
+      if (v != null && isFinite(v) && v >= 1) cands.push({m: Math.max(1, Math.round(v)), label: label});
+    }
+    add(M.needHit != null ? M.needHit : null, pct(M.conf, 0) + ' chance of a hit');
+    add(M.holdM != null ? Math.ceil(M.holdM - 1e-9) : null, 'holds the pool');
+    add(M.m, 'your plan');
+    add(M.m / 2, 'half your pace');
+    add(M.m * 2, 'double your pace');
+    var out = [];
+    cands.forEach(function(c){
+      for (var i = 0; i < out.length; i++) {
+        if (out[i].m === c.m) {
+          if (c.label === 'your plan') { out[i].isPlan = true; out[i].label = 'your plan'; }
+          return;
+        }
+      }
+      c.isPlan = (c.label === 'your plan');
+      out.push(c);
+    });
+    out.sort(function(a, b){ return a.m - b.m; });
+    return out;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    if (!(inp.n >= 1) || inp.w > inp.n + 1e-9 || inp.h > inp.w + 1e-9) { M.ok = false; M.reason = 'inputs'; }
+    if (!(inp.m >= 1) || !(inp.life > 0) || !(inp.val > 0) || !(inp.prod + inp.tcost > 0)) { M.ok = false; M.reason = 'inputs'; }
+    if (!(inp.conf >= 50 && inp.conf <= 99)) { M.ok = false; M.reason = 'inputs'; }
+    if (inp.n > 2000 || inp.m > 200 || inp.life > 60 || inp.live > 500) { M.ok = false; M.reason = 'inputs'; }
+    if (!M.ok) { classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M); return M; }
+
+    M.n = Math.max(1, Math.round(inp.n));
+    M.w = Math.round(inp.w);
+    M.h = Math.round(inp.h);
+    M.live = Math.round(inp.live);
+    M.life = inp.life;
+    M.m = Math.max(1, Math.round(inp.m));
+    M.conf = inp.conf;
+    M.prod = inp.prod;
+    M.tcost = inp.tcost;
+    M.val = inp.val;
+
+    M.C = M.prod + M.tcost;
+    M.p = M.w / M.n;
+    M.q = M.h / M.n;
+    M.cip = wilson(M.w, M.n, CI_Z);
+    M.ciq = wilson(M.h, M.n, CI_Z);
+
+    M.winsMo = M.m * M.p;
+    M.hitsMo = M.m * M.q;
+    M.replace = M.live / M.life;
+    M.surplus = M.hitsMo - M.replace;
+    M.monthsToEmpty = (M.surplus < -1e-9) ? (M.live / (-M.surplus)) : null;
+    M.holdM = (M.q > 0) ? (M.replace / M.q) : null;
+
+    M.chanceHit = (M.q >= 1) ? 1 : (1 - Math.pow(1 - M.q, M.m));
+    M.chanceWin = (M.p >= 1) ? 1 : (1 - Math.pow(1 - M.p, M.m));
+    M.tail = 1 - M.conf / 100;
+    M.needHit = (M.q <= 0) ? null : ((M.q >= 1) ? 1 : Math.max(1, Math.ceil(Math.log(M.tail) / Math.log(1 - M.q) - 1e-12)));
+    M.needWin = (M.p <= 0) ? null : ((M.p >= 1) ? 1 : Math.max(1, Math.ceil(Math.log(M.tail) / Math.log(1 - M.p) - 1e-12)));
+
+    M.costWin = (M.p > 0) ? (M.C / M.p) : null;
+    M.costHit = (M.q > 0) ? (M.C / M.q) : null;
+    M.valHit = M.val * M.life;
+    M.roi = (M.C > 0) ? (M.q * M.valHit / M.C) : 0;
+    M.beHit = (M.valHit > 0) ? (M.C / M.valHit) : null;
+    M.monthlyCost = M.m * M.C;
+    M.lifeReturn = M.hitsMo * M.valHit;
+    M.netLife = M.lifeReturn - M.monthlyCost;
+    M.eqPool = M.hitsMo * M.life;
+
+    M.chanceLo = (M.ciq.lo >= 1) ? 1 : (1 - Math.pow(1 - M.ciq.lo, M.m));
+    M.roiLo = M.ciq.lo * M.valHit / M.C;
+    M.roiHi = M.ciq.hi * M.valHit / M.C;
+    M.hitsLo = M.m * M.ciq.lo;
+    M.surplusLo = M.hitsLo - M.replace;
+    M.holdLo = (M.ciq.lo > 0) ? (M.replace / M.ciq.lo) : null;
+    M.qNeedForConf = (M.m > 0) ? (1 - Math.pow(1 - M.conf / 100, 1 / M.m)) : 1;
+
+    M.rows = volumeRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    return M;
+  }
+
+  function classify(M){
+    var v;
+    if (!M.ok) {
+      v = {pill: 'NOT ENOUGH INPUT — FILL IN THE LOOK-BACK', cls: 'pill--warn', key: 'invalid'};
+    } else if (M.h === 0) {
+      v = {pill: 'NO HITS RECORDED — 0 OF ' + M.n + '; A HIT RATE IS NOT A NUMBER YET', cls: 'pill--warn', key: 'noHits'};
+    } else if (M.roi < 1 - 1e-12) {
+      v = {pill: 'EACH CREATIVE LOSES MONEY — ' + xm(M.roi, 2) + ' BACK PER $1; BREAK-EVEN HIT RATE ' + rt(M.beHit, 1) + ' VS YOURS ' + rt(M.q, 1), cls: 'pill--bad', key: 'loss'};
+    } else if (M.surplus < -1e-9) {
+      v = {pill: 'THE POOL IS DRAINING — ' + ord1(M.hitsMo) + ' HITS/MO VS ' + ord1(M.replace) + ' NEEDED; EMPTY IN ' + fmt1(M.monthsToEmpty) + ' MONTH' + (M.monthsToEmpty > 1.05 ? 'S' : ''), cls: 'pill--bad', key: 'drain'};
+    } else if (M.n < SAMPLE_GATE) {
+      v = {pill: 'SAMPLE TOO THIN — ' + M.n + ' TESTS: HIT RATE ' + rt(M.ciq.lo, 1) + '–' + rt(M.ciq.hi, 1), cls: 'pill--warn', key: 'thin'};
+    } else if (M.chanceHit < DRY_LINE - 1e-12) {
+      v = {pill: 'DRY MONTH RISK — ' + rt(M.chanceHit, 1) + ' CHANCE OF A HIT IN ' + M.m + ' CREATIVE' + (M.m > 1 ? 'S' : ''), cls: 'pill--warn', key: 'dry'};
+    } else {
+      v = {pill: 'PIPELINE HOLDS — ' + ord1(M.hitsMo) + ' HITS/MO VS ' + ord1(M.replace) + ' NEEDED; ' + rt(M.chanceHit, 1) + ' CHANCE OF A HIT; ' + xm(M.roi, 2) + ' BACK PER $1', cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v;
+    M.classKey = v.key;
+    return v;
+  }
+
+  function otherIssue(M, primary){
+    if (!M.ok || primary === 'noHits') return null;
+    var order = [];
+    if (M.roi < 1 - 1e-12) order.push('loss');
+    if (M.surplus < -1e-9) order.push('drain');
+    if (M.n < SAMPLE_GATE) order.push('thin');
+    if (M.chanceHit < DRY_LINE - 1e-12 && primary !== 'drain') order.push('dry');
+    for (var i = 0; i < order.length; i++) if (order[i] !== primary) return order[i];
+    return null;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok) {
+      return 'Enter the look-back counts (creatives tested, how many beat the control, how many became hits — hits cannot exceed wins), the live pool (winning creatives live, months a winning creative lasts), the plan (creatives a month, a confidence target of 50–99%), the production cost and test spend per creative, and the contribution a hit adds a month.';
+    }
+    var s = '';
+    s += '<b>' + M.n + ' creatives tested</b> → ' + M.w + ' wins (' + rt(M.p, 1) + ') → ' + M.h + ' hits (' + rt(M.q, 1) + '). ';
+    s += 'This month: <b>' + M.m + ' creatives</b> → ' + ord1(M.winsMo) + ' wins · ' + ord1(M.hitsMo) + ' hits · <b>' + rt(M.chanceHit, 1) + '</b> chance of at least one hit (' + rt(M.chanceWin, 1) + ' for a win). ';
+    if (M.live > 0) {
+      s += 'The pool: ' + lw(M.live) + ' ÷ ' + fmt1(M.life) + ' months = ' + ord1(M.replace) + ' replacements a month — ' + (M.surplus >= -1e-9 ? ('a surplus of ' + ord1(Math.max(0, M.surplus)) + ' hits a month') : ('a gap of ' + ord1(-M.surplus) + ' hits a month')) + '. ';
+    } else {
+      s += 'No live pool entered: ' + ord1(M.hitsMo) + ' hits a month × ' + fmt1(M.life) + ' months would settle at a ' + ord1(M.eqPool) + '-creative pool. ';
+    }
+    if (M.q > 0) {
+      s += 'Money: ' + usd(M.C) + ' per creative (' + usd(M.prod) + ' to make + ' + usd(M.tcost) + ' to test) → cost per hit ' + usd(M.costHit) + ' against ' + usd(M.valHit) + ' lifetime value → <b>' + xm(M.roi, 2) + '</b> back per $1. ';
+    } else {
+      s += 'Money: ' + usd(M.C) + ' per creative, ' + usd(M.valHit) + ' lifetime value of a hit — with no hits in the look-back the cost per hit has no number yet. ';
+    }
+    var k = M.classKey;
+    if (k === 'noHits') s += 'No hits in the look-back: 0 of ' + M.n + ' — so there is no hit rate to plan on yet. ';
+    else if (k === 'loss') s += 'Each creative returns ' + usd(M.q * M.valHit) + ' over a hit’s life against ' + usd(M.C) + ' of cost — the hit rate that breaks even is ' + rt(M.beHit, 1) + ' against your ' + rt(M.q, 1) + '. ';
+    else if (k === 'drain') s += 'At ' + ord1(M.hitsMo) + ' hits a month against ' + ord1(M.replace) + ' replacements, the pool of ' + M.live + ' live winners empties in about ' + fmt1(M.monthsToEmpty) + ' month' + (M.monthsToEmpty > 1.05 ? 's' : '') + '; holding it takes ' + Math.ceil(M.holdM - 1e-9) + ' creatives a month. ';
+    else if (k === 'thin') s += 'The ' + rt(M.q, 1) + ' hit rate is ' + M.h + ' of ' + M.n + ' — a 95% Wilson range of ' + rt(M.ciq.lo, 1) + ' to ' + rt(M.ciq.hi, 1) + '; at the low end the return is ' + xm(M.roiLo, 2) + ' per $1 and the chance of a hit this month is ' + rt(M.chanceLo, 1) + '. ';
+    else if (k === 'dry') s += 'With ' + M.m + ' creatives a month the chance of at least one hit is ' + rt(M.chanceHit, 1) + ' — more likely a dry month than a hit. A ' + pct(M.conf, 0) + ' chance takes ' + M.needHit + ' creatives. ';
+    else s += 'The pipeline holds: ' + ord1(M.hitsMo) + ' hits a month against ' + ord1(M.replace) + ' replacements for a ' + M.live + '-creative pool that lives ' + fmt1(M.life) + ' months. ';
+    var oi = otherIssue(M, k);
+    if (oi) {
+      if (oi === 'loss') s += 'Also: each creative returns ' + xm(M.roi, 2) + ' per $1 — under break-even. ';
+      if (oi === 'drain') s += 'Also: hits a month (' + ord1(M.hitsMo) + ') are under the ' + ord1(M.replace) + ' replacements needed. ';
+      if (oi === 'thin') s += 'Also: only ' + M.n + ' tests in the look-back — the rate is a range. ';
+      if (oi === 'dry') s += 'Also: only a ' + rt(M.chanceHit, 1) + ' chance of a hit this month. ';
+    }
+    if (M.needHit != null) s += 'For a ' + pct(M.conf, 0) + ' chance of at least one hit: ' + M.needHit + ' creatives.';
+    return s;
+  }
+
+  function fixFor(M){
+    if (!M.ok) {
+      return {key: 'invalid', tag: 'FIX #1 · INPUTS', pillCls: 'pill--warn',
+        title: 'Fill in the look-back and the plan first',
+        text: 'All of the creatives tested, wins, hits (hits cannot exceed wins), winning creatives live, months a winner lasts, creatives a month, confidence target (50–99%), production cost + test spend and the contribution a hit adds have to be filled in. Hits ≤ wins ≤ creatives tested.',
+        checks: [
+          {tag: 'Same window', text: 'Count every creative that got a fair read in the same stretch — the last 90 days or the last quarter of tests — not just the winners you remember.'},
+          {tag: 'Define win and hit', text: 'A win beats the control on CPA or ROAS at a readable sample. A hit is a win that went on to carry budget as a top performer. Hits are always a subset of wins.'},
+          {tag: 'One value per hit', text: 'Contribution a hit adds per month: the extra contribution it earns over the creative it replaced while it is live. Use your own account, not an industry average.'}
+        ], watch: 'positive look-back, pool and plan numbers, hits ≤ wins ≤ tested'};
+    }
+    var k = M.classKey, inp = M.inp;
+    if (k === 'noHits') {
+      return {key: 'noHits', tag: 'FIX #1 · NO HITS RECORDED', pillCls: 'pill--warn',
+        title: 'Zero hits — recount before you plan a pipeline',
+        text: 'Of ' + M.n + ' creatives tested, ' + M.w + ' beat the control but none of them went on to carry budget as a top performer. As it stands the hit rate is 0%, so there is no cost per hit and no pipeline to plan — either the look-back is too short, or “hit” is being counted too strictly.',
+        checks: [
+          {tag: 'Recount against one definition', text: '“Hit” = a creative that took real budget as a top performer for at least a month. If any win carried budget, it is a hit; if none did, the gap is how wins get budgeted, not the creative itself.'},
+          {tag: 'Check the read', text: 'A test that never reached a readable sample (the Ad Test Budget Calculator sizes it) cannot produce a hit — it produces noise. Count only creatives that ran to a decision.'},
+          {tag: 'Widen the window', text: 'Count ' + SAMPLE_GATE + ' or more tested creatives before you trust the rate; until then plan on the lowest hit rate you have actually seen.'}
+        ], watch: 'at least 1 hit in ' + SAMPLE_GATE + '+ tested creatives before any budget is set'};
+    }
+    if (k === 'loss') {
+      var cHalfTest = M.prod + M.tcost / 2;
+      var cHalfProd = M.prod / 2 + M.tcost;
+      return {key: 'loss', tag: 'FIX #1 · EACH CREATIVE LOSES MONEY', pillCls: 'pill--bad',
+        title: 'The hit rate does not cover the cost — cut the cost per hit or raise the hit bar',
+        text: 'Each creative costs ' + usd(M.C) + ' (' + usd(M.prod) + ' to make + ' + usd(M.tcost) + ' to test) and returns ' + usd(M.q * M.valHit) + ' over a hit’s ' + fmt1(M.life) + '-month life at your ' + rt(M.q, 1) + ' hit rate — ' + xm(M.roi, 2) + ' per $1. Break-even sits at a ' + rt(M.beHit, 1) + ' hit rate; cost per hit is ' + usd(M.costHit) + ' against ' + usd(M.valHit) + ' of lifetime value.',
+        checks: [
+          {tag: 'Cut the cost of a test', text: 'Production is ' + usd(M.prod) + ' and test spend ' + usd(M.tcost) + ' per creative. Halving test spend moves the break-even hit rate from ' + rt(M.beHit, 1) + ' to ' + rt(cHalfTest / M.valHit, 1) + '; halving production moves it to ' + rt(cHalfProd / M.valHit, 1) + '. The Ad Test Budget Calculator sizes the read you are paying for.'},
+          {tag: 'Put more budget behind the hits you have', text: 'A hit that carries more budget adds more than ' + usd(M.val) + ' a month. A ' + rt(M.p, 1) + ' win rate with a ' + rt(M.q, 1) + ' hit rate means wins are not being turned into budget — decide faster which wins get it.'},
+          {tag: 'Raise the hit rate, not the volume', text: 'Volume does not fix a negative return — adding creatives at ' + xm(M.roi, 2) + ' per $1 adds losses. Ship more angles per test (the Creative Hook & Thumbstop Rate Analyzer shows which gate is failing) before you add budget.'}
+        ], watch: 'cost per hit ' + usd(M.costHit) + ' ≤ ' + usd(M.valHit) + ' lifetime value — i.e. hit rate ≥ ' + rt(M.beHit, 1)};
+    }
+    if (k === 'drain') {
+      var holdCeil = Math.ceil(M.holdM - 1e-9);
+      var lifeUp = M.life + 1;
+      return {key: 'drain', tag: 'FIX #1 · THE POOL IS DRAINING', pillCls: 'pill--bad',
+        title: 'Test ' + holdCeil + ' creatives a month, not ' + M.m + ' — the pool empties in ' + fmt1(M.monthsToEmpty) + ' months',
+        text: 'You have ' + lw(M.live) + ' live and each lasts about ' + fmt1(M.life) + ' months, so the pool loses ' + ord1(M.replace) + ' a month — at ' + M.m + ' creatives and ' + art(rt(M.q, 1)) + ' hit rate you replace ' + ord1(M.hitsMo) + '. The gap of ' + ord1(-M.surplus) + ' a month drains ' + lw(M.live) + ' to zero in about ' + fmt1(M.monthsToEmpty) + ' months. To stand still you need ' + ord1(M.replace) + ' hits a month = ' + holdCeil + ' creatives at your hit rate.',
+        checks: [
+          {tag: 'Raise the volume first', text: 'From ' + M.m + ' to ' + holdCeil + ' creatives a month holds the pool at your ' + rt(M.q, 1) + ' hit rate. Between now and then, protect the best live winners — a fatigued creative does not come back.'},
+          {tag: 'Or extend the life', text: 'A hit that lasts ' + fmt1(lifeUp) + ' months instead of ' + fmt1(M.life) + ' cuts the need to ' + ord1(M.live / lifeUp) + ' a month (' + Math.ceil((M.live / lifeUp) / M.q - 1e-9) + ' creatives). Rotation timing is the Creative Fatigue Calculator’s job.'},
+          {tag: 'Or shrink the pool to what you can feed', text: 'Holding ' + ord1(M.hitsMo) + ' live winners (not ' + M.live + ') is what ' + M.m + ' creatives a month can feed — put the budget on those and let the rest retire.'}
+        ], watch: 'hits a month ≥ ' + ord1(M.replace) + ' · ' + holdCeil + ' creatives a month at ' + rt(M.q, 1)};
+    }
+    if (k === 'thin') {
+      return {key: 'thin', tag: 'FIX #1 · SAMPLE TOO THIN', pillCls: 'pill--warn',
+        title: 'Get to ' + SAMPLE_GATE + ' tested creatives before you staff a pipeline on this rate',
+        text: 'Your ' + rt(M.q, 1) + ' hit rate is ' + M.h + ' of ' + M.n + ' — a 95% Wilson range of ' + rt(M.ciq.lo, 1) + ' to ' + rt(M.ciq.hi, 1) + '. The plan is positive at the observed rate (' + xm(M.roi, 2) + ' per $1), but at the low end it is ' + xm(M.roiLo, 2) + ' per $1 with a ' + rt(M.chanceLo, 1) + ' chance of a hit this month' + (M.surplusLo < -1e-9 ? (' and only ' + ord1(M.hitsLo) + ' hits a month against ' + ord1(M.replace) + ' needed') : '') + '. You need roughly ' + Math.max(0, SAMPLE_GATE - M.n) + ' more tested creatives before the range narrows.',
+        checks: [
+          {tag: 'Log every test, not just the hits', text: 'The hit rate is only as honest as the denominator. Add every creative that ran to a decision to the look-back — the ones that flopped included.'},
+          {tag: 'Plan on the lower bound meantime', text: 'Use ' + rt(M.ciq.lo, 1) + ' (the bottom of the range) for spend decisions until you have ' + SAMPLE_GATE + ' tests: that needs ' + (M.holdLo != null ? Math.ceil(M.holdLo - 1e-9) : '—') + ' creatives a month to hold the pool.'},
+          {tag: 'Count wins and hits with one rule', text: 'A win beats the control at a readable sample; a hit is a win that took budget as a top performer. Keep both counts in the same log so the next look-back is a copy-paste.'}
+        ], watch: 'n ≥ ' + SAMPLE_GATE + ' tested creatives before the rate is used for budget'};
+    }
+    if (k === 'dry') {
+      return {key: 'dry', tag: 'FIX #1 · DRY MONTH RISK', pillCls: 'pill--warn',
+        title: 'Add volume: ' + M.needHit + ' creatives a month gives a ' + pct(M.conf, 0) + ' chance of a hit',
+        text: 'At ' + M.m + ' creative' + (M.m > 1 ? 's' : '') + ' a month and ' + art(rt(M.q, 1)) + ' hit rate the chance of at least one hit this month is ' + rt(M.chanceHit, 1) + ' — more likely a dry month than a hit. Reaching ' + pct(M.conf, 0) + ' takes ' + M.needHit + ' creatives; the pool holds either way (' + ord1(M.hitsMo) + ' hits a month vs ' + ord1(M.replace) + ' replacements), so this is about variance, not survival.',
+        checks: [
+          {tag: 'Raise the monthly volume', text: 'From ' + M.m + ' to ' + M.needHit + ' creatives a month (or as close as your production can carry) lifts the chance of a hit this month from ' + rt(M.chanceHit, 1) + ' to ' + pct(M.conf, 0) + '. Full cost at ' + M.needHit + ': ' + usd(M.needHit * M.C) + ' a month.'},
+          {tag: 'Or lift the hit rate', text: 'A ' + rt(M.qNeedForConf, 1) + ' hit rate at the same ' + M.m + ' creatives also reaches ' + pct(M.conf, 0) + ' — more angles per test, same volume.'},
+          {tag: 'Bank the hits you get', text: 'A hit at ' + rt(M.q, 1) + ' is rare enough that one is worth protecting: put budget behind it and log its fatigue date instead of letting it ride next to the control.'}
+        ], watch: 'chance of at least one hit a month ≥ 50% · ' + M.needHit + ' creatives for ' + pct(M.conf, 0)};
+    }
+    // healthy
+    return {key: 'healthy', tag: 'FIX #1 · KEEP THE PACE', pillCls: 'pill--good',
+      title: 'Keep ' + M.m + ' creatives a month — the pipeline holds and returns ' + xm(M.roi, 2) + ' per $1',
+      text: 'At ' + M.m + ' creatives a month and ' + art(rt(M.q, 1)) + ' hit rate you produce ' + ord1(M.hitsMo) + ' hits a month against ' + ord1(M.replace) + ' replacements for a ' + M.live + '-creative pool that lives ' + fmt1(M.life) + ' months — a surplus of ' + ord1(M.surplus) + ' a month. Each $1 of test spend returns ' + xm(M.roi, 2) + ' over the hit’s life (' + usd(M.monthlyCost) + ' a month → ' + usd(M.lifeReturn) + '), and the chance of at least one hit this month is ' + rt(M.chanceHit, 1) + '.',
+      checks: [
+        {tag: 'Book the next look-back', text: 'Once a month, add this month’s creatives tested, wins and hits to the counts and re-run. The rate is a moving average, not a law.'},
+        {tag: 'Protect the pool', text: 'Log the date each live winner went live and swap at ' + fmt1(M.life) + ' months — a fatigued hit is the one thing this plan assumes does not happen. The Creative Fatigue Calculator reads the decay.'},
+        {tag: 'Bank the marginal test', text: 'At a ' + rt(M.q, 1) + ' hit rate, ' + (M.needHit != null ? M.needHit : '—') + ' creatives gives a ' + pct(M.conf, 0) + ' chance of at least one hit in a month. If you want that certainty every month, that is the volume to staff for.'}
+      ], watch: 'hits/month ≥ ' + ord1(M.replace) + ' · hit rate ≥ ' + rt(M.beHit, 1) + ' · chance of a hit ≥ 50%'};
+  }
+
+  function fixForOther(key, M){
+    var clone = {};
+    for (var p in M) { if (Object.prototype.hasOwnProperty.call(M, p)) clone[p] = M[p]; }
+    clone.classKey = key;
+    return fixFor(clone);
+  }
+
+  function buildChecklist(M){
+    var f = M.fix;
+    if (!f || !f.checks) return [];
+    var out = [f.checks[0]];
+    var oi = otherIssue(M, M.classKey);
+    if (oi) {
+      var of = fixForOther(oi, M);
+      if (of && of.checks) out.push(of.checks[0]);
+      if (f.checks.length >= 2) out.push(f.checks[1]);
+      return out.slice(0, 3);
+    }
+    if (f.checks.length >= 2) out.push(f.checks[1]);
+    if (f.checks.length >= 3) out.push(f.checks[2]);
+    return out.slice(0, 3);
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row"><span class="gate-name">—</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var rows = [];
+    rows.push({name: 'Sample size', val: M.n + ' / ' + SAMPLE_GATE + ' tested', w: clamp(M.n / SAMPLE_GATE * 100, 0, 100), ok: M.n >= SAMPLE_GATE});
+    rows.push({name: 'Hit rate vs break-even', val: rt(M.q, 1) + ' / ' + rt(M.beHit, 1) + ' needed', w: (M.beHit > 0 ? clamp(M.q / M.beHit * 50, 0, 100) : 100), ok: M.q >= M.beHit - 1e-12});
+    rows.push({name: 'Hits vs replacements', val: ord1(M.hitsMo) + ' / ' + ord1(M.replace) + ' a month', w: (M.replace > 1e-12 ? clamp(M.hitsMo / M.replace * 50, 0, 100) : 100), ok: M.hitsMo >= M.replace - 1e-9});
+    rows.push({name: 'Chance of a hit', val: rt(M.chanceHit, 1) + ' / 50% a month', w: clamp(M.chanceHit * 100, 0, 100), ok: M.chanceHit >= DRY_LINE - 1e-12});
+    rows.push({name: 'Return per $1', val: xm(M.roi, 2) + ' / 1.00×', w: clamp(M.roi * 50, 0, 100), ok: M.roi >= 1 - 1e-12});
+    var h = '';
+    rows.forEach(function(r){
+      h += '<div class="gate-row' + (r.ok ? '' : ' is-fail') + '"><span class="gate-name">' + r.name + '</span>'
+        + '<span class="gate-bar"><i style="width:' + r.w.toFixed(1) + '%"></i></span>'
+        + '<span class="gate-val">' + r.val + '</span></div>';
+    });
+    return h;
+  }
+
+  function gatePassCount(M){
+    if (!M.ok) return 0;
+    var c = 0;
+    if (M.n >= SAMPLE_GATE) c++;
+    if (M.q >= M.beHit - 1e-12) c++;
+    if (M.hitsMo >= M.replace - 1e-9) c++;
+    if (M.chanceHit >= DRY_LINE - 1e-12) c++;
+    if (M.roi >= 1 - 1e-12) c++;
+    return c;
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--neutral'};
+    var c = gatePassCount(M);
+    if (c === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: c + ' OF 5 GATES PASS', cls: (c >= 3 ? 'pill--warn' : 'pill--bad')};
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'Fill in the look-back and the plan to see the five gates.';
+    var s = 'Five gates: at least ' + SAMPLE_GATE + ' tested creatives; hit rate at or above the break-even rate (' + rt(M.beHit, 1) + '); hits a month at or above replacements (' + ord1(M.replace) + '); a chance of at least one hit this month of 50% or more; and a return per $1 of 1.00× or better over the hit’s life. ';
+    s += 'Hit rate 95% Wilson range: <b>' + rt(M.ciq.lo, 1) + '–' + rt(M.ciq.hi, 1) + '</b> (' + M.h + ' of ' + M.n + '); win rate ' + rt(M.p, 1) + ' (' + rt(M.cip.lo, 1) + '–' + rt(M.cip.hi, 1) + ', ' + M.w + ' of ' + M.n + '). ';
+    s += 'At the low end of the hit-rate range: ' + xm(M.roiLo, 2) + ' per $1, ' + ord1(M.hitsLo) + ' hits a month vs ' + ord1(M.replace) + ' replacements, and a ' + rt(M.chanceLo, 1) + ' chance of a hit this month. ';
+    s += 'A win becomes a hit only when it carries budget as a top performer.';
+    return s;
+  }
+
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+
+  function chanceSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 224 : 256;
+    var padL = compact ? 4 : 8, padR = compact ? 6 : 10;
+    var top = compact ? 46 : 56, bottom = compact ? 170 : 192;
+    if (!M.ok) {
+      return '<svg viewBox="0 0 ' + W + ' ' + (compact ? 90 : 110) + '" role="img" aria-label="Enter the look-back and the plan to see the chance curve."><text x="8" y="30" font-size="11" fill="#8e8981">Enter the look-back and the plan to see the chance curve.</text></svg>';
+    }
+    var xMax = Math.min(400, Math.max(10, Math.ceil(M.m * 2), (M.needHit != null ? M.needHit + 2 : 6)));
+    var plotW = W - padL - padR, plotH = bottom - top;
+    function xf(k){ return padL + clamp(k / xMax, 0, 1) * plotW; }
+    function yf(v){ return bottom - clamp(v, 0, 1) * plotH; }
+    var s = svgOpen(W, H, 'Chance of at least one hit by creatives tested: ' + rt(M.q, 1) + ' hit rate, ' + rt(M.p, 1) + ' win rate; ' + M.m + ' creatives is ' + rt(M.chanceHit, 1) + '.');
+    var fsT = compact ? 7.5 : 10;
+    var title = compact ? ('CHANCE OF A HIT · 1 − (1 − HIT RATE)^N · DASHED = ' + pct(M.conf, 0))
+                        : ('CHANCE OF AT LEAST ONE HIT BY CREATIVES TESTED · 1 − (1 − HIT RATE)^N · DASHED = YOUR ' + pct(M.conf, 0) + ' TARGET');
+    s += txt(0, compact ? 10 : 14, title, fsT, '#8e8981');
+    var fsL = compact ? 7.8 : 10;
+    var ly = compact ? 25 : 35;
+    s += '<text x="' + padL + '" y="' + ly + '" font-size="' + fsL + '" fill="#3a3a40"><tspan fill="#a8432a" font-weight="600">' + esc('— hit ' + rt(M.q, 1)) + '</tspan><tspan dx="' + (compact ? 8 : 12) + '" fill="#8a867e">' + esc('— win ' + rt(M.p, 1)) + '</tspan></text>';
+    s += '<line x1="' + padL + '" y1="' + bottom + '" x2="' + (W - padR) + '" y2="' + bottom + '" stroke="#dcd9d3" stroke-width="1"></line>';
+    var yC = yf(M.conf / 100);
+    s += '<line x1="' + padL + '" y1="' + yC.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yC.toFixed(1) + '" stroke="#16161a" stroke-width="1" stroke-dasharray="5 3"></line>';
+    s += txt(padL + 2, yC - (compact ? 3 : 4), pct(M.conf, 0) + ' target', compact ? 7.2 : 9, '#16161a');
+    function curve(qv){
+      var pts = [];
+      for (var k = 0; k <= xMax; k++) {
+        var ch = (k === 0) ? 0 : ((qv >= 1) ? 1 : (1 - Math.pow(1 - qv, k)));
+        pts.push(xf(k).toFixed(1) + ',' + yf(ch).toFixed(1));
+      }
+      return pts.join(' ');
+    }
+    s += '<polyline points="' + curve(M.p) + '" fill="none" stroke="#9a958c" stroke-width="1.6" stroke-linejoin="round"></polyline>';
+    s += '<polyline points="' + curve(M.q) + '" fill="none" stroke="#a8432a" stroke-width="2" stroke-linejoin="round"></polyline>';
+    var xm0 = xf(M.m), ym0 = yf(M.chanceHit);
+    s += '<line x1="' + xm0.toFixed(1) + '" y1="' + bottom + '" x2="' + xm0.toFixed(1) + '" y2="' + ym0.toFixed(1) + '" stroke="#16161a" stroke-width="1" stroke-dasharray="2 3"></line>';
+    s += '<circle cx="' + xm0.toFixed(1) + '" cy="' + yf(M.chanceWin).toFixed(1) + '" r="2.4" fill="#6e6e76"></circle>';
+    s += '<circle cx="' + xm0.toFixed(1) + '" cy="' + ym0.toFixed(1) + '" r="3.4" fill="#16161a"></circle>';
+    var fsM = compact ? 8.4 : 10.8;
+    var lblM = rt(M.chanceHit, 1);
+    var wM = tw(lblM, fsM);
+    var lxM = clamp(xm0 - wM / 2, padL, W - padR - wM);
+    var lyM = ym0 - (compact ? 6 : 7);
+    if (lyM < top + fsM) lyM = ym0 + fsM + (compact ? 4 : 5);
+    s += txt(lxM, lyM, lblM, fsM, '#16161a', null, '600');
+    // x ticks
+    var yx = bottom + (compact ? 12 : 15);
+    var fsX = compact ? 7.4 : 9.4;
+    s += txt(xf(1), yx, '1', fsX, '#6e6a63', 'middle');
+    var lblNow = compact ? String(M.m) : (M.m + ' now');
+    var wNow = tw(lblNow, fsX);
+    s += txt(xf(M.m), yx, lblNow, fsX, '#16161a', 'middle', '600');
+    s += txt(W - padR, yx, String(xMax), fsX, '#6e6a63', 'end');
+    if (M.needHit != null && M.needHit > 1 && M.needHit <= xMax && Math.abs(M.needHit - M.m) >= Math.max(1, xMax * 0.12) && (xMax - M.needHit) >= Math.max(1, xMax * 0.12)) {
+      s += txt(xf(M.needHit), yx, String(M.needHit), fsX, '#6e6a63', 'middle');
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function chanceNote(M){
+    if (!M.ok) return 'Enter the look-back and the plan to see the chance curve.';
+    var xMax = Math.min(400, Math.max(10, Math.ceil(M.m * 2), (M.needHit != null ? M.needHit + 2 : 6)));
+    var s = 'Chance of at least one hit after N creatives: 1 − (1 − ' + rt(M.q, 1) + ')^N. At ' + M.m + ' creatives: ' + rt(M.chanceHit, 1) + ' (' + rt(M.chanceWin, 1) + ' for a win at ' + rt(M.p, 1) + '). ';
+    if (M.needHit != null) s += 'A ' + pct(M.conf, 0) + ' chance of at least one hit needs ' + M.needHit + ' creatives (' + (M.needWin != null ? M.needWin : '—') + ' for a win). ';
+    s += 'On the curve: 1 creative ' + rt(M.q, 1) + ' → ' + M.m + ' ' + rt(M.chanceHit, 1) + ' → ' + xMax + ' ' + rt(M.q >= 1 ? 1 : 1 - Math.pow(1 - M.q, xMax), 1) + '. The dot is ' + M.m + ' creatives a month; the dashed line is your ' + pct(M.conf, 0) + ' target.';
+    return s;
+  }
+
+  function roiSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 224 : 256;
+    var padL = compact ? 4 : 8, padR = compact ? 6 : 10;
+    var top = compact ? 46 : 56, bottom = compact ? 170 : 192;
+    if (!M.ok) {
+      return '<svg viewBox="0 0 ' + W + ' ' + (compact ? 90 : 110) + '" role="img" aria-label="Enter the look-back and the plan to see the return by hit rate."><text x="8" y="30" font-size="11" fill="#8e8981">Enter the look-back and the plan to see the return by hit rate.</text></svg>';
+    }
+    var qMax = Math.min(1, Math.max(M.beHit * 2, M.ciq.hi * 1.1, M.q * 1.25, 0.08));
+    var roiTop = qMax * M.valHit / M.C;
+    var yMax = Math.max(roiTop, M.roi * 1.05, 1.05);
+    var plotW = W - padL - padR, plotH = bottom - top;
+    function xf(q){ return padL + clamp(q / qMax, 0, 1) * plotW; }
+    function yf(v){ return bottom - clamp(v / yMax, 0, 1) * plotH; }
+    var s = svgOpen(W, H, 'Return per $1 by hit rate: break-even hit rate ' + rt(M.beHit, 1) + ', your hit rate ' + rt(M.q, 1) + ' returns ' + xm(M.roi, 2) + ' per $1.');
+    var fsT = compact ? 7.5 : 10;
+    var title = compact ? ('RETURN PER $1 BY HIT RATE · DASHED = 1× BREAK-EVEN · BAND = 95% CI')
+                        : ('RETURN PER $1 BY HIT RATE · LIFETIME VALUE ' + usd(M.valHit) + ' ÷ ' + usd(M.C) + ' PER CREATIVE · DASHED = 1× BREAK-EVEN');
+    s += txt(0, compact ? 10 : 14, title, fsT, '#8e8981');
+    // CI band
+    var xlo = xf(M.ciq.lo), xhi = xf(M.ciq.hi);
+    if (xhi - xlo > 0.5) s += '<rect x="' + xlo.toFixed(1) + '" y="' + top + '" width="' + (xhi - xlo).toFixed(1) + '" height="' + plotH + '" fill="#a8432a" opacity="0.08"></rect>';
+    s += '<line x1="' + padL + '" y1="' + bottom + '" x2="' + (W - padR) + '" y2="' + bottom + '" stroke="#dcd9d3" stroke-width="1"></line>';
+    // 1x line
+    var y1 = yf(1);
+    s += '<line x1="' + padL + '" y1="' + y1.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y1.toFixed(1) + '" stroke="#16161a" stroke-width="1" stroke-dasharray="5 3"></line>';
+    s += txt(W - padR, y1 - (compact ? 3 : 4), compact ? '1× break-even' : '1× — break-even line', compact ? 7.2 : 9, '#16161a', 'end');
+    // return line
+    s += '<line x1="' + xf(0).toFixed(1) + '" y1="' + yf(0).toFixed(1) + '" x2="' + xf(qMax).toFixed(1) + '" y2="' + yf(qMax * M.valHit / M.C).toFixed(1) + '" stroke="#16161a" stroke-width="1.8"></line>';
+    // CI band label at top of band
+    var ciTxt = '95% CI ' + rt(M.ciq.lo, 1) + '–' + rt(M.ciq.hi, 1);
+    var fsC = compact ? 7.2 : 9.4;
+    var wC = tw(ciTxt, fsC);
+    var cx = clamp((xlo + xhi) / 2 - wC / 2, padL, W - padR - wC);
+    if ((xhi - xlo) > plotW * 0.12) s += txt(cx, top + (compact ? 10 : 12), ciTxt, fsC, '#7a3a26');
+    // break-even dot + label
+    if (M.beHit <= qMax) {
+      var xb = xf(M.beHit), yb = y1;
+      s += '<circle cx="' + xb.toFixed(1) + '" cy="' + yb.toFixed(1) + '" r="3" fill="#a8432a"></circle>';
+      var bTxt = 'break-even ' + rt(M.beHit, 1);
+      var fsB = compact ? 7.2 : 9.2;
+      var wB = tw(bTxt, fsB);
+      var bx = xb + 4;
+      if (bx + wB > W - padR) bx = W - padR - wB;
+      s += txt(bx, bottom - (compact ? 3 : 4), bTxt, fsB, '#7a3a26');
+    }
+    // observed dot + label
+    if (M.q > 0) {
+      var xq = xf(M.q), yq = yf(M.roi);
+      s += '<line x1="' + xq.toFixed(1) + '" y1="' + bottom + '" x2="' + xq.toFixed(1) + '" y2="' + yq.toFixed(1) + '" stroke="#16161a" stroke-width="1" stroke-dasharray="2 3"></line>';
+      s += '<circle cx="' + xq.toFixed(1) + '" cy="' + yq.toFixed(1) + '" r="3.4" fill="#16161a"></circle>';
+      var qTxt = (compact ? '' : 'your ') + rt(M.q, 1) + ' → ' + xm(M.roi, 2);
+      var fsQ = compact ? 7.8 : 10.2;
+      var wQ = tw(qTxt, fsQ);
+      var qx = clamp(xq - 6 - wQ, padL, W - padR - wQ);
+      var qy = yq - (compact ? 6 : 7);
+      if (qy < top + fsQ) qy = yq + fsQ + (compact ? 4 : 5);
+      s += txt(qx, qy, qTxt, fsQ, '#16161a', null, '600');
+    }
+    // x ticks
+    var step = qMax > 0.4 ? 0.2 : 0.1;
+    var ticks = [];
+    for (var t = 0; t <= qMax + 1e-9; t += step) ticks.push(Math.round(t * 1000) / 1000);
+    if (ticks.length > 1 && (qMax - ticks[ticks.length - 1]) < step * 0.55) ticks.pop();
+    ticks.push(Math.round(qMax * 1000) / 1000);
+    var yx = bottom + (compact ? 12 : 15);
+    var fsX = compact ? 7.4 : 9.4;
+    ticks.forEach(function(tv, i){
+      var lbl = (Math.abs(tv * 100 - Math.round(tv * 100)) < 1e-6) ? (Math.round(tv * 100) + '%') : (tv * 100).toFixed(1) + '%';
+      var anchor = (i === 0) ? 'start' : (i === ticks.length - 1 ? 'end' : 'middle');
+      s += txt(xf(tv), yx, lbl, fsX, '#6e6a63', anchor);
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function roiNote(M){
+    if (!M.ok) return 'Enter the look-back and the plan to see the return by hit rate.';
+    var s = 'Return per $1 over a hit’s life = hit rate × ' + usd(M.valHit) + ' lifetime value ÷ ' + usd(M.C) + ' per creative — a straight line through the origin. It crosses 1× at the break-even hit rate, ' + rt(M.beHit, 1) + '. ';
+    s += 'Your rate is ' + rt(M.q, 1) + ' → ' + xm(M.roi, 2) + ' per $1. The shaded band is the 95% Wilson range of the rate, ' + rt(M.ciq.lo, 1) + ' to ' + rt(M.ciq.hi, 1) + ' → ' + xm(M.roiLo, 2) + ' to ' + xm(M.roiHi, 2) + ' per $1. ';
+    s += 'The line does not move with volume: testing more creatives multiplies a positive return (or a negative one) — it does not change the hit rate.';
+    return s;
+  }
+
+  function volumeRowsHtml(M){
+    if (!M.ok || !M.rows) return '<tr><td colspan="6">—</td></tr>';
+    var h = '';
+    M.rows.forEach(function(r){
+      var hits = r.m * M.q, wins = r.m * M.p;
+      var chance = (M.q >= 1) ? 1 : (1 - Math.pow(1 - M.q, r.m));
+      var bal = hits - M.replace;
+      var cost = r.m * M.C;
+      var net = r.m * (M.q * M.valHit - M.C);
+      var balTxt = (Math.abs(bal) < 1e-9) ? '0.0' : sgnNum(bal, 1);
+      var balSub = (bal < -1e-9) ? ('need ' + ord1(M.replace) + ' · empty ' + fmt1(M.live / (-bal)) + ' mo') : ('need ' + ord1(M.replace) + ' a mo');
+      h += '<tr class="' + (r.isPlan ? 'is-plan' : '') + '"><td><b>' + r.m + ' / mo</b><span class="prio-sub">' + esc(r.label) + '</span></td>'
+        + '<td>' + ord1(hits) + '<span class="prio-sub">' + ord1(wins) + ' wins</span></td>'
+        + '<td class="' + (bal < -1e-9 ? 'neg' : (bal > 1e-9 ? 'pos' : '')) + '">' + balTxt + '<span class="prio-sub">' + esc(balSub) + '</span></td>'
+        + '<td>' + rt(chance, 1) + '</td>'
+        + '<td>' + usd(cost, 0) + '</td>'
+        + '<td class="' + (net < 0 ? 'neg' : 'pos') + '">' + sgnUsd(net, 0) + '</td></tr>';
+    });
+    return h;
+  }
+
+  function volumeNote(M){
+    if (!M.ok) return 'The volume table fills in once the look-back and the plan are entered.';
+    var s = 'Each row runs the same arithmetic at a different monthly volume: hits = volume × ' + rt(M.q, 1) + ' hit rate; pool balance = hits − ' + ord1(M.replace) + ' replacements a month; chance = 1 − (1 − ' + rt(M.q, 1) + ')^volume; test cost = volume × ' + usd(M.C) + '; net = hits × ' + usd(M.valHit) + ' lifetime value − test cost, over the hits’ life. ';
+    s += 'Your plan is ' + M.m + ' creatives a month. The return per $1 is the same in every row — ' + xm(M.roi, 2) + ' — because it is a property of the hit rate and the cost per creative, not the volume.';
+    return s;
+  }
+
+  function shareParams(M){
+    var i = M.inp, out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + i[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function jsonObj(M){
+    var o = {
+      tool: 'creative-win-rate-hit-rate-planner', version: '2026-12-22',
+      generated: (new Date()).toISOString().slice(0, 10),
+      data: {creativesTested: M.inp.n, wins: M.inp.w, hits: M.inp.h, liveWinningCreatives: M.inp.live,
+        monthsWinnerLasts: M.inp.life, creativesPerMonth: M.inp.m, confidenceTargetPct: M.inp.conf,
+        productionCostUsd: M.inp.prod, testSpendUsd: M.inp.tcost, contributionPerHitMonthUsd: M.inp.val}
+    };
+    if (!M.ok) { o.error = 'inputs'; return o; }
+    o.assumptions = {sampleGate: SAMPLE_GATE, dryMonthLine: DRY_LINE, wilsonZ: CI_Z};
+    o.outputs = {
+      winRate: r4(M.p), winRateWilson95: [r4(M.cip.lo), r4(M.cip.hi)],
+      hitRate: r4(M.q), hitRateWilson95: [r4(M.ciq.lo), r4(M.ciq.hi)],
+      winsPerMonth: r2(M.winsMo), hitsPerMonth: r2(M.hitsMo),
+      chanceOfAtLeastOneHit: r4(M.chanceHit), chanceOfAtLeastOneWin: r4(M.chanceWin),
+      creativesForConfidentHit: M.needHit, creativesForConfidentWin: M.needWin,
+      replacementsPerMonth: r2(M.replace), poolBalancePerMonth: r2(M.surplus), monthsToEmpty: r2(M.monthsToEmpty),
+      creativesToHoldPool: M.holdM == null ? null : Math.ceil(M.holdM - 1e-9), equilibriumPool: r2(M.eqPool),
+      costPerCreativeUsd: r2(M.C), costPerHitUsd: r2(M.costHit), costPerWinUsd: r2(M.costWin),
+      lifetimeValuePerHitUsd: r2(M.valHit), breakEvenHitRate: r4(M.beHit), returnPerDollar: r4(M.roi),
+      returnPerDollarWilson95: [r4(M.roiLo), r4(M.roiHi)],
+      testCostPerMonthUsd: r2(M.monthlyCost), lifetimeReturnFromMonthUsd: r2(M.lifeReturn), netOverHitLifeUsd: r2(M.netLife),
+      gatesPassed: gatePassCount(M), verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.volumes = M.rows.map(function(r){
+      var hits = r.m * M.q, wins = r.m * M.p;
+      return {creativesPerMonth: r.m, label: r.label, isPlan: r.isPlan, winsPerMonth: r2(wins), hitsPerMonth: r2(hits),
+        poolBalancePerMonth: r2(hits - M.replace), chanceOfAtLeastOneHit: r4(M.q >= 1 ? 1 : 1 - Math.pow(1 - M.q, r.m)),
+        testCostUsd: r2(r.m * M.C), netOverHitLifeUsd: r2(r.m * (M.q * M.valHit - M.C))};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text.replace(/<[^>]+>/g, ''), watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Creative win-rate & hit-rate planner — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok) { row('inputs', 'incomplete'); return L.join('\n'); }
+    row('creatives_tested', M.n);
+    row('wins', M.w);
+    row('hits', M.h);
+    row('win_rate', M.p.toFixed(4));
+    row('win_rate_wilson_lo', M.cip.lo.toFixed(4));
+    row('win_rate_wilson_hi', M.cip.hi.toFixed(4));
+    row('hit_rate', M.q.toFixed(4));
+    row('hit_rate_wilson_lo', M.ciq.lo.toFixed(4));
+    row('hit_rate_wilson_hi', M.ciq.hi.toFixed(4));
+    row('live_winners', M.live);
+    row('months_a_winner_lasts', M.life);
+    row('creatives_a_month', M.m);
+    row('confidence_target_pct', M.conf);
+    row('production_cost_usd', M.prod);
+    row('test_spend_per_creative_usd', M.tcost);
+    row('cost_per_creative_usd', M.C);
+    row('contribution_a_hit_adds_usd_month', M.val);
+    row('lifetime_value_of_a_hit_usd', M.valHit);
+    row('wins_a_month', M.winsMo.toFixed(3));
+    row('hits_a_month', M.hitsMo.toFixed(3));
+    row('replacements_needed_a_month', M.replace.toFixed(3));
+    row('pool_balance_a_month', M.surplus.toFixed(3));
+    row('chance_of_at_least_one_hit', M.chanceHit.toFixed(4));
+    row('chance_of_at_least_one_win', M.chanceWin.toFixed(4));
+    row('creatives_for_confident_hit', M.needHit == null ? '' : M.needHit);
+    row('creatives_for_confident_win', M.needWin == null ? '' : M.needWin);
+    row('cost_per_hit_usd', M.costHit == null ? '' : M.costHit.toFixed(2));
+    row('cost_per_win_usd', M.costWin == null ? '' : M.costWin.toFixed(2));
+    row('break_even_hit_rate', M.beHit == null ? '' : M.beHit.toFixed(4));
+    row('return_per_dollar', M.roi.toFixed(4));
+    row('test_cost_a_month_usd', M.monthlyCost.toFixed(2));
+    row('lifetime_return_from_a_month_usd', M.lifeReturn.toFixed(2));
+    row('net_over_hit_life_usd', M.netLife.toFixed(2));
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('creatives_per_month,hits_per_month,wins_per_month,pool_balance,chance_of_a_hit,test_cost_per_month_usd,net_over_hit_life_usd');
+    (M.rows || []).forEach(function(r){
+      var hits = r.m * M.q, wins = r.m * M.p, chance = (M.q >= 1) ? 1 : (1 - Math.pow(1 - M.q, r.m));
+      L.push([r.m, hits.toFixed(3), wins.toFixed(3), (hits - M.replace).toFixed(3), chance.toFixed(4),
+              (r.m * M.C).toFixed(2), (r.m * (M.q * M.valHit - M.C)).toFixed(2)].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('**Creative win-rate & hit-rate plan — ' + M.inp.m + ' creatives a month**');
+    L.push('');
+    if (!M.ok) { L.push('Inputs incomplete.'); return L.join('\n'); }
+    L.push(M.n + ' tested → ' + M.w + ' wins (' + rt(M.p, 1) + ') → ' + M.h + ' hits (' + rt(M.q, 1) + ') · ' + M.live + ' live winners · ' + fmt1(M.life) + ' months a winner lasts · ' + M.m + ' creatives a month');
+    L.push('**Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('- Hit rate: ' + rt(M.q, 1) + ' (95% Wilson ' + rt(M.ciq.lo, 1) + '–' + rt(M.ciq.hi, 1) + ') · win rate: ' + rt(M.p, 1) + ' (' + rt(M.cip.lo, 1) + '–' + rt(M.cip.hi, 1) + ')');
+    L.push('- Hits a month: ' + ord1(M.hitsMo) + ' (' + ord1(M.winsMo) + ' wins) · replacements needed: ' + ord1(M.replace) + ' · pool balance: ' + sgnNum(M.surplus, 1));
+    L.push('- Chance of at least one hit this month: ' + rt(M.chanceHit, 1) + ' (' + rt(M.chanceWin, 1) + ' for a win)' + (M.needHit != null ? ' · ' + M.needHit + ' creatives for ' + pct(M.conf, 0) : ''));
+    L.push('- Cost per creative: ' + usd(M.C) + ' (' + usd(M.prod) + ' + ' + usd(M.tcost) + ') · cost per hit: ' + usd(M.costHit) + ' · lifetime value: ' + usd(M.valHit));
+    L.push('- Break-even hit rate: ' + rt(M.beHit, 1) + ' · return per $1: ' + xm(M.roi, 2) + ' (' + rt(M.ciq.lo, 1) + '–' + rt(M.ciq.hi, 1) + ' → ' + xm(M.roiLo, 2) + '–' + xm(M.roiHi, 2) + ')');
+    L.push('- Test cost a month: ' + usd(M.monthlyCost) + ' → ' + usd(M.lifeReturn) + ' over the hits’ life (' + sgnUsd(M.netLife, 0) + ')');
+    L.push('');
+    L.push('**Volumes**');
+    (M.rows || []).forEach(function(r){
+      var hits = r.m * M.q, bal = hits - M.replace, chance = (M.q >= 1) ? 1 : (1 - Math.pow(1 - M.q, r.m));
+      L.push('- ' + r.m + ' / mo' + (r.isPlan ? ' (plan)' : '') + ': ' + ord1(hits) + ' hits · pool ' + sgnNum(bal, 1) + ' · ' + rt(chance, 1) + ' chance · ' + usd(r.m * M.C) + ' cost · ' + sgnUsd(r.m * (M.q * M.valHit - M.C), 0) + ' net');
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text.replace(/<[^>]+>/g, ''));
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Creative Win-Rate & Hit-Rate Planner — https://hmadae.github.io/tools/creative-win-rate-hit-rate-planner.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else { fallbackCopy(t, okMsg); }
+  }
+
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) btns[i].className = (name && btns[i].getAttribute('data-preset') === name) ? 'preset is-on' : 'preset';
+  }
+
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ if (c[id] != null) $(id).value = c[id]; });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok) {
+      ['st-hitr', 'st-winr', 'st-hits', 'st-chance', 'st-repl', 'st-pool', 'st-roi', 'st-cph'].forEach(function(id){ $(id).textContent = '—'; });
+      ['st-hitr-s', 'st-winr-s', 'st-hits-s', 'st-chance-s', 'st-repl-s', 'st-pool-s', 'st-roi-s', 'st-cph-s'].forEach(function(id){ $(id).textContent = '—'; });
+      ['stat-hitr', 'stat-winr', 'stat-hits', 'stat-chance', 'stat-repl', 'stat-pool', 'stat-roi', 'stat-cph'].forEach(function(id){ $(id).className = 'stat'; });
+      $('verdict-pill').textContent = v.pill;
+      $('verdict-pill').className = 'pill ' + v.cls;
+      $('verdict-text').innerHTML = verdictHtml(M);
+      var gp0 = gatePill(M);
+      $('gate-pill').textContent = gp0.txt;
+      $('gate-pill').className = 'pill ' + gp0.cls;
+      $('gate-rows').innerHTML = gateRowsHtml(M);
+      $('gate-text').innerHTML = gateText(M);
+      $('chance-chart').innerHTML = chanceSvg(M, {compact: false});
+      $('chance-note').textContent = chanceNote(M);
+      $('roi-chart').innerHTML = roiSvg(M, {compact: false});
+      $('roi-note').textContent = roiNote(M);
+      $('volume-body').innerHTML = volumeRowsHtml(M);
+      $('volume-note').textContent = volumeNote(M);
+      $('fix-pill').textContent = M.fix.tag; $('fix-pill').className = 'pill ' + M.fix.pillCls;
+      $('fix-title').textContent = M.fix.title;
+      $('fix-text').textContent = M.fix.text;
+      $('checklist').innerHTML = checklistHtml(M);
+      $('fix-note').textContent = 'Watch: ' + M.fix.watch;
+      renderPrint(M, chanceSvg(M, {compact: false}), roiSvg(M, {compact: false}));
+      return;
+    }
+
+    // ---- stats ----
+    $('st-hitr').textContent = rt(M.q, 1);
+    $('st-hitr-s').textContent = M.h + ' of ' + M.n + ' · 95% Wilson ' + rt(M.ciq.lo, 1) + '–' + rt(M.ciq.hi, 1);
+    $('stat-hitr').className = 'stat' + (M.q >= M.beHit ? ' is-pos' : ' is-neg');
+
+    $('st-winr').textContent = rt(M.p, 1);
+    $('st-winr-s').textContent = M.w + ' of ' + M.n + ' · 95% Wilson ' + rt(M.cip.lo, 1) + '–' + rt(M.cip.hi, 1);
+    $('stat-winr').className = 'stat';
+
+    $('st-hits').textContent = ord1(M.hitsMo);
+    $('st-hits-s').textContent = ord1(M.winsMo) + ' wins from ' + M.m + ' creatives a month';
+    $('stat-hits').className = 'stat';
+
+    $('st-chance').textContent = rt(M.chanceHit, 1);
+    $('st-chance-s').textContent = 'this month · ' + rt(M.chanceWin, 1) + ' for a win · ' + (M.needHit != null ? (M.needHit + ' creatives for ' + pct(M.conf, 0)) : '—');
+    $('stat-chance').className = 'stat' + (M.chanceHit >= DRY_LINE ? ' is-pos' : ' is-neg');
+
+    $('st-repl').textContent = ord1(M.replace);
+    $('st-repl-s').textContent = 'live ' + M.live + ' ÷ ' + fmt1(M.life) + ' mo a creative lasts';
+    $('stat-repl').className = 'stat';
+
+    $('st-pool').textContent = (Math.abs(M.surplus) < 1e-9 ? '0.0' : sgnNum(M.surplus, 1));
+    $('st-pool-s').textContent = M.surplus < -1e-9
+      ? ('gap of ' + ord1(-M.surplus) + ' a month · empty in ' + fmt1(M.monthsToEmpty) + ' mo')
+      : ('winners a month · settles at ' + ord1(M.eqPool) + ' live');
+    $('stat-pool').className = 'stat' + (M.surplus < -1e-9 ? ' is-neg' : ' is-pos');
+
+    $('st-roi').textContent = xm(M.roi, 2);
+    $('st-roi-s').textContent = 'over the hit’s life · break-even hit rate ' + rt(M.beHit, 1);
+    $('stat-roi').className = 'stat' + (M.roi >= 1 ? ' is-pos' : ' is-neg');
+
+    $('st-cph').textContent = usd(M.costHit, 0);
+    $('st-cph-s').textContent = 'lifetime value ' + usd(M.valHit) + ' · ' + usd(M.costWin) + ' per win';
+    $('stat-cph').className = 'stat';
+
+    // ---- verdict ----
+    $('verdict-pill').textContent = v.pill;
+    $('verdict-pill').className = 'pill ' + v.cls;
+    $('verdict-text').innerHTML = verdictHtml(M);
+
+    // ---- gates ----
+    var gp = gatePill(M);
+    $('gate-pill').textContent = gp.txt;
+    $('gate-pill').className = 'pill ' + gp.cls;
+    $('gate-rows').innerHTML = gateRowsHtml(M);
+    $('gate-text').innerHTML = gateText(M);
+
+    // ---- charts ----
+    var host = $('chance-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var chanceHtml = chanceSvg(M, {compact: compact});
+    var roiHtml = roiSvg(M, {compact: compact});
+    $('chance-chart').innerHTML = chanceHtml;
+    $('chance-note').textContent = chanceNote(M);
+    $('roi-chart').innerHTML = roiHtml;
+    $('roi-note').textContent = roiNote(M);
+
+    // ---- volume table ----
+    $('volume-body').innerHTML = volumeRowsHtml(M);
+    $('volume-note').textContent = volumeNote(M);
+
+    // ---- fix ----
+    $('fix-pill').textContent = M.fix.tag;
+    $('fix-pill').className = 'pill ' + M.fix.pillCls;
+    $('fix-title').textContent = M.fix.title;
+    $('fix-text').innerHTML = M.fix.text;
+    $('checklist').innerHTML = checklistHtml(M);
+    $('fix-note').textContent = 'Watch: ' + M.fix.watch + ' · Call it at the end of the next look-back, on the same counts.';
+
+    renderPrint(M, chanceSvg(M, {compact: false}), roiSvg(M, {compact: false}));
+  }
+
+  function checklistHtml(M){
+    var cl = M.checklist || [];
+    var h = '';
+    cl.forEach(function(c){ h += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>'; });
+    return h;
+  }
+
+  function renderPrint(M, chanceHtml, roiHtml){
+    if (!M.ok) {
+      $('pr-meta').textContent = 'Inputs incomplete';
+      $('pr-in').innerHTML = ''; $('pr-out').innerHTML = '';
+      $('pr-verdict').textContent = '—'; $('pr-chance').innerHTML = ''; $('pr-roi').innerHTML = '';
+      $('pr-volume').innerHTML = ''; $('pr-fix').textContent = '—'; $('pr-check').innerHTML = '';
+      return;
+    }
+    var inRows = [
+      ['Creatives tested', String(M.n)],
+      ['Wins that beat the control', String(M.w)],
+      ['Hits that carried budget', String(M.h)],
+      ['Win rate / hit rate', rt(M.p, 1) + ' / ' + rt(M.q, 1)],
+      ['Winning creatives live / months a winner lasts', M.live + ' / ' + fmt1(M.life) + ' months'],
+      ['Creatives a month / confidence target', M.m + ' / ' + pct(M.conf, 0)],
+      ['Production / test spend per creative', usd(M.prod) + ' + ' + usd(M.tcost) + ' = ' + usd(M.C)],
+      ['Contribution a hit adds a month', usd(M.val)],
+      ['Lifetime value of a hit', usd(M.valHit)],
+      ['95% Wilson range (hit / win)', rt(M.ciq.lo, 1) + '–' + rt(M.ciq.hi, 1) + ' / ' + rt(M.cip.lo, 1) + '–' + rt(M.cip.hi, 1)]
+    ];
+    var outRows = [
+      ['Hits a month (wins a month)', ord1(M.hitsMo) + ' (' + ord1(M.winsMo) + ')'],
+      ['Replacements needed a month', ord1(M.replace)],
+      ['Pool balance a month', sgnNum(M.surplus, 1) + (M.monthsToEmpty != null ? ' · empty in ' + fmt1(M.monthsToEmpty) + ' mo' : ' · eq. pool ' + ord1(M.eqPool))],
+      ['Chance of at least one hit this month', rt(M.chanceHit, 1) + ' (' + rt(M.chanceWin, 1) + ' for a win)'],
+      ['Creatives for a ' + pct(M.conf, 0) + ' chance of a hit', M.needHit != null ? (M.needHit + ' (' + (M.needWin != null ? M.needWin : '—') + ' for a win)') : '—'],
+      ['Break-even hit rate', rt(M.beHit, 1)],
+      ['Cost per hit (cost per win)', usd(M.costHit) + ' (' + usd(M.costWin) + ')'],
+      ['Return per $1 over the hit’s life', xm(M.roi, 2) + ' (' + rt(M.ciq.lo, 1) + '–' + rt(M.ciq.hi, 1) + ' → ' + xm(M.roiLo, 2) + '–' + xm(M.roiHi, 2) + ')'],
+      ['Test cost a month → lifetime return', usd(M.monthlyCost) + ' → ' + usd(M.lifeReturn) + ' (' + sgnUsd(M.netLife, 0) + ')'],
+      ['Gates passed', gatePassCount(M) + ' of 5']
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    $('pr-meta').textContent = 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—') + ' · figures in USD';
+    $('pr-in').innerHTML = tb(inRows);
+    $('pr-out').innerHTML = tb(outRows);
+    $('pr-verdict').innerHTML = '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M);
+    $('pr-chance').innerHTML = chanceHtml;
+    $('pr-roi').innerHTML = roiHtml;
+    var vh = '';
+    (M.rows || []).forEach(function(r){
+      var hits = r.m * M.q, bal = hits - M.replace, chance = (M.q >= 1) ? 1 : (1 - Math.pow(1 - M.q, r.m));
+      vh += '<tr><td>' + r.m + (r.isPlan ? ' (plan)' : '') + '</td><td>' + esc(ord1(hits)) + '</td><td>' + esc(sgnNum(bal, 1)) + '</td><td>' + esc(rt(chance, 1)) + '</td><td>' + esc(usd(r.m * M.C)) + '</td><td>' + esc(sgnUsd(r.m * (M.q * M.valHit - M.C), 0)) + '</td></tr>';
+    });
+    $('pr-volume').innerHTML = vh;
+    $('pr-fix').innerHTML = '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text.replace(/<[^>]+>/g, '')) + ' <b>Watch:</b> ' + esc(M.fix.watch);
+    var h = '';
+    (M.checklist || []).forEach(function(c2, k){ h += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    $('pr-check').innerHTML = h;
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'steady', changed = false, cfg = {}, k;
+    for (k in PRESETS.steady) cfg[k] = PRESETS.steady[k];
+    if (params) {
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null) {
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = Math.max(0, val); changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'steady')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) {
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the key numbers and the volume table.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, volumes and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__winrate = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute, wilson: wilson,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
