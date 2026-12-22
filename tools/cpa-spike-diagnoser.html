@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta Ads CPA spike &amp; funnel diagnoser — split a CPA move into CPM, CTR, LPV rate and CVR, with a waterfall and Fix #1</title>
+<meta name="description" content="Free Meta Ads CPA spike diagnoser: enter the baseline period and the current period — spend, impressions, link clicks, landing page views, purchases and revenue. The CPA change is split across four drivers (CPM auction cost, CTR creative/hook, LPV rate click path, CVR page/offer) in dollars, with a log-weighted waterfall, normal/warning gauges for each driver, a ROAS bridge with AOV, a sample gate with z-tests, Fix #1 and three checks to run this week. No login, nothing uploaded.">
+<link rel="canonical" href="https://hmadae.github.io/tools/cpa-spike-diagnoser.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Meta Ads CPA spike &amp; funnel diagnoser — CPM, CTR, LPV or CVR?">
+<meta property="og:description" content="CPA moved from $28.00 to $48.46. Four drivers can do that — CPM, CTR, LPV rate and CVR. Paste two periods of six numbers and get the split in dollars, a waterfall, a ROAS bridge and Fix #1 — in the browser, nothing uploaded.">
+<meta property="og:url" content="https://hmadae.github.io/tools/cpa-spike-diagnoser.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-cpa-spike-diagnoser.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meta Ads CPA spike &amp; funnel diagnoser — CPM, CTR, LPV or CVR?">
+<meta name="twitter:description" content="Free, no login: two periods of six numbers in, and the CPA move comes out split across the four drivers in dollars — with a waterfall, a ROAS bridge, driver gauges and Fix #1 to make first.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-cpa-spike-diagnoser.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- Meta Ads CPA spike & funnel diagnoser (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:24ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:62ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:26px;padding-top:20px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gauge-list{display:grid;gap:8px;margin:2px 0 4px}
+.drv{border:1px solid var(--rule);background:#fff;padding:10px 12px 9px;min-width:0}
+.drv-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.drv-name{font-size:12px;color:var(--ink-soft);min-width:0}
+.drv-name b{font-size:13px;color:var(--ink);letter-spacing:.01em;margin-right:6px}
+.drv-name span{font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+.drv-move{text-align:right;min-width:0}
+.drv-move b{font-family:var(--serif);font-size:20px;line-height:1.05;color:var(--ink);font-weight:400}
+.drv-move span{display:block;font-size:11px;color:var(--muted);white-space:nowrap}
+.drv.is-warn .drv-move b{color:#8f3823}
+.drv.is-help .drv-move b{color:#204d33}
+.drv-track{position:relative;height:10px;margin:8px 0 8px;background:var(--cream);border:1px solid var(--rule);overflow:hidden}
+.drv-track i{position:absolute;top:0;bottom:0;display:block}
+.drv-track .zg{background:#cfe0d3}
+.drv-track .za{background:#f0dcb8}
+.drv-track .zr{background:#ecc7bb}
+.drv-track .z0{left:50%;width:1px;background:rgba(22,22,26,.3)}
+.drv-track .drv-pin{position:absolute;top:-1px;bottom:-1px;width:3px;background:#16161a;transform:translateX(-50%)}
+.drv-bot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.drv-bot .pill{margin:0}
+.drv-imp{font-size:11.5px;color:var(--ink-soft);line-height:1.4}
+.drv-imp b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.wrap{white-space:normal;line-height:1.35}
+.table-mini td.lft{text-align:left}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+#ledger-table th:nth-child(2),#ledger-table td:nth-child(2),#ledger-table th:nth-child(3),#ledger-table td:nth-child(3),#ledger-table th:nth-child(4),#ledger-table td:nth-child(4){text-align:left}
+.prio-sub{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4;white-space:normal}
+.prio-sub b{color:var(--ink-soft)}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:86px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .drv-move b{font-size:18px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:26px;line-height:1.1;margin:4px 0 6px}
+  #print-summary .pr-k{font-size:9.5px;letter-spacing:.12em;color:#6e6a63;margin:0 0 4px}
+  #print-summary .pr-meta{font-size:11px;color:#6e6a63;margin:0 0 10px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:10.5px;margin:0 0 10px}
+  #print-summary th,#print-summary td{text-align:left;padding:3px 5px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:11px;line-height:1.55;border:1px solid #dcd9d3;padding:8px 10px;margin:0 0 10px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:6px 8px 2px;margin:0 0 10px;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto}
+  #print-summary .pr-fine{font-size:9px;color:#6e6a63;line-height:1.5;margin:8px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Meta Ads CPA Spike & Funnel Diagnoser","url":"https://hmadae.github.io/tools/cpa-spike-diagnoser.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser diagnostic for a Meta Ads CPA spike. Enter the baseline period and the current period — spend, impressions, link clicks, landing page views, purchases and revenue — and the CPA change is split across four drivers in dollars: CPM (auction cost), CTR (creative/hook), LPV rate (click path) and CVR (page/offer). Includes a log-weighted CPA waterfall, a ROAS bridge with AOV, normal/warning gauges per driver, a driver ledger, a one-driver recovery table, a sample gate with two-proportion z tests, Fix #1 with three checks, shareable URL parameters, JSON export and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-22","availability":"https://schema.org/InStock"},"featureList":["Inputs for two periods (baseline and current): spend, impressions, link clicks, landing page views, purchases and revenue, plus a target CPA","Derived rates per period: CPM, CTR, LPV rate (landing page views ÷ link clicks), CVR (purchases ÷ landing page views), AOV, CPA and ROAS","A CPA change split across four drivers in dollars — CPM (auction cost), CTR (creative/hook), LPV rate (click path) and CVR (page/offer) — using log weighting so the four contributions add up to the change exactly","A normal/warning gauge for each driver against planning bands (CPM ±10% / ±20%, CTR −10% / −20%, LPV rate −5% / −10%, CVR −10% / −20%) with the dollar contribution to CPA","An SVG CPA waterfall from the baseline CPA to the current CPA, and an SVG ROAS bridge that adds AOV as a fifth step","A driver ledger with baseline, current, change, significance and CPA impact, and a one-driver recovery table — what one fix alone is worth in orders, CPA and ROAS","A sample gate (1,000 impressions, 100 link clicks, 100 landing page views, 10 purchases in both periods) with two-proportion z tests on CTR, LPV rate and CVR","Fix #1 and three checks to run this week, chosen from the biggest driver","Share link (all inputs in URL parameters), Copy JSON, Copy Markdown summary and Print summary","Five presets: CPM spike, creative fatigue (CTR drop), LPV leak, CVR drop and an AOV drop where CPA held and ROAS fell","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Meta Ads CPA spike & funnel diagnoser"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is my CPA up when CTR and CVR didn't change?","acceptedAnswer":{"@type":"Answer","text":"Check CPM first. CPA = (CPM ÷ 1,000) ÷ (CTR × LPV rate × CVR): if the other three held and CPM rose, the auction did it. On the default preset CPM went from $12.00 to $18.00 (+50.0%) and accounts for $15.12 of the $20.46 CPA increase — 73.9%. That is a delivery and audience problem: spend rose 20% while impressions fell 20%, so pull reach and frequency before you touch the creative."}},{"@type":"Question","name":"How does the tool split the CPA change across the four drivers?","acceptedAnswer":{"@type":"Answer","text":"It takes logs. CPA = (CPM ÷ 1,000) ÷ (CTR × LPV rate × CVR), so the change in the log of CPA is the sum of the log changes of the four drivers — CPM counts up, the three rates count down. Each driver's share of the move is its log change divided by the total log change; multiply by CPA now − CPA baseline and the four dollar contributions add up exactly to the change. On the default preset the total log change is +0.5486 = ln($48.46 ÷ $28.00) and the split is CPM $15.12, CTR $2.57, LPV rate $0.00 and CVR $2.76."}},{"@type":"Question","name":"What counts as a normal change in CPM, CTR, LPV rate or CVR?","acceptedAnswer":{"@type":"Answer","text":"The tool marks a driver WATCH or WARNING against planning bands: CPM ±10% / ±20%, CTR −10% / −20%, LPV rate −5% / −10%, CVR −10% / −20%. They are heuristics, not platform standards — your own account's week-to-week variation is the better band. Because a rate move can also be noise, the page runs a two-proportion z test on CTR, LPV rate and CVR: |z| ≥ 1.96 is a real move at 95%. On the default preset CTR is real (z −3.29) and CVR is inside noise (z −0.59)."}},{"@type":"Question","name":"What is landing page view rate, and why does it drop?","acceptedAnswer":{"@type":"Answer","text":"LPV rate = landing page views ÷ link clicks. A link click is recorded by Meta when someone taps the ad; a landing page view is recorded when the pixel fires on the page that loaded. Between the two sit a redirect chain, a slow server, a heavy page, an in-app browser and a tag that did not fire. A drop from 80.0% to 50.0% (the Home goods preset) is almost always technical — a changed URL or UTM, a broken redirect, a new page deploy, a mobile LCP over 2.5 seconds or a pixel edit. Test the click path on a phone before you rewrite anything."}},{"@type":"Question","name":"Should I look at CPA or ROAS?","acceptedAnswer":{"@type":"Answer","text":"Both — they answer different questions. CPA is what one order costs; ROAS is what a dollar of spend returned. ROAS = AOV ÷ CPA, so CPA can hold while ROAS falls when the average order value falls. The Electronics preset shows it: CPA held at $41.67, AOV fell from $100.00 to $80.00 (−20.0%) and ROAS went from 2.40× to 1.92× with none of the four CPA drivers moving. The ROAS bridge adds AOV as a fifth step for exactly this reason."}},{"@type":"Question","name":"Why don't the four driver percentages simply add up to the CPA change?","acceptedAnswer":{"@type":"Answer","text":"Because the drivers multiply, they do not add. A 50% CPM rise next to a 30% CTR drop is not an 80% CPA move; the two interact. The tool weights each driver by its log change, which is order-independent and sums exactly to the dollar change — a driver can even show more than 100% of the move when another offsets it. In the Fitness app preset the CTR drop adds $10.70 against a total CPA change of $10.64 because a 0.2% CVR drift took $0.06 back."}},{"@type":"Question","name":"How big a sample do I need before I call a CPA spike?","acceptedAnswer":{"@type":"Answer","text":"The sample gate reads both periods: below 1,000 impressions or 100 link clicks the verdict is NOISY, and it is DIRECTIONAL until both periods reach 100 landing page views and 10 purchases; above all four it is READABLE. Even then, the z test says which rate moved beyond noise. On the default preset the current period's 104 purchases on 2,744 landing page views put CVR at 3.79% with a 95% Wilson range of roughly 3.14–4.57% — one more week of spend narrows a range faster than an argument does."}},{"@type":"Question","name":"Does the tool connect to my Meta Ads account?","acceptedAnswer":{"@type":"Answer","text":"No. It never asks for a login, never reads an account and sends nothing off the page: every number is one you paste from Ads Manager or export yourself. It does not model attribution, incrementality, frequency, seasonality or creative length — those stay your judgement. Copy share link keeps every input in the URL parameters, Copy JSON and Copy Markdown hand the result to a spreadsheet or a client report, and Print summary opens a one-page view with both bridges and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit OS</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Client Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Meta Ads CPA spike &amp; funnel diagnoser</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · no login · runs in your browser</p>
+    <h1>CPA jumped. Four drivers can do that — this splits the move and names Fix&nbsp;#1.</h1>
+    <p class="lede">A CPA spike has four possible parents: the auction got more expensive (<strong>CPM</strong>), the creative stopped earning clicks (<strong>CTR</strong>), the click stopped loading the page (<strong>LPV rate</strong>), or the page stopped closing (<strong>CVR</strong>). Paste last period's six numbers beside this period's — spend, impressions, link clicks, landing page views, purchases, revenue — and the move is split across the four <strong>in dollars</strong>. A <strong>waterfall</strong> shows which step cost the most, four <strong>gauges</strong> mark each driver normal or warning, a <strong>ROAS bridge</strong> adds AOV, and one fix plus three checks say what to do first. With a sample gate and z-tests so a noisy week never sends you re-shooting the wrong thing.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="cpm">Skincare · CPM spike</button>
+      <button class="preset" type="button" data-preset="ctr">Fitness app · Creative fatigue</button>
+      <button class="preset" type="button" data-preset="lpv">Home goods · LPV leak</button>
+      <button class="preset" type="button" data-preset="cvr">Apparel · Offer / CVR drop</button>
+      <button class="preset" type="button" data-preset="aov">Electronics · AOV drop</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>Baseline — the period that worked</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="sp0">Spend <span>USD</span></label>
+            <input id="sp0" type="number" min="0" max="100000000" step="50" value="4200" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="imp0">Impressions <span>count</span></label>
+            <input id="imp0" type="number" min="0" max="1000000000" step="1000" value="350000" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cl0">Link clicks <span>clicks</span></label>
+            <input id="cl0" type="number" min="0" max="1000000000" step="10" value="5250" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="lpv0">Landing page views <span>LPV</span></label>
+            <input id="lpv0" type="number" min="0" max="1000000000" step="10" value="3675" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="ord0">Purchases <span>orders</span></label>
+            <input id="ord0" type="number" min="0" max="100000000" step="1" value="150" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="rev0">Revenue <span>USD</span></label>
+            <input id="rev0" type="number" min="0" max="100000000" step="100" value="10200" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">Current — the period you're diagnosing</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="sp1">Spend <span>USD</span></label>
+            <input id="sp1" type="number" min="0" max="100000000" step="50" value="5040" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="imp1">Impressions <span>count</span></label>
+            <input id="imp1" type="number" min="0" max="1000000000" step="1000" value="280000" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cl1">Link clicks <span>clicks</span></label>
+            <input id="cl1" type="number" min="0" max="1000000000" step="10" value="3920" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="lpv1">Landing page views <span>LPV</span></label>
+            <input id="lpv1" type="number" min="0" max="1000000000" step="10" value="2744" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="ord1">Purchases <span>orders</span></label>
+            <input id="ord1" type="number" min="0" max="100000000" step="1" value="104" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="rev1">Revenue <span>USD</span></label>
+            <input id="rev1" type="number" min="0" max="100000000" step="100" value="7072" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The line you judge it against</h2>
+        <div class="field">
+          <label for="thr">Target CPA <span>USD · enter 0 to skip</span></label>
+          <input id="thr" type="number" min="0" max="100000" step="1" value="40" inputmode="decimal">
+        </div>
+        <p class="calc-note" style="margin:-4px 0 0">CPA = spend ÷ purchases · CPM = spend ÷ impressions × 1,000 · CTR = link clicks ÷ impressions · LPV rate = landing page views ÷ link clicks · CVR = purchases ÷ landing page views · AOV = revenue ÷ purchases · ROAS = revenue ÷ spend. Identity: CPA = (CPM ÷ 1,000) ÷ (CTR × LPV rate × CVR). The four drivers are weighted by their log change, so the four dollar contributions add up to the CPA change exactly. Use the same columns and the same date range in both periods.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The diagnosis</h2>
+        <div class="stats">
+          <div class="stat" id="stat-cpa"><div class="k">CPA now</div><div class="v" id="st-cpa">—</div><div class="s" id="st-cpa-s">—</div></div>
+          <div class="stat" id="stat-roas"><div class="k">ROAS now</div><div class="v" id="st-roas">—</div><div class="s" id="st-roas-s">—</div></div>
+          <div class="stat" id="stat-orders"><div class="k">Purchases</div><div class="v" id="st-orders">—</div><div class="s" id="st-orders-s">—</div></div>
+          <div class="stat" id="stat-cpachg"><div class="k">CPA change</div><div class="v" id="st-cpachg">—</div><div class="s" id="st-cpachg-s">—</div></div>
+          <div class="stat" id="stat-cpm"><div class="k">CPM · auction</div><div class="v" id="st-cpm">—</div><div class="s" id="st-cpm-s">—</div></div>
+          <div class="stat" id="stat-ctr"><div class="k">CTR · creative</div><div class="v" id="st-ctr">—</div><div class="s" id="st-ctr-s">—</div></div>
+          <div class="stat" id="stat-lpv"><div class="k">LPV rate · click path</div><div class="v" id="st-lpv">—</div><div class="s" id="st-lpv-s">—</div></div>
+          <div class="stat" id="stat-cvr"><div class="k">CVR · page / offer</div><div class="v" id="st-cvr">—</div><div class="s" id="st-cvr-s">—</div></div>
+          <div class="stat" id="stat-aov"><div class="k">AOV · basket</div><div class="v" id="st-aov">—</div><div class="s" id="st-aov-s">—</div></div>
+          <div class="stat" id="stat-spend"><div class="k">Spend</div><div class="v" id="st-spend">—</div><div class="s" id="st-spend-s">—</div></div>
+        </div>
+
+        <div class="stage" id="stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gauges">
+          <h2 style="margin-bottom:10px">Where the move came from — four drivers</h2>
+          <div class="gauge-list" id="gauge-rows">—</div>
+          <p class="calc-note" id="gauge-note">—</p>
+        </div>
+
+        <div class="stage" id="gate">
+          <span class="pill pill--warn" id="gate-pill">SAMPLE GATE</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">CPA waterfall — baseline to now, step by step</h2>
+        <div class="chart" id="cpa-chart">—</div>
+        <p class="calc-note" id="cpa-note">—</p>
+
+        <h2 style="margin-top:20px">ROAS bridge — the four drivers plus AOV</h2>
+        <div class="chart" id="roas-chart">—</div>
+        <p class="calc-note" id="roas-note">—</p>
+
+        <h2 style="margin-top:20px">Driver ledger — baseline, now, and the dollars</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Driver</th><th>Baseline → now</th><th>Change</th><th>CPA impact</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="4">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">What one fix alone is worth</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="recover-table">
+            <thead><tr><th>If this driver returned to baseline</th><th>CPA</th><th>Orders</th><th>ROAS</th></tr></thead>
+            <tbody id="recover-body"><tr><td colspan="4">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="recover-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this week's three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The diagnoser needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">This diagnoser reads two periods and names the driver. <b>Ad Profit OS</b> is the weekly version behind it: a 12-tab profit dashboard for Meta, Google Ads and TikTok that turns six numbers into your break-even ROAS and target CPA, judges every campaign and creative from a pasted export as <b>SCALE / KEEP / CUT</b> with the reason written out, sets a fatigue swap date and emails an <b>8:00 digest</b> before you open Ads Manager. <b>$29 Solo / $49 Agency</b>, instant download.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures in USD and plain arithmetic on the numbers you enter. It does not read an ad account, does not model attribution, incrementality or seasonality, and the watch / warning bands are planning heuristics — not platform statistics. Press a preset to see a worked diagnosis, then replace every number with your own.</p>
+  </div>
+</section>
+
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">Monday's report says CPA went from $28.00 to $48.46. The dashboard gives you one number and no reason. The team has three theories — the auction, the creative, the landing page — and Friday's budget meeting. In an auction ad account there is a way to tell which one is lying, because the cost of a purchase is a product of four rates, and every one of them is a column in Ads Manager.</p>
+
+    <h2>A CPA spike is a multiplication problem</h2>
+    <p>Write the whole funnel down and the identity falls out:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Step</th><th>Formula</th><th>Who moves it</th></tr></thead>
+        <tbody>
+          <tr><td><b>CPM</b></td><td>spend ÷ impressions × 1,000</td><td>The auction: budget jumps, frequency, seasonality, a competitor.</td></tr>
+          <tr><td><b>CTR</b></td><td>link clicks ÷ impressions</td><td>The creative: the first three seconds, the hook, the angle, the placement mix.</td></tr>
+          <tr><td><b>LPV rate</b></td><td>landing page views ÷ link clicks</td><td>The click path: redirects, page speed, the pixel, the in-app browser.</td></tr>
+          <tr><td><b>CVR</b></td><td>purchases ÷ landing page views</td><td>The page and the offer: stock, price, promotion, checkout, message match.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Multiply them together and you get the cost of a purchase:</p>
+    <p style="font-family:var(--serif);font-size:22px;line-height:1.35;text-align:center;margin:18px 0">CPA = (CPM ÷ 1,000) ÷ (CTR × LPV rate × CVR)</p>
+    <p>Read it right to left: the auction sets the price of 1,000 impressions; the creative decides how many of those become link clicks; the click path decides how many clicks become landing-page views; the page and the offer decide how many of those become orders. Change any one and CPA moves. Change three and the argument starts.</p>
+    <p>This is the whole reason a CPA spike needs a diagnosis rather than an opinion. A CPM spike is fixed in the audience and the auction budget. A CTR drop is fixed in the first three seconds of the video. An LPV leak lives in the server, the redirect and the pixel. A CVR drop lives on the product page, in the stock list, in the checkout. Get the driver wrong and you pay for a new shoot when the landing page needed a speed fix.</p>
+
+    <h2>What the six numbers mean</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Number (per period)</th><th>Comes from</th><th>What it tells you</th></tr></thead>
+        <tbody>
+          <tr><td><b>Spend</b></td><td>Ads Manager → Amount spent</td><td>Dollars out in the period.</td></tr>
+          <tr><td><b>Impressions</b></td><td>Ads Manager → Impressions</td><td>How many times the ad was on screen. The denominator of CPM and CTR.</td></tr>
+          <tr><td><b>Link clicks</b></td><td>Ads Manager → Link clicks (or Outbound clicks — use the same one in both periods)</td><td>How many people acted on the ad. CTR = link clicks ÷ impressions.</td></tr>
+          <tr><td><b>Landing page views</b></td><td>Ads Manager → Landing page views</td><td>How many of those clicks actually loaded the page. LPV rate = landing page views ÷ link clicks.</td></tr>
+          <tr><td><b>Purchases</b></td><td>Ads Manager → Purchases / Results</td><td>How many page loads became orders. CVR = purchases ÷ landing page views.</td></tr>
+          <tr><td><b>Revenue</b></td><td>Ads Manager → Purchase conversion value</td><td>What each order was worth. AOV = revenue ÷ purchases.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Two rules keep the arithmetic honest. First, pull the same date range, the same attribution window (7-day click / 1-day view is the usual default) and the same campaign filter for both periods. Second, do not mix columns between periods — "link clicks" in one period and "outbound clicks" in the other will read as a CTR drop that never happened.</p>
+
+    <h2>The four drivers and what each one is telling you</h2>
+    <p><b>CPM — the auction got more expensive.</b> CPM is what Meta charges for 1,000 impressions. It rises when you pour budget into an audience that is already being reached — spend up 20% while impressions fall 20% is the classic signature — when frequency climbs past the point where the same people keep seeing the ad, or when a season (Black Friday, January) puts more advertisers in the same auction. The fix is a bigger pool or a cheaper placement, not a new hook.</p>
+    <p><b>CTR — the creative stopped stopping the scroll.</b> CTR is link clicks ÷ impressions. It falls when the ad has been in front of the same people for two or three weeks, when the audience changed, or when the placement mix shifted toward a placement with a lower click base (Reels and Feed do not share a CTR). Read frequency before you re-shoot: a CTR fall at frequency 2 is a different problem from a CTR fall at frequency 5.</p>
+    <p><b>LPV rate — the click isn't reaching the page.</b> A link click is recorded by Meta when someone taps the ad; a landing page view is recorded when the pixel fires on the page that loaded. Between the two sit a redirect chain, a slow server, a heavy page, an in-app browser and a tag that didn't fire. LPV rate falling while CPM and CTR hold is almost always technical: a changed URL or UTM, a broken redirect, a new page deploy, a mobile LCP above 2.5 seconds, a pixel edit. Test the click path on a phone before you rewrite anything.</p>
+    <p><b>CVR — the page or the offer lost them after the click.</b> CVR is purchases ÷ landing page views. It falls when something changed on the page (a size out of stock, a price edit, an expired discount, a payment method failing, a checkout error), when the message match broke, or when the traffic mix turned to colder intent. Split the rest of the funnel: if landing page views → add-to-cart held and add-to-cart → checkout fell, it is the checkout; if landing page views → add-to-cart fell, it is the page.</p>
+
+    <h2>Worked example: the default preset, walked through</h2>
+    <p>A skincare brand runs the same campaign two weeks apart. <b>Baseline:</b> $4,200 spend, 350,000 impressions, 5,250 link clicks, 3,675 landing page views, 150 purchases, $10,200 revenue. <b>Current:</b> $5,040 spend, 280,000 impressions, 3,920 link clicks, 2,744 landing page views, 104 purchases, $7,072 revenue.</p>
+    <ul>
+      <li><b>Baseline rates:</b> CPM $12.00 · CTR 1.50% · LPV rate 70.0% · CVR 4.08% · AOV $68.00 → <b>CPA $28.00</b>, ROAS 2.43×.</li>
+      <li><b>Current rates:</b> CPM $18.00 (+50.0%) · CTR 1.40% (−6.7%) · LPV rate 70.0% (0.0%) · CVR 3.79% (−7.1%) · AOV $68.00 → <b>CPA $48.46</b> (+$20.46, +73.1%), ROAS 1.40× (−42.2%).</li>
+      <li><b>Log changes:</b> CPM +0.4055 · CTR +0.0690 · LPV rate 0 · CVR +0.0741 → total +0.5486 = ln($48.46 ÷ $28.00).</li>
+      <li><b>Dollar split:</b> CPM <b>+$15.12</b> (73.9%) · CTR <b>+$2.57</b> (12.6%) · LPV rate <b>$0.00</b> · CVR <b>+$2.76</b> (13.5%) → <b>+$20.46</b>, exactly the CPA change.</li>
+      <li><b>Is it real?</b> CTR z −3.29 (real at 95%) · LPV rate z 0.00 (noise) · CVR z −0.59 (noise — 104 purchases on 2,744 landing page views put CVR at 3.79%, with a 95% Wilson range of roughly 3.14–4.57%).</li>
+      <li><b>Fix one alone:</b> if CPM alone had stayed at $12.00, the same $5,040 would have bought <b>156.0 orders</b> at a <b>$32.31</b> CPA (ROAS 2.10×) — under the $40 target. No other single fix gets close: CTR back to 1.50% gives $45.23, CVR back to 4.08% gives $45.00.</li>
+    </ul>
+    <p>The verdict writes itself: a <b>CPM spike</b>. Spend rose 20% while impressions fell 20% — the same audience is being bought harder. Do not touch the creative this week: pull reach and frequency, open a new pool, and check where the CPM moved by placement.</p>
+    <p>The other four presets show the same arithmetic on one driver at a time. <b>Fitness app (CTR drop):</b> CPM, LPV rate and CVR are flat; CTR falls 2.00% → 1.40% (−30.0%), takes CPA from $25.00 to $35.64 (+42.6%), and accounts for $10.70 of the $10.64 move (a 0.2% CVR drift took $0.06 back). <b>Home goods (LPV leak):</b> only LPV rate moves, 80.0% → 50.0% (−37.5%), CPA $29.17 → $46.67 (+60.0%), and the whole $17.50 is the click path. <b>Apparel (CVR drop):</b> only CVR moves, 5.00% → 3.71% (−25.8%), CPA $19.53 → $26.32 (+34.7%). <b>Electronics (AOV drop):</b> every one of the four drivers is unchanged and CPA holds at $41.67 — but AOV falls from $100.00 to $80.00 (−20.0%) and ROAS goes 2.40× → 1.92×. Only the ROAS bridge shows it.</p>
+
+    <h2>How the waterfall adds up — the log-weighted split</h2>
+    <p>Because the drivers multiply, you cannot simply take each percentage change and add it up: a 50% CPM rise next to a 30% CTR fall is not an 80% CPA move. Take logarithms instead and the product becomes a sum:</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.4;text-align:center;margin:16px 0">ln CPA = ln(CPM ÷ 1,000) − ln CTR − ln LPV rate − ln CVR</p>
+    <p>So the change in the log of CPA is the sum of each driver's log change — CPM counts up, the three rates count down. Each driver's <b>share</b> of the move is its log change ÷ the total log change, multiplied by the dollar change (CPA now − CPA before). The four contributions then add up to the CPA change <b>exactly</b>, whatever order you list them in. On the default preset the shares are 0.4055 ÷ 0.5486 = 73.9%, 0.0690 ÷ 0.5486 = 12.6%, 0 and 0.0741 ÷ 0.5486 = 13.5% — times $20.46 gives $15.12, $2.57, $0.00 and $2.76.</p>
+    <p>One consequence can look odd the first time: a driver can show <b>more than 100%</b> of the move when another driver pulled the other way. In the Fitness app preset the CTR drop adds $10.70 against a total change of $10.64 because a 0.2% rise in CVR took $0.06 back — the share is 100.6% and the CVR share is −0.6%. The two still sum to 100%. That is a feature, not a glitch: it tells you which drivers are working against you even when the headline CPA improved.</p>
+
+    <h2>How the two charts read</h2>
+    <p>The <b>CPA waterfall</b> starts at the baseline CPA and walks one bar per driver to the current CPA. Red bars add to CPA, green bars cut it; the dashed line is your target CPA. On the default preset: $28.00 → CPM +$15.12 → $43.12 → CTR +$2.57 → $45.69 → CVR +$2.76 → $48.46, with the target line at $40.00 crossed at the first step. When the end bar is green, one driver returning to baseline is enough to clear the target; when it stays red, you need more than one fix.</p>
+    <p>The <b>ROAS bridge</b> starts at baseline ROAS and applies the same four drivers in the opposite direction, then adds <b>AOV</b> as a fifth step — because ROAS = AOV ÷ CPA. On the default preset: 2.43× → CPM −0.76× → CTR −0.13× → CVR −0.14× → 1.40×, with AOV flat. On the Electronics preset the four driver steps vanish and the only bar is AOV −0.48×: 2.40× → 1.92×.</p>
+
+    <h2>What counts as normal: watch and warning bands</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Driver</th><th>Watch</th><th>Warning</th><th>What it usually means</th></tr></thead>
+        <tbody>
+          <tr><td><b>CPM</b></td><td>±10%</td><td>±20%</td><td>Delivery and seasonality: budget jumps, frequency, a hotter auction.</td></tr>
+          <tr><td><b>CTR</b></td><td>−10%</td><td>−20%</td><td>Fatigue, the wrong audience, a placement-mix shift.</td></tr>
+          <tr><td><b>LPV rate</b></td><td>−5%</td><td>−10%</td><td>Redirect, page speed, the pixel, the in-app browser.</td></tr>
+          <tr><td><b>CVR</b></td><td>−10%</td><td>−20%</td><td>Stock, price, promotion, checkout, message match.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>These bands are planning heuristics, not platform standards — your own account's week-over-week variation is the better band. They differ by driver on purpose: a landing page that takes the same clicks should not lose 15% of its page loads to nothing, so a 5% move is already a signal, while a 100-order account's CVR has a standard error of about ±0.4 points around 4% and can move 7% on noise alone. That is why the tool also runs a <b>two-proportion z test</b> on CTR, LPV rate and CVR: |z| ≥ 1.96 is a real move at 95%, below 1.64 is inside noise. On the default preset CTR is real (z −3.29) and CVR is not (z −0.59) — which is why Fix #1 is the audience, not the page.</p>
+
+    <h2>Three checks before you act on a spike</h2>
+    <ol>
+      <li><b>Same window, same columns.</b> The same number of days, the same attribution window (7-day click / 1-day view), the same campaign filter, the same click column (link clicks or outbound clicks — pick one). A comparison between a 28-day window and a 7-day window is not a diagnosis.</li>
+      <li><b>Clear the sample gate.</b> The tool reads both periods: below 1,000 impressions or 100 link clicks it says <b>NOISY</b>; below 100 landing page views or 10 purchases in either period it says <b>DIRECTIONAL</b>; above all four it says <b>READABLE</b>. On small samples a CPA move reverses itself on the next 20 purchases.</li>
+      <li><b>What else changed?</b> A budget edit, a campaign paused, a promotion ended, a page deployed, a pixel or tag change, a new competitor, a seasonal week. Write the list down — half of the "spikes" are a second change nobody logged.</li>
+    </ol>
+
+    <h2>The fix decision rule</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Biggest driver</th><th>Fix #1</th><th>Call it at</th></tr></thead>
+        <tbody>
+          <tr><td><b>CPM</b></td><td>Rebuild the audience: reach and frequency first, a new broad or fresh lookalike pool, move spend out of the expensive placement.</td><td>CPM back within 10% of baseline · frequency ≤ 4 in 7 days</td></tr>
+          <tr><td><b>CTR</b></td><td>Ship a new hook: a new first frame, a 3–5 word on-screen promise, a new angle. Same body, one variable per test.</td><td>CTR ≥ baseline at ≥ 2,000 impressions</td></tr>
+          <tr><td><b>LPV rate</b></td><td>Phone-test the click path: redirect chain, UTM links, mobile LCP ≤ 2.5s, the LPV pixel on the right event.</td><td>LPV rate back within 5 points of baseline</td></tr>
+          <tr><td><b>CVR</b></td><td>Walk the page as a customer: stock, price, promotion, checkout, message match, reviews.</td><td>CVR ≥ baseline at ≥ 100 landing page views a week</td></tr>
+          <tr><td><b>AOV</b> (CPA flat, ROAS down)</td><td>Check the basket: bundle, free-shipping threshold, discount expiry, the SKU mix.</td><td>AOV back within 10% of baseline</td></tr>
+          <tr><td><b>CPA down</b></td><td>Protect it: scale 20–30% every 2–3 days, duplicate the ad instead of editing it, keep a baseline control.</td><td>CPA ≤ target for 7 days · CPM within +10%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What this diagnoser will not do</h2>
+    <ul>
+      <li>It does not read an ad account. All twelve numbers are ones you paste from Ads Manager or your own export.</li>
+      <li>It does not model attribution, incrementality, frequency, creative length or seasonality. Two periods are treated as two samples, not a time series — a weekly export with a trend line is the next step.</li>
+      <li>LPV rate depends on where the landing-page-view pixel fires. If the pixel changed between periods, the LPV step is measuring the tag, not the page.</li>
+      <li>The watch and warning bands and the sample gate are planning heuristics written out in full so you can argue with them. They are not platform standards.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    <div class="next-strip">
+      <a href="./"><span>All tools</span>Every tool on one page — thirteen free calculators, builders and checkers plus five Apify actors</a>
+      <a href="creative-hook-thumbstop-analyzer.html"><span>Free tool</span>Creative hook &amp; thumbstop rate analyzer — when the driver is CTR: Thumbstop, Hold, Hook→click and Click→order against Meta Feed, Reels and TikTok lines</a>
+      <a href="attribution-discrepancy-checker.html"><span>Free tool</span>Meta vs GA4 attribution discrepancy checker — when the two platforms disagree about the revenue behind the CPA</a>
+      <a href="creative-fatigue-calculator.html"><span>Free calculator</span>Creative fatigue &amp; frequency calculator — the day the creative that works is due for rotation</a>
+      <a href="landing-page-cro-checker.html"><span>Free tool</span>Landing page CRO checker — the page behind a CVR drop: 18 checks, the monthly leaked revenue and the top three fixes</a>
+      <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — the break-even and target CPA behind the line you judge the spike against</a>
+    </div>
+
+    <div class="cta-box cta-box--offer">
+      <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Excel + Google Sheets + Apps Script</p>
+      <h2>Turn this one diagnosis into the weekly number that keeps it fixed.</h2>
+      <p>This diagnoser reads two periods and names the driver. <strong>Ad Profit OS</strong> is the working version: a 12-tab profit dashboard for Meta, Google Ads and TikTok. Type six numbers and it sets your break-even ROAS, contribution per order and target CPA; paste your own export and every campaign and creative is judged <strong>SCALE / KEEP / CUT</strong> with the reason written out. It adds a fatigue swap date, a test planner, a monthly view and a Monday 8:00 digest email — so the next CPA spike is caught the morning it starts, not the week after. Nothing logs in to Meta: you paste your own CSV export.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+      </div>
+      <p class="cta-fine">One-time purchase on Gumroad: $29 Solo / $49 Agency, instant download, 30-day refund. The checkout always shows the current price.</p>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Why is my CPA up when CTR and CVR didn't change?</summary><div class="a"><p>Check CPM first. CPA = (CPM ÷ 1,000) ÷ (CTR × LPV rate × CVR): if the other three held and CPM rose, the auction did it. On the default preset CPM went from $12.00 to $18.00 (+50.0%) and accounts for $15.12 of the $20.46 CPA increase — 73.9%. That is a delivery and audience problem: spend rose 20% while impressions fell 20%, so pull reach and frequency before you touch the creative.</p></div></details>
+      <details><summary>How does the tool split the CPA change across the four drivers?</summary><div class="a"><p>It takes logs. CPA = (CPM ÷ 1,000) ÷ (CTR × LPV rate × CVR), so the change in the log of CPA is the sum of the log changes of the four drivers — CPM counts up, the three rates count down. Each driver's share of the move is its log change divided by the total log change; multiply by CPA now − CPA baseline and the four dollar contributions add up exactly to the change. On the default preset the total log change is +0.5486 = ln($48.46 ÷ $28.00) and the split is CPM $15.12, CTR $2.57, LPV rate $0.00 and CVR $2.76.</p></div></details>
+      <details><summary>What counts as a normal change in CPM, CTR, LPV rate or CVR?</summary><div class="a"><p>The tool marks a driver WATCH or WARNING against planning bands: CPM ±10% / ±20%, CTR −10% / −20%, LPV rate −5% / −10%, CVR −10% / −20%. They are heuristics, not platform standards — your own account's week-to-week variation is the better band. Because a rate move can also be noise, the page runs a two-proportion z test on CTR, LPV rate and CVR: |z| ≥ 1.96 is a real move at 95%. On the default preset CTR is real (z −3.29) and CVR is inside noise (z −0.59).</p></div></details>
+      <details><summary>What is landing page view rate, and why does it drop?</summary><div class="a"><p>LPV rate = landing page views ÷ link clicks. A link click is recorded by Meta when someone taps the ad; a landing page view is recorded when the pixel fires on the page that loaded. Between the two sit a redirect chain, a slow server, a heavy page, an in-app browser and a tag that did not fire. A drop from 80.0% to 50.0% (the Home goods preset) is almost always technical — a changed URL or UTM, a broken redirect, a new page deploy, a mobile LCP over 2.5 seconds or a pixel edit. Test the click path on a phone before you rewrite anything.</p></div></details>
+      <details><summary>Should I look at CPA or ROAS?</summary><div class="a"><p>Both — they answer different questions. CPA is what one order costs; ROAS is what a dollar of spend returned. ROAS = AOV ÷ CPA, so CPA can hold while ROAS falls when the average order value falls. The Electronics preset shows it: CPA held at $41.67, AOV fell from $100.00 to $80.00 (−20.0%) and ROAS went from 2.40× to 1.92× with none of the four CPA drivers moving. The ROAS bridge adds AOV as a fifth step for exactly this reason.</p></div></details>
+      <details><summary>Why don't the four driver percentages simply add up to the CPA change?</summary><div class="a"><p>Because the drivers multiply, they do not add. A 50% CPM rise next to a 30% CTR drop is not an 80% CPA move; the two interact. The tool weights each driver by its log change, which is order-independent and sums exactly to the dollar change — a driver can even show more than 100% of the move when another offsets it. In the Fitness app preset the CTR drop adds $10.70 against a total CPA change of $10.64 because a 0.2% CVR drift took $0.06 back.</p></div></details>
+      <details><summary>How big a sample do I need before I call a CPA spike?</summary><div class="a"><p>The sample gate reads both periods: below 1,000 impressions or 100 link clicks the verdict is NOISY, and it is DIRECTIONAL until both periods reach 100 landing page views and 10 purchases; above all four it is READABLE. Even then, the z test says which rate moved beyond noise. On the default preset the current period's 104 purchases on 2,744 landing page views put CVR at 3.79% with a 95% Wilson range of roughly 3.14–4.57% — one more week of spend narrows a range faster than an argument does.</p></div></details>
+      <details><summary>Does the tool connect to my Meta Ads account?</summary><div class="a"><p>No. It never asks for a login, never reads an account and sends nothing off the page: every number is one you paste from Ads Manager or export yourself. It does not model attribution, incrementality, frequency, seasonality or creative length — those stay your judgement. Copy share link keeps every input in the URL parameters, Copy JSON and Copy Markdown hand the result to a spreadsheet or a client report, and Print summary opens a one-page view with both bridges and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the numbers are only as good as the ones you type. The watch and warning bands and the sample gate are judgement calls written out in full, and the page stays editable so you can argue with them.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="./#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 13 free tools + 5 actors</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · META ADS CPA SPIKE &amp; FUNNEL DIAGNOSER</p>
+  <p class="pr-title">CPA spike, split into four drivers</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The two periods</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The rates</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="chart" id="pr-cpa"></div>
+  <div class="chart" id="pr-roas"></div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This week's three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. The watch and warning bands (CPM ±10/20% · CTR −10/20% · LPV rate −5/10% · CVR −10/20%) and the sample gate (1,000 impressions, 100 link clicks, 100 landing page views, 10 purchases in both periods) are planning assumptions. hmadae.github.io/tools/cpa-spike-diagnoser.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){ return String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function absUsd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var a = Math.abs(x).toFixed(d).split('.');
+    a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return '$' + a.join('.');
+  }
+  function usd(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 0; return (x < 0 ? '−' : '') + absUsd(x, d); }
+  function sgnUsd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 2;
+    if (Math.abs(x) < Math.pow(10, -d) / 2) return absUsd(0, d);
+    return (x < 0 ? '−' : '+') + absUsd(x, d);
+  }
+  function pct(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 2; return x.toFixed(d).replace('-', '−') + '%'; }
+  function sgnPct(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    if (Math.abs(x) < Math.pow(10, -d) / 2) return Math.abs(x).toFixed(d) + '%';
+    return (x < 0 ? '−' : '+') + Math.abs(x).toFixed(d) + '%';
+  }
+  function xm(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 2; return x.toFixed(d).replace('-', '−') + '×'; }
+  function sgnX(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 2;
+    if (Math.abs(x) < Math.pow(10, -d) / 2) return Math.abs(x).toFixed(d) + '×';
+    return (x < 0 ? '−' : '+') + Math.abs(x).toFixed(d) + '×';
+  }
+  function ord1(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(1); }
+
+  var DRIVERS = [
+    {key: 'cpm', src: 'cpm', name: 'CPM', short: 'CPM', sub: 'auction cost', direct: true, watch: 10, warn: 20, kind: 'usd', dec: 2},
+    {key: 'ctr', src: 'ctr', name: 'CTR', short: 'CTR', sub: 'creative / hook', direct: false, watch: -10, warn: -20, kind: 'pct', dec: 2},
+    {key: 'lpv', src: 'lpvRate', name: 'LPV rate', short: 'LPV', sub: 'click → page', direct: false, watch: -5, warn: -10, kind: 'pct', dec: 1},
+    {key: 'cvr', src: 'cvr', name: 'CVR', short: 'CVR', sub: 'page / offer', direct: false, watch: -10, warn: -20, kind: 'pct', dec: 2}
+  ];
+  var DRV_BY_KEY = {};
+  DRIVERS.forEach(function(d){ DRV_BY_KEY[d.key] = d; });
+
+  var PRESETS = {
+    cpm: {sp0: 4200, imp0: 350000, cl0: 5250, lpv0: 3675, ord0: 150, rev0: 10200, sp1: 5040, imp1: 280000, cl1: 3920, lpv1: 2744, ord1: 104, rev1: 7072, thr: 40},
+    ctr: {sp0: 3600, imp0: 300000, cl0: 6000, lpv0: 4800, ord0: 144, rev0: 7200, sp1: 3600, imp1: 300000, cl1: 4200, lpv1: 3360, ord1: 101, rev1: 5050, thr: 30},
+    lpv: {sp0: 2800, imp0: 200000, cl0: 4000, lpv0: 3200, ord0: 96, rev0: 6240, sp1: 2800, imp1: 200000, cl1: 4000, lpv1: 2000, ord1: 60, rev1: 3900, thr: 35},
+    cvr: {sp0: 5000, imp0: 400000, cl0: 6400, lpv0: 5120, ord0: 256, rev0: 17920, sp1: 5000, imp1: 400000, cl1: 6400, lpv1: 5120, ord1: 190, rev1: 13300, thr: 25},
+    aov: {sp0: 6000, imp0: 300000, cl0: 4500, lpv0: 3600, ord0: 144, rev0: 14400, sp1: 6000, imp1: 300000, cl1: 4500, lpv1: 3600, ord1: 144, rev1: 11520, thr: 50}
+  };
+  var FIELD_IDS = ['sp0', 'imp0', 'cl0', 'lpv0', 'ord0', 'rev0', 'sp1', 'imp1', 'cl1', 'lpv1', 'ord1', 'rev1', 'thr'];
+  var GATE_IMP = 1000, GATE_CL = 100, GATE_LPV = 100, GATE_ORD = 10;
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){ o[id] = (id === 'thr') ? Math.max(0, num(id)) : Math.max(0, num(id)); });
+    return o;
+  }
+
+  function period(inp, k){
+    var sp = inp['sp' + k], imp = inp['imp' + k], cl = inp['cl' + k], lpv = inp['lpv' + k], ord = inp['ord' + k], rev = inp['rev' + k];
+    return {sp: sp, imp: imp, cl: cl, lpv: lpv, ord: ord, rev: rev,
+      cpm: imp > 0 ? sp / imp * 1000 : null,
+      ctr: imp > 0 ? cl / imp * 100 : null,
+      lpvRate: cl > 0 ? lpv / cl * 100 : null,
+      cvr: lpv > 0 ? ord / lpv * 100 : null,
+      aov: ord > 0 ? rev / ord : null,
+      cpa: ord > 0 ? sp / ord : null,
+      roas: sp > 0 ? rev / sp : null,
+      cpc: cl > 0 ? sp / cl : null,
+      cpLpv: lpv > 0 ? sp / lpv : null};
+  }
+
+  function zTest(k0, n0, k1, n1){
+    if (!(n0 > 0 && n1 > 0)) return null;
+    var p0 = k0 / n0, p1 = k1 / n1, p = (k0 + k1) / (n0 + n1);
+    var se = Math.sqrt(p * (1 - p) * (1 / n0 + 1 / n1));
+    if (!(se > 0)) return null;
+    return (p1 - p0) / se;
+  }
+  function zLabel(z){
+    if (z == null || !isFinite(z)) return '—';
+    var a = Math.abs(z);
+    if (a >= 1.96) return 'real';
+    if (a >= 1.64) return 'edge';
+    return 'noise';
+  }
+  function zTxt(z){
+    if (z == null || !isFinite(z)) return '—';
+    if (Math.abs(z) < 0.005) return '0.00 (noise)';
+    return (z < 0 ? '−' : '+') + Math.abs(z).toFixed(2) + ' (' + zLabel(z) + ')';
+  }
+
+  function compute(inp){
+    var b = period(inp, '0'), c = period(inp, '1');
+    var m = {inp: inp, b: b, c: c, ok: true, reason: '', drivers: {}, roasDrivers: [], recover: [], z: {ctr: null, lpv: null, cvr: null}};
+
+    var need = ['sp0', 'imp0', 'cl0', 'lpv0', 'ord0', 'rev0', 'sp1', 'imp1', 'cl1', 'lpv1', 'ord1', 'rev1'];
+    for (var i = 0; i < need.length; i++) { if (!(inp[need[i]] > 0)) { m.ok = false; m.reason = 'inputs'; break; } }
+    if (m.ok) {
+      var e = 1.000001;
+      if (b.cl > b.imp * e || b.lpv > b.cl * e || b.ord > b.lpv * e || c.cl > c.imp * e || c.lpv > c.cl * e || c.ord > c.lpv * e) {
+        m.ok = false; m.reason = 'stages';
+      }
+    }
+
+    var totalA = 0;
+    DRIVERS.forEach(function(d){
+      var v0 = b[d.src], v1 = c[d.src];
+      var o = {key: d.key, v0: v0, v1: v1, ratio: null, chg: null, logA: 0, contrib: 0, share: null, factor: 1, status: 'normal'};
+      if (v0 != null && v1 != null && v0 > 0 && v1 > 0) {
+        o.ratio = v1 / v0;
+        o.chg = (o.ratio - 1) * 100;
+        o.logA = d.direct ? Math.log(o.ratio) : -Math.log(o.ratio);
+        o.factor = Math.exp(o.logA);
+        var adverse = d.direct ? o.chg : -o.chg;
+        var wA = Math.abs(d.watch), wW = Math.abs(d.warn);
+        if (adverse >= wW) o.status = 'warn';
+        else if (adverse >= wA) o.status = 'watch';
+        else if (adverse <= -wA) o.status = 'help';
+        else o.status = 'normal';
+      }
+      m.drivers[d.key] = o;
+      totalA += o.logA;
+    });
+    m.totalA = totalA;
+
+    m.delta = (b.cpa != null && c.cpa != null) ? c.cpa - b.cpa : null;
+    m.cpaChgPct = (b.cpa > 0 && c.cpa != null) ? (c.cpa / b.cpa - 1) * 100 : null;
+    m.roasDelta = (b.roas != null && c.roas != null) ? c.roas - b.roas : null;
+    m.roasChgPct = (b.roas > 0 && c.roas != null) ? (c.roas / b.roas - 1) * 100 : null;
+    m.aovChgPct = (b.aov > 0 && c.aov != null) ? (c.aov / b.aov - 1) * 100 : null;
+    m.spChgPct = (b.sp > 0 && c.sp != null) ? (c.sp / b.sp - 1) * 100 : null;
+    m.impChgPct = (b.imp > 0 && c.imp != null) ? (c.imp / b.imp - 1) * 100 : null;
+    m.ordChgPct = (b.ord > 0 && c.ord != null) ? (c.ord / b.ord - 1) * 100 : null;
+
+    if (m.delta != null) {
+      DRIVERS.forEach(function(d){
+        var o = m.drivers[d.key];
+        o.contrib = (Math.abs(totalA) > 1e-12) ? m.delta * o.logA / totalA : 0;
+        o.share = (Math.abs(m.delta) > 1e-9) ? o.contrib / m.delta * 100 : null;
+        if (o.share != null && Math.abs(o.share) < 0.05) o.share = 0;
+      });
+    }
+
+    var totalB = 0, rd = [];
+    DRIVERS.forEach(function(d){
+      var o = m.drivers[d.key];
+      var bb = -o.logA;
+      totalB += bb;
+      rd.push({key: d.key, name: d.short, sub: d.sub, b: bb, chg: o.chg, contrib: 0});
+    });
+    var aovLog = (b.aov > 0 && c.aov > 0) ? Math.log(c.aov / b.aov) : 0;
+    totalB += aovLog;
+    rd.push({key: 'aov', name: 'AOV', sub: 'basket / price', b: aovLog, chg: m.aovChgPct, contrib: 0});
+    if (m.roasDelta != null) {
+      rd.forEach(function(r){ r.contrib = (Math.abs(totalB) > 1e-12) ? m.roasDelta * r.b / totalB : 0; if (Math.abs(r.contrib) < 0.0005) r.contrib = 0; });
+    }
+    m.roasDrivers = rd;
+    m.totalB = totalB;
+
+    if (m.ok) {
+      m.z.ctr = zTest(inp.cl0, inp.imp0, inp.cl1, inp.imp1);
+      m.z.lpv = zTest(inp.lpv0, inp.cl0, inp.lpv1, inp.cl1);
+      m.z.cvr = zTest(inp.ord0, inp.lpv0, inp.ord1, inp.lpv1);
+    }
+
+    if (m.delta != null) {
+      m.recover = DRIVERS.map(function(d){
+        var o = m.drivers[d.key];
+        var cpaIf = (o.factor > 0) ? c.cpa / o.factor : null;
+        var ordIf = (cpaIf > 0) ? c.sp / cpaIf : null;
+        var roasIf = (ordIf != null && c.aov != null) ? ordIf * c.aov / c.sp : null;
+        return {key: d.key, factor: o.factor, cpaIf: cpaIf, ordIf: ordIf, roasIf: roasIf, chg: o.chg};
+      });
+    }
+    return m;
+  }
+
+  function gateOf(m){
+    if (!m.ok) return {status: 'NOISY', cls: 'pill--bad', iOk: false, cOk: false, lOk: false, oOk: false, minImp: 0, minCl: 0, minLpv: 0, minOrd: 0};
+    var minImp = Math.min(m.b.imp, m.c.imp), minCl = Math.min(m.b.cl, m.c.cl), minLpv = Math.min(m.b.lpv, m.c.lpv), minOrd = Math.min(m.b.ord, m.c.ord);
+    var iOk = minImp >= GATE_IMP, cOk = minCl >= GATE_CL, lOk = minLpv >= GATE_LPV, oOk = minOrd >= GATE_ORD;
+    if (!iOk || !cOk) return {status: 'NOISY', cls: 'pill--bad', iOk: iOk, cOk: cOk, lOk: lOk, oOk: oOk, minImp: minImp, minCl: minCl, minLpv: minLpv, minOrd: minOrd};
+    if (!lOk || !oOk) return {status: 'DIRECTIONAL', cls: 'pill--warn', iOk: iOk, cOk: cOk, lOk: lOk, oOk: oOk, minImp: minImp, minCl: minCl, minLpv: minLpv, minOrd: minOrd};
+    return {status: 'READABLE', cls: 'pill--good', iOk: iOk, cOk: cOk, lOk: lOk, oOk: oOk, minImp: minImp, minCl: minCl, minLpv: minLpv, minOrd: minOrd};
+  }
+
+  function driverByKey(k){ return DRV_BY_KEY[k]; }
+  function shortOf(k){ var d = DRV_BY_KEY[k]; return d ? d.short : k.toUpperCase(); }
+
+  function dominantKey(m){
+    var best = null, bv = 0;
+    DRIVERS.forEach(function(d){
+      var o = m.drivers[d.key];
+      if (o.contrib != null && o.contrib > bv) { bv = o.contrib; best = d.key; }
+    });
+    return best;
+  }
+  function worstWarnKey(m){
+    var best = null, bv = 0;
+    DRIVERS.forEach(function(d){
+      var o = m.drivers[d.key];
+      if (o.status === 'warn' && o.contrib > bv) { bv = o.contrib; best = d.key; }
+    });
+    return best;
+  }
+  function secondWarnKey(m, except){
+    var best = null, bv = 0;
+    DRIVERS.forEach(function(d){
+      var o = m.drivers[d.key];
+      if (d.key !== except && (o.status === 'warn' || o.status === 'watch') && o.contrib > bv) { bv = o.contrib; best = d.key; }
+    });
+    return best;
+  }
+
+  var PILL_LABEL = {
+    cpm: 'CPM SPIKE — THE AUCTION GOT MORE EXPENSIVE',
+    ctr: 'CTR DROP — THE CREATIVE STOPPED STOPPING THE SCROLL',
+    lpv: "LPV LEAK — THE CLICK ISN'T REACHING THE PAGE",
+    cvr: 'CVR DROP — THE PAGE OR THE OFFER LOST THEM'
+  };
+
+  function classify(m){
+    var v;
+    if (!m.ok) {
+      v = (m.reason === 'stages')
+        ? {pill: 'CHECK THE INPUTS — A STAGE IS LARGER THAN THE ONE ABOVE IT', cls: 'pill--warn', key: 'invalid'}
+        : {pill: 'NOT ENOUGH INPUT TO JUDGE', cls: 'pill--warn', key: 'invalid'};
+    } else if (m.gate.status === 'NOISY') {
+      v = {pill: 'NOISY — DO NOT CALL IT YET', cls: 'pill--warn', key: 'noisy'};
+    } else if (m.cpaChgPct >= 1.5) {
+      var dk = dominantKey(m) || 'cpm';
+      if (m.inp.thr > 0 && m.c.cpa <= m.inp.thr) {
+        v = {pill: 'WITHIN YOUR ' + usd(m.inp.thr) + ' TARGET — ' + shortOf(dk) + ' IS ADDING ' + absUsd(m.drivers[dk].contrib, 2), cls: 'pill--warn', key: dk};
+      } else {
+        v = {pill: PILL_LABEL[dk] || ('CPA UP ' + sgnPct(m.cpaChgPct, 1)), cls: 'pill--bad', key: dk};
+      }
+    } else if (m.cpaChgPct <= -1.5) {
+      var wk = worstWarnKey(m);
+      if (wk) v = {pill: 'CPA DOWN ' + Math.abs(m.cpaChgPct).toFixed(1) + '% — BUT ' + shortOf(wk) + ' IS STILL A WARNING', cls: 'pill--warn', key: 'protect'};
+      else v = {pill: 'CPA DOWN ' + Math.abs(m.cpaChgPct).toFixed(1) + '% — BETTER THAN BASELINE', cls: 'pill--good', key: 'protect'};
+    } else {
+      if (m.aovChgPct != null && Math.abs(m.aovChgPct) >= 5 && m.roasChgPct != null && m.roasChgPct <= -3) {
+        v = {pill: "AOV DROP — CPA HELD, ROAS DIDN'T", cls: 'pill--bad', key: 'aov'};
+      } else if (m.aovChgPct != null && Math.abs(m.aovChgPct) >= 5 && m.roasChgPct != null && m.roasChgPct >= 3) {
+        v = {pill: 'AOV UP — CPA HELD, ROAS ROSE', cls: 'pill--good', key: 'aov'};
+      } else {
+        var wz = worstWarnKey(m);
+        if (wz) v = {pill: 'MIXED — ' + shortOf(wz) + ' IS WORKING AGAINST YOU', cls: 'pill--warn', key: wz};
+        else v = {pill: 'FLAT — THE FUNNEL DID NOT MOVE', cls: 'pill--good', key: 'flat'};
+      }
+    }
+    m.verdict = v;
+    m.classKey = v.key;
+    return v;
+  }
+
+  function fmtDrv(d, v){
+    if (v == null || !isFinite(v)) return '—';
+    if (d.kind === 'usd') return usd(v, d.dec);
+    return v.toFixed(d.dec).replace('-', '−') + '%';
+  }
+
+  function driverFix(key, m){
+    var d = driverByKey(key), o = m.drivers[key], b = m.b, c = m.c, inp = m.inp;
+    var share = (o.share != null) ? Math.round(o.share) + '%' : '—';
+    var cls = o.status === 'warn' ? 'pill--bad' : (o.status === 'watch' ? 'pill--warn' : 'pill--good');
+    if (key === 'cpm') {
+      return {key: key, tag: 'FIX #1 · CPM', pillCls: cls,
+        title: 'Rebuild the audience before you touch the creative',
+        text: 'CPM went from ' + usd(o.v0, 2) + ' to ' + usd(o.v1, 2) + ' (' + sgnPct(o.chg, 1) + ') and adds ' + absUsd(o.contrib, 2) + ' to every order — ' + share + ' of the move. Spend ' + sgnPct(m.spChgPct, 1) + ' while impressions ' + sgnPct(m.impChgPct, 1) + ': you are paying more for ' + (m.impChgPct < 0 ? 'fewer' : 'more') + ' impressions, which is the signature of a saturated audience or a hotter auction — not a creative problem.',
+        checks: [
+          {tag: 'Frequency', text: 'Pull Reach and Frequency for both periods. If current frequency is above 4 (or more than 30% higher than baseline), the pool is saturated — the fix is a new audience, not a new bid.'},
+          {tag: 'New pool', text: 'Open a new pool: one broad or a fresh 1% lookalike ad set at 20–30% of the budget, and stop raising budget on the expensive set.'},
+          {tag: 'Placement', text: 'Break CPM down by placement and age: Ads Manager → Breakdown → Placement. Move spend out of the expensive placement, and check whether seasonality or a competitor is in the same auction.'}
+        ],
+        watch: 'CPM back within 10% of ' + usd(o.v0, 2) + ' · frequency ≤ 4 in 7 days'};
+    }
+    if (key === 'ctr') {
+      return {key: key, tag: 'FIX #1 · CTR', pillCls: cls,
+        title: 'Ship a new hook — the creative stopped stopping the scroll',
+        text: 'CTR fell from ' + pct(o.v0, 2) + ' to ' + pct(o.v1, 2) + ' (' + sgnPct(o.chg, 1) + ') while the auction and the page held; that alone adds ' + absUsd(o.contrib, 2) + ' to every order — ' + share + ' of the move. The ad still buys the same impressions; the first three seconds just stopped earning the click.',
+        checks: [
+          {tag: 'Frequency', text: 'Check frequency first. If it is above 3.5× in 7 days, the creative is fatigued: duplicate the ad, keep the body, and test three new hooks — a new first frame, a 3–5 word on-screen promise, a new angle.'},
+          {tag: 'Breakdown', text: 'Break CTR down by placement, age and gender. One segment dragging the average is a different fix from a flat drop — pause or exclude it before you re-shoot.'},
+          {tag: 'One variable', text: 'Change one variable per test: same body, new hook. Read each hook at ≥ 2,000 impressions and keep the old ad running as the control.'}
+        ],
+        watch: 'CTR ≥ ' + pct(o.v0, 2) + ' at ≥ 2,000 impressions'};
+    }
+    if (key === 'lpv') {
+      return {key: key, tag: 'FIX #1 · LPV RATE', pillCls: cls,
+        title: "Open the click path on a phone — the click isn't reaching the page",
+        text: 'LPV rate fell from ' + pct(o.v0, 1) + ' to ' + pct(o.v1, 1) + ' (' + sgnPct(o.chg, 1) + ') while the ad held its CPM and CTR. ' + Math.max(0, Math.round(o.v0 - o.v1)) + ' in 100 clicks no longer become a landing-page view — that is almost always technical, not a message problem.',
+        checks: [
+          {tag: 'Tap the link', text: 'Open the ad link on a real phone: follow the redirect chain, the UTM links and any interstitial. One broken redirect, a blocked URL or a slow page can take 20–40 points out of LPV rate.'},
+          {tag: 'Measure the page', text: 'Measure the landing page: mobile LCP ≤ 2.5s (PageSpeed Insights or WebPageTest), no server errors, and the landing-page-view pixel firing on the right event.'},
+          {tag: 'Split it', text: 'Split LPV rate by placement and device — Meta in-app browser vs external, iOS vs Android. A single placement or a new app version is often the whole drop.'}
+        ],
+        watch: 'LPV rate back to ' + pct(o.v0, 1) + ' (±5 points) in the next 7 days'};
+    }
+    if (key === 'cvr') {
+      return {key: key, tag: 'FIX #1 · CVR', pillCls: cls,
+        title: 'Walk the landing page as a customer — the click arrives but fewer of them buy',
+        text: 'CVR fell from ' + pct(o.v0, 2) + ' to ' + pct(o.v1, 2) + ' (' + sgnPct(o.chg, 1) + ') while CPM, CTR and LPV rate held. The ad is doing its job; the page or the offer lost them after the click.',
+        checks: [
+          {tag: 'What changed', text: 'Check what changed: a size out of stock, a price edit, an expired discount, a payment method failing or a checkout error. Open the top 3 products of the period on a phone.'},
+          {tag: 'Message match', text: 'Message match: does the H1 repeat the promise of the ad? Price, shipping and returns before the add-to-cart button, and reviews visible on mobile.'},
+          {tag: 'Split after the click', text: 'Split the funnel after the click: if landing page views → add-to-cart held and add-to-cart → checkout fell, it is the checkout; if landing page views → add-to-cart fell, it is the page.'}
+        ],
+        watch: 'CVR ≥ ' + pct(o.v0, 2) + ' at ≥ 100 landing page views a week'};
+    }
+    return null;
+  }
+
+  function fixFor(m){
+    var k = m.classKey;
+    if (k === 'invalid') {
+      return {key: 'invalid', tag: 'FIX #1 · INPUTS', pillCls: 'pill--warn',
+        title: 'Fill in both periods first',
+        text: 'Every one of the twelve numbers has to be positive, and a stage cannot be larger than the one above it: link clicks ≤ impressions, landing page views ≤ link clicks, purchases ≤ landing page views. Paste the same date range, the same attribution window and the same click column for both periods.',
+        checks: [
+          {tag: 'Same window', text: 'Use the same number of days and the same attribution window (7-day click / 1-day view) for both periods.'},
+          {tag: 'Same column', text: 'Pick link clicks or outbound clicks once and use the same column in both periods.'},
+          {tag: 'Stage order', text: 'Impressions ≥ link clicks ≥ landing page views ≥ purchases — if a column breaks that order, it is probably the wrong column or the wrong date range.'}
+        ],
+        watch: 'twelve positive numbers in stage order'};
+    }
+    if (k === 'noisy') {
+      return {key: 'noisy', tag: 'FIX #1 · GET TO THE GATE', pillCls: 'pill--warn',
+        title: 'Get both periods to the sample gate before you change anything',
+        text: 'One of the two periods is below 1,000 impressions or 100 link clicks (the full gate is 1,000 impressions, 100 link clicks, 100 landing page views and 10 purchases in each period). On this sample the CPA move is mostly variance.',
+        checks: [
+          {tag: 'Extend the window', text: 'Extend the date range on both sides until each period clears 1,000 impressions, 100 link clicks, 100 landing page views and 10 purchases — or compare last month with this month instead of last week with this week.'},
+          {tag: 'Do not cut yet', text: 'Do not cut or scale the ad on this sample: the move can reverse itself on the next 20 purchases.'},
+          {tag: 'Direction only', text: 'Use the CTR, LPV and CVR z-scores on this page only as a direction — |z| ≥ 1.96 is a real move at 95%.'}
+        ],
+        watch: 'both periods ≥ 1,000 impressions · 100 clicks · 100 LPV · 10 purchases'};
+    }
+    if (k === 'aov') {
+      var up = m.aovChgPct > 0;
+      return {key: 'aov', tag: 'FIX #1 · AOV', pillCls: up ? 'pill--good' : 'pill--bad',
+        title: up ? 'Protect the bigger basket — the order is worth more, not less' : 'Check what changed in the basket — the traffic is fine, the order got smaller',
+        text: 'CPA held at ' + usd(m.c.cpa, 2) + ' but AOV ' + (up ? 'rose from ' : 'fell from ') + usd(m.b.aov, 2) + ' to ' + usd(m.c.aov, 2) + ' (' + sgnPct(m.aovChgPct, 1) + '), so ROAS went from ' + xm(m.b.roas) + ' to ' + xm(m.c.roas) + '. None of the four CPA drivers moved — the loss or gain is in what each order is worth.',
+        checks: up ? [
+          {tag: 'The offer', text: 'Find what lifted the basket: a bundle, a free-shipping threshold, an upsell or a price change — then make it the default on the product page.'},
+          {tag: 'The mix', text: 'Check the mix: new vs returning customers, the top SKUs in each period, and whether a higher-priced product took the volume.'},
+          {tag: 'Repeat it', text: 'Keep the change for two more weeks and watch units per order; a basket lift that holds is worth more than a lower CPA.'}
+        ] : [
+          {tag: 'The offer', text: 'Check the offer: did a bundle, a free-shipping threshold or a sale end between the periods, or did a price change?'},
+          {tag: 'The mix', text: 'Check the mix: new vs returning customers, the top SKUs sold in each period, and whether a cheaper product took the volume.'},
+          {tag: 'Decide', text: 'If the change was deliberate (a price test), leave it two weeks and watch units per order; if not, restore the bundle or add a post-purchase upsell.'}
+        ],
+        watch: 'AOV back within 10% of ' + usd(m.b.aov, 2) + ' · ROAS ≥ ' + xm(m.b.roas)};
+    }
+    if (k === 'protect') {
+      var thrTxt = m.inp.thr > 0 ? 'at or under ' + usd(m.inp.thr, 2) : 'at or under ' + usd(m.c.cpa, 2);
+      return {key: 'protect', tag: 'FIX #1 · PROTECT THE WIN', pillCls: 'pill--good',
+        title: "Protect the win — scale in steps and don't edit the ad",
+        text: 'CPA fell from ' + usd(m.b.cpa, 2) + ' to ' + usd(m.c.cpa, 2) + ' (' + sgnPct(m.cpaChgPct, 1) + '). The drivers are at or better than baseline. The risk now is changing what worked.',
+        checks: [
+          {tag: 'Scale', text: 'Raise budget 20–30% every 2–3 days while CPA stays ' + thrTxt + '. Watch CPM and CTR on each step — that is where a scale-up breaks.'},
+          {tag: 'Duplicate', text: "Duplicate the winning ad instead of editing it — an edit resets the learning phase. Keep 10–20% of the budget on the baseline as a control."},
+          {tag: 'Re-read', text: 'Re-run this diagnosis in 7 days: if CPM climbs past +10% or CTR drops past −10%, you have hit the ceiling of this audience.'}
+        ],
+        watch: (m.inp.thr > 0 ? 'CPA ≤ ' + usd(m.inp.thr, 2) : 'CPA ≤ ' + usd(m.c.cpa, 2)) + ' for 7 days · CPM within +10% of ' + usd(m.b.cpm, 2)};
+    }
+    if (k === 'flat') {
+      return {key: 'flat', tag: 'FIX #1 · CHECK THE COMPARISON', pillCls: 'pill--good',
+        title: 'Nothing moved — check the two periods are really comparable',
+        text: 'CPA changed by ' + sgnPct(m.cpaChgPct, 1) + ' — inside 1.5%, which is weekly noise. No driver is outside its band. Before you change the ad, check that the date range, attribution window and campaign filter are the same in both columns.',
+        checks: [
+          {tag: 'Like with like', text: 'Compare like with like: the same number of days, the same attribution window (7-day click / 1-day view) and the same campaigns.'},
+          {tag: 'Frequency', text: 'Pull Reach and Frequency: if it rose, the flat CPA will turn into a CPM spike in the next report.'},
+          {tag: 'Re-read', text: 'Re-read in 7 days at ≥ 1,000 impressions, 100 clicks and 10 purchases per period.'}
+        ],
+        watch: 'CPA within ±5% of ' + usd(m.b.cpa, 2)};
+    }
+    return driverFix(k, m) || driverFix('cpm', m);
+  }
+
+  function buildChecklist(m){
+    var f = m.fix;
+    if (!f || !f.checks) return [];
+    var out = [f.checks[0]];
+    var k = m.classKey;
+    if (k === 'cpm' || k === 'ctr' || k === 'lpv' || k === 'cvr') {
+      var sec = secondWarnKey(m, k);
+      if (sec) {
+        var sf = driverFix(sec, m);
+        if (sf) out.push(sf.checks[0]);
+        if (f.checks.length >= 2) out.push(f.checks[1]);
+        return out.slice(0, 3);
+      }
+    }
+    if (f.checks.length >= 2) out.push(f.checks[1]);
+    if (f.checks.length >= 3) out.push(f.checks[2]);
+    return out.slice(0, 3);
+  }
+
+  function verdictHtml(m){
+    var b = m.b, c = m.c, inp = m.inp;
+    if (!m.ok) {
+      if (m.reason === 'stages') {
+        return '<b>Check the columns:</b> link clicks cannot exceed impressions, landing page views cannot exceed link clicks and purchases cannot exceed landing page views. Paste the same date range, placement and click column for every metric in both periods.';
+      }
+      return 'Enter twelve positive numbers — spend, impressions, link clicks, landing page views, purchases and revenue for the baseline period, then the same six for the current period. A target CPA is optional.';
+    }
+    var s = '';
+    s += '<b>CPA ' + usd(b.cpa, 2) + ' → ' + usd(c.cpa, 2) + '</b> (' + sgnUsd(m.delta, 2) + ', ' + sgnPct(m.cpaChgPct, 1) + ') · ROAS ' + xm(b.roas) + ' → ' + xm(c.roas) + ' (' + sgnPct(m.roasChgPct, 1) + ') · spend ' + sgnPct(m.spChgPct, 1) + ' · orders ' + sgnPct(m.ordChgPct, 1) + '. ';
+    var parts = [];
+    DRIVERS.forEach(function(d){
+      var o = m.drivers[d.key];
+      if (o.chg == null) return;
+      var ph = '<b>' + d.name + '</b> ' + fmtDrv(d, o.v0) + ' → ' + fmtDrv(d, o.v1) + ' (' + sgnPct(o.chg, 1) + ')';
+      if (Math.abs(o.contrib) >= 0.005) ph += (o.contrib > 0 ? ' adds ' : ' takes ') + absUsd(Math.abs(o.contrib), 2) + (o.contrib > 0 ? ' to CPA' : ' off CPA');
+      else ph += ' · no effect on CPA';
+      parts.push(ph);
+    });
+    s += 'By driver: ' + parts.join('; ') + '. ';
+
+    var k = m.classKey;
+    if (k === 'cpm') {
+      var oc = m.drivers.cpm;
+      s += 'The biggest driver is the <b>auction</b> — CPM is ' + sgnPct(oc.chg, 1) + ' and accounts for ' + Math.round(oc.share) + '% of the move';
+      if (m.spChgPct > 0 && m.impChgPct < 0) s += ': spend ' + sgnPct(m.spChgPct, 1) + ' while impressions ' + sgnPct(m.impChgPct, 1) + ', so the same pool is being bought harder — pull frequency before you touch the creative';
+      s += '. ';
+    } else if (k === 'ctr') {
+      s += 'The biggest driver is the <b>creative</b> — CTR fell ' + Math.abs(m.drivers.ctr.chg).toFixed(1) + '% while the auction held; the first three seconds stopped earning the click. ';
+    } else if (k === 'lpv') {
+      s += 'The biggest driver is the <b>click path</b> — LPV rate fell ' + Math.abs(m.drivers.lpv.chg).toFixed(1) + '% while the ad held its CTR: clicks are no longer becoming landing-page views, which is almost always technical (redirect, speed, tag). ';
+    } else if (k === 'cvr') {
+      s += 'The biggest driver is the <b>page or the offer</b> — CVR fell ' + Math.abs(m.drivers.cvr.chg).toFixed(1) + '% after the click while the ad did its job. ';
+    } else if (k === 'aov') {
+      s += 'CPA did not move, but AOV is ' + sgnPct(m.aovChgPct, 1) + ' — ROAS ' + sgnPct(m.roasChgPct, 1) + '. None of the four CPA drivers moved; the order changed size. ';
+    } else if (k === 'protect') {
+      s += 'CPA is below baseline. ';
+    } else if (k === 'noisy') {
+      s += 'The sample is below the gate — treat the diagnosis as a direction, not a number to act on. ';
+    } else if (k === 'flat') {
+      s += 'CPA moved less than 1.5% — the funnel did not move. ';
+    }
+    if (inp.thr > 0) {
+      if (c.cpa <= inp.thr) s += 'CPA is ' + usd(inp.thr - c.cpa, 2) + ' under your ' + usd(inp.thr, 2) + ' target. ';
+      else s += 'CPA is ' + usd(c.cpa - inp.thr, 2) + ' over your ' + usd(inp.thr, 2) + ' target. ';
+    }
+    return s;
+  }
+
+  function gaugeRows(m){
+    var h = '';
+    DRIVERS.forEach(function(d){
+      var o = m.drivers[d.key];
+      var chg = (o.chg == null) ? 0 : o.chg;
+      var b1, b2, zones;
+      if (d.direct) {
+        b1 = clamp(50 + d.watch, 0, 100); b2 = clamp(50 + d.warn, 0, 100);
+        zones = '<i class="zg" style="left:0%;width:' + b1.toFixed(1) + '%"></i>'
+          + '<i class="za" style="left:' + b1.toFixed(1) + '%;width:' + Math.max(0, b2 - b1).toFixed(1) + '%"></i>'
+          + '<i class="zr" style="left:' + b2.toFixed(1) + '%;width:' + Math.max(0, 100 - b2).toFixed(1) + '%"></i>';
+      } else {
+        b1 = clamp(50 + d.watch, 0, 100); b2 = clamp(50 + d.warn, 0, 100);
+        zones = '<i class="zr" style="left:0%;width:' + b2.toFixed(1) + '%"></i>'
+          + '<i class="za" style="left:' + b2.toFixed(1) + '%;width:' + Math.max(0, b1 - b2).toFixed(1) + '%"></i>'
+          + '<i class="zg" style="left:' + b1.toFixed(1) + '%;width:' + Math.max(0, 100 - b1).toFixed(1) + '%"></i>';
+      }
+      var pin = clamp(chg, -50, 50) + 50;
+      var pillTxt = {warn: 'WARNING', watch: 'WATCH', normal: 'NORMAL', help: 'HELPING'}[o.status];
+      var pillCls = {warn: 'pill--bad', watch: 'pill--warn', normal: 'pill--neutral', help: 'pill--good'}[o.status];
+      var imp;
+      if (Math.abs(o.contrib) < 0.005) imp = 'no effect on CPA';
+      else {
+        imp = (o.contrib > 0 ? 'adds <b>' + sgnUsd(o.contrib, 2) + '</b> to CPA' : 'takes <b>' + absUsd(Math.abs(o.contrib), 2) + '</b> off CPA');
+        if (o.share != null && Math.abs(m.delta) > 1e-9) {
+          imp += (o.share >= 0 ? ' · ' + Math.round(o.share) + '% of the move' : ' · offsets ' + Math.round(-o.share) + '% of the move');
+        }
+      }
+      h += '<div class="drv is-' + o.status + '">'
+        + '<div class="drv-top"><div class="drv-name"><b>' + d.name + '</b><span>' + d.sub + '</span></div>'
+        + '<div class="drv-move"><b>' + sgnPct(o.chg, 1) + '</b><span>' + fmtDrv(d, o.v0) + ' → ' + fmtDrv(d, o.v1) + '</span></div></div>'
+        + '<div class="drv-track">' + zones + '<i class="z0"></i><span class="drv-pin" style="left:' + pin.toFixed(1) + '%"></span></div>'
+        + '<div class="drv-bot"><span class="pill ' + pillCls + '">' + pillTxt + '</span><span class="drv-imp">' + imp + '</span></div>'
+        + '</div>';
+    });
+    return h;
+  }
+
+  function gaugeNote(m){
+    var aovTxt = 'AOV ' + usd(m.b.aov, 2) + ' → ' + usd(m.c.aov, 2) + ' (' + sgnPct(m.aovChgPct, 1) + ') is not a CPA driver — it moves ROAS, not CPA, and is the last step of the ROAS bridge below. ';
+    return aovTxt + 'Bands are planning heuristics: CPM ±10 / ±20% · CTR −10 / −20% · LPV rate −5 / −10% · CVR −10 / −20%. The pin shows how far the change sits from baseline.';
+  }
+
+  function gateRows(m, gate){
+    var compact = false;
+    if ($('gate-rows') && $('gate-rows').clientWidth && $('gate-rows').clientWidth < 400) compact = true;
+    var rows = [
+      {name: compact ? 'Impressions' : 'Impressions', val: gate.minImp, min: GATE_IMP, ok: gate.iOk},
+      {name: compact ? 'Link clicks' : 'Link clicks', val: gate.minCl, min: GATE_CL, ok: gate.cOk},
+      {name: compact ? 'LPV' : 'Landing page views', val: gate.minLpv, min: GATE_LPV, ok: gate.lOk},
+      {name: compact ? 'Purchases' : 'Purchases', val: gate.minOrd, min: GATE_ORD, ok: gate.oOk}
+    ];
+    var h = '';
+    rows.forEach(function(r){
+      var w = Math.min(100, r.val / r.min * 100);
+      h += '<div class="gate-row' + (r.ok ? '' : ' is-fail') + '"><span class="gate-name">' + r.name + '</span>'
+        + '<span class="gate-bar"><i style="width:' + w.toFixed(1) + '%"></i></span>'
+        + '<span class="gate-val">' + grp(r.val) + ' min / ' + grp(r.min) + '</span></div>';
+    });
+    return h;
+  }
+
+  function gateText(m, gate){
+    if (!m.ok) return 'Both periods need twelve positive numbers to run the sample gate.';
+    var ci = ' Two-proportion z: CTR ' + zTxt(m.z.ctr) + ' · LPV rate ' + zTxt(m.z.lpv) + ' · CVR ' + zTxt(m.z.cvr) + '. |z| ≥ 1.96 is a real move at 95%, below 1.64 is inside noise.';
+    var g = 'The gate is read on the smaller of the two periods: ' + grp(gate.minImp) + ' impressions, ' + grp(gate.minCl) + ' link clicks, ' + grp(gate.minLpv) + ' landing page views and ' + grp(gate.minOrd) + ' purchases.';
+    if (gate.status === 'NOISY') {
+      return g + ' One period is under 1,000 impressions or 100 link clicks — <b>NOISY</b>, too small to call.' + ci + ' Extend the window until both periods clear the gate.';
+    }
+    if (gate.status === 'DIRECTIONAL') {
+      return g + ' Impressions and clicks pass, but one period is under 100 landing page views or 10 purchases — <b>DIRECTIONAL</b>.' + ci + ' Let both periods reach the full gate before you act on a small move.';
+    }
+    return g + ' All four gates pass in both periods — <b>READABLE</b>.' + ci;
+  }
+
+  function cpaSteps(m){
+    var st = [];
+    if (m.b.cpa == null || m.c.cpa == null) return st;
+    st.push({kind: 'start', value: m.b.cpa, name: 'CPA', sub: 'baseline'});
+    var run = m.b.cpa;
+    DRIVERS.forEach(function(d){
+      var o = m.drivers[d.key];
+      if (o.chg == null || Math.abs(o.contrib) < 0.005) return;
+      var from = run, to = run + o.contrib;
+      st.push({kind: 'step', from: from, to: to, delta: o.contrib, good: o.contrib < 0, name: d.short, sub: sgnPct(o.chg, 1), key: d.key});
+      run = to;
+    });
+    st.push({kind: 'end', value: m.c.cpa, name: 'CPA', sub: 'now'});
+    return st;
+  }
+
+  function roasSteps(m){
+    var st = [];
+    if (m.b.roas == null || m.c.roas == null) return st;
+    st.push({kind: 'start', value: m.b.roas, name: 'ROAS', sub: 'baseline'});
+    var run = m.b.roas;
+    m.roasDrivers.forEach(function(r){
+      if (Math.abs(r.contrib) < 0.005) return;
+      var to = run + r.contrib;
+      st.push({kind: 'step', from: run, to: to, delta: r.contrib, good: r.contrib > 0, name: r.name, sub: sgnPct(r.chg, 1), key: r.key});
+      run = to;
+    });
+    st.push({kind: 'end', value: m.c.roas, name: 'ROAS', sub: 'now'});
+    return st;
+  }
+
+  function bridgeSvg(steps, opt){
+    var compact = !!opt.compact, isCpa = opt.kind === 'cpa', thr = opt.threshold || 0;
+    var W = compact ? 340 : 620;
+    var H = compact ? 224 : 256;
+    var top = compact ? 40 : 50, bottom = compact ? 168 : 192, padX = compact ? 4 : 8;
+    if (!steps.length) {
+      return '<svg viewBox="0 0 ' + W + ' ' + (compact ? 90 : 110) + '" role="img" aria-label="Enter both periods to see the bridge."><text x="8" y="30" font-size="11" fill="#8e8981">Enter both periods to see the bridge.</text></svg>';
+    }
+    var vals = [];
+    steps.forEach(function(s){ if (s.kind === 'step') { vals.push(s.from); vals.push(s.to); } else vals.push(s.value); });
+    if (isCpa && thr > 0) vals.push(thr);
+    var vmax = Math.max.apply(null, vals.concat([1e-9]));
+    var yMax = vmax * (isCpa ? 1.12 : 1.18);
+    function y(v){ return bottom - clamp(v, 0, yMax) / yMax * (bottom - top); }
+    var n = steps.length, colW = (W - padX * 2) / n, bw = Math.min(compact ? 24 : 46, colW * 0.56);
+    function cx(i){ return padX + colW * i + colW / 2; }
+    function fmtV(v){ return isCpa ? usd(v, 2) : xm(v, 2); }
+    function fmtD(v){ return isCpa ? sgnUsd(v, 2) : sgnX(v, 2); }
+    var aria = (isCpa ? 'CPA waterfall: ' : 'ROAS bridge: ') + steps.map(function(s){ return s.kind === 'step' ? (s.name + ' ' + fmtD(s.delta)) : (s.name + ' ' + fmtV(s.value)); }).join('; ') + '.';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    var title;
+    if (isCpa) {
+      title = compact ? ('CPA BRIDGE · BARS = $ ADDED TO CPA' + (thr > 0 ? ' · DASHED = ' + usd(thr) : '')) : ('CPA BRIDGE · $ ADDED BY EACH DRIVER · RED = WORSE, GREEN = BETTER' + (thr > 0 ? ' · DASHED = ' + usd(thr) + ' TARGET' : ''));
+    } else {
+      title = compact ? 'ROAS BRIDGE · CPA DRIVERS + AOV' : 'ROAS BRIDGE · CPA DRIVERS IN REVERSE + AOV · RED = LOST, GREEN = GAINED';
+    }
+    s += '<text x="0" y="' + (compact ? 10 : 14) + '" font-size="' + (compact ? 7.5 : 10) + '" fill="#8e8981" letter-spacing="' + (compact ? '0.7' : '1.2') + '">' + esc(title) + '</text>';
+    s += '<line x1="' + padX + '" y1="' + bottom + '" x2="' + (W - padX) + '" y2="' + bottom + '" stroke="#dcd9d3" stroke-width="1"></line>';
+    if (isCpa && thr > 0) {
+      var yt = y(thr);
+      s += '<line x1="' + padX + '" y1="' + yt.toFixed(1) + '" x2="' + (W - padX) + '" y2="' + yt.toFixed(1) + '" stroke="#16161a" stroke-width="1" stroke-dasharray="5 3"></line>';
+    }
+    var valueF = compact ? 8.6 : 11.5;
+    var prevRight = null;
+    steps.forEach(function(st, i){
+      var x = cx(i), col, valTxt, txtFill, yTop, yBot;
+      if (st.kind === 'start') {
+        col = '#3a3a40'; yTop = y(st.value); yBot = y(0);
+        s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, yBot - yTop).toFixed(1) + '" fill="' + col + '"></rect>';
+        valTxt = fmtV(st.value); txtFill = '#16161a';
+        s += '<text x="' + x.toFixed(1) + '" y="' + (yTop - (compact ? 4 : 5)).toFixed(1) + '" text-anchor="middle" font-size="' + valueF + '" font-weight="600" fill="' + txtFill + '">' + esc(valTxt) + '</text>';
+        prevRight = x + bw / 2;
+      } else if (st.kind === 'step') {
+        col = st.good ? '#204d33' : '#a8432a';
+        yTop = Math.min(y(st.from), y(st.to)); yBot = Math.max(y(st.from), y(st.to));
+        if (prevRight != null) s += '<line x1="' + prevRight.toFixed(1) + '" y1="' + y(st.from).toFixed(1) + '" x2="' + (x - bw / 2).toFixed(1) + '" y2="' + y(st.from).toFixed(1) + '" stroke="#c9c5bd" stroke-width="1" stroke-dasharray="3 3"></line>';
+        s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, yBot - yTop).toFixed(1) + '" fill="' + col + '" opacity="0.82"></rect>';
+        valTxt = fmtD(st.delta);
+        s += '<text x="' + x.toFixed(1) + '" y="' + (yTop - (compact ? 4 : 5)).toFixed(1) + '" text-anchor="middle" font-size="' + valueF + '" font-weight="600" fill="' + (st.good ? '#204d33' : '#8f3823') + '">' + esc(valTxt) + '</text>';
+        prevRight = x + bw / 2;
+      } else {
+        var endGood;
+        if (isCpa) endGood = thr > 0 ? st.value <= thr : st.value <= steps[0].value;
+        else endGood = st.value >= steps[0].value;
+        col = endGood ? '#204d33' : '#a8432a';
+        yTop = y(st.value); yBot = y(0);
+        if (prevRight != null) s += '<line x1="' + prevRight.toFixed(1) + '" y1="' + y(st.value).toFixed(1) + '" x2="' + (x - bw / 2).toFixed(1) + '" y2="' + y(st.value).toFixed(1) + '" stroke="#c9c5bd" stroke-width="1" stroke-dasharray="3 3"></line>';
+        s += '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, yBot - yTop).toFixed(1) + '" fill="' + col + '"></rect>';
+        valTxt = fmtV(st.value);
+        s += '<text x="' + x.toFixed(1) + '" y="' + (yTop - (compact ? 4 : 5)).toFixed(1) + '" text-anchor="middle" font-size="' + valueF + '" font-weight="600" fill="' + (endGood ? '#204d33' : '#8f3823') + '">' + esc(valTxt) + '</text>';
+      }
+      s += '<text x="' + x.toFixed(1) + '" y="' + (bottom + (compact ? 12 : 15)) + '" text-anchor="middle" font-size="' + (compact ? 7.7 : 10) + '" fill="' + ((st.kind === 'start' || st.kind === 'end') ? '#3a3a40' : '#6e6a63') + '"' + ((st.kind === 'start' || st.kind === 'end') ? ' font-weight="600"' : '') + '>' + esc(st.name) + '</text>';
+      s += '<text x="' + x.toFixed(1) + '" y="' + (bottom + (compact ? 22 : 28)) + '" text-anchor="middle" font-size="' + (compact ? 7.4 : 9.4) + '" fill="#8e8981">' + esc(st.sub) + '</text>';
+    });
+    if (steps.length === 2) {
+      var midY = (top + bottom) / 2 + 4;
+      s += '<text x="' + (W / 2).toFixed(1) + '" y="' + midY.toFixed(1) + '" text-anchor="middle" font-size="' + (compact ? 8 : 10) + '" fill="#8e8981">no driver moved</text>';
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function ledgerRows(m){
+    if (!m.ok) return '<tr><td colspan="4">—</td></tr>';
+    var h = '';
+    DRIVERS.forEach(function(d){
+      var o = m.drivers[d.key];
+      var cls = o.status === 'warn' ? 'neg' : (o.status === 'help' ? 'pos' : '');
+      var statTxt = {warn: 'WARNING', watch: 'WATCH', normal: 'NORMAL', help: 'HELPING'}[o.status];
+      var zNote = '';
+      if (m.z && m.z[d.key] != null) zNote = 'z ' + zTxt(m.z[d.key]).replace(/ \(.*\)/, '') + ' · ' + zLabel(m.z[d.key]);
+      var contribTxt = (m.delta == null || Math.abs(o.contrib) < 0.005) ? '—' : sgnUsd(o.contrib, 2);
+      var shareTxt = (m.delta != null && Math.abs(o.contrib) >= 0.005 && o.share != null) ? (o.share < 0 ? 'offsets ' + Math.round(-o.share) + '%' : Math.round(o.share) + '% of the move') : '';
+      h += '<tr><td class="wrap"><b>' + d.name + '</b></td>'
+        + '<td>' + fmtDrv(d, o.v0) + ' → ' + fmtDrv(d, o.v1) + '</td>'
+        + '<td class="' + cls + '">' + sgnPct(o.chg, 1) + '<span class="prio-sub">' + statTxt + (zNote ? ' · ' + zNote : '') + '</span></td>'
+        + '<td class="' + (Math.abs(o.contrib) < 0.005 ? '' : (o.contrib > 0 ? 'neg' : 'pos')) + '">' + contribTxt + (shareTxt ? '<span class="prio-sub">' + shareTxt + '</span>' : '') + '</td></tr>';
+    });
+    if (m.delta != null) {
+      h += '<tr><td class="wrap"><b>CPA</b></td><td>' + usd(m.b.cpa, 2) + ' → ' + usd(m.c.cpa, 2) + '</td>'
+        + '<td class="' + (m.cpaChgPct > 0 ? 'neg' : 'pos') + '">' + sgnPct(m.cpaChgPct, 1) + '</td>'
+        + '<td class="' + (m.delta > 0 ? 'neg' : 'pos') + '">' + sgnUsd(m.delta, 2) + '</td></tr>';
+    }
+    return h;
+  }
+
+  function ledgerNote(m){
+    if (!m.ok) return 'The ledger fills in once both periods have twelve positive numbers in stage order.';
+    return 'Baseline → now and what each driver contributed to the ' + sgnUsd(m.delta, 2) + ' CPA move. The four CPA impacts are log-weighted and add up to the change exactly. z is the two-proportion test on CTR, LPV rate and CVR — |z| ≥ 1.96 is a real move at 95%, below 1.64 is inside noise.';
+  }
+
+  function recoverRows(m){
+    if (!m.recover.length) return '<tr><td colspan="4">—</td></tr>';
+    var h = '';
+    m.recover.forEach(function(r){
+      var d = driverByKey(r.key);
+      var noMove = Math.abs(r.factor - 1) < 1e-6;
+      h += '<tr><td class="wrap"><b>' + d.name + '</b><span class="prio-sub">back to ' + fmtDrv(d, m.drivers[r.key].v0) + '</span></td>'
+        + '<td>' + (noMove ? '—' : usd(r.cpaIf, 2)) + '</td>'
+        + '<td>' + (noMove ? '—' : ord1(r.ordIf)) + '</td>'
+        + '<td>' + (noMove ? '—' : xm(r.roasIf, 2)) + '</td></tr>';
+    });
+    return h;
+  }
+
+  function recoverNote(m){
+    if (!m.ok) return '';
+    return 'Each row returns one driver to its baseline value and leaves the other three where they are now — the same ' + usd(m.c.sp, 0) + ' spend and the current AOV of ' + usd(m.c.aov, 2) + '. Now: CPA ' + usd(m.c.cpa, 2) + ' · ' + ord1(m.c.ord) + ' orders · ROAS ' + xm(m.c.roas) + '. This is what a single fix is worth before you stack them.';
+  }
+
+  function cpaNote(m){
+    if (!m.ok || m.c.cpa == null) return 'Enter both periods to see the CPA waterfall.';
+    if (m.cpaChgPct == null) return '—';
+    if (Math.abs(m.delta) < 0.005) {
+      return 'No driver moved: CPM, CTR, LPV rate and CVR are all unchanged, so the CPA held at ' + usd(m.c.cpa, 2) + '. Look at the ROAS bridge for AOV.';
+    }
+    var bits = ['Baseline ' + usd(m.b.cpa, 2)];
+    DRIVERS.forEach(function(d){
+      var o = m.drivers[d.key];
+      if (Math.abs(o.contrib) < 0.005) return;
+      bits.push(d.short + ' ' + sgnUsd(o.contrib, 2));
+    });
+    bits.push('now ' + usd(m.c.cpa, 2));
+    var s = bits.join(' → ') + '. Bars are the log-weighted shares from the ledger and add up to ' + sgnUsd(m.delta, 2) + ' exactly. ';
+    if (m.inp.thr > 0) {
+      s += 'Dashed line = your ' + usd(m.inp.thr, 2) + ' target. ';
+      s += (m.c.cpa <= m.inp.thr)
+        ? 'The end bar is green — the current CPA clears the target.'
+        : (m.recover.length && Math.min.apply(null, m.recover.map(function(r){ return r.cpaIf; })) <= m.inp.thr
+            ? 'The end bar is red: one driver returning to baseline clears the target (see the recovery table).'
+            : 'The end bar is red: even one driver back at baseline does not reach the target — more than one fix is needed.');
+    } else {
+      s += 'Enter a target CPA to see the dashed line.';
+    }
+    return s;
+  }
+
+  function roasNote(m){
+    if (!m.ok || m.c.roas == null) return 'Enter both periods to see the ROAS bridge.';
+    var parts = [];
+    m.roasDrivers.forEach(function(r){
+      if (Math.abs(r.contrib) < 0.005) return;
+      parts.push((r.key === 'aov' ? 'AOV' : r.name) + ' ' + sgnX(r.contrib, 2));
+    });
+    var s = 'ROAS ' + xm(m.b.roas) + ' → ' + xm(m.c.roas) + ' (' + sgnPct(m.roasChgPct, 1) + '). ROAS = AOV ÷ CPA: the four CPA drivers move ROAS in the opposite direction, and AOV adds a fifth step. ';
+    if (!parts.length) return s + 'No step moved.';
+    return s + parts.join(' · ') + ' — add up to ' + sgnX(m.roasDelta, 2) + '.';
+  }
+
+  function checklistHtml(m){
+    var cl = m.checklist || [];
+    var h = '';
+    cl.forEach(function(c){ h += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>'; });
+    return h;
+  }
+
+  function shareParams(m){
+    var i = m.inp, out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + i[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(m){
+    var r2 = function(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; };
+    var r4 = function(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; };
+    function per(p){
+      return {cpmUsd: r2(p.cpm), ctrPct: r2(p.ctr), lpvRatePct: r2(p.lpvRate), cvrPct: r2(p.cvr), aovUsd: r2(p.aov), cpaUsd: r2(p.cpa), roas: r2(p.roas)};
+    }
+    return {
+      tool: 'cpa-spike-diagnoser', version: '2026-12-22',
+      generated: (new Date()).toISOString().slice(0, 10),
+      data: {baseline: {spendUsd: m.inp.sp0, impressions: m.inp.imp0, linkClicks: m.inp.cl0, landingPageViews: m.inp.lpv0, purchases: m.inp.ord0, revenueUsd: m.inp.rev0},
+        current: {spendUsd: m.inp.sp1, impressions: m.inp.imp1, linkClicks: m.inp.cl1, landingPageViews: m.inp.lpv1, purchases: m.inp.ord1, revenueUsd: m.inp.rev1},
+        targetCpaUsd: m.inp.thr},
+      outputs: {baseline: per(m.b), current: per(m.c), cpaChangeUsd: r2(m.delta), cpaChangePct: r2(m.cpaChgPct), roasChangeX: r2(m.roasDelta), roasChangePct: r2(m.roasChgPct), aovChangePct: r2(m.aovChgPct), spendChangePct: r2(m.spChgPct), impressionsChangePct: r2(m.impChgPct), ordersChangePct: r2(m.ordChgPct)},
+      drivers: DRIVERS.map(function(d){
+        var o = m.drivers[d.key];
+        return {driver: d.name, baselineValue: r4(o.v0), currentValue: r4(o.v1), changePct: r2(o.chg), logContribution: r4(o.logA), cpaImpactUsd: r2(o.contrib), shareOfMovePct: r2(o.share), status: o.status, zScore: (m.z && m.z[d.key] != null) ? r2(m.z[d.key]) : null};
+      }),
+      roasDrivers: m.roasDrivers.map(function(r){ return {driver: r.key, logContribution: r4(r.b), roasImpactX: r2(r.contrib), changePct: r2(r.chg)}; }),
+      recovery: m.recover.map(function(r){ return {driver: r.key, cpaIfFixedUsd: r2(r.cpaIf), ordersIfFixed: r2(r.ordIf), roasIfFixed: r2(r.roasIf)}; }),
+      gate: m.gate ? {status: m.gate.status, minImpressions: GATE_IMP, minLinkClicks: GATE_CL, minLandingPageViews: GATE_LPV, minPurchases: GATE_ORD, ctrZ: r2(m.z.ctr), lpvZ: r2(m.z.lpv), cvrZ: r2(m.z.cvr)} : null,
+      verdict: m.verdict ? m.verdict.pill : null,
+      primaryDriver: m.classKey,
+      fix1: m.fix ? {tag: m.fix.tag, title: m.fix.title, text: m.fix.text.replace(/<[^>]+>/g, ''), watch: m.fix.watch} : null,
+      checklist: (m.checklist || []).map(function(c){ return c.tag + ': ' + c.text; }),
+      shareUrl: shareUrl()
+    };
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var m = LAST, L = [];
+    L.push('**Meta Ads CPA spike & funnel diagnoser — baseline vs current**');
+    L.push('');
+    L.push('CPA ' + usd(m.b.cpa, 2) + ' → ' + usd(m.c.cpa, 2) + ' (' + sgnUsd(m.delta, 2) + ', ' + sgnPct(m.cpaChgPct, 1) + ') · ROAS ' + xm(m.b.roas) + ' → ' + xm(m.c.roas) + ' (' + sgnPct(m.roasChgPct, 1) + ') · spend ' + usd(m.inp.sp0) + ' → ' + usd(m.inp.sp1) + ' · orders ' + m.b.ord + ' → ' + m.c.ord);
+    L.push('**Verdict: ' + (m.verdict ? m.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('**Drivers**');
+    DRIVERS.forEach(function(d){
+      var o = m.drivers[d.key];
+      var st = {warn: 'WARNING', watch: 'WATCH', normal: 'NORMAL', help: 'HELPING'}[o.status];
+      L.push('- ' + d.name + ': ' + fmtDrv(d, o.v0) + ' → ' + fmtDrv(d, o.v1) + ' (' + sgnPct(o.chg, 1) + ') · CPA impact ' + sgnUsd(o.contrib, 2) + (o.share != null && Math.abs(o.contrib) >= 0.005 ? ' · ' + Math.round(o.share) + '% of the move' : '') + ' · ' + st + (m.z && m.z[d.key] != null ? ' · z ' + zTxt(m.z[d.key]) : ''));
+    });
+    L.push('- AOV: ' + usd(m.b.aov, 2) + ' → ' + usd(m.c.aov, 2) + ' (' + sgnPct(m.aovChgPct, 1) + ')');
+    L.push('');
+    L.push('Sample gate: ' + (m.gate ? m.gate.status : '—') + ' — min impressions ' + grp(Math.min(m.inp.imp0, m.inp.imp1)) + '/' + GATE_IMP + ' · clicks ' + grp(Math.min(m.inp.cl0, m.inp.cl1)) + '/' + GATE_CL + ' · LPV ' + grp(Math.min(m.inp.lpv0, m.inp.lpv1)) + '/' + GATE_LPV + ' · purchases ' + grp(Math.min(m.inp.ord0, m.inp.ord1)) + '/' + GATE_ORD);
+    L.push('');
+    L.push('**Fix #1 — ' + (m.fix ? m.fix.title : '') + '**');
+    if (m.fix) L.push(m.fix.text.replace(/<[^>]+>/g, ''));
+    (m.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (m.fix ? m.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Meta Ads CPA Spike & Funnel Diagnoser — https://hmadae.github.io/tools/cpa-spike-diagnoser.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else { fallbackCopy(t, okMsg); }
+  }
+
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) btns[i].className = (name && btns[i].getAttribute('data-preset') === name) ? 'preset is-on' : 'preset';
+  }
+
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ if (c[id] != null) $(id).value = c[id]; });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var m = compute(inp);
+    m.gate = gateOf(m);
+    classify(m);
+    m.fix = fixFor(m);
+    m.checklist = buildChecklist(m);
+    var v = m.verdict, gate = m.gate, b = m.b, c = m.c;
+    LAST = m;
+
+    // stats
+    $('st-cpa').textContent = usd(c.cpa, 2);
+    $('st-cpa-s').textContent = 'was ' + usd(b.cpa, 2) + ' · ' + sgnUsd(m.delta, 2) + ' (' + sgnPct(m.cpaChgPct, 1) + ')';
+    $('stat-cpa').className = 'stat' + (m.cpaChgPct > 1.5 ? ' is-neg' : (m.cpaChgPct < -1.5 ? ' is-pos' : ''));
+
+    $('st-roas').textContent = xm(c.roas, 2);
+    $('st-roas-s').textContent = 'was ' + xm(b.roas, 2) + ' · ' + sgnPct(m.roasChgPct, 1);
+    $('stat-roas').className = 'stat' + (m.roasChgPct < -1.5 ? ' is-neg' : (m.roasChgPct > 1.5 ? ' is-pos' : ''));
+
+    $('st-orders').textContent = grp(c.ord);
+    $('st-orders-s').textContent = 'was ' + grp(b.ord) + ' · ' + sgnPct(m.ordChgPct, 1);
+    $('stat-orders').className = 'stat' + (m.ordChgPct < -1.5 ? ' is-neg' : (m.ordChgPct > 1.5 ? ' is-pos' : ''));
+
+    $('st-cpachg').textContent = sgnPct(m.cpaChgPct, 1);
+    var dsum = 'CPM ' + sgnUsd(m.drivers.cpm.contrib, 2) + ' · CTR ' + sgnUsd(m.drivers.ctr.contrib, 2) + ' · LPV ' + sgnUsd(m.drivers.lpv.contrib, 2) + ' · CVR ' + sgnUsd(m.drivers.cvr.contrib, 2);
+    $('st-cpachg-s').textContent = m.ok ? dsum : 'fill in both periods';
+    $('stat-cpachg').className = 'stat' + (m.cpaChgPct > 1.5 ? ' is-neg' : (m.cpaChgPct < -1.5 ? ' is-pos' : ''));
+
+    function setDriverStat(key, statId, vId, sId){
+      var d = driverByKey(key), o = m.drivers[key];
+      $(vId).textContent = fmtDrv(d, o.v1);
+      $(sId).textContent = 'was ' + fmtDrv(d, o.v0) + ' · ' + sgnPct(o.chg, 1);
+      $(statId).className = 'stat' + (o.status === 'warn' ? ' is-neg' : (o.status === 'help' ? ' is-pos' : ''));
+    }
+    setDriverStat('cpm', 'stat-cpm', 'st-cpm', 'st-cpm-s');
+    setDriverStat('ctr', 'stat-ctr', 'st-ctr', 'st-ctr-s');
+    setDriverStat('lpv', 'stat-lpv', 'st-lpv', 'st-lpv-s');
+    setDriverStat('cvr', 'stat-cvr', 'st-cvr', 'st-cvr-s');
+
+    $('st-aov').textContent = usd(c.aov, 2);
+    $('st-aov-s').textContent = 'was ' + usd(b.aov, 2) + ' · ' + sgnPct(m.aovChgPct, 1);
+    $('stat-aov').className = 'stat' + (m.aovChgPct < -1.5 ? ' is-neg' : (m.aovChgPct > 1.5 ? ' is-pos' : ''));
+
+    $('st-spend').textContent = usd(c.sp, 0);
+    $('st-spend-s').textContent = 'was ' + usd(b.sp, 0) + ' · ' + sgnPct(m.spChgPct, 1);
+    $('stat-spend').className = 'stat';
+
+    // verdict
+    $('verdict-pill').textContent = v.pill;
+    $('verdict-pill').className = 'pill ' + v.cls;
+    $('verdict-text').innerHTML = verdictHtml(m);
+
+    // gauges
+    $('gauge-rows').innerHTML = gaugeRows(m);
+    $('gauge-note').textContent = gaugeNote(m);
+
+    // gate
+    $('gate-pill').textContent = 'SAMPLE GATE · ' + gate.status;
+    $('gate-pill').className = 'pill ' + gate.cls;
+    $('gate-rows').innerHTML = gateRows(m, gate);
+    $('gate-text').innerHTML = gateText(m, gate);
+
+    // charts
+    var host = $('cpa-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var cpaHtml = bridgeSvg(cpaSteps(m), {compact: compact, kind: 'cpa', threshold: inp.thr});
+    var roasHtml = bridgeSvg(roasSteps(m), {compact: compact, kind: 'roas', threshold: 0});
+    $('cpa-chart').innerHTML = cpaHtml;
+    $('roas-chart').innerHTML = roasHtml;
+    $('cpa-note').textContent = cpaNote(m);
+    $('roas-note').textContent = roasNote(m);
+
+    // ledger + recovery
+    $('ledger-body').innerHTML = ledgerRows(m);
+    $('ledger-note').textContent = ledgerNote(m);
+    $('recover-body').innerHTML = recoverRows(m);
+    $('recover-note').textContent = recoverNote(m);
+
+    // fix card
+    $('fix-pill').textContent = m.fix.tag;
+    $('fix-pill').className = 'pill ' + m.fix.pillCls;
+    $('fix-title').textContent = m.fix.title;
+    $('fix-text').innerHTML = m.fix.text;
+    $('checklist').innerHTML = checklistHtml(m);
+    $('fix-note').textContent = 'Watch: ' + m.fix.watch + ' · Call it at the end of the next 7-day window, on the same columns.';
+
+    renderPrint(m, cpaHtml, roasHtml);
+  }
+
+  function renderPrint(m, cpaHtml, roasHtml){
+    var i = m.inp, b = m.b, c = m.c;
+    var inRows = [
+      ['Spend', usd(i.sp0, 0) + ' → ' + usd(i.sp1, 0) + '  (' + sgnPct(m.spChgPct, 1) + ')'],
+      ['Impressions', grp(i.imp0) + ' → ' + grp(i.imp1) + '  (' + sgnPct(m.impChgPct, 1) + ')'],
+      ['Link clicks', grp(i.cl0) + ' → ' + grp(i.cl1)],
+      ['Landing page views', grp(i.lpv0) + ' → ' + grp(i.lpv1)],
+      ['Purchases', grp(i.ord0) + ' → ' + grp(i.ord1) + '  (' + sgnPct(m.ordChgPct, 1) + ')'],
+      ['Revenue', usd(i.rev0, 0) + ' → ' + usd(i.rev1, 0)]
+    ];
+    var outRows = [
+      ['CPM', usd(b.cpm, 2) + ' → ' + usd(c.cpm, 2) + '  (' + sgnPct(m.drivers.cpm.chg, 1) + ')'],
+      ['CTR', pct(b.ctr, 2) + ' → ' + pct(c.ctr, 2) + '  (' + sgnPct(m.drivers.ctr.chg, 1) + ')'],
+      ['LPV rate', pct(b.lpvRate, 1) + ' → ' + pct(c.lpvRate, 1) + '  (' + sgnPct(m.drivers.lpv.chg, 1) + ')'],
+      ['CVR', pct(b.cvr, 2) + ' → ' + pct(c.cvr, 2) + '  (' + sgnPct(m.drivers.cvr.chg, 1) + ')'],
+      ['AOV', usd(b.aov, 2) + ' → ' + usd(c.aov, 2) + '  (' + sgnPct(m.aovChgPct, 1) + ')'],
+      ['CPA', usd(b.cpa, 2) + ' → ' + usd(c.cpa, 2) + '  (' + sgnPct(m.cpaChgPct, 1) + ')'],
+      ['ROAS', xm(b.roas, 2) + ' → ' + xm(c.roas, 2) + '  (' + sgnPct(m.roasChgPct, 1) + ')'],
+      ['Target CPA', i.thr > 0 ? usd(i.thr, 2) : '—'],
+      ['Sample gate', (m.gate ? m.gate.status : '—')]
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    $('pr-meta').textContent = 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (m.verdict ? m.verdict.pill : '—') + ' · figures in USD';
+    $('pr-in').innerHTML = tb(inRows);
+    $('pr-out').innerHTML = tb(outRows);
+    $('pr-verdict').innerHTML = '<b>' + esc(m.verdict.pill) + '</b> — ' + verdictHtml(m) + ' ' + gateText(m, m.gate).replace(/<b>/g, '').replace(/<\/b>/g, '');
+    $('pr-cpa').innerHTML = cpaHtml;
+    $('pr-roas').innerHTML = roasHtml;
+    $('pr-fix').innerHTML = '<b>' + esc(m.fix.tag) + ' · ' + esc(m.fix.title) + '</b> — ' + esc(m.fix.text.replace(/<[^>]+>/g, '')) + ' <b>Watch:</b> ' + esc(m.fix.watch);
+    var ph = '';
+    (m.checklist || []).forEach(function(c2, k){ ph += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    $('pr-check').innerHTML = ph;
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'cpm', changed = false, cfg = {}, k;
+    for (k in PRESETS.cpm) cfg[k] = PRESETS.cpm[k];
+    if (params) {
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null) {
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = Math.max(0, val); changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'cpm')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) {
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, drivers, bridge and gate together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client report.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__cpa = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute, period: period,
+    shareUrl: shareUrl, json: jsonExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+</script>
+</body>
+</html>
