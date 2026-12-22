@@ -1,0 +1,1629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta Ads scaling &amp; budget pacing calculator — the 20% rule, learning-phase re-entry and the ceiling at your target CPA</title>
+<meta name="description" content="Free Meta Ads scaling and budget pacing calculator: enter the daily budget, CPA now, AOV, margin and target CPA. See the 20% step ladder (step size, days between edits), the learning-phase re-entry risk of a step above 20%, the daily budget ceiling where CPA hits the target with a CPA drift assumption, the max monthly revenue and contribution at that ceiling, a 30-day step simulation, a step-size policy table, month-to-date pacing and Fix #1. No login, nothing uploaded.">
+<link rel="canonical" href="https://hmadae.github.io/tools/meta-ads-scaling-pacing-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Meta Ads scaling &amp; budget pacing calculator — 20% rule, re-learning risk and the CPA ceiling">
+<meta property="og:description" content="$200/day at a $28 CPA and a $35 target: raise the budget 20% every 3 days and the ceiling is $604.86/day on day 22. See the ladder, the learning-phase re-entry risk, the max monthly revenue at your target CPA and where the month's budget lands — in the browser, nothing uploaded.">
+<meta property="og:url" content="https://hmadae.github.io/tools/meta-ads-scaling-pacing-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-meta-ads-scaling-pacing-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meta Ads scaling &amp; budget pacing calculator — 20% rule, re-learning risk and the CPA ceiling">
+<meta name="twitter:description" content="Free, no login: daily budget, CPA, AOV, margin and target CPA in — the 30-day 20% ladder, the ceiling where CPA hits the target, the max monthly revenue at that ceiling, learning-phase re-entry risk, month pacing and Fix #1 out.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-meta-ads-scaling-pacing-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- Meta Ads scaling & budget pacing calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage--match{background:inherit}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-bar i.is-warnbar{background:#b47a22}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.wrap{white-space:normal;line-height:1.35}
+.table-mini td.lft{text-align:left}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-plan td{background:#fff8f0}
+.table-mini tr.is-plan td:first-child b{color:var(--accent)}
+.prio-sub{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4;white-space:normal}
+.prio-sub b{color:var(--ink-soft)}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:92px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:26px;line-height:1.1;margin:4px 0 6px}
+  #print-summary .pr-k{font-size:9.5px;letter-spacing:.12em;color:#6e6a63;margin:0 0 4px}
+  #print-summary .pr-meta{font-size:11px;color:#6e6a63;margin:0 0 10px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:10.5px;margin:0 0 10px}
+  #print-summary th,#print-summary td{text-align:left;padding:3px 5px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:11px;line-height:1.55;border:1px solid #dcd9d3;padding:8px 10px;margin:0 0 10px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:6px 8px 2px;margin:0 0 10px;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto}
+  #print-summary .pr-fine{font-size:9px;color:#6e6a63;line-height:1.5;margin:8px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Meta Ads Scaling & Budget Pacing Calculator","url":"https://hmadae.github.io/tools/meta-ads-scaling-pacing-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for scaling a Meta Ads ad set without losing the CPA. Enter the current daily budget, CPA, AOV, contribution margin and target CPA, then the step size, days between edits, the CPA rise expected when the budget doubles and the CPA assumption for re-learning days. Get the 20% step ladder over 30 days, the learning-phase re-entry risk of a step above 20%, the daily budget ceiling where CPA reaches the target, the maximum monthly revenue and contribution at that ceiling, a step-size policy table, a month-to-date pacing check, shareable URL parameters, JSON export and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-22","availability":"https://schema.org/InStock"},"featureList":["Inputs for today's ad set: daily budget, CPA, AOV and contribution margin, plus target CPA, CPA rise when the budget doubles, step size, days between edits, horizon days and the CPA assumption during re-learning","The 20% rule check: whether a budget step is above 20%, whether the gap between edits is at least 3 days, whether orders a week clear the 50-event learning gate now and at the ceiling, and how many re-learning resets the plan causes","The CPA ceiling: CPA(b) = CPA0 × (b ÷ b0)^k with k = log2(1 + drift); the daily budget where CPA reaches the target and the 30-day revenue, orders and contribution at that ceiling","A 30-day step simulation: when each edit lands, the budget at every step, days over the target and the month's spend, orders, revenue and contribution against holding flat","An SVG 30-day scaling ladder (daily budget by day, ceiling line, red bars on re-learning days) and an SVG CPA ceiling curve (CPA at each budget, target and break-even lines, the budgets the plan visits)","A step-size policy table: hold flat, +10%, your step and +50% every gap days, with edits, resets, end budget, month revenue and contribution","A month-to-date pacing check: expected spend to date, pace percent, run-rate month-end, the daily budget needed to land on budget and where the 20% ladder lands","Fix #1 and three checks to run this week, share link (all inputs in URL parameters), Copy JSON, Copy Markdown summary and Print summary","Five presets: scaling a winner, near the ceiling, 50% steps and re-learning, learning limited and a target above break-even","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Meta Ads scaling & budget pacing calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the 20% rule for Meta Ads scaling?","acceptedAnswer":{"@type":"Answer","text":"It is a rule of thumb, not a Meta setting: raise an ad set's daily budget by no more than 20% per edit, wait about three days, and read CPA before the next step. Meta itself says significant edits can send an ad set back into the learning phase, and that learning ends at about 50 optimization events a week. This page treats any single budget edit above 20% as a significant edit, restarts a 7-day learning window on it, and adds the re-learning CPA you type (default +15%). On the default preset 20% every 3 days is 7 edits and 0 resets, and the $35 target holds all the way to $604.86/day; 50% every 3 days is 3 edits, 3 resets, 10 days over the target and $1,989 contribution instead of $3,030."}},{"@type":"Question","name":"How is the ceiling at my target CPA calculated?","acceptedAnswer":{"@type":"Answer","text":"The page models CPA as CPA(b) = CPA0 × (b ÷ b0)^k, where k = log2(1 + drift) and drift is the CPA rise you expect when the budget doubles (default 15%). On the default preset k = 0.2016, so $200 a day is $28.00, $400 is $32.20, and solving CPA(b) = $35 gives bMax = b0 × (target ÷ CPA0)^(1 ÷ k) = $200 × (1.25)^4.96 = $604.86 a day — 3.02× today. A full 30 days at that ceiling is 518.5 orders, $35,255 revenue and $3,007 contribution. If drift is 0% there is no ceiling and the page stops at the horizon."}},{"@type":"Question","name":"Where does the 50 orders a week come from?","acceptedAnswer":{"@type":"Answer","text":"Meta's learning-phase documentation: an ad set leaves learning once it gets about 50 optimization events in a week; below that it can be marked learning limited. Orders a week = 7 × daily budget ÷ CPA. On the default preset $200 a day at a $28 CPA is 50.0 a week — right on the gate; at the $604.86 ceiling and a $35 CPA it is 121.0. If the current rate is under 50 (the Home goods preset: $120 at $22 is 38.2), the page says learning limited and gives the budget that reaches 50 ($157.14 a day) before it lets you scale."}},{"@type":"Question","name":"Why does a 50% step give more revenue but less contribution?","acceptedAnswer":{"@type":"Answer","text":"Because every step above 20% restarts learning. On the default preset 50% every 3 days reaches the $604.86 ceiling on day 10 instead of day 22 and spends $15,552 in the month against $13,193 — but 13 of those 30 days run in re-learning at a +15% CPA assumption, 10 days land over the $35 target, and contribution is $1,989 against $3,030 for the 20% ladder. Contribution, not revenue, is what the faster pace spends to get there."}},{"@type":"Question","name":"Why does contribution peak before the ceiling?","acceptedAnswer":{"@type":"Answer","text":"Because each extra order earns less than the last. Break-even CPA = AOV × contribution margin: on the default preset $68.00 × 60% = $40.80, and a $35 target leaves $5.80 per order. With k = 0.20, contribution peaks where CPA = (1 − k) × break-even = $32.57, which is $423.53 a day — about $3,209 a month. Past that budget the 20% ladder still adds revenue, but contribution falls back toward $3,007 at the $604.86 ceiling. If the target sits above break-even (the Electronics preset: $24.00 against $20.00), every extra order loses money and the page says so."}},{"@type":"Question","name":"What does the month pacing check do?","acceptedAnswer":{"@type":"Answer","text":"Enter the month's budget, the day of the month, the days in the month and what you have spent so far. Even pacing expects budget × day ÷ days; the page shows your pace as a percent of that, the month-end you project at today's run rate, the daily budget the rest of the month needs, and where the 20% ladder lands. On the default preset day 15 of 31 expects $5,806; $5,800 spent is 99.9% (on pace); the run rate projects $11,987; and the 20% ladder lands at $10,763 — $1,237 under the $12,000 budget. Landing on budget would need $387.50 a day from tomorrow, under the $604.86 ceiling."}},{"@type":"Question","name":"How do I know whether a step worked?","acceptedAnswer":{"@type":"Answer","text":"Wait the gap you set (default 3 days) so the new budget settles, then re-run the numbers with the ad set's actual CPA. If CPA stays at or under the target and orders a week stay above 50, take the next step. If CPA comes in over the target or CPM has jumped, hold the budget and fix that driver before stepping again — the CPA spike diagnoser next door splits the move. A single edit above 20% is the fastest way to erase the read you were about to take, which is what the 20% rule is really protecting."}},{"@type":"Question","name":"Does the tool connect to my Meta Ads account?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type from Ads Manager, your order dashboard or your P&L — nothing is uploaded, no login, no cookie. It does not model attribution, seasonality, creative fatigue or audience overlap as separate events; the CPA drift and the re-learning CPA are two assumptions you can change, and the page shows what each assumption does. Copy share link keeps every input in the URL, Copy JSON and Copy Markdown hand the result to a sheet or a client note, and Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit OS</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Client Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Meta Ads scaling &amp; budget pacing calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · no login · runs in your browser</p>
+    <h1>The 20% rule, in dollars: how far this ad set scales before the CPA breaks.</h1>
+    <p class="lede">A Meta ad set works at <strong>$200 a day</strong> and a <strong>$28 CPA</strong>, and you want more. Raise the daily budget in steps — <strong>20% every three days</strong> is the rule of thumb — and three things move at once: the budget, the CPA it buys at, and the <strong>learning phase</strong> a too-big edit restarts. This calculator runs the 30-day ladder, finds the <strong>daily budget ceiling</strong> where CPA reaches your target, prices the <strong>max monthly revenue and contribution</strong> at that ceiling, flags every step that would re-enter learning, and checks the month's <strong>pacing</strong> against the budget you have. Two charts, a policy comparison and one Fix #1.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="scale">Skincare · scaling a winner</button>
+      <button class="preset" type="button" data-preset="ceiling">Apparel · near the ceiling</button>
+      <button class="preset" type="button" data-preset="fast">Supplements · 50% steps, re-learning</button>
+      <button class="preset" type="button" data-preset="limited">Home goods · learning limited</button>
+      <button class="preset" type="button" data-preset="margin">Electronics · target above break-even</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>Today's ad set</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="b0">Daily budget <span>USD / day</span></label>
+            <input id="b0" type="number" min="0" max="1000000" step="10" value="200" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="cpa0">CPA now <span>USD / order</span></label>
+            <input id="cpa0" type="number" min="0" max="100000" step="1" value="28" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="aov">Average order value <span>USD</span></label>
+            <input id="aov" type="number" min="0" max="100000" step="1" value="68" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="cmr">Contribution margin <span>% of AOV</span></label>
+            <input id="cmr" type="number" min="1" max="100" step="1" value="60" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The line you scale against</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="target">Target CPA <span>USD · the ceiling</span></label>
+            <input id="target" type="number" min="0" max="100000" step="1" value="35" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="drift">CPA rise at 2× <span>% · 0 = no ceiling</span></label>
+            <input id="drift" type="number" min="0" max="300" step="1" value="15" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The pacing rules</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="step">Step per edit <span>% · 20 = the rule</span></label>
+            <input id="step" type="number" min="1" max="200" step="1" value="20" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="gap">Days between edits <span>days</span></label>
+            <input id="gap" type="number" min="1" max="30" step="1" value="3" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="horizon">Days to simulate <span>days</span></label>
+            <input id="horizon" type="number" min="1" max="120" step="1" value="30" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="pen">Re-learning CPA <span>% worse · 0 = off</span></label>
+            <input id="pen" type="number" min="0" max="200" step="1" value="15" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">Month pacing — optional</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="mb">Monthly budget <span>USD</span></label>
+            <input id="mb" type="number" min="0" max="100000000" step="500" value="12000" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="mtd">Spent so far <span>USD</span></label>
+            <input id="mtd" type="number" min="0" max="100000000" step="100" value="5800" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="dom">Day of month <span>today</span></label>
+            <input id="dom" type="number" min="1" max="31" step="1" value="15" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="dim">Days in month <span>31 in Dec</span></label>
+            <input id="dim" type="number" min="1" max="31" step="1" value="31" inputmode="numeric">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:-4px 0 0">Break-even CPA = AOV × contribution margin. CPA at a budget: CPA(b) = CPA now × (b ÷ daily budget)^k, with k = log2(1 + CPA rise at 2×). Ceiling = the budget where CPA reaches your target. Orders a week = 7 × daily budget ÷ CPA; the learning phase wants 50. An edit above 20% is treated as a significant edit: it restarts a 7-day learning window at the re-learning CPA you enter. A step never jumps past the ceiling.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The scaling plan</h2>
+        <div class="stats">
+          <div class="stat" id="stat-ceil"><div class="k">Ceiling budget</div><div class="v" id="st-ceil">—</div><div class="s" id="st-ceil-s">—</div></div>
+          <div class="stat" id="stat-maxrev"><div class="k">Max month revenue</div><div class="v" id="st-maxrev">—</div><div class="s" id="st-maxrev-s">—</div></div>
+          <div class="stat" id="stat-rev"><div class="k">Month revenue · plan</div><div class="v" id="st-rev">—</div><div class="s" id="st-rev-s">—</div></div>
+          <div class="stat" id="stat-spend"><div class="k">Month spend · plan</div><div class="v" id="st-spend">—</div><div class="s" id="st-spend-s">—</div></div>
+          <div class="stat" id="stat-end"><div class="k">Day-30 budget</div><div class="v" id="st-end">—</div><div class="s" id="st-end-s">—</div></div>
+          <div class="stat" id="stat-dtc"><div class="k">Ceiling reached</div><div class="v" id="st-dtc">—</div><div class="s" id="st-dtc-s">—</div></div>
+          <div class="stat" id="stat-profit"><div class="k">Month contribution</div><div class="v" id="st-profit">—</div><div class="s" id="st-profit-s">—</div></div>
+          <div class="stat" id="stat-opw"><div class="k">Orders / week now</div><div class="v" id="st-opw">—</div><div class="s" id="st-opw-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="rules">
+          <span class="pill pill--warn" id="rule-pill">20% RULE &amp; LEARNING PHASE</span>
+          <div class="gate-rows" id="rule-rows">—</div>
+          <p id="rule-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">30-day scaling ladder — daily budget, step by step</h2>
+        <div class="chart" id="ladder-chart">—</div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">CPA ceiling — the budget where CPA hits your target</h2>
+        <div class="chart" id="ceiling-chart">—</div>
+        <p class="calc-note" id="ceiling-note">—</p>
+
+        <h2 style="margin-top:20px">Step-size policies — what each pace does in 30 days</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="policy-table">
+            <thead><tr><th>Policy</th><th>Edits</th><th>End budget</th><th>Month revenue</th><th>Month contribution</th></tr></thead>
+            <tbody id="policy-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="policy-note">—</p>
+
+        <h2 style="margin-top:20px">Month pacing — are you on pace for the budget?</h2>
+        <div class="stage" id="pacing">
+          <span class="pill pill--neutral" id="pace-pill">PACING</span>
+          <div class="stats" id="pace-stats">
+            <div class="stat"><div class="k">Expected to date</div><div class="v" id="st-pace-exp">—</div><div class="s" id="st-pace-exp-s">—</div></div>
+            <div class="stat"><div class="k">Spent to date</div><div class="v" id="st-pace-mtd">—</div><div class="s" id="st-pace-mtd-s">—</div></div>
+            <div class="stat"><div class="k">Run-rate month-end</div><div class="v" id="st-pace-proj">—</div><div class="s" id="st-pace-proj-s">—</div></div>
+            <div class="stat"><div class="k">Planned month-end</div><div class="v" id="st-pace-plan">—</div><div class="s" id="st-pace-plan-s">—</div></div>
+          </div>
+          <p id="pace-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Fix #1 and this week's three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">This calculator plans one ad set's budget ladder. <b>Ad Profit OS</b> is the weekly version behind it: a 12-tab profit dashboard for Meta, Google Ads and TikTok that turns your six numbers into break-even ROAS and target CPA, judges every campaign and creative from a pasted export as <b>SCALE / KEEP / CUT</b> with the reason written out, tracks a monthly view and emails an <b>8:00 digest</b> before you open Ads Manager. <b>$29 Solo / $49 Agency</b>, instant download.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures in USD and plain arithmetic on the numbers you enter. It does not read an ad account. The CPA drift (the CPA rise when the budget doubles), the re-learning CPA and the 20% / 3-day / 50-event rules are planning assumptions written out in full — your own account's history is the better source for each. Press a preset to see a worked ladder, then replace every number with your own.</p>
+  </div>
+</section>
+
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">The ad set has worked for three weeks at $200 a day and a $28 CPA. The obvious next move is to raise the budget. The less obvious question is how fast: raise it too slowly and the month's revenue stays flat; raise it too fast and the CPA climbs, the learning phase restarts, or both. The 20% rule is the industry's answer — raise the daily budget by no more than 20% per edit, wait about three days, read the CPA, then take the next step. This page turns that rule into dollars: the ladder, the ceiling it runs into, and the month it lands.</p>
+
+    <h2>Scaling is a pacing problem, because CPA rises with budget</h2>
+    <p>At a fixed CPA, budget and orders are the same number: orders a day = daily budget ÷ CPA. Raise the budget and the auction pushes back — the next slice of impressions is more expensive than the last, because it comes from people who were harder to reach, from more saturated frequency, or from a hotter auction. That is why scaling shows up in the CPA column before it shows up anywhere else.</p>
+    <p>This calculator writes that push as a single elasticity you can set:</p>
+    <p style="font-family:var(--serif);font-size:21px;line-height:1.4;text-align:center;margin:18px 0">CPA(b) = CPA now × (b ÷ daily budget)<sup>k</sup> &nbsp;&nbsp;·&nbsp;&nbsp; k = log<sub>2</sub>(1 + CPA rise at 2×)</p>
+    <p>“CPA rise at 2×” is the one number you have to bring yourself: if the budget doubles from $200 to $400 and the CPA goes from $28 to $32.20, that is +15%, so k = log<sub>2</sub>(1.15) = 0.2016. The line is honest about being an assumption — plug in the last time you doubled a budget and look at what the CPA did. Set the rise to 0% and the calculator stops modelling a ceiling (it says so).</p>
+    <p>Set the target CPA and the ceiling falls out of the same equation. Solve CPA(b) = target for b:</p>
+    <p style="font-family:var(--serif);font-size:21px;line-height:1.4;text-align:center;margin:18px 0">ceiling = daily budget × (target CPA ÷ CPA now)<sup>1 ÷ k</sup></p>
+    <p>With the default inputs — $200 a day, $28 CPA, a $35 target and a 15% rise at 2× — that is $200 × (35 ÷ 28)<sup>4.96</sup> = <b>$604.86 a day</b>, 3.02× today's budget. Beyond that budget the same ad set is buying orders above your target. A full 30 days at the ceiling is 518.5 orders, <b>$35,255 revenue and $3,007 contribution</b> (at a 60% contribution margin) — that is the “max monthly revenue at target CPA” figure in the stats above.</p>
+
+    <h2>What the 20% rule actually is — and what Meta actually says</h2>
+    <p>The 20% rule is not a Meta setting. Nobody at Meta publishes it. It is a practitioner heuristic built on three things Meta <em>does</em> document about the learning phase:</p>
+    <ul>
+      <li><b>The learning phase ends after about 50 optimization events in a week per ad set.</b> Below that, an ad set can be marked <em>learning limited</em> and delivery is less stable.</li>
+      <li><b>Significant edits restart learning.</b> Change the budget, the bid, the audience or the creative enough and the ad set goes back into learning, where cost per result is less stable.</li>
+      <li><b>Learning is a time window as well as an event count.</b> Meta describes it as lasting up to a week until the ad set has enough events.</li>
+    </ul>
+    <p>What is a “significant” edit is not a published number. Many practitioners use 20% (some 30%): an edit above it restarts learning, an edit at or under it usually does not. This calculator takes the same stance, explicitly: a single step <b>above 20%</b> is treated as a significant edit that restarts a <b>7-day</b> learning window, and the CPA you type as “CPA on re-learning days” (default +15%) applies on those days. A step of 20% or less is treated as smooth. Change the step to 50% and watch the policy table: the budget gets to the ceiling sooner, the month spends more, and contribution falls.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Rule</th><th>Default</th><th>What it does in the model</th></tr></thead>
+        <tbody>
+          <tr><td><b>Step size</b></td><td>20% or less per edit</td><td>Above 20% is a significant edit: a 7-day learning window restarts and CPA takes the re-learning penalty on those days.</td></tr>
+          <tr><td><b>Days between edits</b></td><td>3 days</td><td>Fewer than 3 days does not give the new budget time to settle — the page calls it too fast.</td></tr>
+          <tr><td><b>Orders a week</b></td><td>50 or more</td><td>Meta's learning threshold: 7 × daily budget ÷ CPA. Under 50 the page says learning limited and gives the budget that reaches 50.</td></tr>
+          <tr><td><b>CPA rise at 2×</b></td><td>+15%</td><td>Sets k and the ceiling. Your own double-the-budget week is the better value.</td></tr>
+          <tr><td><b>CPA on re-learning days</b></td><td>+15%</td><td>The cost of a reset in the simulation. Set 0% to see the plan without any reset penalty.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Worked example: the default preset, step by step</h2>
+    <p>A skincare brand: <b>$200 a day at a $28 CPA</b>, AOV $68, contribution margin 60% → break-even CPA $40.80. Target <b>$35.00</b>. CPA rise at 2× budget 15% → k = 0.2016 → ceiling <b>$604.86 a day</b>. Step <b>20% every 3 days</b> for 30 days.</p>
+    <ul>
+      <li><b>Ladder:</b> day 1 $200.00 → day 4 $240.00 → day 7 $288.00 → day 10 $345.60 → day 13 $414.72 → day 16 $497.66 → day 19 $597.20 → day 22 the next 20% would be $716.64, past the ceiling, so the plan stops at <b>$604.86</b> and holds it for the remaining 9 days. <b>7 edits, 0 re-learning resets.</b></li>
+      <li><b>The month:</b> spend <b>$13,193</b> · 397.6 orders · revenue <b>$27,039</b> · contribution <b>$3,030</b>. Holding flat at $200: $6,000 spend · 214.3 orders · $14,571 revenue · $2,743 contribution. The 20% ladder adds 86% revenue and 10% contribution in the first month, and leaves you at the ceiling for month two (30 days at the ceiling: 518.5 orders · $35,255 · $3,007).</li>
+      <li><b>The gate:</b> 7 × $200 ÷ $28 = 50.0 orders a week — right on the 50-event learning line. At the ceiling and a $35 CPA it is 121.0 a week. Break-even is $40.80, so the $35 target still leaves $5.80 per order.</li>
+      <li><b>Pacing:</b> day 15 of 31, $5,800 spent against $12,000 budget → even pace expects $5,806 (99.9%, on pace); the first 15 days' run rate projects $11,987. The 20% ladder lands the month at <b>$10,763</b> — $1,237 under budget. Landing exactly on $12,000 would take $387.50 a day from tomorrow, under the $604.86 ceiling.</li>
+      <li><b>Where the margin goes:</b> contribution peaks near $423.53 a day, where CPA reaches $32.57 = (1 − k) × break-even. Past that point every extra dollar of spend buys orders at a thinner margin. That is why the +10% ladder ends the month $304 ahead of the 20% ladder in contribution even though it ends at $471.59 a day and 309.0 orders — the ceiling is where the <em>target</em> stops, not where profit peaks.</li>
+    </ul>
+    <p>The other four presets show one failure each. <b>Apparel · near the ceiling:</b> $600 a day at $31, target $32 with a 25% rise at 2× gives a ceiling of $662.19 — the first 20% step already hits it on day 4, and the month is overspending at 112.5% of pace. <b>Supplements · 50% steps:</b> $250 a day at $24 with a $30 target and a $978.74 ceiling — 4 edits in 10 days, 4 resets, 16 learning days, 13 days over the target, contribution −$137 for the month against $2,374 on a +10% ladder. <b>Home goods · learning limited:</b> $120 a day at $22 is 38.2 orders a week — under 50; the budget that reaches 50 is $157.14 a day, and the month is at 78.5% of pace. <b>Electronics · target above break-even:</b> AOV $50 at 40% margin is a $20.00 break-even CPA, and the $24.00 target is above it — every order at target loses $4.00, and the 30-day plan is −$1,128 contribution.</p>
+
+    <h2>How the two charts read</h2>
+    <p>The <b>30-day scaling ladder</b> draws the daily budget for each day of the horizon. Each step is a flat block of days between edits; the dashed line is the ceiling at your target CPA. Bars are green on days the modelled CPA is at or under target and red when a re-learning penalty pushes it over. On the default preset: $200 for days 1–3, then a block each three days at 20% higher until the block that would pass $604.86 is trimmed to the ceiling on day 22, then nine days flat at $604.86.</p>
+    <p>The <b>CPA ceiling curve</b> draws CPA at each daily budget from today's budget to 1.45× the ceiling. With the default inputs: $28.00 at $200, $32.20 at $400 (the +15% at 2× you entered), $35.00 at $604.86 — the ceiling — and $37.72 at $877. The dots are the budgets the 20% ladder actually visits. The red dashed line is your break-even CPA ($40.80): where it crosses the curve is the budget at which an order stops earning anything. The pale red zone above the target line is the part of the curve where CPA is over your target.</p>
+
+    <h2>The four step policies, side by side</h2>
+    <p>The policy table runs the same simulation at four step sizes: hold flat, +10%, your step (20% on the default) and +50% every gap days. On the default preset:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Policy</th><th>Edits · resets</th><th>End budget</th><th>Month spend</th><th>Revenue</th><th>Contribution</th></tr></thead>
+        <tbody>
+          <tr><td><b>Hold flat</b></td><td>0 · 0</td><td>$200.00</td><td>$6,000</td><td>$14,571</td><td>$2,743</td></tr>
+          <tr><td><b>+10% every 3 days</b></td><td>9 · 0</td><td>$471.59</td><td>$9,562</td><td>$21,015</td><td>$3,047</td></tr>
+          <tr><td><b>+20% every 3 days (the plan)</b></td><td>7 · 0</td><td>$604.86</td><td>$13,193</td><td>$27,039</td><td>$3,030</td></tr>
+          <tr><td><b>+50% every 3 days</b></td><td>3 · 3</td><td>$604.86</td><td>$15,552</td><td>$29,235</td><td>$1,989</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read the +50% row carefully: it does reach the ceiling — on day 10 instead of day 22 — and it does spend the most ($15,552) and book the most revenue ($29,235). But every one of its three edits is a reset, 13 of the 30 days run in re-learning at +15% CPA, 10 days land over the $35 target, and contribution falls to $1,989 — $1,041 below the 20% ladder. That is the whole argument for pacing: the faster ladder is not bought with the budget alone, it is bought with the CPA.</p>
+
+    <h2>Three checks before you raise the budget</h2>
+    <ol>
+      <li><b>Is the ad set even allowed to scale?</b> Orders a week = 7 × daily budget ÷ CPA. Under 50, Meta's learning phase is already flagged learning limited and a higher budget will not fix it — consolidate ad sets or get to the budget that reaches 50 first. In this model the budget that hits 50 is 50 × CPA ÷ 7: $200 a day at a $28 CPA.</li>
+      <li><b>Is the target under break-even — and far enough under?</b> Break-even CPA = AOV × contribution margin. A target above it is a plan to lose money faster. A target just under it (the default: $35.00 against $40.80) grows revenue fast and contribution slowly; the profit-peak budget is even lower than the ceiling.</li>
+      <li><b>What did the last double actually cost?</b> Plug your own last budget doubling into “CPA rise at 2×”. If a doubling took CPA from $28 to $36 (about +29%), the ceiling for a $35 target is only $370 a day, not $605. The assumption is the calculator's; the data is yours.</li>
+    </ol>
+
+    <h2>What this calculator will not do</h2>
+    <ul>
+      <li>It does not read a Meta Ads account. Every number is one you type from Ads Manager or your P&amp;L.</li>
+      <li>It does not model attribution, seasonality, creative fatigue, audience overlap or day-of-week swings. The CPA drift and the re-learning penalty are two assumptions, not a forecast.</li>
+      <li>The 20% significant-edit line, the 3-day settle gap and the 50-event learning gate are planning heuristics drawn from Meta's learning-phase documentation and common practice — Meta does not publish a 20% threshold. The page states every one of them so you can argue with it.</li>
+      <li>It treats one ad set. Opening a second ad set, duplicating a winner or adding a new audience is a different move and is outside the arithmetic.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    <div class="next-strip">
+      <a href="./"><span>All tools</span>Every tool on one page — fourteen free calculators, builders and checkers plus five Apify actors</a>
+      <a href="cpa-spike-diagnoser.html"><span>Free tool</span>Meta Ads CPA spike &amp; funnel diagnoser — when the CPA has already moved: split it across CPM, CTR, LPV rate and CVR in dollars</a>
+      <a href="creative-fatigue-calculator.html"><span>Free calculator</span>Creative fatigue &amp; frequency calculator — the day the creative that carries the budget is due for rotation</a>
+      <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — the break-even and target CPA behind your ceiling</a>
+      <a href="ad-test-budget-calculator.html"><span>Free calculator</span>Ad test budget calculator — what a creative test costs at your budget and the smallest lift it can read</a>
+      <a href="ad-account-audit.html"><span>Free calculator</span>Ad account audit — paste an Ads Manager export and get cut / keep / scale per ad against your own break-even</a>
+    </div>
+
+    <div class="cta-box cta-box--offer">
+      <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Excel + Google Sheets + Apps Script</p>
+      <h2>Plan the ladder here. Run the whole account there.</h2>
+      <p>This calculator plans one ad set's budget ladder. <strong>Ad Profit OS</strong> is the working version: a 12-tab profit dashboard for Meta, Google Ads and TikTok. Type six numbers and it sets your break-even ROAS, contribution per order and target CPA; paste your own export and every campaign and creative is judged <strong>SCALE / KEEP / CUT</strong> with the reason written out. It adds a fatigue swap date, a test planner, a monthly view and a Monday 8:00 digest email — so the next step is decided from the numbers before the budget meeting. Nothing logs in to Meta: you paste your own CSV export.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+      </div>
+      <p class="cta-fine">One-time purchase on Gumroad: $29 Solo / $49 Agency, instant download, 30-day refund. The checkout always shows the current price.</p>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>What is the 20% rule for Meta Ads scaling?</summary><div class="a"><p>It is a rule of thumb, not a Meta setting: raise an ad set's daily budget by no more than 20% per edit, wait about three days, and read CPA before the next step. Meta itself says significant edits can send an ad set back into the learning phase, and that learning ends at about 50 optimization events a week. This page treats any single budget edit above 20% as a significant edit, restarts a 7-day learning window on it, and adds the re-learning CPA you type (default +15%). On the default preset 20% every 3 days is 7 edits and 0 resets, and the $35 target holds all the way to $604.86/day; 50% every 3 days is 3 edits, 3 resets, 10 days over the target and $1,989 contribution instead of $3,030.</p></div></details>
+      <details><summary>How is the ceiling at my target CPA calculated?</summary><div class="a"><p>The page models CPA as CPA(b) = CPA0 × (b ÷ b0)^k, where k = log2(1 + drift) and drift is the CPA rise you expect when the budget doubles (default 15%). On the default preset k = 0.2016, so $200 a day is $28.00, $400 is $32.20, and solving CPA(b) = $35 gives bMax = b0 × (target ÷ CPA0)^(1 ÷ k) = $200 × (1.25)^4.96 = $604.86 a day — 3.02× today. A full 30 days at that ceiling is 518.5 orders, $35,255 revenue and $3,007 contribution. If drift is 0% there is no ceiling and the page stops at the horizon.</p></div></details>
+      <details><summary>Where does the 50 orders a week come from?</summary><div class="a"><p>Meta's learning-phase documentation: an ad set leaves learning once it gets about 50 optimization events in a week; below that it can be marked learning limited. Orders a week = 7 × daily budget ÷ CPA. On the default preset $200 a day at a $28 CPA is 50.0 a week — right on the gate; at the $604.86 ceiling and a $35 CPA it is 121.0. If the current rate is under 50 (the Home goods preset: $120 at $22 is 38.2), the page says learning limited and gives the budget that reaches 50 ($157.14 a day) before it lets you scale.</p></div></details>
+      <details><summary>Why does a 50% step give more revenue but less contribution?</summary><div class="a"><p>Because every step above 20% restarts learning. On the default preset 50% every 3 days reaches the $604.86 ceiling on day 10 instead of day 22 and spends $15,552 in the month against $13,193 — but 13 of those 30 days run in re-learning at a +15% CPA assumption, 10 days land over the $35 target, and contribution is $1,989 against $3,030 for the 20% ladder. Contribution, not revenue, is what the faster pace spends to get there.</p></div></details>
+      <details><summary>Why does contribution peak before the ceiling?</summary><div class="a"><p>Because each extra order earns less than the last. Break-even CPA = AOV × contribution margin: on the default preset $68.00 × 60% = $40.80, and a $35 target leaves $5.80 per order. With k = 0.20, contribution peaks where CPA = (1 − k) × break-even = $32.57, which is $423.53 a day — about $3,209 a month. Past that budget the 20% ladder still adds revenue, but contribution falls back toward $3,007 at the $604.86 ceiling. If the target sits above break-even (the Electronics preset: $24.00 against $20.00), every extra order loses money and the page says so.</p></div></details>
+      <details><summary>What does the month pacing check do?</summary><div class="a"><p>Enter the month's budget, the day of the month, the days in the month and what you have spent so far. Even pacing expects budget × day ÷ days; the page shows your pace as a percent of that, the month-end you project at today's run rate, the daily budget the rest of the month needs, and where the 20% ladder lands. On the default preset day 15 of 31 expects $5,806; $5,800 spent is 99.9% (on pace); the run rate projects $11,987; and the 20% ladder lands at $10,763 — $1,237 under the $12,000 budget. Landing on budget would need $387.50 a day from tomorrow, under the $604.86 ceiling.</p></div></details>
+      <details><summary>How do I know whether a step worked?</summary><div class="a"><p>Wait the gap you set (default 3 days) so the new budget settles, then re-run the numbers with the ad set's actual CPA. If CPA stays at or under the target and orders a week stay above 50, take the next step. If CPA comes in over the target or CPM has jumped, hold the budget and fix that driver before stepping again — the CPA spike diagnoser next door splits the move. A single edit above 20% is the fastest way to erase the read you were about to take, which is what the 20% rule is really protecting.</p></div></details>
+      <details><summary>Does the tool connect to my Meta Ads account?</summary><div class="a"><p>No. Every number is one you type from Ads Manager, your order dashboard or your P&amp;L — nothing is uploaded, no login, no cookie. It does not model attribution, seasonality, creative fatigue or audience overlap as separate events; the CPA drift and the re-learning CPA are two assumptions you can change, and the page shows what each assumption does. Copy share link keeps every input in the URL, Copy JSON and Copy Markdown hand the result to a sheet or a client note, and Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the numbers are only as good as the ones you type. The 20% step line, the 3-day gap, the 50-event learning gate and the re-learning CPA are judgement calls written out in full, and the page stays editable so you can argue with them.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="./#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 14 free tools + 5 actors</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · META ADS SCALING &amp; BUDGET PACING CALCULATOR</p>
+  <p class="pr-title">The 20% ladder, the ceiling and the month</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">Today's ad set</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The plan</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="chart" id="pr-ladder"></div>
+  <div class="chart" id="pr-ceiling"></div>
+  <table><thead><tr><th>Policy</th><th>Edits · resets</th><th>End</th><th>Revenue</th><th>Contribution</th></tr></thead><tbody id="pr-policy"></tbody></table>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This week's three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. The 20% significant-edit line, the 3-day settle gap, the 50-event learning gate and the re-learning CPA (default +15%) are planning assumptions. hmadae.github.io/tools/meta-ads-scaling-pacing-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){ return String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function absUsd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var a = Math.abs(x).toFixed(d).split('.');
+    a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return '$' + a.join('.');
+  }
+  function usd(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 0; return (x < 0 ? '−' : '') + absUsd(x, d); }
+  function sgnUsd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 2;
+    if (Math.abs(x) < Math.pow(10, -d) / 2) return absUsd(0, d);
+    return (x < 0 ? '−' : '+') + absUsd(x, d);
+  }
+  function pct(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 2; return x.toFixed(d).replace('-', '−') + '%'; }
+  function sgnPct(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    if (Math.abs(x) < Math.pow(10, -d) / 2) return Math.abs(x).toFixed(d) + '%';
+    return (x < 0 ? '−' : '+') + Math.abs(x).toFixed(d) + '%';
+  }
+  function xm(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 2; return x.toFixed(d).replace('-', '−') + '×'; }
+  function ord1(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(1); }
+  function fmtStep(s){ return (Math.abs(s - Math.round(s)) < 1e-9) ? String(Math.round(s)) : s.toFixed(1); }
+  function plu(n, w){ return n + ' ' + w + (Math.abs(n - 1) < 1e-9 ? '' : 's'); }
+
+  var LEARN_EVENTS = 50;   // Meta learning-phase threshold: ~50 optimization events per ad set per week
+  var SIG_STEP = 20;       // planning heuristic: a single budget edit above 20% is a significant edit
+  var SETTLE_DAYS = 3;     // planning heuristic: minimum days between edits to read the step
+  var LEARN_DAYS = 7;      // learning window after a significant edit
+
+  var FIELD_IDS = ['b0', 'cpa0', 'aov', 'cmr', 'target', 'drift', 'step', 'gap', 'horizon', 'pen', 'mb', 'mtd', 'dom', 'dim'];
+
+  var PRESETS = {
+    scale:   {b0: 200, cpa0: 28, aov: 68, cmr: 60, target: 35, drift: 15, step: 20, gap: 3, horizon: 30, pen: 15, mb: 12000, mtd: 5800, dom: 15, dim: 31},
+    ceiling: {b0: 600, cpa0: 31, aov: 74, cmr: 52, target: 32, drift: 25, step: 20, gap: 3, horizon: 30, pen: 15, mb: 18000, mtd: 9800, dom: 15, dim: 31},
+    fast:    {b0: 250, cpa0: 24, aov: 60, cmr: 52, target: 30, drift: 12, step: 50, gap: 3, horizon: 30, pen: 15, mb: 12000, mtd: 5800, dom: 15, dim: 31},
+    limited: {b0: 120, cpa0: 22, aov: 55, cmr: 52, target: 27, drift: 20, step: 20, gap: 3, horizon: 30, pen: 15, mb: 5000, mtd: 1900, dom: 15, dim: 31},
+    margin:  {b0: 300, cpa0: 18, aov: 50, cmr: 40, target: 24, drift: 18, step: 20, gap: 4, horizon: 30, pen: 15, mb: 9000, mtd: 4300, dom: 15, dim: 31}
+  };
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? Math.max(0, v) : 0;
+    });
+    return o;
+  }
+
+  function simulate(inp, m, stepv, gapv, penv){
+    var b = m.b0, days = [], resets = 0, learnUntil = 0, edits = 0;
+    for (var d = 1; d <= m.H; d++) {
+      if (stepv > 0 && d > 1 && (d - 1) % gapv === 0 && (m.bMax == null || b < m.bMax - 1e-9)) {
+        var nb = b * (1 + stepv / 100);
+        if (m.bMax != null && nb > m.bMax) nb = m.bMax;
+        if (nb > b + 1e-9) {
+          b = nb;
+          edits++;
+          if (stepv > SIG_STEP + 1e-9) {
+            resets++;
+            learnUntil = Math.max(learnUntil, d + LEARN_DAYS - 1);
+          }
+        }
+      }
+      var inLearn = d <= learnUntil;
+      var base = m.cpaAt(b);
+      var eff = base * (1 + (inLearn ? penv / 100 : 0));
+      var orders = b / eff;
+      var rev = orders * m.aov;
+      var profit = rev * m.cmr / 100 - b;
+      days.push({d: d, b: b, base: base, eff: eff, inLearn: inLearn, orders: orders, rev: rev, profit: profit, over: eff > m.target + 1e-9});
+    }
+    var spend = 0, ordersT = 0, revT = 0, profitT = 0, over = 0, inl = 0;
+    for (var i = 0; i < days.length; i++) {
+      spend += days[i].b; ordersT += days[i].orders; revT += days[i].rev; profitT += days[i].profit;
+      if (days[i].over) over++;
+      if (days[i].inLearn) inl++;
+    }
+    var dtc = null;
+    if (m.bMax != null && m.bMax > m.b0 + 1e-9) {
+      for (var j = 0; j < days.length; j++) {
+        if (days[j].b >= m.bMax - 1e-6) { dtc = days[j].d; break; }
+      }
+    }
+    return {days: days, resets: resets, edits: edits, spend: spend, orders: ordersT, rev: revT, profit: profitT,
+            over: over, inl: inl, end: days[days.length - 1].b, dtc: dtc};
+  }
+
+  function pacingOf(inp, m){
+    var p = {ok: false};
+    if (inp.mb > 0 && inp.dim >= 1 && inp.dom >= 1 && inp.dom <= inp.dim && inp.mtd >= 0) {
+      p.ok = true;
+      p.mb = inp.mb; p.dim = Math.round(inp.dim); p.dom = Math.round(inp.dom); p.mtd = inp.mtd;
+      p.expected = inp.mb * p.dom / p.dim;
+      p.pacePct = p.expected > 0 ? p.mtd / p.expected * 100 : null;
+      p.runRate = p.mtd / p.dom;
+      p.projected = p.runRate * p.dim;
+      p.remaining = p.dim - p.dom;
+      p.neededDaily = p.remaining > 0 ? (inp.mb - p.mtd) / p.remaining : null;
+      var rest = 0, H = m.H, days = m.plan.days;
+      for (var i = 0; i < p.remaining; i++) {
+        rest += (i < H) ? days[i].b : days[H - 1].b;
+      }
+      p.planRest = rest;
+      p.planEnd = inp.mtd + rest;
+      p.flatEnd = inp.mtd + p.remaining * m.b0;
+      p.status = (p.pacePct == null) ? 'na' : (p.pacePct > 105 ? 'over' : (p.pacePct < 95 ? 'under' : 'on'));
+    }
+    return p;
+  }
+
+  function compute(inp){
+    var m = {inp: inp, ok: true, reason: ''};
+    var req = ['b0', 'cpa0', 'aov', 'target', 'step', 'gap', 'horizon'];
+    for (var i = 0; i < req.length; i++) { if (!(inp[req[i]] > 0)) { m.ok = false; m.reason = 'inputs'; } }
+    if (!(inp.cmr > 0 && inp.cmr <= 100)) { m.ok = false; m.reason = 'inputs'; }
+    if (inp.horizon > 120) { m.ok = false; m.reason = 'inputs'; }
+    if (!m.ok) { classify(m); m.fix = fixFor(m); m.checklist = buildChecklist(m); return m; }
+
+    m.b0 = inp.b0; m.cpa0 = inp.cpa0; m.aov = inp.aov; m.cmr = inp.cmr; m.target = inp.target;
+    m.gap = Math.max(1, Math.round(inp.gap));
+    m.H = Math.max(1, Math.min(120, Math.round(inp.horizon)));
+    m.k = inp.drift > 0 ? Math.log(1 + inp.drift / 100) / Math.LN2 : 0;
+    m.be = inp.aov * inp.cmr / 100;
+    m.cpaAt = function(b){ return m.cpa0 * Math.pow(b / m.b0, m.k); };
+
+    if (inp.target <= m.cpa0 + 1e-9) m.bMax = m.b0;
+    else if (inp.drift <= 0) m.bMax = null;
+    else m.bMax = m.b0 * Math.pow(inp.target / m.cpa0, 1 / m.k);
+
+    m.opw0 = 7 * m.b0 / m.cpa0;
+    m.floorB = LEARN_EVENTS * m.cpa0 / 7;
+
+    m.plan = simulate(inp, m, inp.step, m.gap, inp.pen);
+
+    var cands = [0, 10, inp.step, 50, 30, 25, 100];
+    var steps = [];
+    cands.forEach(function(s){
+      if (steps.length < 4 && !steps.some(function(u){ return Math.abs(u - s) < 1e-9; })) steps.push(s);
+    });
+    m.policies = steps.map(function(s){
+      var isPlan = Math.abs(s - inp.step) < 1e-9;
+      var sim = isPlan ? m.plan : simulate(inp, m, s, m.gap, inp.pen);
+      return {step: s, sim: sim, isPlan: isPlan, name: s === 0 ? 'Hold flat' : ('+' + fmtStep(s) + '% every ' + m.gap + ' days')};
+    });
+
+    m.ceilB = (m.bMax != null) ? m.bMax : m.plan.end;
+    m.ceilCpa = m.cpaAt(m.ceilB);
+    m.opwCeil = m.ceilCpa > 0 ? 7 * m.ceilB / m.ceilCpa : null;
+    var co = m.ceilCpa > 0 ? m.ceilB / m.ceilCpa : 0;
+    m.ceil30 = {spend: m.ceilB * 30, orders: co * 30, rev: co * 30 * m.aov, profit: 30 * (co * m.aov * m.cmr / 100 - m.ceilB)};
+
+    m.dtc = m.plan.dtc;
+    m.peakB = null; m.peakCpa = null; m.peakProfit = null;
+    if (m.k > 0 && (1 - m.k) * m.be > m.cpa0 + 1e-9) {
+      m.peakCpa = (1 - m.k) * m.be;
+      m.peakB = m.b0 * Math.pow(m.peakCpa / m.cpa0, 1 / m.k);
+      m.peakProfit = 30 * m.peakB * (m.be / m.peakCpa - 1);
+    }
+
+    m.pace = pacingOf(inp, m);
+    classify(m);
+    m.fix = fixFor(m);
+    m.checklist = buildChecklist(m);
+    return m;
+  }
+
+  function classify(m){
+    var v;
+    if (!m.ok) {
+      v = {pill: 'NOT ENOUGH INPUT — FILL IN THE AD SET', cls: 'pill--warn', key: 'invalid'};
+    } else if (m.cpa0 > m.be + 1e-9) {
+      v = {pill: 'CPA ABOVE BREAK-EVEN — EVERY EXTRA ORDER LOSES MONEY', cls: 'pill--bad', key: 'losing'};
+    } else if (m.target <= m.cpa0 + 1e-9) {
+      v = {pill: 'NO ROOM — YOUR TARGET CPA IS AT OR BELOW TODAY\'S CPA', cls: 'pill--warn', key: 'noRoom'};
+    } else if (m.target > m.be + 1e-9) {
+      v = {pill: 'TARGET ABOVE BREAK-EVEN — SCALING TO ' + usd(m.target, 2) + ' SPENDS AT A LOSS', cls: 'pill--warn', key: 'targetAboveBe'};
+    } else if (m.opw0 < LEARN_EVENTS - 1e-9) {
+      v = {pill: 'LEARNING LIMITED — ' + ord1(m.opw0) + ' ORDERS A WEEK, UNDER 50', cls: 'pill--warn', key: 'limited'};
+    } else if (m.inp.step > SIG_STEP + 1e-9) {
+      v = {pill: 'RE-LEARNING RISK — ' + fmtStep(m.inp.step) + '% STEPS RESET THE LEARNING PHASE', cls: 'pill--bad', key: 'relarn'};
+    } else if (m.gap < SETTLE_DAYS) {
+      v = {pill: 'TOO FAST — ' + m.gap + '-DAY STEPS DON\'T LET THE BUDGET SETTLE', cls: 'pill--warn', key: 'hasty'};
+    } else if (m.bMax == null) {
+      v = {pill: 'NO CEILING MODELED — ' + fmtStep(m.inp.step) + '% EVERY ' + m.gap + ' DAYS REACHES ' + usd(m.plan.end, 2) + '/DAY BY DAY ' + m.H, cls: 'pill--good', key: 'onpace'};
+    } else if (m.dtc != null && m.dtc <= m.H) {
+      v = {pill: 'AT THE CEILING ON DAY ' + m.dtc + ' — ' + usd(m.bMax, 2) + '/DAY IS THE MOST AT A ' + usd(m.target, 2) + ' CPA', cls: 'pill--good', key: 'ceiling'};
+    } else {
+      v = {pill: 'ON PACE — ' + fmtStep(m.inp.step) + '% EVERY ' + m.gap + ' DAYS REACHES ' + usd(m.plan.end, 2) + '/DAY BY DAY ' + m.H + ', ' + pct(m.plan.end / m.bMax * 100, 0) + ' OF THE CEILING', cls: 'pill--good', key: 'onpace'};
+    }
+    m.verdict = v;
+    m.classKey = v.key;
+    return v;
+  }
+
+  function otherIssue(m, primary){
+    if (!m.ok) return null;
+    var order = ['losing', 'targetAboveBe', 'limited', 'relarn', 'hasty'];
+    for (var i = 0; i < order.length; i++) {
+      var k = order[i];
+      if (k === primary) continue;
+      if (k === 'losing' && m.cpa0 > m.be + 1e-9 && primary !== 'noRoom') return k;
+      if (k === 'targetAboveBe' && m.target > m.be + 1e-9 && m.cpa0 <= m.be + 1e-9) return k;
+      if (k === 'limited' && m.opw0 < LEARN_EVENTS - 1e-9) return k;
+      if (k === 'relarn' && m.inp.step > SIG_STEP + 1e-9) return k;
+      if (k === 'hasty' && m.gap < SETTLE_DAYS) return k;
+    }
+    return null;
+  }
+
+  function verdictHtml(m){
+    if (!m.ok) {
+      return 'Enter the daily budget, the CPA now, AOV, contribution margin (1–100%), the target CPA, the step size, the days between edits and a horizon of up to 120 days — every one of them above zero. The month pacing fields are optional.';
+    }
+    var s = '';
+    s += '<b>' + usd(m.b0) + '/day at a ' + usd(m.cpa0, 2) + ' CPA</b> · AOV ' + usd(m.aov, 2) + ' · margin ' + pct(m.cmr, 0) + ' → break-even CPA ' + usd(m.be, 2) + ' · target ' + usd(m.target, 2) + '. ';
+    if (m.bMax == null) {
+      s += 'No ceiling: CPA rise at 2× budget is 0%, so CPA stays at ' + usd(m.cpa0, 2) + ' at any budget. ';
+    } else if (m.bMax <= m.b0 + 1e-9) {
+      s += 'No budget room: today\'s ' + usd(m.cpa0, 2) + ' CPA is already at or above the ' + usd(m.target, 2) + ' target — 30 days at today\'s budget is ' + grp(m.ceil30.orders) + ' orders · ' + usd(m.ceil30.rev) + ' revenue · ' + usd(m.ceil30.profit) + ' contribution. ';
+    } else {
+      s += '<b>Ceiling ' + usd(m.bMax, 2) + '/day</b> (' + xm(m.bMax / m.b0, 2) + ' today) — CPA reaches the ' + usd(m.target, 2) + ' target there. A full 30 days at the ceiling: ' + grp(m.ceil30.orders) + ' orders · ' + usd(m.ceil30.rev) + ' revenue · ' + usd(m.ceil30.profit) + ' contribution. ';
+    }
+    var flat = m.policies[0].sim;
+    s += 'The plan: <b>' + fmtStep(m.inp.step) + '% every ' + m.gap + ' days</b> → ' + plu(m.plan.edits, 'edit') + ', ' + plu(m.plan.resets, 'reset') + (m.dtc != null ? ', the ceiling on day ' + m.dtc : '') + ' · month spend ' + usd(m.plan.spend) + ' · ' + ord1(m.plan.orders) + ' orders · revenue ' + usd(m.plan.rev) + ' · contribution ' + usd(m.plan.profit) + ' (hold flat: ' + usd(flat.spend) + ' spend · ' + usd(flat.rev) + ' revenue · ' + usd(flat.profit) + ' contribution). ';
+
+    var k = m.classKey;
+    if (k === 'noRoom') {
+      s += 'The target ' + usd(m.target, 2) + ' is at or below today\'s CPA of ' + usd(m.cpa0, 2) + ': there is no room to raise the budget before the target breaks. ';
+    } else if (k === 'losing') {
+      s += 'Today\'s CPA of ' + usd(m.cpa0, 2) + ' is above the ' + usd(m.be, 2) + ' break-even — each order already loses ' + usd(m.cpa0 - m.be, 2) + '. ';
+    } else if (k === 'targetAboveBe') {
+      s += 'The ' + usd(m.target, 2) + ' target is above the ' + usd(m.be, 2) + ' break-even: every order bought at target loses ' + usd(m.target - m.be, 2) + ', and scaling to the ceiling would lose ' + usd(30 * (m.ceilB / m.target) * (m.target - m.be), 0) + ' a month. ';
+    } else if (k === 'limited') {
+      s += 'Orders a week are ' + ord1(m.opw0) + ' (7 × ' + usd(m.b0) + ' ÷ ' + usd(m.cpa0, 2) + '), under the 50 the learning phase wants — the budget that reaches 50 is ' + usd(m.floorB, 2) + '/day. ';
+    } else if (k === 'relarn') {
+      s += 'A step above 20% is treated as a significant edit: ' + plu(m.plan.resets, 'reset') + ', ' + plu(m.plan.inl, 'learning day') + ' at +' + fmtStep(m.inp.pen) + '% CPA, ' + m.plan.over + ' days over the ' + usd(m.target, 2) + ' target. ';
+    } else if (k === 'hasty') {
+      s += 'Edits every ' + m.gap + ' day' + (m.gap > 1 ? 's' : '') + ' leave less than 3 days for a new budget to settle — the CPA reading is not about the step you took. ';
+    }
+    var oi = otherIssue(m, k);
+    if (oi && oi !== 'targetAboveBe') {
+      if (oi === 'limited') s += 'Also: only ' + ord1(m.opw0) + ' orders a week — under the 50-event learning gate. ';
+      if (oi === 'relarn') s += 'Also: steps above 20% reset learning (' + plu(m.plan.resets, 'reset') + ' in this plan). ';
+      if (oi === 'hasty') s += 'Also: a ' + m.gap + '-day gap is under the 3-day settle. ';
+      if (oi === 'losing') s += 'Also: CPA is above break-even. ';
+    }
+    if (m.opwCeil != null) s += 'At the ceiling: ' + ord1(m.opwCeil) + ' orders a week. ';
+    return s;
+  }
+
+  function fixFor(m){
+    if (!m.ok) {
+      return {key: 'invalid', tag: 'FIX #1 · INPUTS', pillCls: 'pill--warn',
+        title: 'Fill in the ad set first',
+        text: 'All of the daily budget, CPA now, AOV, contribution margin (1–100%), target CPA, step size, days between edits and horizon have to be positive. The month pacing fields can stay empty.',
+        checks: [
+          {tag: 'Same period', text: 'Take the daily budget and CPA from the same date range — last 14 or last 30 days at a stable budget — not a single good day.'},
+          {tag: 'Your numbers', text: 'AOV and contribution margin come from your own orders: revenue, COGS, payment fees, shipping and returns. Break-even CPA = AOV × margin.'},
+          {tag: 'One assumption', text: 'CPA rise at 2× budget: use the last time you doubled a budget and read the CPA change. Start at 15% if you have no example yet.'}
+        ],
+        watch: 'positive daily budget, CPA, AOV, target and step'};
+    }
+    var k = m.classKey, inp = m.inp;
+    var flat = m.policies[0].sim;
+    if (k === 'noRoom') {
+      return {key: 'noRoom', tag: 'FIX #1 · NO ROOM TO SCALE', pillCls: 'pill--warn',
+        title: 'No room — the target is at or under today\'s CPA',
+        text: 'Your target of ' + usd(m.target, 2) + ' is at or below the current CPA of ' + usd(m.cpa0, 2) + '. Any budget rise lifts CPA in this model, and in an auction usually does — the first step would break the target.',
+        checks: [
+          {tag: 'Fix the CPA first', text: 'Hold the budget and fix the CPA before scaling: the CPA spike diagnoser splits the move across CPM, CTR, LPV rate and CVR; the creative hook analyzer reads the first three seconds.'},
+          {tag: 'Set a ceiling', text: 'A target above today\'s CPA and below break-even (' + usd(m.be, 2) + ') is what scaling is judged against — try ' + usd(Math.max(m.cpa0 * 1.1, m.cpa0 + 0.01), 2) + ' to ' + usd(m.be, 2) + '.'},
+          {tag: 'Re-read in 7 days', text: 'Come back when the CPA has been under ' + usd(m.target, 2) + ' for two weeks — then the slowest 10% or 20% step is your first move.'}
+        ],
+        watch: 'CPA under ' + usd(m.target, 2) + ' for 7 days before any budget edit'};
+    }
+    if (k === 'losing') {
+      return {key: 'losing', tag: 'FIX #1 · ABOVE BREAK-EVEN', pillCls: 'pill--bad',
+        title: 'Stop — the current CPA is above break-even',
+        text: 'CPA is ' + usd(m.cpa0, 2) + ' against break-even of ' + usd(m.be, 2) + ' (AOV ' + usd(m.aov, 2) + ' × ' + pct(m.cmr, 0) + '). Every extra order loses ' + usd(m.cpa0 - m.be, 2) + ', so a higher budget buys a larger loss.',
+        checks: [
+          {tag: 'Re-check break-even', text: 'AOV × contribution margin = ' + usd(m.be, 2) + '. At today\'s ' + usd(m.cpa0, 2) + ' CPA an order loses ' + usd(m.cpa0 - m.be, 2) + ' — before any fixed cost.'},
+          {tag: 'Hold or cut', text: 'Bring the budget back to the level where the CPA was under ' + usd(m.be, 2) + ', or cut the worst ad sets. Do not raise a budget while CPA is above break-even.'},
+          {tag: 'Fix the driver', text: 'Run the CPA spike diagnoser to see whether CPM, CTR, LPV rate or CVR moved, and fix that driver before you scale again.'}
+        ],
+        watch: 'CPA ≤ ' + usd(m.be, 2) + ' (break-even) for 7 days'};
+    }
+    if (k === 'targetAboveBe') {
+      return {key: 'targetAboveBe', tag: 'FIX #1 · TARGET ABOVE BREAK-EVEN', pillCls: 'pill--warn',
+        title: 'Bring the target under break-even before you scale',
+        text: 'Your target CPA of ' + usd(m.target, 2) + ' is above the ' + usd(m.be, 2) + ' break-even (AOV ' + usd(m.aov, 2) + ' × ' + pct(m.cmr, 0) + '). Scaling to a target that loses ' + usd(m.target - m.be, 2) + ' an order just buys a bigger loss.',
+        checks: [
+          {tag: 'Set the ceiling', text: 'Set the target at or below ' + usd(m.be, 2) + ' — then the ceiling is the budget where CPA reaches that line, and every order at the ceiling still earns something.'},
+          {tag: 'Widen the margin', text: 'If the target has to stay at ' + usd(m.target, 2) + ', raise break-even first: a bundle, a free-shipping threshold, a price test or a cheaper shipping rate — each point of margin is ' + usd(m.aov / 100, 2) + ' of CPA.'},
+          {tag: 'Then step', text: 'Once the target is under break-even, come back and run the 20% ladder — the policy table will show contribution instead of a negative number.'}
+        ],
+        watch: 'target CPA ≤ ' + usd(m.be, 2) + ' (break-even) before the next edit'};
+    }
+    if (k === 'limited') {
+      return {key: 'limited', tag: 'FIX #1 · LEARNING LIMITED', pillCls: 'pill--warn',
+        title: 'You are learning limited — get to 50 orders a week before you scale',
+        text: 'At ' + usd(m.b0) + ' a day and a ' + usd(m.cpa0, 2) + ' CPA the ad set buys ' + ord1(m.opw0) + ' orders a week — under the 50 optimization events the learning phase wants. A bigger budget on a learning-limited ad set is usually just more expensive delivery. The budget that reaches 50 is ' + usd(m.floorB, 2) + ' a day (' + LEARN_EVENTS + ' × ' + usd(m.cpa0, 2) + ' ÷ 7).',
+        checks: [
+          {tag: 'Consolidate', text: 'Merge ad sets that share the same audience and budget, and pause the ones with the fewest events — fewer ad sets sharing the same orders is how you get each one above 50 a week.'},
+          {tag: 'Reach the floor', text: 'Getting this ad set to 50 events a week needs at least ' + usd(m.floorB, 2) + ' a day. That is ' + sgnPct((m.floorB / m.b0 - 1) * 100, 1) + ' on ' + usd(m.b0) + ' — above 20%, a significant edit; it is still the right move if the alternative is staying learning limited. Or broaden the audience.'},
+          {tag: 'Then step 20%', text: 'Once orders a week are over 50, scale from there: 20% every 3 days until the ceiling (' + (m.bMax != null ? usd(m.bMax, 2) + ' a day' : 'no ceiling modeled') + ').'}
+        ],
+        watch: 'orders a week ≥ 50 before any budget step'};
+    }
+    if (k === 'relarn') {
+      return {key: 'relarn', tag: 'FIX #1 · RE-LEARNING RISK', pillCls: 'pill--bad',
+        title: 'Step at 20% or less — a ' + fmtStep(inp.step) + '% edit puts the ad set back into learning',
+        text: 'At ' + fmtStep(inp.step) + '% every ' + m.gap + ' days the plan takes the ceiling on day ' + m.dtc + ' — but every edit above 20% is treated as a significant edit: ' + plu(m.plan.resets, 'reset') + ', ' + plu(m.plan.inl, 'learning day') + ' at +' + fmtStep(inp.pen) + '% CPA and ' + m.plan.over + ' days over the ' + usd(m.target, 2) + ' target. Contribution is ' + usd(m.plan.profit) + ' for the month against ' + usd(flat.profit) + ' for holding flat.',
+        checks: [
+          {tag: 'Cut the step', text: 'Set the next edit at 20% — ' + usd(m.b0 * 0.2, 2) + ' on today\'s ' + usd(m.b0) + ' a day, not ' + usd(m.b0 * inp.step / 100, 2) + '. That is a ' + usd(m.b0 * 1.2, 2) + ' daily budget.'},
+          {tag: 'Wait 3 days', text: 'After the edit, leave the ad set alone for at least 3 days and read CPA against ' + usd(m.target, 2) + ' before the next step. An edit mid-learning erases the read.'},
+          {tag: 'If you must go faster', text: 'Do not edit the winner twice in a week. Duplicate the ad set at the higher budget as a separate test, and keep the original at its current budget as the control.'}
+        ],
+        watch: 'step ≤ 20% · ' + usd(m.b0 * 0.2, 2) + ' per edit · gap ≥ 3 days · CPA ≤ ' + usd(m.target, 2)};
+    }
+    if (k === 'hasty') {
+      return {key: 'hasty', tag: 'FIX #1 · TOO FAST', pillCls: 'pill--warn',
+        title: 'Give each step 3 days before the next edit',
+        text: 'You are editing every ' + m.gap + ' day' + (m.gap > 1 ? 's' : '') + '. The new budget needs about 3 days to settle before its CPA is a reading of the step — before that, the number is partly the old budget still learning.',
+        checks: [
+          {tag: 'Space it out', text: 'Set the gap to 3 days (4 if CPA is still settling). ' + m.gap + ' day' + (m.gap > 1 ? 's' : '') + ' on a ' + fmtStep(inp.step) + '% step reaches the ceiling about ' + Math.max(0, Math.round(3 / m.gap - 1)) + '× faster only on paper.'},
+          {tag: 'Read before the next step', text: 'After each edit, compare the ad set\'s CPA with ' + usd(m.target, 2) + ' and orders a week with 50 before you edit again. If either is off, hold.'},
+          {tag: 'One change at a time', text: 'Do not pair a budget edit with a creative or targeting change — you will not know which one moved CPA.'}
+        ],
+        watch: 'gap ≥ 3 days · CPA ≤ ' + usd(m.target, 2) + ' before the next edit'};
+    }
+    if (k === 'ceiling') {
+      return {key: 'ceiling', tag: 'FIX #1 · HOLD THE CEILING', pillCls: 'pill--good',
+        title: 'Take the ladder to ' + usd(m.bMax, 2) + ' a day, then stop at the ceiling',
+        text: 'The plan reaches the ' + usd(m.target, 2) + ' CPA ceiling on day ' + m.dtc + ' at ' + usd(m.bMax, 2) + ' a day and holds it: ' + plu(m.plan.edits, 'edit') + ', ' + plu(m.plan.resets, 'reset') + ', month spend ' + usd(m.plan.spend) + ', revenue ' + usd(m.plan.rev) + ', contribution ' + usd(m.plan.profit) + '. Past the ceiling the same ad set buys orders above your target.',
+        checks: [
+          {tag: 'Next edit', text: 'On day ' + (1 + m.gap) + ' raise the daily budget 20% (or less) to ' + usd(Math.min(m.b0 * 1.2, m.bMax), 2) + ', then leave it ' + m.gap + ' days and read CPA.'},
+          {tag: 'At the ceiling', text: 'At ' + usd(m.bMax, 2) + ' a day, do not raise this ad set further. To grow past it, open a new ad set or a new audience, or raise AOV / margin so the ceiling moves.'},
+          {tag: 'Watch line', text: 'Stop stepping if CPA comes in over ' + usd(m.target, 2) + ' or orders a week drop under 50 (now ' + ord1(m.opw0) + '; at the ceiling ' + ord1(m.opwCeil) + '). Check CPM before you blame the creative.'}
+        ],
+        watch: 'CPA ≤ ' + usd(m.target, 2) + ' · orders/week ≥ 50 · ceiling ' + usd(m.bMax, 2) + '/day'};
+    }
+    // onpace
+    var pctCeil = (m.bMax != null && m.bMax > 0) ? pct(m.plan.end / m.bMax * 100, 0) : '—';
+    return {key: 'onpace', tag: 'FIX #1 · KEEP STEPPING', pillCls: 'pill--good',
+      title: 'Keep the ' + fmtStep(inp.step) + '% ladder — you are ' + pctCeil + ' of the way to the ceiling',
+      text: (m.bMax != null
+        ? 'In ' + m.H + ' days the plan goes from ' + usd(m.b0) + ' to ' + usd(m.plan.end, 2) + ' a day — ' + pctCeil + ' of the ' + usd(m.bMax, 2) + ' ceiling at a ' + usd(m.target, 2) + ' CPA — with ' + plu(m.plan.edits, 'edit') + ' and ' + plu(m.plan.resets, 'reset') + '. Month spend ' + usd(m.plan.spend) + ', revenue ' + usd(m.plan.rev) + ', contribution ' + usd(m.plan.profit) + ' against ' + usd(flat.profit) + ' holding flat.'
+        : 'With no CPA ceiling (drift 0%) the plan goes from ' + usd(m.b0) + ' to ' + usd(m.plan.end, 2) + ' a day in ' + m.H + ' days, with ' + plu(m.plan.edits, 'edit') + ' and ' + plu(m.plan.resets, 'reset') + '. Month spend ' + usd(m.plan.spend) + ', revenue ' + usd(m.plan.rev) + ', contribution ' + usd(m.plan.profit) + ' against ' + usd(flat.profit) + ' holding flat.'),
+      checks: [
+        {tag: 'Next edit', text: 'On day ' + (1 + m.gap) + ' raise the daily budget ' + fmtStep(inp.step) + '% to ' + usd(Math.min(m.b0 * (1 + inp.step / 100), m.bMax != null ? m.bMax : 1e12), 2) + ', then leave it ' + m.gap + ' days and read CPA before the step after.'},
+        {tag: 'Read it', text: 'If CPA stays at or under ' + usd(m.target, 2) + ' and orders a week stay over 50 (now ' + ord1(m.opw0) + '), take the next step. If CPA comes in over target, hold the budget and fix the driver first.'},
+        {tag: 'Know the stop', text: 'The ceiling is ' + (m.bMax != null ? usd(m.bMax, 2) + ' a day (CPA reaches ' + usd(m.target, 2) + '); past it open a new ad set or audience rather than editing this one' : 'not reached in this model (drift 0%) — pick your own hard cap') + '.'}
+      ],
+      watch: 'CPA ≤ ' + usd(m.target, 2) + ' · orders/week ≥ 50' + (m.bMax != null ? ' · ceiling ' + usd(m.bMax, 2) + '/day' : '')};
+  }
+
+  function buildChecklist(m){
+    var f = m.fix;
+    if (!f || !f.checks) return [];
+    var out = [f.checks[0]];
+    var oi = otherIssue(m, m.classKey);
+    if (oi) {
+      var of = fixForOther(oi, m);
+      if (of) out.push(of.checks[0]);
+      if (f.checks.length >= 2) out.push(f.checks[1]);
+      return out.slice(0, 3);
+    }
+    if (f.checks.length >= 2) out.push(f.checks[1]);
+    if (f.checks.length >= 3) out.push(f.checks[2]);
+    return out.slice(0, 3);
+  }
+
+  function fixForOther(key, m){
+    // Reuse fixFor by building a shallow clone with that classKey.
+    var clone = {};
+    for (var p in m) { if (Object.prototype.hasOwnProperty.call(m, p)) clone[p] = m[p]; }
+    clone.classKey = key;
+    return fixFor(clone);
+  }
+
+  function ruleRows(m){
+    if (!m.ok) return '<div class="gate-row"><span class="gate-name">—</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var rows = [];
+    rows.push({name: 'Step size', val: fmtStep(m.inp.step) + '% / 20% line', w: clamp(m.inp.step / 40 * 100, 0, 100), ok: m.inp.step <= SIG_STEP + 1e-9});
+    rows.push({name: 'Days between edits', val: m.gap + ' d / 3 d minimum', w: clamp(m.gap / 6 * 100, 0, 100), ok: m.gap >= SETTLE_DAYS});
+    rows.push({name: 'Orders / week now', val: ord1(m.opw0) + ' / 50', w: clamp(m.opw0 / LEARN_EVENTS * 100, 0, 100), ok: m.opw0 >= LEARN_EVENTS - 1e-9});
+    if (m.opwCeil != null) rows.push({name: 'Orders / week at ceiling', val: ord1(m.opwCeil) + ' / 50', w: clamp(m.opwCeil / LEARN_EVENTS * 100, 0, 100), ok: m.opwCeil >= LEARN_EVENTS - 1e-9});
+    var h = '';
+    rows.forEach(function(r){
+      h += '<div class="gate-row' + (r.ok ? '' : ' is-fail') + '"><span class="gate-name">' + r.name + '</span>'
+        + '<span class="gate-bar"><i style="width:' + r.w.toFixed(1) + '%"></i></span>'
+        + '<span class="gate-val">' + r.val + '</span></div>';
+    });
+    return h;
+  }
+
+  function rulePill(m){
+    if (!m.ok) return {txt: '20% RULE & LEARNING PHASE', cls: 'pill--neutral'};
+    if (m.opw0 < LEARN_EVENTS - 1e-9) return {txt: 'LEARNING LIMITED — ' + ord1(m.opw0) + ' ORDERS A WEEK', cls: 'pill--warn'};
+    if (m.inp.step > SIG_STEP + 1e-9) return {txt: ('RE-LEARNING RISK — ' + fmtStep(m.inp.step) + '% STEP, ' + plu(m.plan.resets, 'reset') + ', ' + plu(m.plan.inl, 'learning day')).toUpperCase(), cls: 'pill--bad'};
+    if (m.gap < SETTLE_DAYS) return {txt: 'TOO FAST — ' + m.gap + '-DAY GAP', cls: 'pill--warn'};
+    return {txt: ('20% RULE OK — ' + plu(m.plan.edits, 'edit') + ', ' + plu(m.plan.resets, 'reset')).toUpperCase(), cls: 'pill--good'};
+  }
+
+  function ruleText(m){
+    if (!m.ok) return 'Fill in the ad set to see the 20% rule and the learning-phase read.';
+    var s = 'A single edit above 20% is treated as a significant edit: it restarts a 7-day learning window and CPA is modelled +' + fmtStep(m.inp.pen) + '% on those days. Over the ' + m.H + '-day plan: <b>' + plu(m.plan.edits, 'edit') + '</b>, <b>' + plu(m.plan.resets, 'reset') + '</b>, ' + plu(m.plan.inl, 'learning day') + ', ' + m.plan.over + ' days over the ' + usd(m.target, 2) + ' target at a +' + fmtStep(m.inp.pen) + '% CPA. ';
+    s += 'Orders a week now: <b>' + ord1(m.opw0) + '</b> (7 × ' + usd(m.b0) + ' ÷ ' + usd(m.cpa0, 2) + ')';
+    if (m.opw0 < LEARN_EVENTS - 1e-9) s += ' — under 50, learning limited; the budget that reaches 50 is ' + usd(m.floorB, 2) + ' a day. ';
+    else s += ' — at or above the 50-event learning gate. ';
+    if (m.opwCeil != null) s += 'At the ceiling: ' + ord1(m.opwCeil) + ' orders a week. ';
+    s += 'Wait at least ' + SETTLE_DAYS + ' days between edits: a new budget needs that long to settle before its CPA is a read on the step.';
+    return s;
+  }
+
+  function ladderSvg(m, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 224 : 256;
+    var padX = compact ? 4 : 8, top = compact ? 40 : 50, bottom = compact ? 168 : 190;
+    if (!m.ok || !m.plan) {
+      return '<svg viewBox="0 0 ' + W + ' ' + (compact ? 90 : 110) + '" role="img" aria-label="Enter the ad set numbers to see the ladder."><text x="8" y="30" font-size="11" fill="#8e8981">Enter the ad set numbers to see the ladder.</text></svg>';
+    }
+    var days = m.plan.days, n = days.length;
+    var bEnd = m.plan.end;
+    var ceilB = (m.bMax != null) ? m.bMax : bEnd;
+    var maxB = Math.max(ceilB, bEnd, m.b0);
+    var yMax = maxB * 1.16;
+    function y(v){ return bottom - clamp(v, 0, yMax) / yMax * (bottom - top); }
+    var colW = (W - padX * 2) / n;
+    var bw = Math.max(1.5, colW - (compact ? 1.5 : 2.5));
+    function cx(d){ return padX + (d - 0.5) * colW; }
+
+    var aria = '30-day scaling ladder: ';
+    var bits = [];
+    for (var i = 0; i < n; i++) {
+      if (i === 0 || Math.abs(days[i].b - days[i - 1].b) > 1e-9) bits.push('day ' + days[i].d + ' $' + days[i].b.toFixed(2));
+    }
+    aria += bits.join(', ') + (m.bMax != null ? '. Ceiling ' + usd(m.bMax, 2) + '.' : '.');
+
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    var title = compact
+      ? ('30-DAY LADDER · BAR = DAILY BUDGET' + (m.bMax != null ? ' · DASHED = CEILING' : ' · NO CEILING'))
+      : (m.H + '-DAY SCALING LADDER · BAR = DAILY BUDGET' + (m.bMax != null ? ' · DASHED = ' + usd(m.bMax, 2) + ' CEILING AT ' + usd(m.target, 2) + ' CPA' : ' · NO CEILING (DRIFT 0%)'));
+    s += '<text x="0" y="' + (compact ? 10 : 14) + '" font-size="' + (compact ? 7.5 : 10) + '" fill="#8e8981" letter-spacing="' + (compact ? '0.7' : '1.2') + '">' + esc(title) + '</text>';
+    s += '<line x1="' + padX + '" y1="' + bottom + '" x2="' + (W - padX) + '" y2="' + bottom + '" stroke="#dcd9d3" stroke-width="1"></line>';
+
+    if (m.bMax != null) {
+      var yc = y(m.bMax);
+      s += '<line x1="' + padX + '" y1="' + yc.toFixed(1) + '" x2="' + (W - padX) + '" y2="' + yc.toFixed(1) + '" stroke="#16161a" stroke-width="1" stroke-dasharray="5 3"></line>';
+      s += '<text x="' + (W - padX) + '" y="' + (yc - (compact ? 4 : 5)).toFixed(1) + '" text-anchor="end" font-size="' + (compact ? 7.4 : 9.4) + '" fill="#16161a">' + esc((compact ? usd(m.bMax, 0) : usd(m.bMax, 2)) + ' CEILING') + '</text>';
+    }
+
+    var yStart = null, yCeil = null, yEnd = null, xCeil = null;
+    for (var d = 0; d < n; d++) {
+      var day = days[d];
+      var yTop = y(day.b), yBot = y(0);
+      var h = Math.max(1, yBot - yTop);
+      var col = day.over ? '#a8432a' : '#204d33';
+      var x = cx(day.d) - bw / 2;
+      s += '<rect x="' + x.toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + col + '" opacity="0.9"></rect>';
+    }
+    // labels: start (above the first bar, anchored start), ceiling day (inside the bar, white), end if no ceiling reached (inside the last bar)
+    var fs = compact ? 8.2 : 10.6;
+    var yTop0 = y(days[0].b);
+    yStart = yTop0 - (compact ? 4 : 5);
+    s += '<text x="' + padX + '" y="' + yStart.toFixed(1) + '" text-anchor="start" font-size="' + fs + '" font-weight="600" fill="#16161a">' + esc(usd(days[0].b, 0)) + '</text>';
+    if (m.bMax != null && m.dtc != null && m.dtc <= n) {
+      xCeil = cx(m.dtc);
+      var yt = y(days[m.dtc - 1].b);
+      s += '<text x="' + xCeil.toFixed(1) + '" y="' + (yt + (compact ? 11 : 13)).toFixed(1) + '" text-anchor="middle" font-size="' + (compact ? 7.6 : 9.8) + '" font-weight="600" fill="#ffffff">' + esc(usd(m.bMax, compact ? 0 : 2)) + '</text>';
+    } else if (m.dtc != null && m.dtc <= n) {
+      // no ceiling modeled but dtc is null anyway
+    } else {
+      // still climbing: label the last bar inside
+      var ytl = y(days[n - 1].b);
+      s += '<text x="' + (W - padX).toFixed(1) + '" y="' + (ytl + (compact ? 11 : 13)).toFixed(1) + '" text-anchor="end" font-size="' + (compact ? 7.6 : 9.8) + '" font-weight="600" fill="#ffffff">' + esc(usd(days[n - 1].b, compact ? 0 : 2)) + '</text>';
+    }
+    // x ticks
+    var mid = Math.max(1, Math.round(n / 2));
+    var yx = bottom + (compact ? 12 : 15);
+    s += '<text x="' + padX + '" y="' + yx + '" text-anchor="start" font-size="' + (compact ? 7.4 : 9.4) + '" fill="#6e6a63">' + (compact ? '1' : 'Day 1') + '</text>';
+    s += '<text x="' + cx(mid).toFixed(1) + '" y="' + yx + '" text-anchor="middle" font-size="' + (compact ? 7.4 : 9.4) + '" fill="#6e6a63">' + (compact ? String(mid) : 'Day ' + mid) + '</text>';
+    s += '<text x="' + (W - padX) + '" y="' + yx + '" text-anchor="end" font-size="' + (compact ? 7.4 : 9.4) + '" fill="#6e6a63">' + (compact ? String(n) : 'Day ' + n) + '</text>';
+    if (m.plan.over > 0) {
+      s += '<text x="' + padX + '" y="' + (bottom + (compact ? 24 : 29)) + '" text-anchor="start" font-size="' + (compact ? 7 : 8.6) + '" fill="#8f3823">' + esc('RED = ' + m.plan.over + ' DAY' + (m.plan.over > 1 ? 'S' : '') + ' OVER THE ' + usd(m.target, 2) + ' TARGET (RE-LEARNING CPA)') + '</text>';
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function ladderNote(m){
+    if (!m.ok || !m.plan) return 'Enter the ad set to see the 30-day ladder.';
+    var days = m.plan.days, n = days.length;
+    var bits = [];
+    for (var i = 0; i < n; i++) {
+      if (i === 0 || Math.abs(days[i].b - days[i - 1].b) > 1e-9) bits.push('day ' + days[i].d + ' ' + usd(days[i].b, 2));
+    }
+    var s = 'Daily budget by day: ' + bits.join(' → ') + '. ';
+    if (m.bMax != null && m.dtc != null && m.dtc <= n) s += 'The step that would pass the ceiling is trimmed to ' + usd(m.bMax, 2) + ' on day ' + m.dtc + ', then held for ' + (n - m.dtc + 1) + ' day' + (n - m.dtc + 1 > 1 ? 's' : '') + '. ';
+    if (m.plan.resets > 0) s += 'Red bars are days the re-learning CPA runs over the ' + usd(m.target, 2) + ' target (' + m.plan.over + ' days, ' + plu(m.plan.resets, 'reset') + '). ';
+    else s += 'No red bars: with a step of ' + fmtStep(m.inp.step) + '% or less there is no re-learning reset and CPA stays at or under the ' + usd(m.target, 2) + ' target. ';
+    s += 'Month: ' + usd(m.plan.spend) + ' spend · ' + ord1(m.plan.orders) + ' orders · ' + usd(m.plan.rev) + ' revenue · ' + usd(m.plan.profit) + ' contribution.';
+    return s;
+  }
+
+  function ceilingSvg(m, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 224 : 256;
+    var padL = compact ? 4 : 8, padR = compact ? 4 : 8, top = compact ? 40 : 50, bottom = compact ? 168 : 190;
+    if (!m.ok) {
+      return '<svg viewBox="0 0 ' + W + ' ' + (compact ? 90 : 110) + '" role="img" aria-label="Enter the ad set numbers to see the CPA ceiling."><text x="8" y="30" font-size="11" fill="#8e8981">Enter the ad set numbers to see the CPA ceiling.</text></svg>';
+    }
+    var x0 = m.b0;
+    var ceilB = (m.bMax != null) ? m.bMax : m.plan.end;
+    var xMax = Math.max(ceilB * 1.45, x0 * 1.35);
+    var cpaMax = m.cpaAt(xMax);
+    var yMax = Math.max(cpaMax, m.target) * 1.12;
+    function xf(b){ return padL + clamp((b - x0) / (xMax - x0), 0, 1) * (W - padL - padR); }
+    function yf(c){ return bottom - clamp(c, 0, yMax) / yMax * (bottom - top); }
+
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc('CPA ceiling curve: at $' + m.b0.toFixed(2) + ' a day CPA is $' + m.cpa0.toFixed(2) + ', target $' + m.target.toFixed(2) + (m.bMax != null ? ', ceiling $' + m.bMax.toFixed(2) + ' a day' : ', no ceiling modeled')) + '">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    var title = compact
+      ? ('CPA CEILING · CURVE = CPA AT EACH BUDGET · DASHED = ' + usd(m.target, 2) + ' TARGET')
+      : ('CPA CEILING · CPA = ' + usd(m.cpa0, 2) + ' × (BUDGET ÷ ' + usd(m.b0, 2) + ')^' + m.k.toFixed(2) + ' · DASHED = YOUR ' + usd(m.target, 2) + ' TARGET');
+    s += '<text x="0" y="' + (compact ? 10 : 14) + '" font-size="' + (compact ? 7.5 : 10) + '" fill="#8e8981" letter-spacing="' + (compact ? '0.7' : '1.2') + '">' + esc(title) + '</text>';
+
+    // zone above target
+    var yt = yf(m.target);
+    if (yt > top + 0.5) {
+      s += '<rect x="' + padL + '" y="' + top + '" width="' + (W - padL - padR) + '" height="' + (yt - top).toFixed(1) + '" fill="#a8432a" opacity="0.06"></rect>';
+    }
+    // baseline
+    s += '<line x1="' + padL + '" y1="' + bottom + '" x2="' + (W - padR) + '" y2="' + bottom + '" stroke="#dcd9d3" stroke-width="1"></line>';
+    // break-even line
+    if (m.be <= yMax) {
+      var yb = yf(m.be);
+      s += '<line x1="' + padL + '" y1="' + yb.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yb.toFixed(1) + '" stroke="#a8432a" stroke-width="1" stroke-dasharray="3 3"></line>';
+      var lblBe = compact ? ('BE ' + usd(m.be, 2)) : ('BREAK-EVEN ' + usd(m.be, 2));
+      var yBeLbl = yb - 3;
+      if (yBeLbl < top + 8) yBeLbl = yb + 10;
+      s += '<text x="' + (padL + 2) + '" y="' + yBeLbl.toFixed(1) + '" text-anchor="start" font-size="' + (compact ? 7.2 : 9) + '" fill="#8f3823">' + esc(lblBe) + '</text>';
+    }
+    // target line
+    s += '<line x1="' + padL + '" y1="' + yt.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yt.toFixed(1) + '" stroke="#16161a" stroke-width="1" stroke-dasharray="5 3"></line>';
+    s += '<text x="' + (W - padR) + '" y="' + (yt - (compact ? 4 : 5)).toFixed(1) + '" text-anchor="end" font-size="' + (compact ? 7.4 : 9.4) + '" fill="#16161a">' + esc(compact ? (usd(m.target, 2) + ' TARGET') : ('TARGET ' + usd(m.target, 2))) + '</text>';
+
+    // curve
+    var pts = [];
+    var N = 56;
+    for (var i = 0; i <= N; i++) {
+      var b = x0 + (xMax - x0) * i / N;
+      pts.push(xf(b).toFixed(1) + ',' + yf(m.cpaAt(b)).toFixed(1));
+    }
+    s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#16161a" stroke-width="1.8" stroke-linejoin="round"></polyline>';
+
+    // ceiling marker (skip it when there is no budget room — the ceiling is today's budget at the left edge)
+    if (m.bMax != null && m.bMax > m.b0 + 1e-9) {
+      var xc = xf(m.bMax);
+      s += '<line x1="' + xc.toFixed(1) + '" y1="' + yt.toFixed(1) + '" x2="' + xc.toFixed(1) + '" y2="' + bottom + '" stroke="#16161a" stroke-width="1" stroke-dasharray="2 3"></line>';
+      s += '<circle cx="' + xc.toFixed(1) + '" cy="' + yt.toFixed(1) + '" r="3.4" fill="#16161a"></circle>';
+      var lblCeil = compact ? ('$' + Math.round(m.bMax)) : (usd(m.bMax, 2) + ' · ' + usd(m.target, 2) + ' CPA');
+      var fracC = (m.bMax - x0) / (xMax - x0);
+      if (fracC < 0.35) {
+        s += '<text x="' + (xc + (compact ? 4 : 5)).toFixed(1) + '" y="' + (yt + (compact ? 10 : 11)).toFixed(1) + '" text-anchor="start" font-size="' + (compact ? 7.8 : 9.8) + '" font-weight="600" fill="#16161a">' + esc(lblCeil) + '</text>';
+      } else {
+        s += '<text x="' + xc.toFixed(1) + '" y="' + (yt - (compact ? 7 : 9)).toFixed(1) + '" text-anchor="middle" font-size="' + (compact ? 7.8 : 9.8) + '" font-weight="600" fill="#16161a">' + esc(lblCeil) + '</text>';
+      }
+    }
+    // group dots (unique budgets the plan visits)
+    var seen = {};
+    for (var j = 0; j < m.plan.days.length; j++) {
+      var bb = m.plan.days[j].b;
+      var keyB = bb.toFixed(3);
+      if (seen[keyB]) continue;
+      seen[keyB] = 1;
+      s += '<circle cx="' + xf(bb).toFixed(1) + '" cy="' + yf(m.cpaAt(bb)).toFixed(1) + '" r="2.3" fill="#a8432a"></circle>';
+    }
+
+    // x labels
+    var yx = bottom + (compact ? 12 : 15);
+    var frac = (m.bMax != null) ? (m.bMax - x0) / (xMax - x0) : 0.69;
+    var lblStart = compact ? ('$' + Math.round(m.b0) + ' now') : (usd(m.b0, 2) + ' today');
+    var lblC = compact ? ('$' + Math.round(m.bMax != null ? m.bMax : m.plan.end) + ' ceiling') : (usd(m.bMax != null ? m.bMax : m.plan.end, 2) + (m.bMax != null ? ' ceiling' : ' day ' + m.H));
+    s += '<text x="' + padL + '" y="' + yx + '" text-anchor="start" font-size="' + (compact ? 7.4 : 9.4) + '" fill="#6e6a63">' + esc(lblStart) + '</text>';
+    if (m.bMax == null) {
+      s += '<text x="' + (W - padR) + '" y="' + yx + '" text-anchor="end" font-size="' + (compact ? 7.4 : 9.4) + '" fill="#6e6a63">' + esc('no ceiling (drift 0%)') + '</text>';
+    } else if (m.bMax <= m.b0 + 1e-9) {
+      // no budget room: today's budget already is the ceiling, the start label says it
+    } else if (frac < 0.28) {
+      s += '<text x="' + xf(m.bMax).toFixed(1) + '" y="' + (yx + (compact ? 11 : 14)) + '" text-anchor="start" font-size="' + (compact ? 7.4 : 9.4) + '" fill="#6e6a63">' + esc(lblC) + '</text>';
+    } else {
+      s += '<text x="' + xf(m.bMax).toFixed(1) + '" y="' + yx + '" text-anchor="middle" font-size="' + (compact ? 7.4 : 9.4) + '" fill="#6e6a63">' + esc(lblC) + '</text>';
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function ceilingNote(m){
+    if (!m.ok) return 'Enter the ad set to see the CPA ceiling.';
+    var s = 'CPA at each daily budget with a ' + fmtStep(m.inp.drift) + '% rise when the budget doubles (k = ' + m.k.toFixed(4) + '): at ' + usd(m.b0, 2) + ' CPA is ' + usd(m.cpa0, 2) + '; at ' + usd(m.b0 * 2, 2) + ' it is ' + usd(m.cpaAt(m.b0 * 2), 2) + '; ';
+    if (m.bMax != null && m.bMax > m.b0 + 1e-9) s += 'at ' + usd(m.bMax, 2) + ' it reaches your ' + usd(m.target, 2) + ' target — the ceiling; ';
+    else if (m.bMax != null) s += 'the target ' + usd(m.target, 2) + ' is at or under today\'s CPA, so the ceiling is today\'s budget; ';
+    var xMax = Math.max(((m.bMax != null) ? m.bMax : m.plan.end) * 1.45, m.b0 * 1.35);
+    s += 'and at ' + usd(xMax, 0) + ' it is ' + usd(m.cpaAt(xMax), 2) + '. Dots are the budgets the ' + fmtStep(m.inp.step) + '% ladder visits. ';
+    s += 'Break-even CPA is ' + usd(m.be, 2) + ' (AOV ' + usd(m.aov, 2) + ' × ' + pct(m.cmr, 0) + ')';
+    if (m.be <= Math.max(m.cpaAt(xMax), m.target) * 1.12) s += ' — where the red dashed line crosses the curve, an order stops earning anything.';
+    else s += ' — above the plotted range, so an order still earns at the top of this curve.';
+    if (m.peakB != null) s += ' Contribution peaks near ' + usd(m.peakB, 2) + ' a day (CPA ' + usd(m.peakCpa, 2) + ' = (1 − k) × break-even): past it, extra revenue comes at a thinner margin.';
+    return s;
+  }
+
+  function policyRows(m){
+    if (!m.ok || !m.policies) return '<tr><td colspan="5">—</td></tr>';
+    var flat = m.policies[0].sim;
+    var h = '';
+    m.policies.forEach(function(p){
+      var s = p.sim;
+      var cls = p.isPlan ? ' is-plan' : '';
+      var overTxt = s.over > 0 ? (s.over + ' over target') : '0 over target';
+      var subEdits = s.edits === 0 ? 'no edits' : (s.resets > 0 ? s.resets + ' reset' + (s.resets > 1 ? 's' : '') + ' · ' + overTxt : overTxt);
+      var diff = s.profit - flat.profit;
+      var diffTxt = p === m.policies[0] ? 'baseline' : ('vs flat ' + sgnUsd(diff, 0));
+      h += '<tr class="' + cls.trim() + '"><td class="wrap"><b>' + esc(p.name) + '</b><span class="prio-sub">' + (p.isPlan ? 'your plan' : (p.step === 0 ? 'no budget edit' : (p.step > SIG_STEP ? 'above 20%: resets learning' : 'within the 20% line'))) + '</span></td>'
+        + '<td class="' + (s.resets > 0 ? 'neg' : '') + '">' + s.edits + '<span class="prio-sub">' + esc(subEdits) + '</span></td>'
+        + '<td>' + usd(s.end, 2) + '</td>'
+        + '<td>' + usd(s.rev, 0) + '<span class="prio-sub">' + ord1(s.orders) + ' orders</span></td>'
+        + '<td class="' + (s.profit < 0 ? 'neg' : 'pos') + '">' + usd(s.profit, 0) + '<span class="prio-sub">' + esc(diffTxt) + '</span></td></tr>';
+    });
+    return h;
+  }
+
+  function policyNote(m){
+    if (!m.ok) return 'The policy table fills in once the ad set is entered.';
+    var flat = m.policies[0].sim, plan = m.plan;
+    var s = 'Contribution = revenue × ' + pct(m.cmr, 0) + ' margin − spend. Your plan (' + fmtStep(m.inp.step) + '% every ' + m.gap + ' days): ' + usd(plan.spend) + ' spend · ' + ord1(plan.orders) + ' orders · ' + usd(plan.rev) + ' revenue · ' + usd(plan.profit) + ' contribution — ' + sgnUsd(plan.profit - flat.profit, 0) + ' against holding flat (' + usd(flat.profit) + '). ';
+    var fast = null;
+    m.policies.forEach(function(p){ if (p.step > SIG_STEP && !p.isPlan && p.step === 50) fast = p; });
+    if (fast && fast.sim.resets > 0) {
+      s += 'The +50% row reaches the ceiling on day ' + (fast.sim.dtc != null ? fast.sim.dtc : '—') + ' with ' + fast.sim.resets + ' resets and ' + fast.sim.over + ' days over target: it spends ' + usd(fast.sim.spend) + ' for ' + usd(fast.sim.rev) + ' revenue and ' + usd(fast.sim.profit) + ' contribution (' + sgnUsd(fast.sim.profit - plan.profit, 0) + ' against your plan). ';
+    }
+    if (m.peakB != null) {
+      s += 'Contribution peaks near ' + usd(m.peakB, 2) + ' a day, where CPA is ' + usd(m.peakCpa, 2) + ' = (1 − k) × break-even: past it, a higher budget buys more revenue at a thinner margin. ';
+    }
+    if (m.bMax != null) s += 'At the ceiling (' + usd(m.bMax, 2) + ' a day), a full 30 days is ' + usd(m.ceil30.spend) + ' spend · ' + ord1(m.ceil30.orders) + ' orders · ' + usd(m.ceil30.rev) + ' revenue · ' + usd(m.ceil30.profit) + ' contribution.';
+    return s;
+  }
+
+  function pacePill(m){
+    var p = m.pace;
+    if (!m.ok || !p || !p.ok) return {txt: 'PACING — ENTER THE MONTH NUMBERS', cls: 'pill--neutral'};
+    if (p.status === 'on') return {txt: 'ON PACE — ' + pct(p.pacePct, 1) + ' OF EVEN PACE', cls: 'pill--good'};
+    if (p.status === 'over') return {txt: 'OVERPACING — ' + pct(p.pacePct, 1) + ' OF EVEN PACE', cls: 'pill--warn'};
+    return {txt: 'UNDERPACING — ' + pct(p.pacePct, 1) + ' OF EVEN PACE', cls: 'pill--warn'};
+  }
+
+  function paceText(m){
+    var p = m.pace;
+    if (!m.ok) return 'Enter the ad set first.';
+    if (!p || !p.ok) return 'Enter the monthly budget, the day of the month, the days in the month and what you have spent so far to check pacing. With no monthly budget set the page skips this block.';
+    var s = 'Day ' + p.dom + ' of ' + p.dim + ' · even pacing expects <b>' + usd(p.expected, 2) + '</b> by now; you have spent <b>' + usd(p.mtd, 2) + '</b> (' + pct(p.pacePct, 1) + ' of pace). ';
+    s += 'At the run rate of the first ' + p.dom + ' day' + (p.dom > 1 ? 's' : '') + ' (' + usd(p.runRate, 2) + ' a day) the month ends at <b>' + usd(p.projected, 2) + '</b> against the ' + usd(p.mb, 2) + ' budget — ' + (p.projected > p.mb ? usd(p.projected - p.mb, 2) + ' over' : usd(p.mb - p.projected, 2) + ' under') + '. ';
+    if (p.remaining > 0) {
+      s += 'The <b>' + fmtStep(m.inp.step) + '% ladder</b> spends ' + usd(p.planRest, 2) + ' over the remaining ' + p.remaining + ' day' + (p.remaining > 1 ? 's' : '') + ' and lands the month at <b>' + usd(p.planEnd, 2) + '</b> — ' + (p.planEnd > p.mb ? usd(p.planEnd - p.mb, 2) + ' over' : usd(p.mb - p.planEnd, 2) + ' under') + ' budget (' + pct(Math.abs(p.planEnd - p.mb) / p.mb * 100, 1) + '). ';
+      s += 'Landing on ' + usd(p.mb, 2) + ' would take <b>' + usd(p.neededDaily, 2) + ' a day</b> from tomorrow';
+      if (p.neededDaily != null && m.ceilB != null && p.neededDaily > m.ceilB + 1e-9) s += ' — above your ' + usd(m.ceilB, 2) + ' ceiling, so the month cannot land on budget without breaking the ' + usd(m.target, 2) + ' target. ';
+      else if (p.neededDaily != null && m.ceilB != null) s += ', under the ' + usd(m.ceilB, 2) + ' ceiling. ';
+      else s += '. ';
+      s += 'Holding flat at ' + usd(m.b0) + ' a day would land at ' + usd(p.flatEnd, 2) + '.';
+    } else {
+      s += 'The month is closing — there are no days left to pace.';
+    }
+    return s;
+  }
+
+  function shareParams(m){
+    var i = m.inp, out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + i[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function jsonObj(m){
+    var o = {
+      tool: 'meta-ads-scaling-pacing-calculator', version: '2026-12-22',
+      generated: (new Date()).toISOString().slice(0, 10),
+      data: {dailyBudgetUsd: m.inp.b0, cpaNowUsd: m.inp.cpa0, aovUsd: m.inp.aov, contributionMarginPct: m.inp.cmr,
+        targetCpaUsd: m.inp.target, cpaRiseAt2xPct: m.inp.drift, stepPct: m.inp.step, gapDays: m.inp.gap,
+        horizonDays: m.inp.horizon, relearningCpaPct: m.inp.pen, monthlyBudgetUsd: m.inp.mb, spentToDateUsd: m.inp.mtd,
+        dayOfMonth: m.inp.dom, daysInMonth: m.inp.dim}
+    };
+    if (!m.ok) { o.error = 'inputs'; return o; }
+    o.assumptions = {significantStepPct: SIG_STEP, settleDays: SETTLE_DAYS, learningDays: LEARN_DAYS, learningEventsPerWeek: LEARN_EVENTS};
+    o.outputs = {
+      breakEvenCpaUsd: r2(m.be), k: r4(m.k), ceilingBudgetUsd: r2(m.bMax), ceilingCpaUsd: r2(m.ceilCpa),
+      ceilingSteady30d: {spendUsd: r2(m.ceil30.spend), orders: r2(m.ceil30.orders), revenueUsd: r2(m.ceil30.rev), contributionUsd: r2(m.ceil30.profit)},
+      plan: {edits: m.plan.edits, resets: m.plan.resets, relearningDays: m.plan.inl, daysOverTarget: m.plan.over, ceilingDay: m.dtc,
+        endBudgetUsd: r2(m.plan.end), monthSpendUsd: r2(m.plan.spend), monthOrders: r2(m.plan.orders), monthRevenueUsd: r2(m.plan.rev), monthContributionUsd: r2(m.plan.profit)},
+      ordersPerWeekNow: r2(m.opw0), ordersPerWeekAtCeiling: r2(m.opwCeil), learningFloorBudgetUsd: r2(m.floorB),
+      profitPeakBudgetUsd: r2(m.peakB), profitPeakCpaUsd: r2(m.peakCpa), profitPeakMonthContributionUsd: r2(m.peakProfit),
+      verdict: m.verdict ? m.verdict.pill : null, primaryIssue: m.classKey
+    };
+    o.policies = m.policies.map(function(p){
+      return {policy: p.name, stepPct: p.step, isPlan: p.isPlan, edits: p.sim.edits, resets: p.sim.resets, daysOverTarget: p.sim.over,
+        relearningDays: p.sim.inl, ceilingDay: p.sim.dtc, endBudgetUsd: r2(p.sim.end), monthSpendUsd: r2(p.sim.spend), monthOrders: r2(p.sim.orders),
+        monthRevenueUsd: r2(p.sim.rev), monthContributionUsd: r2(p.sim.profit)};
+    });
+    o.pacing = (m.pace && m.pace.ok) ? {status: m.pace.status, expectedToDateUsd: r2(m.pace.expected), spentToDateUsd: r2(m.pace.mtd), pacePct: r2(m.pace.pacePct),
+      runRateMonthEndUsd: r2(m.pace.projected), neededDailyUsd: r2(m.pace.neededDaily), plannedMonthEndUsd: r2(m.pace.planEnd), flatMonthEndUsd: r2(m.pace.flatEnd),
+      remainingDays: m.pace.remaining} : null;
+    o.fix1 = m.fix ? {tag: m.fix.tag, title: m.fix.title, text: m.fix.text.replace(/<[^>]+>/g, ''), watch: m.fix.watch} : null;
+    o.checklist = (m.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var m = LAST, L = [];
+    L.push('**Meta Ads scaling & budget pacing — ' + fmtStep(m.inp.step) + '% every ' + m.gap + ' days**');
+    L.push('');
+    if (!m.ok) { L.push('Inputs incomplete.'); return L.join('\n'); }
+    L.push('$' + usd(m.b0) + '/day at a ' + usd(m.cpa0, 2) + ' CPA · AOV ' + usd(m.aov, 2) + ' · margin ' + pct(m.cmr, 0) + ' · break-even CPA ' + usd(m.be, 2) + ' · target ' + usd(m.target, 2));
+    L.push('**Verdict: ' + (m.verdict ? m.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('- Ceiling: ' + (m.bMax != null ? usd(m.bMax, 2) + '/day (' + xm(m.bMax / m.b0, 2) + ' today)' : 'no ceiling modeled (drift 0%)'));
+    L.push('- Ceiling, 30 days: ' + grp(m.ceil30.orders) + ' orders · ' + usd(m.ceil30.rev) + ' revenue · ' + usd(m.ceil30.profit) + ' contribution');
+    L.push('- Plan: ' + m.plan.edits + ' edits · ' + m.plan.resets + ' resets · ' + m.plan.inl + ' learning days · ' + m.plan.over + ' days over target' + (m.dtc != null ? ' · ceiling on day ' + m.dtc : '') + ' · end ' + usd(m.plan.end, 2) + '/day');
+    L.push('- Month: ' + usd(m.plan.spend) + ' spend · ' + ord1(m.plan.orders) + ' orders · ' + usd(m.plan.rev) + ' revenue · ' + usd(m.plan.profit) + ' contribution');
+    L.push('- Orders a week: ' + ord1(m.opw0) + ' now' + (m.opwCeil != null ? ' · ' + ord1(m.opwCeil) + ' at the ceiling' : '') + ' (gate 50)');
+    if (m.peakB != null) L.push('- Contribution peaks near ' + usd(m.peakB, 2) + '/day (CPA ' + usd(m.peakCpa, 2) + ')');
+    L.push('');
+    L.push('**Policies**');
+    m.policies.forEach(function(p){
+      var s = p.sim;
+      L.push('- ' + p.name + (p.isPlan ? ' (plan)' : '') + ': edits ' + s.edits + ' · resets ' + s.resets + ' · end ' + usd(s.end, 2) + ' · revenue ' + usd(s.rev) + ' · contribution ' + usd(s.profit));
+    });
+    if (m.pace && m.pace.ok) {
+      L.push('');
+      L.push('**Month pacing**: day ' + m.pace.dom + ' of ' + m.pace.dim + ' · expected ' + usd(m.pace.expected) + ' · spent ' + usd(m.pace.mtd) + ' (' + pct(m.pace.pacePct, 1) + ') · run-rate month-end ' + usd(m.pace.projected) + ' · planned month-end ' + usd(m.pace.planEnd) + ' · needed daily ' + (m.pace.neededDaily != null ? usd(m.pace.neededDaily, 2) : '—'));
+    }
+    L.push('');
+    L.push('**Fix #1 — ' + (m.fix ? m.fix.title : '') + '**');
+    if (m.fix) L.push(m.fix.text.replace(/<[^>]+>/g, ''));
+    (m.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (m.fix ? m.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Meta Ads Scaling & Budget Pacing Calculator — https://hmadae.github.io/tools/meta-ads-scaling-pacing-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else { fallbackCopy(t, okMsg); }
+  }
+
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) btns[i].className = (name && btns[i].getAttribute('data-preset') === name) ? 'preset is-on' : 'preset';
+  }
+
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ if (c[id] != null) $(id).value = c[id]; });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var m = compute(inp);
+    var v = m.verdict;
+    LAST = m;
+
+    if (!m.ok) {
+      ['st-ceil', 'st-maxrev', 'st-rev', 'st-spend', 'st-end', 'st-dtc', 'st-profit', 'st-opw'].forEach(function(id){ $(id).textContent = '—'; });
+      ['st-ceil-s', 'st-maxrev-s', 'st-rev-s', 'st-spend-s', 'st-end-s', 'st-dtc-s', 'st-profit-s', 'st-opw-s'].forEach(function(id){ $(id).textContent = '—'; });
+      ['stat-ceil', 'stat-maxrev', 'stat-rev', 'stat-spend', 'stat-end', 'stat-dtc', 'stat-profit', 'stat-opw'].forEach(function(id){ $(id).className = 'stat'; });
+      $('verdict-pill').textContent = v.pill;
+      $('verdict-pill').className = 'pill ' + v.cls;
+      $('verdict-text').innerHTML = verdictHtml(m);
+      $('rule-pill').textContent = rulePill(m).txt;
+      $('rule-pill').className = 'pill ' + rulePill(m).cls;
+      $('rule-rows').innerHTML = ruleRows(m);
+      $('rule-text').innerHTML = esc(ruleText(m));
+      $('ladder-chart').innerHTML = ladderSvg(m, {compact: false});
+      $('ladder-note').textContent = ladderNote(m);
+      $('ceiling-chart').innerHTML = ceilingSvg(m, {compact: false});
+      $('ceiling-note').textContent = ceilingNote(m);
+      $('policy-body').innerHTML = policyRows(m);
+      $('policy-note').textContent = policyNote(m);
+      var pp0 = pacePill(m);
+      $('pace-pill').textContent = pp0.txt; $('pace-pill').className = 'pill ' + pp0.cls;
+      $('st-pace-exp').textContent = '—'; $('st-pace-exp-s').textContent = '—';
+      $('st-pace-mtd').textContent = '—'; $('st-pace-mtd-s').textContent = '—';
+      $('st-pace-proj').textContent = '—'; $('st-pace-proj-s').textContent = '—';
+      $('st-pace-plan').textContent = '—'; $('st-pace-plan-s').textContent = '—';
+      $('pace-text').textContent = paceText(m);
+      $('fix-pill').textContent = m.fix.tag; $('fix-pill').className = 'pill ' + m.fix.pillCls;
+      $('fix-title').textContent = m.fix.title;
+      $('fix-text').textContent = m.fix.text;
+      $('checklist').innerHTML = checklistHtml(m);
+      $('fix-note').textContent = 'Watch: ' + m.fix.watch;
+      renderPrint(m, ladderSvg(m, {compact: false}), ceilingSvg(m, {compact: false}));
+      return;
+    }
+
+    var b = m, flat = m.policies[0].sim;
+    // ---- stats ----
+    $('st-ceil').textContent = usd(m.bMax != null ? m.bMax : m.plan.end, 2);
+    $('st-ceil-s').textContent = m.bMax != null
+      ? (m.bMax > m.b0 + 1e-9 ? ('per day · ' + xm(m.bMax / m.b0, 2) + ' today · CPA hits ' + usd(m.target, 2)) : ('no room above ' + usd(m.b0, 2) + ' · target ' + usd(m.target, 2)))
+      : ('no ceiling · drift 0% · day ' + m.H + ' budget');
+    $('stat-ceil').className = 'stat' + (m.bMax == null ? '' : (m.bMax > m.b0 + 1e-9 ? ' is-pos' : ' is-neg'));
+
+    $('st-maxrev').textContent = usd(m.ceil30.rev, 0);
+    $('st-maxrev-s').textContent = (m.bMax == null ? ('30 days at the day-' + m.H + ' budget · ') : (m.bMax <= m.b0 + 1e-9 ? '30 days at today\'s budget · ' : '30 days at the ceiling · ')) + grp(m.ceil30.orders) + ' orders · ' + usd(m.ceil30.profit, 0) + ' contribution';
+    $('stat-maxrev').className = 'stat';
+
+    $('st-rev').textContent = usd(m.plan.rev, 0);
+    $('st-rev-s').textContent = 'flat: ' + usd(flat.rev, 0) + ' · ' + sgnPct((m.plan.rev / flat.rev - 1) * 100, 1) + ' · ' + ord1(m.plan.orders) + ' orders';
+    $('stat-rev').className = 'stat' + (m.plan.rev >= flat.rev ? ' is-pos' : ' is-neg');
+
+    $('st-spend').textContent = usd(m.plan.spend, 0);
+    $('st-spend-s').textContent = 'flat: ' + usd(flat.spend, 0) + ' · ceiling: ' + usd(m.ceil30.spend, 0);
+    $('stat-spend').className = 'stat';
+
+    $('st-end').textContent = usd(m.plan.end, 2);
+    $('st-end-s').textContent = 'from ' + usd(m.b0, 2) + ' · ' + plu(m.plan.edits, 'edit') + ' · ' + plu(m.plan.resets, 'reset');
+    $('stat-end').className = 'stat';
+
+    $('st-dtc').textContent = m.dtc != null ? ('Day ' + m.dtc) : (m.bMax == null ? 'No ceiling' : (m.bMax <= m.b0 + 1e-9 ? 'No room' : 'Not in ' + m.H + 'd'));
+    $('st-dtc-s').textContent = m.dtc != null
+      ? (plu(m.plan.edits, 'edit') + ' · ' + m.gap + ' day' + (m.gap > 1 ? 's' : '') + ' apart · ' + plu(m.H - m.dtc + 1, 'day') + ' at the ceiling')
+      : (m.bMax != null ? (m.bMax <= m.b0 + 1e-9 ? ('today\'s ' + usd(m.cpa0, 2) + ' CPA is at or above the ' + usd(m.target, 2) + ' target') : (pct(m.plan.end / m.bMax * 100, 0) + ' of the ' + usd(m.bMax, 2) + ' ceiling on day ' + m.H)) : 'drift 0% — scale by your own cap');
+    $('stat-dtc').className = 'stat' + (m.dtc != null ? ' is-pos' : '');
+
+    $('st-profit').textContent = usd(m.plan.profit, 0);
+    $('st-profit-s').textContent = 'flat: ' + usd(flat.profit, 0) + ' · ' + (m.bMax == null ? ('at day-' + m.H + ': ' + usd(m.ceil30.profit, 0)) : ('at the ceiling: ' + usd(m.ceil30.profit, 0)));
+    $('stat-profit').className = 'stat' + (m.plan.profit < 0 ? ' is-neg' : (m.plan.profit >= flat.profit ? ' is-pos' : ''));
+
+    $('st-opw').textContent = ord1(m.opw0);
+    $('st-opw-s').textContent = 'gate 50 · at the ceiling ' + (m.opwCeil != null ? ord1(m.opwCeil) : '—');
+    $('stat-opw').className = 'stat' + (m.opw0 < LEARN_EVENTS - 1e-9 ? ' is-neg' : ' is-pos');
+
+    // ---- verdict ----
+    $('verdict-pill').textContent = v.pill;
+    $('verdict-pill').className = 'pill ' + v.cls;
+    $('verdict-text').innerHTML = verdictHtml(m);
+
+    // ---- rules ----
+    var rp = rulePill(m);
+    $('rule-pill').textContent = rp.txt;
+    $('rule-pill').className = 'pill ' + rp.cls;
+    $('rule-rows').innerHTML = ruleRows(m);
+    $('rule-text').innerHTML = ruleText(m);
+
+    // ---- charts ----
+    var host = $('ladder-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var ladderHtml = ladderSvg(m, {compact: compact});
+    var ceilHtml = ceilingSvg(m, {compact: compact});
+    $('ladder-chart').innerHTML = ladderHtml;
+    $('ladder-note').textContent = ladderNote(m);
+    $('ceiling-chart').innerHTML = ceilHtml;
+    $('ceiling-note').textContent = ceilingNote(m);
+
+    // ---- policy table ----
+    $('policy-body').innerHTML = policyRows(m);
+    $('policy-note').textContent = policyNote(m);
+
+    // ---- pacing ----
+    var pp = pacePill(m);
+    $('pace-pill').textContent = pp.txt;
+    $('pace-pill').className = 'pill ' + pp.cls;
+    var p = m.pace;
+    if (p && p.ok) {
+      $('st-pace-exp').textContent = usd(p.expected, 0);
+      $('st-pace-exp-s').textContent = 'day ' + p.dom + ' of ' + p.dim + ' · even pace';
+      $('st-pace-mtd').textContent = usd(p.mtd, 0);
+      $('st-pace-mtd-s').textContent = pct(p.pacePct, 1) + ' of pace';
+      $('st-pace-proj').textContent = usd(p.projected, 0);
+      $('st-pace-proj-s').textContent = 'vs ' + usd(p.mb, 0) + ' budget · ' + (p.projected > p.mb ? '+' : '−') + usd(Math.abs(p.projected - p.mb), 0);
+      $('st-pace-plan').textContent = usd(p.planEnd, 0);
+      $('st-pace-plan-s').textContent = 'on the ' + fmtStep(m.inp.step) + '% ladder · ' + (p.planEnd > p.mb ? '+' : '−') + usd(Math.abs(p.planEnd - p.mb), 0) + ' vs budget';
+    } else {
+      $('st-pace-exp').textContent = '—'; $('st-pace-exp-s').textContent = '—';
+      $('st-pace-mtd').textContent = '—'; $('st-pace-mtd-s').textContent = '—';
+      $('st-pace-proj').textContent = '—'; $('st-pace-proj-s').textContent = '—';
+      $('st-pace-plan').textContent = '—'; $('st-pace-plan-s').textContent = '—';
+    }
+    $('pace-text').innerHTML = paceText(m);
+
+    // ---- fix ----
+    $('fix-pill').textContent = m.fix.tag;
+    $('fix-pill').className = 'pill ' + m.fix.pillCls;
+    $('fix-title').textContent = m.fix.title;
+    $('fix-text').innerHTML = m.fix.text;
+    $('checklist').innerHTML = checklistHtml(m);
+    $('fix-note').textContent = 'Watch: ' + m.fix.watch + ' · Call it at the end of the next 7-day window, on the same columns.';
+
+    renderPrint(m, ladderSvg(m, {compact: false}), ceilingSvg(m, {compact: false}));
+  }
+
+  function checklistHtml(m){
+    var cl = m.checklist || [];
+    var h = '';
+    cl.forEach(function(c){ h += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>'; });
+    return h;
+  }
+
+  function renderPrint(m, ladderHtml, ceilHtml){
+    if (!m.ok) {
+      $('pr-meta').textContent = 'Inputs incomplete';
+      $('pr-in').innerHTML = ''; $('pr-out').innerHTML = '';
+      $('pr-verdict').textContent = '—'; $('pr-ladder').innerHTML = ''; $('pr-ceiling').innerHTML = '';
+      $('pr-policy').innerHTML = ''; $('pr-fix').textContent = '—'; $('pr-check').innerHTML = '';
+      return;
+    }
+    var i = m.inp, flat = m.policies[0].sim;
+    var inRows = [
+      ['Daily budget', usd(i.b0) + ' / day'],
+      ['CPA now', usd(i.cpa0, 2)],
+      ['AOV', usd(i.aov, 2)],
+      ['Contribution margin', pct(i.cmr, 0)],
+      ['Break-even CPA', usd(m.be, 2)],
+      ['Target CPA', usd(i.target, 2)],
+      ['CPA rise at 2× budget', fmtStep(i.drift) + '%  (k ' + m.k.toFixed(4) + ')'],
+      ['Step / gap', fmtStep(i.step) + '% every ' + m.gap + ' days'],
+      ['Horizon / re-learning CPA', m.H + ' days / +' + fmtStep(i.pen) + '%'],
+      ['Month pacing', (m.pace && m.pace.ok) ? ('day ' + m.pace.dom + ' of ' + m.pace.dim + ' · ' + pct(m.pace.pacePct, 1)) : '—']
+    ];
+    var outRows = [
+      ['Ceiling budget', m.bMax != null ? usd(m.bMax, 2) + ' / day' : 'no ceiling (drift 0%)'],
+      ['Ceiling 30 days', grp(m.ceil30.orders) + ' orders · ' + usd(m.ceil30.rev) + ' rev · ' + usd(m.ceil30.profit) + ' contrib'],
+      ['Plan edits / resets', m.plan.edits + ' / ' + m.plan.resets],
+      ['Ceiling reached', m.dtc != null ? ('day ' + m.dtc) : (m.bMax == null ? 'no ceiling' : 'not in ' + m.H + ' days')],
+      ['Day-' + m.H + ' budget', usd(m.plan.end, 2) + ' / day'],
+      ['Month spend', usd(m.plan.spend)],
+      ['Month orders', ord1(m.plan.orders)],
+      ['Month revenue', usd(m.plan.rev)],
+      ['Month contribution', usd(m.plan.profit) + '  (flat ' + usd(flat.profit) + ')'],
+      ['Orders / week', ord1(m.opw0) + ' now' + (m.opwCeil != null ? ' · ' + ord1(m.opwCeil) + ' at ceiling' : '')]
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    $('pr-meta').textContent = 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (m.verdict ? m.verdict.pill : '—') + ' · figures in USD';
+    $('pr-in').innerHTML = tb(inRows);
+    $('pr-out').innerHTML = tb(outRows);
+    $('pr-verdict').innerHTML = '<b>' + esc(m.verdict.pill) + '</b> — ' + verdictHtml(m);
+    $('pr-ladder').innerHTML = ladderHtml;
+    $('pr-ceiling').innerHTML = ceilHtml;
+    var ph = '';
+    m.policies.forEach(function(p){
+      var s = p.sim;
+      ph += '<tr><td>' + esc(p.name + (p.isPlan ? ' (plan)' : '')) + '</td><td>' + s.edits + ' · ' + s.resets + '</td><td>' + esc(usd(s.end, 2)) + '</td><td>' + esc(usd(s.rev)) + '</td><td>' + esc(usd(s.profit)) + '</td></tr>';
+    });
+    $('pr-policy').innerHTML = ph;
+    $('pr-fix').innerHTML = '<b>' + esc(m.fix.tag) + ' · ' + esc(m.fix.title) + '</b> — ' + esc(m.fix.text.replace(/<[^>]+>/g, '')) + ' <b>Watch:</b> ' + esc(m.fix.watch);
+    var h = '';
+    (m.checklist || []).forEach(function(c2, k){ h += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    $('pr-check').innerHTML = h;
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'scale', changed = false, cfg = {}, k;
+    for (k in PRESETS.scale) cfg[k] = PRESETS.scale[k];
+    if (params) {
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null) {
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = Math.max(0, val); changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'scale')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) {
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, ceiling, policies, pacing and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client report.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__scaling = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute, simulate: simulate,
+    shareUrl: shareUrl, json: jsonExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+</script>
+</body>
+</html>
