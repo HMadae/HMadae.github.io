@@ -1,0 +1,1597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incremental lift &amp; holdout test calculator — iROAS, confidence range, MDE and break-even</title>
+<meta name="description" content="Free incremental lift and holdout test calculator: enter the test group and holdout orders and people, spend, AOV and margin to get the relative lift with a 95% confidence range, incremental orders and revenue, iROAS against break-even iROAS, incremental profit, the smallest lift your test can detect and the days it needs.">
+<link rel="canonical" href="https://hmadae.github.io/tools/incremental-lift-holdout-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Incremental lift &amp; holdout test calculator — iROAS, confidence range and MDE">
+<meta property="og:description" content="Test group 6,400 of 200,000 (3.20%) vs holdout 440 of 22,000 (2.00%) → +60.0% lift (95% CI 50.0% to 70.0%), 2,400 incremental orders, $172,800 incremental revenue, iROAS 1.92× against a 1.54× break-even and +$22,320 incremental profit. See the range, the power and the break-even line.">
+<meta property="og:url" content="https://hmadae.github.io/tools/incremental-lift-holdout-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-incremental-lift-holdout-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Incremental lift &amp; holdout test calculator — iROAS, confidence range and MDE">
+<meta name="twitter:description" content="Free, no login: test group vs holdout becomes the relative lift with a 95% confidence range, incremental orders and revenue, iROAS vs break-even iROAS, incremental profit, the detectable lift and the days it needs.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-incremental-lift-holdout-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- Incremental lift & holdout test calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage--match{background:inherit}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-bar i.is-warnbar{background:#b47a22}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.wrap{white-space:normal;line-height:1.35}
+.table-mini td.lft{text-align:left}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-plan td{background:#fff8f0}
+.table-mini tr.is-plan td:first-child b{color:var(--accent)}
+.prio-sub{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4;white-space:normal}
+.prio-sub b{color:var(--ink-soft)}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:92px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:26px;line-height:1.1;margin:4px 0 6px}
+  #print-summary .pr-k{font-size:9.5px;letter-spacing:.12em;color:#6e6a63;margin:0 0 4px}
+  #print-summary .pr-meta{font-size:11px;color:#6e6a63;margin:0 0 10px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:10.5px;margin:0 0 10px}
+  #print-summary th,#print-summary td{text-align:left;padding:3px 5px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:11px;line-height:1.55;border:1px solid #dcd9d3;padding:8px 10px;margin:0 0 10px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:6px 8px 2px;margin:0 0 10px;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto}
+  #print-summary .pr-fine{font-size:9px;color:#6e6a63;line-height:1.5;margin:8px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Incremental Lift & Holdout Test Calculator","url":"https://hmadae.github.io/tools/incremental-lift-holdout-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for a conversion or geo holdout test. Enter the test group and holdout people and orders, the average order value, the test-group media spend, the contribution margin, the platform-claimed orders in the test group, the confidence level, the power, the smallest lift the test should detect and the days it ran. Get the relative lift with a 95% confidence range and z test, incremental orders and revenue, incremental ROAS against the break-even iROAS, cost per incremental order against the reported CPA, incremental profit, the smallest lift the design can detect and the days it needs, holdout-share scenarios, two charts, Fix #1 and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-22","availability":"https://schema.org/InStock"},"featureList":["Inputs: test group and holdout people and orders, average order value, test-group media spend, contribution margin, platform-claimed orders, confidence level, power, smallest lift to detect and test window in days","Relative lift = test conversion rate ÷ holdout conversion rate − 1, with a 95% confidence interval and a two-proportion z test","Incremental orders = lift in percentage points × test group people; incremental revenue = incremental orders × average order value","iROAS = incremental revenue ÷ spend; break-even iROAS = 1 ÷ contribution margin; incremental profit = incremental revenue × margin − spend","Incremental share of platform-claimed orders, reported CPA and reported ROAS against the cost per incremental order and the inflation factor","Minimum detectable effect at the sample sizes and power, the people and days needed to detect the target lift, and a holdout-share design table","An SVG lift chart (observed lift, 95% confidence bar, zero, target and break-even lift) and an SVG incremental ROAS by spend chart (break-even line, today, break-even spend)","Five gates (holdout orders, detectable lift, significance, incremental profit, window length), Fix #1 and three checks","Copy CSV, Copy JSON, Copy Markdown summary, Copy share link (inputs in the URL) and a printable one-page summary","Five presets: a clean holdout, a holdout too small, no lift, a lift that loses money and an underpowered test","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Incremental lift & holdout test calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a holdout test and how does it measure incremental lift?","acceptedAnswer":{"@type":"Answer","text":"A holdout test keeps a slice of the people who would have been eligible for a campaign out of it on purpose — a user-level split or a set of matched geos — and compares them with the people who saw the ads over the same dates. The difference between the two conversion rates is the incremental lift: the orders the ads caused rather than the orders they merely touched. On the default preset, 200,000 test-group people converted at 3.20% (6,400 orders) against 2.00% in the 22,000-person holdout (440 orders) — a lift of 1.20 percentage points, or +60.0%."}},{"@type":"Question","name":"How is incremental lift calculated from a test group and a holdout?","acceptedAnswer":{"@type":"Answer","text":"Relative lift = (test rate − holdout rate) ÷ holdout rate, where each rate is orders ÷ people in that group. Incremental orders = (test rate − holdout rate) × test-group people. On the default: (3.20% − 2.00%) ÷ 2.00% = +60.0%; (3.20% − 2.00%) × 200,000 = 2,400 incremental orders. The 95% confidence interval uses the unpooled standard error √(p₁(1 − p₁) ÷ n₁ + p₂(1 − p₂) ÷ n₂): +60.0% with a range of +50.0% to +70.0%. A two-proportion z test on the pooled rate gives z = 9.78."}},{"@type":"Question","name":"What is incremental ROAS (iROAS) and how does it differ from reported ROAS?","acceptedAnswer":{"@type":"Answer","text":"Reported ROAS is all attributed revenue ÷ spend. iROAS is incremental revenue ÷ spend — the revenue that would not have happened without the ads. On the default, incremental orders × average order value = 2,400 × $72 = $172,800 on $90,000 of spend, an iROAS of 1.92×. Reported revenue is 6,000 claimed orders × $72 = $432,000, a reported ROAS of 4.80×. The gap is the incremental share: 2,400 of the 6,000 claimed orders (40.0%) were incremental, so the reported CPA of $15.00 understates the true cost per incremental order of $37.50 by 2.5×."}},{"@type":"Question","name":"What is the break-even incremental ROAS?","acceptedAnswer":{"@type":"Answer","text":"Break-even iROAS = 1 ÷ contribution margin. At a 65% contribution margin, every $1 of incremental revenue contributes $0.65, so spend breaks even at 1.54×. On the default, iROAS 1.92× clears that line: incremental contribution is $172,800 × 65% = $112,320 against $90,000 of spend, a profit of $22,320 (+24.8%). The same line can be read as a break-even spend ($112,320) or a break-even lift (+48.1% at $90,000 of spend). On the Apparel preset, iROAS is 0.33× against a 1.82× break-even — a reported ROAS of 2.30× that looks fine and is not."}},{"@type":"Question","name":"How large does a holdout need to be?","acceptedAnswer":{"@type":"Answer","text":"Large enough that the holdout’s own conversion count is stable — the page uses a gate of 100 holdout orders — and large enough that the smallest lift you care about is bigger than the range. Holding the audience fixed at 222,000, a 5% holdout gives 222 orders, a detectable lift of 19.1% and a range of ±13.6%; the default 9.9% gives 440 orders, 13.9% and ±10.0%; a 30% holdout gives 1,332 orders, 9.1% and ±6.9%. Every point moved into the holdout buys precision and gives up exposed people, which is why the page shows the whole table."}},{"@type":"Question","name":"What is minimum detectable effect (MDE) and how many days does a holdout need?","acceptedAnswer":{"@type":"Answer","text":"MDE is the smallest relative lift a design finds at your confidence and power: (z<sub>α/2</sub> + z<sub>β</sub>) × √(p<sub>c</sub>(1 − p<sub>c</sub>)(1 ÷ n<sub>t</sub> + 1 ÷ n<sub>c</sub>)) ÷ p<sub>c</sub>. On the default, 200,000 against 22,000 at 95% confidence and 80% power gives 13.9%, under the 15% target. The people a 15% lift needs at that split is 194,238 — 25 days at this audience, inside the 28 run. On the Beauty preset the detectable lift is 26.6% against a 20% target, so it needs 118,404 people, about 51 days."}},{"@type":"Question","name":"How do I know if the lift is statistically significant?","acceptedAnswer":{"@type":"Answer","text":"A two-proportion z test on the pooled rate: z = (p₁ − p₂) ÷ √(p(1 − p)(1 ÷ n₁ + 1 ÷ n₂)), where p is the pooled rate. A 95% result needs |z| ≥ 1.96, which is the same as the confidence interval on the difference excluding zero. On the default z is 9.78 (p < 0.0001); on Apparel z is 2.50 (p = 0.0122) — real, though only just; on Supplements z is 1.20 (p = 0.23), and on Home goods the lift is negative. Significance is not the same as profit: Apparel is significant and loses $79,488."}},{"@type":"Question","name":"Does the calculator connect to my ad account?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type from your own holdout log and P&L — nothing is uploaded, no login, no cookie. Copy share link puts every input in the URL, Copy CSV hands the result and the holdout-share table to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist. It does not model revenue variance, seasonality, contamination between geos, or how the lift decays after the test ends."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit OS</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Client Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Incremental lift &amp; holdout test calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · no login · runs in your browser</p>
+    <h1>How much of the platform’s revenue was actually incremental?</h1>
+    <p class="lede">Last month you spent <strong>$90,000</strong> on Meta and the platform says it returned $450,000. To know what would have happened without the ads, you held out <strong>22,000 people</strong>: they converted at <strong>2.00%</strong> (440 orders), the <strong>200,000 people</strong> who saw the ads at <strong>3.20%</strong> (6,400 orders). That is a <strong>+60.0% lift</strong> (95% range 50.0% to 70.0%) — <strong>2,400 incremental orders</strong>, <strong>$172,800</strong> of incremental revenue, an <strong>iROAS of 1.92×</strong> against a <strong>1.54× break-even</strong> and <strong>+$22,320</strong> of incremental profit. This calculator turns your two groups into that verdict — and tells you whether the test was big enough to believe.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="clean">Skincare · clean holdout</button>
+      <button class="preset" type="button" data-preset="thin">Supplements · holdout too small</button>
+      <button class="preset" type="button" data-preset="flat">Home goods · no lift</button>
+      <button class="preset" type="button" data-preset="loss">Apparel · lift, but a loss</button>
+      <button class="preset" type="button" data-preset="under">Beauty · underpowered</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The two groups — same window, same rules</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="nt">Test group — people <span>saw the ads</span></label>
+            <input id="nt" type="number" min="1" max="50000000" step="1000" value="200000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="nc">Holdout — people <span>held out</span></label>
+            <input id="nc" type="number" min="1" max="50000000" step="1000" value="22000" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="xt">Test group — orders <span>count</span></label>
+            <input id="xt" type="number" min="0" max="50000000" step="10" value="6400" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="xc">Holdout — orders <span>count</span></label>
+            <input id="xc" type="number" min="0" max="50000000" step="10" value="440" inputmode="numeric">
+          </div>
+        </div>
+
+        <h2 class="grp">The money in the test group</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="aov">Average order value <span>USD</span></label>
+            <input id="aov" type="number" min="0" max="100000" step="1" value="72" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="spend">Test-group spend <span>USD</span></label>
+            <input id="spend" type="number" min="0" max="100000000" step="1000" value="90000" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="margin">Contribution margin <span>%</span></label>
+            <input id="margin" type="number" min="1" max="100" step="1" value="65" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="attr">Platform-claimed orders <span>count</span></label>
+            <input id="attr" type="number" min="1" max="50000000" step="100" value="6000" inputmode="numeric">
+          </div>
+        </div>
+
+        <h2 class="grp">The design you ran</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="conf">Confidence level <span>% · two-sided</span></label>
+            <input id="conf" type="number" min="80" max="99" step="1" value="95" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="power">Power <span>% · for the target lift</span></label>
+            <input id="power" type="number" min="50" max="95" step="5" value="80" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="mde">Lift to detect <span>% · relative</span></label>
+            <input id="mde" type="number" min="1" max="200" step="1" value="15" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="days">Test window <span>days</span></label>
+            <input id="days" type="number" min="1" max="365" step="1" value="28" inputmode="numeric">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:-4px 0 0">Test rate = test orders ÷ test people; holdout rate = holdout orders ÷ holdout people. <b>Lift</b> = test rate − holdout rate, shown in percentage points and as a relative % of the holdout rate. <b>Incremental orders</b> = lift × test-group people. <b>iROAS</b> = incremental revenue ÷ spend; <b>break-even iROAS</b> = 1 ÷ contribution margin. <b>Incremental share</b> = incremental orders ÷ platform-claimed orders. <b>Detectable lift</b> = the smallest relative lift this sample size finds at your confidence and power.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-lift"><div class="k">Relative lift</div><div class="v" id="st-lift">—</div><div class="s" id="st-lift-s">—</div></div>
+          <div class="stat" id="stat-rates"><div class="k">Test vs holdout CVR</div><div class="v" id="st-rates">—</div><div class="s" id="st-rates-s">—</div></div>
+          <div class="stat" id="stat-inc"><div class="k">Incremental orders</div><div class="v" id="st-inc">—</div><div class="s" id="st-inc-s">—</div></div>
+          <div class="stat" id="stat-irev"><div class="k">Incremental revenue</div><div class="v" id="st-irev">—</div><div class="s" id="st-irev-s">—</div></div>
+          <div class="stat" id="stat-iroas"><div class="k">iROAS</div><div class="v" id="st-iroas">—</div><div class="s" id="st-iroas-s">—</div></div>
+          <div class="stat" id="stat-icpa"><div class="k">Cost per incremental order</div><div class="v" id="st-icpa">—</div><div class="s" id="st-icpa-s">—</div></div>
+          <div class="stat" id="stat-profit"><div class="k">Incremental profit</div><div class="v" id="st-profit">—</div><div class="s" id="st-profit-s">—</div></div>
+          <div class="stat" id="stat-mde"><div class="k">Detectable lift</div><div class="v" id="st-mde">—</div><div class="s" id="st-mde-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">The lift and its 95% range</h2>
+        <div class="chart" id="lift-chart">—</div>
+        <p class="calc-note" id="lift-note">—</p>
+
+        <h2 style="margin-top:20px">Incremental ROAS by spend — where break-even sits</h2>
+        <div class="chart" id="iroas-chart">—</div>
+        <p class="calc-note" id="iroas-note">—</p>
+
+        <h2 style="margin-top:20px">What each holdout share would tell you</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="rows-table">
+            <thead><tr><th>Holdout share</th><th>Holdout orders</th><th>MDE · 80% power</th><th>Days to target</th><th>95% CI ±</th></tr></thead>
+            <tbody id="rows-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="rows-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this test’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">A holdout tells you what share of the platform’s number was real. <b>Ad Profit OS</b> is the 12-tab workbook that puts that line in your daily routine: type six numbers and it sets your break-even and target ROAS, paste a Meta, Google Ads or TikTok export and every campaign and creative is judged <b>SCALE / KEEP / CUT</b> against them, with a Fatigue tab, a Test Planner, 4 native charts and an Apps Script that emails an 8:00 digest. <b>$29 Solo / $49 Agency</b>, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 Solo →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures in USD and plain arithmetic on the numbers you enter. It does not read an ad account. The two groups, the average order value, the spend, the margin and the design settings are your own assumptions written out in full — press a preset to see a worked holdout, then replace every number with your own.</p>
+  </div>
+</section>
+
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">Every ad platform reports the revenue it touched. Almost none of them can tell you the revenue it caused. The difference between the two is a holdout: a slice of the audience that was eligible for the campaign and deliberately not shown it. Two conversion rates — one in the test group, one in the holdout — are all a holdout test gives you, and everything else on this page is what those two rates can be made to say.</p>
+
+    <h2>Attributed revenue is not incremental revenue</h2>
+    <p>A platform claims an order when a person saw or clicked an ad within its attribution window. That order counts whether or not the ad changed the person’s mind. A holdout measures the counterfactual directly: what the same kind of people did when the ads were switched off. The arithmetic that follows is short, and the rest of this page is about doing it honestly:</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">lift = (test rate − holdout rate) ÷ holdout rate &nbsp;·&nbsp; incremental orders = (test rate − holdout rate) × test people<br>iROAS = incremental revenue ÷ spend &nbsp;·&nbsp; break-even iROAS = 1 ÷ contribution margin</p>
+    <p>On the default preset the holdout is a real one: 200,000 people in the test group with 6,400 orders (3.20%) against 22,000 people held out with 440 orders (2.00%). That is a lift of 1.20 percentage points, or <b>+60.0%</b> relative to the holdout. The platform claims 6,000 of the test group’s orders; the holdout says <b>2,400</b> of them were incremental — 40.0% of the claimed orders and 37.5% of every order the test group placed.</p>
+
+    <h2>Start with two rates and one difference</h2>
+    <p>The first number the page shows is the relative lift, and the second is the range around it. A rate from a finite sample is an estimate, so the difference between two rates has a standard error: <i>SE = √(p₁(1 − p₁) ÷ n₁ + p₂(1 − p₂) ÷ n₂)</i>, unpooled. The 95% confidence interval is the lift ± 1.96 × SE.</p>
+    <ul>
+      <li><b>Default (Skincare):</b> 3.20% vs 2.00% → +1.20 pp, a <b>+60.0%</b> lift with a 95% range of <b>+50.0% to +70.0%</b>. A two-proportion z test on the pooled rate gives z = 9.78 and p &lt; 0.0001 — the lift is not noise.</li>
+      <li><b>Supplements (holdout too small):</b> 2.20% vs 1.80% → +22.2% on paper, but the range runs from <b>−11.1% to +55.6%</b> (z = 1.20, p = 0.23). With 36 holdout orders the sign of the lift is not even certain.</li>
+      <li><b>Home goods (no lift):</b> 2.45% vs 2.50% → <b>−2.0%</b>, range −18.6% to +14.6%. The holdout converted slightly better than the test group.</li>
+      <li><b>Apparel (lift, but a loss):</b> 2.90% vs 2.50% → +16.0%, range +4.2% to +27.8% (z 2.50, p 0.0122). Real — and still a bad use of the money.</li>
+    </ul>
+    <p>The range, not the point estimate, is the number to carry into a budget meeting: it tells you the best and worst the campaign could plausibly be.</p>
+
+    <h2>From lift to money — incremental orders, iROAS and the break-even line</h2>
+    <p>Multiply the lift in percentage points by the test group’s people and you get the orders the ads caused: 1.20 pp × 200,000 = <b>2,400 orders</b>. At a $72 average order value that is <b>$172,800</b> of incremental revenue on $90,000 of spend — an <b>iROAS of 1.92×</b>. The break-even iROAS follows from the margin: at a 65% contribution margin, every $1 of incremental revenue contributes $0.65, so spend breaks even at 1 ÷ 0.65 = <b>1.54×</b>. 1.92× clears it:</p>
+    <ul>
+      <li><b>Incremental contribution:</b> $172,800 × 65% = $112,320 → minus $90,000 spend = <b>+$22,320</b> of incremental profit (+24.8% on spend). The 95% range on profit is <b>+$3,559 to +$41,081</b>; on iROAS it is 1.60× to 2.24×.</li>
+      <li><b>Break-even spend:</b> incremental contribution is $112,320, so any spend above that loses money. The break-even <i>lift</i> at $90,000 of spend is <b>+48.1%</b> — you measured +60.0%.</li>
+      <li><b>Platform view:</b> 6,000 claimed orders at a $15.00 reported CPA and a 4.80× reported ROAS. The incremental view is a <b>$37.50 cost per incremental order</b> and an iROAS of 1.92× — reported CPA × 2.5, reported ROAS ÷ 2.5. Same result, two denominators: all revenue against incremental revenue.</li>
+    </ul>
+    <p>That gap is the point of running a holdout at all. The platform’s 4.80× is not a lie; it is revenue per dollar. Whether the campaign is worth its budget depends on incremental revenue per dollar, and only the holdout knows that.</p>
+
+    <h2>Was the test big enough? MDE, power and days</h2>
+    <p>A lift you can see is not the same as a lift the test was built to see. The smallest relative lift a design can detect at your confidence and power is its minimum detectable effect: <i>MDE = (z<sub>α/2</sub> + z<sub>β</sub>) × √(p<sub>c</sub>(1 − p<sub>c</sub>)(1 ÷ n<sub>t</sub> + 1 ÷ n<sub>c</sub>)) ÷ p<sub>c</sub></i>. On the default, 200,000 against 22,000 at 95% confidence and 80% power gives <b>13.9%</b> — under the 15% you set out to detect, so the design passes.</p>
+    <p>Turn it around and you get the sample a target needs: for a 15% lift, with the same holdout share, it takes <b>194,238 people</b> in total — 25 days at this audience, and the test ran 28. The Beauty preset shows the other side: a +35.0% lift that is significant (z 3.23) and profitable (iROAS 1.70× vs 1.43× break-even, +$3,348), but the design can only detect a <b>26.6%</b> lift against a 20% target. A true 20% lift would have been a coin-flip to miss. Reaching 20% takes 118,404 people, or about <b>51 days</b>.</p>
+
+    <h2>The holdout share is a trade-off, not a formality</h2>
+    <p>Holdout share sets the width of the range and the smallest lift the test can read. Holding the audience at 222,000 people and moving the share:</p>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Holdout share</th><th>Holdout orders</th><th>MDE · 80% power</th><th>Days to detect 15%</th><th>95% CI ±</th></tr></thead>
+        <tbody>
+          <tr><td><b>5%</b></td><td>222</td><td>19.1%</td><td>46 days</td><td>±13.6%</td></tr>
+          <tr class="is-plan"><td><b>9.9% · yours</b></td><td>440</td><td>13.9%</td><td>25 days</td><td>±10.0%</td></tr>
+          <tr><td><b>20%</b></td><td>888</td><td>10.4%</td><td>14 days</td><td>±7.7%</td></tr>
+          <tr><td><b>30%</b></td><td>1,332</td><td>9.1%</td><td>11 days</td><td>±6.9%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Every point moved into the holdout buys precision and gives up exposed people. A 5% holdout is cheap but blunt: it can only detect a 19% lift and its range is ±13.6%. A 30% holdout can detect a 9% lift in 11 days — but 30% of your audience never sees the ads. The table on the page recomputes all five columns for every share, with your row marked.</p>
+
+    <h2>Worked example — the default preset, line by line</h2>
+    <ul>
+      <li><b>Groups:</b> 200,000 test (6,400 orders, 3.20%) against 22,000 holdout (440 orders, 2.00%); holdout share 9.9%.</li>
+      <li><b>Lift:</b> +1.20 pp = +60.0%; 95% CI +50.0% to +70.0%; z 9.78, p &lt; 0.0001.</li>
+      <li><b>Money:</b> 2,400 incremental orders × $72 = $172,800 incremental revenue (range $143,938 to $201,662); iROAS 1.92× against a 1.54× break-even at 65% margin; +$22,320 profit; iCPA $37.50 vs a $15.00 reported CPA.</li>
+      <li><b>Design:</b> detectable lift 13.9% against a 15% target → 25 days needed, 28 run; five of five gates pass.</li>
+    </ul>
+
+    <h2>Five ways a holdout fails</h2>
+    <ul>
+      <li><b>The holdout is too small (Supplements).</b> 40,000 against 2,000 people, 880 against 36 orders: +22.2% on 36 holdout orders against a 100-order gate. Grow the holdout — a 15% share on the same audience gives 113 orders — or keep running: at this pace 100 orders takes 78 days.</li>
+      <li><b>No lift (Home goods).</b> 60,000 against 6,000 people, 1,470 against 150 orders: −2.0% (range −18.6% to +14.6%). Before calling the campaign useless, check for contamination — brand search, retargeting, email/SMS and organic social reach the holdout too — and check that the split matches the planned share.</li>
+      <li><b>The lift is real and the spend is not covered (Apparel).</b> 120,000 against 12,000 people, 3,480 against 300 orders: +16.0% (range +4.2% to +27.8%), z 2.50, p 0.0122. Reported ROAS 2.30× looks profitable against a 1.82× break-even — but only 14.5% of the 3,300 platform-claimed orders were incremental, so iROAS is 0.33× on $97,440 of spend and profit is <b>−$79,488</b>. The spend that this lift can carry is $17,952; the break-even lift at $97,440 is +86.8%.</li>
+      <li><b>The test is underpowered for the question (Beauty).</b> +35.0% (range +16.1% to +53.9%), iROAS 1.70× vs 1.43× break-even, +$3,348 — but detectable lift is 26.6% against a 20% target: 51 days, not 28.</li>
+      <li><b>It works (Skincare).</b> +60.0% (range +50.0% to +70.0%), iROAS 1.92× vs 1.54× break-even, +$22,320 on $90,000, five of five gates. Keep the holdout of about 10% in place so next quarter can check the line again.</li>
+    </ul>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>The lift and its 95% range</b> plots the observed relative lift as a dot on a bar that runs from the bottom to the top of its confidence interval. The dashed line at 0% is “no lift”; the dotted line is the smallest lift you set out to detect; the solid line is the lift at which spend exactly breaks even. If the bar does not cross the break-even line, the lift you measured may still be paying — and if it crosses 0%, the sign is not established.</li>
+      <li><b>Incremental ROAS by spend</b> plots <i>iROAS = incremental revenue ÷ spend</i> as spend moves, with the break-even line horizontal. The dot is today’s spend; where the curve crosses the dashed line is the spend that breaks even. On the Apparel preset today’s dot sits at 0.33× and the crossing at $17,952 — the cut the Fix names. The line is mechanical, not a forecast: at a different spend the lift itself would move.</li>
+    </ul>
+
+    <h2>What this calculator will not do</h2>
+    <ul>
+      <li>It does not read a Meta, Google or TikTok account. Every number is one you type from your own holdout log and P&amp;L.</li>
+      <li>It assumes the two groups are a fair comparison — same market, same price, same dates, same attribution rule — and that the holdout really was spared. Contamination is the failure mode no calculator can see.</li>
+      <li>It applies one average order value and one margin to every incremental order. If the holdout bought at a different AOV, the incremental revenue is off by that difference.</li>
+      <li>The confidence interval uses the conversion counts: it treats orders as independent binomial draws. Revenue variance, repeat purchases and seasonality are not modelled.</li>
+      <li>The detectable lift is a normal-approximation planning figure at the power and confidence you enter. It tells you what the design can read; it is not a guarantee about any one result.</li>
+      <li>It does not model spillover between geos, cannibalisation of organic demand, or how the lift decays after the test ends.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    <div class="next-strip">
+      <a href="./"><span>All tools</span>Every tool on one page — sixteen free calculators, builders and checkers plus five Apify actors</a>
+      <a href="cpa-spike-diagnoser.html"><span>Free tool</span>Meta Ads CPA spike &amp; funnel diagnoser — split a CPA change across CPM, CTR, LPV rate and CVR in dollars</a>
+      <a href="attribution-discrepancy-checker.html"><span>Free tool</span>Meta vs GA4 attribution discrepancy checker — split the gap between platform, GA4 and backend into four causes</a>
+      <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — contribution margin, break-even ROAS and the profit target behind it</a>
+      <a href="ad-test-budget-calculator.html"><span>Free calculator</span>Ad test budget calculator — what one honest ad test costs and the smallest lift it can read</a>
+      <a href="meta-ads-scaling-pacing-calculator.html"><span>Free tool</span>Meta Ads scaling &amp; budget pacing calculator — the 20% step ladder, the CPA ceiling and the month pacing check</a>
+    </div>
+
+    <div class="cta-box cta-box--offer">
+      <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel + Apps Script</p>
+      <h2>Measure the lift once. Run the account on it every morning.</h2>
+      <p>A holdout tells you what share of the platform’s number was real. <strong>Ad Profit OS</strong> is the 12-tab workbook that keeps that line in front of you: type six numbers into Setup and it sets your break-even and target ROAS, paste a Meta, Google Ads or TikTok export into Import_CSV and every campaign and creative is judged <strong>SCALE / KEEP / CUT</strong> against those lines — with a Fatigue tab, a Test Planner, 4 native charts, a Dashboard and an Apps Script digest in your inbox at 8:00. It ships with 90 days of sample data, a 90-day Meta export and a 90-day Google Ads export, a 4-page Quick Start guide and a CSV column map. Nothing logs in to an ad account: you paste your own export.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 Solo →</a>
+        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+      </div>
+      <p class="cta-fine">One-time purchase on Gumroad: $29 Solo / $49 Agency, instant download, 30-day refund. The checkout always shows the current price.</p>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>What is a holdout test and how does it measure incremental lift?</summary><div class="a"><p>A holdout test keeps a slice of the people who would have been eligible for a campaign out of it on purpose — a user-level split or a set of matched geos — and compares them with the people who saw the ads over the same dates. The difference between the two conversion rates is the incremental lift: the orders the ads caused rather than the orders they merely touched. On the default preset, 200,000 test-group people converted at 3.20% (6,400 orders) against 2.00% in the 22,000-person holdout (440 orders) — a lift of 1.20 percentage points, or +60.0%.</p></div></details>
+      <details><summary>How is incremental lift calculated from a test group and a holdout?</summary><div class="a"><p>Relative lift = (test rate − holdout rate) ÷ holdout rate, where each rate is orders ÷ people in that group. Incremental orders = (test rate − holdout rate) × test-group people. On the default: (3.20% − 2.00%) ÷ 2.00% = +60.0%; (3.20% − 2.00%) × 200,000 = 2,400 incremental orders. The 95% confidence interval uses the unpooled standard error √(p₁(1 − p₁) ÷ n₁ + p₂(1 − p₂) ÷ n₂): +60.0% with a range of +50.0% to +70.0%. A two-proportion z test on the pooled rate gives z = 9.78.</p></div></details>
+      <details><summary>What is incremental ROAS (iROAS) and how does it differ from reported ROAS?</summary><div class="a"><p>Reported ROAS is all attributed revenue ÷ spend. iROAS is incremental revenue ÷ spend — the revenue that would not have happened without the ads. On the default, incremental orders × average order value = 2,400 × $72 = $172,800 on $90,000 of spend, an iROAS of 1.92×. Reported revenue is 6,000 claimed orders × $72 = $432,000, a reported ROAS of 4.80×. The gap is the incremental share: 2,400 of the 6,000 claimed orders (40.0%) were incremental, so the reported CPA of $15.00 understates the true cost per incremental order of $37.50 by 2.5×.</p></div></details>
+      <details><summary>What is the break-even incremental ROAS?</summary><div class="a"><p>Break-even iROAS = 1 ÷ contribution margin. At a 65% contribution margin, every $1 of incremental revenue contributes $0.65, so spend breaks even at 1.54×. On the default, iROAS 1.92× clears that line: incremental contribution is $172,800 × 65% = $112,320 against $90,000 of spend, a profit of $22,320 (+24.8%). The same line can be read as a break-even spend ($112,320) or a break-even lift (+48.1% at $90,000 of spend). On the Apparel preset, iROAS is 0.33× against a 1.82× break-even — a reported ROAS of 2.30× that looks fine and is not.</p></div></details>
+      <details><summary>How large does a holdout need to be?</summary><div class="a"><p>Large enough that the holdout’s own conversion count is stable — the page uses a gate of 100 holdout orders — and large enough that the smallest lift you care about is bigger than the range. Holding the audience fixed at 222,000, a 5% holdout gives 222 orders, a detectable lift of 19.1% and a range of ±13.6%; the default 9.9% gives 440 orders, 13.9% and ±10.0%; a 30% holdout gives 1,332 orders, 9.1% and ±6.9%. Every point moved into the holdout buys precision and gives up exposed people, which is why the page shows the whole table.</p></div></details>
+      <details><summary>What is minimum detectable effect (MDE) and how many days does a holdout need?</summary><div class="a"><p>MDE is the smallest relative lift a design finds at your confidence and power: (z<sub>α/2</sub> + z<sub>β</sub>) × √(p<sub>c</sub>(1 − p<sub>c</sub>)(1 ÷ n<sub>t</sub> + 1 ÷ n<sub>c</sub>)) ÷ p<sub>c</sub>. On the default, 200,000 against 22,000 at 95% confidence and 80% power gives 13.9%, under the 15% target. The people a 15% lift needs at that split is 194,238 — 25 days at this audience, inside the 28 run. On the Beauty preset the detectable lift is 26.6% against a 20% target, so it needs 118,404 people, about 51 days.</p></div></details>
+      <details><summary>How do I know if the lift is statistically significant?</summary><div class="a"><p>A two-proportion z test on the pooled rate: z = (p₁ − p₂) ÷ √(p(1 − p)(1 ÷ n₁ + 1 ÷ n₂)), where p is the pooled rate. A 95% result needs |z| ≥ 1.96, which is the same as the confidence interval on the difference excluding zero. On the default z is 9.78 (p &lt; 0.0001); on Apparel z is 2.50 (p = 0.0122) — real, though only just; on Supplements z is 1.20 (p = 0.23), and on Home goods the lift is negative. Significance is not the same as profit: Apparel is significant and loses $79,488.</p></div></details>
+      <details><summary>Does the calculator connect to my ad account?</summary><div class="a"><p>No. Every number is one you type from your own holdout log and P&amp;L — nothing is uploaded, no login, no cookie. Copy share link puts every input in the URL, Copy CSV hands the result and the holdout-share table to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist. It does not model revenue variance, seasonality, contamination between geos, or how the lift decays after the test ends.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the numbers are only as good as the ones you type. The two groups, the order value, the margin and the design settings are your judgement calls written out in full, and the page stays editable so you can argue with them.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 16 free tools + 5 actors</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · INCREMENTAL LIFT &amp; HOLDOUT TEST CALCULATOR</p>
+  <p class="pr-title">The lift, its range, the iROAS line and the break-even spend</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">Test group, holdout and design</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="chart" id="pr-lift"></div>
+  <div class="chart" id="pr-iroas"></div>
+  <table><thead><tr><th>Holdout share</th><th>Holdout orders</th><th>MDE · 80%</th><th>Days to target</th><th>95% CI ±</th></tr></thead><tbody id="pr-rows"></tbody></table>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This test’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. The two groups, the order value, the margin and the design settings are your own assumptions. hmadae.github.io/tools/incremental-lift-holdout-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){ return String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function grpN(n){ if (n == null || !isFinite(n)) return '—'; return (n < 0 ? '−' : '') + grp(n); }
+  function absUsd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var a = Math.abs(x).toFixed(d).split('.');
+    a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return '$' + a.join('.');
+  }
+  function usd(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 0; return (x < 0 ? '−' : '') + absUsd(x, d); }
+  function sgnUsd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 2;
+    if (Math.abs(x) < Math.pow(10, -d) / 2) return absUsd(0, d);
+    return (x < 0 ? '−' : '+') + absUsd(x, d);
+  }
+  function usdK(x){
+    if (x == null || !isFinite(x)) return '—';
+    var s = x < 0 ? '−' : '', a = Math.abs(x);
+    if (a >= 1000000) return s + '$' + (a / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (a >= 1000) return s + '$' + Math.round(a / 1000) + 'k';
+    return s + '$' + Math.round(a);
+  }
+  function pct(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 1; return x.toFixed(d).replace('-', '−') + '%'; }
+  function xm(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 2; return x.toFixed(d).replace('-', '−') + '×'; }
+  function ord1(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(1).replace('-', '−'); }
+  function ord2(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(2).replace('-', '−'); }
+  function rt(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 1; return (x * 100).toFixed(d).replace('-', '−') + '%'; }
+  function sgnNum(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 1; if (Math.abs(x) < Math.pow(10, -d) / 2) return (0).toFixed(d); return (x < 0 ? '−' : '+') + Math.abs(x).toFixed(d); }
+  function pp(x, d){ if (x == null || !isFinite(x)) return '—'; return sgnNum(x * 100, d == null ? 2 : d) + ' pp'; }
+  function pVal(p){ if (p == null || !isFinite(p)) return '—'; return p < 0.0001 ? '&lt; 0.0001' : String(Math.round(p * 10000) / 10000); }
+  function pValT(p){ return pVal(p).replace('&lt;', '<'); }
+  function plu(n, w){ return n + ' ' + w + (Math.abs(n - 1) < 1e-9 ? '' : 's'); }
+  function tw(s, fs){ return String(s).length * fs * 0.56; }
+  function art(s){ var t = String(s); return (/^(8|18|80|81|82|83|84|85|86|87|88|89)/.test(t) ? 'an ' : 'a ') + t; }
+
+  var SAMPLE_GATE = 100;   // holdout orders: under this the holdout rate is a range, not a number
+  var MIN_DAYS = 14;       // a purchase cycle: shorter windows under-count late conversions
+
+  var FIELD_IDS = ['nt', 'nc', 'xt', 'xc', 'aov', 'spend', 'margin', 'attr', 'conf', 'power', 'mde', 'days'];
+
+  var PRESETS = {
+    clean: {nt: 200000, nc: 22000, xt: 6400, xc: 440, aov: 72, spend: 90000, margin: 65, attr: 6000, conf: 95, power: 80, mde: 15, days: 28},
+    thin:  {nt: 40000,  nc: 2000,  xt: 880,  xc: 36,  aov: 64, spend: 19800, margin: 55, attr: 840,  conf: 95, power: 80, mde: 20, days: 28},
+    flat:  {nt: 60000,  nc: 6000,  xt: 1470, xc: 150, aov: 58, spend: 28800, margin: 52, attr: 1400, conf: 95, power: 80, mde: 15, days: 28},
+    loss:  {nt: 120000, nc: 12000, xt: 3480, xc: 300, aov: 68, spend: 97440, margin: 55, attr: 3300, conf: 95, power: 80, mde: 20, days: 28},
+    under: {nt: 60000,  nc: 6000,  xt: 1620, xc: 120, aov: 72, spend: 17820, margin: 70, attr: 1500, conf: 95, power: 80, mde: 20, days: 28}
+  };
+
+  var LAST = null;
+
+  // ---- normal distribution (Abramowitz & Stegun 7.1.26 erf; Acklam inverse) ----
+  function erf(x){
+    var s = x < 0 ? -1 : 1;
+    var a = Math.abs(x);
+    var t = 1 / (1 + 0.3275911 * a);
+    var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a);
+    return s * y;
+  }
+  function normCdf(x){ return 0.5 * (1 + erf(x / Math.SQRT2)); }
+  function normInv(p){
+    var a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+    var b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+    var c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+    var d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+    var plow = 0.02425, phigh = 1 - plow, q, r;
+    if (p <= 0) return -38;
+    if (p >= 1) return 38;
+    if (p < plow) {
+      q = Math.sqrt(-2 * Math.log(p));
+      return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    }
+    if (p <= phigh) {
+      q = p - 0.5; r = q * q;
+      return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+    }
+    q = Math.sqrt(-2 * Math.log(1 - p));
+    return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+  }
+  function zTwo(conf){ return normInv(1 - (1 - conf / 100) / 2); }
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? Math.max(0, v) : 0;
+    });
+    return o;
+  }
+
+  // total people (test + holdout) needed to detect a relative lift `rel` (fraction) at this
+  // confidence and power, holding the current allocation k = nc / nt
+  function requiredN(nt, nc, p_c, rel, conf, power){
+    var zc = zTwo(conf), zb = normInv(power / 100);
+    var k = nc / nt;
+    var p1 = p_c * (1 + rel);
+    if (p1 >= 1) p1 = 0.999999;
+    var d = p_c * rel;
+    if (!(d > 0)) return null;
+    var n_t = ((zc + zb) * (zc + zb)) * (p1 * (1 - p1) + p_c * (1 - p_c) / k) / (d * d);
+    return n_t * (1 + k);
+  }
+  // smallest relative lift detectable at these sample sizes, confidence and power
+  function mdeRel(nt, nc, p_c, conf, power){
+    var zc = zTwo(conf), zb = normInv(power / 100);
+    var se = Math.sqrt(p_c * (1 - p_c) * (1 / nt + 1 / nc));
+    return (zc + zb) * se / p_c;
+  }
+
+  function holdoutRows(M){
+    var cands = [0.05, 0.10, 0.15, 0.20, 0.30, M.hold_share], shares = [];
+    cands.forEach(function(s){
+      if (s >= 0.005 && s <= 0.6) {
+        var r = Math.round(s * 1000000) / 1000000;
+        if (shares.indexOf(r) < 0) shares.push(r);
+      }
+    });
+    shares.sort(function(a, b){ return a - b; });
+    var total = M.total, out = [];
+    shares.forEach(function(s){
+      var nc2 = total * s, nt2 = total * (1 - s);
+      var need = requiredN(nt2, nc2, M.p_c, M.mde / 100, M.conf, M.power);
+      out.push({
+        share: s, orders: M.p_c * nc2,
+        mde: mdeRel(nt2, nc2, M.p_c, M.conf, M.power),
+        days: (need == null) ? null : M.days * need / total,
+        ciHalf: M.zc * Math.sqrt(M.p_t * (1 - M.p_t) / nt2 + M.p_c * (1 - M.p_c) / nc2) / M.p_c,
+        isPlan: Math.abs(s - M.hold_share) < 1e-6
+      });
+    });
+    return out;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    if (!(inp.nt >= 1) || !(inp.nc >= 1) || inp.xt > inp.nt + 1e-9 || inp.xc > inp.nc + 1e-9) { M.ok = false; M.reason = 'inputs'; }
+    if (!(inp.aov > 0) || !(inp.spend > 0) || !(inp.margin > 0) || inp.margin > 100) { M.ok = false; M.reason = 'inputs'; }
+    if (!(inp.attr >= 1) || inp.attr > inp.nt + 1e-9) { M.ok = false; M.reason = 'inputs'; }
+    if (!(inp.conf >= 80 && inp.conf <= 99) || !(inp.power >= 50 && inp.power <= 95) || !(inp.mde > 0)) { M.ok = false; M.reason = 'inputs'; }
+    if (!(inp.days >= 1) || inp.days > 365) { M.ok = false; M.reason = 'inputs'; }
+    if (inp.nt > 50000000 || inp.nc > 50000000) { M.ok = false; M.reason = 'inputs'; }
+    if (!(inp.xc >= 1)) { M.ok = false; M.reason = 'holdout-zero'; }
+    if (!M.ok) { classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M); return M; }
+
+    M.nt = Math.round(inp.nt); M.nc = Math.round(inp.nc);
+    M.xt = Math.round(inp.xt); M.xc = Math.round(inp.xc);
+    M.aov = inp.aov; M.spend = inp.spend; M.margin = inp.margin; M.attr = inp.attr;
+    M.conf = inp.conf; M.power = inp.power; M.mde = inp.mde; M.days = Math.round(inp.days);
+
+    M.p_t = M.xt / M.nt;
+    M.p_c = M.xc / M.nc;
+    M.diff = M.p_t - M.p_c;
+    M.rel = M.diff / M.p_c;
+    M.p_pool = (M.xt + M.xc) / (M.nt + M.nc);
+    M.se_pool = Math.sqrt(M.p_pool * (1 - M.p_pool) * (1 / M.nt + 1 / M.nc));
+    M.z = M.se_pool > 0 ? M.diff / M.se_pool : 0;
+    M.p_val = 2 * (1 - normCdf(Math.abs(M.z)));
+    M.se_diff = Math.sqrt(M.p_t * (1 - M.p_t) / M.nt + M.p_c * (1 - M.p_c) / M.nc);
+    M.zc = zTwo(M.conf);
+    M.zb = normInv(M.power / 100);
+    M.ci_lo = M.diff - M.zc * M.se_diff;
+    M.ci_hi = M.diff + M.zc * M.se_diff;
+    M.rel_lo = M.ci_lo / M.p_c;
+    M.rel_hi = M.ci_hi / M.p_c;
+    M.conf_lift = M.se_diff > 0 ? normCdf(M.diff / M.se_diff) : 0;
+
+    M.inc_conv = M.diff * M.nt;
+    M.inc_rev = M.inc_conv * M.aov;
+    M.m = M.margin / 100;
+    M.inc_profit = M.inc_rev * M.m - M.spend;
+    M.iroas = M.inc_rev / M.spend;
+    M.icpa = M.inc_conv > 0 ? M.spend / M.inc_conv : null;
+    M.be_iroas = 1 / M.m;
+    M.roi = M.inc_profit / M.spend;
+    M.inc_share = M.inc_conv / M.attr;
+    M.rep_cpa = M.spend / M.attr;
+    M.rep_roas = (M.attr * M.aov) / M.spend;
+    M.inflation = M.inc_conv > 0 ? M.attr / M.inc_conv : null;
+
+    M.ci_conv_lo = M.ci_lo * M.nt;
+    M.ci_conv_hi = M.ci_hi * M.nt;
+    M.ci_rev_lo = M.ci_conv_lo * M.aov;
+    M.ci_rev_hi = M.ci_conv_hi * M.aov;
+    M.ci_iroas_lo = M.ci_rev_lo / M.spend;
+    M.ci_iroas_hi = M.ci_rev_hi / M.spend;
+    M.ci_profit_lo = M.ci_rev_lo * M.m - M.spend;
+    M.ci_profit_hi = M.ci_rev_hi * M.m - M.spend;
+
+    M.be_spend = M.inc_rev * M.m;
+    M.be_lift_abs = M.spend / (M.nt * M.aov * M.m);
+    M.be_lift_rel = M.be_lift_abs / M.p_c;
+
+    M.mde_now = mdeRel(M.nt, M.nc, M.p_c, M.conf, M.power);
+    M.n_req = requiredN(M.nt, M.nc, M.p_c, M.mde / 100, M.conf, M.power);
+    M.total = M.nt + M.nc;
+    M.days_need = (M.n_req == null) ? null : M.days * M.n_req / M.total;
+    M.days_for_obs = (M.rel > 0) ? (function(){
+      var nn = requiredN(M.nt, M.nc, M.p_c, M.rel, M.conf, M.power);
+      return nn == null ? null : M.days * nn / M.total;
+    })() : null;
+    M.hold_share = M.nc / M.total;
+
+    M.rows = holdoutRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    return M;
+  }
+
+  function classify(M){
+    var v;
+    if (!M.ok) {
+      v = {pill: (M.reason === 'holdout-zero' ? 'HOLDOUT HAS NO ORDERS — A RATE NEEDS AT LEAST ONE' : 'NOT ENOUGH INPUT — FILL IN THE TEST'), cls: 'pill--warn', key: 'invalid'};
+    } else if (M.diff <= 0) {
+      v = {pill: 'NO INCREMENTAL LIFT — TEST ' + rt(M.p_t, 2) + ' VS HOLDOUT ' + rt(M.p_c, 2) + ' (' + sgnNum(M.rel * 100, 1) + '%)', cls: 'pill--bad', key: 'noLift'};
+    } else if (M.xc < SAMPLE_GATE) {
+      v = {pill: 'HOLDOUT TOO SMALL — ' + M.xc + ' ORDERS; LIFT ' + sgnNum(M.rel * 100, 1) + '% (' + rt(M.rel_lo, 1) + ' TO ' + rt(M.rel_hi, 1) + ')', cls: 'pill--warn', key: 'thin'};
+    } else if (Math.abs(M.z) < M.zc) {
+      v = {pill: 'NOT SIGNIFICANT YET — LIFT ' + sgnNum(M.rel * 100, 1) + '% (' + rt(M.rel_lo, 1) + ' TO ' + rt(M.rel_hi, 1) + '); z ' + ord2(M.z), cls: 'pill--warn', key: 'noise'};
+    } else if (M.days < MIN_DAYS) {
+      v = {pill: 'WINDOW TOO SHORT — ' + M.days + ' DAYS; A PURCHASE CYCLE NEEDS ' + MIN_DAYS, cls: 'pill--warn', key: 'short'};
+    } else if (M.mde_now > M.mde / 100 + 1e-12) {
+      v = {pill: 'UNDERPOWERED — DETECTS A ' + rt(M.mde_now, 1) + ' LIFT, YOU ASKED FOR ' + pct(M.mde, 0) + '; ' + Math.ceil(M.days_need - 1e-9) + ' DAYS NEEDED', cls: 'pill--warn', key: 'under'};
+    } else if (M.inc_profit <= 0) {
+      v = {pill: 'LIFT IS REAL BUT DOES NOT PAY — iROAS ' + xm(M.iroas, 2) + ' VS ' + xm(M.be_iroas, 2) + ' BREAK-EVEN; ' + sgnUsd(M.inc_profit, 0), cls: 'pill--bad', key: 'loss'};
+    } else {
+      v = {pill: 'HOLDOUT HOLDS — LIFT ' + sgnNum(M.rel * 100, 1) + '%, iROAS ' + xm(M.iroas, 2) + ' VS ' + xm(M.be_iroas, 2) + ' BREAK-EVEN, ' + sgnUsd(M.inc_profit, 0), cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v;
+    M.classKey = v.key;
+    return v;
+  }
+
+  function otherIssue(M, primary){
+    if (!M.ok || primary === 'noLift' || primary === 'thin') return null;
+    var order = [];
+    if (M.xc < SAMPLE_GATE) order.push('thin');
+    if (M.diff > 0 && Math.abs(M.z) < M.zc) order.push('noise');
+    if (M.days < MIN_DAYS) order.push('short');
+    if (M.mde_now > M.mde / 100 + 1e-12) order.push('under');
+    if (M.inc_profit <= 0) order.push('loss');
+    for (var i = 0; i < order.length; i++) if (order[i] !== primary) return order[i];
+    return null;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok) {
+      return (M.reason === 'holdout-zero'
+        ? 'The holdout has no orders, so there is no holdout rate to compare against. Enter a holdout with at least one order — '
+        : 'Enter the test group and holdout people and orders (orders cannot exceed people), the average order value, the test-group spend, a contribution margin of 1–100%, the platform-claimed orders in the test group, a confidence level of 80–99%, power of 50–95%, the smallest lift to detect and the test window in days. ') +
+        'The holdout needs at least one order.';
+    }
+    var s = '';
+    s += '<b>Test</b> ' + grpN(M.xt) + ' of ' + grpN(M.nt) + ' (' + rt(M.p_t, 2) + ') vs <b>holdout</b> ' + grpN(M.xc) + ' of ' + grpN(M.nc) + ' (' + rt(M.p_c, 2) + ') → relative lift <b>' + sgnNum(M.rel * 100, 1) + '%</b> (' + pp(M.diff, 2) + '), ' + pct(M.conf, 0) + ' CI ' + rt(M.rel_lo, 1) + ' to ' + rt(M.rel_hi, 1) + ', z ' + ord2(M.z) + ', p ' + pVal(M.p_val) + '. ';
+    s += 'Increment: <b>' + grpN(M.inc_conv) + ' orders</b> × ' + usd(M.aov) + ' = <b>' + usd(M.inc_rev) + '</b> on ' + usd(M.spend) + ' of spend → iROAS <b>' + xm(M.iroas, 2) + '</b> against a ' + xm(M.be_iroas, 2) + ' break-even at a ' + pct(M.margin, 0) + ' margin; incremental profit <b>' + sgnUsd(M.inc_profit, 0) + '</b>. ';
+    s += 'Platform view: ' + grpN(M.attr) + ' claimed orders at a ' + usd(M.rep_cpa, 2) + ' reported CPA (' + xm(M.rep_roas, 2) + ' reported ROAS) → incremental share ' + rt(M.inc_share, 1) + (M.icpa != null ? (', iCPA ' + usd(M.icpa, 2) + ' (' + xm(M.inflation, 1) + ' the reported CPA)') : '') + '. ';
+    var k = M.classKey;
+    if (k === 'noLift') s += 'The test group did not convert better than the holdout, so the campaign shows no measurable increment at these numbers — the holdout converted at least as well. ';
+    else if (k === 'thin') s += 'The holdout has only ' + M.xc + ' orders against the ' + SAMPLE_GATE + '-order gate: the lift is a range, not a number. ';
+    else if (k === 'noise') s += 'The lift is positive but inside the noise band: |z| ' + ord2(Math.abs(M.z)) + ' is below ' + ord2(M.zc) + ', so the confidence range still includes zero (or worse). ';
+    else if (k === 'short') s += 'The lift is positive and significant, but the window is ' + M.days + ' days — under the ' + MIN_DAYS + '-day minimum, so late conversions are still missing from both groups. ';
+    else if (k === 'under') s += 'The lift is real, but the design can only detect a ' + rt(M.mde_now, 1) + ' lift at ' + pct(M.power, 0) + ' power while your target was ' + pct(M.mde, 0) + ': a lift that size would have been easy to miss. ';
+    else if (k === 'loss') s += 'The lift is real, but the spend is above the break-even line: incremental contribution is ' + usd(M.be_spend) + ' against ' + usd(M.spend) + ' of spend. ';
+    else s += 'All five gates pass: the lift is real, the design can read your target, the holdout is big enough, the window is long enough and the spend is below the break-even line. ';
+    var oi = otherIssue(M, k);
+    if (oi) {
+      if (oi === 'thin') s += 'Also: ' + M.xc + ' holdout orders is under the ' + SAMPLE_GATE + '-order gate. ';
+      if (oi === 'noise') s += 'Also: the lift is not significant (z ' + ord2(M.z) + '). ';
+      if (oi === 'short') s += 'Also: the window is only ' + M.days + ' days. ';
+      if (oi === 'under') s += 'Also: the design detects a ' + rt(M.mde_now, 1) + ' lift against a ' + pct(M.mde, 0) + ' target. ';
+      if (oi === 'loss') s += 'Also: incremental profit is ' + sgnUsd(M.inc_profit, 0) + ' (iROAS ' + xm(M.iroas, 2) + ' vs ' + xm(M.be_iroas, 2) + ' break-even). ';
+    }
+    s += 'Design: detectable lift ' + rt(M.mde_now, 1) + ' at ' + pct(M.power, 0) + ' power against a ' + pct(M.mde, 0) + ' target';
+    if (M.days_need != null) s += ' → ' + grpN(Math.ceil(M.n_req)) + ' people needed = ' + Math.ceil(M.days_need - 1e-9) + ' days at this audience (you ran ' + M.days + ').';
+    else s += '.';
+    return s;
+  }
+
+  function fixFor(M){
+    if (!M.ok) {
+      return {key: 'invalid', tag: 'FIX #1 · INPUTS', pillCls: 'pill--warn',
+        title: (M.reason === 'holdout-zero' ? 'The holdout needs at least one order' : 'Fill in both groups, the money and the design first'),
+        text: (M.reason === 'holdout-zero'
+          ? 'Holdout orders are 0, so the holdout rate is 0% and every lift would read as infinite. Put in the orders the holdout actually placed in the same window — if the holdout truly placed none, the panel is too small or too short to be a control.'
+          : 'All of the test group and holdout people and orders (orders cannot exceed people), the average order value, the test-group spend, a contribution margin of 1–100%, the platform-claimed orders in the test group, the confidence level (80–99%), power (50–95%), the smallest lift to detect and the test window in days have to be filled in.'),
+        checks: [
+          {tag: 'Same window, same rules', text: 'Count orders in the test group and the holdout over the identical dates and the same attribution rule (same click window, same view-through setting). A mismatch in dates is the most common way a holdout lies.'},
+          {tag: 'Who was actually held out', text: 'The holdout has to be people who would otherwise have been eligible for the same campaign — same market, same product, same price. A holdout that the ads could never have reached is not a control.'},
+          {tag: 'Platform-claimed orders', text: 'The orders Meta, Google or TikTok attributes to the campaign inside the test group. It can be lower than the test group’s total orders; it cannot exceed the group’s people.'}
+        ], watch: 'both groups and the design filled in, holdout orders ≥ 1, margin 1–100%'};
+    }
+    var k = M.classKey;
+
+    if (k === 'noLift') {
+      return {key: 'noLift', tag: 'FIX #1 · NO INCREMENTAL LIFT', pillCls: 'pill--bad',
+        title: 'The holdout converted as well as the test group — check contamination before you cut',
+        text: 'Test group ' + rt(M.p_t, 2) + ' vs holdout ' + rt(M.p_c, 2) + ' → relative lift ' + sgnNum(M.rel * 100, 1) + '% (' + pct(M.conf, 0) + ' CI ' + rt(M.rel_lo, 1) + ' to ' + rt(M.rel_hi, 1) + '). At that lift the campaign returns ' + xm(M.iroas, 2) + ' per $1 against a ' + xm(M.be_iroas, 2) + ' break-even at a ' + pct(M.margin, 0) + ' margin — incremental profit ' + sgnUsd(M.inc_profit, 0) + ' on ' + usd(M.spend) + ' of spend. ' + (M.inc_conv <= 0 ? 'Incremental orders are negative: the holdout literally did better.' : 'The lift is too small to cover the spend.'),
+        checks: [
+          {tag: 'Was the holdout actually spared?', text: 'Holdouts leak when the same people are reached by brand search, retargeting, email/SMS or organic social. Check overlap by geo and by audience before you call the campaign non-incremental.'},
+          {tag: 'Check the split', text: 'Holdout share is ' + rt(M.hold_share, 1) + ' (' + grpN(M.nc) + ' of ' + grpN(M.total) + '). If the planned share was different — say 10% — a mismatch points to a broken randomization or a missing geo, not to a result.'},
+          {tag: 'Then cut or restructure', text: 'If the holdout is clean, the campaign is buying orders that would have happened anyway: move that ' + usd(M.spend) + ' to prospecting or to the place your last holdout showed lift. The reported ' + xm(M.rep_roas, 2) + ' ROAS is revenue the platform touched, not revenue it caused.'}
+        ], watch: 'lift > 0 and the ' + pct(M.conf, 0) + ' CI entirely above 0 before the spend is called incremental'};
+    }
+
+    if (k === 'thin') {
+      var needOrders = SAMPLE_GATE - M.xc;
+      var daysForGate = Math.ceil(M.days * SAMPLE_GATE / M.xc - 1e-9);
+      var fixed = M.rows ? M.rows.filter(function(r){ return r.orders >= SAMPLE_GATE; })[0] : null;
+      return {key: 'thin', tag: 'FIX #1 · HOLDOUT TOO SMALL', pillCls: 'pill--warn',
+        title: 'Grow the holdout: ' + M.xc + ' orders is under the ' + SAMPLE_GATE + '-order gate',
+        text: 'The holdout converted ' + M.xc + ' of ' + grpN(M.nc) + ' (' + rt(M.p_c, 2) + ') against ' + grpN(M.xt) + ' of ' + grpN(M.nt) + ' (' + rt(M.p_t, 2) + ') → lift ' + sgnNum(M.rel * 100, 1) + '%, ' + pct(M.conf, 0) + ' CI ' + rt(M.rel_lo, 1) + ' to ' + rt(M.rel_hi, 1) + '. With ' + M.xc + ' orders the range is ' + ord1((M.rel_hi - M.rel_lo) * 100) + ' points wide, and the most this design can detect is a ' + rt(M.mde_now, 1) + ' lift. At the bottom of the range iROAS is ' + xm(M.ci_iroas_lo, 2) + ' against a ' + xm(M.be_iroas, 2) + ' break-even.',
+        checks: [
+          {tag: 'Shift share to the holdout', text: 'Holding the audience at ' + grpN(M.total) + ', a 15% holdout would have about ' + grpN(0.15 * M.total * M.p_c) + ' orders and detect a ' + rt(mdeRel(M.total * 0.85, M.total * 0.15, M.p_c, M.conf, M.power), 1) + ' lift' + (fixed ? '; the first row of the table that clears ' + SAMPLE_GATE + ' orders is ' + rt(fixed.share, 1) : '') + '.'},
+          {tag: 'Or run longer', text: 'At today’s pace (' + M.xc + ' orders in ' + M.days + ' days) the holdout reaches ' + SAMPLE_GATE + ' orders in about ' + daysForGate + ' days — ' + needOrders + ' more orders.'},
+          {tag: 'Do not act on the point estimate', text: 'Until the gate is met, decide on the ' + pct(M.conf, 0) + ' CI, not the ' + sgnNum(M.rel * 100, 1) + '%: it runs from ' + rt(M.rel_lo, 1) + ' to ' + rt(M.rel_hi, 1) + ', and iROAS from ' + xm(M.ci_iroas_lo, 2) + ' to ' + xm(M.ci_iroas_hi, 2) + '.'}
+        ], watch: 'holdout orders ≥ ' + SAMPLE_GATE + ' and the CI half-width ≤ 25%'};
+    }
+
+    if (k === 'noise') {
+      var daysObs = M.days_for_obs != null ? Math.ceil(M.days_for_obs - 1e-9) : null;
+      var nObs = requiredN(M.nt, M.nc, M.p_c, M.rel, M.conf, M.power);
+      return {key: 'noise', tag: 'FIX #1 · THE LIFT IS INSIDE THE NOISE', pillCls: 'pill--warn',
+        title: 'Not distinguishable from zero yet — run to day ' + (daysObs != null ? daysObs : '—') + ' to read a ' + sgnNum(M.rel * 100, 1) + '% lift',
+        text: 'Lift ' + sgnNum(M.rel * 100, 1) + '% (' + pct(M.conf, 0) + ' CI ' + rt(M.rel_lo, 1) + ' to ' + rt(M.rel_hi, 1) + '), z ' + ord2(M.z) + ', p ' + pVal(M.p_val) + ' — the range still includes zero. ' + (nObs != null ? 'At the effect you measured, ' + pct(M.power, 0) + ' power needs ' + grpN(Math.ceil(nObs)) + ' people in total, which is ' + (daysObs != null ? (daysObs + ' days at this audience — ' + Math.max(0, daysObs - M.days) + ' more than you ran') : '—') + '.' : ''),
+        checks: [
+          {tag: 'Extend the window', text: 'From ' + M.days + ' days to ' + (daysObs != null ? daysObs : '—') + ' days at the same daily volume makes the lift you observed significant at ' + pct(M.conf, 0) + ' with ' + pct(M.power, 0) + ' power.'},
+          {tag: 'Or enlarge the holdout', text: 'The holdout-share table shows the range and the detectable lift at 15–30% holdout on the same audience: a wider holdout shortens the wait without adding spend.'},
+          {tag: 'Decide with the interval', text: 'Even the bottom of the CI gives iROAS ' + xm(M.ci_iroas_lo, 2) + ' against a ' + xm(M.be_iroas, 2) + ' break-even; the top gives ' + xm(M.ci_iroas_hi, 2) + '. If the bottom still clears break-even, the spend is safe to hold while the test runs.'}
+        ], watch: '|z| ≥ ' + ord2(M.zc) + ' — the ' + pct(M.conf, 0) + ' CI entirely above 0'};
+    }
+
+    if (k === 'short') {
+      return {key: 'short', tag: 'FIX #1 · WINDOW TOO SHORT', pillCls: 'pill--warn',
+        title: 'The window is ' + M.days + ' days — give the purchase cycle ' + MIN_DAYS + ' days',
+        text: 'The lift is ' + sgnNum(M.rel * 100, 1) + '% (z ' + ord2(M.z) + ') and the design reads a ' + rt(M.mde_now, 1) + ' lift, but a ' + M.days + '-day window cuts off the people who convert late — and the two groups will not lose them at the same rate. The holdout also has only ' + M.xc + ' orders in that time.',
+        checks: [
+          {tag: 'Extend the window to ' + MIN_DAYS + '+ days', text: 'Keep both groups running to at least ' + MIN_DAYS + ' days and re-read. A shorter holdout under-counts the slower half of the purchase cycle.'},
+          {tag: 'Count late conversions', text: 'Include orders placed up to the same cut-off in both groups — a fixed post-window attribution day rather than a date that lands inside a weekend.'},
+          {tag: 'Hold the verdict', text: 'Treat this as directional until the window is met: iROAS ' + xm(M.iroas, 2) + ' vs a ' + xm(M.be_iroas, 2) + ' break-even is a reason to keep the holdout running, not a reason to scale.'}
+        ], watch: 'test window ≥ ' + MIN_DAYS + ' days before the lift is booked'};
+    }
+
+    if (k === 'under') {
+      var dNeed = Math.ceil(M.days_need - 1e-9);
+      var moreDays = Math.max(0, dNeed - M.days);
+      var bigRow = M.rows ? M.rows.filter(function(r){ return r.mde <= M.mde / 100 + 1e-12; })[0] : null;
+      return {key: 'under', tag: 'FIX #1 · UNDERPOWERED FOR YOUR TARGET', pillCls: 'pill--warn',
+        title: 'This test can detect a ' + rt(M.mde_now, 1) + ' lift; you asked for ' + pct(M.mde, 0) + ' — run to day ' + dNeed,
+        text: 'With ' + grpN(M.nt) + ' against ' + grpN(M.nc) + ' people at ' + pct(M.conf, 0) + ' confidence and ' + pct(M.power, 0) + ' power, the smallest relative lift this design can read is ' + rt(M.mde_now, 1) + ' — against your ' + pct(M.mde, 0) + ' target. The lift you saw (' + sgnNum(M.rel * 100, 1) + '%, CI ' + rt(M.rel_lo, 1) + ' to ' + rt(M.rel_hi, 1) + ') is significant, but a true ' + pct(M.mde, 0) + ' lift would have been easy to miss. Reaching ' + pct(M.mde, 0) + ' needs ' + grpN(Math.ceil(M.n_req)) + ' people in total — ' + dNeed + ' days at this audience, ' + moreDays + ' more than you ran.',
+        checks: [
+          {tag: 'Keep it running to day ' + dNeed, text: 'From ' + grpN(M.total) + ' to ' + grpN(Math.ceil(M.n_req)) + ' people at the same split (' + rt(M.hold_share, 1) + ' holdout): ' + dNeed + ' days at this daily volume, ' + moreDays + ' more days.'},
+          {tag: 'Or take a bigger holdout', text: (bigRow ? ('A ' + rt(bigRow.share, 1) + ' holdout on the same audience detects a ' + rt(bigRow.mde, 1) + ' lift' + (bigRow.days != null ? (' in ' + Math.ceil(bigRow.days - 1e-9) + ' days') : '') + ' — the first row of the table at or under your target.') : 'A wider holdout on the same audience cuts the detectable lift; see the table.')},
+          {tag: 'Use what you already have', text: 'The result so far is still useful: ' + sgnNum(M.rel * 100, 1) + '% lift → ' + grpN(M.inc_conv) + ' incremental orders, iROAS ' + xm(M.iroas, 2) + ' vs ' + xm(M.be_iroas, 2) + ' break-even, ' + sgnUsd(M.inc_profit, 0) + '. Report it with its range, not as proof of a ' + pct(M.mde, 0) + ' effect.'}
+        ], watch: 'detectable lift ≤ ' + pct(M.mde, 0) + ' target at ' + pct(M.power, 0) + ' power'};
+    }
+
+    if (k === 'loss') {
+      var cutPct = M.spend > 0 ? (1 - Math.max(0, M.be_spend) / M.spend) * 100 : 0;
+      return {key: 'loss', tag: 'FIX #1 · THE LIFT IS REAL BUT DOES NOT PAY', pillCls: 'pill--bad',
+        title: 'Cut spend to ' + usd(Math.max(0, M.be_spend)) + ' — at ' + usd(M.spend) + ' the account loses ' + usd(Math.max(0, -M.inc_profit)),
+        text: 'Lift ' + sgnNum(M.rel * 100, 1) + '% (' + pct(M.conf, 0) + ' CI ' + rt(M.rel_lo, 1) + ' to ' + rt(M.rel_hi, 1) + ', z ' + ord2(M.z) + ') is significant, and incremental revenue is ' + usd(M.inc_rev) + ' on ' + usd(M.spend) + ' of spend → iROAS ' + xm(M.iroas, 2) + ' against a ' + xm(M.be_iroas, 2) + ' break-even at a ' + pct(M.margin, 0) + ' margin: incremental profit ' + sgnUsd(M.inc_profit, 0) + '. Reported ROAS is ' + xm(M.rep_roas, 2) + ', which looks profitable — but only ' + rt(M.inc_share, 1) + ' of the ' + grpN(M.attr) + ' platform-claimed orders were incremental, so the true cost per incremental order is ' + usd(M.icpa, 2) + ' against a ' + usd(M.rep_cpa, 2) + ' reported CPA.',
+        checks: [
+          {tag: 'Cut spend to the break-even line', text: 'Incremental revenue × margin is ' + usd(M.inc_rev) + ' × ' + pct(M.margin, 0) + ' = ' + usd(M.be_spend) + '. Any spend above that loses money: from ' + usd(M.spend) + ' to ' + usd(Math.max(0, M.be_spend)) + ' is ' + art(pct(Math.max(0, cutPct), 0)) + ' cut, or hold the spend and raise the lift.'},
+          {tag: 'Or raise the lift to break-even', text: 'At ' + usd(M.spend) + ' of spend the lift has to be ' + rt(M.be_lift_rel, 1) + ' to break even; you measured ' + sgnNum(M.rel * 100, 1) + '%. Restrict the campaign to the geo, audience or creative where the lift is highest before you cut the whole line.'},
+          {tag: 'Budget on iROAS, not reported ROAS', text: 'The platform’s ' + xm(M.rep_roas, 2) + ' divides all attributed revenue by spend; the incremental view divides ' + usd(M.inc_rev) + ' by ' + usd(M.spend) + '. Use iROAS on every campaign line — the gap here is ' + xm(M.inflation, 1) + '.'}
+        ], watch: 'incremental revenue × margin ≥ spend, i.e. iROAS ≥ ' + xm(M.be_iroas, 2) + ' (' + usd(M.be_spend) + ' at this lift)'};
+    }
+
+    // healthy
+    return {key: 'healthy', tag: 'FIX #1 · KEEP IT AND RE-TEST', pillCls: 'pill--good',
+      title: 'Keep it and re-test next quarter — lift ' + sgnNum(M.rel * 100, 1) + '%, iROAS ' + xm(M.iroas, 2) + ' vs ' + xm(M.be_iroas, 2) + ' break-even, ' + sgnUsd(M.inc_profit, 0),
+      text: 'Test group ' + rt(M.p_t, 2) + ' against holdout ' + rt(M.p_c, 2) + ' is a ' + sgnNum(M.rel * 100, 1) + '% lift (' + pct(M.conf, 0) + ' CI ' + rt(M.rel_lo, 1) + ' to ' + rt(M.rel_hi, 1) + ', z ' + ord2(M.z) + '). That is ' + grpN(M.inc_conv) + ' incremental orders and ' + usd(M.inc_rev) + ' of incremental revenue on ' + usd(M.spend) + ' of spend: iROAS ' + xm(M.iroas, 2) + ' against a ' + xm(M.be_iroas, 2) + ' break-even at a ' + pct(M.margin, 0) + ' margin, incremental profit ' + sgnUsd(M.inc_profit, 0) + ' (ROI ' + sgnNum(M.roi * 100, 1) + '%). The holdout is ' + grpN(M.nc) + ' people (' + rt(M.hold_share, 1) + ') with ' + M.xc + ' orders; the design can detect a ' + rt(M.mde_now, 1) + ' lift against your ' + pct(M.mde, 0) + ' target.',
+      checks: [
+        {tag: 'Book the next holdout', text: 'Run the same holdout of about ' + rt(M.hold_share, 0) + ' once a quarter — lift decays as creative fatigue, auction prices and the buyer mix move. Re-run the numbers on the same definitions and compare the two ranges.'},
+        {tag: 'Budget on iROAS, not the platform number', text: 'Reported ROAS is ' + xm(M.rep_roas, 2) + ' and reported CPA ' + usd(M.rep_cpa, 2) + '; the incremental view is iROAS ' + xm(M.iroas, 2) + ' and iCPA ' + usd(M.icpa, 2) + '. Carry the incremental pair into the budget line and the client report.'},
+        {tag: 'Scale without losing the check', text: 'If you raise spend, keep the holdout at ' + rt(M.hold_share, 0) + ' or more so next quarter can still detect a ' + pct(M.mde, 0) + ' lift (see the holdout-share table). The break-even spend at this lift is ' + usd(M.be_spend) + '.'}
+      ], watch: 'iROAS ≥ ' + xm(M.be_iroas, 2) + ' · CI above 0 · holdout orders ≥ ' + SAMPLE_GATE + ' · window ≥ ' + MIN_DAYS + ' days'};
+  }
+
+  function fixForOther(key, M){
+    var clone = {};
+    for (var p in M) { if (Object.prototype.hasOwnProperty.call(M, p)) clone[p] = M[p]; }
+    clone.classKey = key;
+    return fixFor(clone);
+  }
+
+  function buildChecklist(M){
+    var f = M.fix;
+    if (!f || !f.checks) return [];
+    var out = [f.checks[0]];
+    var oi = otherIssue(M, M.classKey);
+    if (oi) {
+      var of = fixForOther(oi, M);
+      if (of && of.checks) out.push(of.checks[0]);
+      if (f.checks.length >= 2) out.push(f.checks[1]);
+      return out.slice(0, 3);
+    }
+    if (f.checks.length >= 2) out.push(f.checks[1]);
+    if (f.checks.length >= 3) out.push(f.checks[2]);
+    return out.slice(0, 3);
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row"><span class="gate-name">—</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var rows = [];
+    rows.push({name: 'Holdout orders', val: grpN(M.xc) + ' / ' + SAMPLE_GATE, w: clamp(M.xc / SAMPLE_GATE * 100, 0, 100), ok: M.xc >= SAMPLE_GATE});
+    rows.push({name: 'Detectable lift', val: rt(M.mde_now, 1) + ' / ' + pct(M.mde, 0) + ' target', w: clamp((M.mde / 100) / M.mde_now * 50, 0, 100), ok: M.mde_now <= M.mde / 100 + 1e-12});
+    rows.push({name: 'Lift is real', val: 'z ' + ord2(M.z) + ' / ' + ord2(M.zc), w: clamp(Math.abs(M.z) / M.zc * 50, 0, 100), ok: (Math.abs(M.z) >= M.zc && M.diff > 0)});
+    rows.push({name: 'Incremental profit', val: 'iROAS ' + xm(M.iroas, 2) + ' / ' + xm(M.be_iroas, 2) + ' needed', w: clamp(M.iroas / M.be_iroas * 50, 0, 100), ok: M.inc_profit > 0});
+    rows.push({name: 'Window length', val: M.days + ' / ' + MIN_DAYS + ' days', w: clamp(M.days / MIN_DAYS * 50, 0, 100), ok: M.days >= MIN_DAYS});
+    var h = '';
+    rows.forEach(function(r){
+      h += '<div class="gate-row' + (r.ok ? '' : ' is-fail') + '"><span class="gate-name">' + r.name + '</span>'
+        + '<span class="gate-bar"><i style="width:' + r.w.toFixed(1) + '%"></i></span>'
+        + '<span class="gate-val">' + r.val + '</span></div>';
+    });
+    return h;
+  }
+
+  function gatePassCount(M){
+    if (!M.ok) return 0;
+    var c = 0;
+    if (M.xc >= SAMPLE_GATE) c++;
+    if (M.mde_now <= M.mde / 100 + 1e-12) c++;
+    if (Math.abs(M.z) >= M.zc && M.diff > 0) c++;
+    if (M.inc_profit > 0) c++;
+    if (M.days >= MIN_DAYS) c++;
+    return c;
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--neutral'};
+    var c = gatePassCount(M);
+    if (c === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: c + ' OF 5 GATES PASS', cls: (c >= 3 ? 'pill--warn' : 'pill--bad')};
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'Fill in both groups and the design to see the five gates.';
+    var s = 'Five gates: at least ' + SAMPLE_GATE + ' orders in the holdout; the smallest lift the design can detect at or under your ' + pct(M.mde, 0) + ' target; a lift whose ' + pct(M.conf, 0) + ' confidence interval excludes zero; incremental profit above zero (iROAS at or over the ' + xm(M.be_iroas, 2) + ' break-even); and a test window of ' + MIN_DAYS + ' days or more. ';
+    s += 'Relative lift <b>' + sgnNum(M.rel * 100, 1) + '%</b> (' + pct(M.conf, 0) + ' CI ' + rt(M.rel_lo, 1) + ' to ' + rt(M.rel_hi, 1) + '), z ' + ord2(M.z) + ', p ' + pVal(M.p_val) + '. ';
+    s += 'At the bottom of the range: ' + grpN(M.ci_conv_lo) + ' incremental orders, ' + usd(M.ci_rev_lo) + ' of incremental revenue, iROAS ' + xm(M.ci_iroas_lo, 2) + ' and incremental profit ' + sgnUsd(M.ci_profit_lo, 0) + '. ';
+    s += 'Detectable lift ' + rt(M.mde_now, 1) + ' at ' + pct(M.power, 0) + ' power; ' + (M.days_need != null ? (grpN(Math.ceil(M.n_req)) + ' people or ' + Math.ceil(M.days_need - 1e-9) + ' days for your ' + pct(M.mde, 0) + ' target.') : '');
+    return s;
+  }
+
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + (fs || 11) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+
+  // ---- chart 1: the relative lift and its confidence range ----
+  function liftSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 224 : 256;
+    var padL = compact ? 4 : 8, padR = compact ? 6 : 10;
+    var top = compact ? 58 : 66, bottom = compact ? 190 : 214;
+    if (!M.ok) return msgSvg(W, compact ? 90 : 110, 'Enter both groups and the design to see the lift.', compact ? 10 : 11);
+    var hiRaw = Math.max(M.rel_hi, M.rel, M.mde / 100, 0.02);
+    var showBe = (M.be_lift_rel > 0 && M.be_lift_rel <= hiRaw * 1.25);
+    var hi = showBe ? Math.max(hiRaw, M.be_lift_rel) : hiRaw;
+    var lo = Math.min(0, M.rel_lo, M.rel);
+    var span = hi - lo;
+    var lo2 = (lo >= 0) ? 0 : (lo - span * 0.06), hi2 = hi + span * 0.08;
+    if (hi2 <= lo2) hi2 = lo2 + 0.01;
+    var plotW = W - padL - padR, plotH = bottom - top;
+    var barY = top + plotH * 0.52;
+    function xf(v){ return padL + clamp((v - lo2) / (hi2 - lo2), 0, 1) * plotW; }
+    var fsT = compact ? 7.4 : 10;
+    var title = compact ? 'RELATIVE LIFT · BAR = 95% CI · SOLID = BREAK-EVEN LIFT'
+                        : 'RELATIVE LIFT · BAR = 95% CONFIDENCE INTERVAL · DASHED = TARGET LIFT · SOLID = BREAK-EVEN LIFT';
+    var s = svgOpen(W, H, 'Relative lift ' + sgnNum(M.rel * 100, 1) + '%, ' + pct(M.conf, 0) + ' confidence interval ' + rt(M.rel_lo, 1) + ' to ' + rt(M.rel_hi, 1) + ', target ' + pct(M.mde, 0) + ', break-even lift ' + rt(M.be_lift_rel, 1) + '.');
+    s += txt(0, compact ? 10 : 14, title, fsT, '#8e8981');
+    s += '<line x1="' + padL + '" y1="' + bottom + '" x2="' + (W - padR) + '" y2="' + bottom + '" stroke="#dcd9d3" stroke-width="1"></line>';
+    // zero line
+    var x0 = xf(0);
+    s += '<line x1="' + x0.toFixed(1) + '" y1="' + top + '" x2="' + x0.toFixed(1) + '" y2="' + bottom + '" stroke="#16161a" stroke-width="1" stroke-dasharray="4 3"></line>';
+    // target line
+    var xt = xf(M.mde / 100);
+    s += '<line x1="' + xt.toFixed(1) + '" y1="' + top + '" x2="' + xt.toFixed(1) + '" y2="' + bottom + '" stroke="#8a867e" stroke-width="1" stroke-dasharray="2 3"></line>';
+    var fsL = compact ? 7.6 : 10;
+    var tLbl = 'target ' + pct(M.mde, 0);
+    var wt = tw(tLbl, fsL);
+    var tx = clamp(xt - wt / 2, padL, W - padR - wt);
+    s += txt(tx, top - (compact ? 5 : 6), tLbl, fsL, '#6e6a63');
+    // break-even lift line
+    if (showBe) {
+      var xb = xf(M.be_lift_rel);
+      s += '<line x1="' + xb.toFixed(1) + '" y1="' + top + '" x2="' + xb.toFixed(1) + '" y2="' + bottom + '" stroke="#204d33" stroke-width="1.2"></line>';
+      var bLbl = 'break-even ' + rt(M.be_lift_rel, 1);
+      var wb = tw(bLbl, fsL);
+      var bx = (xb + 4 + wb <= W - padR) ? (xb + 4) : (xb - 4 - wb);
+      if (bx < padL) bx = padL;
+      s += txt(bx, top + (compact ? 11 : 13), bLbl, fsL, '#204d33');
+    }
+    // CI bar
+    var xl = xf(M.rel_lo), xr = xf(M.rel_hi);
+    s += '<line x1="' + xl.toFixed(1) + '" y1="' + barY.toFixed(1) + '" x2="' + xr.toFixed(1) + '" y2="' + barY.toFixed(1) + '" stroke="#a8432a" stroke-width="' + (compact ? 3 : 3.5) + '"></line>';
+    s += '<line x1="' + xl.toFixed(1) + '" y1="' + (barY - 6).toFixed(1) + '" x2="' + xl.toFixed(1) + '" y2="' + (barY + 6).toFixed(1) + '" stroke="#a8432a" stroke-width="' + (compact ? 1.4 : 1.6) + '"></line>';
+    s += '<line x1="' + xr.toFixed(1) + '" y1="' + (barY - 6).toFixed(1) + '" x2="' + xr.toFixed(1) + '" y2="' + (barY + 6).toFixed(1) + '" stroke="#a8432a" stroke-width="' + (compact ? 1.4 : 1.6) + '"></line>';
+    // observed dot
+    var xd = xf(M.rel);
+    s += '<circle cx="' + xd.toFixed(1) + '" cy="' + barY.toFixed(1) + '" r="' + (compact ? 3.4 : 4) + '" fill="#16161a"></circle>';
+    var lLbl = 'lift ' + sgnNum(M.rel * 100, 1) + '%';
+    var fsM = compact ? 8.4 : 11;
+    var wm = tw(lLbl, fsM);
+    var mx = clamp(xd - wm / 2, padL, W - padR - wm);
+    s += txt(mx, barY - (compact ? 10 : 12), lLbl, fsM, '#16161a', null, '600');
+    // CI end labels below the bar
+    var fsC = compact ? 7.4 : 9.4;
+    var loLbl = rt(M.rel_lo, 1), hiLbl = rt(M.rel_hi, 1);
+    var wlo = tw(loLbl, fsC), whi = tw(hiLbl, fsC);
+    var lx = clamp(xl, padL, W - padR - wlo);
+    var rx = clamp(xr - whi, padL, W - padR - whi);
+    if (lx + wlo + 4 <= rx) {
+      s += txt(lx, barY + (compact ? 18 : 20), loLbl, fsC, '#7a3a26');
+      s += txt(rx, barY + (compact ? 18 : 20), hiLbl, fsC, '#7a3a26');
+    } else {
+      s += txt(clamp((lx + rx + whi) / 2 - wlo / 2, padL, W - padR - wlo), barY + (compact ? 18 : 20), loLbl + ' – ' + hiLbl, fsC, '#7a3a26');
+    }
+    // x ticks: left edge, 0 (if not the left edge), right edge
+    var yx = bottom + (compact ? 12 : 15);
+    var fsX = compact ? 7.4 : 9.4;
+    if (lo2 < -1e-9) s += txt(xf(lo2), yx, sgnNum(lo2 * 100, 0) + '%', fsX, '#6e6a63', 'start');
+    s += txt(x0, yx, '0%', fsX, '#16161a', (x0 - padL < 14 ? 'start' : 'middle'), '600');
+    s += txt(W - padR, yx, sgnNum(hi2 * 100, 0) + '%', fsX, '#6e6a63', 'end');
+    s += '</svg>';
+    return s;
+  }
+
+  function liftNote(M){
+    if (!M.ok) return 'Enter both groups and the design to see the lift and its range.';
+    var s = 'Relative lift = (test rate − holdout rate) ÷ holdout rate = (' + rt(M.p_t, 2) + ' − ' + rt(M.p_c, 2) + ') ÷ ' + rt(M.p_c, 2) + ' = ' + sgnNum(M.rel * 100, 1) + '% (' + pp(M.diff, 2) + '). ';
+    s += 'The bar is the ' + pct(M.conf, 0) + ' confidence interval, lift ± ' + ord2(M.zc) + ' × ' + (M.se_diff * 100).toFixed(3) + ' pp → ' + rt(M.rel_lo, 1) + ' to ' + rt(M.rel_hi, 1) + '. ';
+    s += 'The dotted line is your ' + pct(M.mde, 0) + ' target lift; the solid line is the lift that breaks even at this spend and margin, ' + rt(M.be_lift_rel, 1) + '. ';
+    s += 'z = ' + ord2(M.z) + ' (pooled two-proportion test), p ' + pValT(M.p_val) + '; confidence that the lift is above zero: ' + rt(M.conf_lift, 1) + '.';
+    return s;
+  }
+
+  // ---- chart 2: incremental ROAS by spend ----
+  function iroasSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 224 : 256;
+    var padL = compact ? 4 : 8, padR = compact ? 6 : 10;
+    var top = compact ? 50 : 58, bottom = compact ? 186 : 208;
+    if (!M.ok) return msgSvg(W, compact ? 90 : 110, 'Enter both groups and the design to see the iROAS line.', compact ? 10 : 11);
+    if (!(M.inc_rev > 0)) {
+      if (compact) {
+        return '<svg viewBox="0 0 340 90" role="img" aria-label="No positive incremental revenue — no iROAS line to draw."><rect x="0" y="0" width="340" height="90" fill="#ffffff"></rect>'
+          + '<text x="8" y="34" font-size="9.5" fill="#8e8981">No positive incremental revenue —</text>'
+          + '<text x="8" y="50" font-size="9.5" fill="#8e8981">the lift is at or below zero. No iROAS line.</text></svg>';
+      }
+      return msgSvg(W, 110, 'No positive incremental revenue — the lift is at or below zero, so there is no iROAS line to draw.', 11);
+    }
+    var s0 = M.spend, beS = M.be_spend;
+    var xMin = Math.min(s0, beS) * 0.35, xMax = Math.max(s0, beS) * 1.5;
+    var yMax = 1.6 * Math.max(M.be_iroas, M.iroas);
+    var plotW = W - padL - padR, plotH = bottom - top;
+    function xf(v){ return padL + clamp((v - xMin) / (xMax - xMin), 0, 1) * plotW; }
+    function yf(v){ return bottom - clamp(v / yMax, 0, 1) * plotH; }
+    var s = svgOpen(W, H, 'Incremental ROAS by spend: today ' + usd(s0) + ' gives ' + xm(M.iroas, 2) + ', break-even ' + xm(M.be_iroas, 2) + ' at ' + usd(beS) + '.');
+    var fsT = compact ? 7.4 : 10;
+    var title = compact ? 'INCREMENTAL ROAS BY SPEND · DASHED = BREAK-EVEN × · DOT = TODAY'
+                        : 'INCREMENTAL ROAS BY SPEND · iROAS = INCREMENTAL REVENUE ÷ SPEND · DASHED = BREAK-EVEN × · DOT = TODAY';
+    s += txt(0, compact ? 10 : 14, title, fsT, '#8e8981');
+    // axes
+    s += '<line x1="' + padL + '" y1="' + bottom + '" x2="' + (W - padR) + '" y2="' + bottom + '" stroke="#dcd9d3" stroke-width="1"></line>';
+    // break-even line
+    var yBe = yf(M.be_iroas);
+    s += '<line x1="' + padL + '" y1="' + yBe.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yBe.toFixed(1) + '" stroke="#16161a" stroke-width="1" stroke-dasharray="5 3"></line>';
+    var beLbl = 'break-even ' + xm(M.be_iroas, 2);
+    s += txt(W - padR, yBe - (compact ? 3 : 4), beLbl, compact ? 7.4 : 9.2, '#16161a', 'end');
+    // the iROAS curve
+    var xStart = Math.max(xMin, M.inc_rev / yMax);
+    var pts = [], steps = 36;
+    for (var k = 0; k <= steps; k++) {
+      var xv = xStart + (xMax - xStart) * k / steps;
+      pts.push(xf(xv).toFixed(1) + ',' + yf(M.inc_rev / xv).toFixed(1));
+    }
+    s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#16161a" stroke-width="1.8" stroke-linejoin="round"></polyline>';
+    // today's dot
+    var xd = xf(s0), yd = yf(M.iroas);
+    s += '<line x1="' + xd.toFixed(1) + '" y1="' + bottom + '" x2="' + xd.toFixed(1) + '" y2="' + yd.toFixed(1) + '" stroke="#16161a" stroke-width="1" stroke-dasharray="2 3"></line>';
+    s += '<circle cx="' + xd.toFixed(1) + '" cy="' + yd.toFixed(1) + '" r="' + (compact ? 3.4 : 4) + '" fill="#16161a"></circle>';
+    var tLbl = (compact ? usdK(s0) : ('today ' + usd(s0))) + ' → ' + xm(M.iroas, 2);
+    var fsM = compact ? 8.2 : 10.4;
+    var wm = tw(tLbl, fsM);
+    var mx = clamp(xd - wm / 2, padL, W - padR - wm);
+    var my = yd - (compact ? 8 : 9);
+    if (my < top + fsM) my = yd + fsM + (compact ? 4 : 5);
+    // keep the label off the break-even line label row when they would sit on top of each other
+    var beLblTop = yBe - (compact ? 3 : 4) - fsM;
+    if (Math.abs(my - fsM - beLblTop) < 2 && mx + wm > W - padR - tw(beLbl, compact ? 7.4 : 9.2) - 4) my = beLblTop - fsM - 2;
+    s += txt(mx, my, tLbl, fsM, '#16161a', null, '600');
+    // break-even spend marker
+    var xbe = xf(beS);
+    s += '<circle cx="' + xbe.toFixed(1) + '" cy="' + yBe.toFixed(1) + '" r="' + (compact ? 2.6 : 3.2) + '" fill="#204d33"></circle>';
+    s += '<line x1="' + xbe.toFixed(1) + '" y1="' + yBe.toFixed(1) + '" x2="' + xbe.toFixed(1) + '" y2="' + bottom + '" stroke="#204d33" stroke-width="1" stroke-dasharray="2 3"></line>';
+    // x ticks
+    var yx = bottom + (compact ? 12 : 15);
+    var fsX = compact ? 7.4 : 9.4;
+    var loT = usdK(xMin), hiT = usdK(xMax);
+    s += txt(padL, yx, loT, fsX, '#6e6a63', 'start');
+    s += txt(W - padR, yx, hiT, fsX, '#6e6a63', 'end');
+    var beTick = 'break-even ' + usdK(beS);
+    var wbt = tw(beTick, fsX);
+    var btx = xbe - wbt / 2;
+    var leftEnd = padL + tw(loT, fsX) + 6, rightStart = W - padR - tw(hiT, fsX) - 6;
+    if (btx >= leftEnd && btx + wbt <= rightStart) s += txt(btx, yx, beTick, fsX, '#204d33', null, '600');
+    s += '</svg>';
+    return s;
+  }
+
+  function iroasNote(M){
+    if (!M.ok) return 'Enter both groups and the design to see the iROAS line.';
+    if (!(M.inc_rev > 0)) return 'Incremental revenue is ' + usd(M.inc_rev) + ' — the lift is at or below zero, so there is no positive iROAS to plot. At ' + usd(M.spend) + ' of spend the campaign returns ' + xm(M.iroas, 2) + ' per $1 against a ' + xm(M.be_iroas, 2) + ' break-even.';
+    var s = 'iROAS = incremental revenue ÷ spend = ' + usd(M.inc_rev) + ' ÷ spend. Today’s spend is ' + usd(M.spend) + ' → ' + xm(M.iroas, 2) + '; break-even iROAS = 1 ÷ ' + pct(M.margin, 0) + ' margin = ' + xm(M.be_iroas, 2) + '. ';
+    s += 'The curve crosses the break-even line at the break-even spend: ' + usd(M.be_spend) + ' (incremental revenue ' + usd(M.inc_rev) + ' × ' + pct(M.margin, 0) + '). ';
+    s += 'The line is mechanical, not a forecast: at a different spend the lift itself would move. The ' + pct(M.conf, 0) + ' confidence range on iROAS is ' + xm(M.ci_iroas_lo, 2) + ' to ' + xm(M.ci_iroas_hi, 2) + '.';
+    return s;
+  }
+
+  function rowsHtml(M){
+    if (!M.ok || !M.rows) return '<tr><td colspan="5">—</td></tr>';
+    var h = '';
+    M.rows.forEach(function(r){
+      h += '<tr class="' + (r.isPlan ? 'is-plan' : '') + '"><td><b>' + rt(r.share, 1) + '</b>' + (r.isPlan ? '<span class="prio-sub">yours</span>' : '') + '</td>'
+        + '<td>' + grpN(r.orders) + '</td>'
+        + '<td class="' + (r.mde <= M.mde / 100 + 1e-12 ? 'pos' : '') + '">' + rt(r.mde, 1) + '</td>'
+        + '<td>' + (r.days == null ? '—' : (Math.ceil(r.days - 1e-9) + ' days')) + '</td>'
+        + '<td>±' + rt(r.ciHalf, 1).replace('%', '') + '%</td></tr>';
+    });
+    return h;
+  }
+
+  function rowsNote(M){
+    if (!M.ok) return 'The holdout-share table fills in once both groups and the design are entered.';
+    var s = 'Each row re-runs the design on the same total audience (' + grpN(M.total) + ' people): holdout people = share × total, holdout orders = holdout rate × holdout people (' + rt(M.p_c, 2) + '), MDE = ' + ord2(M.zc + M.zb) + ' × SE ÷ holdout rate at ' + pct(M.power, 0) + ' power, days = ' + M.days + ' days × people needed ÷ people you have, and CI ± = ' + ord2(M.zc) + ' × SE ÷ holdout rate. ';
+    s += 'Your share is ' + rt(M.hold_share, 1) + ' (' + grpN(M.nc) + ' of ' + grpN(M.total) + '). A bigger holdout narrows the range and shortens the test — and leaves fewer people exposed to the ads.';
+    return s;
+  }
+
+  function shareParams(M){
+    var i = M.inp, out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + i[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function jsonObj(M){
+    var o = {
+      tool: 'incremental-lift-holdout-calculator', version: '2026-12-22',
+      generated: (new Date()).toISOString().slice(0, 10),
+      data: {testPeople: M.inp.nt, holdoutPeople: M.inp.nc, testOrders: M.inp.xt, holdoutOrders: M.inp.xc,
+        averageOrderValueUsd: M.inp.aov, testGroupSpendUsd: M.inp.spend, contributionMarginPct: M.inp.margin,
+        platformClaimedOrders: M.inp.attr, confidenceLevelPct: M.inp.conf, powerPct: M.inp.power,
+        targetMdePct: M.inp.mde, testWindowDays: M.inp.days}
+    };
+    if (!M.ok) { o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {holdoutOrderGate: SAMPLE_GATE, minWindowDays: MIN_DAYS};
+    o.outputs = {
+      testRate: r4(M.p_t), holdoutRate: r4(M.p_c), liftPp: r4(M.diff * 100), relativeLift: r4(M.rel),
+      relativeLiftCi: [r4(M.rel_lo), r4(M.rel_hi)], z: r2(M.z), pValue: M.p_val, confidenceLiftAboveZero: r4(M.conf_lift),
+      incrementalOrders: r2(M.inc_conv), incrementalRevenueUsd: r2(M.inc_rev),
+      incrementalRevenueCiUsd: [r2(M.ci_rev_lo), r2(M.ci_rev_hi)],
+      incrementalProfitUsd: r2(M.inc_profit), incrementalProfitCiUsd: [r2(M.ci_profit_lo), r2(M.ci_profit_hi)],
+      iroas: r4(M.iroas), iroasCi: [r4(M.ci_iroas_lo), r4(M.ci_iroas_hi)], breakEvenIroas: r4(M.be_iroas),
+      roi: r4(M.roi), costPerIncrementalOrderUsd: r2(M.icpa), reportedCpaUsd: r2(M.rep_cpa),
+      reportedRoas: r4(M.rep_roas), incrementalShare: r4(M.inc_share), inflationFactor: r4(M.inflation),
+      breakEvenSpendUsd: r2(M.be_spend), breakEvenLift: r4(M.be_lift_rel),
+      detectableLift: r4(M.mde_now), peopleNeededForTarget: M.n_req == null ? null : Math.ceil(M.n_req),
+      daysNeededForTarget: r2(M.days_need), shareOfAudienceHeldOut: r4(M.hold_share),
+      gatesPassed: gatePassCount(M), verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.holdoutShares = (M.rows || []).map(function(r){
+      return {holdoutShare: r4(r.share), isYours: r.isPlan, holdoutOrders: r2(r.orders), detectableLift: r4(r.mde),
+        daysToTarget: r2(r.days), ciHalfWidth: r4(r.ciHalf)};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text.replace(/<[^>]+>/g, ''), watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Incremental lift & holdout test calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok) { row('inputs', 'incomplete'); return L.join('\n'); }
+    row('test_group_people', M.nt);
+    row('holdout_people', M.nc);
+    row('test_group_orders', M.xt);
+    row('holdout_orders', M.xc);
+    row('test_rate', M.p_t.toFixed(5));
+    row('holdout_rate', M.p_c.toFixed(5));
+    row('lift_pp', (M.diff * 100).toFixed(4));
+    row('relative_lift', M.rel.toFixed(4));
+    row('relative_lift_ci_lo', M.rel_lo.toFixed(4));
+    row('relative_lift_ci_hi', M.rel_hi.toFixed(4));
+    row('z', M.z.toFixed(3));
+    row('p_value', String(M.p_val));
+    row('confidence_lift_above_zero', M.conf_lift.toFixed(4));
+    row('average_order_value_usd', M.aov);
+    row('test_group_spend_usd', M.spend);
+    row('contribution_margin_pct', M.margin);
+    row('incremental_orders', M.inc_conv.toFixed(1));
+    row('incremental_revenue_usd', M.inc_rev.toFixed(2));
+    row('incremental_revenue_ci_lo_usd', M.ci_rev_lo.toFixed(2));
+    row('incremental_revenue_ci_hi_usd', M.ci_rev_hi.toFixed(2));
+    row('iroas', M.iroas.toFixed(4));
+    row('iroas_ci_lo', M.ci_iroas_lo.toFixed(4));
+    row('iroas_ci_hi', M.ci_iroas_hi.toFixed(4));
+    row('break_even_iroas', M.be_iroas.toFixed(4));
+    row('incremental_profit_usd', M.inc_profit.toFixed(2));
+    row('roi', M.roi.toFixed(4));
+    row('break_even_spend_usd', M.be_spend.toFixed(2));
+    row('break_even_lift', M.be_lift_rel.toFixed(4));
+    row('platform_claimed_orders', M.attr);
+    row('incremental_share', M.inc_share.toFixed(4));
+    row('cost_per_incremental_order_usd', M.icpa == null ? '' : M.icpa.toFixed(2));
+    row('reported_cpa_usd', M.rep_cpa.toFixed(2));
+    row('reported_roas', M.rep_roas.toFixed(4));
+    row('detectable_lift', M.mde_now.toFixed(4));
+    row('target_mde_pct', M.mde);
+    row('people_needed_for_target', M.n_req == null ? '' : Math.ceil(M.n_req));
+    row('days_needed_for_target', M.days_need == null ? '' : M.days_need.toFixed(1));
+    row('confidence_level_pct', M.conf);
+    row('power_pct', M.power);
+    row('test_window_days', M.days);
+    row('holdout_share', M.hold_share.toFixed(4));
+    row('gates_passed', gatePassCount(M));
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('holdout_share,holdout_orders,detectable_lift,days_to_target,ci_half_width');
+    (M.rows || []).forEach(function(r){
+      L.push([r.share.toFixed(4), r.orders.toFixed(1), r.mde.toFixed(4), r.days == null ? '' : r.days.toFixed(1), r.ciHalf.toFixed(4)].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('**Incremental lift & holdout test — ' + grpN(M.inp.nt) + ' vs ' + grpN(M.inp.nc) + '**');
+    L.push('');
+    if (!M.ok) { L.push('Inputs incomplete.'); return L.join('\n'); }
+    L.push('Test ' + M.xt + ' of ' + M.nt + ' (' + rt(M.p_t, 2) + ') vs holdout ' + M.xc + ' of ' + M.nc + ' (' + rt(M.p_c, 2) + ') · ' + usd(M.spend) + ' spend · ' + usd(M.aov) + ' AOV · ' + pct(M.margin, 0) + ' margin · ' + M.days + ' days');
+    L.push('**Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('- Relative lift: ' + sgnNum(M.rel * 100, 1) + '% (' + pp(M.diff, 2) + ') · ' + pct(M.conf, 0) + ' CI ' + rt(M.rel_lo, 1) + ' to ' + rt(M.rel_hi, 1) + ' · z ' + ord2(M.z) + ' · p ' + pValT(M.p_val));
+    L.push('- Incremental orders: ' + grpN(M.inc_conv) + ' · incremental revenue: ' + usd(M.inc_rev) + ' (CI ' + usd(M.ci_rev_lo) + ' to ' + usd(M.ci_rev_hi) + ')');
+    L.push('- iROAS: ' + xm(M.iroas, 2) + ' vs ' + xm(M.be_iroas, 2) + ' break-even · incremental profit: ' + sgnUsd(M.inc_profit, 0) + ' (ROI ' + sgnNum(M.roi * 100, 1) + '%)');
+    L.push('- Incremental share: ' + rt(M.inc_share, 1) + ' of ' + grpN(M.attr) + ' platform-claimed orders · iCPA ' + usd(M.icpa, 2) + ' vs ' + usd(M.rep_cpa, 2) + ' reported CPA');
+    L.push('- Detectable lift: ' + rt(M.mde_now, 1) + ' at ' + pct(M.power, 0) + ' power (target ' + pct(M.mde, 0) + ') · ' + (M.n_req != null ? (grpN(Math.ceil(M.n_req)) + ' people / ' + Math.ceil(M.days_need - 1e-9) + ' days needed') : '—'));
+    L.push('- Break-even spend: ' + usd(M.be_spend) + ' · break-even lift: ' + rt(M.be_lift_rel, 1) + ' · gates: ' + gatePassCount(M) + ' of 5');
+    L.push('');
+    L.push('**Holdout shares**');
+    (M.rows || []).forEach(function(r){
+      L.push('- ' + rt(r.share, 1) + (r.isPlan ? ' (yours)' : '') + ': ' + grpN(r.orders) + ' holdout orders · MDE ' + rt(r.mde, 1) + ' · ' + (r.days == null ? '—' : (Math.ceil(r.days - 1e-9) + ' days to target')) + ' · CI ±' + rt(r.ciHalf, 1));
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text.replace(/<[^>]+>/g, ''));
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Incremental Lift & Holdout Test Calculator — https://hmadae.github.io/tools/incremental-lift-holdout-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else { fallbackCopy(t, okMsg); }
+  }
+
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) btns[i].className = (name && btns[i].getAttribute('data-preset') === name) ? 'preset is-on' : 'preset';
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ if (c[id] != null) $(id).value = c[id]; });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok) {
+      ['st-lift', 'st-rates', 'st-inc', 'st-irev', 'st-iroas', 'st-icpa', 'st-profit', 'st-mde'].forEach(function(id){ $(id).textContent = '—'; });
+      ['st-lift-s', 'st-rates-s', 'st-inc-s', 'st-irev-s', 'st-iroas-s', 'st-icpa-s', 'st-profit-s', 'st-mde-s'].forEach(function(id){ $(id).textContent = '—'; });
+      ['stat-lift', 'stat-rates', 'stat-inc', 'stat-irev', 'stat-iroas', 'stat-icpa', 'stat-profit', 'stat-mde'].forEach(function(id){ $(id).className = 'stat'; });
+      $('verdict-pill').textContent = v.pill;
+      $('verdict-pill').className = 'pill ' + v.cls;
+      $('verdict-text').innerHTML = verdictHtml(M);
+      var gp0 = gatePill(M);
+      $('gate-pill').textContent = gp0.txt;
+      $('gate-pill').className = 'pill ' + gp0.cls;
+      $('gate-rows').innerHTML = gateRowsHtml(M);
+      $('gate-text').innerHTML = gateText(M);
+      $('lift-chart').innerHTML = liftSvg(M, {compact: false});
+      $('lift-note').textContent = liftNote(M);
+      $('iroas-chart').innerHTML = iroasSvg(M, {compact: false});
+      $('iroas-note').textContent = iroasNote(M);
+      $('rows-body').innerHTML = rowsHtml(M);
+      $('rows-note').textContent = rowsNote(M);
+      $('fix-pill').textContent = M.fix.tag; $('fix-pill').className = 'pill ' + M.fix.pillCls;
+      $('fix-title').textContent = M.fix.title;
+      $('fix-text').textContent = M.fix.text;
+      $('checklist').innerHTML = checklistHtml(M);
+      $('fix-note').textContent = 'Watch: ' + M.fix.watch;
+      renderPrint(M, liftSvg(M, {compact: false}), iroasSvg(M, {compact: false}));
+      return;
+    }
+
+    // ---- stats ----
+    $('st-lift').textContent = sgnNum(M.rel * 100, 1) + '%';
+    $('st-lift-s').textContent = pct(M.conf, 0) + ' CI ' + rt(M.rel_lo, 1) + ' to ' + rt(M.rel_hi, 1) + ' · ' + pp(M.diff, 2);
+    $('stat-lift').className = 'stat' + (M.rel > 0 ? ' is-pos' : ' is-neg');
+
+    $('st-rates').textContent = rt(M.p_t, 2);
+    $('st-rates-s').textContent = 'holdout ' + rt(M.p_c, 2) + ' · ' + grpN(M.xc) + ' of ' + grpN(M.nc) + ' orders';
+    $('stat-rates').className = 'stat';
+
+    $('st-inc').textContent = grpN(M.inc_conv);
+    $('st-inc-s').textContent = rt(M.inc_share, 1) + ' of ' + grpN(M.attr) + ' claimed · ' + (M.xt > 0 ? rt(M.inc_conv / M.xt, 1) : '—') + ' of test orders';
+    $('stat-inc').className = 'stat' + (M.inc_conv > 0 ? ' is-pos' : ' is-neg');
+
+    $('st-irev').textContent = usd(M.inc_rev);
+    $('st-irev-s').textContent = 'CI ' + usd(M.ci_rev_lo) + ' to ' + usd(M.ci_rev_hi);
+    $('stat-irev').className = 'stat' + (M.inc_rev > 0 ? ' is-pos' : ' is-neg');
+
+    $('st-iroas').textContent = xm(M.iroas, 2);
+    $('st-iroas-s').textContent = 'break-even ' + xm(M.be_iroas, 2) + ' · reported ' + xm(M.rep_roas, 2) + ' ROAS';
+    $('stat-iroas').className = 'stat' + (M.iroas >= M.be_iroas ? ' is-pos' : ' is-neg');
+
+    $('st-icpa').textContent = usd(M.icpa, 2);
+    $('st-icpa-s').textContent = 'reported CPA ' + usd(M.rep_cpa, 2) + (M.inflation != null ? ' · ' + xm(M.inflation, 1) + ' the incremental' : '');
+    $('stat-icpa').className = 'stat';
+
+    $('st-profit').textContent = sgnUsd(M.inc_profit, 0);
+    $('st-profit-s').textContent = 'ROI ' + sgnNum(M.roi * 100, 1) + '% on ' + usd(M.spend) + ' spend';
+    $('stat-profit').className = 'stat' + (M.inc_profit > 0 ? ' is-pos' : ' is-neg');
+
+    $('st-mde').textContent = rt(M.mde_now, 1);
+    $('st-mde-s').textContent = 'at ' + pct(M.power, 0) + ' power · target ' + pct(M.mde, 0) + (M.days_need != null ? (' · ' + Math.ceil(M.days_need - 1e-9) + ' days needed') : '');
+    $('stat-mde').className = 'stat' + (M.mde_now <= M.mde / 100 + 1e-12 ? ' is-pos' : ' is-neg');
+
+    // ---- verdict ----
+    $('verdict-pill').textContent = v.pill;
+    $('verdict-pill').className = 'pill ' + v.cls;
+    $('verdict-text').innerHTML = verdictHtml(M);
+
+    // ---- gates ----
+    var gp = gatePill(M);
+    $('gate-pill').textContent = gp.txt;
+    $('gate-pill').className = 'pill ' + gp.cls;
+    $('gate-rows').innerHTML = gateRowsHtml(M);
+    $('gate-text').innerHTML = gateText(M);
+
+    // ---- charts ----
+    var host = $('lift-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var liftHtml = liftSvg(M, {compact: compact});
+    var iroasHtml = iroasSvg(M, {compact: compact});
+    $('lift-chart').innerHTML = liftHtml;
+    $('lift-note').textContent = liftNote(M);
+    $('iroas-chart').innerHTML = iroasHtml;
+    $('iroas-note').textContent = iroasNote(M);
+
+    // ---- holdout table ----
+    $('rows-body').innerHTML = rowsHtml(M);
+    $('rows-note').textContent = rowsNote(M);
+
+    // ---- fix ----
+    $('fix-pill').textContent = M.fix.tag;
+    $('fix-pill').className = 'pill ' + M.fix.pillCls;
+    $('fix-title').textContent = M.fix.title;
+    $('fix-text').innerHTML = M.fix.text;
+    $('checklist').innerHTML = checklistHtml(M);
+    $('fix-note').textContent = 'Watch: ' + M.fix.watch + ' · Re-read it at the end of the window on the same definitions.';
+
+    renderPrint(M, liftSvg(M, {compact: false}), iroasSvg(M, {compact: false}));
+  }
+
+  function checklistHtml(M){
+    var cl = M.checklist || [];
+    var h = '';
+    cl.forEach(function(c){ h += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>'; });
+    return h;
+  }
+
+  function renderPrint(M, liftHtml, iroasHtml){
+    if (!M.ok) {
+      $('pr-meta').textContent = 'Inputs incomplete';
+      $('pr-in').innerHTML = ''; $('pr-out').innerHTML = '';
+      $('pr-verdict').textContent = '—'; $('pr-lift').innerHTML = ''; $('pr-iroas').innerHTML = '';
+      $('pr-rows').innerHTML = ''; $('pr-fix').textContent = '—'; $('pr-check').innerHTML = '';
+      return;
+    }
+    var inRows = [
+      ['Test group people / orders', grpN(M.nt) + ' / ' + grpN(M.xt) + ' (' + rt(M.p_t, 2) + ')'],
+      ['Holdout people / orders', grpN(M.nc) + ' / ' + grpN(M.xc) + ' (' + rt(M.p_c, 2) + ')'],
+      ['Holdout share', rt(M.hold_share, 1)],
+      ['Average order value / test-group spend', usd(M.aov) + ' / ' + usd(M.spend)],
+      ['Contribution margin', pct(M.margin, 0)],
+      ['Platform-claimed orders in test group', grpN(M.attr) + ' (' + usd(M.rep_cpa, 2) + ' reported CPA)'],
+      ['Confidence / power', pct(M.conf, 0) + ' / ' + pct(M.power, 0)],
+      ['Target lift / test window', pct(M.mde, 0) + ' / ' + M.days + ' days']
+    ];
+    var outRows = [
+      ['Relative lift (CI)', sgnNum(M.rel * 100, 1) + '% (' + rt(M.rel_lo, 1) + ' to ' + rt(M.rel_hi, 1) + ') · ' + pp(M.diff, 2)],
+      ['z / p', ord2(M.z) + ' / ' + String(pVal(M.p_val)).replace('&lt;', '<')],
+      ['Incremental orders', grpN(M.inc_conv)],
+      ['Incremental revenue (CI)', usd(M.inc_rev) + ' (' + usd(M.ci_rev_lo) + ' to ' + usd(M.ci_rev_hi) + ')'],
+      ['iROAS vs break-even', xm(M.iroas, 2) + ' vs ' + xm(M.be_iroas, 2)],
+      ['Incremental profit (CI)', sgnUsd(M.inc_profit, 0) + ' (' + sgnUsd(M.ci_profit_lo, 0) + ' to ' + sgnUsd(M.ci_profit_hi, 0) + ')'],
+      ['Incremental share / iCPA', rt(M.inc_share, 1) + ' / ' + usd(M.icpa, 2) + ' vs ' + usd(M.rep_cpa, 2) + ' reported'],
+      ['Break-even spend / break-even lift', usd(M.be_spend) + ' / ' + rt(M.be_lift_rel, 1)],
+      ['Detectable lift / people and days for target', rt(M.mde_now, 1) + ' / ' + (M.n_req != null ? (grpN(Math.ceil(M.n_req)) + ' people · ' + Math.ceil(M.days_need - 1e-9) + ' days') : '—')],
+      ['Gates passed', gatePassCount(M) + ' of 5']
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    $('pr-meta').textContent = 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—') + ' · figures in USD';
+    $('pr-in').innerHTML = tb(inRows);
+    $('pr-out').innerHTML = tb(outRows);
+    $('pr-verdict').innerHTML = '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M);
+    $('pr-lift').innerHTML = liftHtml;
+    $('pr-iroas').innerHTML = iroasHtml;
+    var rh = '';
+    (M.rows || []).forEach(function(r){
+      rh += '<tr><td>' + rt(r.share, 1) + (r.isPlan ? ' (yours)' : '') + '</td><td>' + grpN(r.orders) + '</td><td>' + rt(r.mde, 1) + '</td><td>' + (r.days == null ? '—' : (Math.ceil(r.days - 1e-9) + ' days')) + '</td><td>±' + rt(r.ciHalf, 1) + '</td></tr>';
+    });
+    $('pr-rows').innerHTML = rh;
+    $('pr-fix').innerHTML = '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text.replace(/<[^>]+>/g, '')) + ' <b>Watch:</b> ' + esc(M.fix.watch);
+    var h = '';
+    (M.checklist || []).forEach(function(c2, k){ h += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    $('pr-check').innerHTML = h;
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'clean', changed = false, cfg = {}, k;
+    for (k in PRESETS.clean) cfg[k] = PRESETS.clean[k];
+    if (params) {
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null) {
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = Math.max(0, val); changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'clean')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) {
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the key numbers and the holdout-share table.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, holdout shares and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__incr = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    requiredN: requiredN, mdeRel: mdeRel, normCdf: normCdf, normInv: normInv,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
