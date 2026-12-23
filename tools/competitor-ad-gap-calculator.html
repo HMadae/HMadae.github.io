@@ -1,0 +1,1553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competitor ad gap map &amp; weighted share calculator — where rivals squat and what nobody runs</title>
+<meta name="description" content="Free competitor ad gap map calculator: enter the active ads in a three-brand Meta Ad Library snapshot and the weighted days (ads × days live) each brand has in seven angle lanes. Get each brand's weighted share, the leader, the whitespace in every lane, a gap map of open proven lanes, five gates, Fix #1 and the lane to brief first.">
+<link rel="canonical" href="https://hmadae.github.io/tools/competitor-ad-gap-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Competitor ad gap map &amp; weighted share calculator — where rivals squat and what nobody runs">
+<meta property="og:description" content="Three brands, 72 live ads and 3,200 weighted days: Brand A puts 40.0% of its days behind Offer while Brand B puts only 13.0% into Pain point. Pain point is 87.0% whitespace with 10.2% of the market's weighted days — an open, proven lane. Get the weighted-share ledger, the gap map and Fix #1.">
+<meta property="og:url" content="https://hmadae.github.io/tools/competitor-ad-gap-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-competitor-ad-gap-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Competitor ad gap map &amp; weighted share calculator — where rivals squat and what nobody runs">
+<meta name="twitter:description" content="Free, no login: enter the active ads and the weighted days (ads × days live) three competitors hold in seven angle lanes. Get weighted share, whitespace, a gap map of open proven lanes, five gates and the lane to brief first.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-competitor-ad-gap-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- competitor ad gap map & weighted share calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.mx{border:1px solid var(--rule);background:#fff}
+.mx-head,.mx-row{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:0;align-items:center}
+.mx-head{background:var(--cream);border-bottom:1px solid var(--rule);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.mx-head div{padding:7px 8px;text-align:right}
+.mx-head div:first-child{text-align:left}
+.mx-row{border-bottom:1px solid var(--rule)}
+.mx-row:last-child{border-bottom:0}
+.mx-row .l{font-size:12px;color:var(--ink-soft);padding:4px 8px 4px 10px;line-height:1.3;min-width:0}
+.mx-row input{width:100%;font:inherit;font-size:13.5px;padding:7px 6px;border:0;border-left:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0;text-align:right}
+.mx-row input:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+  .mx-row .l{font-size:11px;padding:4px 6px 4px 8px}
+  .mx-row input{font-size:12.5px;padding:7px 4px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:26px;line-height:1.1;margin:4px 0 6px}
+  #print-summary .pr-k{font-size:9.5px;letter-spacing:.12em;color:#6e6a63;margin:0 0 4px}
+  #print-summary .pr-meta{font-size:11px;color:#6e6a63;margin:0 0 10px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:10.5px;margin:0 0 10px}
+  #print-summary th,#print-summary td{text-align:left;padding:3px 5px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:11px;line-height:1.55;border:1px solid #dcd9d3;padding:8px 10px;margin:0 0 10px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:6px 8px 2px;margin:0 0 10px;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto}
+  #print-summary .pr-fine{font-size:9px;color:#6e6a63;line-height:1.5;margin:8px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Competitor Ad Gap Map & Weighted Share Calculator","url":"https://hmadae.github.io/tools/competitor-ad-gap-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for competitor ad research. Enter the active ads in a three-brand Meta Ad Library snapshot and the weighted days (ads × days live) each brand has in seven angle lanes — offer, social proof, pain point, risk reversal, education, engagement and brand story. Get each brand's weighted share, the leader in every lane, the whitespace left in each lane, the lane's share of all weighted days, a gap map of open proven lanes, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-23","availability":"https://schema.org/InStock"},"featureList":["Inputs: active ads in the snapshot and, for each of seven angle lanes, the weighted days (ads × days live) of up to three competitors","Weighted days = the sum of days live across a brand's active ads in a lane; average days live = weighted days ÷ ads","Each brand's weighted share, strongest lane and weakest lane","Lane whitespace = 1 − the largest share any one competitor puts into the lane (its weighted days in the lane ÷ its own weighted days)","Lane reading: widest open lane (94%+), open (85–94%), contested (65–85%), crowded (under 65%)","Lane attention (proof) = the lane's share of all weighted days in the snapshot","Five gates (30+ ads and 600+ weighted days, an open lane at 85%+ whitespace, 10%+ proof in that lane, no brand over 50% of weighted days, 5+ of 7 lanes covered), Fix #1 and three checks","Two SVG charts: whitespace by lane with the 85% and 65% lines, and a gap map grid of each brand's own lane share with the leader highlighted","Brief queue: the top three lanes by whitespace with the leader, attention and reading","Copy CSV, Copy JSON, Copy Markdown summary, Copy share link (all 22 inputs in the URL) and a printable one-page summary","Five presets: an open lane, an open lane with thin proof, no open lane, one brand owning the market and a thin snapshot","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Competitor ad gap map & weighted share calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a weighted day, and why not just count ads?","acceptedAnswer":{"@type":"Answer","text":"A weighted day is one day one active ad has been live: weighted days for a lane = Σ days live of the ads in it. Counting ads gives a launch-day creative the same vote as an ad that has run for nine months; weighting by days live treats the long-running ad as the one the competitor keeps paying for. On the default snapshot, 72 ads come to 3,200 weighted days — an average of 44.4 days live per ad — and Brand A holds 1,400 of them (43.8%)."}},{"@type":"Question","name":"How is a brand's lane share calculated?","acceptedAnswer":{"@type":"Answer","text":"Each brand gets its own 100%. A brand's lane share is its weighted days in the lane divided by its own total weighted days. On the default, Brand A's Offer cell is 560 of its 1,400 weighted days = 40.0%; Brand B's Pain point cell is 130 of its 1,000 = 13.0%; Brand C's Engagement cell is 154 of its 800 = 19.2%. The seven lanes of a brand always sum to 100%."}},{"@type":"Question","name":"What does “whitespace” mean, and how do I read the scale?","acceptedAnswer":{"@type":"Answer","text":"Whitespace = 1 − the largest lane share any one competitor puts into the lane. If the best competitor puts 13.0% of its own weighted days into Pain point, whitespace is 87.0%. The scale: 94%+ widest open lane, 85–94% open, 65–85% contested, under 65% crowded. On the default, Offer is crowded at 60.0% (Brand A 40.0%), Social proof is contested at 78.0% (Brand B 22.0%), and Pain point is open at 87.0% (Brand B 13.0%)."}},{"@type":"Question","name":"What counts as proof in an open lane?","acceptedAnswer":{"@type":"Answer","text":"A lane's attention is its weighted days as a share of all weighted days in the snapshot — 10% is the proof line. Wide whitespace with no attention can mean an untested opportunity or an angle that does not sell in this category. On the default, Pain point carries 326 weighted days, 10.2% of the snapshot (proven), while Education is also 87.0% whitespace but carries 292 weighted days, 9.1% (open, below the line). The Fitness preset is the extreme: Risk reversal is 93.5% whitespace on 5.5% attention."}},{"@type":"Question","name":"What are the five gates?","acceptedAnswer":{"@type":"Answer","text":"At least 30 active ads and 600 weighted days in the snapshot · the widest lane clears 85% whitespace · that lane carries at least 10% of weighted days · no brand holds more than 50% of weighted days · at least five of the seven lanes carry weighted days. The default passes all five. Fitness fails the proof gate (5.5%), Supplements fails the open-lane gate (widest 84.0%), Apparel fails the concentration gate (Brand A 74.5%) and Home goods fails the sample gate (14 ads, 552 weighted days)."}},{"@type":"Question","name":"Why is the default preset's top lane Pain point and not Education?","acceptedAnswer":{"@type":"Answer","text":"Both are 87.0% whitespace, so the tie goes to the lane with more attention: Pain point carries 326 weighted days (10.2% of the snapshot) against Education's 292 (9.1%). Pain point clears the 10% proof line and Education does not. Risk reversal is next at 86.0% whitespace and 10.5% attention."}},{"@type":"Question","name":"What does the Apparel preset say to do when one brand owns the market?","acceptedAnswer":{"@type":"Answer","text":"Brand A holds 74.5% of all weighted days in the Apparel snapshot (gate 50%). Read its longest-running ads where it is strongest — Offer, 40.0% of its days — to see the offer the category has already proved, then attack its weakest lane: Engagement, where Brand A puts only 4.0% of its days and whitespace is 88.9%. The map's own proven open lane is Pain point at 89.0% whitespace on 10.7% attention."}},{"@type":"Question","name":"How do I turn a weighted-day snapshot into the matrix?","acceptedAnswer":{"@type":"Answer","text":"For each brand and lane, add the days live of that brand's active ads in the lane. A brand with three Offer ads live 40 days on average is 120 weighted days. If you use the Competitor Ad Teardown Kit, the Meta_Ads tab already carries Days_Running and Weight by lane, so the matrix is a copy of the Summary gap-map cells; the free CSV fallback tags and weights a Meta Ad Library export the same way."}},{"@type":"Question","name":"Where do the seven angle lanes come from?","acceptedAnswer":{"@type":"Answer","text":"They are the exact angle taxonomy the tagger in the Competitor Ad Teardown Kit (and the Madae Studio Meta Ad Library Analyzer on Apify) writes on every ad: Offer, Social proof, Pain point, Risk reversal, Education, Engagement and Brand story. Using the same seven every time is what makes two months of snapshots comparable."}},{"@type":"Question","name":"Does the calculator connect to Meta Ad Library or my ad account?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type from your own tagged snapshot — nothing is uploaded, no login, no cookie. Copy share link puts all 22 inputs in the URL, Copy CSV hands the lane ledger, the brand ledger and the brief queue to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist. It does not model spend, hooks or offers inside a lane, and it does not check how you tagged an ad."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Competitor ad gap map &amp; weighted share calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · competitor teardown · no login · runs in your browser</p>
+    <h1>Which angle lanes are three competitors really paying for — and which ones is nobody running?</h1>
+    <p class="lede"><strong>72 live ads</strong> from three brands come to <strong>3,200 weighted days</strong> (ads × days live; 44.4 days on average). Brand A puts <strong>40.0%</strong> of its days behind Offer; in Pain point the best competitor — Brand B — puts only <strong>13.0%</strong>. That lane is <strong>87.0% whitespace</strong> while still carrying <strong>10.2%</strong> of the market's weighted days: an open, proven lane to brief first. This calculator turns a tagged Ad Library snapshot into a weighted-share ledger, a seven-lane gap map, five gates and Fix #1.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="open">Skincare · open lane</button>
+      <button class="preset" type="button" data-preset="noproof">Fitness · open, thin proof</button>
+      <button class="preset" type="button" data-preset="crowded">Supplements · no open lane</button>
+      <button class="preset" type="button" data-preset="dominant">Apparel · one brand owns it</button>
+      <button class="preset" type="button" data-preset="thin">Home goods · thin snapshot</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The snapshot</h2>
+        <div class="field">
+          <label for="ads">Active ads in the snapshot <span>three brands, one Meta Ad Library pull</span></label>
+          <input id="ads" type="number" min="1" max="100000" step="1" value="72" inputmode="numeric">
+        </div>
+
+        <h2 class="grp">Weighted days by angle lane</h2>
+        <p class="calc-note" style="margin:-6px 0 10px">One cell = the sum of <b>days live</b> of that brand's active ads in the lane (ads × days live). Three Offer ads live 40 days each is 120. Leave a lane at 0 when the brand runs nothing there.</p>
+        <div class="mx" id="mx">
+          <div class="mx-head"><div>Angle lane</div><div>Brand A</div><div>Brand B</div><div>Brand C</div></div>
+          <div class="mx-row"><div class="l">Offer</div><input id="w_offer_a" aria-label="Offer — Brand A weighted days" type="number" min="0" max="10000000" step="10" value="560" inputmode="numeric"><input id="w_offer_b" aria-label="Offer — Brand B weighted days" type="number" min="0" max="10000000" step="10" value="180" inputmode="numeric"><input id="w_offer_c" aria-label="Offer — Brand C weighted days" type="number" min="0" max="10000000" step="10" value="120" inputmode="numeric"></div>
+          <div class="mx-row"><div class="l">Social proof</div><input id="w_proof_a" aria-label="Social proof — Brand A weighted days" type="number" min="0" max="10000000" step="10" value="280" inputmode="numeric"><input id="w_proof_b" aria-label="Social proof — Brand B weighted days" type="number" min="0" max="10000000" step="10" value="220" inputmode="numeric"><input id="w_proof_c" aria-label="Social proof — Brand C weighted days" type="number" min="0" max="10000000" step="10" value="96" inputmode="numeric"></div>
+          <div class="mx-row"><div class="l">Pain point</div><input id="w_pain_a" aria-label="Pain point — Brand A weighted days" type="number" min="0" max="10000000" step="10" value="126" inputmode="numeric"><input id="w_pain_b" aria-label="Pain point — Brand B weighted days" type="number" min="0" max="10000000" step="10" value="130" inputmode="numeric"><input id="w_pain_c" aria-label="Pain point — Brand C weighted days" type="number" min="0" max="10000000" step="10" value="70" inputmode="numeric"></div>
+          <div class="mx-row"><div class="l">Risk reversal</div><input id="w_risk_a" aria-label="Risk reversal — Brand A weighted days" type="number" min="0" max="10000000" step="10" value="140" inputmode="numeric"><input id="w_risk_b" aria-label="Risk reversal — Brand B weighted days" type="number" min="0" max="10000000" step="10" value="140" inputmode="numeric"><input id="w_risk_c" aria-label="Risk reversal — Brand C weighted days" type="number" min="0" max="10000000" step="10" value="56" inputmode="numeric"></div>
+          <div class="mx-row"><div class="l">Education</div><input id="w_edu_a" aria-label="Education — Brand A weighted days" type="number" min="0" max="10000000" step="10" value="98" inputmode="numeric"><input id="w_edu_b" aria-label="Education — Brand B weighted days" type="number" min="0" max="10000000" step="10" value="90" inputmode="numeric"><input id="w_edu_c" aria-label="Education — Brand C weighted days" type="number" min="0" max="10000000" step="10" value="104" inputmode="numeric"></div>
+          <div class="mx-row"><div class="l">Engagement</div><input id="w_engage_a" aria-label="Engagement — Brand A weighted days" type="number" min="0" max="10000000" step="10" value="56" inputmode="numeric"><input id="w_engage_b" aria-label="Engagement — Brand B weighted days" type="number" min="0" max="10000000" step="10" value="50" inputmode="numeric"><input id="w_engage_c" aria-label="Engagement — Brand C weighted days" type="number" min="0" max="10000000" step="10" value="154" inputmode="numeric"></div>
+          <div class="mx-row"><div class="l">Brand story</div><input id="w_brand_a" aria-label="Brand story — Brand A weighted days" type="number" min="0" max="10000000" step="10" value="140" inputmode="numeric"><input id="w_brand_b" aria-label="Brand story — Brand B weighted days" type="number" min="0" max="10000000" step="10" value="190" inputmode="numeric"><input id="w_brand_c" aria-label="Brand story — Brand C weighted days" type="number" min="0" max="10000000" step="10" value="200" inputmode="numeric"></div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Weighted days</b> = Σ days live of a brand's active ads. A brand's <b>lane share</b> = its weighted days in the lane ÷ its own weighted days (each brand's seven lanes sum to 100%). <b>Whitespace</b> = 1 − the largest lane share any one competitor puts there. <b>Attention (proof)</b> = the lane's weighted days ÷ all weighted days in the snapshot.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-w"><div class="k">Weighted days</div><div class="v" id="st-w">—</div><div class="s" id="st-w-s">—</div></div>
+          <div class="stat" id="stat-open"><div class="k">Widest open lane</div><div class="v" id="st-open">—</div><div class="s" id="st-open-s">—</div></div>
+          <div class="stat" id="stat-leader"><div class="k">Leader there</div><div class="v" id="st-leader">—</div><div class="s" id="st-leader-s">—</div></div>
+          <div class="stat" id="stat-proof"><div class="k">Proof in that lane</div><div class="v" id="st-proof">—</div><div class="s" id="st-proof-s">—</div></div>
+          <div class="stat" id="stat-lanes"><div class="k">Open lanes</div><div class="v" id="st-lanes">—</div><div class="s" id="st-lanes-s">—</div></div>
+          <div class="stat" id="stat-mkt"><div class="k">Market leader</div><div class="v" id="st-mkt">—</div><div class="s" id="st-mkt-s">—</div></div>
+          <div class="stat" id="stat-crowd"><div class="k">Most crowded lane</div><div class="v" id="st-crowd">—</div><div class="s" id="st-crowd-s">—</div></div>
+          <div class="stat" id="stat-big"><div class="k">Largest lane</div><div class="v" id="st-big">—</div><div class="s" id="st-big-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Whitespace by lane — the gap map</h2>
+        <div class="chart" id="gap-chart">—</div>
+        <p class="calc-note" id="gap-note">—</p>
+
+        <h2 style="margin-top:20px">The gap map grid — what each brand puts into each lane</h2>
+        <div class="chart" id="map-chart">—</div>
+        <p class="calc-note" id="map-note">—</p>
+
+        <h2 style="margin-top:20px">The lane ledger</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lane-table">
+            <thead><tr><th>Lane</th><th>Weighted days</th><th class="hide-sm">Share of market</th><th>Leader</th><th class="hide-sm">Whitespace</th><th>Read</th></tr></thead>
+            <tbody id="lane-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lane-note">—</p>
+
+        <h2 style="margin-top:20px">The three brands</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="comp-table">
+            <thead><tr><th>Brand</th><th>Weighted days</th><th class="hide-sm">Share</th><th>Strongest lane</th><th>Lanes led</th><th class="hide-sm">Weakest lane</th></tr></thead>
+            <tbody id="comp-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="comp-note">—</p>
+
+        <h2 style="margin-top:20px">Brief queue — the three lanes to write first</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="queue-table">
+            <thead><tr><th>#</th><th>Lane</th><th>Whitespace</th><th>Leader</th><th class="hide-sm">Attention</th><th>Read</th></tr></thead>
+            <tbody id="queue-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="queue-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Competitor Ad Teardown Kit · $39</p>
+          <p class="res-next__t">This page prices one hand-tagged snapshot. <b>Competitor Ad Teardown Kit</b> is the 11-tab Google Sheets workbook and Apps Script that pulls three competitors' Meta ads, Google creatives, Shopify products and YouTube videos through five Apify actors, tags every row by hook, angle, offer and funnel stage, weights each share by days live, and builds the gap map, a 1-page Google Doc and a 12-brief swipe list — or run the same tagger on a CSV export for $0. <b>$39</b>, 9 files, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/competitor-ad-teardown-kit" rel="noopener">See the Teardown Kit — $39 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/competitor-ad-teardown-kit.html">What’s inside the 11 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the weighted days you enter. It does not read Meta Ad Library, an ad account or a store. The snapshot and the lane tags are your own judgment calls written out in full — press a preset to see a worked three-brand teardown, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">There are two ways to read a competitor's Ad Library, and only one of them is worth a briefing. The first counts ads by angle: twelve ads about offers, four about pain points, four about brand — so "offers are everywhere". The second weights every ad by how long it has been live, because a competitor that has kept an ad running for 60 days is paying for it every day and an ad launched three days ago has not been tested yet. Weight the count and the picture usually changes: the crowded-looking lane is often a few young ads, and the quiet lane is where one brand has been quietly winning for months.</p>
+
+    <h2>What weighted days are</h2>
+    <p>For every active ad, take its days live. Add them up by angle lane and brand and you have <b>weighted days</b>. The default snapshot on this page is 72 live ads across three brands and 3,200 weighted days — an average of 44.4 days live per ad. Brand A carries 1,400 weighted days (43.8% of the snapshot), Brand B 1,000 (31.2%) and Brand C 800 (25.0%).</p>
+    <p>Days live is not a perfect quality signal — an ad can stay on because nobody checked it — but it is the only signal the Ad Library gives you that costs the competitor money every day it is true. Counting ads gives a launch-day creative the same weight as a nine-month survivor.</p>
+
+    <h2>Lane share, leader and whitespace</h2>
+    <p>Each brand gets its own 100%. A brand's <b>lane share</b> is its weighted days in the lane divided by its own total weighted days — not by the lane's total. Then, for the lane, the <b>leader</b> is the competitor with the largest lane share and <b>whitespace</b> is what is left:</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">whitespace = 1 − the largest lane share any one competitor puts into the lane</p>
+    <p>On the default snapshot, Offer is crowded: Brand A puts 40.0% of its weighted days there (560 of 1,400), Brand B 18.0% and Brand C 15.0%, so whitespace is <b>60.0%</b>. Pain point is the other end: Brand A 9.0% (126), Brand B 13.0% (130), Brand C 8.8% (70) — the best competitor, Brand B, puts only 13.0% of its days there, so whitespace is <b>87.0%</b>. The reading scale is the same one the Competitor Ad Teardown Kit gap map uses:</p>
+    <ul>
+      <li><b>Widest open lane</b> — whitespace 94% or more (no competitor puts more than 6% of its days there)</li>
+      <li><b>Open</b> — 85% to 94% (the best competitor stays under 15%)</li>
+      <li><b>Contested</b> — 65% to 85%</li>
+      <li><b>Crowded</b> — under 65% (a competitor puts more than 35% of its own days there)</li>
+    </ul>
+
+    <h2>Open is not enough — the lane needs proof</h2>
+    <p>A lane nobody runs can be an untested opportunity or an angle that does not sell in this category. The page separates the two with <b>attention</b>: the lane's weighted days as a share of all weighted days in the snapshot. A lane with 0% attention is not a gap, it is a question mark. The proof line is <b>10%</b>.</p>
+    <p>On the default, Pain point carries 326 weighted days, <b>10.2%</b> of the snapshot — just over the line. Education is also 87.0% whitespace (Brand C puts 13.0% of its days there) but carries only 292 weighted days, 9.1%: open, below the proof line. Risk reversal is 86.0% whitespace with 336 weighted days (10.5%) — a second proven open lane.</p>
+
+    <h2>The five gates and the verdict</h2>
+    <p>The page passes or fails a snapshot on five checks: <b>at least 30 ads and 600 weighted days · the widest lane clears 85% whitespace · that lane carries at least 10% of weighted days · no brand holds more than 50% of weighted days · at least five of the seven lanes carry weighted days</b>. On the default all five pass, and the verdict reads <b>OPEN LANE — PAIN POINT AT 87.0% WHITESPACE · LEADER BRAND B PUTS 13.0% OF ITS DAYS THERE</b>.</p>
+    <p>The order matters. A thin snapshot cannot be read at all. No open lane means the angles are already paid for and the fight is on hooks, not on angles. An open lane below the proof line is a test, not a brief. A market where one brand holds over half the weighted days is that brand's ad library before it is a gap map. Coverage last: a lane at zero is usually an untagged lane, not a gap.</p>
+
+    <h2>Worked example — the default preset, line by line</h2>
+    <ul>
+      <li><b>Snapshot:</b> 72 active ads, 3,200 weighted days, 44.4 days live on average. Brand A 1,400 (43.8%) · Brand B 1,000 (31.2%) · Brand C 800 (25.0%).</li>
+      <li><b>Lanes by whitespace:</b> Pain point 87.0% (leader Brand B 13.0%, 326 weighted days, 10.2% attention) · Education 87.0% (Brand C 13.0%, 292, 9.1%) · Risk reversal 86.0% (Brand B 14.0%, 336, 10.5%) · Engagement 80.8% (Brand C 19.2%, 260, 8.1%) · Social proof 78.0% (Brand B 22.0%, 596, 18.6%) · Brand story 75.0% (Brand C 25.0%, 530, 16.6%) · Offer 60.0% (Brand A 40.0%, 860, 26.9%).</li>
+      <li><b>Leaders:</b> Brand A leads Offer (40.0%) only; Brand B leads Pain point (13.0%), Risk reversal (14.0%) and Social proof (22.0%); Brand C leads Education (13.0%), Engagement (19.2%) and Brand story (25.0%) — three lanes each for B and C, one for A.</li>
+      <li><b>Gates:</b> 72 ads and 3,200 weighted days ✓ · widest lane 87.0% ≥ 85% ✓ · proof 10.2% ≥ 10% ✓ · leader Brand A 43.8% ≤ 50% ✓ · 7 of 7 lanes covered ✓ — 5 of 5.</li>
+      <li><b>Fix #1:</b> brief three ads into Pain point — 87.0% whitespace while Brand B puts only 13.0% of its days there. Then Education (87.0%) and Risk reversal (86.0%) are the next two rows of the brief queue.</li>
+    </ul>
+
+    <h2>Five snapshots, five failures</h2>
+    <ul>
+      <li><b>Skincare — open lane (default).</b> 72 ads, 3,200 weighted days. Pain point 87.0% whitespace on 10.2% attention; Brand A 43.8% of weighted days. 5 of 5 gates. Brief Pain point first.</li>
+      <li><b>Fitness — open, thin proof.</b> 48 ads, 2,290 weighted days. Risk reversal is 93.5% whitespace — Brand C puts only 6.5% of its days there — but the lane carries 126 weighted days, <b>5.5%</b> of the snapshot. Four lanes are open and none carries the proof: the widest proven lane is below the line. Ship one concept for 30 days before briefing three; the lane needs about 229 weighted days to clear 10%.</li>
+      <li><b>Supplements — no open lane.</b> 78 ads, 3,400 weighted days. Every lane has a leader putting 16%+ of its own days there: Offer 78.0% (Brand A 22.0%), Social proof 82.0% (Brand B 18.0%), Risk reversal 83.0%, Pain point, Education, Engagement and Brand story all at 84.0%. No lane clears 85%. Enter the widest lane (Pain point, 84.0%) with a different hook rather than a new angle.</li>
+      <li><b>Apparel — one brand owns it.</b> 66 ads, 3,220 weighted days and Brand A holds <b>74.5%</b> of them. The map still finds a proven open lane (Pain point, 89.0% whitespace, 10.7% attention) but over half the market is one ad library. Read Brand A's longest-running ads in Offer (where it puts 40.0% of its days), then attack its weakest lane: Engagement, where Brand A puts only 4.0% of its days and whitespace is 88.9%.</li>
+      <li><b>Home goods — thin snapshot.</b> 14 ads, 552 weighted days. Every lane reads as open or contested, but the snapshot is 16 ads short of 30 and 48 weighted days short of 600. Do not brief from it: one long-running ad can flip a lane's whitespace by 10 points.</li>
+    </ul>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>Whitespace by lane</b> sorts the seven lanes by whitespace and draws one bar per lane. The dashed lines are the 85% open line and the 65% contested line. Green bars clear the open line, amber bars are contested, red bars are crowded; the right-hand label is the whitespace and the reading.</li>
+      <li><b>The gap map grid</b> puts the three brands in columns and the seven lanes in rows. Each cell is that brand's share of its own weighted days in the lane; the darkest cell in a row is the leader. The right column is the lane's whitespace and reading. Read the grid when you want to know who is doing the squatting; read the bar chart when you want to know which lane is open.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read Meta Ad Library, Google Ads Transparency, Shopify or an ad account. You tag the snapshot and type the weighted days; it does the weighting, the shares and the gap map.</li>
+      <li>The lane tags are yours. One person's "pain point" is another's "education"; the page cannot check how you tagged an ad. Use the same seven lane names every time — the tagger in the Competitor Ad Teardown Kit writes exactly these seven.</li>
+      <li>Days live is a proxy, not a measurement of spend. A long-running ad could be cheap, could be forgotten, could be a test that never got turned off. The model treats it as the market's own vote, nothing more.</li>
+      <li>Snapshot timing matters: pull the ads on one day and record days live as of that day. A snapshot taken across a week mixes ages.</li>
+      <li>It does not look at hooks, offers or funnel stage inside a lane. Those cuts are in the teardown sheet; the gap map here is angle-level.</li>
+      <li>Whitespace and the 94 / 85 / 65 scale are planning readings, not laws. A narrow lane with a leader at 30% can still be worth entering — the page shows you the number so you can argue with it.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    <div class="next-strip">
+      <a href="./"><span>All tools</span>Every tool on one page — eighteen free calculators, builders and checkers plus five Apify actors</a>
+      <a href="retention-ltv-payback-calculator.html"><span>Free calculator</span>Email/SMS retention &amp; LTV payback calculator — gross-margin LTV, CAC payback and the list at risk</a>
+      <a href="cpa-spike-diagnoser.html"><span>Free tool</span>Meta Ads CPA spike &amp; funnel diagnoser — split a CPA change across CPM, CTR, LPV rate and CVR in dollars</a>
+      <a href="creative-hook-thumbstop-analyzer.html"><span>Free tool</span>Creative hook &amp; thumbstop rate analyzer — Thumbstop, Hold, Hook→click and Click→order against the good line</a>
+      <a href="ad-test-budget-calculator.html"><span>Free calculator</span>Ad test budget calculator — sample size, days and cost for one honest ad test</a>
+      <a href="meta-ad-library-analyzer.html"><span>Apify actor</span>Meta Ad Library Analyzer — the rows behind a competitor teardown</a>
+    </div>
+
+    <div class="cta-box cta-box--offer">
+      <p class="kicker">Competitor Ad Teardown Kit · $39 · Google Sheets + Excel + Apps Script</p>
+      <h2>You just built the gap map by hand. The kit does the tagging and the weighting for three brands in one run.</h2>
+      <p>This calculator prices one snapshot you tagged yourself. <strong>Competitor Ad Teardown Kit</strong> is the 11-tab workbook and Apps Script that pulls three competitors' Meta ads, Google creative, Shopify products and YouTube videos through five Madae Studio Apify actors (or a CSV export for $0), tags every row by hook, angle, offer and funnel stage, weights each share by days live, and writes the gap map, a 1-page Google Doc and a 12-brief swipe list. It ships with sample data, 2 sample CSVs for the CSV fallback, a worked 5-page teardown report and the 1-page read guide.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/competitor-ad-teardown-kit" rel="noopener">See the Teardown Kit — $39 →</a>
+        <a class="btn btn--ghost" href="../products/competitor-ad-teardown-kit.html">What’s inside the 11 tabs →</a>
+        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+      </div>
+      <p class="cta-fine">One-time purchase on Gumroad: $39, 9 files, instant download, 30-day refund. The checkout always shows the current price.</p>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>What is a weighted day, and why not just count ads?</summary><div class="a"><p>A weighted day is one day one active ad has been live: weighted days for a lane = Σ days live of the ads in it. Counting ads gives a launch-day creative the same vote as an ad that has run for nine months; weighting by days live treats the long-running ad as the one the competitor keeps paying for. On the default snapshot, 72 ads come to 3,200 weighted days — an average of 44.4 days live per ad — and Brand A holds 1,400 of them (43.8%).</p></div></details>
+      <details><summary>How is a brand's lane share calculated?</summary><div class="a"><p>Each brand gets its own 100%. A brand's lane share is its weighted days in the lane divided by its own total weighted days. On the default, Brand A's Offer cell is 560 of its 1,400 weighted days = 40.0%; Brand B's Pain point cell is 130 of its 1,000 = 13.0%; Brand C's Engagement cell is 154 of its 800 = 19.2%. The seven lanes of a brand always sum to 100%.</p></div></details>
+      <details><summary>What does “whitespace” mean, and how do I read the scale?</summary><div class="a"><p>Whitespace = 1 − the largest lane share any one competitor puts into the lane. If the best competitor puts 13.0% of its own weighted days into Pain point, whitespace is 87.0%. The scale: 94%+ widest open lane, 85–94% open, 65–85% contested, under 65% crowded. On the default, Offer is crowded at 60.0% (Brand A 40.0%), Social proof is contested at 78.0% (Brand B 22.0%), and Pain point is open at 87.0% (Brand B 13.0%).</p></div></details>
+      <details><summary>What counts as proof in an open lane?</summary><div class="a"><p>A lane's attention is its weighted days as a share of all weighted days in the snapshot — 10% is the proof line. Wide whitespace with no attention can mean an untested opportunity or an angle that does not sell in this category. On the default, Pain point carries 326 weighted days, 10.2% of the snapshot (proven), while Education is also 87.0% whitespace but carries 292 weighted days, 9.1% (open, below the line). The Fitness preset is the extreme: Risk reversal is 93.5% whitespace on 5.5% attention.</p></div></details>
+      <details><summary>What are the five gates?</summary><div class="a"><p>At least 30 active ads and 600 weighted days in the snapshot · the widest lane clears 85% whitespace · that lane carries at least 10% of weighted days · no brand holds more than 50% of weighted days · at least five of the seven lanes carry weighted days. The default passes all five. Fitness fails the proof gate (5.5%), Supplements fails the open-lane gate (widest 84.0%), Apparel fails the concentration gate (Brand A 74.5%) and Home goods fails the sample gate (14 ads, 552 weighted days).</p></div></details>
+      <details><summary>Why is the default preset's top lane Pain point and not Education?</summary><div class="a"><p>Both are 87.0% whitespace, so the tie goes to the lane with more attention: Pain point carries 326 weighted days (10.2% of the snapshot) against Education's 292 (9.1%). Pain point clears the 10% proof line and Education does not. Risk reversal is next at 86.0% whitespace and 10.5% attention.</p></div></details>
+      <details><summary>What does the Apparel preset say to do when one brand owns the market?</summary><div class="a"><p>Brand A holds 74.5% of all weighted days in the Apparel snapshot (gate 50%). Read its longest-running ads where it is strongest — Offer, 40.0% of its days — to see the offer the category has already proved, then attack its weakest lane: Engagement, where Brand A puts only 4.0% of its days and whitespace is 88.9%. The map's own proven open lane is Pain point at 89.0% whitespace on 10.7% attention.</p></div></details>
+      <details><summary>How do I turn a weighted-day snapshot into the matrix?</summary><div class="a"><p>For each brand and lane, add the days live of that brand's active ads in the lane. A brand with three Offer ads live 40 days on average is 120 weighted days. If you use the Competitor Ad Teardown Kit, the Meta_Ads tab already carries Days_Running and Weight by lane, so the matrix is a copy of the Summary gap-map cells; the free CSV fallback tags and weights a Meta Ad Library export the same way.</p></div></details>
+      <details><summary>Where do the seven angle lanes come from?</summary><div class="a"><p>They are the exact angle taxonomy the tagger in the Competitor Ad Teardown Kit (and the Madae Studio Meta Ad Library Analyzer on Apify) writes on every ad: Offer, Social proof, Pain point, Risk reversal, Education, Engagement and Brand story. Using the same seven every time is what makes two months of snapshots comparable.</p></div></details>
+      <details><summary>Does the calculator connect to Meta Ad Library or my ad account?</summary><div class="a"><p>No. Every number is one you type from your own tagged snapshot — nothing is uploaded, no login, no cookie. Copy share link puts all 22 inputs in the URL, Copy CSV hands the lane ledger, the brand ledger and the brief queue to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist. It does not model spend, hooks or offers inside a lane, and it does not check how you tagged an ad.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the numbers are only as good as the snapshot you tag. The weighted days, the lane tags and the snapshot date are your judgment calls written out in full, and the page stays editable so you can argue with them.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 18 free tools + 5 actors</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · COMPETITOR AD GAP MAP &amp; WEIGHTED SHARE CALCULATOR</p>
+  <p class="pr-title">The weighted-share ledger, the gap map and the lane to brief first</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The snapshot</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="chart" id="pr-gap"></div>
+  <div class="chart" id="pr-map"></div>
+  <table><thead><tr><th>Lane</th><th>Weighted days</th><th>Share of market</th><th>Leader</th><th>Leader share</th><th>Lead over 2nd</th><th>Whitespace</th><th>Read</th></tr></thead><tbody id="pr-lanes"></tbody></table>
+  <table><thead><tr><th>Brand</th><th>Weighted days</th><th>Share</th><th>Strongest lane</th><th>Lanes led</th><th>Weakest lane</th></tr></thead><tbody id="pr-comp"></tbody></table>
+  <table><thead><tr><th>#</th><th>Lane</th><th>Whitespace</th><th>Leader</th><th>Attention</th><th>Read</th></tr></thead><tbody id="pr-queue"></tbody></table>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. The weighted days, the lane tags and the snapshot date are your own assumptions. hmadae.github.io/tools/competitor-ad-gap-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return s;
+  }
+  function pct(x, d){ if (x == null || !isFinite(x)) return '—'; if (d == null) d = 1; return (x * 100).toFixed(d).replace('-', '−') + '%'; }
+  function ord1(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(1).replace('-', '−'); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+
+  var LANES = [
+    {id: 'offer', label: 'Offer'},
+    {id: 'proof', label: 'Social proof'},
+    {id: 'pain', label: 'Pain point'},
+    {id: 'risk', label: 'Risk reversal'},
+    {id: 'edu', label: 'Education'},
+    {id: 'engage', label: 'Engagement'},
+    {id: 'brand', label: 'Brand story'}
+  ];
+  var LANE_IDS = LANES.map(function(l){ return l.id; });
+  var LANE_LABEL = {};
+  LANES.forEach(function(l){ LANE_LABEL[l.id] = l.label; });
+  var COMPS = ['a', 'b', 'c'];
+  var COMP_LABEL = {a: 'Brand A', b: 'Brand B', c: 'Brand C'};
+
+  var FIELD_IDS = ['ads'];
+  LANES.forEach(function(l){ COMPS.forEach(function(c){ FIELD_IDS.push('w_' + l.id + '_' + c); }); });
+
+  var OPEN_CUT = 0.85;
+  var WIDEST_CUT = 0.94;
+  var CONTESTED_CUT = 0.65;
+  var PROOF_CUT = 0.10;
+  var DOMINANT_CUT = 0.50;
+  var MIN_ADS = 30;
+  var MIN_W = 600;
+  var COVERAGE_MIN = 5;
+
+  var PRESETS = {
+    open: {ads: 72, w_offer_a: 560, w_offer_b: 180, w_offer_c: 120, w_proof_a: 280, w_proof_b: 220, w_proof_c: 96, w_pain_a: 126, w_pain_b: 130, w_pain_c: 70, w_risk_a: 140, w_risk_b: 140, w_risk_c: 56, w_edu_a: 98, w_edu_b: 90, w_edu_c: 104, w_engage_a: 56, w_engage_b: 50, w_engage_c: 154, w_brand_a: 140, w_brand_b: 190, w_brand_c: 200},
+    noproof: {ads: 48, w_offer_a: 480, w_offer_b: 210, w_offer_c: 110, w_proof_a: 280, w_proof_b: 190, w_proof_c: 90, w_pain_a: 60, w_pain_b: 50, w_pain_c: 34, w_risk_a: 52, w_risk_b: 44, w_risk_c: 30, w_edu_a: 74, w_edu_b: 70, w_edu_c: 52, w_engage_a: 36, w_engage_b: 36, w_engage_c: 44, w_brand_a: 118, w_brand_b: 130, w_brand_c: 100},
+    crowded: {ads: 78, w_offer_a: 308, w_offer_b: 165, w_offer_c: 126, w_proof_a: 224, w_proof_b: 198, w_proof_c: 99, w_pain_a: 224, w_pain_b: 165, w_pain_c: 135, w_risk_a: 210, w_risk_b: 187, w_risk_c: 126, w_edu_a: 154, w_edu_b: 176, w_edu_c: 126, w_engage_a: 154, w_engage_b: 110, w_engage_c: 144, w_brand_a: 126, w_brand_b: 99, w_brand_c: 144},
+    dominant: {ads: 66, w_offer_a: 960, w_offer_b: 130, w_offer_c: 96, w_proof_a: 624, w_proof_b: 88, w_proof_c: 68, w_pain_a: 264, w_pain_b: 46, w_pain_c: 36, w_risk_a: 192, w_risk_b: 51, w_risk_c: 40, w_edu_a: 168, w_edu_b: 51, w_edu_c: 40, w_engage_a: 96, w_engage_b: 51, w_engage_c: 40, w_brand_a: 96, w_brand_b: 43, w_brand_c: 40},
+    thin: {ads: 14, w_offer_a: 120, w_offer_b: 40, w_offer_c: 24, w_proof_a: 70, w_proof_b: 36, w_proof_c: 18, w_pain_a: 26, w_pain_b: 16, w_pain_c: 8, w_risk_a: 22, w_risk_b: 14, w_risk_c: 6, w_edu_a: 30, w_edu_b: 18, w_edu_c: 10, w_engage_a: 14, w_engage_b: 10, w_engage_c: 8, w_brand_a: 28, w_brand_b: 20, w_brand_c: 14}
+  };
+
+  var READ_LABEL = {widest: 'WIDEST OPEN', open: 'OPEN', contested: 'CONTESTED', crowded: 'CROWDED', empty: 'NO ADS'};
+  var READ_CLS = {widest: 'read--open', open: 'read--open', contested: 'read--mid', crowded: 'read--bad', empty: 'read--none'};
+  var READ_COLOR = {widest: '#204d33', open: '#204d33', contested: '#7a521c', crowded: '#7a2f1c', empty: '#6e6a63'};
+  var BAR_COLOR = {widest: '#2f6b4a', open: '#2f6b4a', contested: '#b07a2a', crowded: '#a8432a', empty: '#c9c4bb'};
+
+  var WATCH = 'top-lane whitespace ≥ 85% on a lane with 10%+ of weighted days · 30+ ads and 600+ weighted days · no brand over 50% · 5+ of 7 lanes covered';
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? Math.max(0, v) : 0;
+    });
+    return o;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    var bad = function(reason){
+      M.ok = false; M.reason = reason || 'inputs';
+      classify(M);
+      M.fix = fixFor(M);
+      M.checklist = buildChecklist(M);
+      return M;
+    };
+    for (var fi = 0; fi < FIELD_IDS.length; fi++){
+      var fv = inp[FIELD_IDS[fi]];
+      if (typeof fv !== 'number' || !isFinite(fv) || fv < 0) return bad();
+    }
+    if (!(inp.ads >= 1 && inp.ads <= 100000)) return bad();
+    for (var fj = 1; fj < FIELD_IDS.length; fj++){
+      if (inp[FIELD_IDS[fj]] > 10000000) return bad();
+    }
+    M.ads = inp.ads;
+    var W = 0;
+    for (var fk = 1; fk < FIELD_IDS.length; fk++) W += inp[FIELD_IDS[fk]];
+    if (W <= 0) return bad('nodata');
+    M.W = W;
+    M.avgDays = W / inp.ads;
+
+    var tot = {}, share = {};
+    COMPS.forEach(function(c){
+      var t = 0;
+      LANES.forEach(function(l){ t += inp['w_' + l.id + '_' + c]; });
+      tot[c] = t;
+      share[c] = t / W;
+    });
+    M.tot = tot; M.share = share;
+
+    var lanes = [];
+    LANES.forEach(function(l, li){
+      var w = {};
+      var laneW = 0;
+      COMPS.forEach(function(c){ w[c] = inp['w_' + l.id + '_' + c]; laneW += w[c]; });
+      var laneShare = laneW / W;
+      var sh = {};
+      COMPS.forEach(function(c){ sh[c] = tot[c] > 0 ? w[c] / tot[c] : 0; });
+      var leader = 'a';
+      COMPS.forEach(function(c){ if (sh[c] > sh[leader]) leader = c; });
+      var ls = sh[leader];
+      var vals = COMPS.map(function(c){ return sh[c]; }).sort(function(x, y){ return y - x; });
+      var second = vals.length > 1 ? vals[1] : 0;
+      var ws = 1 - ls;
+      var read;
+      if (laneW <= 0) read = 'empty';
+      else if (ws >= WIDEST_CUT - 1e-12) read = 'widest';
+      else if (ws >= OPEN_CUT - 1e-12) read = 'open';
+      else if (ws >= CONTESTED_CUT - 1e-12) read = 'contested';
+      else read = 'crowded';
+      lanes.push({
+        id: l.id, name: l.label, idx: li, w: w, laneW: laneW, laneShare: laneShare, sh: sh,
+        leader: laneW > 0 ? leader : null, leaderShare: laneW > 0 ? ls : 0, second: laneW > 0 ? second : 0,
+        lead: laneW > 0 ? (ls - second) : 0, ws: laneW > 0 ? ws : 0,
+        proof: laneShare >= PROOF_CUT - 1e-12, read: read
+      });
+    });
+    M.lanes = lanes;
+    M.ranking = lanes.slice().sort(function(x, y){
+      if (Math.abs(y.ws - x.ws) > 1e-15) return y.ws - x.ws;
+      if (Math.abs(y.laneShare - x.laneShare) > 1e-15) return y.laneShare - x.laneShare;
+      return x.idx - y.idx;
+    });
+    var top = M.ranking[0];
+    M.topLane = top;
+    M.openLanes = M.ranking.filter(function(L){ return L.ws >= OPEN_CUT - 1e-12 && L.laneW > 0; });
+    M.crowdedLane = lanes.slice().sort(function(x, y){
+      if (Math.abs(y.leaderShare - x.leaderShare) > 1e-15) return y.leaderShare - x.leaderShare;
+      return x.idx - y.idx;
+    })[0];
+    M.bigLane = lanes.slice().sort(function(x, y){
+      if (Math.abs(y.laneShare - x.laneShare) > 1e-15) return y.laneShare - x.laneShare;
+      return x.idx - y.idx;
+    })[0];
+    var ml = 'a';
+    COMPS.forEach(function(c){ if (share[c] > share[ml]) ml = c; });
+    M.marketLeader = ml;
+    M.coveredLanes = 0;
+    lanes.forEach(function(L){ if (L.laneW > 0) M.coveredLanes++; });
+
+    M.lanesLed = {};
+    M.strongLane = {};
+    M.weakLane = {};
+    COMPS.forEach(function(c){
+      var led = 0;
+      lanes.forEach(function(L){ if (L.leader === c) led++; });
+      M.lanesLed[c] = led;
+      var best = lanes[0], worst = lanes[0];
+      lanes.forEach(function(L){
+        if (L.sh[c] > best.sh[c]) best = L;
+        if (L.sh[c] < worst.sh[c]) worst = L;
+      });
+      M.strongLane[c] = best;
+      M.weakLane[c] = worst;
+    });
+
+    M.g1 = (inp.ads >= MIN_ADS) && (W >= MIN_W - 1e-9);
+    M.g2 = top.ws >= OPEN_CUT - 1e-12 && top.laneW > 0;
+    M.g3 = top.laneShare >= PROOF_CUT - 1e-12;
+    M.g4 = share[M.marketLeader] <= DOMINANT_CUT + 1e-12;
+    M.g5 = M.coveredLanes >= COVERAGE_MIN;
+    M.gates = (M.g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    return M;
+  }
+
+  function classify(M){
+    if (!M.ok){
+      if (M.reason === 'nodata') M.verdict = {pill: 'NO WEIGHTED DAYS — FILL THE LANE MATRIX FIRST', cls: 'pill--warn', key: 'invalid'};
+      else M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var top = M.topLane, v;
+    if (!M.g1){
+      v = {pill: 'SAMPLE TOO THIN — ' + grp(M.ads) + ' ADS · ' + grp(M.W) + ' WEIGHTED DAYS (NEED 30 ADS / 600)', cls: 'pill--warn', key: 'thin'};
+    } else if (!M.g2){
+      v = {pill: 'NO OPEN LANE — THE WIDEST IS ' + top.name.toUpperCase() + ' AT ' + pct(top.ws) + ' WHITESPACE (LEADER ' + COMP_LABEL[top.leader].toUpperCase() + ' ' + pct(top.leaderShare) + ')', cls: 'pill--bad', key: 'crowded'};
+    } else if (!M.g3){
+      v = {pill: 'OPEN LANE, NO PROOF — ' + top.name.toUpperCase() + ' AT ' + pct(top.ws) + ' WHITESPACE BUT ONLY ' + pct(top.laneShare) + ' OF WEIGHTED DAYS', cls: 'pill--warn', key: 'noProof'};
+    } else if (!M.g4){
+      v = {pill: 'ONE BRAND OWNS THE MARKET — ' + COMP_LABEL[M.marketLeader].toUpperCase() + ' HOLDS ' + pct(M.share[M.marketLeader]) + ' OF WEIGHTED DAYS (GATE 50%)', cls: 'pill--bad', key: 'dominant'};
+    } else if (!M.g5){
+      v = {pill: 'PARTIAL SNAPSHOT — ONLY ' + M.coveredLanes + ' OF 7 LANES CARRY WEIGHTED DAYS', cls: 'pill--warn', key: 'partial'};
+    } else {
+      v = {pill: 'OPEN LANE — ' + top.name.toUpperCase() + ' AT ' + pct(top.ws) + ' WHITESPACE · LEADER ' + COMP_LABEL[top.leader].toUpperCase() + ' PUTS ' + pct(top.leaderShare) + ' OF ITS DAYS THERE · ' + M.gates + ' OF 5 GATES', cls: 'pill--good', key: 'open'};
+    }
+    M.verdict = v;
+    M.classKey = v.key;
+    return v;
+  }
+
+  function fixFor(M){
+    var k = M.classKey;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the snapshot first — the ad count and the weighted-day matrix',
+        text: 'Enter the active ads in the snapshot and, for each of the seven angle lanes, the weighted days each brand has behind it (ads × days live). Every cell can be 0; the ad count has to be at least 1 and at least one lane has to carry weighted days.',
+        watch: WATCH};
+    }
+    var top = M.topLane, tl = COMP_LABEL[top.leader];
+    if (k === 'thin'){
+      var needAds = Math.max(0, MIN_ADS - Math.round(M.ads));
+      var needW = Math.max(0, MIN_W - M.W);
+      return {tag: 'FIX #1 · PULL MORE ADS', pillCls: 'pill--warn',
+        title: 'The snapshot is too thin to read a gap — ' + grp(M.ads) + ' ads and ' + grp(M.W) + ' weighted days',
+        text: 'A gap map needs at least 30 active ads and 600 weighted days across the three brands. This snapshot is ' + grp(needAds) + ' ads short and ' + grp(needW) + ' weighted days short. Pull more live ads from the three Ad Libraries — ' + grp(needAds) + ' more ads at today\'s average of ' + M.avgDays.toFixed(1) + ' days live is the distance to the gate.',
+        watch: WATCH};
+    }
+    if (k === 'crowded'){
+      var second = M.ranking.filter(function(L){ return L.id !== top.id; })[0];
+      return {tag: 'FIX #1 · NO OPEN LANE', pillCls: 'pill--bad',
+        title: 'Every lane has a leader putting 15%+ of its own days there — the widest is ' + top.name + ' at ' + pct(top.ws) + ' whitespace',
+        text: 'No lane clears the 85% whitespace line: ' + top.name + ' is the most open at ' + pct(top.ws) + ' (leader ' + tl + ' puts ' + pct(top.leaderShare) + ' of its weighted days there) and ' + second.name + ' next at ' + pct(second.ws) + '. That is a market where the angles are already paid for. Enter the widest lane with a different hook rather than a new angle, or pick the lane where the leader\'s lead is thinnest (' + top.name + ', ' + (top.lead * 100).toFixed(1) + ' pts over second place).',
+        watch: WATCH};
+    }
+    if (k === 'noProof'){
+      var alt = null;
+      for (var ai = 0; ai < M.ranking.length; ai++){
+        var L = M.ranking[ai];
+        if (L.id !== top.id && L.ws >= OPEN_CUT - 1e-12 && L.proof){ alt = L; break; }
+      }
+      var altTxt = alt ? (' The next proven open lane is ' + alt.name + ' at ' + pct(alt.ws) + ' whitespace and ' + pct(alt.laneShare) + ' of weighted days.') : '';
+      return {tag: 'FIX #1 · PROVE THE LANE', pillCls: 'pill--warn',
+        title: top.name + ' is open at ' + pct(top.ws) + ' whitespace, but it carries only ' + pct(top.laneShare) + ' of weighted days — nobody has proved it yet',
+        text: 'Wide whitespace with no attention behind it can mean an untested opportunity or an angle that does not sell in this category. At ' + grp(top.laneW) + ' weighted days (' + pct(top.laneShare) + ' of the snapshot) the lane is below the 10% proof line: ship one concept first and give it 30 days before you brief three.' + altTxt,
+        watch: WATCH};
+    }
+    if (k === 'dominant'){
+      var ml = M.marketLeader, weak = M.weakLane[ml];
+      return {tag: 'FIX #1 · ONE BRAND OWNS IT', pillCls: 'pill--bad',
+        title: COMP_LABEL[ml] + ' holds ' + pct(M.share[ml]) + ' of weighted days — the market is its ad library, not a gap map',
+        text: 'At ' + pct(M.share[ml]) + ' of all weighted days ' + COMP_LABEL[ml] + ' is over the 50% line. Read its longest-running ads in ' + M.strongLane[ml].name + ' (where it puts ' + pct(M.strongLane[ml].sh[ml]) + ' of its days) and attack its weakest lane instead: ' + weak.name + ', where ' + COMP_LABEL[ml] + ' puts only ' + pct(weak.sh[ml]) + ' of its days and whitespace is ' + pct(weak.ws) + '. The open lane on the map is ' + top.name + ' at ' + pct(top.ws) + '.',
+        watch: WATCH};
+    }
+    if (k === 'partial'){
+      var empty = M.lanes.filter(function(L){ return L.laneW <= 0; }).map(function(L){ return L.name; });
+      return {tag: 'FIX #1 · PARTIAL COVERAGE', pillCls: 'pill--warn',
+        title: 'Only ' + M.coveredLanes + ' of 7 lanes carry weighted days — ' + empty.join(', ') + ' ' + (empty.length === 1 ? 'is' : 'are') + ' empty',
+        text: 'A lane with no weighted days is not automatically a gap: it may be a lane nobody tagged. Tag the ads you already have across all seven angles before brief against an empty lane, then re-read the map.',
+        watch: WATCH};
+    }
+    var q = M.ranking.filter(function(L){ return L.id !== top.id && L.ws >= OPEN_CUT - 1e-12; });
+    var qTxt = q.length ? (' · then ' + q[0].name + ' at ' + pct(q[0].ws)) : '';
+    return {tag: 'FIX #1 · BRIEF THE OPEN LANE', pillCls: 'pill--good',
+      title: 'Brief three ads into ' + top.name + ' — ' + pct(top.ws) + ' whitespace while the leader puts only ' + pct(top.leaderShare) + ' of its days there',
+      text: top.name + ' carries ' + grp(top.laneW) + ' weighted days (' + pct(top.laneShare) + ' of the snapshot\'s attention) and the best competitor — ' + tl + ' — puts only ' + pct(top.leaderShare) + ' of its own weighted days behind it. Write three hooks in this lane against the one ad ' + tl + ' has that has run longest, hold the other lanes where they are, and re-scan in 30 days.' + qTxt,
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey;
+    var top = M.topLane;
+    if (k === 'invalid'){
+      return [
+        {tag: 'ADS', text: 'Count the active ads across the three competitors in the snapshot (gate: 30).'},
+        {tag: 'CELLS', text: 'For each lane and brand enter weighted days = ads × days live; leave unused lanes at 0.'},
+        {tag: 'TAGS', text: 'Use the same seven angle names the tagger writes: offer, social proof, pain point, risk reversal, education, engagement, brand story.'}
+      ];
+    }
+    var second = M.ranking.filter(function(L){ return L.id !== top.id; })[0];
+    if (k === 'thin'){
+      return [
+        {tag: 'PULL', text: 'Add at least ' + grp(Math.max(0, MIN_ADS - Math.round(M.ads))) + ' more active ads from the three Ad Libraries (gate 30 ads).'},
+        {tag: 'WEIGHT', text: 'Record days live for every ad and sum it by lane — the snapshot is ' + grp(Math.max(0, MIN_W - M.W)) + ' weighted days short of 600.'},
+        {tag: 'WAIT', text: 'Do not brief from a thin snapshot: one long-running ad can flip a lane\'s whitespace by 10 points.'}
+      ];
+    }
+    if (k === 'crowded'){
+      return [
+        {tag: 'ANGLE', text: 'Brief the widest lane (' + top.name + ', ' + pct(top.ws) + ' whitespace) with a different hook, not a new angle.'},
+        {tag: 'HOOK', text: 'Pull the leader\'s longest-running ad in ' + top.name + ' and write against its hook, not its offer.'},
+        {tag: 'WATCH', text: 'Re-scan in 30 days: if ' + top.name + ' moves past 85% whitespace, switch to ' + second.name + ' (' + pct(second.ws) + ').'}
+      ];
+    }
+    if (k === 'noProof'){
+      return [
+        {tag: 'TEST', text: 'Ship one concept in ' + top.name + ' and give it 30 days — the lane carries only ' + pct(top.laneShare) + ' of weighted days.'},
+        {tag: 'PROOF', text: 'The lane needs about ' + grp(PROOF_CUT * M.W) + ' weighted days to clear the 10% proof line; that is ' + grp(PROOF_CUT * M.W - top.laneW) + ' more days at today\'s total.'},
+        {tag: 'FALLBACK', text: 'If the test reads flat, move the budget to the next proven open lane on the map.'}
+      ];
+    }
+    if (k === 'dominant'){
+      var ml = M.marketLeader, weak = M.weakLane[ml];
+      return [
+        {tag: 'READ', text: 'Take the three longest-running ads of ' + COMP_LABEL[ml] + ' in ' + M.strongLane[ml].name + ' — that is the offer the category has already proved.'},
+        {tag: 'ATTACK', text: 'Brief ' + weak.name + ' first: ' + COMP_LABEL[ml] + ' puts only ' + pct(weak.sh[ml]) + ' of its days there (whitespace ' + pct(weak.ws) + ').'},
+        {tag: 'WATCH', text: 'Re-scan in 30 days: if ' + COMP_LABEL[ml] + '\'s share of weighted days falls under 50%, the map reads as a normal market.'}
+      ];
+    }
+    if (k === 'partial'){
+      return [
+        {tag: 'TAG', text: 'Tag the ads you already have across all seven angles before trusting an empty lane.'},
+        {tag: 'COUNT', text: 'Five of seven lanes with weighted days is the minimum for a readable map; this snapshot covers ' + M.coveredLanes + '.'},
+        {tag: 'RE-READ', text: 'After tagging, re-read whitespace on the roomiest lane — it may already be covered.'}
+      ];
+    }
+    var q = M.ranking.filter(function(L){ return L.id !== top.id && L.ws >= OPEN_CUT - 1e-12; });
+    return [
+      {tag: 'BRIEF', text: 'Write three hooks in ' + top.name + ' against ' + COMP_LABEL[top.leader] + '\'s longest-running ad in that lane.'},
+      {tag: 'PROOF', text: 'Keep the lane honest: ' + grp(top.laneW) + ' weighted days is ' + pct(top.laneShare) + ' of the snapshot, above the 10% proof line.'},
+      {tag: 'RE-SCAN', text: 'Re-scan the three brands in 30 days; if whitespace on ' + top.name + ' drops under 85%, move to ' + (q.length ? q[0].name : 'the next widest lane') + '.'}
+    ];
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      if (M.reason === 'nodata') return 'Every lane cell is 0. Enter the weighted days each brand has behind at least one angle lane, and the number of active ads in the snapshot.';
+      return 'A value is out of range. The ad count must be between 1 and 100,000 and every weighted-day cell between 0 and 10,000,000.';
+    }
+    var top = M.topLane, tl = COMP_LABEL[top.leader];
+    if (M.classKey === 'thin'){
+      return 'Only ' + grp(M.ads) + ' ads and ' + grp(M.W) + ' weighted days in this snapshot — ' + grp(Math.max(0, MIN_ADS - Math.round(M.ads))) + ' ads and ' + grp(Math.max(0, MIN_W - M.W)) + ' weighted days short of the 30 ads / 600 weighted days gate. At this size one long-running ad can flip a lane\'s whitespace by 10 points; pull more live ads before briefing anything.';
+    }
+    if (M.classKey === 'crowded'){
+      var second = M.ranking.filter(function(L){ return L.id !== top.id; })[0];
+      return 'No lane clears the 85% whitespace line. The widest is <b>' + esc(top.name) + ' at ' + pct(top.ws) + '</b> (' + esc(tl) + ' puts ' + pct(top.leaderShare) + ' of its weighted days there) and ' + esc(second.name) + ' follows at ' + pct(second.ws) + '. This is a market where every angle is already paid for — beat the leader\'s hook in the widest lane rather than opening a new angle.';
+    }
+    if (M.classKey === 'noProof'){
+      return '<b>' + esc(top.name) + '</b> is ' + pct(top.ws) + ' whitespace — ' + esc(tl) + ' puts only ' + pct(top.leaderShare) + ' of its days there — but the lane carries ' + grp(top.laneW) + ' weighted days, <b>' + pct(top.laneShare) + '</b> of the snapshot, under the 10% proof line. Wide whitespace with no attention can be an untested angle or one that does not sell: test one concept for 30 days before you brief three.';
+    }
+    if (M.classKey === 'dominant'){
+      var ml = M.marketLeader, weak = M.weakLane[ml];
+      return '<b>' + esc(COMP_LABEL[ml]) + '</b> holds <b>' + pct(M.share[ml]) + '</b> of the ' + grp(M.W) + ' weighted days — over the 50% gate. The map still finds an open lane (' + esc(top.name) + ', ' + pct(top.ws) + ' whitespace, ' + pct(top.laneShare) + ' attention), but the first job is to read ' + esc(COMP_LABEL[ml]) + '\'s longest-running ads in ' + esc(M.strongLane[ml].name) + ' (' + pct(M.strongLane[ml].sh[ml]) + ' of its days) and attack its weakest lane: ' + esc(weak.name) + ', where it puts only ' + pct(weak.sh[ml]) + ' of its days (whitespace ' + pct(weak.ws) + ').';
+    }
+    if (M.classKey === 'partial'){
+      var empty = M.lanes.filter(function(L){ return L.laneW <= 0; }).map(function(L){ return L.name; });
+      return 'Only <b>' + M.coveredLanes + ' of the 7 lanes</b> carry weighted days: ' + esc(empty.join(', ')) + ' ' + (empty.length === 1 ? 'is' : 'are') + ' empty. An empty lane is usually an untagged lane — tag the ads you already have across all seven angles before you brief against it.';
+    }
+    var q = M.ranking.filter(function(L){ return L.id !== top.id && L.ws >= OPEN_CUT - 1e-12; });
+    var qTxt = q.length ? (' The next two rows of the queue are ' + esc(q[0].name) + ' (' + pct(q[0].ws) + ') and ' + (q[1] ? esc(q[1].name) + ' (' + pct(q[1].ws) + ')' : 'the rest of the ledger') + '.') : '';
+    return '<b>' + esc(top.name) + '</b> is ' + pct(top.ws) + ' whitespace: no competitor puts more than ' + pct(top.leaderShare) + ' of its own weighted days there (' + esc(tl) + '), and the lane still carries ' + grp(top.laneW) + ' weighted days — <b>' + pct(top.laneShare) + '</b> of the snapshot. Brief three hooks in ' + esc(top.name) + ' first.' + qTxt;
+  }
+
+  function gatePassCount(M){ return M.ok ? M.gates : 0; }
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    var c = M.gates;
+    if (c === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    if (c >= 3) return {txt: c + ' OF 5 GATES PASS', cls: 'pill--warn'};
+    return {txt: c + ' OF 5 GATES PASS', cls: 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Snapshot</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var rows = [
+      ['Sample', M.g1, clamp(Math.min(M.ads / MIN_ADS, M.W / MIN_W), 0, 1), grp(M.ads) + ' ads · ' + grp(M.W) + ' W'],
+      ['Open lane', M.g2, clamp(M.topLane.ws / OPEN_CUT, 0, 1), pct(M.topLane.ws) + ' ws'],
+      ['Proof', M.g3, clamp(M.topLane.laneShare / PROOF_CUT, 0, 1), pct(M.topLane.laneShare) + ' of W'],
+      ['No dominant brand', M.g4, clamp(DOMINANT_CUT / Math.max(M.share[M.marketLeader], 1e-9), 0, 1), COMP_LABEL[M.marketLeader] + ' ' + pct(M.share[M.marketLeader])],
+      ['Coverage', M.g5, M.coveredLanes / 7, M.coveredLanes + ' of 7 lanes']
+    ];
+    var out = '';
+    rows.forEach(function(r){
+      out += '<div class="gate-row' + (r[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(r[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(r[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(r[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: 30+ ads and 600+ weighted days · widest lane whitespace ≥ 85% · that lane carries ≥ 10% of weighted days · no brand over 50% of weighted days · 5+ of 7 lanes covered.';
+    var fails = [];
+    if (!M.g1) fails.push('sample (30 ads, 600 weighted days)');
+    if (!M.g2) fails.push('open lane (whitespace ≥ 85%)');
+    if (!M.g3) fails.push('proof (the top lane carries ≥ 10% of weighted days)');
+    if (!M.g4) fails.push('concentration (' + COMP_LABEL[M.marketLeader] + ' holds ' + pct(M.share[M.marketLeader]) + ' of weighted days)');
+    if (!M.g5) fails.push('coverage (' + M.coveredLanes + ' of 7 lanes carry weighted days)');
+    if (!fails.length) return 'All five gates pass on this snapshot: the top lane is open with proof, no brand owns the market and the snapshot is large enough to read.';
+    return 'Fails: ' + fails.join('; ') + '. Gates: at least 30 ads and 600 weighted days · widest lane whitespace ≥ 85% · that lane carries ≥ 10% of weighted days · no brand above 50% of weighted days · at least 5 of 7 lanes covered.';
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + (fs || 11) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function labelBox(x, y, s, fs, anchor){
+    var w = tw(s, fs);
+    var x0 = anchor === 'end' ? x - w : (anchor === 'middle' ? x - w / 2 : x);
+    return {x0: x0, x1: x0 + w, y0: y - fs - 1, y1: y + 3};
+  }
+  function makePlacer(W, H){
+    var placed = [];
+    function hits(b){
+      for (var j = 0; j < placed.length; j++){
+        var o = placed[j];
+        if (b.x0 < o.x1 + 1 && b.x1 > o.x0 - 1 && b.y0 < o.y1 + 1 && b.y1 > o.y0 - 1) return true;
+      }
+      return false;
+    }
+    return {
+      reserve: function(x, y, s, fs, anchor){ placed.push(labelBox(x, y, s, fs, anchor || 'start')); },
+      place: function(cands, s, fs, fill, weight){
+        for (var i = 0; i < cands.length; i++){
+          var anc = cands[i].anchor || 'start';
+          var b = labelBox(cands[i].x, cands[i].y, s, fs, anc);
+          if (b.x0 >= 0.5 && b.x1 <= W - 0.5 && b.y0 >= 0.5 && b.y1 <= H - 0.5 && !hits(b)){
+            placed.push(b);
+            return txt(cands[i].x, cands[i].y, s, fs, fill, anc === 'start' ? null : anc, weight);
+          }
+        }
+        var c = cands[cands.length - 1], a2 = c.anchor || 'start';
+        placed.push(labelBox(c.x, c.y, s, fs, a2));
+        return txt(c.x, c.y, s, fs, fill, a2 === 'start' ? null : a2, weight);
+      }
+    };
+  }
+
+  // ---- chart 1: whitespace by lane ----
+  function gapSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 224 : 256;
+    if (!M.ok) return msgSvg(W, H, 'Enter the snapshot to see the gap map.', compact ? 10 : 11);
+    var lblW = compact ? 78 : 114, rightW = compact ? 72 : 106;
+    var padL = 2, padR = 2;
+    var x0 = padL + lblW, x1 = W - padR - rightW;
+    var top = compact ? 36 : 42, bottom = compact ? 202 : 222;
+    var pitch = (bottom - top) / 7;
+    function xf(ws){ return x0 + clamp(ws, 0, 1) * (x1 - x0); }
+    var s = svgOpen(W, H, 'Whitespace by lane: the widest open lane is ' + M.topLane.name + ' at ' + pct(M.topLane.ws) + ' whitespace.');
+    var fsT = compact ? 7.0 : 10;
+    s += txt(0, compact ? 10 : 14, 'WHITESPACE BY LANE · DASHED = 85% OPEN / 65% CONTESTED', fsT, '#8e8981');
+    var pl = makePlacer(W, H);
+    pl.reserve(0, compact ? 10 : 14, 'WHITESPACE BY LANE · DASHED = 85% OPEN / 65% CONTESTED', fsT, 'start');
+    // thresholds
+    [0.85, 0.65].forEach(function(t){
+      var xt = xf(t);
+      s += '<line x1="' + xt.toFixed(1) + '" y1="' + (top - 2) + '" x2="' + xt.toFixed(1) + '" y2="' + bottom + '" stroke="#b9b4ab" stroke-width="1" stroke-dasharray="3 3"></line>';
+    });
+    var fsX = compact ? 6.8 : 9;
+    var yTick = bottom + (compact ? 11 : 14);
+    [['65%', 0.65], ['85%', 0.85]].forEach(function(tv){
+      var xt = xf(tv[1]);
+      var anc = (xt > W - 24) ? 'end' : 'middle';
+      var tx = anc === 'end' ? Math.min(xt + 4, W - 1) : xt;
+      s += txt(tx, yTick, tv[0], fsX, '#6e6a63', anc);
+      pl.reserve(tx, yTick, tv[0], fsX, anc);
+    });
+    var fsL = compact ? 7.3 : 9.3;
+    var fsR = compact ? 7.1 : 9.2;
+    M.ranking.forEach(function(L, i){
+      var yMid = top + pitch * (i + 0.5);
+      var barH = compact ? 7 : 9;
+      var baseY = yMid + fsL * 0.34;
+      s += txt(x0 - 4, baseY, L.name, fsL, '#16161a', 'end');
+      pl.reserve(x0 - 4, baseY, L.name, fsL, 'end');
+      s += '<rect x="' + x0.toFixed(1) + '" y="' + (yMid - barH / 2).toFixed(1) + '" width="' + (x1 - x0).toFixed(1) + '" height="' + barH + '" fill="#f4f2ee"></rect>';
+      if (L.laneW > 0){
+        var bw = Math.max(1, xf(L.ws) - x0);
+        s += '<rect x="' + x0.toFixed(1) + '" y="' + (yMid - barH / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + barH + '" fill="' + BAR_COLOR[L.read] + '"></rect>';
+      }
+      var rl = (L.laneW > 0 ? pct(L.ws) + ' ' + READ_LABEL[L.read] : 'NO ADS');
+      s += txt(W - padR, baseY, rl, fsR, L.laneW > 0 ? READ_COLOR[L.read] : '#6e6a63', 'end', '600');
+      pl.reserve(W - padR, baseY, rl, fsR, 'end');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function gapNote(M){
+    if (!M.ok) return 'Enter the snapshot to see the gap map.';
+    var open = M.openLanes.map(function(L){ return L.name + ' ' + pct(L.ws) + ' (' + COMP_LABEL[L.leader] + ' ' + pct(L.leaderShare) + ')'; });
+    var s = 'Whitespace = 1 − the largest share any one competitor puts into a lane (its weighted days in the lane ÷ its own weighted days). The dashed lines are the 85% open line and the 65% contested line. ';
+    s += 'Open lanes on this snapshot: ' + (open.length ? open.join(', ') : 'none') + '. ';
+    s += 'Most crowded: ' + M.crowdedLane.name + ' at ' + pct(M.crowdedLane.leaderShare) + ' leader share (' + COMP_LABEL[M.crowdedLane.leader] + '), ' + pct(M.crowdedLane.ws) + ' whitespace.';
+    return s;
+  }
+
+  // ---- chart 2: gap map grid ----
+  function brandColor(v){
+    if (v >= 0.30) return {bg: '#2d2d33', fg: '#ffffff'};
+    if (v >= 0.20) return {bg: '#77736b', fg: '#ffffff'};
+    if (v >= 0.12) return {bg: '#cfc9bf', fg: '#16161a'};
+    if (v > 0) return {bg: '#f1eee8', fg: '#16161a'};
+    return {bg: '#faf9f7', fg: '#8e8981'};
+  }
+
+  function mapSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 224 : 256;
+    if (!M.ok) return msgSvg(W, H, 'Enter the snapshot to see the gap map grid.', compact ? 10 : 11);
+    var colLane = compact ? 76 : 130, colBrand = compact ? 48 : 84, colRight = compact ? 92 : 132;
+    var total = colLane + colBrand * 3 + colRight;
+    var off = Math.max(2, (W - total) / 2);
+    var xLane = off, xBrand0 = off + colLane, xRight = off + colLane + colBrand * 3;
+    var hTop = compact ? 28 : 34, hH = compact ? 14 : 18;
+    var rTop = hTop + hH, rBottom = compact ? 212 : 230;
+    var rh = (rBottom - rTop) / 7;
+    var s = svgOpen(W, H, 'Gap map grid: each brand’s share of its own weighted days in the seven angle lanes. The top lane is ' + M.topLane.name + '.');
+    var fsT = compact ? 7.0 : 10;
+    s += txt(0, compact ? 10 : 14, 'GAP MAP · CELL = SHARE OF THAT BRAND\'S OWN WEIGHTED DAYS', fsT, '#8e8981');
+    var fsG = compact ? 6.4 : 8.6;
+    s += txt(0, compact ? 20 : 25, 'DARK = HIGHER SHARE · RED OUTLINE = LANE LEADER · RIGHT = WHITESPACE', fsG, '#8e8981');
+    var fsH = compact ? 6.8 : 8.8;
+    var hy = hTop + hH - (compact ? 3 : 4);
+    s += txt(xLane, hy, 'LANE', fsH, '#6e6a63', null, '600');
+    COMPS.forEach(function(c, j){
+      var cx = xBrand0 + j * colBrand + colBrand / 2;
+      s += txt(cx, hy, compact ? c.toUpperCase() : COMP_LABEL[c].toUpperCase(), fsH, '#6e6a63', 'middle', '600');
+    });
+    s += txt(xRight, hy, 'WHITESPACE', fsH, '#6e6a63', null, '600');
+    var fsL = compact ? 7.2 : 9.2;
+    var fsC = compact ? 6.9 : 9.0;
+    M.ranking.forEach(function(L, i){
+      var y0 = rTop + i * rh;
+      var baseY = y0 + rh / 2 + fsL * 0.34;
+      s += txt(xLane, baseY, L.name, fsL, '#16161a', null, null);
+      COMPS.forEach(function(c, j){
+        var v = L.sh[c];
+        var col = brandColor(v);
+        var x = xBrand0 + j * colBrand + 1;
+        var isLead = (L.leader === c);
+        s += '<rect x="' + x.toFixed(1) + '" y="' + (y0 + 1.5).toFixed(1) + '" width="' + (colBrand - 2).toFixed(1) + '" height="' + (rh - 3).toFixed(1) + '" fill="' + col.bg + '"' + (isLead ? ' stroke="#a8432a" stroke-width="1.3"' : '') + '></rect>';
+        var txtr = v > 0 ? (v * 100).toFixed(1) + '%' : '—';
+        s += txt(x + (colBrand - 2) / 2, baseY, txtr, fsC, col.fg, 'middle', isLead ? '600' : null);
+      });
+      var rl = (L.laneW > 0 ? pct(L.ws) + ' ' + READ_LABEL[L.read] : 'NO ADS');
+      s += txt(xRight, baseY, rl, fsC, L.laneW > 0 ? READ_COLOR[L.read] : '#6e6a63', null, '600');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function mapNote(M){
+    if (!M.ok) return 'Enter the snapshot to see the gap map grid.';
+    var s = 'Each cell is that brand\'s share of its own weighted days — the seven cells of a brand sum to 100%. ';
+    s += 'The darkest cell in a row (outlined in red) is the leader; the right column is the lane\'s whitespace and reading. ';
+    s += 'Attention — the lane\'s share of all weighted days — is in the lane ledger below: ' + M.bigLane.name + ' is the largest at ' + pct(M.bigLane.laneShare) + '.';
+    return s;
+  }
+
+  // ---- tables ----
+  function laneHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var out = '';
+    M.ranking.forEach(function(L, i){
+      var lead = L.leader ? COMP_LABEL[L.leader] + ' · ' + pct(L.leaderShare) : '—';
+      var sub = '<span class="sub">lead ' + (L.lead * 100).toFixed(1) + ' pts</span>';
+      out += '<tr' + (i === 0 ? ' class="is-now"' : '') + '>'
+        + '<td><b>' + esc(L.name) + '</b>' + (L.laneW > 0 ? sub : '') + '</td>'
+        + '<td>' + (L.laneW > 0 ? grp(L.laneW) : '—') + '</td>'
+        + '<td class="hide-sm">' + (L.laneW > 0 ? pct(L.laneShare) : '—') + '</td>'
+        + '<td class="lft">' + esc(lead) + '</td>'
+        + '<td class="hide-sm">' + (L.laneW > 0 ? pct(L.ws) : '—') + '</td>'
+        + '<td><span class="read ' + READ_CLS[L.read] + '">' + READ_LABEL[L.read] + '</span></td>'
+        + '</tr>';
+    });
+    return out;
+  }
+
+  function laneNote(M){
+    if (!M.ok) return 'Enter the snapshot to see the lane ledger.';
+    return 'Sorted by whitespace, top lane first (highlighted — that is the brief). Leader = the brand with the biggest share of its own weighted days in the lane, and its leader share; the lead over 2nd sits under the lane name (leader share − the second-largest lane share). Whitespace = 1 − leader share. Share of market = the lane\'s weighted days ÷ all weighted days (the proof line is 10%).';
+  }
+
+  function compHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var out = '';
+    COMPS.forEach(function(c){
+      out += '<tr>'
+        + '<td><b>' + esc(COMP_LABEL[c]) + '</b></td>'
+        + '<td>' + grp(M.tot[c]) + '</td>'
+        + '<td class="hide-sm">' + pct(M.share[c]) + '</td>'
+        + '<td class="lft">' + esc(M.strongLane[c].name) + ' · ' + pct(M.strongLane[c].sh[c]) + '</td>'
+        + '<td>' + M.lanesLed[c] + ' of 7</td>'
+        + '<td class="lft hide-sm">' + esc(M.weakLane[c].name) + ' · ' + pct(M.weakLane[c].sh[c]) + '</td>'
+        + '</tr>';
+    });
+    return out;
+  }
+
+  function compNote(M){
+    if (!M.ok) return 'Enter the snapshot to see the three brands.';
+    return 'Strongest / weakest lane = where the brand puts the most / least of its own weighted days. Lanes led = lanes where the brand has the largest own share. The market leader holds ' + pct(M.share[M.marketLeader]) + ' of weighted days (gate: 50%).';
+  }
+
+  function queueHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var out = '';
+    M.ranking.slice(0, 3).forEach(function(L, i){
+      out += '<tr' + (i === 0 ? ' class="is-now"' : '') + '>'
+        + '<td><b>' + (i + 1) + '</b></td>'
+        + '<td class="lft"><b>' + esc(L.name) + '</b></td>'
+        + '<td>' + (L.laneW > 0 ? pct(L.ws) : '—') + '</td>'
+        + '<td class="lft">' + (L.leader ? esc(COMP_LABEL[L.leader]) + ' · ' + pct(L.leaderShare) : '—') + '</td>'
+        + '<td class="hide-sm">' + (L.laneW > 0 ? pct(L.laneShare) : '—') + '</td>'
+        + '<td><span class="read ' + READ_CLS[L.read] + '">' + READ_LABEL[L.read] + '</span></td>'
+        + '</tr>';
+    });
+    return out;
+  }
+
+  function queueNote(M){
+    if (!M.ok) return 'Enter the snapshot to see the brief queue.';
+    return 'The top three lanes by whitespace. A lane becomes a brief only when it clears both the 85% whitespace gate and the 10% proof gate — on this snapshot ' + (M.g2 && M.g3 ? 'the top lane clears both.' : 'the gates say wait or test first (see Fix #1).');
+  }
+
+  function shareParams(M){
+    var i = M.inp, out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + i[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function jsonObj(M){
+    var o = {
+      tool: 'competitor-ad-gap-calculator', version: '2026-12-23',
+      generated: (new Date()).toISOString().slice(0, 10),
+      data: {activeAds: M.inp.ads, weightedDaysByLane: {}}
+    };
+    LANES.forEach(function(l){
+      o.data.weightedDaysByLane[l.id] = {a: M.inp['w_' + l.id + '_a'], b: M.inp['w_' + l.id + '_b'], c: M.inp['w_' + l.id + '_c']};
+    });
+    if (!M.ok) { o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {openCutPct: OPEN_CUT * 100, widestCutPct: WIDEST_CUT * 100, contestedCutPct: CONTESTED_CUT * 100,
+      proofCutPct: PROOF_CUT * 100, dominantCutPct: DOMINANT_CUT * 100, minAds: MIN_ADS, minWeightedDays: MIN_W, coverageMinLanes: COVERAGE_MIN};
+    o.outputs = {
+      totalWeightedDays: r2(M.W), ads: M.ads, averageDaysLive: r2(M.avgDays),
+      marketShare: {a: r4(M.share.a), b: r4(M.share.b), c: r4(M.share.c)},
+      widestOpenLane: M.topLane.id, widestOpenLaneWhitespace: r4(M.topLane.ws),
+      widestOpenLaneLeader: M.topLane.leader, widestOpenLaneLeaderShare: r4(M.topLane.leaderShare),
+      widestOpenLaneAttention: r4(M.topLane.laneShare), widestOpenLaneWeightedDays: r2(M.topLane.laneW),
+      openLanes: M.openLanes.length, coveredLanes: M.coveredLanes,
+      marketLeader: M.marketLeader, marketLeaderShare: r4(M.share[M.marketLeader]),
+      mostCrowdedLane: M.crowdedLane.id, mostCrowdedLaneWhitespace: r4(M.crowdedLane.ws),
+      largestLane: M.bigLane.id, largestLaneShare: r4(M.bigLane.laneShare),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {sample: M.g1, openLane: M.g2, proof: M.g3, noDominantBrand: M.g4, coverage: M.g5};
+    o.lanes = M.ranking.map(function(L){
+      return {lane: L.id, label: L.name, weightedDays: r2(L.laneW), attention: r4(L.laneShare),
+        shares: {a: r4(L.sh.a), b: r4(L.sh.b), c: r4(L.sh.c)},
+        leader: L.leader, leaderShare: r4(L.leaderShare), leadOverSecond: r4(L.lead), whitespace: r4(L.ws),
+        proof: L.proof, read: L.read};
+    });
+    o.brands = COMPS.map(function(c){
+      return {brand: c, label: COMP_LABEL[c], weightedDays: r2(M.tot[c]), share: r4(M.share[c]),
+        strongestLane: M.strongLane[c].id, strongestLaneShare: r4(M.strongLane[c].sh[c]),
+        weakestLane: M.weakLane[c].id, weakestLaneShare: r4(M.weakLane[c].sh[c]), lanesLed: M.lanesLed[c]};
+    });
+    o.briefQueue = M.ranking.slice(0, 3).map(function(L, i){
+      return {rank: i + 1, lane: L.id, label: L.name, whitespace: r4(L.ws), leader: L.leader,
+        leaderShare: r4(L.leaderShare), attention: r4(L.laneShare), read: L.read};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Competitor ad gap map & weighted share calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok) { row('inputs', 'incomplete'); return L.join('\n'); }
+    row('active_ads', M.ads);
+    row('total_weighted_days', M.W.toFixed(2));
+    row('average_days_live', M.avgDays.toFixed(2));
+    LANES.forEach(function(l){
+      COMPS.forEach(function(c){ row('weighted_days_' + l.id + '_' + c, M.inp['w_' + l.id + '_' + c].toFixed(2)); });
+    });
+    row('market_share_a', M.share.a.toFixed(4));
+    row('market_share_b', M.share.b.toFixed(4));
+    row('market_share_c', M.share.c.toFixed(4));
+    row('widest_open_lane', M.topLane.id);
+    row('widest_open_lane_whitespace', M.topLane.ws.toFixed(4));
+    row('widest_open_lane_leader', M.topLane.leader);
+    row('widest_open_lane_leader_share', M.topLane.leaderShare.toFixed(4));
+    row('widest_open_lane_attention', M.topLane.laneShare.toFixed(4));
+    row('widest_open_lane_weighted_days', M.topLane.laneW.toFixed(2));
+    row('open_lanes', M.openLanes.length);
+    row('covered_lanes', M.coveredLanes);
+    row('market_leader', M.marketLeader);
+    row('market_leader_share', M.share[M.marketLeader].toFixed(4));
+    row('most_crowded_lane', M.crowdedLane.id);
+    row('most_crowded_lane_whitespace', M.crowdedLane.ws.toFixed(4));
+    row('largest_lane', M.bigLane.id);
+    row('largest_lane_share', M.bigLane.laneShare.toFixed(4));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('lane,label,weighted_days,attention,share_a,share_b,share_c,leader,leader_share,lead_over_second,whitespace,proof,read');
+    M.ranking.forEach(function(Ln){
+      L.push([Ln.id, '"' + Ln.name + '"', Ln.laneW.toFixed(2), Ln.laneShare.toFixed(4), Ln.sh.a.toFixed(4), Ln.sh.b.toFixed(4), Ln.sh.c.toFixed(4),
+        Ln.leader || '', Ln.leaderShare.toFixed(4), Ln.lead.toFixed(4), Ln.ws.toFixed(4), Ln.proof ? 'yes' : 'no', Ln.read].join(','));
+    });
+    L.push('');
+    L.push('brand,label,weighted_days,share,strongest_lane,strongest_lane_share,weakest_lane,weakest_lane_share,lanes_led');
+    COMPS.forEach(function(c){
+      L.push([c, '"' + COMP_LABEL[c] + '"', M.tot[c].toFixed(2), M.share[c].toFixed(4), M.strongLane[c].id,
+        M.strongLane[c].sh[c].toFixed(4), M.weakLane[c].id, M.weakLane[c].sh[c].toFixed(4), M.lanesLed[c]].join(','));
+    });
+    L.push('');
+    L.push('rank,lane,whitespace,leader,leader_share,attention,read');
+    M.ranking.slice(0, 3).forEach(function(Ln, i){
+      L.push([i + 1, Ln.id, Ln.ws.toFixed(4), Ln.leader || '', Ln.leaderShare.toFixed(4), Ln.laneShare.toFixed(4), Ln.read].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('**Competitor ad gap map — ' + grp(M.inp.ads) + ' active ads, three brands**');
+    L.push('');
+    if (!M.ok) { L.push('Inputs incomplete.'); return L.join('\n'); }
+    L.push(grp(M.ads) + ' ads · ' + grp(M.W) + ' weighted days · ' + M.avgDays.toFixed(1) + ' days live on average · Brand A ' + grp(M.tot.a) + ' (' + pct(M.share.a) + ') · Brand B ' + grp(M.tot.b) + ' (' + pct(M.share.b) + ') · Brand C ' + grp(M.tot.c) + ' (' + pct(M.share.c) + ')');
+    L.push('**Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('- Widest open lane: ' + M.topLane.name + ' — ' + pct(M.topLane.ws) + ' whitespace · leader ' + COMP_LABEL[M.topLane.leader] + ' ' + pct(M.topLane.leaderShare) + ' · attention ' + pct(M.topLane.laneShare) + ' (' + grp(M.topLane.laneW) + ' weighted days)');
+    L.push('- Open lanes (whitespace ≥ 85%): ' + M.openLanes.length + ' of 7 · market leader ' + COMP_LABEL[M.marketLeader] + ' ' + pct(M.share[M.marketLeader]) + ' of weighted days');
+    L.push('- Most crowded lane: ' + M.crowdedLane.name + ' — ' + pct(M.crowdedLane.ws) + ' whitespace (' + COMP_LABEL[M.crowdedLane.leader] + ' ' + pct(M.crowdedLane.leaderShare) + ') · largest lane: ' + M.bigLane.name + ' ' + pct(M.bigLane.laneShare));
+    L.push('- Gates: ' + M.gates + ' of 5');
+    L.push('');
+    L.push('**Lane ledger**');
+    M.ranking.forEach(function(Ln){
+      L.push('- ' + Ln.name + ': ' + grp(Ln.laneW) + ' weighted days · ' + pct(Ln.laneShare) + ' of market · leader ' + COMP_LABEL[Ln.leader] + ' ' + pct(Ln.leaderShare) + ' · whitespace ' + pct(Ln.ws) + ' · ' + READ_LABEL[Ln.read]);
+    });
+    L.push('');
+    L.push('**The three brands**');
+    COMPS.forEach(function(c){
+      L.push('- ' + COMP_LABEL[c] + ': ' + grp(M.tot[c]) + ' weighted days (' + pct(M.share[c]) + ') · strongest ' + M.strongLane[c].name + ' ' + pct(M.strongLane[c].sh[c]) + ' · weakest ' + M.weakLane[c].name + ' ' + pct(M.weakLane[c].sh[c]) + ' · leads ' + M.lanesLed[c] + ' of 7 lanes');
+    });
+    L.push('');
+    L.push('**Brief queue**');
+    M.ranking.slice(0, 3).forEach(function(Ln, i){
+      L.push((i + 1) + '. ' + Ln.name + ' — ' + pct(Ln.ws) + ' whitespace · leader ' + COMP_LABEL[Ln.leader] + ' ' + pct(Ln.leaderShare) + ' · attention ' + pct(Ln.laneShare) + ' · ' + READ_LABEL[Ln.read]);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Competitor Ad Gap Map & Weighted Share Calculator — https://hmadae.github.io/tools/competitor-ad-gap-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else { fallbackCopy(t, okMsg); }
+  }
+
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) btns[i].className = (name && btns[i].getAttribute('data-preset') === name) ? 'preset is-on' : 'preset';
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ if (c[id] != null) $(id).value = c[id]; });
+  }
+
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  function renderAllEmpty(){
+    ['st-w', 'st-open', 'st-leader', 'st-proof', 'st-lanes', 'st-mkt', 'st-crowd', 'st-big',
+     'st-w-s', 'st-open-s', 'st-leader-s', 'st-proof-s', 'st-lanes-s', 'st-mkt-s', 'st-crowd-s', 'st-big-s'].forEach(function(id){ setText(id, '—'); });
+    ['stat-w', 'stat-open', 'stat-leader', 'stat-proof', 'stat-lanes', 'stat-mkt', 'stat-crowd', 'stat-big'].forEach(function(id){ setCls(id, 'stat'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('gap-chart', gapSvg(M, {compact: false})); setText('gap-note', gapNote(M));
+      setHtml('map-chart', mapSvg(M, {compact: false})); setText('map-note', mapNote(M));
+      setHtml('lane-body', laneHtml(M)); setText('lane-note', laneNote(M));
+      setHtml('comp-body', compHtml(M)); setText('comp-note', compNote(M));
+      setHtml('queue-body', queueHtml(M)); setText('queue-note', queueNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, gapSvg(M, {compact: false}), mapSvg(M, {compact: false}));
+      return;
+    }
+
+    // ---- stats ----
+    setText('st-w', grp(M.W));
+    setText('st-w-s', grp(M.ads) + ' ads · avg ' + M.avgDays.toFixed(1) + ' days live');
+    setCls('stat-w', 'stat');
+
+    setText('st-open', M.topLane.name);
+    setText('st-open-s', pct(M.topLane.ws) + ' whitespace · ' + grp(M.topLane.laneW) + ' weighted days');
+    setCls('stat-open', 'stat ' + (M.g2 ? 'is-pos' : 'is-neg'));
+
+    setText('st-leader', pct(M.topLane.leaderShare));
+    setText('st-leader-s', COMP_LABEL[M.topLane.leader] + ' · share of its own weighted days');
+    setCls('stat-leader', 'stat');
+
+    setText('st-proof', pct(M.topLane.laneShare));
+    setText('st-proof-s', grp(M.topLane.laneW) + ' weighted days · gate 10%');
+    setCls('stat-proof', 'stat ' + (M.g3 ? 'is-pos' : 'is-neg'));
+
+    setText('st-lanes', M.openLanes.length + ' of 7');
+    setText('st-lanes-s', 'whitespace ≥ 85% · lanes at open line');
+    setCls('stat-lanes', 'stat ' + (M.openLanes.length ? 'is-pos' : 'is-neg'));
+
+    setText('st-mkt', COMP_LABEL[M.marketLeader]);
+    setText('st-mkt-s', pct(M.share[M.marketLeader]) + ' of weighted days · gate ≤ 50%');
+    setCls('stat-mkt', 'stat ' + (M.g4 ? 'is-pos' : 'is-neg'));
+
+    setText('st-crowd', M.crowdedLane.name);
+    setText('st-crowd-s', COMP_LABEL[M.crowdedLane.leader] + ' ' + pct(M.crowdedLane.leaderShare) + ' · ws ' + pct(M.crowdedLane.ws));
+    setCls('stat-crowd', 'stat ' + (M.crowdedLane.ws < CONTESTED_CUT ? 'is-neg' : ''));
+
+    setText('st-big', pct(M.bigLane.laneShare));
+    setText('st-big-s', M.bigLane.name + ' · ' + grp(M.bigLane.laneW) + ' weighted days');
+    setCls('stat-big', 'stat');
+
+    // ---- verdict ----
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    // ---- gates ----
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setHtml('gate-text', gateText(M));
+
+    // ---- charts ----
+    var host = $('gap-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var gapHtml = gapSvg(M, {compact: compact});
+    var mapHtml = mapSvg(M, {compact: compact});
+    setHtml('gap-chart', gapHtml); setText('gap-note', gapNote(M));
+    setHtml('map-chart', mapHtml); setText('map-note', mapNote(M));
+
+    // ---- tables ----
+    setHtml('lane-body', laneHtml(M)); setText('lane-note', laneNote(M));
+    setHtml('comp-body', compHtml(M)); setText('comp-note', compNote(M));
+    setHtml('queue-body', queueHtml(M)); setText('queue-note', queueNote(M));
+
+    // ---- fix ----
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, gapSvg(M, {compact: false}), mapSvg(M, {compact: false}));
+  }
+
+  function renderPrint(M, gapHtml, mapHtml){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setText('pr-verdict', '—');
+      setHtml('pr-gap', ''); setHtml('pr-map', ''); setHtml('pr-lanes', ''); setHtml('pr-comp', ''); setHtml('pr-queue', '');
+      setText('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var inRows = [
+      ['Active ads / weighted days / avg days live', grp(M.ads) + ' / ' + grp(M.W) + ' / ' + M.avgDays.toFixed(1)],
+      ['Brand A — weighted days / share', grp(M.tot.a) + ' / ' + pct(M.share.a)],
+      ['Brand B — weighted days / share', grp(M.tot.b) + ' / ' + pct(M.share.b)],
+      ['Brand C — weighted days / share', grp(M.tot.c) + ' / ' + pct(M.share.c)],
+      ['Largest lane by attention', M.bigLane.name + ' · ' + pct(M.bigLane.laneShare)]
+    ];
+    var outRows = [
+      ['Widest open lane', M.topLane.name + ' · ' + pct(M.topLane.ws) + ' whitespace'],
+      ['Leader there', COMP_LABEL[M.topLane.leader] + ' ' + pct(M.topLane.leaderShare)],
+      ['Proof in that lane', pct(M.topLane.laneShare) + ' (' + grp(M.topLane.laneW) + ' weighted days)'],
+      ['Open lanes (≥ 85% whitespace)', M.openLanes.length + ' of 7'],
+      ['Market leader', COMP_LABEL[M.marketLeader] + ' ' + pct(M.share[M.marketLeader]) + ' of weighted days'],
+      ['Most crowded lane', M.crowdedLane.name + ' · ' + COMP_LABEL[M.crowdedLane.leader] + ' ' + pct(M.crowdedLane.leaderShare)],
+      ['Largest lane', M.bigLane.name + ' · ' + pct(M.bigLane.laneShare)],
+      ['Gates passed', M.gates + ' of 5']
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-gap', gapHtml);
+    setHtml('pr-map', mapHtml);
+    var lh = '';
+    M.ranking.forEach(function(L){
+      lh += '<tr><td>' + esc(L.name) + '</td><td>' + grp(L.laneW) + '</td><td>' + pct(L.laneShare) + '</td><td>' + (L.leader ? esc(COMP_LABEL[L.leader]) : '—') + '</td><td>' + pct(L.leaderShare) + '</td><td>' + (L.lead * 100).toFixed(1) + ' pts</td><td>' + pct(L.ws) + '</td><td>' + READ_LABEL[L.read] + '</td></tr>';
+    });
+    setHtml('pr-lanes', lh);
+    var ch = '';
+    COMPS.forEach(function(c){
+      ch += '<tr><td>' + esc(COMP_LABEL[c]) + '</td><td>' + grp(M.tot[c]) + '</td><td>' + pct(M.share[c]) + '</td><td>' + esc(M.strongLane[c].name) + ' · ' + pct(M.strongLane[c].sh[c]) + '</td><td>' + M.lanesLed[c] + ' of 7</td><td>' + esc(M.weakLane[c].name) + ' · ' + pct(M.weakLane[c].sh[c]) + '</td></tr>';
+    });
+    setHtml('pr-comp', ch);
+    var qh = '';
+    M.ranking.slice(0, 3).forEach(function(L, i){
+      qh += '<tr><td>' + (i + 1) + '</td><td>' + esc(L.name) + '</td><td>' + pct(L.ws) + '</td><td>' + esc(COMP_LABEL[L.leader]) + ' · ' + pct(L.leaderShare) + '</td><td>' + pct(L.laneShare) + '</td><td>' + READ_LABEL[L.read] + '</td></tr>';
+    });
+    setHtml('pr-queue', qh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var h = '';
+    (M.checklist || []).forEach(function(c2, k){ h += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', h);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'open', changed = false, cfg = {}, k;
+    for (k in PRESETS.open) cfg[k] = PRESETS.open[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = Math.max(0, val); changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'open')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the lane ledger, the brand ledger and the brief queue.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, lanes, brands, brief queue and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__gap = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
