@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agency client profit &amp; retainer calculator — which client accounts actually pay</title>
+<meta name="description" content="Free agency client profit calculator: enter the retainer, ad-spend fee, hours, loaded hourly cost, tools and target margin for one client account. Get gross profit, margin, effective hourly rate, the retainer the account needs, the hours it can take, two stress tests (a 20% hour overrun, a 30% ad-spend cut), five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/agency-client-profit-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Agency client profit &amp; retainer calculator — which client accounts actually pay">
+<meta property="og:description" content="A $4,200 retainer + 10% of $30,000 is $7,200 a month; 28 hours at $62, $150 of tools and $300 of freelance is $2,186 to serve — $5,014 gross profit, a 69.6% margin, $257.14 an hour against a $155.00 target. Then stress it: hours +20%, ad spend −30%, a report that takes 5 of the 28 hours.">
+<meta property="og:url" content="https://hmadae.github.io/tools/agency-client-profit-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-agency-client-profit-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agency client profit &amp; retainer calculator — which client accounts actually pay">
+<meta name="twitter:description" content="Free, no login: enter one client's retainer, ad-spend fee, hours, loaded hourly cost, tools and target margin. Get the margin, the effective hourly rate, the retainer the account needs, the hours it can take, two stress tests, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-agency-client-profit-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- agency client profit & retainer calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+  .mx-row .l{font-size:11px;padding:4px 6px 4px 8px}
+  .mx-row input{font-size:12.5px;padding:7px 4px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:19px;line-height:1.1;margin:2px 0 3px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:8.4px;margin:0 0 4px}
+  #print-summary th,#print-summary td{text-align:left;padding:1.1px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.8px;line-height:1.4;border:1px solid #dcd9d3;padding:4px 7px;margin:0 0 5px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:100px}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Agency Client Profit & Retainer Calculator","url":"https://hmadae.github.io/tools/agency-client-profit-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for agency client profitability. Enter one client's monthly retainer, ad spend and fee %, hours, reporting hours, loaded hourly cost, tools, other direct costs, the team's billable capacity and a target gross margin. Get revenue, cost to serve, gross profit, margin, effective hourly rate against a target rate, the retainer the account needs, the most hours it can take, break-even hours, a 20% hour overrun and a 30% ad-spend cut, the reporting cost, capacity share, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-23","availability":"https://schema.org/InStock"},"featureList":["Inputs: monthly retainer, ad spend managed and fee %, hours on the account, reporting hours, loaded hourly cost, tools, other direct costs, the team's billable hours per month and a target gross margin","Revenue = retainer + ad spend × fee %; cost to serve = hours × hourly cost + tools + other direct costs; gross profit and gross margin","Effective hourly rate = revenue ÷ hours, against a target rate of hourly cost ÷ (1 − target margin)","The retainer the account needs for the target margin = cost ÷ (1 − target margin) − ad-spend fee; the most hours it can take at target margin; break-even hours","Two stress tests: a 20% hour overrun and a 30% ad-spend cut (plus both together) with the margin each leaves","The monthly report: reporting hours as a share of the account, its monthly and annual cost, the 20% line and the saving from cutting it","Capacity: the account's share of the team's billable month against a 25% line, clients of this size that fit and the capacity left","Five gates (target margin, a 20% hour overrun, a 30% ad-spend cut, reporting ≤ 20% of hours, one client ≤ 25% of capacity), a nine verdicts, Fix #1 and three checks","Two SVG charts: where the month's revenue goes (labour, tools and direct costs, profit against the target margin line) and the margin under stress (today, hours +20%, ad spend −30%, both)","Three ledgers: the month ledger, the hours ledger and the stress ledger","Copy CSV, Copy JSON, Copy Markdown summary, Copy share link (all 10 inputs in the URL) and a printable one-page summary","Five presets: a healthy retainer, a budget-shock risk, scope creep, a report-heavy account and an underpriced account","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Agency client profit & retainer calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the gross margin on a client account calculated?","acceptedAnswer":{"@type":"Answer","text":"Revenue is the monthly retainer plus the ad-spend fee (ad spend × fee %). Cost to serve is hours × loaded hourly cost, plus tools and other direct costs. Gross margin is (revenue − cost to serve) ÷ revenue. On the default account $4,200 + 10% of $30,000 = $7,200 of revenue against 28 hours × $62 + $150 + $300 = $2,186 of cost leaves $5,014 and a 69.6% margin."}},{"@type":"Question","name":"What goes into the loaded hourly cost?","acceptedAnswer":{"@type":"Answer","text":"Pay plus everything it takes to keep the person working: employer taxes and benefits, rent, software, and the share of the month that is not billable. Salary ÷ 2,080 is the direct wage and hides the rest. The default uses $62 an hour; the target rate at a 60.0% margin is $62 ÷ 0.40 = $155.00."}},{"@type":"Question","name":"What is the effective hourly rate, and how does it differ from the target rate?","acceptedAnswer":{"@type":"Answer","text":"The effective hourly rate is revenue ÷ hours — $7,200 ÷ 28 = $257.14 on the default. The target rate is the hourly cost grossed up for your target margin: $62 ÷ (1 − 60.0%) = $155.00. When the effective rate is under the target rate the account is underpriced; when it clears the target rate but the margin still misses, the hours are paying and tools or direct costs are the drag."}},{"@type":"Question","name":"How do I work out the retainer that hits my target margin?","acceptedAnswer":{"@type":"Answer","text":"Cost ÷ (1 − target margin) gives the revenue the target asks for; subtract the ad-spend fee and you have the retainer. On the default, $2,186 ÷ 0.40 = $5,465, minus the $3,000 fee = $2,465. You charge $4,200, so there is $1,735 of room. On the Supplements preset the same line is $4,550 against a $2,900 retainer — a $1,650 gap."}},{"@type":"Question","name":"Why does a 20% hour overrun matter so much?","acceptedAnswer":{"@type":"Answer","text":"Scope creeps in small amounts, so the page asks whether the account still clears its target after a 20% overrun. On the default 28 hours becomes 33.6, cost rises to $2,533 and the margin falls from 69.6% to 64.8% — still above the 60.0% target. On the Apparel preset the account is at 61.6% with only 1.3 hours of headroom, and the same overrun drops it to 54.4%."}},{"@type":"Question","name":"What is the 30% ad-spend cut test for?","acceptedAnswer":{"@type":"Answer","text":"An account paid mostly as a percentage of ad spend shrinks the moment the client cuts the budget. The page cuts ad spend 30% and re-reads the margin. On the default $30,000 → $21,000, the fee $3,000 → $2,100, revenue $6,300 and the margin 65.3%. On the Home goods preset, where 88.9% of revenue is the fee, the same cut takes the margin from 68.4% to 57.0% — under the target, and the retainer needs to rise from $500 to $750."}},{"@type":"Question","name":"Why is the monthly report capped at 20% of the account's hours?","acceptedAnswer":{"@type":"Answer","text":"Reporting and reconciliation is real work that pays no fee of its own, so the line is 20% of the account's hours. On the Beauty preset 8 of 26 hours is 30.8% — $480 a month and $5,760 a year at $60 an hour. At 20% the report can take 5.2 hours; cutting 2.8 hours saves $168 a month, $2,016 a year."}},{"@type":"Question","name":"What is the capacity gate?","acceptedAnswer":{"@type":"Answer","text":"One client may take no more than 25% of the team's billable month. On the default 28 of 160 hours is 17.5%, and 5.7 clients of this size fit (4.1 if each runs at its 39.2-hour ceiling). A client at 30% or more of the month is a capacity hog: cap it at 25% of capacity, split the work, or price the next one higher."}},{"@type":"Question","name":"What do the five presets show?","acceptedAnswer":{"@type":"Answer","text":"Skincare is the healthy retainer (5 of 5 gates); Home goods is a budget-shock risk (68.4% now, 57.0% after a 30% ad-spend cut); Apparel is scope creep (61.6% now, 1.3 hours of headroom, 54.4% at a 20% overrun); Beauty is report-heavy (8 of 26 hours on the monthly report); Supplements is underpriced (43.9%, raise the retainer $2,900 → $4,550 or cut to 25.0 hours)."}},{"@type":"Question","name":"Does the calculator connect to my time tracker or ad account?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 10 inputs in the URL, Copy CSV hands the ledgers to a sheet, Copy JSON and Copy Markdown hand the result to a client note or a partner, and Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Agency client profit &amp; retainer calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · agency unit economics · no login · runs in your browser</p>
+    <h1>Which client accounts actually pay — and what the retainer has to be?</h1>
+    <p class="lede"><strong>A $4,200 retainer plus 10% of $30,000 in ad spend is $7,200 a month.</strong> At 28 hours, a $62 loaded hourly cost, $150 of tools and $300 of freelance it costs <strong>$2,186 to serve</strong>: <strong>$5,014 gross profit, a 69.6% margin</strong>, an effective <strong>$257.14 an hour</strong> against a <strong>$155.00</strong> target. Then stress it — a 20% hour overrun, a 30% ad-spend cut, a monthly report that takes 5 of those hours. This calculator prices one client account: the margin, the effective rate, the retainer the account needs and the hour it tips.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">Skincare · healthy retainer</button>
+      <button class="preset" type="button" data-preset="shock">Home goods · budget-shock risk</button>
+      <button class="preset" type="button" data-preset="overrun">Apparel · scope creep</button>
+      <button class="preset" type="button" data-preset="report">Beauty · report-heavy</button>
+      <button class="preset" type="button" data-preset="underpriced">Supplements · underpriced</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The account</h2>
+        <div class="field">
+          <label for="retainer">Monthly retainer <span>what the client pays in cash</span></label>
+          <input id="retainer" type="number" min="0" max="1000000" step="50" value="4200" inputmode="decimal">
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="adSpend">Ad spend managed <span>$ / month</span></label>
+            <input id="adSpend" type="number" min="0" max="100000000" step="500" value="30000" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="feePct">Fee % of spend <span>10 = 10%</span></label>
+            <input id="feePct" type="number" min="0" max="50" step="0.5" value="10" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The work it takes</h2>
+        <div class="field">
+          <label for="hours">Hours on this client per month <span>report included</span></label>
+          <input id="hours" type="number" min="0.5" max="1000" step="0.5" value="28" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="reportHours">— of which the monthly report &amp; reconciliation <span>hours</span></label>
+          <input id="reportHours" type="number" min="0" max="1000" step="0.25" value="5" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="hourlyCost">Loaded cost per hour <span>pay + overhead ÷ billable hours</span></label>
+          <input id="hourlyCost" type="number" min="1" max="2000" step="1" value="62" inputmode="decimal">
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="tools">Tools &amp; software <span>$ / month</span></label>
+            <input id="tools" type="number" min="0" max="100000" step="10" value="150" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="otherCosts">Other direct costs <span>$ / month</span></label>
+            <input id="otherCosts" type="number" min="0" max="100000" step="10" value="300" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The team and the target</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="capacity">Team billable hours <span>per month</span></label>
+            <input id="capacity" type="number" min="1" max="2000" step="5" value="160" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="targetMargin">Target gross margin <span>% of revenue</span></label>
+            <input id="targetMargin" type="number" min="0" max="90" step="1" value="60" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Revenue</b> = retainer + ad spend × fee %. <b>Cost to serve</b> = hours × loaded hourly cost + tools + other direct costs. <b>Gross margin</b> = (revenue − cost) ÷ revenue. <b>Target rate</b> = hourly cost ÷ (1 − target margin). <b>Hours at target margin</b> = (revenue × (1 − target margin) − tools − other) ÷ hourly cost. <b>Other direct costs</b> are the freelance, creative and stock lines billed to this client.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-profit"><div class="k">Gross profit / month</div><div class="v" id="st-profit">—</div><div class="s" id="st-profit-s">—</div></div>
+          <div class="stat" id="stat-margin"><div class="k">Gross margin</div><div class="v" id="st-margin">—</div><div class="s" id="st-margin-s">—</div></div>
+          <div class="stat" id="stat-rate"><div class="k">Effective hourly rate</div><div class="v" id="st-rate">—</div><div class="s" id="st-rate-s">—</div></div>
+          <div class="stat" id="stat-rev"><div class="k">Monthly revenue</div><div class="v" id="st-rev">—</div><div class="s" id="st-rev-s">—</div></div>
+          <div class="stat" id="stat-cost"><div class="k">Cost to serve</div><div class="v" id="st-cost">—</div><div class="s" id="st-cost-s">—</div></div>
+          <div class="stat" id="stat-head"><div class="k">Hours headroom</div><div class="v" id="st-head">—</div><div class="s" id="st-head-s">—</div></div>
+          <div class="stat" id="stat-report"><div class="k">Report cost</div><div class="v" id="st-report">—</div><div class="s" id="st-report-s">—</div></div>
+          <div class="stat" id="stat-cap"><div class="k">Capacity used</div><div class="v" id="st-cap">—</div><div class="s" id="st-cap-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Where the month's revenue goes</h2>
+        <div class="chart" id="rev-chart">—</div>
+        <p class="calc-note" id="rev-note">—</p>
+
+        <h2 style="margin-top:20px">Margin under stress — hours +20%, ad spend −30%</h2>
+        <div class="chart" id="stress-chart">—</div>
+        <p class="calc-note" id="stress-note">—</p>
+
+        <h2 style="margin-top:20px">The month ledger</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="month-table">
+            <thead><tr><th>Line</th><th>This client</th><th>At target / line</th><th class="hide-sm">Read</th></tr></thead>
+            <tbody id="month-body"><tr><td colspan="4">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="month-note">—</p>
+
+        <h2 style="margin-top:20px">The hours ledger</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="hours-table">
+            <thead><tr><th>Line</th><th>Hours</th><th class="hide-sm">Cost / month</th><th>Share</th></tr></thead>
+            <tbody id="hours-body"><tr><td colspan="4">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="hours-note">—</p>
+
+        <h2 style="margin-top:20px">The stress ledger — two things clients do</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="stress-table">
+            <thead><tr><th>Scenario</th><th>Revenue</th><th class="hide-sm">Cost</th><th>Profit</th><th>Margin</th><th>Gate</th></tr></thead>
+            <tbody id="stress-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="stress-note2">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · White-Label Client Report Kit · $39</p>
+          <p class="res-next__t">This page prices the account. <b>White-Label Client Report Kit</b> is the 12-tab Google Sheets hub and Apps Script that turns the month's Meta, Google and Shopify exports into a normalised table, a monthly rollup against last month, last year and target, a 3-page Looker Studio report on the free Sheets connector, and the 5-bullet client email as a Gmail draft or a Google Doc. <b>$39</b>, 10 files, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/white-label-client-report-kit" rel="noopener">See the Client Report Kit — $39 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/white-label-client-report-kit.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter. It does not read a time tracker, a bank account, an ad account or a store. The hours, the loaded hourly cost and the target margin are your own judgment calls written out in full — press a preset to see a worked account, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">An agency retainer is not the price of the work — it is the price of the hours. Most agencies can tell you what a client was quoted. Fewer can tell you what the account left after the hours it actually took, the tools billed to it and the freelance invoice that came with it — or what happens to that number when the client asks for "a bit more" or cuts the ad budget by a third. That is the whole arithmetic on this page: revenue, cost to serve, the margin, the effective hourly rate, and the two stress tests that separate a healthy account from one that only looks healthy.</p>
+
+    <h2>What an account earns and what it costs</h2>
+    <p>Start with the two sides of one client, one month.</p>
+    <ul>
+      <li><b>Revenue</b> = the monthly retainer + the ad-spend fee (ad spend × fee %). On the default account: $4,200 + 10% of $30,000 = $4,200 + $3,000 = <b>$7,200</b>.</li>
+      <li><b>Cost to serve</b> = hours × loaded hourly cost + tools + other direct costs. 28 hours × $62 = $1,736, plus $150 of tools and $300 of freelance = <b>$2,186</b>.</li>
+      <li><b>Gross profit</b> = revenue − cost to serve = $7,200 − $2,186 = <b>$5,014</b> a month, $60,168 a year.</li>
+      <li><b>Gross margin</b> = gross profit ÷ revenue = <b>69.6%</b>, against a 60.0% target.</li>
+    </ul>
+    <p>The loaded hourly cost is the input that gets fudged most. Salary ÷ 2,080 understates what an hour costs: add employer taxes, benefits, rent, software and the share of the month that is not billable at all. If the loaded cost is wrong, every number after it is a guess.</p>
+
+    <h2>The effective hourly rate is the honest rate</h2>
+    <p>Divide revenue by hours and you have what the account actually pays per hour: $7,200 ÷ 28 = <b>$257.14</b>. The line it has to clear is the <b>target rate</b> — the hourly cost grossed up for the margin you want:</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">target rate = hourly cost ÷ (1 − target margin)</p>
+    <p>At a $62 hourly cost and a 60.0% target margin that is $62 ÷ 0.40 = <b>$155.00</b>. The default account earns $257.14 an hour, $102.14 above the line. When the effective rate is under the target rate the account is <b>underpriced</b> — the fix is a higher retainer. When the effective rate clears the target but the margin does not, the hours are paying and <b>tools and direct costs</b> are eating the difference; the fix is a smaller tool stack or a bigger fee, not fewer hours.</p>
+
+    <h2>The retainer the account needs, and the hours it can take</h2>
+    <p>Flip the margin into a price line. At today's cost, the revenue a 60.0% margin asks for is $2,186 ÷ 0.40 = <b>$5,465</b>; take off the $3,000 fee and the retainer that hits target at 28 hours is <b>$2,465</b>. The client pays $4,200 — $1,735 of pricing headroom, or room to add hours.</p>
+    <p>The same equation in hours says how much scope the revenue can carry: (revenue × (1 − target margin) − tools − other) ÷ hourly cost = ($7,200 × 0.40 − $450) ÷ $62 = <b>39.2 hours</b>. That is 11.2 hours more than the 28 on the account today. The <b>break-even hour</b> — where profit reaches zero — is ($7,200 − $450) ÷ $62 = <b>108.9 hours</b>: the account would have to take two-thirds of the team's 160-hour month before it lost money.</p>
+
+    <h2>Two stress tests, and the report</h2>
+    <p>Client accounts do two things without warning: they ask for a little more, and they cut the ad budget. The page runs both against the same revenue and cost.</p>
+    <ul>
+      <li><b>Hours +20%</b> — 33.6 hours instead of 28. Cost to serve rises to $2,533 and the margin falls from 69.6% to <b>64.8%</b>. It still clears a 60.0% target; on a tighter account (Apparel, 61.6%) the same overrun lands at 54.4%.</li>
+      <li><b>Ad spend −30%</b> — $30,000 becomes $21,000, the fee $3,000 becomes $2,100 and revenue falls to $6,300. The margin is <b>65.3%</b>. On an account that lives on its fee (Home goods: 88.9% of revenue is the fee) the same cut takes 68.4% down to 57.0%.</li>
+      <li><b>Both at once</b> — revenue of $6,300 against a cost of $2,533 leaves 59.8%: each shock alone is absorbed, together they are just under target.</li>
+      <li><b>The monthly report</b> — 5 of the 28 hours, 17.9% of the account and $310 a month at a $62 hourly cost, $3,720 a year. The line is 20% of the hours: more than that is reporting debt, the first thing to template.</li>
+      <li><b>Capacity</b> — 28 of the team's 160 billable hours is 17.5% of the month, so 5.7 clients of this size fit (4.1 if each runs at its 39.2-hour ceiling). The line is 25%: no single client should be able to hold the month hostage.</li>
+    </ul>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails an account on five checks: <b>gross margin at or above the target · a 20% hour overrun still holds the target · a 30% ad-spend cut still holds it · the monthly report is 20% of the hours or less · one client is 25% of the team's billable month or less</b>. On the default account all five pass.</p>
+    <p>The order matters more than the count. An account that loses money cannot be fixed with a nicer report: reprice, cut hours or exit. If it makes money but misses the target, the effective rate tells you whether it is underpriced (raise the retainer) or cost-heavy (cut tools and direct costs). An account that clears the target but is one awkward request away from missing it is at the edge: cap the scope. A fee-heavy account that fails the cut test is a <b>budget-shock risk</b> — move part of the fee to a flat retainer. One client using more than a quarter of the month is a <b>capacity hog</b>. A report that takes more than a fifth of the account's hours is <b>report-heavy</b> — and that is the gate the kit below exists for.</p>
+
+    <h2>Five accounts, five failures</h2>
+    <ul>
+      <li><b>Skincare — healthy retainer (default).</b> $4,200 retainer + 10% of $30,000; 28 hours at $62; $150 tools, $300 other; 160-hour team; 60.0% target. Revenue $7,200, cost $2,186, gross profit $5,014, margin 69.6%, $257.14 an hour. Overrun 64.8%, cut 65.3%, report 17.9%, capacity 17.5% — <b>5 of 5 gates</b>.</li>
+      <li><b>Home goods — budget-shock risk.</b> A $500 retainer and 10% of $40,000. Revenue $4,500, margin 68.4%, 22 hours — the account looks excellent until the client cuts ad spend 30% ($40,000 → $28,000): the fee falls to $2,800, revenue to $3,300 and the margin to <b>57.0%</b>. The retainer needs to be $750 to hold target through the cut. Fails the cut gate.</li>
+      <li><b>Apparel — scope creep.</b> $3,000 + 8% of $25,000; 30 hours at $60; 60.0% target. Margin 61.6% today, but the most these numbers carry at target is 31.3 hours — <b>1.3 hours of headroom</b>. A 20% overrun (36.0 hours) drops the margin to <b>54.4%</b>. Cap the scope at 31.3 hours or add $700 to the retainer to carry the overrun. Fails the overrun gate.</li>
+      <li><b>Beauty — report-heavy.</b> $3,800 + 10% of $15,000; 26 hours at $60; 8 of those hours go on the monthly report and reconciliation. Margin 66.4% and four gates pass, but reporting is <b>30.8%</b> of the account: $480 a month, $5,760 a year. At 20% the report can take 5.2 hours; cutting 2.8 hours saves $168 a month ($2,016 a year). Fails the reporting gate.</li>
+      <li><b>Supplements — underpriced.</b> $2,900 + 10% of $12,000; 36 hours at $60. Revenue $4,100, cost $2,300, profit $1,800 — a <b>43.9%</b> margin and $113.89 an hour against a $150.00 target. Raise the retainer from $2,900 to <b>$4,550</b> (+$1,650, +56.9%) or cut the account to 25.0 hours. Fails the margin gate.</li>
+    </ul>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>Where the month's revenue goes</b> is one stacked bar: labour on the left, tools and direct costs next, gross profit on the right. The dashed line is the target margin, measured from the right edge of the bar. On the default the profit block ends 9.6 points past the line ($5,014 against the $3,279 a 60.0% target asks for).</li>
+      <li><b>Margin under stress</b> draws four bars — today, hours +20%, ad spend −30%, and both — against the same target line. Green bars clear the line, red bars miss it. Read it beside the gates: an account can pass today and still be one bar away from missing.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read a time tracker, a bank account, an ad account or a store. Every number is one you type from your own timesheet and P&amp;L.</li>
+      <li>One loaded hourly cost applies to every hour. A strategy hour and an admin hour cost different amounts; if yours do, run the account at the blended cost and treat the result as an average.</li>
+      <li>It prices one client account, one month. It does not model a whole book of clients, a pay raise mid-year, or a performance bonus tied to results.</li>
+      <li>The fee is a flat percentage of ad spend. Tiered fees, retainer-only deals, performance fees and pass-through ad spend are simplified into the two revenue lines — put the extra in the retainer or blend the fee %.</li>
+      <li>The 20% overrun, 30% cut, 20% reporting line and 25% capacity line are planning thresholds, not laws. They are printed on the page so you can argue with them.</li>
+      <li>Margin is gross margin on the account — before the owner's pay, sales and the cost of winning the client.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    <div class="next-strip">
+      <a href="./"><span>All tools</span>Every tool on one page — nineteen free calculators, builders and checkers plus five Apify actors</a>
+      <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — the contribution floor behind the retainer</a>
+      <a href="ad-utm-naming-builder.html"><span>Free tool</span>Ad UTM &amp; creative naming builder — the campaign names the monthly report has to parse</a>
+      <a href="ad-account-audit.html"><span>Free calculator</span>Ad account audit — cut / keep / scale per ad against your break-even</a>
+      <a href="retention-ltv-payback-calculator.html"><span>Free calculator</span>Email/SMS retention &amp; LTV payback calculator — what the customer is worth after the first order</a>
+      <a href="landing-page-cro-checker.html"><span>Free tool</span>Landing page CRO checker — 18 checks, the monthly leaked revenue and the top three fixes</a>
+    </div>
+
+    <div class="cta-box cta-box--offer">
+      <p class="kicker">White-Label Client Report Kit · $39 · Google Sheets + Looker Studio + Apps Script</p>
+      <h2>You just priced the account. The kit writes the monthly report that keeps it.</h2>
+      <p>This calculator prices one client from your own hours and costs. <strong>White-Label Client Report Kit</strong> is the 12-tab Google Sheets hub and Apps Script that takes the month's Meta, Google and Shopify or GA4 exports at Staging, detects the platform from the headers, cleans the numbers, rolls daily rows up to month × campaign × ad set, parses every campaign name into channel, funnel, audience and offer, and rebuilds the rollup, the Looker feed and the dashboard. One flat 19-column table feeds a 3-page Looker Studio report on the free Google Sheets connector — Overview, Meta and Google — and the same numbers write the 5-bullet client email as a Gmail draft or a Google Doc. The 13 validation checks run before the report goes out; the 6-item Client Report menu covers normalise, email draft, summary Doc, naming check, monthly reminder and clearing staging.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/white-label-client-report-kit" rel="noopener">See the Client Report Kit — $39 →</a>
+        <a class="btn btn--ghost" href="../products/white-label-client-report-kit.html">What’s inside the 12 tabs →</a>
+        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+      </div>
+      <p class="cta-fine">One-time purchase on Gumroad: $39, 10 files, instant download, 30-day refund. The checkout always shows the current price.</p>
+    </div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How is the gross margin on a client account calculated?</summary><div class="a"><p>Revenue is the monthly retainer plus the ad-spend fee (ad spend × fee %). Cost to serve is hours × loaded hourly cost, plus tools and other direct costs. Gross margin is (revenue − cost to serve) ÷ revenue. On the default account $4,200 + 10% of $30,000 = $7,200 of revenue against 28 hours × $62 + $150 + $300 = $2,186 of cost leaves $5,014 and a 69.6% margin.</p></div></details>
+      <details><summary>What goes into the loaded hourly cost?</summary><div class="a"><p>Pay plus everything it takes to keep the person working: employer taxes and benefits, rent, software, and the share of the month that is not billable. Salary ÷ 2,080 is the direct wage and hides the rest. The default uses $62 an hour; the target rate at a 60.0% margin is $62 ÷ 0.40 = $155.00.</p></div></details>
+      <details><summary>What is the effective hourly rate, and how does it differ from the target rate?</summary><div class="a"><p>The effective hourly rate is revenue ÷ hours — $7,200 ÷ 28 = $257.14 on the default. The target rate is the hourly cost grossed up for your target margin: $62 ÷ (1 − 60.0%) = $155.00. When the effective rate is under the target rate the account is underpriced; when it clears the target rate but the margin still misses, the hours are paying and tools or direct costs are the drag.</p></div></details>
+      <details><summary>How do I work out the retainer that hits my target margin?</summary><div class="a"><p>Cost ÷ (1 − target margin) gives the revenue the target asks for; subtract the ad-spend fee and you have the retainer. On the default, $2,186 ÷ 0.40 = $5,465, minus the $3,000 fee = $2,465. You charge $4,200, so there is $1,735 of room. On the Supplements preset the same line is $4,550 against a $2,900 retainer — a $1,650 gap.</p></div></details>
+      <details><summary>Why does a 20% hour overrun matter so much?</summary><div class="a"><p>Scope creeps in small amounts, so the page asks whether the account still clears its target after a 20% overrun. On the default 28 hours becomes 33.6, cost rises to $2,533 and the margin falls from 69.6% to 64.8% — still above the 60.0% target. On the Apparel preset the account is at 61.6% with only 1.3 hours of headroom, and the same overrun drops it to 54.4%.</p></div></details>
+      <details><summary>What is the 30% ad-spend cut test for?</summary><div class="a"><p>An account paid mostly as a percentage of ad spend shrinks the moment the client cuts the budget. The page cuts ad spend 30% and re-reads the margin. On the default $30,000 → $21,000, the fee $3,000 → $2,100, revenue $6,300 and the margin 65.3%. On the Home goods preset, where 88.9% of revenue is the fee, the same cut takes the margin from 68.4% to 57.0% — under the target, and the retainer needs to rise from $500 to $750.</p></div></details>
+      <details><summary>Why is the monthly report capped at 20% of the account's hours?</summary><div class="a"><p>Reporting and reconciliation is real work that pays no fee of its own, so the line is 20% of the account's hours. On the Beauty preset 8 of 26 hours is 30.8% — $480 a month and $5,760 a year at $60 an hour. At 20% the report can take 5.2 hours; cutting 2.8 hours saves $168 a month, $2,016 a year.</p></div></details>
+      <details><summary>What is the capacity gate?</summary><div class="a"><p>One client may take no more than 25% of the team's billable month. On the default 28 of 160 hours is 17.5%, and 5.7 clients of this size fit (4.1 if each runs at its 39.2-hour ceiling). A client at 30% or more of the month is a capacity hog: cap it at 25% of capacity, split the work, or price the next one higher.</p></div></details>
+      <details><summary>What do the five presets show?</summary><div class="a"><p>Skincare is the healthy retainer (5 of 5 gates); Home goods is a budget-shock risk (68.4% now, 57.0% after a 30% ad-spend cut); Apparel is scope creep (61.6% now, 1.3 hours of headroom, 54.4% at a 20% overrun); Beauty is report-heavy (8 of 26 hours on the monthly report); Supplements is underpriced (43.9%, raise the retainer $2,900 → $4,550 or cut to 25.0 hours).</p></div></details>
+      <details><summary>Does the calculator connect to my time tracker or ad account?</summary><div class="a"><p>No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 10 inputs in the URL, Copy CSV hands the ledgers to a sheet, Copy JSON and Copy Markdown hand the result to a client note or a partner, and Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the numbers are only as good as the hours and costs you enter. The hours, the loaded hourly cost and the target margin are your judgment calls written out in full, and the page stays editable so you can argue with them.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 19 free tools + 5 actors</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · AGENCY CLIENT PROFIT &amp; RETAINER CALCULATOR</p>
+  <p class="pr-title">The month ledger, the two stress tests and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The account</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-rev"></div>
+    <div class="chart" id="pr-stress"></div>
+  </div>
+  <table><thead><tr><th>Line</th><th>This client</th><th>At target / line</th><th>Read</th></tr></thead><tbody id="pr-month"></tbody></table>
+  <table><thead><tr><th>Hours line</th><th>Hours</th><th>Cost / month</th><th>Share</th></tr></thead><tbody id="pr-hours"></tbody></table>
+  <table><thead><tr><th>Scenario</th><th>Revenue</th><th>Cost</th><th>Profit</th><th>Margin</th><th>Gate</th></tr></thead><tbody id="pr-stress-t"></tbody></table>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. The hours, the loaded hourly cost and the target margin are your own assumptions. hmadae.github.io/tools/agency-client-profit-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function pct(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return (x * 100).toFixed(d).replace('-', '−') + '%';
+  }
+  function f1(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(1).replace('-', '−'); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+
+  var FIELD_IDS = ['retainer', 'adSpend', 'feePct', 'hours', 'reportHours', 'hourlyCost', 'tools', 'otherCosts', 'capacity', 'targetMargin'];
+  var MAXV = {retainer: 1000000, adSpend: 100000000, feePct: 50, hours: 1000, reportHours: 1000, hourlyCost: 2000, tools: 100000, otherCosts: 100000, capacity: 2000, targetMargin: 90};
+  var MINV = {hours: 0.5, hourlyCost: 1, capacity: 1};
+  var OVERRUN = 0.20;
+  var SHOCK = 0.30;
+  var REPORT_CUT = 0.20;
+  var CAP_CUT = 0.25;
+
+  var PRESETS = {
+    healthy: {retainer: 4200, adSpend: 30000, feePct: 10, hours: 28, reportHours: 5, hourlyCost: 62, tools: 150, otherCosts: 300, capacity: 160, targetMargin: 60},
+    shock: {retainer: 500, adSpend: 40000, feePct: 10, hours: 22, reportHours: 3, hourlyCost: 60, tools: 100, otherCosts: 0, capacity: 160, targetMargin: 60},
+    overrun: {retainer: 3000, adSpend: 25000, feePct: 8, hours: 30, reportHours: 4, hourlyCost: 60, tools: 120, otherCosts: 0, capacity: 160, targetMargin: 60},
+    report: {retainer: 3800, adSpend: 15000, feePct: 10, hours: 26, reportHours: 8, hourlyCost: 60, tools: 120, otherCosts: 100, capacity: 160, targetMargin: 60},
+    underpriced: {retainer: 2900, adSpend: 12000, feePct: 10, hours: 36, reportHours: 6, hourlyCost: 60, tools: 140, otherCosts: 0, capacity: 160, targetMargin: 60}
+  };
+
+  var WATCH = 'margin ≥ target margin · a 20% hour overrun still holds it · a 30% ad-spend cut still holds it · reporting ≤ 20% of the account\u2019s hours · one client ≤ 25% of the team\u2019s billable month';
+  var WATCH_PLAIN = 'margin ≥ target margin · a 20% hour overrun still holds it · a 30% ad-spend cut still holds it · reporting ≤ 20% of the account\u2019s hours · one client ≤ 25% of the team\u2019s billable month';
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? Math.max(0, v) : 0;
+    });
+    return o;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false;
+      M.reason = reason || 'inputs';
+      M.gates = 0;
+      M.g1 = false; M.g2 = false; M.g3 = false; M.g4 = false; M.g5 = false;
+      classify(M);
+      M.fix = fixFor(M);
+      M.checklist = buildChecklist(M);
+      return M;
+    }
+    for (var i = 0; i < FIELD_IDS.length; i++){
+      var k = FIELD_IDS[i];
+      var v = inp[k];
+      if (typeof v !== 'number' || !isFinite(v) || v < 0) return bad('inputs');
+      if (v > MAXV[k]) return bad('inputs');
+      if (MINV[k] != null && v < MINV[k]) return bad('inputs');
+    }
+    if (inp.reportHours > inp.hours + 1e-12) return bad('report');
+
+    var I = {};
+    FIELD_IDS.forEach(function(k2){ I[k2] = inp[k2]; });
+    M.inp = I;
+
+    var fee = I.adSpend * I.feePct / 100.0;
+    var revenue = I.retainer + fee;
+    if (revenue <= 0) return bad('norevenue');
+    var labor = I.hours * I.hourlyCost;
+    var direct = I.tools + I.otherCosts;
+    var cost = labor + direct;
+    var profit = revenue - cost;
+    var tm = I.targetMargin / 100.0;
+
+    M.fee = fee; M.revenue = revenue; M.labor = labor; M.direct = direct; M.cost = cost; M.profit = profit;
+    M.margin = profit / revenue;
+    M.effRate = revenue / I.hours;
+    M.costPerHour = cost / I.hours;
+    M.targetRate = tm < 1 ? I.hourlyCost / (1.0 - tm) : Infinity;
+    M.breakEvenHours = (revenue - direct) / I.hourlyCost;
+    M.maxHoursTarget = (revenue * (1.0 - tm) - direct) / I.hourlyCost;
+    M.targetRevenue = tm < 1 ? cost / (1.0 - tm) : Infinity;
+    M.retainerForTarget = M.targetRevenue - fee;
+    M.retainerGap = M.retainerForTarget - I.retainer;
+    M.headroomHours = M.maxHoursTarget - I.hours;
+    M.annualProfit = profit * 12.0;
+    M.feeShare = fee / revenue;
+    M.retainerShare = I.retainer / revenue;
+
+    M.overrunHours = I.hours * (1.0 + OVERRUN);
+    M.overrunCost = M.overrunHours * I.hourlyCost + direct;
+    M.overrunProfit = revenue - M.overrunCost;
+    M.overrunMargin = M.overrunProfit / revenue;
+    M.overrunRetainerForTarget = M.overrunCost / (1.0 - tm) - fee;
+    M.overrunRetainerGap = M.overrunRetainerForTarget - I.retainer;
+
+    M.shockFee = fee * (1.0 - SHOCK);
+    M.shockAdSpend = I.adSpend * (1.0 - SHOCK);
+    M.shockRevenue = I.retainer + M.shockFee;
+    M.shockProfit = M.shockRevenue - cost;
+    M.shockMargin = M.shockProfit / M.shockRevenue;
+    M.shockRetainerNeeded = M.targetRevenue - M.shockFee;
+    M.shockRetainerGap = M.shockRetainerNeeded - I.retainer;
+
+    M.bothRevenue = I.retainer + M.shockFee;
+    M.bothProfit = M.bothRevenue - M.overrunCost;
+    M.bothMargin = M.bothProfit / M.bothRevenue;
+
+    M.reportShare = I.reportHours / I.hours;
+    M.reportCost = I.reportHours * I.hourlyCost;
+    M.reportCostYear = M.reportCost * 12.0;
+    M.reportCapHours = I.hours * REPORT_CUT;
+    M.reportExcess = Math.max(0.0, I.reportHours - M.reportCapHours);
+    M.reportSaving = M.reportExcess * I.hourlyCost;
+    M.reportSavingYear = M.reportSaving * 12.0;
+    M.otherHours = I.hours - I.reportHours;
+    M.otherCost = M.otherHours * I.hourlyCost;
+
+    M.capShare = I.hours / I.capacity;
+    M.capHours = I.capacity * CAP_CUT;
+    M.clientsFit = I.capacity / I.hours;
+    M.clientsAtTarget = M.maxHoursTarget > 0 ? I.capacity / M.maxHoursTarget : 0.0;
+    M.capacityLeft = I.capacity - I.hours;
+
+    var eps = 1e-12;
+    M.g1 = M.margin >= tm - eps;
+    M.g2 = M.shockMargin >= tm - eps;
+    M.g3 = M.overrunHours <= M.maxHoursTarget + eps;
+    M.g4 = M.reportShare <= REPORT_CUT + eps;
+    M.g5 = M.capShare <= CAP_CUT + eps;
+    M.gates = (M.g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    return M;
+  }
+
+  function classify(M){
+    if (!M.ok){
+      var v;
+      if (M.reason === 'norevenue') v = {pill: 'NO REVENUE YET — ENTER A RETAINER OR AN AD-SPEND FEE', cls: 'pill--warn', key: 'invalid'};
+      else if (M.reason === 'report') v = {pill: 'REPORTING HOURS CANNOT EXCEED TOTAL HOURS — LOWER THE REPORT LINE', cls: 'pill--warn', key: 'invalid'};
+      else v = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.verdict = v;
+      M.classKey = 'invalid';
+      return v;
+    }
+    var I = M.inp;
+    var tm = I.targetMargin / 100.0;
+    var margin = M.margin;
+    if (M.profit < 0){
+      v = {pill: 'LOSING MONEY — ' + usd(M.profit) + '/MO · MARGIN ' + pct(margin), cls: 'pill--bad', key: 'loss'};
+    } else if (!M.g1){
+      if (M.effRate < M.targetRate - 1e-12){
+        var gap = M.retainerGap;
+        var pcttxt = I.retainer > 0 ? (' (+' + pct(gap / I.retainer) + ')') : '';
+        v = {pill: 'UNDERPRICED — MARGIN ' + pct(margin) + ' VS ' + pct(tm) + ' TARGET · RAISE THE RETAINER BY ' + usd(gap) + pcttxt, cls: 'pill--bad', key: 'underpriced'};
+      } else {
+        v = {pill: 'COST-HEAVY — TOOLS AND DIRECT COSTS TAKE ' + usd(M.direct) + '/MO · MARGIN ' + pct(margin) + ' VS ' + pct(tm) + ' TARGET', cls: 'pill--bad', key: 'costHeavy'};
+      }
+    } else if (!M.g3){
+      v = {pill: 'AT THE EDGE — ' + f1(M.headroomHours) + ' HOURS OF HEADROOM; A 20% OVERRUN DROPS MARGIN TO ' + pct(M.overrunMargin), cls: 'pill--warn', key: 'thinScope'};
+    } else if (!M.g2){
+      v = {pill: 'BUDGET-SHOCK RISK — A 30% AD-SPEND CUT DROPS MARGIN TO ' + pct(M.shockMargin) + ' (TARGET ' + pct(tm) + ')', cls: 'pill--warn', key: 'shockRisk'};
+    } else if (!M.g5){
+      v = {pill: 'CAPACITY HOG — ONE CLIENT USES ' + pct(M.capShare) + ' OF THE TEAM\u2019S MONTH', cls: 'pill--warn', key: 'capacityHog'};
+    } else if (!M.g4){
+      v = {pill: 'REPORT-HEAVY — THE MONTHLY REPORT TAKES ' + pct(M.reportShare) + ' OF THIS ACCOUNT\u2019S HOURS (' + usd(M.reportCost) + '/MO)', cls: 'pill--warn', key: 'reportHeavy'};
+    } else {
+      v = {pill: 'HEALTHY CLIENT — MARGIN ' + pct(margin) + ' · ' + usd(M.effRate, 2) + '/H EFFECTIVE RATE · ' + M.gates + ' OF 5 GATES', cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v;
+    M.classKey = v.key;
+    return v;
+  }
+
+  function fixFor(M){
+    var k = M.classKey;
+    var tm = (k !== 'invalid') ? (M.inp.targetMargin / 100.0) : 0;
+    if (k === 'invalid'){
+      var title, text;
+      if (M.reason === 'norevenue'){
+        title = 'Enter a retainer or an ad-spend fee — the account has no revenue yet';
+        text = 'Revenue is the monthly retainer plus the fee % of the ad spend managed. Both are zero, so there is nothing to price: enter what the client pays in cash (the retainer) or as a share of the ad budget they give you (ad spend × fee %).';
+      } else if (M.reason === 'report'){
+        title = 'Reporting hours cannot be more than the hours on the account';
+        text = 'The reporting line is part of the total hours on this client, not on top of it. Lower the reporting hours to the account total or less, or raise the total hours to cover the reporting work.';
+      } else {
+        title = 'Fill the account first — retainer, fee, hours, hourly cost and capacity';
+        text = 'Enter the monthly retainer, the ad spend managed and the fee %, the hours the account takes (reporting hours included), the loaded cost of an hour, tools and other direct costs, the team\u2019s billable hours in a month and the gross margin you want on a client.';
+      }
+      return {tag: 'FIX #1', pillCls: 'pill--warn', title: title, text: text, watch: WATCH};
+    }
+    var I = M.inp;
+    if (k === 'loss'){
+      var cutHours = I.hours - Math.max(0.0, M.maxHoursTarget);
+      return {tag: 'FIX #1 · THE ACCOUNT LOSES MONEY', pillCls: 'pill--bad',
+        title: 'The account loses ' + usd(-M.profit) + ' a month — ' + usd(-M.annualProfit) + ' a year',
+        text: 'Revenue of ' + usd(M.revenue) + ' (a ' + usd(I.retainer) + ' retainer + a ' + usd(M.fee) + ' fee) against a ' + usd(M.cost) + ' cost to serve at ' + f1(I.hours) + ' hours leaves ' + usd(M.profit) + '. The account breaks even at ' + f1(Math.max(0.0, M.breakEvenHours)) + ' hours a month; at ' + f1(I.hours) + ' hours it needs a retainer of ' + usd(Math.max(0.0, M.retainerForTarget)) + ' (you charge ' + usd(I.retainer) + '). Raise the retainer by ' + usd(Math.max(0.0, M.retainerGap)) + ', cut ' + f1(cutHours) + ' hours, or exit the account.',
+        watch: WATCH};
+    }
+    if (k === 'underpriced'){
+      return {tag: 'FIX #1 · REPRICE', pillCls: 'pill--bad',
+        title: 'Raise the retainer from ' + usd(I.retainer) + ' to ' + usd(M.retainerForTarget) + ' — the account needs ' + usd(M.retainerGap) + ' more a month for a ' + pct(tm) + ' margin at ' + f1(I.hours) + ' hours',
+        text: 'Revenue of ' + usd(M.revenue) + ' (a ' + usd(I.retainer) + ' retainer + a ' + usd(M.fee) + ' fee) against a ' + usd(M.cost) + ' cost leaves ' + usd(M.profit) + ' — a ' + pct(M.margin) + ' margin against a ' + pct(tm) + ' target, and an effective ' + usd(M.effRate, 2) + ' an hour against a ' + usd(M.targetRate, 2) + ' target. At the same ' + f1(I.hours) + ' hours revenue needs to be ' + usd(M.targetRevenue) + ': raise the retainer by ' + usd(M.retainerGap) + (I.retainer > 0 ? (' (' + pct(M.retainerGap / I.retainer) + ')') : '') + ', or cut the hours to ' + f1(Math.max(0.0, M.maxHoursTarget)) + ' with the fee where it is.',
+        watch: WATCH};
+    }
+    if (k === 'costHeavy'){
+      var allowed = M.revenue * (1.0 - tm) - M.labor;
+      var excess = Math.max(0.0, M.direct - allowed);
+      return {tag: 'FIX #1 · CUT THE DIRECT COSTS', pillCls: 'pill--bad',
+        title: 'Tools and direct costs take ' + usd(M.direct) + ' a month — ' + usd(excess) + ' more than the hours can carry at a ' + pct(tm) + ' margin',
+        text: 'The hours are not the problem: ' + usd(M.revenue) + ' ÷ ' + f1(I.hours) + ' hours = ' + usd(M.effRate, 2) + ' an hour, above the ' + usd(M.targetRate, 2) + ' target. What pulls the margin to ' + pct(M.margin) + ' is ' + usd(M.direct) + ' of tools and direct costs; at a ' + pct(tm) + ' margin on ' + f1(I.hours) + ' hours this account can carry ' + usd(Math.max(0.0, allowed)) + '. Cut ' + usd(excess) + ', or raise the retainer by ' + usd(Math.max(0.0, M.retainerGap)) + ' to cover it.',
+        watch: WATCH};
+    }
+    if (k === 'thinScope'){
+      var cutNeeded = Math.max(0.0, M.overrunHours - M.maxHoursTarget);
+      return {tag: 'FIX #1 · CAP THE SCOPE', pillCls: 'pill--warn',
+        title: 'Only ' + f1(M.headroomHours) + ' hours of headroom — a 20% overrun (' + f1(M.overrunHours) + ' hours) drops the margin to ' + pct(M.overrunMargin),
+        text: 'At ' + f1(I.hours) + ' hours the account clears the ' + pct(tm) + ' target at ' + pct(M.margin) + '. It is exactly at target at ' + f1(M.maxHoursTarget) + ' hours and at ' + f1(M.overrunHours) + ' hours — a 20% overrun — it is at ' + pct(M.overrunMargin) + '. Cap the scope at ' + f1(M.maxHoursTarget) + ' hours a month, or add ' + usd(Math.max(0.0, M.overrunRetainerGap)) + ' to the retainer to carry the overrun, or take ' + f1(cutNeeded) + ' hours out of the plan.',
+        watch: WATCH};
+    }
+    if (k === 'shockRisk'){
+      return {tag: 'FIX #1 · MOVE THE FEE TO A RETAINER', pillCls: 'pill--warn',
+        title: 'A 30% ad-spend cut takes the margin from ' + pct(M.margin) + ' to ' + pct(M.shockMargin) + ' — under the ' + pct(tm) + ' target',
+        text: pct(M.feeShare) + ' of this account\u2019s revenue is the ad-spend fee: ' + usd(M.fee) + ' of ' + usd(M.revenue) + '. If the client cuts ad spend 30% (' + usd(I.adSpend) + ' → ' + usd(M.shockAdSpend) + ' a month), the fee falls to ' + usd(M.shockFee) + ', revenue to ' + usd(M.shockRevenue) + ' and the margin to ' + pct(M.shockMargin) + '. Raise the base retainer from ' + usd(I.retainer) + ' to ' + usd(Math.max(0.0, M.shockRetainerNeeded)) + ' to hold the target through the cut, or move more of the fee to a flat retainer.',
+        watch: WATCH};
+    }
+    if (k === 'capacityHog'){
+      return {tag: 'FIX #1 · SPLIT OR CAP THE CAPACITY', pillCls: 'pill--warn',
+        title: 'One client uses ' + pct(M.capShare) + ' of the team\u2019s ' + grp(I.capacity) + '-hour month (' + f1(I.hours) + ' hours) — over the 25% line',
+        text: 'At ' + f1(I.hours) + ' hours this account takes ' + pct(M.capShare) + ' of the team\u2019s ' + grp(I.capacity) + ' billable hours — over the 25% line that keeps one client from holding the capacity hostage. Cap the account at ' + f1(M.capHours) + ' hours (' + grp(I.capacity) + ' × 25%), split the work, or plan the month around it: the remaining ' + f1(Math.max(0.0, M.capacityLeft)) + ' hours is ' + f1(Math.max(0.0, M.capacityLeft) / I.hours) + ' clients of this size.',
+        watch: WATCH};
+    }
+    if (k === 'reportHeavy'){
+      return {tag: 'FIX #1 · CUT THE REPORT TIME', pillCls: 'pill--warn',
+        title: 'The monthly report takes ' + f1(I.reportHours) + ' of ' + f1(I.hours) + ' hours — ' + pct(M.reportShare) + ' of the account and ' + usd(M.reportCost) + ' a month',
+        text: 'Reporting and reconciliation is ' + f1(I.reportHours) + ' hours of the ' + f1(I.hours) + ' on this account: ' + pct(M.reportShare) + ' against a 20% line, ' + usd(M.reportCost) + ' a month at a ' + usd(I.hourlyCost, 2) + ' hourly cost — ' + usd(M.reportCostYear) + ' a year. At 20% the report can take ' + f1(M.reportCapHours) + ' hours. Cutting ' + f1(M.reportExcess) + ' hours saves ' + usd(M.reportSaving) + ' a month (' + usd(M.reportSavingYear) + ' a year).',
+        watch: WATCH};
+    }
+    var cushion = Math.max(0.0, I.retainer - M.retainerForTarget);
+    return {tag: 'FIX #1 · KEEP IT THAT WAY', pillCls: 'pill--good',
+      title: 'The account clears all five gates at a ' + pct(M.margin) + ' margin — ' + usd(M.profit) + ' a month, ' + usd(M.annualProfit) + ' a year',
+      text: 'Revenue of ' + usd(M.revenue) + ' (' + usd(I.retainer) + ' retainer + ' + usd(M.fee) + ' fee at ' + pct(I.feePct / 100.0) + ' of ' + usd(I.adSpend) + ') against a ' + usd(M.cost) + ' cost to serve leaves ' + usd(M.profit) + ' gross profit — a ' + pct(M.margin) + ' margin against a ' + pct(tm) + ' target and ' + usd(M.effRate, 2) + ' an hour against a ' + usd(M.targetRate, 2) + ' target. A 20% hour overrun still clears target at ' + pct(M.overrunMargin) + ' and a 30% ad-spend cut at ' + pct(M.shockMargin) + '; reporting is ' + pct(M.reportShare) + ' of the hours and the account uses ' + pct(M.capShare) + ' of the ' + grp(I.capacity) + '-hour month. At ' + f1(I.hours) + ' hours the retainer could fall to ' + usd(Math.max(0.0, M.retainerForTarget)) + ' and still hit target — ' + usd(cushion) + ' of pricing headroom for the next renewal.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey;
+    var I = M.inp;
+    var tm = M.ok ? (I.targetMargin / 100.0) : 0;
+    if (k === 'invalid'){
+      return [
+        {tag: 'REVENUE', text: 'Enter the monthly retainer and the ad-spend fee: the fee is ad spend × fee %.'},
+        {tag: 'HOURS', text: 'Hours include the monthly report — reporting hours cannot be more than the total.'},
+        {tag: 'COST', text: 'Loaded hourly cost is pay + overhead ÷ billable hours; tools and other direct costs are monthly.'}
+      ];
+    }
+    if (k === 'loss'){
+      var beRetainer = Math.max(0.0, M.breakEvenHours * I.hourlyCost + M.direct - M.fee);
+      return [
+        {tag: 'RAISE', text: 'The retainer that breaks even at ' + f1(I.hours) + ' hours is ' + usd(beRetainer) + '; to hit a ' + pct(tm) + ' margin it is ' + usd(Math.max(0.0, M.retainerForTarget)) + '.'},
+        {tag: 'CUT', text: 'The account breaks even at ' + f1(Math.max(0.0, M.breakEvenHours)) + ' hours a month — ' + f1(Math.max(0.0, I.hours - M.breakEvenHours)) + ' hours less than today.'},
+        {tag: 'DECIDE', text: 'Give it one month at the new retainer or cut hours; if the client will not move on either, exit the account.'}
+      ];
+    }
+    if (k === 'underpriced'){
+      return [
+        {tag: 'REPRICE', text: 'Quote the retainer at ' + usd(M.retainerForTarget) + ' (+' + usd(M.retainerGap) + (I.retainer > 0 ? (' / +' + pct(M.retainerGap / I.retainer)) : '') + ') at ' + f1(I.hours) + ' hours — a ' + pct(tm) + ' margin.'},
+        {tag: 'HOURS', text: 'Or hold the fee and cut the account to ' + f1(Math.max(0.0, M.maxHoursTarget)) + ' hours — the most this revenue carries at a ' + pct(tm) + ' margin.'},
+        {tag: 'RENEWAL', text: 'Give 30 days\u2019 notice of the new rate and show the hours ledger with it; an effective ' + usd(M.effRate, 2) + ' an hour is the evidence.'}
+      ];
+    }
+    if (k === 'costHeavy'){
+      var allowed = M.revenue * (1.0 - tm) - M.labor;
+      var excess = Math.max(0.0, M.direct - allowed);
+      return [
+        {tag: 'CUT', text: 'Remove ' + usd(excess) + ' a month of tools or direct costs — the most ' + f1(I.hours) + ' hours can carry at a ' + pct(tm) + ' margin is ' + usd(Math.max(0.0, allowed)) + '.'},
+        {tag: 'REPRICE', text: 'Or raise the retainer by ' + usd(Math.max(0.0, M.retainerGap)) + ' to ' + usd(M.retainerForTarget) + ' so the costs are covered at the target margin.'},
+        {tag: 'AUDIT', text: 'List every tool and contractor billed to this client next month and cancel what only one account uses.'}
+      ];
+    }
+    if (k === 'thinScope'){
+      return [
+        {tag: 'CAP', text: 'Write the scope at ' + f1(M.maxHoursTarget) + ' hours a month — at ' + f1(M.maxHoursTarget) + ' hours the margin is at the ' + pct(tm) + ' target.'},
+        {tag: 'PRICE', text: 'Or add ' + usd(Math.max(0.0, M.overrunRetainerGap)) + ' to the retainer (' + usd(Math.max(0.0, M.overrunRetainerForTarget)) + ') to carry a 20% overrun.'},
+        {tag: 'WATCH', text: 'Log hours weekly: the account is ' + f1(M.headroomHours) + ' hours from the ' + pct(tm) + ' line, and a 20% overrun takes it to ' + pct(M.overrunMargin) + '.'}
+      ];
+    }
+    if (k === 'shockRisk'){
+      return [
+        {tag: 'RETAINER', text: 'Raise the base retainer from ' + usd(I.retainer) + ' to ' + usd(Math.max(0.0, M.shockRetainerNeeded)) + ' so a 30% ad-spend cut still lands at the ' + pct(tm) + ' margin.'},
+        {tag: 'STRUCTURE', text: 'Move part of the ' + I.feePct + '% fee to a flat retainer: ' + pct(M.feeShare) + ' of revenue sits on the ad budget today.'},
+        {tag: 'STRESS', text: 'Say the number at renewal: a 30% budget cut takes this account from ' + pct(M.margin) + ' to ' + pct(M.shockMargin) + ' margin.'}
+      ];
+    }
+    if (k === 'capacityHog'){
+      return [
+        {tag: 'CAP', text: 'Cap this client at ' + f1(M.capHours) + ' hours — 25% of the ' + grp(I.capacity) + '-hour month.'},
+        {tag: 'SPLIT', text: 'Hand reporting and reconciliation to a second person so the account is not one calendar\u2019s problem.'},
+        {tag: 'PRICE', text: 'The remaining ' + f1(Math.max(0.0, M.capacityLeft)) + ' hours holds ' + f1(Math.max(0.0, M.capacityLeft) / I.hours) + ' more clients this size; price the next one at ' + usd(M.targetRate, 2) + ' an hour or more.'}
+      ];
+    }
+    if (k === 'reportHeavy'){
+      return [
+        {tag: 'CUT', text: 'Bring the report to ' + f1(M.reportCapHours) + ' hours (20% of ' + f1(I.hours) + ') — that is ' + f1(M.reportExcess) + ' hours less, ' + usd(M.reportSaving) + ' a month.'},
+        {tag: 'TEMPLATE', text: 'Build the report once from the monthly exports and reuse the layout: one flat table, one 3-page report, one email.'},
+        {tag: 'WATCH', text: 'Time the report next month; the gate is 20% of the account\u2019s hours (' + f1(M.reportCapHours) + ' hours here).'}
+      ];
+    }
+    var cushion = Math.max(0.0, I.retainer - M.retainerForTarget);
+    return [
+      {tag: 'MARGIN', text: 'Hold the line: ' + usd(M.profit) + ' gross profit is ' + usd(Math.max(0.0, M.profit - M.targetRevenue * tm)) + ' above the ' + usd(M.targetRevenue * tm) + ' a ' + pct(tm) + ' target asks for.'},
+      {tag: 'HOURS', text: 'The account can absorb ' + f1(M.headroomHours) + ' hours more before the margin hits ' + pct(tm) + ' — cap scope at ' + f1(M.maxHoursTarget) + ' hours.'},
+      {tag: 'RENEWAL', text: 'At ' + f1(I.hours) + ' hours the retainer could fall to ' + usd(Math.max(0.0, M.retainerForTarget)) + ' and still hit target (' + usd(cushion) + ' of headroom); decide what to trade at the next renewal.'}
+    ];
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      if (M.reason === 'norevenue') return 'Both the retainer and the ad spend are zero, so the account has no revenue to price. Enter what the client pays in cash (the retainer) or the ad spend and fee % that pay you.';
+      if (M.reason === 'report') return 'The reporting hours are more than the total hours on the account. Reporting is part of the hours, not on top of them: lower the report line to the account total or less.';
+      return 'A value is out of range. Check that the retainer, ad spend, fee %, hours, hourly cost, tools, other costs, capacity and target margin are all inside the ranges the form shows.';
+    }
+    var I = M.inp, tm = I.targetMargin / 100.0;
+    if (M.classKey === 'loss'){
+      return 'Revenue of ' + usd(M.revenue) + ' against a ' + usd(M.cost) + ' cost to serve leaves <b>' + usd(M.profit) + '</b> a month — a ' + pct(M.margin) + ' margin and ' + usd(-M.annualProfit) + ' a year. At ' + f1(I.hours) + ' hours the account breaks even at ' + f1(Math.max(0.0, M.breakEvenHours)) + ' hours, or needs a retainer of ' + usd(Math.max(0.0, M.retainerForTarget)) + ' to hit the ' + pct(tm) + ' target.';
+    }
+    if (M.classKey === 'underpriced'){
+      return 'Revenue of ' + usd(M.revenue) + ' against a ' + usd(M.cost) + ' cost leaves <b>' + usd(M.profit) + '</b> — a ' + pct(M.margin) + ' margin against a ' + pct(tm) + ' target and an effective <b>' + usd(M.effRate, 2) + ' an hour</b> against a ' + usd(M.targetRate, 2) + ' target. At the same ' + f1(I.hours) + ' hours revenue needs to be ' + usd(M.targetRevenue) + ': raise the retainer from ' + usd(I.retainer) + ' to <b>' + usd(M.retainerForTarget) + '</b> (' + usd(M.retainerGap) + ' more), or cut the hours to ' + f1(Math.max(0.0, M.maxHoursTarget)) + '.';
+    }
+    if (M.classKey === 'costHeavy'){
+      var allowed = Math.max(0.0, M.revenue * (1.0 - tm) - M.labor);
+      return 'The hours are fine — ' + usd(M.revenue) + ' ÷ ' + f1(I.hours) + ' = ' + usd(M.effRate, 2) + ' an hour against a ' + usd(M.targetRate, 2) + ' target. What pulls the margin to <b>' + pct(M.margin) + '</b> is ' + usd(M.direct) + ' of tools and direct costs; at a ' + pct(tm) + ' margin on ' + f1(I.hours) + ' hours the account can carry ' + usd(allowed) + '. Cut ' + usd(Math.max(0.0, M.direct - allowed)) + ' or raise the retainer by ' + usd(Math.max(0.0, M.retainerGap)) + '.';
+    }
+    if (M.classKey === 'thinScope'){
+      return 'At ' + f1(I.hours) + ' hours the account clears the ' + pct(tm) + ' target at <b>' + pct(M.margin) + '</b>, but only <b>' + f1(M.headroomHours) + ' hours</b> of headroom is left: at ' + f1(M.maxHoursTarget) + ' hours it is exactly at target and at ' + f1(M.overrunHours) + ' hours (a 20% overrun) it is at ' + pct(M.overrunMargin) + '. Cap the scope at ' + f1(M.maxHoursTarget) + ' hours, or add ' + usd(Math.max(0.0, M.overrunRetainerGap)) + ' to the retainer to carry the overrun.';
+    }
+    if (M.classKey === 'shockRisk'){
+      return '<b>' + pct(M.feeShare) + '</b> of this account\u2019s revenue is the ad-spend fee: ' + usd(M.fee) + ' of ' + usd(M.revenue) + '. A 30% ad-spend cut (' + usd(I.adSpend) + ' → ' + usd(M.shockAdSpend) + ') takes the fee to ' + usd(M.shockFee) + ', revenue to ' + usd(M.shockRevenue) + ' and the margin from ' + pct(M.margin) + ' to <b>' + pct(M.shockMargin) + '</b>. Raise the base retainer from ' + usd(I.retainer) + ' to ' + usd(Math.max(0.0, M.shockRetainerNeeded)) + ' to hold the target through the cut.';
+    }
+    if (M.classKey === 'capacityHog'){
+      return 'At ' + f1(I.hours) + ' hours this account takes <b>' + pct(M.capShare) + '</b> of the team\u2019s ' + grp(I.capacity) + ' billable hours — over the 25% line. Cap the account at ' + f1(M.capHours) + ' hours, split the work, or plan the month around it: ' + f1(Math.max(0.0, M.capacityLeft)) + ' hours are left for other clients.';
+    }
+    if (M.classKey === 'reportHeavy'){
+      return 'Reporting and reconciliation is ' + f1(I.reportHours) + ' of the ' + f1(I.hours) + ' hours on this account: <b>' + pct(M.reportShare) + '</b> against a 20% line, ' + usd(M.reportCost) + ' a month at a ' + usd(I.hourlyCost, 2) + ' hourly cost — ' + usd(M.reportCostYear) + ' a year. At 20% the report can take ' + f1(M.reportCapHours) + ' hours; cutting ' + f1(M.reportExcess) + ' hours saves ' + usd(M.reportSaving) + ' a month.';
+    }
+    return 'Revenue of ' + usd(M.revenue) + ' (' + usd(I.retainer) + ' retainer + ' + usd(M.fee) + ' fee) against a ' + usd(M.cost) + ' cost to serve leaves <b>' + usd(M.profit) + '</b> gross profit — a <b>' + pct(M.margin) + '</b> margin against a ' + pct(tm) + ' target and ' + usd(M.effRate, 2) + ' an hour against a ' + usd(M.targetRate, 2) + ' target. A 20% hour overrun still clears target at ' + pct(M.overrunMargin) + ' and a 30% ad-spend cut at ' + pct(M.shockMargin) + '. At ' + f1(I.hours) + ' hours the retainer could fall to ' + usd(Math.max(0.0, M.retainerForTarget)) + ' and still hit target.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Margin</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var I = M.inp, tm = I.targetMargin / 100.0;
+    var rows = [
+      ['Margin', M.g1, tm > 0 ? clamp(M.margin / tm, 0, 1) : 1, pct(M.margin) + ' vs ' + pct(tm)],
+      ['Hours +20%', M.g3, clamp(M.maxHoursTarget / Math.max(M.overrunHours, 1e-9), 0, 1), f1(M.overrunHours) + ' h vs ' + f1(M.maxHoursTarget) + ' h'],
+      ['Ad spend −30%', M.g2, tm > 0 ? clamp(M.shockMargin / tm, 0, 1) : 1, pct(M.shockMargin) + ' vs ' + pct(tm)],
+      ['Capacity', M.g5, clamp(CAP_CUT / Math.max(M.capShare, 1e-9), 0, 1), pct(M.capShare) + ' of the month'],
+      ['Reporting', M.g4, clamp(REPORT_CUT / Math.max(M.reportShare, 1e-9), 0, 1), pct(M.reportShare) + ' of hours']
+    ];
+    var out = '';
+    rows.forEach(function(r){
+      out += '<div class="gate-row' + (r[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(r[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(r[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(r[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: gross margin ≥ the target margin · a 20% hour overrun still holds it · a 30% ad-spend cut still holds it · the monthly report is 20% of the hours or less · one client is 25% of the team\u2019s billable month or less.';
+    var I = M.inp, tm = I.targetMargin / 100.0;
+    var fails = [];
+    if (!M.g1) fails.push('margin (' + pct(M.margin) + ' against a ' + pct(tm) + ' target)');
+    if (!M.g3) fails.push('a 20% hour overrun (' + f1(M.overrunHours) + ' h leaves ' + pct(M.overrunMargin) + ', the line is ' + f1(M.maxHoursTarget) + ' h)');
+    if (!M.g2) fails.push('a 30% ad-spend cut (margin ' + pct(M.shockMargin) + ' against a ' + pct(tm) + ' target)');
+    if (!M.g5) fails.push('capacity (' + pct(M.capShare) + ' of the ' + grp(I.capacity) + '-hour month, line 25%)');
+    if (!M.g4) fails.push('reporting (' + pct(M.reportShare) + ' of the hours, line 20%)');
+    if (!fails.length) return 'All five gates pass on this account: the margin clears the target, a 20% hour overrun and a 30% ad-spend cut both still hold it, reporting is inside 20% of the hours and one client is inside 25% of the month.';
+    return 'Fails: ' + fails.join('; ') + '. Gates: gross margin ≥ target margin · a 20% hour overrun still holds it · a 30% ad-spend cut still holds it · reporting ≤ 20% of the hours · one client ≤ 25% of the team\u2019s billable month.';
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + (fs || 11) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function labelBox(x, y, s, fs, anchor){
+    var w = tw(s, fs);
+    var x0 = anchor === 'end' ? x - w : (anchor === 'middle' ? x - w / 2 : x);
+    return {x0: x0, x1: x0 + w, y0: y - fs - 1, y1: y + 3};
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(5.5, fs * maxW / w);
+  }
+
+  // ---- chart 1: where the month's revenue goes ----
+  function revSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 176 : 168;
+    if (!M.ok) return msgSvg(W, H, 'Enter the account to see where the revenue goes.', compact ? 10 : 11);
+    var I = M.inp, tm = I.targetMargin / 100.0;
+    var x0 = compact ? 4 : 8, x1 = W - (compact ? 4 : 8);
+    var y0 = compact ? 34 : 40, bh = compact ? 24 : 32;
+    var fsT = compact ? 7.0 : 10, fsL = compact ? 6.8 : 9.4, fsIn = compact ? 7.4 : 10;
+    var loss = M.profit < 0;
+    var total = loss ? M.cost : M.revenue;
+    var segs = [];
+    if (!loss){
+      segs.push({key: 'labor', label: 'Labour', v: M.labor, share: M.labor / total, color: '#2d2d33', fg: '#ffffff'});
+      segs.push({key: 'direct', label: 'Tools & direct', v: M.direct, share: M.direct / total, color: '#b07a2a', fg: '#ffffff'});
+      segs.push({key: 'profit', label: 'Gross profit', v: M.profit, share: M.profit / total, color: M.margin >= tm - 1e-12 ? '#2f6b4a' : '#a8432a', fg: '#ffffff'});
+    } else {
+      segs.push({key: 'labor', label: 'Labour', v: M.labor, share: M.labor / total, color: '#2d2d33', fg: '#ffffff'});
+      segs.push({key: 'direct', label: 'Tools & direct', v: M.direct, share: M.direct / total, color: '#b07a2a', fg: '#ffffff'});
+    }
+    var title = loss ? 'WHERE THE MONTH GOES · COST EXCEEDS REVENUE' : 'WHERE THE REVENUE GOES · PROFIT BLOCK ENDS AT THE MARGIN';
+    var s = svgOpen(W, H, 'Where the month’s revenue goes: labour ' + pct(M.labor / M.revenue) + ', tools and direct ' + pct(M.direct / M.revenue) + ', gross profit ' + pct(M.margin) + ' of revenue against a ' + pct(tm) + ' target.');
+    s += txt(x0, compact ? 10 : 13, title, fsT, '#8e8981');
+    // bar track
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (x1 - x0) + '" height="' + bh + '" fill="#f4f2ee"></rect>';
+    var cx = x0;
+    segs.forEach(function(sg){
+      var w = Math.max(0, sg.share) * (x1 - x0);
+      if (w <= 0) return;
+      s += '<rect x="' + cx.toFixed(1) + '" y="' + y0 + '" width="' + w.toFixed(1) + '" height="' + bh + '" fill="' + sg.color + '"></rect>';
+      var lab = pct(sg.share);
+      var fsUse = fsIn;
+      if (tw(lab, fsUse) + 8 <= w){
+        s += txt(cx + w / 2, y0 + bh / 2 + fsUse * 0.34, lab, fsUse, sg.fg, 'middle', '600');
+      }
+      cx += w;
+    });
+    // target margin line (measured from the right edge)
+    if (!loss){
+      var xt = x1 - clamp(tm, 0, 1) * (x1 - x0);
+      s += '<line x1="' + xt.toFixed(1) + '" y1="' + (y0 - 5) + '" x2="' + xt.toFixed(1) + '" y2="' + (y0 + bh + 5) + '" stroke="#16161a" stroke-width="1.2" stroke-dasharray="3 3"></line>';
+      var tl = 'TARGET ' + pct(tm);
+      var twd = tw(tl, compact ? 6.4 : 8.6);
+      var tax = xt, tanc = 'middle';
+      if (xt + twd / 2 > W - 2){ tax = W - 2; tanc = 'end'; }
+      else if (xt - twd / 2 < 2){ tax = 2; tanc = 'start'; }
+      s += txt(tax, y0 - 8, tl, compact ? 6.4 : 8.6, '#16161a', tanc === 'middle' ? null : tanc, '600');
+    }
+    // legend rows
+    var rowsY = compact ? [88, 104, 120] : [100, 120, 140];
+    var legend = [];
+    legend.push({color: '#2d2d33', text: 'Labour ' + usd(M.labor) + ' · ' + pct(M.labor / M.revenue) + ' of revenue'});
+    legend.push({color: '#b07a2a', text: 'Tools & direct ' + usd(M.direct) + ' · ' + pct(M.direct / M.revenue) + ' of revenue'});
+    if (!loss) legend.push({color: M.margin >= tm - 1e-12 ? '#2f6b4a' : '#a8432a', text: 'Gross profit ' + usd(M.profit) + ' · ' + pct(M.margin) + ' of revenue'});
+    legend.forEach(function(r, i){
+      s += '<rect x="' + x0 + '" y="' + (rowsY[i] - (compact ? 6 : 8)) + '" width="' + (compact ? 6 : 8) + '" height="' + (compact ? 6 : 8) + '" fill="' + r.color + '"></rect>';
+      var fsz = fitFs(r.text, fsL, x1 - x0 - 14);
+      s += txt(x0 + 14, rowsY[i], r.text, fsz, '#16161a');
+    });
+    // bottom line
+    var bottom = loss ? ('LOSS ' + usd(M.profit) + ' · MARGIN ' + pct(M.margin)) : ('Margin ' + pct(M.margin) + ' vs ' + pct(tm) + ' target — ' + f1(Math.abs(M.margin - tm) * 100) + ' pts ' + (M.margin >= tm ? 'above' : 'below'));
+    var fsB = fitFs(bottom, fsL, x1 - x0);
+    s += txt(x0, compact ? 148 : 160, bottom, fsB, loss ? '#8f3823' : (M.margin >= tm - 1e-12 ? '#204d33' : '#8f3823'), null, '600');
+    s += '</svg>';
+    return s;
+  }
+
+  function revNote(M){
+    if (!M.ok) return 'Enter the account to see where the revenue goes.';
+    var I = M.inp, tm = I.targetMargin / 100.0;
+    var s = 'The bar is the month\u2019s revenue split three ways: labour (hours × loaded hourly cost), tools and direct costs, and gross profit. The dashed line is the target margin, measured from the right edge — a ' + pct(tm) + ' target needs the profit block to start at the line. ';
+    if (M.profit < 0) s += 'On this account the cost to serve is larger than the revenue: there is no profit block, and the bar shows where the cost goes.';
+    else s += 'On this account gross profit is ' + usd(M.profit) + ' of ' + usd(M.revenue) + ' (' + pct(M.margin) + '), ' + f1(Math.abs(M.margin - tm) * 100) + ' points ' + (M.margin >= tm ? 'above' : 'below') + ' the line.';
+    s += ' The revenue a ' + pct(tm) + ' margin asks for at this cost is ' + usd(M.targetRevenue) + '.';
+    return s;
+  }
+
+  // ---- chart 2: margin under stress ----
+  function stressSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 204 : 216;
+    if (!M.ok) return msgSvg(W, H, 'Enter the account to see the margin under stress.', compact ? 10 : 11);
+    var I = M.inp, tm = I.targetMargin / 100.0;
+    var x0 = compact ? 30 : 44, x1 = W - (compact ? 58 : 78);
+    var yTop = compact ? 30 : 34, yBase = compact ? 170 : 180;
+    function yv(v){ return yBase - clamp(v, 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 7.0 : 10, fsA = compact ? 5.8 : 8.4, fsV = compact ? 6.6 : 9.4, fsX = compact ? 6.0 : 8.8;
+    var s = svgOpen(W, H, 'Margin under stress: today ' + pct(M.margin) + ', hours plus 20% ' + pct(M.overrunMargin) + ', ad spend minus 30% ' + pct(M.shockMargin) + ', both ' + pct(M.bothMargin) + ', against a ' + pct(tm) + ' target.');
+    s += txt(compact ? 2 : 4, compact ? 10 : 13, 'MARGIN UNDER STRESS · DASHED = TARGET ' + pct(tm), fsT, '#8e8981');
+    // gridlines + y ticks
+    [0, 0.25, 0.5, 0.75, 1].forEach(function(t){
+      var y = yv(t);
+      if (t > 0) s += '<line x1="' + x0 + '" y1="' + y.toFixed(1) + '" x2="' + x1 + '" y2="' + y.toFixed(1) + '" stroke="#eeebe5" stroke-width="1"></line>';
+      s += txt(x0 - 4, y + (compact ? 2.0 : 2.8), Math.round(t * 100) + '%', fsA, '#8e8981', 'end');
+    });
+    var base = '<line x1="' + x0 + '" y1="' + yBase + '" x2="' + x1 + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    s += base;
+    // target line
+    var yt = yv(tm);
+    s += '<line x1="' + x0 + '" y1="' + yt.toFixed(1) + '" x2="' + x1 + '" y2="' + yt.toFixed(1) + '" stroke="#16161a" stroke-width="1.2" stroke-dasharray="4 3"></line>';
+    s += txt(W - 2, yt + (compact ? 2.2 : 3.0), 'TARGET ' + pct(tm), compact ? 6.0 : 8.2, '#16161a', 'end', '600');
+    var bars = [
+      {label: 'Today', v: M.margin},
+      {label: 'Hours +20%', v: M.overrunMargin},
+      {label: 'Ad spend −30%', v: M.shockMargin},
+      {label: 'Both', v: M.bothMargin}
+    ];
+    var slot = (x1 - x0) / 4;
+    var bw = slot * 0.56;
+    bars.forEach(function(b, i){
+      var cx = x0 + slot * (i + 0.5);
+      var pass = b.v >= tm - 1e-12;
+      var col = pass ? '#2f6b4a' : '#a8432a';
+      var top = yv(Math.max(0, b.v));
+      if (b.v > 0){
+        s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (yBase - top).toFixed(1) + '" fill="' + col + '"></rect>';
+      }
+      var vlab = pct(b.v);
+      s += txt(cx, (b.v > 0 ? top - (compact ? 3 : 4) : yBase - (compact ? 3 : 4)), vlab, fsV, col, 'middle', '600');
+      var lfs = fitFs(b.label, fsX, slot - 2);
+      s += txt(cx, yBase + (compact ? 9.5 : 13), b.label, lfs, '#16161a', 'middle');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function stressNote(M){
+    if (!M.ok) return 'Enter the account to see the margin under stress.';
+    var I = M.inp, tm = I.targetMargin / 100.0;
+    var s = 'Four margins on the same revenue and cost. Hours +20% is ' + f1(M.overrunHours) + ' hours at ' + usd(I.hourlyCost, 2) + ' — ' + usd(M.overrunCost) + ' to serve, margin ' + pct(M.overrunMargin) + '. Ad spend −30% turns ' + usd(I.adSpend) + ' into ' + usd(M.shockAdSpend) + ' and the fee from ' + usd(M.fee) + ' to ' + usd(M.shockFee) + ', margin ' + pct(M.shockMargin) + '. ';
+    s += 'Green bars clear the ' + pct(tm) + ' target; red bars miss it. Both shocks together leave ' + pct(M.bothMargin) + ' (' + f1(Math.abs(M.bothMargin - tm) * 100) + ' pts ' + (M.bothMargin >= tm ? 'above' : 'below') + ' the line).';
+    return s;
+  }
+
+  // ---- month ledger ----
+  function hasClass(x){ return x ? '' : ' class="neg"'; }
+
+  function monthRows(M){
+    var I = M.inp, tm = I.targetMargin / 100.0;
+    var rows = [];
+    rows.push({now: false,
+      line: 'Revenue', this_: usd(M.revenue), target: usd(M.targetRevenue) + ' needed',
+      read: 'retainer ' + usd(I.retainer) + ' + fee ' + usd(M.fee)});
+    rows.push({now: false,
+      line: 'Cost to serve', this_: usd(M.cost), target: '—',
+      read: usd(M.labor) + ' labour + ' + usd(M.direct) + ' tools & direct'});
+    rows.push({now: false,
+      line: 'Gross profit', this_: usd(M.profit), target: usd(M.targetRevenue * tm) + ' at target',
+      read: usd(M.annualProfit) + ' a year'});
+    rows.push({now: true,
+      line: 'Gross margin', this_: pct(M.margin), target: pct(tm) + ' target',
+      read: f1(Math.abs(M.margin - tm) * 100) + ' pts ' + (M.margin >= tm ? 'above' : 'below')});
+    rows.push({now: false,
+      line: 'Effective rate', this_: usd(M.effRate, 2), target: usd(M.targetRate, 2) + ' target',
+      read: 'hourly cost ' + usd(I.hourlyCost, 2) + '/h'});
+    rows.push({now: false,
+      line: 'Hours at target', this_: f1(M.maxHoursTarget) + ' h', target: f1(I.hours) + ' h now',
+      read: (M.headroomHours >= 0 ? f1(M.headroomHours) + ' h headroom' : f1(-M.headroomHours) + ' h over')});
+    rows.push({now: false,
+      line: 'Break-even hours', this_: f1(Math.max(0, M.breakEvenHours)) + ' h', target: f1(I.hours) + ' h now',
+      read: f1(M.breakEvenHours - I.hours) + ' h to zero'});
+    rows.push({now: false,
+      line: 'Retainer for target', this_: usd(M.retainerForTarget), target: usd(I.retainer) + ' now',
+      read: (M.retainerGap <= 0 ? usd(-M.retainerGap) + ' cushion' : usd(M.retainerGap) + ' short')});
+    rows.push({now: false,
+      line: 'Fee share', this_: pct(M.feeShare), target: '—',
+      read: usd(M.fee) + ' of ' + usd(M.revenue)});
+    return rows;
+  }
+
+  function monthHtml(M){
+    if (!M.ok) return '<tr><td colspan="4">—</td></tr>';
+    var out = '';
+    monthRows(M).forEach(function(r){
+      out += '<tr' + (r.now ? ' class="is-now"' : '') + '>'
+        + '<td><b>' + esc(r.line) + '</b></td>'
+        + '<td>' + esc(r.this_) + '</td>'
+        + '<td>' + esc(r.target) + '</td>'
+        + '<td class="lft hide-sm">' + esc(r.read) + '</td>'
+        + '</tr>';
+    });
+    return out;
+  }
+
+  function monthNote(M){
+    if (!M.ok) return 'Enter the account to see the month ledger.';
+    var I = M.inp, tm = I.targetMargin / 100.0;
+    return 'At target / line: the revenue a ' + pct(tm) + ' margin asks for at this cost (' + usd(M.targetRevenue) + '), the profit that target requires (' + usd(M.targetRevenue * tm) + '), the target hourly rate (' + usd(M.targetRate, 2) + '), and the ' + f1(I.hours) + ' hours on the account today. Hours at target is the most the revenue carries at a ' + pct(tm) + ' margin; break-even hours is where profit reaches zero; the retainer for target is what the client would pay if the fee stayed the same.';
+  }
+
+  // ---- hours ledger ----
+  function hoursHtml(M){
+    if (!M.ok) return '<tr><td colspan="4">—</td></tr>';
+    var I = M.inp;
+    function row(cls, name, hrs, cost, share){
+      return '<tr' + (cls ? ' class="' + cls + '"' : '') + '>'
+        + '<td><b>' + esc(name) + '</b></td>'
+        + '<td>' + f1(hrs) + '</td>'
+        + '<td class="hide-sm">' + cost + '</td>'
+        + '<td>' + share + '</td></tr>';
+    }
+    var out = '';
+    out += row(!M.g4 ? 'is-now' : '', 'Monthly report & reconciliation', I.reportHours, usd(M.reportCost), pct(M.reportShare));
+    out += row('', 'Client work (the rest)', M.otherHours, usd(M.otherCost), pct(1 - M.reportShare));
+    out += row('', 'Total on this client', I.hours, usd(M.labor), pct(1));
+    return out;
+  }
+
+  function hoursNote(M){
+    if (!M.ok) return 'Enter the account to see the hours ledger.';
+    var I = M.inp;
+    return 'Reporting and reconciliation sits on its own line because those hours pay no fee of their own; the line is 20% of the account\u2019s hours (' + f1(M.reportCapHours) + ' h here). Team capacity: ' + f1(I.hours) + ' of ' + grp(I.capacity) + ' billable hours (' + pct(M.capShare) + ') — ' + f1(Math.max(0, M.capacityLeft)) + ' hours left for other clients; ' + f1(M.clientsFit).replace(/\.0$/, '') + ' clients of this size fit, ' + f1(M.clientsAtTarget) + ' at the ' + f1(M.maxHoursTarget) + '-hour target ceiling.';
+  }
+
+  // ---- stress ledger ----
+  function stressRows(M){
+    if (!M.ok) return [];
+    function gate(v){ return v >= (M.inp.targetMargin / 100.0) - 1e-12; }
+    return [
+      {now: true, name: 'Today', rev: M.revenue, cost: M.cost, profit: M.profit, margin: M.margin, pass: gate(M.margin)},
+      {now: false, name: 'Hours +20% (' + f1(M.overrunHours) + ' h)', rev: M.revenue, cost: M.overrunCost, profit: M.overrunProfit, margin: M.overrunMargin, pass: gate(M.overrunMargin)},
+      {now: false, name: 'Ad spend −30% (' + usd(M.shockAdSpend) + ')', rev: M.shockRevenue, cost: M.cost, profit: M.shockProfit, margin: M.shockMargin, pass: gate(M.shockMargin)},
+      {now: false, name: 'Both', rev: M.bothRevenue, cost: M.overrunCost, profit: M.bothProfit, margin: M.bothMargin, pass: gate(M.bothMargin)}
+    ];
+  }
+
+  function stressHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var out = '';
+    stressRows(M).forEach(function(r){
+      out += '<tr' + (r.now ? ' class="is-now"' : '') + '>'
+        + '<td class="lft"><b>' + esc(r.name) + '</b></td>'
+        + '<td>' + esc(usd(r.rev)) + '</td>'
+        + '<td class="hide-sm">' + esc(usd(r.cost)) + '</td>'
+        + '<td class="' + (r.profit < 0 ? 'neg' : '') + '">' + esc(usd(r.profit)) + '</td>'
+        + '<td>' + esc(pct(r.margin)) + '</td>'
+        + '<td><span class="read ' + (r.pass ? 'read--open' : 'read--bad') + '">' + (r.pass ? 'CLEARS' : 'BELOW') + '</span></td>'
+        + '</tr>';
+    });
+    return out;
+  }
+
+  function stressLedgerNote(M){
+    if (!M.ok) return 'Enter the account to see the stress ledger.';
+    var I = M.inp, tm = I.targetMargin / 100.0;
+    return 'The same month under two things clients do: ask for 20% more hours, or cut the ad budget 30%. A row clears when its margin is at or above the ' + pct(tm) + ' target. Today the account is at ' + pct(M.margin) + '; hours +20% ' + (M.overrunMargin >= tm ? 'still clears' : 'misses') + ' at ' + pct(M.overrunMargin) + '; ad spend −30% ' + (M.shockMargin >= tm ? 'still clears' : 'misses') + ' at ' + pct(M.shockMargin) + '; both together ' + (M.bothMargin >= tm ? 'clear' : 'miss') + ' at ' + pct(M.bothMargin) + '.';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {
+      tool: 'agency-client-profit-calculator', version: '2026-12-23',
+      generated: (new Date()).toISOString().slice(0, 10),
+      data: {}
+    };
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok) { o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {overrunPct: OVERRUN * 100, shockPct: SHOCK * 100, reportCutPct: REPORT_CUT * 100,
+      capacityCutPct: CAP_CUT * 100, targetMarginPct: M.inp.targetMargin};
+    o.outputs = {
+      fee: r2(M.fee), revenue: r2(M.revenue), labor: r2(M.labor), direct: r2(M.direct), cost: r2(M.cost),
+      grossProfit: r2(M.profit), grossMargin: r4(M.margin), effectiveHourlyRate: r2(M.effRate), costPerHour: r2(M.costPerHour),
+      targetHourlyRate: r2(M.targetRate), breakEvenHours: r2(M.breakEvenHours), maxHoursAtTarget: r2(M.maxHoursTarget),
+      hoursHeadroom: r2(M.headroomHours), targetRevenue: r2(M.targetRevenue), retainerForTarget: r2(M.retainerForTarget),
+      retainerGap: r2(M.retainerGap), annualProfit: r2(M.annualProfit), feeShare: r4(M.feeShare),
+      overrunHours: r2(M.overrunHours), overrunCost: r2(M.overrunCost), overrunProfit: r2(M.overrunProfit), overrunMargin: r4(M.overrunMargin),
+      overrunRetainerForTarget: r2(M.overrunRetainerForTarget),
+      shockAdSpend: r2(M.shockAdSpend), shockFee: r2(M.shockFee), shockRevenue: r2(M.shockRevenue), shockProfit: r2(M.shockProfit),
+      shockMargin: r4(M.shockMargin), shockRetainerNeeded: r2(M.shockRetainerNeeded),
+      bothRevenue: r2(M.bothRevenue), bothProfit: r2(M.bothProfit), bothMargin: r4(M.bothMargin),
+      reportHours: M.inp.reportHours, reportShare: r4(M.reportShare), reportCost: r2(M.reportCost), reportCostYear: r2(M.reportCostYear),
+      reportCapHours: r2(M.reportCapHours), reportExcess: r2(M.reportExcess), reportSaving: r2(M.reportSaving),
+      capacityShare: r4(M.capShare), capacityLeft: r2(M.capacityLeft), clientsFit: r2(M.clientsFit), clientsAtTarget: r2(M.clientsAtTarget),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {margin: M.g1, hoursOverrun: M.g3, adSpendShock: M.g2, capacity: M.g5, reporting: M.g4};
+    o.monthLedger = monthRows(M).map(function(r){
+      return {line: r.line, thisClient: r.this_, atTarget: r.target, read: r.read};
+    });
+    o.hoursLedger = [
+      {line: 'report', hours: r2(M.inp.reportHours), cost: r2(M.reportCost), share: r4(M.reportShare)},
+      {line: 'clientWork', hours: r2(M.otherHours), cost: r2(M.otherCost), share: r4(1 - M.reportShare)},
+      {line: 'total', hours: r2(M.inp.hours), cost: r2(M.labor), share: 1}
+    ];
+    o.stressLedger = stressRows(M).map(function(r){
+      return {scenario: r.name, revenue: r2(r.rev), cost: r2(r.cost), profit: r2(r.profit), margin: r4(r.margin), clears: r.pass};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Agency client profit & retainer calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok) { row('inputs', 'incomplete'); return L.join('\n'); }
+    var I = M.inp;
+    FIELD_IDS.forEach(function(id){ row(id, I[id]); });
+    row('fee', M.fee.toFixed(2));
+    row('revenue', M.revenue.toFixed(2));
+    row('labor', M.labor.toFixed(2));
+    row('direct_costs', M.direct.toFixed(2));
+    row('cost_to_serve', M.cost.toFixed(2));
+    row('gross_profit', M.profit.toFixed(2));
+    row('gross_margin', M.margin.toFixed(4));
+    row('effective_hourly_rate', M.effRate.toFixed(2));
+    row('cost_per_hour', M.costPerHour.toFixed(2));
+    row('target_hourly_rate', M.targetRate.toFixed(2));
+    row('break_even_hours', M.breakEvenHours.toFixed(2));
+    row('max_hours_at_target', M.maxHoursTarget.toFixed(2));
+    row('hours_headroom', M.headroomHours.toFixed(2));
+    row('target_revenue', M.targetRevenue.toFixed(2));
+    row('retainer_for_target', M.retainerForTarget.toFixed(2));
+    row('retainer_gap', M.retainerGap.toFixed(2));
+    row('annual_profit', M.annualProfit.toFixed(2));
+    row('fee_share', M.feeShare.toFixed(4));
+    row('overrun_hours', M.overrunHours.toFixed(2));
+    row('overrun_cost', M.overrunCost.toFixed(2));
+    row('overrun_profit', M.overrunProfit.toFixed(2));
+    row('overrun_margin', M.overrunMargin.toFixed(4));
+    row('shock_ad_spend', M.shockAdSpend.toFixed(2));
+    row('shock_fee', M.shockFee.toFixed(2));
+    row('shock_revenue', M.shockRevenue.toFixed(2));
+    row('shock_profit', M.shockProfit.toFixed(2));
+    row('shock_margin', M.shockMargin.toFixed(4));
+    row('shock_retainer_needed', M.shockRetainerNeeded.toFixed(2));
+    row('both_revenue', M.bothRevenue.toFixed(2));
+    row('both_profit', M.bothProfit.toFixed(2));
+    row('both_margin', M.bothMargin.toFixed(4));
+    row('report_share', M.reportShare.toFixed(4));
+    row('report_cost', M.reportCost.toFixed(2));
+    row('report_cost_year', M.reportCostYear.toFixed(2));
+    row('report_cap_hours', M.reportCapHours.toFixed(2));
+    row('report_excess', M.reportExcess.toFixed(2));
+    row('report_saving', M.reportSaving.toFixed(2));
+    row('capacity_share', M.capShare.toFixed(4));
+    row('capacity_left', M.capacityLeft.toFixed(2));
+    row('clients_fit', M.clientsFit.toFixed(2));
+    row('clients_at_target', M.clientsAtTarget.toFixed(2));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('line,this_client,at_target_or_line,read');
+    monthRows(M).forEach(function(r){
+      L.push([r.line, '"' + r.this_ + '"', '"' + r.target + '"', '"' + r.read + '"'].join(','));
+    });
+    L.push('');
+    L.push('hours_line,hours,cost_per_month,share');
+    L.push(['report', M.inp.reportHours.toFixed(2), M.reportCost.toFixed(2), M.reportShare.toFixed(4)].join(','));
+    L.push(['client_work', M.otherHours.toFixed(2), M.otherCost.toFixed(2), (1 - M.reportShare).toFixed(4)].join(','));
+    L.push(['total', M.inp.hours.toFixed(2), M.labor.toFixed(2), '1.0000'].join(','));
+    L.push('');
+    L.push('scenario,revenue,cost,profit,margin,clears');
+    stressRows(M).forEach(function(r){
+      L.push(['"' + r.name + '"', r.rev.toFixed(2), r.cost.toFixed(2), r.profit.toFixed(2), r.margin.toFixed(4), r.pass ? 'yes' : 'no'].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    L.push('**Agency client profit — ' + usd(I.retainer) + ' retainer + ' + usd(M.fee) + ' ad-spend fee**');
+    L.push('');
+    if (!M.ok) { L.push('Inputs incomplete.'); return L.join('\n'); }
+    L.push('Revenue ' + usd(M.revenue) + ' · cost to serve ' + usd(M.cost) + ' · gross profit ' + usd(M.profit) + ' (' + usd(M.annualProfit) + '/yr) · margin ' + pct(M.margin) + ' vs ' + pct(I.targetMargin / 100.0) + ' target · effective ' + usd(M.effRate, 2) + '/h vs ' + usd(M.targetRate, 2) + ' target');
+    L.push('**Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('- Retainer for target: ' + usd(M.retainerForTarget) + ' (' + usd(I.retainer) + ' now) · hours at target ' + f1(M.maxHoursTarget) + ' h (headroom ' + f1(M.headroomHours) + ' h) · break-even ' + f1(Math.max(0, M.breakEvenHours)) + ' h');
+    L.push('- Stress: hours +20% ' + pct(M.overrunMargin) + ' · ad spend −30% ' + pct(M.shockMargin) + ' · both ' + pct(M.bothMargin));
+    L.push('- Report: ' + f1(I.reportHours) + ' of ' + f1(I.hours) + ' h (' + pct(M.reportShare) + ') = ' + usd(M.reportCost) + '/mo, ' + usd(M.reportCostYear) + '/yr · capacity ' + pct(M.capShare) + ' of the ' + grp(I.capacity) + '-hour month');
+    L.push('- Gates: ' + M.gates + ' of 5');
+    L.push('');
+    L.push('**Month ledger**');
+    monthRows(M).forEach(function(r){
+      L.push('- ' + r.line + ': ' + r.this_ + ' (line: ' + r.target + '; ' + r.read + ')');
+    });
+    L.push('');
+    L.push('**Hours ledger**');
+    L.push('- Report & reconciliation: ' + f1(I.reportHours) + ' h · ' + usd(M.reportCost) + ' · ' + pct(M.reportShare));
+    L.push('- Client work (the rest): ' + f1(M.otherHours) + ' h · ' + usd(M.otherCost) + ' · ' + pct(1 - M.reportShare));
+    L.push('- Total: ' + f1(I.hours) + ' h · ' + usd(M.labor) + ' · 100.0%');
+    L.push('');
+    L.push('**Stress ledger**');
+    stressRows(M).forEach(function(r){
+      L.push('- ' + r.name + ': revenue ' + usd(r.rev) + ' · cost ' + usd(r.cost) + ' · profit ' + usd(r.profit) + ' · margin ' + pct(r.margin) + ' · ' + (r.pass ? 'CLEARS' : 'BELOW'));
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Agency Client Profit & Retainer Calculator — https://hmadae.github.io/tools/agency-client-profit-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else { fallbackCopy(t, okMsg); }
+  }
+
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) btns[i].className = (name && btns[i].getAttribute('data-preset') === name) ? 'preset is-on' : 'preset';
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ if (c[id] != null) $(id).value = c[id]; });
+  }
+
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  function renderAllEmpty(){
+    ['st-profit', 'st-margin', 'st-rate', 'st-rev', 'st-cost', 'st-head', 'st-report', 'st-cap',
+     'st-profit-s', 'st-margin-s', 'st-rate-s', 'st-rev-s', 'st-cost-s', 'st-head-s', 'st-report-s', 'st-cap-s'].forEach(function(id){ setText(id, '—'); });
+    ['stat-profit', 'stat-margin', 'stat-rate', 'stat-rev', 'stat-cost', 'stat-head', 'stat-report', 'stat-cap'].forEach(function(id){ setCls(id, 'stat'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('rev-chart', revSvg(M, {compact: false})); setText('rev-note', revNote(M));
+      setHtml('stress-chart', stressSvg(M, {compact: false})); setText('stress-note', stressNote(M));
+      setHtml('month-body', monthHtml(M)); setText('month-note', monthNote(M));
+      setHtml('hours-body', hoursHtml(M)); setText('hours-note', hoursNote(M));
+      setHtml('stress-body', stressHtml(M)); setText('stress-note2', stressLedgerNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, revSvg(M, {compact: false}), stressSvg(M, {compact: false}));
+      return;
+    }
+    var I = M.inp, tm = I.targetMargin / 100.0;
+
+    setText('st-profit', usd(M.profit));
+    setText('st-profit-s', usd(M.annualProfit) + ' a year · ' + pct(M.margin) + ' margin');
+    setCls('stat-profit', 'stat ' + (M.profit < 0 ? 'is-neg' : 'is-pos'));
+
+    setText('st-margin', pct(M.margin));
+    setText('st-margin-s', 'target ' + pct(tm) + ' · ' + (M.margin >= tm ? '+' : '−') + f1(Math.abs(M.margin - tm) * 100) + ' pts');
+    setCls('stat-margin', 'stat ' + (M.margin >= tm ? 'is-pos' : 'is-neg'));
+
+    setText('st-rate', usd(M.effRate, 2));
+    setText('st-rate-s', 'target ' + usd(M.targetRate, 2) + ' · cost ' + usd(I.hourlyCost, 2) + '/h');
+    setCls('stat-rate', 'stat ' + (M.effRate >= M.targetRate - 1e-12 ? 'is-pos' : 'is-neg'));
+
+    setText('st-rev', usd(M.revenue));
+    setText('st-rev-s', 'retainer ' + usd(I.retainer) + ' · fee ' + usd(M.fee));
+    setCls('stat-rev', 'stat');
+
+    setText('st-cost', usd(M.cost));
+    setText('st-cost-s', usd(M.labor) + ' labour · ' + usd(M.direct) + ' tools & direct');
+    setCls('stat-cost', 'stat');
+
+    setText('st-head', f1(M.headroomHours) + ' h');
+    setText('st-head-s', 'cap ' + f1(M.maxHoursTarget) + ' h · overrun ' + f1(M.overrunHours) + ' h');
+    setCls('stat-head', 'stat ' + (M.g3 ? 'is-pos' : (M.headroomHours < 0 ? 'is-neg' : '')));
+
+    setText('st-report', usd(M.reportCost) + '/mo');
+    setText('st-report-s', f1(I.reportHours) + ' of ' + f1(I.hours) + ' h · ' + pct(M.reportShare) + ' of hours');
+    setCls('stat-report', 'stat ' + (M.g4 ? '' : 'is-neg'));
+
+    setText('st-cap', pct(M.capShare));
+    setText('st-cap-s', f1(I.hours) + ' of ' + grp(I.capacity) + ' h · ' + f1(M.clientsFit) + ' clients fit');
+    setCls('stat-cap', 'stat ' + (M.g5 ? '' : 'is-neg'));
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('rev-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var revHtml = revSvg(M, {compact: compact});
+    var stressHtmlS = stressSvg(M, {compact: compact});
+    setHtml('rev-chart', revHtml); setText('rev-note', revNote(M));
+    setHtml('stress-chart', stressHtmlS); setText('stress-note', stressNote(M));
+
+    setHtml('month-body', monthHtml(M)); setText('month-note', monthNote(M));
+    setHtml('hours-body', hoursHtml(M)); setText('hours-note', hoursNote(M));
+    setHtml('stress-body', stressHtml(M)); setText('stress-note2', stressLedgerNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, revSvg(M, {compact: false}), stressSvg(M, {compact: false}));
+  }
+
+  function renderPrint(M, revHtml, stressHtmlS){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setText('pr-verdict', '—');
+      setHtml('pr-rev', ''); setHtml('pr-stress', ''); setHtml('pr-month', ''); setHtml('pr-hours', ''); setHtml('pr-stress-t', '');
+      setText('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp, tm = I.targetMargin / 100.0;
+    var inRows = [
+      ['Retainer / ad spend / fee %', usd(I.retainer) + ' / ' + usd(I.adSpend) + ' / ' + pct(I.feePct / 100.0)],
+      ['Hours / of which reporting', f1(I.hours) + ' h / ' + f1(I.reportHours) + ' h'],
+      ['Loaded hourly cost', usd(I.hourlyCost, 2) + '/h'],
+      ['Tools / other direct costs', usd(I.tools) + ' / ' + usd(I.otherCosts)],
+      ['Team capacity / target margin', grp(I.capacity) + ' h / ' + pct(tm)]
+    ];
+    var outRows = [
+      ['Revenue / cost to serve', usd(M.revenue) + ' / ' + usd(M.cost)],
+      ['Gross profit / margin', usd(M.profit) + ' / ' + pct(M.margin)],
+      ['Effective rate vs target', usd(M.effRate, 2) + ' vs ' + usd(M.targetRate, 2)],
+      ['Hours at target / headroom', f1(M.maxHoursTarget) + ' h / ' + f1(M.headroomHours) + ' h'],
+      ['Retainer for target', usd(M.retainerForTarget) + ' (' + usd(I.retainer) + ' now)'],
+      ['Hours +20% / ad spend −30%', pct(M.overrunMargin) + ' / ' + pct(M.shockMargin)],
+      ['Report share / cost', pct(M.reportShare) + ' / ' + usd(M.reportCost) + ' a month'],
+      ['Capacity share', pct(M.capShare)],
+      ['Gates passed', M.gates + ' of 5']
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-rev', revHtml);
+    setHtml('pr-stress', stressHtmlS);
+    var mh = '';
+    monthRows(M).forEach(function(r){
+      mh += '<tr><td>' + esc(r.line) + '</td><td class="num">' + esc(r.this_) + '</td><td>' + esc(r.target) + '</td><td>' + esc(r.read) + '</td></tr>';
+    });
+    setHtml('pr-month', mh);
+    var hh = '';
+    hh += '<tr><td>Monthly report &amp; reconciliation</td><td class="num">' + f1(I.reportHours) + '</td><td class="num">' + esc(usd(M.reportCost)) + '</td><td class="num">' + pct(M.reportShare) + '</td></tr>';
+    hh += '<tr><td>Client work (the rest)</td><td class="num">' + f1(M.otherHours) + '</td><td class="num">' + esc(usd(M.otherCost)) + '</td><td class="num">' + pct(1 - M.reportShare) + '</td></tr>';
+    hh += '<tr><td>Total on this client</td><td class="num">' + f1(I.hours) + '</td><td class="num">' + esc(usd(M.labor)) + '</td><td class="num">100.0%</td></tr>';
+    setHtml('pr-hours', hh);
+    var sh = '';
+    stressRows(M).forEach(function(r){
+      sh += '<tr><td>' + esc(r.name) + '</td><td>' + esc(usd(r.rev)) + '</td><td>' + esc(usd(r.cost)) + '</td><td>' + esc(usd(r.profit)) + '</td><td>' + pct(r.margin) + '</td><td>' + (r.pass ? 'CLEARS' : 'BELOW') + '</td></tr>';
+    });
+    setHtml('pr-stress-t', sh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var ch = '';
+    (M.checklist || []).forEach(function(c2, k){ ch += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', ch);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = Math.max(0, val); changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the month ledger, the hours ledger and the stress ledger.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ledgers, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__clientprofit = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
