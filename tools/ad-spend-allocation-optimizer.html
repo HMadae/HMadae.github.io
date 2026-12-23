@@ -1,0 +1,1753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad spend allocation &amp; channel mix optimizer — split the budget by marginal CPA</title>
+<meta name="description" content="Free ad spend allocation calculator: enter AOV, gross margin, the monthly budget and each channel's spend, CPA and saturation k. Get the optimizer's split across Meta, Google and TikTok, blended CPA, orders, contribution profit, the profit ceiling, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/ad-spend-allocation-optimizer.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Ad spend allocation &amp; channel mix optimizer — split the budget by marginal CPA">
+<meta property="og:description" content="A $26,000 budget across Meta, Google and TikTok returns $7,662 contribution profit today; the optimizer takes $2,065 out of TikTok and returns $7,819 at a $32.41 blended CPA. Then check the profit ceiling, concentration and the 5% floor.">
+<meta property="og:url" content="https://hmadae.github.io/tools/ad-spend-allocation-optimizer.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-ad-spend-allocation-optimizer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ad spend allocation &amp; channel mix optimizer — split the budget by marginal CPA">
+<meta name="twitter:description" content="Free, no login: enter AOV, gross margin, the monthly budget and each channel's spend, CPA and saturation k. Get the optimizer's split, blended CPA, orders, contribution profit, the profit ceiling, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-ad-spend-allocation-optimizer.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- ad spend allocation & channel mix optimizer (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+  .mx-row .l{font-size:11px;padding:4px 6px 4px 8px}
+  .mx-row input{font-size:12.5px;padding:7px 4px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:19px;line-height:1.1;margin:2px 0 3px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:8.4px;margin:0 0 4px}
+  #print-summary th,#print-summary td{text-align:left;padding:1.1px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.8px;line-height:1.4;border:1px solid #dcd9d3;padding:4px 7px;margin:0 0 5px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:100px}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ad Spend Allocation & Channel Mix Optimizer","url":"https://hmadae.github.io/tools/ad-spend-allocation-optimizer.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator that splits one monthly ad budget across three channels with diminishing returns. Enter AOV, gross margin, the monthly budget and each channel's spend, CPA and saturation exponent k. Get the optimizer's allocation by equal marginal CPA, blended CPA, orders, contribution profit, the profit ceiling, three comparison policies, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-23","availability":"https://schema.org/InStock"},"featureList":["Inputs: average order value, gross margin %, monthly budget, and for three channels the spend and CPA of the last 30 days and a saturation exponent k","Contribution per order = AOV × gross margin; CPA(S) = CPA0 × (S ÷ S0)^k; marginal CPA = CPA ÷ (1 − k)","The profit ceiling per channel where marginal CPA equals contribution per order; the sum of ceilings is the most a budget can profitably spend","The optimizer: equalise marginal CPA across channels under the budget, never past a channel's ceiling (water-filling with a box bound)","Contribution profit = orders × contribution per order − spend; gain against today, blended CPA, orders, revenue and ROAS","Three comparison policies at the same budget: today's shares, an even split and the optimizer","The move: per-channel spend before and after, share of the optimal budget, optimal CPA, orders and contribution","Five gates (every channel spent $1,000+, budget ≤ the profit ceiling, optimizer gain ≤ 5% of today's contribution, no channel over 60% of the optimal budget, every channel keeps 5%), seven verdicts, Fix #1 and three checks","Two SVG charts: where the budget goes today versus the optimizer, and contribution profit against the monthly budget with the ceiling and the budget marked","Channel ledger, move ledger and policy ledger; Copy CSV, Copy JSON, Copy Markdown summary, Copy share link (all 12 inputs in the URL) and a printable one-page summary","Six presets: a balanced mix, an over-budget month, a misallocated mix, thin channel data, a concentrated mix and a starved channel","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Ad spend allocation & channel mix optimizer"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the optimizer decide how much goes to each channel?","acceptedAnswer":{"@type":"Answer","text":"It equalises marginal CPA across the three channels. Every channel's curve gives the cost of its next order — CPA(S) ÷ (1 − k) — which rises as spend rises. The optimizer finds the common value λ at which the three spends add up to your budget and never pushes a channel past its profit ceiling. On the default $26,000 budget λ is $41.05 and the split is $12,640 Meta, $10,425 Google, $2,935 TikTok."}},{"@type":"Question","name":"What is the saturation exponent k, and where do I get it?","acceptedAnswer":{"@type":"Answer","text":"k is how fast a channel's CPA rises as you spend more: CPA(S) = CPA(S₀) × (S ÷ S₀)^k. 0.10 is mild, 0.20 typical, 0.30 steep. With two months of spend and CPA you can estimate it: k = ln(CPA₂ ÷ CPA₁) ÷ ln(S₂ ÷ S₁). With one month, pick 0.15–0.30 as a judgment call and re-fit next month."}},{"@type":"Question","name":"What is a channel's profit ceiling?","acceptedAnswer":{"@type":"Answer","text":"The spend at which the next dollar buys an order that adds nothing: where marginal CPA equals the contribution per order (AOV × gross margin %). Solving for spend gives S* = S₀ × ((1 − k) × CM ÷ CPA(S₀))^(1 ÷ k). On the default the ceilings are $14,445 Meta, $11,770 Google and $3,314 TikTok — $29,528 in total, against a $26,000 budget."}},{"@type":"Question","name":"Why is marginal CPA not the same as CPA?","acceptedAnswer":{"@type":"Answer","text":"CPA is the average cost of all orders so far; marginal CPA is what the next order costs. With diminishing returns CPA(S) = c × (S ÷ S₀)^k, the derivative says dS ÷ dOrders = CPA ÷ (1 − k), so marginal CPA is always above average CPA. On the default Meta's CPA is $32.50 but its marginal CPA is $40.63 — still under the $42.16 contribution per order; TikTok's $36.00 CPA is a $46.15 marginal CPA, above the line."}},{"@type":"Question","name":"What happens when the budget is bigger than the sum of the ceilings?","acceptedAnswer":{"@type":"Answer","text":"The optimizer stops at the ceilings and leaves the rest unallocated. On the Apparel preset $48,000 meets ceilings of $34,618: spending $34,618 returns $11,803 of contribution; forcing the whole $48,000 out along the same curves returns $11,236 — $567 less a month, $6,799 a year. Cut the budget, or raise AOV or margin so the ceilings move up."}},{"@type":"Question","name":"What do the five gates mean?","acceptedAnswer":{"@type":"Answer","text":"Data: every channel spent at least $1,000 in the month, enough for its CPA to be a measurement. Budget: the budget is no more than the sum of the profit ceilings. Balance: the optimizer adds no more than 5% of today's contribution — below that, the move is not worth the disruption. Concentration: no channel takes more than 60% of the optimal budget. Floor: every channel keeps at least 5% of the optimal budget. The default passes all five."}},{"@type":"Question","name":"Why cap one channel at 60% of the optimal budget?","acceptedAnswer":{"@type":"Answer","text":"Because an efficient channel can still be a single point of failure. On the Home goods preset the optimizer puts 76.7% of the $22,000 budget into Google ($16,873 at a $31.37 CPA). Capping Google at 60% ($13,200) returns $7,520 against $7,702 — $182 a month to keep the account from hinging on one platform."}},{"@type":"Question","name":"Why does every channel keep a 5% floor?","acceptedAnswer":{"@type":"Answer","text":"So that the optimizer does not silently kill a test channel. On the Beauty preset TikTok gets 1.6% of the $38,000 budget ($624) because its marginal CPA is $56.76 against $42.16. A 5% floor ($1,900) costs $203 a month in contribution — the price of keeping a live read on the channel. Raise its AOV or margin, or keep the floor and accept the drag."}},{"@type":"Question","name":"What do the six presets show?","acceptedAnswer":{"@type":"Answer","text":"Skincare is the balanced mix (5 of 5 gates, +$157 a month). Apparel is over-budget ($48,000 against a $34,618 ceiling). Supplements is misallocated (move $8,758 out of Meta, +$1,832 a month, +32.6%). Pets is thin data (TikTok at $900). Home goods is concentrated (Google 76.7% of the optimal budget). Beauty is a starved channel (TikTok 1.6%)."}},{"@type":"Question","name":"Does the calculator connect to my ad accounts?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 12 inputs in the URL, Copy CSV hands the channel, move and policy ledgers to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Ad spend allocation &amp; channel mix optimizer</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · media budget allocation · no login · runs in your browser</p>
+    <h1>Where should the next dollar of ad spend go?</h1>
+    <p class="lede"><strong>$26,000 a month across Meta, Google and TikTok returns $7,662 contribution profit at a $32.56 blended CPA.</strong> Every channel saturates: the 10,000th dollar of Google does not buy orders at the same CPA as the 1,000th. This calculator fits a saturation curve to each channel — <strong>CPA(S) = CPA × (S ÷ S₀)^k</strong> — equalises the marginal CPA across the three and shows the split: <strong>$2,065 out of TikTok, $1,425 into Google, $640 into Meta → $7,819, a $32.41 blended CPA</strong>. Then it gates the answer: the profit ceiling, concentration, a 5% floor and channel data.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="balanced">Skincare · balanced mix</button>
+      <button class="preset" type="button" data-preset="overbudget">Apparel · over-budget</button>
+      <button class="preset" type="button" data-preset="misallocated">Supplements · misallocated</button>
+      <button class="preset" type="button" data-preset="thin">Pets · thin data</button>
+      <button class="preset" type="button" data-preset="concentrated">Home goods · concentrated</button>
+      <button class="preset" type="button" data-preset="starved">Beauty · starved channel</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The order and the budget</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="aov">Average order value <span>$</span></label>
+            <input id="aov" type="number" min="1" max="10000" step="1" value="68" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="marginPct">Gross margin <span>% of AOV</span></label>
+            <input id="marginPct" type="number" min="0" max="95" step="1" value="62" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field">
+          <label for="budget">Monthly budget to allocate <span>$ / month</span></label>
+          <input id="budget" type="number" min="100" max="100000000" step="500" value="26000" inputmode="decimal">
+        </div>
+
+        <h2 class="grp">Channel 1 · Meta</h2>
+        <div class="field">
+          <label for="sMeta">Spend, last 30 days <span>$ / month</span></label>
+          <input id="sMeta" type="number" min="100" max="100000000" step="500" value="12000" inputmode="decimal">
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cpaMeta">CPA at that spend <span>$</span></label>
+            <input id="cpaMeta" type="number" min="1" max="10000" step="0.5" value="32.5" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="kMeta">Saturation k <span>0.02 – 0.80</span></label>
+            <input id="kMeta" type="number" min="0.02" max="0.80" step="0.01" value="0.20" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">Channel 2 · Google</h2>
+        <div class="field">
+          <label for="sGoogle">Spend, last 30 days <span>$ / month</span></label>
+          <input id="sGoogle" type="number" min="100" max="100000000" step="500" value="9000" inputmode="decimal">
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cpaGoogle">CPA at that spend <span>$</span></label>
+            <input id="cpaGoogle" type="number" min="1" max="10000" step="0.5" value="31" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="kGoogle">Saturation k <span>0.02 – 0.80</span></label>
+            <input id="kGoogle" type="number" min="0.02" max="0.80" step="0.01" value="0.22" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">Channel 3 · TikTok</h2>
+        <div class="field">
+          <label for="sTiktok">Spend, last 30 days <span>$ / month</span></label>
+          <input id="sTiktok" type="number" min="100" max="100000000" step="500" value="5000" inputmode="decimal">
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cpaTiktok">CPA at that spend <span>$</span></label>
+            <input id="cpaTiktok" type="number" min="1" max="10000" step="0.5" value="36" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="kTiktok">Saturation k <span>0.02 – 0.80</span></label>
+            <input id="kTiktok" type="number" min="0.02" max="0.80" step="0.01" value="0.22" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Contribution per order</b> = AOV × gross margin %. <b>CPA(S)</b> = today's CPA × (S ÷ S₀)<sup>k</sup>: k is how fast a channel's CPA rises as you spend more — 0.10 mild, 0.20 typical, 0.30 steep. <b>Marginal CPA</b> = CPA(S) ÷ (1 − k) — what the next order really costs. A channel's <b>profit ceiling</b> is the spend where marginal CPA equals contribution per order.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-profit"><div class="k">Contribution profit / month</div><div class="v" id="st-profit">—</div><div class="s" id="st-profit-s">—</div></div>
+          <div class="stat" id="stat-gain"><div class="k">Gain vs today</div><div class="v" id="st-gain">—</div><div class="s" id="st-gain-s">—</div></div>
+          <div class="stat" id="stat-cpa"><div class="k">Blended CPA — optimizer</div><div class="v" id="st-cpa">—</div><div class="s" id="st-cpa-s">—</div></div>
+          <div class="stat" id="stat-orders"><div class="k">Orders / month</div><div class="v" id="st-orders">—</div><div class="s" id="st-orders-s">—</div></div>
+          <div class="stat" id="stat-rev"><div class="k">Revenue / month</div><div class="v" id="st-rev">—</div><div class="s" id="st-rev-s">—</div></div>
+          <div class="stat" id="stat-cm"><div class="k">Contribution per order</div><div class="v" id="st-cm">—</div><div class="s" id="st-cm-s">—</div></div>
+          <div class="stat" id="stat-budget"><div class="k">Budget vs profit ceiling</div><div class="v" id="st-budget">—</div><div class="s" id="st-budget-s">—</div></div>
+          <div class="stat" id="stat-top"><div class="k">Largest channel — optimizer</div><div class="v" id="st-top">—</div><div class="s" id="st-top-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Where the budget goes — today vs the optimizer</h2>
+        <div class="chart" id="alloc-chart">—</div>
+        <p class="calc-note" id="alloc-note">—</p>
+
+        <h2 style="margin-top:20px">Contribution profit vs monthly budget</h2>
+        <div class="chart" id="curve-chart">—</div>
+        <p class="calc-note" id="curve-note">—</p>
+
+        <h2 style="margin-top:20px">The channel ledger</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="channel-table">
+            <thead><tr><th>Channel</th><th>Today spend</th><th>Today CPA</th><th class="hide-sm">k</th><th>Marginal CPA</th><th class="hide-sm">Ceiling</th><th>Read</th></tr></thead>
+            <tbody id="channel-body"><tr><td colspan="7">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="channel-note">—</p>
+
+        <h2 style="margin-top:20px">The move — today vs the optimizer</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="move-table">
+            <thead><tr><th>Channel</th><th>Today</th><th>Optimizer</th><th>Move</th><th>Share</th><th class="hide-sm">Opt. CPA</th><th class="hide-sm">Contribution</th></tr></thead>
+            <tbody id="move-body"><tr><td colspan="7">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="move-note">—</p>
+
+        <h2 style="margin-top:20px">Three ways to spend the budget</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="policy-table">
+            <thead><tr><th>Policy</th><th>Spend</th><th>Orders</th><th>Blended CPA</th><th>Contribution</th><th class="hide-sm">vs optimizer</th></tr></thead>
+            <tbody id="policy-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="policy-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">This page decides where the budget goes. <b>Ad Profit OS</b> is the 12-tab Google Sheets and Excel dashboard that judges every campaign and creative across Meta, Google Ads and TikTok against your break-even ROAS: type six numbers — AOV, COGS %, shipping, fee %, returns and target margin — paste a CSV export, and every row gets SCALE, KEEP or CUT with the reason, a fatigue date and an 8:00 digest in your inbox. <b>$29 Solo · $49 Agency</b>, 9 files, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter. The three channels are modelled as one saturation curve each — CPA(S) = CPA × (S ÷ S₀)^k — fitted through today’s spend and CPA. It does not read an ad account, an analytics account or a store. Press a preset to see a worked mix, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A media budget has one job: put the next dollar where it buys the next order cheapest. Most accounts split spend by habit — a share that was set last quarter, or a percentage of what a platform wants you to spend. The arithmetic here is simpler than that. Every channel saturates: the more you spend, the more each additional order costs. Fit a curve to each channel's last 30 days, equalise what the last dollar costs across them, and the split writes itself — then check it against five gates before anyone moves the budget.</p>
+
+    <h2>What a saturation curve says</h2>
+    <p>Each of the three channels is one curve, fitted through the spend and CPA of the last 30 days:</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">CPA(S) = CPA(S₀) × (S ÷ S₀)<sup>k</sup></p>
+    <p><b>k</b> is the saturation exponent: how fast the channel's CPA rises as you spend more. 0.10 is mild, 0.20 typical, 0.30 steep. With that curve, the cost of the <i>next</i> order — the <b>marginal CPA</b> — is <b>CPA(S) ÷ (1 − k)</b>, and the line every channel has to clear is the <b>contribution per order</b> before ad spend: AOV × gross margin %.</p>
+    <p>On the default mix (AOV $68, 62% margin, so $42.16 per order) the three channels sit in different places. Meta: $12,000 at a $32.50 CPA, k 0.20 — a marginal CPA of $40.63. Google: $9,000 at $31.00, k 0.22 — $39.74. TikTok: $5,000 at $36.00, k 0.22 — $46.15. Both Meta and Google are still buying orders below the $42.16 contribution line; TikTok's last dollars are not.</p>
+
+    <h2>The profit ceiling: where the next dollar stops paying</h2>
+    <p>Keep spending on a channel and its marginal CPA climbs until it reaches the contribution per order. That is the channel's <b>profit ceiling</b>: the spend at which the next dollar buys an order that adds nothing. Solving CPA(S) ÷ (1 − k) = contribution per order for S gives</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">S* = S₀ × ((1 − k) × CM ÷ CPA(S₀))<sup>1 ÷ k</sup></p>
+    <p>On the default the ceilings are <b>$14,445</b> for Meta, <b>$11,770</b> for Google and <b>$3,314</b> for TikTok — <b>$29,528</b> in total. A $26,000 budget fits inside them with $3,528 to spare. Spend past that sum and the last dollars are buying orders above the contribution line: a budget that is bigger than the market is not a growth plan, it is a discount on profit.</p>
+
+    <h2>The optimizer: equal marginal CPA</h2>
+    <p>The optimizer's rule is one line: move a dollar from the channel whose marginal CPA is highest to the one whose is lowest, until all of them match. The common value is <b>λ</b>, what the last dollar of the budget costs to turn into an order. On the default budget of $26,000, λ = <b>$41.05</b> — still under the $42.16 contribution per order — and the split it produces is <b>$12,640 Meta, $10,425 Google, $2,935 TikTok</b>: <b>$640 into Meta, $1,425 into Google, $2,065 out of TikTok</b>. Orders go from 798.4 to 802.2, the blended CPA from $32.56 to $32.41, and contribution profit from $7,662 to <b>$7,819</b> a month — <b>$157</b> more for the same $26,000, a 2.0% gain.</p>
+    <p>When the budget exceeds the sum of the ceilings the optimizer stops at the ceilings and leaves the rest unallocated. On the Apparel preset, $48,000 against a $34,618 ceiling: the optimizer spends $34,618 and leaves <b>$13,382</b> on the table, because forcing it out along the same curves returns $11,236 instead of $11,803 — $567 less a month, $6,799 a year.</p>
+
+    <h2>Three ways to spend the same budget</h2>
+    <p>The page compares the optimizer with two policies every account has tried: keep today's shares (scale every channel up or down in proportion) and an even split across the three. On the default, keeping today's shares returns the same $7,662 as today; an even split of $8,667 a channel returns <b>$6,876</b> — $786 worse than today and $942 worse than the optimizer. On the Supplements preset the even split beats the current mix ($6,842 against $5,626) and still trails the optimizer ($7,458) by $616: the optimizer is the only policy that reads each channel's curve.</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails a mix on five checks: <b>every channel spent at least $1,000 in the month · the budget is no more than the sum of the profit ceilings · the optimizer adds no more than 5% of today's contribution · no channel takes more than 60% of the optimal budget · every channel keeps at least 5% of the optimal budget</b>. On the default all five pass: $12,000 / $9,000 / $5,000 all clear $1,000; $26,000 ≤ $29,528; the gain is 2.0%; Meta is the largest at 48.6% and TikTok the smallest at 11.3% — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. An over-budget month cannot be fixed by reallocating: cut the budget to the ceiling first. A budget inside the ceiling but badly split is <b>misallocated</b> — move the dollars. A channel that spent under $1,000 is <b>thin data</b>: its CPA is a guess, and the optimizer is building on it. One channel above 60% of the best split is <b>concentrated</b> — efficient, and a single point of failure. A channel under 5% is <b>starved</b> — the optimizer has voted to stop testing it. Only then is the mix <b>balanced</b>.</p>
+
+    <h2>Six mixes, six verdicts</h2>
+    <ul>
+      <li><b>Skincare — balanced mix (default).</b> AOV $68, 62% margin; budget $26,000; Meta $12,000 at $32.50 (k 0.20), Google $9,000 at $31.00 (k 0.22), TikTok $5,000 at $36.00 (k 0.22). Today: 798.4 orders, $32.56 blended, $7,662 contribution. Optimizer: $12,640 / $10,425 / $2,935, 802.2 orders, $32.41, $7,819 (+$157, +2.0%), λ $41.05 — <b>5 of 5 gates</b>. A 20% step to $31,200 returns $7,865 (+$46).</li>
+      <li><b>Apparel — over-budget.</b> AOV $74, 56% margin ($41.44); budget $48,000; Meta $20,000 at $33.00 (k 0.24), Google $14,000 at $30.00 (k 0.26), TikTok $6,000 at $36.00 (k 0.30). The ceilings sum to <b>$34,618</b> ($16,464 / $15,233 / $2,921). Stopping there returns $11,803 against today's $11,360; forcing the whole $48,000 returns $11,236 — $567 less a month. Budget gate fails; <b>4 of 5</b>.</li>
+      <li><b>Supplements — misallocated.</b> AOV $68, 62% ($42.16); budget $24,000; Meta $16,000 at $37.50 (k 0.28 → marginal $52.08), Google $4,500 at $27.00 (k 0.20 → $33.75), TikTok $3,500 at $32.00 (k 0.22 → $41.03). Today $5,626 at 702.7 orders. Optimizer: $7,242 / $12,982 / $3,776 → 746.2 orders at $32.16, contribution $7,458 — move $8,758 out of Meta, <b>+$1,832 a month (+32.6%)</b>, λ $41.72. Balance gate fails; <b>4 of 5</b>.</li>
+      <li><b>Pets — thin data.</b> AOV $68, 62%; budget $22,900; Meta $11,000 at $31.50 (k 0.21), Google $11,000 at $30.90 (k 0.21), TikTok <b>$900</b> at $27.50 (k 0.17) — 32.7 orders. The optimizer wants $2,324 (10.2%) in TikTok, but that number rests on a month of 32.7 orders. Fund it at $1,000 for 30 days or leave it out. Data gate fails; <b>4 of 5</b>.</li>
+      <li><b>Home goods — concentrated.</b> AOV $68, 62%; budget $22,000; Meta $4,000 at $34.30 (k 0.26), Google $14,000 at $30.00 (k 0.24), TikTok $4,000 at $34.60 (k 0.25). The optimizer puts $16,873 — <b>76.7%</b> — into Google at a $31.37 CPA. Capping Google at 60% ($13,200) returns $7,520 against $7,702: $182 a month to hold the concentration line. Concentration gate fails; <b>4 of 5</b>.</li>
+      <li><b>Beauty — starved channel.</b> AOV $68, 62%; budget $38,000; Meta $18,000 at $32.50 (k 0.23), Google $18,000 at $32.00 (k 0.22), TikTok $2,000 at $42.00 (k 0.26 → marginal $56.76). The optimizer gives TikTok <b>$624 (1.6%)</b> and Google 52.3%. A 5% floor ($1,900) costs $203 a month ($11,116 against $11,319). Floor gate fails; <b>4 of 5</b>.</li>
+    </ul>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>Where the budget goes — today vs the optimizer</b> is two stacked bars on the same money: today's split on top, the optimizer's below. Meta is dark, Google green, TikTok amber; the label inside each block is its share of the budget. The right-hand legend compares the dollars channel by channel.</li>
+      <li><b>Contribution profit vs monthly budget</b> draws the best contribution profit at every budget from $0 up. The curve climbs and then flattens at the profit ceiling; the light red region past the ceiling is where the next dollar loses money. The dot is the optimizer at your budget and the dashed vertical line is that budget; a second dot marks today's spend and today's contribution, so the gap between the two dots is the gain.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read an ad account, an analytics account or a store. The spend, the CPA and k are yours — from the last 30 days.</li>
+      <li>One curve per channel: it assumes a channel's CPA keeps rising at the same power of spend. A channel that breaks (a new audience, a new creative angle, a policy reset) moves the curve — re-fit monthly.</li>
+      <li>k is an assumption unless you estimate it. Two months of spend and CPA give a rough k = ln(CPA₂ ÷ CPA₁) ÷ ln(S₂ ÷ S₁); a single month leaves k as a judgment call between 0.15 and 0.30.</li>
+      <li>It treats orders as one product at one contribution margin. Mixed AOV or margin by channel — raise the AOV or margin input, or run the channel separately.</li>
+      <li>The 5% gain, 60% concentration and 5% floor lines are planning thresholds, not laws. They are printed on the page so you can argue with them.</li>
+      <li>It allocates a month's budget inside one month. It does not model learning phases, creative fatigue over weeks, or the cash timing of platform billing.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — twenty free calculators, builders and checkers plus five Apify actors</a>
+    <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — the contribution floor the channels are judged against</a>
+    <a href="meta-ads-scaling-pacing-calculator.html"><span>Free calculator</span>Meta Ads scaling &amp; budget pacing calculator — the 20% step ladder inside one channel</a>
+    <a href="cpa-spike-diagnoser.html"><span>Free tool</span>Meta Ads CPA spike &amp; funnel diagnoser — why one channel's CPA moved</a>
+    <a href="incremental-lift-holdout-calculator.html"><span>Free calculator</span>Incremental lift &amp; holdout test calculator — whether the last spend was incremental at all</a>
+    <a href="ad-account-audit.html"><span>Free calculator</span>Ad account audit — cut / keep / scale per ad against your break-even</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel</p>
+    <h2>You have the split. Ad Profit OS judges every campaign against the line.</h2>
+    <p>This calculator decides where the budget goes. <strong>Ad Profit OS</strong> is the 12-tab Google Sheets and Excel dashboard that judges what the budget buys: type six numbers — AOV, COGS %, shipping, payment fee %, returns and the margin you want to keep — and it writes your break-even ROAS, target ROAS, break-even CPA and target CPA. Paste a Meta, Google Ads or TikTok export and every campaign and creative gets SCALE, KEEP or CUT with the reason, a fatigue date, a test-budget planner, four charts and an 8:00 digest email. It opens in Excel 2019+ and Google Sheets, and nothing logs in to an ad account — you paste your own CSV export.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo · $49 Agency, 9 files, instant download, 30-day refund. The checkout always shows the current price.</p>
+  </div>
+</div>
+<h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How does the optimizer decide how much goes to each channel?</summary><div class="a"><p>It equalises marginal CPA across the three channels. Every channel's curve gives the cost of its next order — CPA(S) ÷ (1 − k) — which rises as spend rises. The optimizer finds the common value λ at which the three spends add up to your budget and never pushes a channel past its profit ceiling. On the default $26,000 budget λ is $41.05 and the split is $12,640 Meta, $10,425 Google, $2,935 TikTok.</p></div></details>
+      <details><summary>What is the saturation exponent k, and where do I get it?</summary><div class="a"><p>k is how fast a channel's CPA rises as you spend more: CPA(S) = CPA(S₀) × (S ÷ S₀)^k. 0.10 is mild, 0.20 typical, 0.30 steep. With two months of spend and CPA you can estimate it: k = ln(CPA₂ ÷ CPA₁) ÷ ln(S₂ ÷ S₁). With one month, pick 0.15–0.30 as a judgment call and re-fit next month.</p></div></details>
+      <details><summary>What is a channel's profit ceiling?</summary><div class="a"><p>The spend at which the next dollar buys an order that adds nothing: where marginal CPA equals the contribution per order (AOV × gross margin %). Solving for spend gives S* = S₀ × ((1 − k) × CM ÷ CPA(S₀))^(1 ÷ k). On the default the ceilings are $14,445 Meta, $11,770 Google and $3,314 TikTok — $29,528 in total, against a $26,000 budget.</p></div></details>
+      <details><summary>Why is marginal CPA not the same as CPA?</summary><div class="a"><p>CPA is the average cost of all orders so far; marginal CPA is what the next order costs. With diminishing returns CPA(S) = c × (S ÷ S₀)^k, the derivative says dS ÷ dOrders = CPA ÷ (1 − k), so marginal CPA is always above average CPA. On the default Meta's CPA is $32.50 but its marginal CPA is $40.63 — still under the $42.16 contribution per order; TikTok's $36.00 CPA is a $46.15 marginal CPA, above the line.</p></div></details>
+      <details><summary>What happens when the budget is bigger than the sum of the ceilings?</summary><div class="a"><p>The optimizer stops at the ceilings and leaves the rest unallocated. On the Apparel preset $48,000 meets ceilings of $34,618: spending $34,618 returns $11,803 of contribution; forcing the whole $48,000 out along the same curves returns $11,236 — $567 less a month, $6,799 a year. Cut the budget, or raise AOV or margin so the ceilings move up.</p></div></details>
+      <details><summary>What do the five gates mean?</summary><div class="a"><p>Data: every channel spent at least $1,000 in the month, enough for its CPA to be a measurement. Budget: the budget is no more than the sum of the profit ceilings. Balance: the optimizer adds no more than 5% of today's contribution — below that, the move is not worth the disruption. Concentration: no channel takes more than 60% of the optimal budget. Floor: every channel keeps at least 5% of the optimal budget. The default passes all five.</p></div></details>
+      <details><summary>Why cap one channel at 60% of the optimal budget?</summary><div class="a"><p>Because an efficient channel can still be a single point of failure. On the Home goods preset the optimizer puts 76.7% of the $22,000 budget into Google ($16,873 at a $31.37 CPA). Capping Google at 60% ($13,200) returns $7,520 against $7,702 — $182 a month to keep the account from hinging on one platform.</p></div></details>
+      <details><summary>Why does every channel keep a 5% floor?</summary><div class="a"><p>So that the optimizer does not silently kill a test channel. On the Beauty preset TikTok gets 1.6% of the $38,000 budget ($624) because its marginal CPA is $56.76 against $42.16. A 5% floor ($1,900) costs $203 a month in contribution — the price of keeping a live read on the channel. Raise its AOV or margin, or keep the floor and accept the drag.</p></div></details>
+      <details><summary>What do the six presets show?</summary><div class="a"><p>Skincare is the balanced mix (5 of 5 gates, +$157 a month). Apparel is over-budget ($48,000 against a $34,618 ceiling). Supplements is misallocated (move $8,758 out of Meta, +$1,832 a month, +32.6%). Pets is thin data (TikTok at $900). Home goods is concentrated (Google 76.7% of the optimal budget). Beauty is a starved channel (TikTok 1.6%).</p></div></details>
+      <details><summary>Does the calculator connect to my ad accounts?</summary><div class="a"><p>No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 12 inputs in the URL, Copy CSV hands the channel, move and policy ledgers to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the spend, CPA and saturation exponent you enter. The three curves are a model of diminishing returns, not a forecast of next month.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 20 free tools + 5 actors</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · AD SPEND ALLOCATION &amp; CHANNEL MIX OPTIMIZER</p>
+  <p class="pr-title">Where the budget goes, the three ledgers and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The order and the budget</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-alloc"></div>
+    <div class="chart" id="pr-curve"></div>
+  </div>
+  <table><thead><tr><th>Channel</th><th>Today spend</th><th>Today CPA</th><th>k</th><th>Marginal CPA</th><th>Ceiling</th><th>Read</th></tr></thead><tbody id="pr-channel"></tbody></table>
+  <table><thead><tr><th>Channel</th><th>Today</th><th>Optimizer</th><th>Move</th><th>Share</th><th>Opt. CPA</th><th>Contribution</th></tr></thead><tbody id="pr-move"></tbody></table>
+  <table><thead><tr><th>Policy</th><th>Spend</th><th>Orders</th><th>Blended CPA</th><th>Contribution</th><th>vs optimizer</th></tr></thead><tbody id="pr-policy"></tbody></table>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. Today’s spend and CPA and the saturation exponent k are your own assumptions. hmadae.github.io/tools/ad-spend-allocation-optimizer.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function usdSign(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (x > 0) return '+$' + usd(x, d).slice(1);
+    return usd(x, d);
+  }
+  function pct(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return (x * 100).toFixed(d).replace('-', '−') + '%';
+  }
+  function f1(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(1).replace('-', '−'); }
+  function f2(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(2).replace('-', '−'); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+
+  var FIELD_IDS = ['aov', 'marginPct', 'budget',
+    'sMeta', 'cpaMeta', 'kMeta', 'sGoogle', 'cpaGoogle', 'kGoogle', 'sTiktok', 'cpaTiktok', 'kTiktok'];
+  var MAXV = {aov: 10000, marginPct: 95, budget: 100000000,
+    sMeta: 100000000, cpaMeta: 10000, kMeta: 0.80,
+    sGoogle: 100000000, cpaGoogle: 10000, kGoogle: 0.80,
+    sTiktok: 100000000, cpaTiktok: 10000, kTiktok: 0.80};
+  var MINV = {aov: 1, budget: 100,
+    sMeta: 100, cpaMeta: 1, kMeta: 0.02,
+    sGoogle: 100, cpaGoogle: 1, kGoogle: 0.02,
+    sTiktok: 100, cpaTiktok: 1, kTiktok: 0.02};
+
+  var MIN_CH = 1000;
+  var BAL_GAP = 0.05;
+  var CONC_CAP = 0.60;
+  var FLOOR = 0.05;
+
+  var CH = [
+    {key: 'meta', name: 'Meta', s: 'sMeta', cpa: 'cpaMeta', k: 'kMeta'},
+    {key: 'google', name: 'Google', s: 'sGoogle', cpa: 'cpaGoogle', k: 'kGoogle'},
+    {key: 'tiktok', name: 'TikTok', s: 'sTiktok', cpa: 'cpaTiktok', k: 'kTiktok'}
+  ];
+
+  var PRESETS = {
+    balanced: {aov: 68, marginPct: 62, budget: 26000, sMeta: 12000, cpaMeta: 32.5, kMeta: 0.20, sGoogle: 9000, cpaGoogle: 31, kGoogle: 0.22, sTiktok: 5000, cpaTiktok: 36, kTiktok: 0.22},
+    overbudget: {aov: 74, marginPct: 56, budget: 48000, sMeta: 20000, cpaMeta: 33, kMeta: 0.24, sGoogle: 14000, cpaGoogle: 30, kGoogle: 0.26, sTiktok: 6000, cpaTiktok: 36, kTiktok: 0.30},
+    misallocated: {aov: 68, marginPct: 62, budget: 24000, sMeta: 16000, cpaMeta: 37.5, kMeta: 0.28, sGoogle: 4500, cpaGoogle: 27, kGoogle: 0.20, sTiktok: 3500, cpaTiktok: 32, kTiktok: 0.22},
+    thin: {aov: 68, marginPct: 62, budget: 22900, sMeta: 11000, cpaMeta: 31.5, kMeta: 0.21, sGoogle: 11000, cpaGoogle: 30.9, kGoogle: 0.21, sTiktok: 900, cpaTiktok: 27.5, kTiktok: 0.17},
+    concentrated: {aov: 68, marginPct: 62, budget: 22000, sMeta: 4000, cpaMeta: 34.3, kMeta: 0.26, sGoogle: 14000, cpaGoogle: 30, kGoogle: 0.24, sTiktok: 4000, cpaTiktok: 34.6, kTiktok: 0.25},
+    starved: {aov: 68, marginPct: 62, budget: 38000, sMeta: 18000, cpaMeta: 32.5, kMeta: 0.23, sGoogle: 18000, cpaGoogle: 32, kGoogle: 0.22, sTiktok: 2000, cpaTiktok: 42, kTiktok: 0.26}
+  };
+
+  var WATCH = 'every channel spent ≥ $1,000 in the month · budget ≤ the profit ceiling (Σ S*) · optimizer gain ≤ 5% of today’s contribution · no channel over 60% of the optimal budget · every channel keeps at least 5% of the optimal budget';
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? Math.max(0, v) : 0;
+    });
+    return o;
+  }
+
+  // ---- allocation math ----
+  function cpaAt(s, s0, c0, k){ return c0 * Math.pow(s / s0, k); }
+  function ordersAt(s, s0, c0, k){ return (s0 / c0) * Math.pow(s / s0, 1.0 - k); }
+  function ceilSpend(s0, c0, k, cm){
+    var ratio = (1.0 - k) * cm / c0;
+    if (ratio <= 0) return 0;
+    return s0 * Math.pow(ratio, 1.0 / k);
+  }
+  function sum3(a){ return a[0] + a[1] + a[2]; }
+  function allocAt(lam, lo, hi, s0, c0, k){
+    var out = [];
+    for (var i = 0; i < 3; i++){
+      var v = lam <= 0 ? 0 : s0[i] * Math.pow(lam * (1.0 - k[i]) / c0[i], 1.0 / k[i]);
+      out.push(Math.min(Math.max(v, lo[i]), hi[i]));
+    }
+    return out;
+  }
+  function allocate(budget, lo, hi, s0, c0, k){
+    var totLo = lo[0] + lo[1] + lo[2], totHi = hi[0] + hi[1] + hi[2];
+    if (budget <= totLo) return {alloc: lo.slice(), lam: 0};
+    if (budget >= totHi){
+      var lamHi = -Infinity;
+      for (var i = 0; i < 3; i++){
+        var m = c0[i] * Math.pow(hi[i] / s0[i], k[i]) / (1.0 - k[i]);
+        if (m > lamHi) lamHi = m;
+      }
+      return {alloc: hi.slice(), lam: lamHi};
+    }
+    var a = 0, b = 1, j;
+    while (sum3(allocAt(b, lo, hi, s0, c0, k)) < budget && b < 1e300) b *= 2;
+    for (j = 0; j < 100; j++){
+      var mid = (a + b) / 2;
+      if (sum3(allocAt(mid, lo, hi, s0, c0, k)) < budget) a = mid; else b = mid;
+    }
+    var lam = (a + b) / 2;
+    return {alloc: allocAt(lam, lo, hi, s0, c0, k), lam: lam};
+  }
+  function topIdx(idx, vals){
+    var best = idx[0];
+    for (var i = 1; i < idx.length; i++) if (vals[idx[i]] > vals[best]) best = idx[i];
+    return best;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false;
+      M.reason = reason || 'inputs';
+      M.gates = 0;
+      M.g1 = false; M.g2 = false; M.g3 = false; M.g4 = false; M.g5 = false;
+      classify(M);
+      M.fix = fixFor(M);
+      M.checklist = buildChecklist(M);
+      return M;
+    }
+    for (var i = 0; i < FIELD_IDS.length; i++){
+      var key = FIELD_IDS[i];
+      var v = inp[key];
+      if (typeof v !== 'number' || !isFinite(v) || v < 0) return bad('inputs');
+      if (v > MAXV[key]) return bad('inputs');
+      if (MINV[key] != null && v < MINV[key]) return bad('inputs');
+    }
+    var I = {};
+    FIELD_IDS.forEach(function(k2){ I[k2] = inp[k2]; });
+    M.inp = I;
+
+    var cm = I.aov * I.marginPct / 100.0;
+    M.cm = cm;
+    if (cm <= 0) return bad('nomargin');
+
+    var s0 = [I[CH[0].s], I[CH[1].s], I[CH[2].s]];
+    var c0 = [I[CH[0].cpa], I[CH[1].cpa], I[CH[2].cpa]];
+    var kk = [I[CH[0].k], I[CH[1].k], I[CH[2].k]];
+    var B = I.budget;
+
+    M.curSpend = sum3(s0);
+    M.curOrders = s0[0] / c0[0] + s0[1] / c0[1] + s0[2] / c0[2];
+    M.curBlendedCPA = M.curSpend / M.curOrders;
+    M.curRevenue = M.curOrders * I.aov;
+    M.curProfit = M.curOrders * cm - M.curSpend;
+    M.curROAS = M.curRevenue / M.curSpend;
+
+    var ch = [];
+    for (i = 0; i < 3; i++){
+      var orders = s0[i] / c0[i];
+      var c = {key: CH[i].key, name: CH[i].name, s: s0[i], cpa: c0[i], k: kk[i], orders: orders,
+        profit: orders * cm - s0[i], margCPA: c0[i] / (1.0 - kk[i]), targetCPA: (1.0 - kk[i]) * cm,
+        ceil: ceilSpend(s0[i], c0[i], kk[i], cm)};
+      c.status = c.margCPA < cm - 1e-12 ? 'SCALE' : (c.margCPA > cm + 1e-12 ? 'OVER' : 'AT');
+      ch.push(c);
+    }
+    M.ch = ch;
+    M.ceil = [ch[0].ceil, ch[1].ceil, ch[2].ceil];
+    M.ceilSum = ch[0].ceil + ch[1].ceil + ch[2].ceil;
+    M.curShare = [s0[0] / M.curSpend, s0[1] / M.curSpend, s0[2] / M.curSpend];
+
+    var zero = [0, 0, 0];
+    var optRes = allocate(B, zero, M.ceil, s0, c0, kk);
+    var opt = optRes.alloc;
+    var lam = optRes.lam;
+    var spent = sum3(opt);
+    var oo = [ordersAt(opt[0], s0[0], c0[0], kk[0]), ordersAt(opt[1], s0[1], c0[1], kk[1]), ordersAt(opt[2], s0[2], c0[2], kk[2])];
+    M.opt = opt;
+    M.optOrdersCh = oo;
+    M.optProfitCh = [oo[0] * cm - opt[0], oo[1] * cm - opt[1], oo[2] * cm - opt[2]];
+    M.optCPACh = [oo[0] > 0 ? opt[0] / oo[0] : 0, oo[1] > 0 ? opt[1] / oo[1] : 0, oo[2] > 0 ? opt[2] / oo[2] : 0];
+    M.optMargCPACh = [M.optCPACh[0] / (1.0 - kk[0]), M.optCPACh[1] / (1.0 - kk[1]), M.optCPACh[2] / (1.0 - kk[2])];
+    M.optShare = [spent > 0 ? opt[0] / spent : 0, spent > 0 ? opt[1] / spent : 0, spent > 0 ? opt[2] / spent : 0];
+    M.spent = spent;
+    M.optOrders = oo[0] + oo[1] + oo[2];
+    M.optBlendedCPA = M.optOrders > 0 ? spent / M.optOrders : 0;
+    M.optRevenue = M.optOrders * I.aov;
+    M.optProfit = M.optOrders * cm - spent;
+    M.optROAS = spent > 0 ? M.optRevenue / spent : 0;
+    M.lam = lam;
+    M.unallocated = Math.max(0, B - spent);
+    if (M.unallocated < 1e-6) M.unallocated = 0;
+    M.gain = M.optProfit - M.curProfit;
+    M.gainPct = M.curProfit > 0 ? M.gain / M.curProfit : Infinity;
+    M.move = [opt[0] - s0[0], opt[1] - s0[1], opt[2] - s0[2]];
+
+    // benchmark policies at the same budget
+    var keep = [B * s0[0] / M.curSpend, B * s0[1] / M.curSpend, B * s0[2] / M.curSpend];
+    var even = [B / 3.0, B / 3.0, B / 3.0];
+    M.keepAlloc = keep;
+    M.evenAlloc = even;
+    M.keepOrders = ordersAt(keep[0], s0[0], c0[0], kk[0]) + ordersAt(keep[1], s0[1], c0[1], kk[1]) + ordersAt(keep[2], s0[2], c0[2], kk[2]);
+    M.evenOrders = ordersAt(even[0], s0[0], c0[0], kk[0]) + ordersAt(even[1], s0[1], c0[1], kk[1]) + ordersAt(even[2], s0[2], c0[2], kk[2]);
+    M.keepProfit = M.keepOrders * cm - B;
+    M.evenProfit = M.evenOrders * cm - B;
+    M.keepBlendedCPA = M.keepOrders > 0 ? B / M.keepOrders : 0;
+    M.evenBlendedCPA = M.evenOrders > 0 ? B / M.evenOrders : 0;
+
+    // forced spend of the whole budget (no ceiling)
+    var big = [1e12, 1e12, 1e12];
+    var forced = allocate(B, zero, big, s0, c0, kk).alloc;
+    M.forcedAlloc = forced;
+    M.forcedProfit = (ordersAt(forced[0], s0[0], c0[0], kk[0]) + ordersAt(forced[1], s0[1], c0[1], kk[1]) + ordersAt(forced[2], s0[2], c0[2], kk[2])) * cm - B;
+
+    // constrained optima: 60% concentration cap, 5% floor
+    var capHi = [Math.min(M.ceil[0], CONC_CAP * spent), Math.min(M.ceil[1], CONC_CAP * spent), Math.min(M.ceil[2], CONC_CAP * spent)];
+    var capBudget = Math.min(B, capHi[0] + capHi[1] + capHi[2]);
+    var capAlloc = allocate(capBudget, zero, capHi, s0, c0, kk).alloc;
+    M.cappedAlloc = capAlloc;
+    M.cappedProfit = (ordersAt(capAlloc[0], s0[0], c0[0], kk[0]) + ordersAt(capAlloc[1], s0[1], c0[1], kk[1]) + ordersAt(capAlloc[2], s0[2], c0[2], kk[2])) * cm - capBudget;
+
+    var floorAmt = FLOOR * spent;
+    var floorLo = [floorAmt, floorAmt, floorAmt];
+    var floorHi = [Math.max(M.ceil[0], floorAmt), Math.max(M.ceil[1], floorAmt), Math.max(M.ceil[2], floorAmt)];
+    var floorBudget = Math.min(B, floorHi[0] + floorHi[1] + floorHi[2]);
+    var floorAlloc = allocate(floorBudget, floorLo, floorHi, s0, c0, kk).alloc;
+    M.flooredAlloc = floorAlloc;
+    M.flooredProfit = (ordersAt(floorAlloc[0], s0[0], c0[0], kk[0]) + ordersAt(floorAlloc[1], s0[1], c0[1], kk[1]) + ordersAt(floorAlloc[2], s0[2], c0[2], kk[2])) * cm - floorBudget;
+
+    // a 20% budget step
+    var b12 = B * 1.2;
+    var opt12 = allocate(b12, zero, M.ceil, s0, c0, kk).alloc;
+    M.b12 = b12;
+    M.opt12 = opt12;
+    var sp12 = Math.min(b12, M.ceilSum);
+    M.opt12Profit = (ordersAt(opt12[0], s0[0], c0[0], kk[0]) + ordersAt(opt12[1], s0[1], c0[1], kk[1]) + ordersAt(opt12[2], s0[2], c0[2], kk[2])) * cm - sp12;
+
+    // gates
+    var eps = 1e-9;
+    M.g1 = s0[0] >= MIN_CH - eps && s0[1] >= MIN_CH - eps && s0[2] >= MIN_CH - eps;
+    M.g2 = B <= M.ceilSum * 1.005 + eps;
+    M.g3 = M.curProfit > 0 && M.gainPct <= BAL_GAP + 1e-12;
+    M.g4 = Math.max(M.optShare[0], M.optShare[1], M.optShare[2]) <= CONC_CAP + 1e-9;
+    M.g5 = Math.min(M.optShare[0], M.optShare[1], M.optShare[2]) >= FLOOR - 1e-9;
+    M.gates = (M.g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    return M;
+  }
+
+  function classify(M){
+    if (!M.ok){
+      var pv = M.reason === 'nomargin'
+        ? {pill: 'CONTRIBUTION PER ORDER IS ZERO — RAISE THE AOV OR THE GROSS MARGIN', cls: 'pill--warn', key: 'invalid'}
+        : {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.verdict = pv;
+      M.classKey = 'invalid';
+      return pv;
+    }
+    var ch = M.ch, v;
+    if (!M.g2){
+      v = {pill: 'OVER-BUDGET — ' + usd(M.inp.budget - M.ceilSum) + ' PAST THE ' + usd(M.ceilSum) + ' PROFIT CEILING', cls: 'pill--bad', key: 'overBudget'};
+    } else if (!M.g3){
+      var cut = topIdx([0, 1, 2], [-M.move[0], -M.move[1], -M.move[2]]);
+      var gain = topIdx([0, 1, 2], M.move);
+      v = {pill: 'MISALLOCATED — MOVE ' + usd(Math.abs(M.move[cut])) + ' FROM ' + ch[cut].name.toUpperCase() + ' TO ' + ch[gain].name.toUpperCase() + ' · +' + usd(M.gain) + '/MO CONTRIBUTION (+' + pct(M.gainPct) + ')', cls: 'pill--bad', key: 'misAllocated'};
+    } else if (!M.g1){
+      var low = topIdx([0, 1, 2], [-ch[0].s, -ch[1].s, -ch[2].s]);
+      v = {pill: 'THIN DATA — ' + ch[low].name.toUpperCase() + ' SPENT ' + usd(ch[low].s) + ' IN THE MONTH; ITS CPA IS A GUESS', cls: 'pill--warn', key: 'thinData'};
+    } else if (!M.g4){
+      var top = topIdx([0, 1, 2], M.optShare);
+      v = {pill: 'CONCENTRATED — ' + ch[top].name.toUpperCase() + ' TAKES ' + pct(M.optShare[top]) + ' OF THE OPTIMAL BUDGET', cls: 'pill--warn', key: 'concentrated'};
+    } else if (!M.g5){
+      var lo2 = topIdx([0, 1, 2], [-M.optShare[0], -M.optShare[1], -M.optShare[2]]);
+      v = {pill: 'STARVED — ' + ch[lo2].name.toUpperCase() + ' GETS ' + pct(M.optShare[lo2]) + ' OF THE OPTIMAL BUDGET', cls: 'pill--warn', key: 'starved'};
+    } else {
+      v = {pill: 'MIX IS BALANCED — ' + usd(M.optProfit) + '/MO CONTRIBUTION · ' + usd(M.optBlendedCPA, 2) + ' BLENDED CPA · 5 OF 5 GATES', cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v;
+    M.classKey = v.key;
+    return v;
+  }
+
+  function fixFor(M){
+    var k = M.classKey;
+    if (k === 'invalid'){
+      var title, text;
+      if (M.reason === 'nomargin'){
+        title = 'Contribution per order is zero — the AOV or the gross margin is 0';
+        text = 'Every channel is judged against the contribution one order leaves before ad spend (AOV × gross margin %). With a 0% margin — or a $0 order — no CPA can be under the line. Enter the average order value and the gross margin the store keeps after COGS, shipping and fees.';
+      } else {
+        title = 'Fill the three channels first — AOV, margin, budget and each channel’s spend, CPA and k';
+        text = 'Enter the average order value and gross margin, the monthly budget you are allocating, and for each of Meta, Google and TikTok the spend and CPA of the last 30 days and the saturation exponent k (0.02 to 0.80: how fast that channel’s CPA rises as you spend more).';
+      }
+      return {tag: 'FIX #1', pillCls: 'pill--warn', title: title, text: text, watch: WATCH};
+    }
+
+    var I = M.inp, ch = M.ch, cm = M.cm;
+    if (k === 'overBudget'){
+      var over = I.budget - M.ceilSum;
+      var loss = M.optProfit - M.forcedProfit;
+      return {tag: 'FIX #1 · CUT THE BUDGET TO THE CEILING', pillCls: 'pill--warn',
+        title: 'The profit ceiling is ' + usd(M.ceilSum) + ' — the last ' + usd(over) + ' of a ' + usd(I.budget) + ' budget buys orders above your ' + usd(cm, 2) + ' contribution per order',
+        text: 'At the optimizer the last dollar goes out at a marginal CPA of ' + usd(cm, 2) + ' — every channel is at its ceiling: Meta ' + usd(ch[0].ceil) + ', Google ' + usd(ch[1].ceil) + ', TikTok ' + usd(ch[2].ceil) + '. A budget of ' + usd(I.budget) + ' is ' + usd(over) + ' past the sum of them. Stopping at ' + usd(M.ceilSum) + ' leaves the highest contribution (' + usd(M.optProfit) + ' a month); forcing the whole ' + usd(I.budget) + ' out along the same curves returns ' + usd(M.forcedProfit) + ' — ' + usd(loss) + ' less a month, ' + usd(loss * 12.0) + ' a year. Cut the budget to ' + usd(M.ceilSum) + ', or raise the contribution per order (AOV or margin) and the ceiling moves up with it.',
+        watch: WATCH};
+    }
+    if (k === 'misAllocated'){
+      var cut = topIdx([0, 1, 2], [-M.move[0], -M.move[1], -M.move[2]]);
+      var gain = topIdx([0, 1, 2], M.move);
+      var third = 3 - cut - gain;
+      return {tag: 'FIX #1 · MOVE THE BUDGET', pillCls: 'pill--bad',
+        title: 'Move ' + usd(Math.abs(M.move[cut])) + ' from ' + ch[cut].name + ' to ' + ch[gain].name + ': ' + usd(M.optProfit) + ' a month against ' + usd(M.curProfit) + ' today (+' + usd(M.gain) + ', +' + pct(M.gainPct) + ')',
+        text: ch[cut].name + ' holds ' + pct(ch[cut].s / M.curSpend) + ' of today’s budget (' + usd(ch[cut].s) + ') at a ' + usd(ch[cut].cpa, 2) + ' CPA — a marginal CPA of ' + usd(ch[cut].margCPA, 2) + ' against a ' + usd(cm, 2) + ' contribution per order, so the last dollars there lose money. ' + ch[gain].name + ' is at a ' + usd(ch[gain].cpa, 2) + ' CPA on ' + usd(ch[gain].s) + ' with a marginal CPA of ' + usd(ch[gain].margCPA, 2) + '. The optimizer takes ' + usd(Math.abs(M.move[cut])) + ' out of ' + ch[cut].name + ' (now ' + usd(M.opt[cut]) + '), puts ' + usd(M.move[gain]) + ' more into ' + ch[gain].name + ' (now ' + usd(M.opt[gain]) + ') and ' + usd(M.move[third]) + ' into ' + ch[third].name + ': ' + f1(M.optOrders) + ' orders at a ' + usd(M.optBlendedCPA, 2) + ' blended CPA and ' + usd(M.optProfit) + ' contribution profit. Every channel ends at the same marginal CPA, ' + usd(M.lam, 2) + '.',
+        watch: WATCH};
+    }
+    if (k === 'thinData'){
+      var low = topIdx([0, 1, 2], [-ch[0].s, -ch[1].s, -ch[2].s]);
+      var c = ch[low];
+      var ordFloor = MIN_CH / c.cpa;
+      return {tag: 'FIX #1 · FUND THE TEST BEFORE TRUSTING THE CPA', pillCls: 'pill--warn',
+        title: c.name + ' spent ' + usd(c.s) + ' in the month — under the ' + usd(MIN_CH) + ' line where a CPA is a measurement rather than a guess',
+        text: 'At ' + usd(c.s) + ' and a ' + usd(c.cpa, 2) + ' CPA, ' + c.name + ' produced ' + f1(c.orders) + ' orders — a handful of orders can move a CPA 20% on one refund. The optimizer would put ' + pct(M.optShare[low]) + ' (' + usd(M.opt[low]) + ') into it at a ' + usd(M.optCPACh[low], 2) + ' CPA, but that number rests on ' + f1(c.orders) + ' orders. Fund ' + c.name + ' at ' + usd(MIN_CH) + ' a month for 30 days (about ' + f1(ordFloor) + ' orders at today’s CPA) or leave it out of the mix until the sample is there; Meta and Google carry the rest either way.',
+        watch: WATCH};
+    }
+    if (k === 'concentrated'){
+      var top = topIdx([0, 1, 2], M.optShare);
+      var c2 = ch[top];
+      var cap = CONC_CAP * M.spent;
+      var cost = M.optProfit - M.cappedProfit;
+      var others = [0, 1, 2].filter(function(i){ return i !== top; });
+      return {tag: 'FIX #1 · CAP THE TOP CHANNEL', pillCls: 'pill--warn',
+        title: c2.name + ' takes ' + pct(M.optShare[top]) + ' of the optimal budget (' + usd(M.opt[top]) + ') — over the 60% line that keeps one channel from owning the account',
+        text: 'The optimizer puts ' + pct(M.optShare[top]) + ' of the ' + usd(M.spent) + ' budget into ' + c2.name + ': ' + usd(M.opt[top]) + ' at a ' + usd(M.optCPACh[top], 2) + ' CPA and ' + usd(M.optProfitCh[top]) + ' contribution. That is efficient, and it is also a single point of failure — one policy change, one learning reset or one CPM week and the whole account moves. Cap ' + c2.name + ' at 60% of the budget (' + usd(cap) + ') and send ' + usd(M.opt[top] - cap) + ' back to ' + ch[others[0]].name + ' and ' + ch[others[1]].name + ': contribution profit is ' + usd(M.cappedProfit) + ' a month against ' + usd(M.optProfit) + ' uncapped — ' + usd(cost) + ' a month to hold the concentration line.',
+        watch: WATCH};
+    }
+    if (k === 'starved'){
+      var lo = topIdx([0, 1, 2], [-M.optShare[0], -M.optShare[1], -M.optShare[2]]);
+      var c3 = ch[lo];
+      var top3 = topIdx([0, 1, 2], M.optShare);
+      var floorAmt = FLOOR * M.spent;
+      var cost3 = M.optProfit - M.flooredProfit;
+      return {tag: 'FIX #1 · GIVE THE SMALL CHANNEL A FLOOR', pillCls: 'pill--warn',
+        title: c3.name + ' gets ' + pct(M.optShare[lo]) + ' of the optimal budget (' + usd(M.opt[lo]) + ') — under the 5% floor that keeps a channel alive as a test',
+        text: 'At a ' + usd(c3.cpa, 2) + ' CPA and k = ' + f2(c3.k) + ', ' + c3.name + '’s marginal CPA is ' + usd(c3.margCPA, 2) + ' against a ' + usd(cm, 2) + ' contribution per order, so the optimizer shrinks it to ' + usd(M.opt[lo]) + ' (' + pct(M.optShare[lo]) + ' of the ' + usd(M.spent) + ' budget) and gives ' + ch[top3].name + ' ' + pct(M.optShare[top3]) + '. A 5% floor (' + usd(floorAmt) + ') on ' + c3.name + ' costs ' + usd(cost3) + ' a month: contribution profit ' + usd(M.flooredProfit) + ' against ' + usd(M.optProfit) + ' — the price of keeping a live read on the channel. Raise its AOV or its margin, or keep the floor and accept the small drag.',
+        watch: WATCH};
+    }
+
+    // healthy
+    var topH = topIdx([0, 1, 2], M.optShare);
+    var cutH = topIdx([0, 1, 2], [-M.move[0], -M.move[1], -M.move[2]]);
+    var adds = [0, 1, 2].filter(function(i){ return i !== cutH; }).sort(function(a, b){ return M.move[b] - M.move[a]; });
+    return {tag: 'FIX #1 · KEEP THE MIX', pillCls: 'pill--good',
+      title: 'The mix clears all five gates at ' + usd(M.optProfit) + ' contribution — ' + usd(M.gain) + ' above today’s ' + usd(M.curProfit),
+      text: 'Today ' + usd(M.curSpend) + ' across Meta, Google and TikTok returns ' + usd(M.curProfit) + ' contribution profit (' + f1(M.curOrders) + ' orders) at a ' + usd(M.curBlendedCPA, 2) + ' blended CPA. The optimizer takes ' + usd(Math.abs(M.move[cutH])) + ' out of ' + ch[cutH].name + ' and adds ' + usd(M.move[adds[0]]) + ' to ' + ch[adds[0]].name + ' and ' + usd(M.move[adds[1]]) + ' to ' + ch[adds[1]].name + ': ' + f1(M.optOrders) + ' orders at a ' + usd(M.optBlendedCPA, 2) + ' blended CPA and ' + usd(M.optProfit) + ' contribution, ' + usd(M.gain) + ' a month more. The last dollar of the ' + usd(I.budget) + ' budget goes out at a marginal CPA of ' + usd(M.lam, 2) + ' against a ' + usd(cm, 2) + ' contribution per order, ' + ch[topH].name + ' is the largest channel at ' + pct(M.optShare[topH]) + ' of the budget, and a 20% step to ' + usd(M.b12) + ' would return ' + usd(M.opt12Profit) + ' — ' + usd(M.opt12Profit - M.optProfit) + ' more a month.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey;
+    var ch = M.ch;
+    if (k === 'invalid'){
+      return [
+        {tag: 'AOV', text: 'Average order value and gross margin %: their product is the contribution one order leaves before ad spend.'},
+        {tag: 'CHANNELS', text: 'For each channel: the spend and CPA of the last 30 days, and k — how fast its CPA rises as you spend more (0.02 to 0.80).'},
+        {tag: 'BUDGET', text: 'The monthly budget you are allocating. Leave it at today’s total spend to see the optimizer’s move at the same money.'}
+      ];
+    }
+    if (k === 'overBudget'){
+      var over = M.inp.budget - M.ceilSum;
+      return [
+        {tag: 'CUT', text: 'Bring the budget to ' + usd(M.ceilSum) + ' — ' + usd(over) + ' less than the ' + usd(M.inp.budget) + ' you entered; the last ' + usd(over) + ' buys orders above the ' + usd(M.cm, 2) + ' contribution line.'},
+        {tag: 'REPRICE', text: 'Or raise the contribution per order: a ' + usd(M.cm, 2) + ' higher AOV, or the margin up, lifts every channel’s ceiling.'},
+        {tag: 'WATCH', text: 'At the ceiling every channel’s marginal CPA equals ' + usd(M.cm, 2) + ' — re-check k monthly; a channel that saturates faster has a lower ceiling.'}
+      ];
+    }
+    if (k === 'misAllocated'){
+      var cut = topIdx([0, 1, 2], [-M.move[0], -M.move[1], -M.move[2]]);
+      var gain = topIdx([0, 1, 2], M.move);
+      var third = 3 - cut - gain;
+      return [
+        {tag: 'CUT', text: 'Take ' + usd(Math.abs(M.move[cut])) + ' from ' + ch[cut].name + ' next month: ' + usd(ch[cut].s) + ' → ' + usd(M.opt[cut]) + ' at a ' + usd(M.optCPACh[cut], 2) + ' CPA.'},
+        {tag: 'MOVE', text: 'Add ' + usd(M.move[gain]) + ' to ' + ch[gain].name + ' (' + usd(ch[gain].s) + ' → ' + usd(M.opt[gain]) + ' at a ' + usd(M.optCPACh[gain], 2) + ' CPA) and ' + usd(M.move[third]) + ' to ' + ch[third].name + ' (' + usd(ch[third].s) + ' → ' + usd(M.opt[third]) + ').'},
+        {tag: 'WATCH', text: 'Every channel should end near a ' + usd(M.lam, 2) + ' marginal CPA; log CPA weekly — the curves shift, and the split moves with them.'}
+      ];
+    }
+    if (k === 'thinData'){
+      var low = topIdx([0, 1, 2], [-ch[0].s, -ch[1].s, -ch[2].s]);
+      var c = ch[low];
+      return [
+        {tag: 'TEST', text: 'Give ' + c.name + ' ' + usd(MIN_CH) + ' a month for 30 days (it ran ' + usd(c.s) + ' in the month) — about ' + f1(MIN_CH / c.cpa) + ' orders at a ' + usd(c.cpa, 2) + ' CPA.'},
+        {tag: 'READ', text: 'After 30 days re-run with the new spend and CPA: the optimizer wants ' + usd(M.opt[low]) + ' (' + pct(M.optShare[low]) + ') in ' + c.name + ', not ' + usd(c.s) + '.'},
+        {tag: 'DECIDE', text: 'If its CPA stays above the ' + usd(M.cm, 2) + ' marginal line, leave it out: Meta and Google carry the budget at the same marginal CPA.'}
+      ];
+    }
+    if (k === 'concentrated'){
+      var top = topIdx([0, 1, 2], M.optShare);
+      var c2 = ch[top];
+      var cap = CONC_CAP * M.spent;
+      var others = [0, 1, 2].filter(function(i){ return i !== top; });
+      return [
+        {tag: 'CAP', text: 'Hold ' + c2.name + ' at ' + usd(cap) + ' — 60% of the ' + usd(M.spent) + ' budget — and take the ' + usd(M.opt[top] - cap) + ' to the other two.'},
+        {tag: 'SPLIT', text: 'Send it to ' + ch[others[0]].name + ' and ' + ch[others[1]].name + ': the capped optimum is ' + usd(M.cappedProfit) + ' a month, ' + usd(M.optProfit - M.cappedProfit) + ' below the uncapped optimum.'},
+        {tag: 'WATCH', text: c2.name + ' is at a ' + usd(M.optCPACh[top], 2) + ' CPA on ' + usd(M.opt[top]) + ' — a 20% CPM week there would move the whole account; keep a second channel warm.'}
+      ];
+    }
+    if (k === 'starved'){
+      var lo = topIdx([0, 1, 2], [-M.optShare[0], -M.optShare[1], -M.optShare[2]]);
+      var c3 = ch[lo];
+      return [
+        {tag: 'FLOOR', text: 'Raise ' + c3.name + ' to ' + usd(FLOOR * M.spent) + ' — 5% of the ' + usd(M.spent) + ' budget — and re-check its marginal CPA (' + usd(c3.margCPA, 2) + ' against ' + usd(M.cm, 2) + ').'},
+        {tag: 'COST', text: 'The floor costs ' + usd(M.optProfit - M.flooredProfit) + ' a month in contribution (' + usd(M.flooredProfit) + ' against ' + usd(M.optProfit) + ') — the price of a live test channel.'},
+        {tag: 'EARN', text: 'To earn a bigger share, ' + c3.name + ' needs a lower CPA or a higher AOV: at today’s k = ' + f2(c3.k) + ' its marginal CPA is ' + usd(c3.margCPA, 2) + '.'}
+      ];
+    }
+    // healthy
+    var topH = topIdx([0, 1, 2], M.optShare);
+    var cutH = topIdx([0, 1, 2], [-M.move[0], -M.move[1], -M.move[2]]);
+    var adds = [0, 1, 2].filter(function(i){ return i !== cutH; }).sort(function(a, b){ return M.move[b] - M.move[a]; });
+    return [
+      {tag: 'MIX', text: 'Move ' + usd(Math.abs(M.move[cutH])) + ' out of ' + ch[cutH].name + ' — ' + usd(M.move[adds[0]]) + ' to ' + ch[adds[0]].name + ' and ' + usd(M.move[adds[1]]) + ' to ' + ch[adds[1]].name + ': ' + usd(M.curProfit) + ' → ' + usd(M.optProfit) + ' contribution a month.'},
+      {tag: 'MARGINAL', text: 'The last dollar of the ' + usd(M.inp.budget) + ' budget buys an order at a ' + usd(M.lam, 2) + ' marginal CPA — ' + usd(M.cm - M.lam, 2) + ' under the ' + usd(M.cm, 2) + ' contribution per order.'},
+      {tag: 'NEXT', text: 'At a 20% step to ' + usd(M.b12) + ' the optimizer returns ' + usd(M.opt12Profit) + ' — ' + usd(M.opt12Profit - M.optProfit) + ' a month more; ' + ch[topH].name + ' is the largest channel at ' + pct(M.optShare[topH]) + ' of the budget.'}
+    ];
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      if (M.reason === 'nomargin') return 'The contribution per order is AOV × gross margin %, and it is zero — no CPA can be under the line. Enter the average order value and the margin the store keeps.';
+      return 'A value is out of range. Check that the AOV, the margin, the budget and each channel’s spend, CPA and k are all inside the ranges the form shows.';
+    }
+    var I = M.inp, cm = M.cm;
+    if (M.classKey === 'overBudget'){
+      return 'The three profit ceilings add up to <b>' + usd(M.ceilSum) + '</b> (' + usd(M.ch[0].ceil) + ' + ' + usd(M.ch[1].ceil) + ' + ' + usd(M.ch[2].ceil) + '). A budget of <b>' + usd(I.budget) + '</b> is <b>' + usd(I.budget - M.ceilSum) + '</b> past them: the optimizer spends ' + usd(M.spent) + ' and leaves ' + usd(M.unallocated) + ' unallocated, because the last dollars buy orders above the ' + usd(cm, 2) + ' contribution per order. Forcing the full budget out returns ' + usd(M.forcedProfit) + ' instead of ' + usd(M.optProfit) + '.';
+    }
+    if (M.classKey === 'misAllocated'){
+      var cut = topIdx([0, 1, 2], [-M.move[0], -M.move[1], -M.move[2]]);
+      var gain = topIdx([0, 1, 2], M.move);
+      return 'Today\'s mix returns <b>' + usd(M.curProfit) + '</b> at ' + f1(M.curOrders) + ' orders and a ' + usd(M.curBlendedCPA, 2) + ' blended CPA. ' + M.ch[cut].name + '\'s marginal CPA is ' + usd(M.ch[cut].margCPA, 2) + ' against a ' + usd(cm, 2) + ' contribution per order, while ' + M.ch[gain].name + '\'s is ' + usd(M.ch[gain].margCPA, 2) + '. Moving <b>' + usd(Math.abs(M.move[cut])) + '</b> out of ' + M.ch[cut].name + ' to ' + M.ch[gain].name + ' returns <b>' + usd(M.optProfit) + '</b> — <b>+' + usd(M.gain) + ' a month (+' + pct(M.gainPct) + ')</b> at a ' + usd(M.optBlendedCPA, 2) + ' blended CPA, with every channel at a ' + usd(M.lam, 2) + ' marginal CPA.';
+    }
+    if (M.classKey === 'thinData'){
+      var low = topIdx([0, 1, 2], [-M.ch[0].s, -M.ch[1].s, -M.ch[2].s]);
+      return '<b>' + M.ch[low].name + '</b> spent <b>' + usd(M.ch[low].s) + '</b> in the month — under the ' + usd(MIN_CH) + ' line where a CPA is a measurement. At a ' + usd(M.ch[low].cpa, 2) + ' CPA that is ' + f1(M.ch[low].orders) + ' orders; the optimizer would put ' + usd(M.opt[low]) + ' (' + pct(M.optShare[low]) + ') there on that sample. Fund it at ' + usd(MIN_CH) + ' for 30 days, or leave it out until the sample is there.';
+    }
+    if (M.classKey === 'concentrated'){
+      var top = topIdx([0, 1, 2], M.optShare);
+      return 'The optimizer puts <b>' + pct(M.optShare[top]) + '</b> of the ' + usd(M.spent) + ' budget into <b>' + M.ch[top].name + '</b> (' + usd(M.opt[top]) + ' at a ' + usd(M.optCPACh[top], 2) + ' CPA). It is the most efficient split — <b>' + usd(M.optProfit) + '</b> a month — and it puts the account on one channel. Cap ' + M.ch[top].name + ' at 60% (' + usd(CONC_CAP * M.spent) + ') and contribution is ' + usd(M.cappedProfit) + ', ' + usd(M.optProfit - M.cappedProfit) + ' a month less.';
+    }
+    if (M.classKey === 'starved'){
+      var lo = topIdx([0, 1, 2], [-M.optShare[0], -M.optShare[1], -M.optShare[2]]);
+      return '<b>' + M.ch[lo].name + '</b> gets <b>' + pct(M.optShare[lo]) + '</b> of the optimal budget (' + usd(M.opt[lo]) + '): its marginal CPA is ' + usd(M.ch[lo].margCPA, 2) + ' against a ' + usd(cm, 2) + ' contribution per order. A 5% floor (' + usd(FLOOR * M.spent) + ') costs ' + usd(M.optProfit - M.flooredProfit) + ' a month — contribution ' + usd(M.flooredProfit) + ' against ' + usd(M.optProfit) + ' — the price of keeping a live test on the channel.';
+    }
+    return 'Today\'s mix returns <b>' + usd(M.curProfit) + '</b> at ' + f1(M.curOrders) + ' orders and a ' + usd(M.curBlendedCPA, 2) + ' blended CPA. The optimizer moves <b>' + usd(Math.abs(M.move[topIdx([0, 1, 2], [-M.move[0], -M.move[1], -M.move[2]])])) + '</b> out of ' + M.ch[topIdx([0, 1, 2], [-M.move[0], -M.move[1], -M.move[2]])].name + ' and returns <b>' + usd(M.optProfit) + '</b> at a ' + usd(M.optBlendedCPA, 2) + ' blended CPA — <b>+' + usd(M.gain) + ' a month (+' + pct(M.gainPct) + ')</b>. The last dollar of the ' + usd(I.budget) + ' budget goes out at a ' + usd(M.lam, 2) + ' marginal CPA against a ' + usd(cm, 2) + ' contribution per order.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Data</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var ch = M.ch;
+    var minS = Math.min(ch[0].s, ch[1].s, ch[2].s);
+    var minName = ch[topIdx([0, 1, 2], [-ch[0].s, -ch[1].s, -ch[2].s])].name;
+    var top = topIdx([0, 1, 2], M.optShare);
+    var lo = topIdx([0, 1, 2], [-M.optShare[0], -M.optShare[1], -M.optShare[2]]);
+    var rows = [
+      ['Data', M.g1, clamp(minS / MIN_CH, 0, 1), minName + ' ' + usd(minS) + ' vs $1,000'],
+      ['Budget', M.g2, M.g2 ? 1 : clamp(M.ceilSum / Math.max(M.inp.budget, 1e-9), 0, 1), usd(M.inp.budget) + (M.g2 ? ' ≤ ' : ' > ') + usd(M.ceilSum)],
+      ['Balance', M.g3, M.g3 ? 1 : clamp(BAL_GAP / Math.max(M.gainPct, 1e-9), 0, 1), 'gain ' + usdSign(M.gain) + ' (' + pct(M.gainPct) + ')'],
+      ['Concentration', M.g4, clamp(CONC_CAP / Math.max(M.optShare[top], 1e-9), 0, 1), ch[top].name + ' ' + pct(M.optShare[top])],
+      ['Floor', M.g5, clamp(M.optShare[lo] / FLOOR, 0, 1), ch[lo].name + ' ' + pct(M.optShare[lo])]
+    ];
+    var out = '';
+    rows.forEach(function(r){
+      out += '<div class="gate-row' + (r[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(r[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(r[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(r[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: every channel spent ≥ $1,000 · budget ≤ the profit ceiling · optimizer gain ≤ 5% of today’s contribution · no channel over 60% of the optimal budget · every channel keeps ≥ 5% of the optimal budget.';
+    var ch = M.ch, fails = [];
+    var top = topIdx([0, 1, 2], M.optShare);
+    var lo = topIdx([0, 1, 2], [-M.optShare[0], -M.optShare[1], -M.optShare[2]]);
+    var minName = ch[topIdx([0, 1, 2], [-ch[0].s, -ch[1].s, -ch[2].s])];
+    if (!M.g1) fails.push('data (' + minName.name + ' spent ' + usd(minName.s) + ', line $1,000)');
+    if (!M.g2) fails.push('budget (' + usd(M.inp.budget) + ' against a ' + usd(M.ceilSum) + ' ceiling)');
+    if (!M.g3) fails.push('balance (' + usdSign(M.gain) + ' is ' + pct(M.gainPct) + ' of today’s contribution, line 5%)');
+    if (!M.g4) fails.push('concentration (' + ch[top].name + ' takes ' + pct(M.optShare[top]) + ', line 60%)');
+    if (!M.g5) fails.push('floor (' + ch[lo].name + ' gets ' + pct(M.optShare[lo]) + ', line 5%)');
+    if (!fails.length) return 'All five gates pass: every channel spent at least $1,000, the budget fits inside the ' + usd(M.ceilSum) + ' profit ceiling, the optimizer adds ' + pct(M.gainPct) + ' (under 5%), ' + ch[top].name + ' is the largest at ' + pct(M.optShare[top]) + ' (under 60%) and ' + ch[lo].name + ' keeps ' + pct(M.optShare[lo]) + ' (over 5%).';
+    return 'Fails: ' + fails.join('; ') + '. Gates: data ≥ $1,000 per channel · budget ≤ the profit ceiling · gain ≤ 5% · top channel ≤ 60% · floor ≥ 5%.';
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + (fs || 11) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(5.5, fs * maxW / w);
+  }
+
+  var COL = ['#2d2d33', '#2f6b4a', '#b07a2a'];
+
+  // ---- chart 1: where the budget goes — today vs optimizer ----
+  function allocSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 168 : 206;
+    if (!M.ok) return msgSvg(W, H, 'Enter the three channels to see the split.', compact ? 10 : 11);
+    var x0 = compact ? 4 : 8, x1 = W - (compact ? 4 : 8);
+    var scaleMax = Math.max(M.curSpend, M.inp.budget, M.spent, 1);
+    var fsT = compact ? 6.8 : 10, fsL = compact ? 6.6 : 9.2, fsIn = compact ? 7.2 : 9.8, fsB = compact ? 6.6 : 9.2, fsLab = compact ? 6.0 : 8.4;
+    var bh = compact ? 20 : 28;
+    var y1 = compact ? 32 : 44, y2 = compact ? 68 : 92;
+    var s = svgOpen(W, H, 'Where the budget goes: today ' + usd(M.curSpend) + ' split ' + pct(M.curShare[0]) + ' Meta, ' + pct(M.curShare[1]) + ' Google, ' + pct(M.curShare[2]) + ' TikTok; optimizer ' + usd(M.spent) + ' split ' + pct(M.optShare[0]) + ', ' + pct(M.optShare[1]) + ', ' + pct(M.optShare[2]) + '.');
+    s += txt(x0, compact ? 10 : 13, 'WHERE THE BUDGET GOES · TODAY vs OPTIMIZER', fsT, '#8e8981');
+
+    function bar(label, y, alloc, total, labelColor){
+      var out = txt(x0, y - (compact ? 4 : 5), label, fsLab, labelColor || '#16161a', null, '600');
+      out += '<rect x="' + x0 + '" y="' + y + '" width="' + (x1 - x0) + '" height="' + bh + '" fill="#f4f2ee"></rect>';
+      var cx = x0;
+      for (var i = 0; i < 3; i++){
+        var w = (alloc[i] / scaleMax) * (x1 - x0);
+        if (w <= 0) continue;
+        out += '<rect x="' + cx.toFixed(1) + '" y="' + y + '" width="' + Math.max(0, w).toFixed(1) + '" height="' + bh + '" fill="' + COL[i] + '"></rect>';
+        var lab = pct(total > 0 ? alloc[i] / total : 0);
+        if (tw(lab, fsIn) + 6 <= w){
+          out += txt(cx + w / 2, y + bh / 2 + fsIn * 0.34, lab, fsIn, '#ffffff', 'middle', '600');
+        }
+        cx += w;
+      }
+      return out;
+    }
+    s += bar('TODAY · ' + usd(M.curSpend), y1, M.ch.map(function(c){ return c.s; }), M.curSpend);
+    s += bar('OPTIMIZER · ' + usd(M.spent) + (M.unallocated > 0 ? ' · ' + usd(M.unallocated) + ' UNUSED' : ''), y2, M.opt, M.spent, '#2f6b4a');
+
+    // legend rows
+    var ly = compact ? [108, 124, 140] : [134, 154, 174];
+    for (var i = 0; i < 3; i++){
+      var rowTxt = M.ch[i].name + '  ' + usd(M.ch[i].s) + ' → ' + usd(M.opt[i]) + '  ·  ' + pct(M.optShare[i]);
+      s += '<rect x="' + x0 + '" y="' + (ly[i] - (compact ? 6 : 8)) + '" width="' + (compact ? 6 : 8) + '" height="' + (compact ? 6 : 8) + '" fill="' + COL[i] + '"></rect>';
+      var fsz = fitFs(rowTxt, fsL, x1 - x0 - 14);
+      s += txt(x0 + 14, ly[i], rowTxt, fsz, '#16161a');
+    }
+    var bottom = 'Contribution ' + usd(M.optProfit) + ' vs ' + usd(M.curProfit) + ' today — ' + usdSign(M.gain) + ' a month (' + pct(M.gainPct) + ')';
+    var fsBs = fitFs(bottom, fsB, x1 - x0);
+    s += txt(x0, compact ? 160 : 197, bottom, fsBs, M.gain >= 0 ? '#204d33' : '#8f3823', null, '600');
+    s += '</svg>';
+    return s;
+  }
+
+  function allocNote(M){
+    if (!M.ok) return 'Enter the three channels to see the split.';
+    var s = 'Two stacked bars on the same scale: today’s split on top, the optimizer’s below. Meta is dark, Google green, TikTok amber; the number inside a block is its share of that bar’s budget. ';
+    s += 'Today ' + usd(M.curSpend) + ' runs ' + pct(M.curShare[0]) + ' Meta / ' + pct(M.curShare[1]) + ' Google / ' + pct(M.curShare[2]) + ' TikTok. ';
+    s += 'The optimizer puts ' + usd(M.opt[0]) + ' (' + pct(M.optShare[0]) + ') into Meta, ' + usd(M.opt[1]) + ' (' + pct(M.optShare[1]) + ') into Google and ' + usd(M.opt[2]) + ' (' + pct(M.optShare[2]) + ') into TikTok';
+    if (M.unallocated > 0) s += ', and leaves ' + usd(M.unallocated) + ' unallocated because the budget is past the ' + usd(M.ceilSum) + ' profit ceiling';
+    s += '.';
+    return s;
+  }
+
+  // ---- chart 2: contribution profit vs monthly budget ----
+  function curveAt(b, M){
+    if (b <= 0) return 0;
+    var s0 = [M.ch[0].s, M.ch[1].s, M.ch[2].s], c0 = [M.ch[0].cpa, M.ch[1].cpa, M.ch[2].cpa], kk = [M.ch[0].k, M.ch[1].k, M.ch[2].k];
+    var al = allocate(b, [0, 0, 0], M.ceil, s0, c0, kk).alloc;
+    var sp = Math.min(b, M.ceilSum);
+    return (ordersAt(al[0], s0[0], c0[0], kk[0]) + ordersAt(al[1], s0[1], c0[1], kk[1]) + ordersAt(al[2], s0[2], c0[2], kk[2])) * M.cm - sp;
+  }
+
+  function curveSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 196 : 232;
+    if (!M.ok) return msgSvg(W, H, 'Enter the three channels to see the profit curve.', compact ? 10 : 11);
+    var x0 = compact ? 34 : 50, x1 = W - (compact ? 8 : 10);
+    var yTop = compact ? 26 : 32, yBase = H - (compact ? 26 : 30);
+    var bMax = Math.min(Math.max(M.inp.budget * 1.4, M.ceilSum * 1.12, M.curSpend * 1.1), Math.max(M.inp.budget * 5, M.curSpend * 1.5, 1));
+    if (bMax <= 0) bMax = 1;
+    var N = 56, pts = [], i, b;
+    var peak = 0, peakB = 0;
+    for (i = 0; i <= N; i++){
+      b = bMax * i / N;
+      var p = Math.max(0, curveAt(b, M));
+      pts.push({b: b, p: p});
+      if (p > peak){ peak = p; peakB = b; }
+    }
+    if (peak < 0.5) return msgSvg(W, H, 'No budget is profitable at this CPA — check AOV × margin.', compact ? 8.6 : 11);
+    var yTopV = Math.max(peak * 1.18, 1);
+    function xb(v){ return x0 + (v / bMax) * (x1 - x0); }
+    function yv(v){ return yBase - (v / yTopV) * (yBase - yTop); }
+    var fsT = compact ? 6.6 : 9.8, fsA = compact ? 5.8 : 8.4, fsL = compact ? 6.2 : 8.8;
+    var s = svgOpen(W, H, 'Contribution profit against monthly budget: today ' + usd(M.curProfit) + ' at ' + usd(M.curSpend) + ', optimizer ' + usd(M.optProfit) + ' at ' + usd(M.inp.budget) + ', profit ceiling ' + usd(M.ceilSum) + '.');
+    s += txt(compact ? 3 : 4, compact ? 10 : 13, 'CONTRIBUTION PROFIT vs MONTHLY BUDGET', fsT, '#8e8981');
+
+    // shaded region past the ceiling
+    if (M.ceilSum < bMax){
+      var xc = xb(M.ceilSum);
+      s += '<rect x="' + xc.toFixed(1) + '" y="' + yTop + '" width="' + Math.max(0, x1 - xc).toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#fbeee9"></rect>';
+      s += '<line x1="' + xc.toFixed(1) + '" y1="' + yTop + '" x2="' + xc.toFixed(1) + '" y2="' + yBase + '" stroke="#a8432a" stroke-width="1" stroke-dasharray="3 3"></line>';
+    }
+    // y grid + ticks
+    [0, 0.5, 1].forEach(function(t){
+      var y = yv(t * peak);
+      if (t > 0 && t < 1) s += '<line x1="' + x0 + '" y1="' + y.toFixed(1) + '" x2="' + x1 + '" y2="' + y.toFixed(1) + '" stroke="#eeebe5" stroke-width="1"></line>';
+      s += txt(x0 - 4, y + (compact ? 2.0 : 2.8), usd(t * peak), fsA, '#8e8981', 'end');
+    });
+    s += '<line x1="' + x0 + '" y1="' + yBase + '" x2="' + x1 + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+
+    // curve
+    var d = '';
+    for (i = 0; i <= N; i++){
+      d += (i === 0 ? 'M' : 'L') + xb(pts[i].b).toFixed(1) + ' ' + yv(pts[i].p).toFixed(1);
+    }
+    s += '<path d="' + d + '" fill="none" stroke="#2f6b4a" stroke-width="2"></path>';
+
+    // budget line
+    var xB = xb(M.inp.budget);
+    s += '<line x1="' + xB.toFixed(1) + '" y1="' + yTop + '" x2="' + xB.toFixed(1) + '" y2="' + yBase + '" stroke="#16161a" stroke-width="1.1" stroke-dasharray="4 3"></line>';
+
+    // x ticks
+    s += txt(x0, yBase + (compact ? 10 : 13), '$0', fsA, '#8e8981', 'start');
+    s += txt(x1, yBase + (compact ? 10 : 13), usd(bMax), fsA, '#8e8981', 'end');
+    var bLab = 'BUDGET ' + usd(M.inp.budget);
+    var bw = tw(bLab, fsA);
+    var bx = xB, banc = 'middle';
+    if (bx + bw / 2 > x1 - tw(usd(bMax), fsA) - 6){ bx = x1 - tw(usd(bMax), fsA) - 6; banc = 'end'; }
+    if (bx - bw / 2 < x0 + 14){ bx = x0 + 14; banc = 'start'; }
+    s += txt(bx, yBase + (compact ? 20 : 25), bLab, fsA, '#16161a', banc, '600');
+
+    // optimizer dot + label
+    var yOpt = yv(Math.max(0, M.optProfit));
+    s += '<circle cx="' + xB.toFixed(1) + '" cy="' + yOpt.toFixed(1) + '" r="' + (compact ? 3 : 4) + '" fill="#16161a"></circle>';
+    var optLab = 'OPT ' + usd(M.optProfit);
+    var optRight = xB + 7 + tw(optLab, fsL) <= x1;
+    s += txt(optRight ? xB + 7 : xB - 7, yOpt - (compact ? 5 : 7), optLab, fsL, '#16161a', optRight ? 'start' : 'end', '600');
+
+    // today dot + label
+    var xC = xb(M.curSpend);
+    var yC = yv(Math.max(0, M.curProfit));
+    s += '<circle cx="' + xC.toFixed(1) + '" cy="' + yC.toFixed(1) + '" r="' + (compact ? 3 : 4) + '" fill="#b07a2a"></circle>';
+    var curLab = 'TODAY ' + usd(M.curProfit);
+    var curLeft = xC - 6 - tw(curLab, fsL) >= x0;
+    s += txt(curLeft ? xC - 6 : xC + 6, yC + (compact ? 12 : 15), curLab, fsL, '#7a521c', curLeft ? 'end' : 'start', '600');
+    s += '</svg>';
+    return s;
+  }
+
+  function curveNote(M){
+    if (!M.ok) return 'Enter the three channels to see the profit curve.';
+    var s = 'The curve is the best contribution profit the optimizer can get at every monthly budget from $0 up: it climbs, then flattens at the profit ceiling (' + usd(M.ceilSum) + ' across the three channels). ';
+    if (M.unallocated > 0) s += 'The shaded region past ' + usd(M.ceilSum) + ' is where the next dollar buys orders above your ' + usd(M.cm, 2) + ' contribution per order — your ' + usd(M.inp.budget) + ' budget sits inside it, ' + usd(M.unallocated) + ' beyond the ceiling. ';
+    else s += 'Your ' + usd(M.inp.budget) + ' budget is ' + usd(Math.max(0, M.ceilSum - M.inp.budget)) + ' inside the ceiling. ';
+    s += 'The dark dot is the optimizer at your budget (' + usd(M.optProfit) + ' a month); the amber dot is today’s spend and today’s contribution (' + usd(M.curProfit) + ' at ' + usd(M.curSpend) + '). The gap between the two dots is the gain: ' + usdSign(M.gain) + ' a month.';
+    return s;
+  }
+
+  // ---- channel ledger ----
+  function channelRows(M){
+    if (!M.ok) return [];
+    var rows = [];
+    for (var i = 0; i < 3; i++){
+      var c = M.ch[i];
+      rows.push({now: false, name: c.name, spend: usd(c.s), cpa: usd(c.cpa, 2), k: f2(c.k),
+        marg: usd(c.margCPA, 2), ceil: usd(c.ceil), read: c.status,
+        readCls: c.status === 'SCALE' ? 'read--open' : (c.status === 'OVER' ? 'read--bad' : 'read--mid')});
+    }
+    rows.push({now: false, name: 'Total', spend: usd(M.curSpend), cpa: usd(M.curBlendedCPA, 2), k: '—',
+      marg: '—', ceil: usd(M.ceilSum), read: M.gates + '/5', readCls: M.gates === 5 ? 'read--open' : 'read--mid'});
+    return rows;
+  }
+
+  function channelHtml(M){
+    if (!M.ok) return '<tr><td colspan="7">—</td></tr>';
+    var out = '';
+    channelRows(M).forEach(function(r){
+      out += '<tr>'
+        + '<td><b>' + esc(r.name) + '</b></td>'
+        + '<td>' + esc(r.spend) + '</td>'
+        + '<td>' + esc(r.cpa) + '</td>'
+        + '<td class="hide-sm">' + esc(r.k) + '</td>'
+        + '<td>' + esc(r.marg) + '</td>'
+        + '<td class="hide-sm">' + esc(r.ceil) + '</td>'
+        + '<td><span class="read ' + r.readCls + '">' + esc(r.read) + '</span></td>'
+        + '</tr>';
+    });
+    return out;
+  }
+
+  function channelNote(M){
+    if (!M.ok) return 'Enter the three channels to see the ledger.';
+    var s = 'Marginal CPA is what the next order costs on that channel: CPA(S) ÷ (1 − k). A channel reads SCALE when its marginal CPA is under the ' + usd(M.cm, 2) + ' contribution per order (AOV × margin) and OVER when it is above. The ceiling is the spend where marginal CPA equals contribution per order (S*); the three ceilings sum to ' + usd(M.ceilSum) + ' — the most this month can profitably spend.';
+    if (!M.g1){
+      var low = topIdx([0, 1, 2], [-M.ch[0].s, -M.ch[1].s, -M.ch[2].s]);
+      s += ' ' + M.ch[low].name + ' spent ' + usd(M.ch[low].s) + ' — under the $1,000 line where a CPA stops being a measurement.';
+    }
+    return s;
+  }
+
+  // ---- the move ledger ----
+  function moveRows(M){
+    if (!M.ok) return [];
+    var rows = [];
+    for (var i = 0; i < 3; i++){
+      rows.push({now: false, name: M.ch[i].name, today: usd(M.ch[i].s), opt: usd(M.opt[i]),
+        move: usdSign(M.move[i]), share: pct(M.optShare[i]), cpa: usd(M.optCPACh[i], 2),
+        contrib: usd(M.optProfitCh[i]), neg: M.move[i] < 0});
+    }
+    rows.push({now: true, name: 'Total', today: usd(M.curSpend), opt: usd(M.spent),
+      move: usdSign(M.spent - M.curSpend), share: '100.0%', cpa: usd(M.optBlendedCPA, 2),
+      contrib: usd(M.optProfit), neg: M.spent - M.curSpend < 0});
+    return rows;
+  }
+
+  function moveHtml(M){
+    if (!M.ok) return '<tr><td colspan="7">—</td></tr>';
+    var out = '';
+    moveRows(M).forEach(function(r){
+      out += '<tr' + (r.now ? ' class="is-now"' : '') + '>'
+        + '<td><b>' + esc(r.name) + '</b></td>'
+        + '<td>' + esc(r.today) + '</td>'
+        + '<td>' + esc(r.opt) + '</td>'
+        + '<td class="' + (r.neg ? 'neg' : 'pos') + '">' + esc(r.move) + '</td>'
+        + '<td>' + esc(r.share) + '</td>'
+        + '<td class="hide-sm">' + esc(r.cpa) + '</td>'
+        + '<td class="hide-sm">' + esc(r.contrib) + '</td>'
+        + '</tr>';
+    });
+    return out;
+  }
+
+  function moveNote(M){
+    if (!M.ok) return 'Enter the three channels to see the move.';
+    var top = topIdx([0, 1, 2], M.optShare);
+    var s = 'The optimizer puts the last dollar of the ' + usd(M.spent) + ' budget at a marginal CPA of ' + usd(M.lam, 2) + ' on all three channels. ';
+    s += 'Move ' + usdSign(M.move[0]) + ' Meta, ' + usdSign(M.move[1]) + ' Google, ' + usdSign(M.move[2]) + ' TikTok → ' + f1(M.optOrders) + ' orders at a ' + usd(M.optBlendedCPA, 2) + ' blended CPA and ' + usd(M.optProfit) + ' contribution (' + usdSign(M.gain) + ' a month). ';
+    s += M.ch[top].name + ' becomes the largest channel at ' + pct(M.optShare[top]) + ' of the budget.';
+    return s;
+  }
+
+  // ---- policy ledger ----
+  function policyRows(M){
+    if (!M.ok) return [];
+    return [
+      {now: false, name: 'Today’s shares', spend: usd(M.inp.budget), orders: f1(M.keepOrders), cpa: usd(M.keepBlendedCPA, 2), profit: usd(M.keepProfit), vs: usdSign(M.keepProfit - M.optProfit)},
+      {now: false, name: 'Even split', spend: usd(M.inp.budget), orders: f1(M.evenOrders), cpa: usd(M.evenBlendedCPA, 2), profit: usd(M.evenProfit), vs: usdSign(M.evenProfit - M.optProfit)},
+      {now: true, name: 'Optimizer', spend: usd(M.spent), orders: f1(M.optOrders), cpa: usd(M.optBlendedCPA, 2), profit: usd(M.optProfit), vs: '—'}
+    ];
+  }
+
+  function policyHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var out = '';
+    policyRows(M).forEach(function(r){
+      out += '<tr' + (r.now ? ' class="is-now"' : '') + '>'
+        + '<td><b>' + esc(r.name) + '</b></td>'
+        + '<td>' + esc(r.spend) + '</td>'
+        + '<td>' + esc(r.orders) + '</td>'
+        + '<td>' + esc(r.cpa) + '</td>'
+        + '<td>' + esc(r.profit) + '</td>'
+        + '<td class="hide-sm">' + esc(r.vs) + '</td>'
+        + '</tr>';
+    });
+    return out;
+  }
+
+  function policyNote(M){
+    if (!M.ok) return 'Enter the three channels to compare the policies.';
+    return 'The same ' + usd(M.inp.budget) + ' spent three ways. Keeping today’s shares scales every channel in proportion: ' + f1(M.keepOrders) + ' orders and ' + usd(M.keepProfit) + '. An even split of ' + usd(M.inp.budget / 3) + ' a channel: ' + f1(M.evenOrders) + ' orders and ' + usd(M.evenProfit) + '. The optimizer: ' + f1(M.optOrders) + ' orders and ' + usd(M.optProfit) + ' — ' + usd(M.optProfit - M.keepProfit) + ' above today’s shares and ' + usd(M.optProfit - M.evenProfit) + ' above the even split.';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {
+      tool: 'ad-spend-allocation-optimizer', version: '2026-12-23',
+      generated: (new Date()).toISOString().slice(0, 10),
+      data: {}
+    };
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok) { o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {minChannelSpend: MIN_CH, balanceGapPct: BAL_GAP * 100, concentrationCapPct: CONC_CAP * 100,
+      floorPct: FLOOR * 100, budgetCeilingTolerancePct: 0.5};
+    o.outputs = {
+      contributionPerOrder: r2(M.cm), currentSpend: r2(M.curSpend), currentOrders: r2(M.curOrders),
+      currentBlendedCPA: r2(M.curBlendedCPA), currentRevenue: r2(M.curRevenue), currentProfit: r2(M.curProfit),
+      currentROAS: r4(M.curROAS), profitCeilingSum: r2(M.ceilSum), optimizerSpend: r2(M.spent),
+      optimizerOrders: r2(M.optOrders), optimizerBlendedCPA: r2(M.optBlendedCPA), optimizerRevenue: r2(M.optRevenue),
+      optimizerProfit: r2(M.optProfit), optimizerROAS: r4(M.optROAS), marginalCPA: r2(M.lam),
+      unallocated: r2(M.unallocated), gain: r2(M.gain), gainPct: r4(M.gainPct),
+      keepProfit: r2(M.keepProfit), evenProfit: r2(M.evenProfit), forcedProfit: r2(M.forcedProfit),
+      cappedProfit: r2(M.cappedProfit), flooredProfit: r2(M.flooredProfit),
+      step20Budget: r2(M.b12), step20Profit: r2(M.opt12Profit),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.channels = CH.map(function(c, i){
+      return {key: c.key, name: c.name, spend: r2(M.ch[i].s), cpa: r2(M.ch[i].cpa), k: r4(M.ch[i].k),
+        marginalCPA: r2(M.ch[i].margCPA), targetCPA: r2(M.ch[i].targetCPA), profitCeiling: r2(M.ch[i].ceil),
+        read: M.ch[i].status, optimizerSpend: r2(M.opt[i]), optimizerShare: r4(M.optShare[i]),
+        move: r2(M.move[i]), optimizerCPA: r2(M.optCPACh[i]), optimizerOrders: r2(M.optOrdersCh[i]),
+        optimizerProfit: r2(M.optProfitCh[i])};
+    });
+    o.gates = {data: M.g1, budget: M.g2, balance: M.g3, concentration: M.g4, floor: M.g5};
+    o.policies = policyRows(M).map(function(r){
+      return {policy: r.name, spend: r.spend, orders: r.orders, blendedCPA: r.cpa, contribution: r.profit, vsOptimizer: r.vs};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Ad spend allocation & channel mix optimizer — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok) { row('inputs', 'incomplete'); return L.join('\n'); }
+    var I = M.inp;
+    FIELD_IDS.forEach(function(id){ row(id, I[id]); });
+    row('contribution_per_order', M.cm.toFixed(2));
+    row('current_spend', M.curSpend.toFixed(2));
+    row('current_orders', M.curOrders.toFixed(2));
+    row('current_blended_cpa', M.curBlendedCPA.toFixed(2));
+    row('current_revenue', M.curRevenue.toFixed(2));
+    row('current_profit', M.curProfit.toFixed(2));
+    row('current_roas', M.curROAS.toFixed(4));
+    row('profit_ceiling_sum', M.ceilSum.toFixed(2));
+    row('optimizer_spend', M.spent.toFixed(2));
+    row('optimizer_orders', M.optOrders.toFixed(2));
+    row('optimizer_blended_cpa', M.optBlendedCPA.toFixed(2));
+    row('optimizer_revenue', M.optRevenue.toFixed(2));
+    row('optimizer_profit', M.optProfit.toFixed(2));
+    row('optimizer_roas', M.optROAS.toFixed(4));
+    row('marginal_cpa', M.lam.toFixed(2));
+    row('unallocated', M.unallocated.toFixed(2));
+    row('gain', M.gain.toFixed(2));
+    row('gain_pct', M.gainPct.toFixed(4));
+    row('keep_profit', M.keepProfit.toFixed(2));
+    row('even_profit', M.evenProfit.toFixed(2));
+    row('forced_profit', M.forcedProfit.toFixed(2));
+    row('capped_profit', M.cappedProfit.toFixed(2));
+    row('floored_profit', M.flooredProfit.toFixed(2));
+    row('step20_budget', M.b12.toFixed(2));
+    row('step20_profit', M.opt12Profit.toFixed(2));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('channel,today_spend,today_cpa,k,marginal_cpa,profit_ceiling,read,optimizer_spend,share,move,optimizer_cpa,optimizer_orders,optimizer_profit');
+    CH.forEach(function(c, i){
+      L.push([c.name, M.ch[i].s.toFixed(2), M.ch[i].cpa.toFixed(2), M.ch[i].k.toFixed(4), M.ch[i].margCPA.toFixed(2),
+        M.ch[i].ceil.toFixed(2), M.ch[i].status, M.opt[i].toFixed(2), M.optShare[i].toFixed(4), M.move[i].toFixed(2),
+        M.optCPACh[i].toFixed(2), M.optOrdersCh[i].toFixed(2), M.optProfitCh[i].toFixed(2)].join(','));
+    });
+    L.push('');
+    L.push('policy,spend,orders,blended_cpa,contribution,vs_optimizer');
+    policyRows(M).forEach(function(r){
+      L.push(['"' + r.name + '"', r.spend, r.orders, r.cpa, r.profit, r.vs].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) { return '**Ad spend allocation — inputs incomplete**'; }
+    L.push('**Ad spend allocation — ' + usd(I.budget) + ' across Meta, Google and TikTok**');
+    L.push('');
+    L.push('Today ' + usd(M.curSpend) + ' → ' + usd(M.curProfit) + ' contribution at ' + f1(M.curOrders) + ' orders · ' + usd(M.curBlendedCPA, 2) + ' blended CPA');
+    L.push('Optimizer ' + usd(M.spent) + ' → ' + usd(M.optProfit) + ' contribution at ' + f1(M.optOrders) + ' orders · ' + usd(M.optBlendedCPA, 2) + ' blended CPA · ' + usdSign(M.gain) + ' (' + pct(M.gainPct) + ')');
+    L.push('**Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('Contribution per order ' + usd(M.cm, 2) + ' · marginal CPA at the budget ' + usd(M.lam, 2) + ' · profit ceiling ' + usd(M.ceilSum) + (M.unallocated > 0 ? ' · unallocated ' + usd(M.unallocated) : ''));
+    L.push('');
+    L.push('**Channel ledger**');
+    channelRows(M).forEach(function(r){
+      L.push('- ' + r.name + ': spend ' + r.spend + ' · CPA ' + r.cpa + ' · k ' + r.k + ' · marginal CPA ' + r.marg + ' · ceiling ' + r.ceil + ' · ' + r.read);
+    });
+    L.push('');
+    L.push('**The move**');
+    moveRows(M).forEach(function(r){
+      L.push('- ' + r.name + ': ' + r.today + ' → ' + r.opt + ' (' + r.move + ') · share ' + r.share + ' · CPA ' + r.cpa + ' · contribution ' + r.contrib);
+    });
+    L.push('');
+    L.push('**Three ways to spend the budget**');
+    policyRows(M).forEach(function(r){
+      L.push('- ' + r.name + ': spend ' + r.spend + ' · orders ' + r.orders + ' · blended CPA ' + r.cpa + ' · contribution ' + r.profit + ' · vs optimizer ' + r.vs);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Ad Spend Allocation & Channel Mix Optimizer — https://hmadae.github.io/tools/ad-spend-allocation-optimizer.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else { fallbackCopy(t, okMsg); }
+  }
+
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++) btns[i].className = (name && btns[i].getAttribute('data-preset') === name) ? 'preset is-on' : 'preset';
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ if (c[id] != null) $(id).value = c[id]; });
+  }
+
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  var STAT_IDS = ['st-profit', 'st-gain', 'st-cpa', 'st-orders', 'st-rev', 'st-cm', 'st-budget', 'st-top'];
+  var STAT_WRAP = ['stat-profit', 'stat-gain', 'stat-cpa', 'stat-orders', 'stat-rev', 'stat-cm', 'stat-budget', 'stat-top'];
+
+  function renderAllEmpty(){
+    STAT_IDS.forEach(function(id){ setText(id, '—'); setText(id + '-s', '—'); });
+    STAT_WRAP.forEach(function(id){ setCls(id, 'stat'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('alloc-chart', allocSvg(M, {compact: false})); setText('alloc-note', allocNote(M));
+      setHtml('curve-chart', curveSvg(M, {compact: false})); setText('curve-note', curveNote(M));
+      setHtml('channel-body', channelHtml(M)); setText('channel-note', channelNote(M));
+      setHtml('move-body', moveHtml(M)); setText('move-note', moveNote(M));
+      setHtml('policy-body', policyHtml(M)); setText('policy-note', policyNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, allocSvg(M, {compact: false}), curveSvg(M, {compact: false}));
+      return;
+    }
+    var I = M.inp;
+    var top = topIdx([0, 1, 2], M.optShare);
+
+    setText('st-profit', usd(M.optProfit));
+    setText('st-profit-s', 'today ' + usd(M.curProfit) + ' · ' + usdSign(M.gain) + ' a month');
+    setCls('stat-profit', 'stat ' + (M.optProfit >= 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-gain', usdSign(M.gain));
+    setText('st-gain-s', pct(M.gainPct) + ' vs today · move $' + grp(Math.abs(M.move[0]) + Math.abs(M.move[1]) + Math.abs(M.move[2])).replace(/^\$/, ''));
+    setCls('stat-gain', 'stat ' + (M.gain >= 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-cpa', usd(M.optBlendedCPA, 2));
+    setText('st-cpa-s', 'today ' + usd(M.curBlendedCPA, 2) + ' · λ ' + usd(M.lam, 2));
+    setCls('stat-cpa', 'stat ' + (M.optBlendedCPA <= M.curBlendedCPA + 1e-9 ? 'is-pos' : 'is-neg'));
+
+    setText('st-orders', f1(M.optOrders));
+    setText('st-orders-s', 'today ' + f1(M.curOrders));
+    setCls('stat-orders', 'stat ' + (M.optOrders >= M.curOrders - 1e-9 ? 'is-pos' : 'is-neg'));
+
+    setText('st-rev', usd(M.optRevenue));
+    setText('st-rev-s', 'ROAS ' + f2(M.optROAS) + '× · today ' + f2(M.curROAS) + '×');
+    setCls('stat-rev', 'stat');
+
+    setText('st-cm', usd(M.cm, 2));
+    setText('st-cm-s', 'AOV ' + usd(I.aov) + ' × ' + pct(I.marginPct / 100.0, 0) + ' margin');
+    setCls('stat-cm', 'stat');
+
+    setText('st-budget', usd(I.budget));
+    setText('st-budget-s', M.unallocated > 0 ? 'ceiling ' + usd(M.ceilSum) + ' · ' + usd(M.unallocated) + ' unused' : 'ceiling ' + usd(M.ceilSum) + ' · ' + usd(Math.max(0, M.ceilSum - I.budget)) + ' spare');
+    setCls('stat-budget', 'stat ' + (M.g2 ? '' : 'is-neg'));
+
+    setText('st-top', M.ch[top].name + ' ' + pct(M.optShare[top]));
+    setText('st-top-s', 'today ' + pct(M.curShare[top]) + ' · cap 60%');
+    setCls('stat-top', 'stat ' + (M.g4 ? '' : 'is-neg'));
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('alloc-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var allocHtml = allocSvg(M, {compact: compact});
+    var curveHtml = curveSvg(M, {compact: compact});
+    setHtml('alloc-chart', allocHtml); setText('alloc-note', allocNote(M));
+    setHtml('curve-chart', curveHtml); setText('curve-note', curveNote(M));
+
+    setHtml('channel-body', channelHtml(M)); setText('channel-note', channelNote(M));
+    setHtml('move-body', moveHtml(M)); setText('move-note', moveNote(M));
+    setHtml('policy-body', policyHtml(M)); setText('policy-note', policyNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, allocSvg(M, {compact: false}), curveSvg(M, {compact: false}));
+  }
+
+  function renderPrint(M, allocHtml, curveHtmlS){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setText('pr-verdict', '—');
+      setHtml('pr-alloc', ''); setHtml('pr-curve', ''); setHtml('pr-channel', ''); setHtml('pr-move', ''); setHtml('pr-policy', '');
+      setText('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['AOV / gross margin', usd(I.aov) + ' / ' + pct(I.marginPct / 100.0, 0)],
+      ['Monthly budget', usd(I.budget)],
+      ['Meta · spend / CPA / k', usd(M.ch[0].s) + ' / ' + usd(M.ch[0].cpa, 2) + ' / ' + f2(M.ch[0].k)],
+      ['Google · spend / CPA / k', usd(M.ch[1].s) + ' / ' + usd(M.ch[1].cpa, 2) + ' / ' + f2(M.ch[1].k)],
+      ['TikTok · spend / CPA / k', usd(M.ch[2].s) + ' / ' + usd(M.ch[2].cpa, 2) + ' / ' + f2(M.ch[2].k)]
+    ];
+    var outRows = [
+      ['Contribution per order', usd(M.cm, 2)],
+      ['Contribution profit / month', usd(M.optProfit) + ' (today ' + usd(M.curProfit) + ')'],
+      ['Gain vs today', usdSign(M.gain) + ' (' + pct(M.gainPct) + ')'],
+      ['Blended CPA / marginal CPA', usd(M.optBlendedCPA, 2) + ' / ' + usd(M.lam, 2)],
+      ['Orders / month', f1(M.optOrders) + ' (today ' + f1(M.curOrders) + ')'],
+      ['Revenue / month', usd(M.optRevenue) + ' · ROAS ' + f2(M.optROAS) + '×'],
+      ['Profit ceiling / budget', usd(M.ceilSum) + ' / ' + usd(I.budget)],
+      ['Unallocated', usd(M.unallocated)],
+      ['Gates passed', M.gates + ' of 5']
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-alloc', allocHtml);
+    setHtml('pr-curve', curveHtmlS);
+    var chh = '';
+    channelRows(M).forEach(function(r){
+      chh += '<tr><td>' + esc(r.name) + '</td><td class="num">' + esc(r.spend) + '</td><td class="num">' + esc(r.cpa) + '</td><td class="num">' + esc(r.k) + '</td><td class="num">' + esc(r.marg) + '</td><td class="num">' + esc(r.ceil) + '</td><td>' + esc(r.read) + '</td></tr>';
+    });
+    setHtml('pr-channel', chh);
+    var mvh = '';
+    moveRows(M).forEach(function(r){
+      mvh += '<tr><td>' + esc(r.name) + '</td><td class="num">' + esc(r.today) + '</td><td class="num">' + esc(r.opt) + '</td><td class="num">' + esc(r.move) + '</td><td class="num">' + esc(r.share) + '</td><td class="num">' + esc(r.cpa) + '</td><td class="num">' + esc(r.contrib) + '</td></tr>';
+    });
+    setHtml('pr-move', mvh);
+    var plh = '';
+    policyRows(M).forEach(function(r){
+      plh += '<tr><td>' + esc(r.name) + '</td><td class="num">' + esc(r.spend) + '</td><td class="num">' + esc(r.orders) + '</td><td class="num">' + esc(r.cpa) + '</td><td class="num">' + esc(r.profit) + '</td><td class="num">' + esc(r.vs) + '</td></tr>';
+    });
+    setHtml('pr-policy', plh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'balanced', changed = false, cfg = {}, k;
+    for (k in PRESETS.balanced) cfg[k] = PRESETS.balanced[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = Math.max(0, val); changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'balanced')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the channel ledger, the move and the policy ledger.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, channels, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__alloc = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
