@@ -1,0 +1,1588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free shipping threshold &amp; AOV lift calculator — does the threshold pay for itself?</title>
+<meta name="description" content="Free free-shipping threshold calculator: enter AOV, gross margin, shipping cost and fee, orders, the paid-shipping share and the threshold you are testing. Get the break-even threshold, the AOV and contribution lift, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/free-shipping-threshold-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Free shipping threshold &amp; AOV lift calculator — does the threshold pay for itself?">
+<meta property="og:description" content="A $62 AOV store with a $7.95 shipping fee: a $75 free-shipping threshold adds $23 to 25% of paid orders and returns $3,018 a month of contribution at a $66.03 AOV. The break-even threshold is $65.71 — then check reach, clawback and the data line.">
+<meta property="og:url" content="https://hmadae.github.io/tools/free-shipping-threshold-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-free-shipping-threshold-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free shipping threshold &amp; AOV lift calculator — does the threshold pay for itself?">
+<meta name="twitter:description" content="Free, no login: enter AOV, margin, shipping cost and fee, orders, the paid share and the threshold. Get the break-even threshold, the AOV and contribution lift, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-free-shipping-threshold-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- free shipping threshold & AOV lift calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:17px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.7px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.1px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:86px}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Shipping Threshold & AOV Lift Calculator","url":"https://hmadae.github.io/tools/free-shipping-threshold-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for a free-shipping threshold: enter the blended AOV, gross margin, shipping cost, the fee a customer pays below the threshold, monthly orders, the share of orders that pay shipping and their AOV, and the threshold you are testing. Get the break-even threshold, the add-on a crossing order needs, the AOV and contribution lift, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-24","availability":"https://schema.org/InStock"},"featureList":["Inputs: blended AOV, gross margin %, shipping and fulfillment cost per order, shipping fee below the threshold, monthly orders, paid-shipping share, paid-order AOV, the threshold tested, the share of paid orders expected to stretch, and any order lift","Product margin rate = gross margin %; a crossing order adds (threshold − paid AOV) and stops paying the shipping fee","Break-even threshold = paid AOV + shipping fee ÷ margin rate; gain per crossing = gap × margin − fee","New AOV = AOV + crossing share × gap; new contribution = new orders × new AOV × margin + paying orders × fee − new orders × ship cost","Five gates: gap × margin ≥ fee, gain ≥ 1% of today's contribution, threshold ≤ 1.25 × AOV, threshold ≤ the average free-shipping order, ≥ 150 paid-shipping orders","Six verdicts (too low, thin gain, too far, clawback, thin data, healthy), Fix #1 and three checks","Two SVG charts: contribution gain against the threshold, and contribution per order for a paid order, the break-even threshold, your threshold and a free order","Order ledger, threshold ladder and money-moves ledger; Copy CSV, Copy JSON, Copy Markdown, Copy share link (10 inputs in the URL) and a printable one-page summary","Six presets: a threshold that pays, a threshold too low, a thin gain, a threshold too far, a clawback on free orders and thin data","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Free shipping threshold & AOV lift calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the break-even threshold calculated?","acceptedAnswer":{"@type":"Answer","text":"The fee a crossing order stops paying has to be replaced by the product margin on the add-on: break-even gap = shipping fee ÷ product margin %. Add it to the paid-order AOV. On the default store $7.95 ÷ 0.58 = $13.71, so the break-even threshold is $52 + $13.71 = $65.71. Below that line every order that stretches loses money."}},{"@type":"Question","name":"What is the gap, and what does one crossing order earn?","acceptedAnswer":{"@type":"Answer","text":"The gap is threshold − paid-order AOV: what a shopper adds to reach the line. It brings gap × margin % of product margin and gives up the shipping fee, so the gain per crossing order is gap × margin % − fee. At a $75 threshold the gap is $23, worth $13.34 of margin against the $7.95 fee — $5.39 a crossing order."}},{"@type":"Question","name":"Where do the blended AOV and the free-order AOV come from?","acceptedAnswer":{"@type":"Answer","text":"You enter the blended AOV, the paid share and the paid-order AOV. The free-order AOV is what the blended number implies: (orders × AOV − paid orders × paid AOV) ÷ free orders. On the default that is (3,200 × $62 − 2,240 × $52) ÷ 960 = $85.33. If the paid orders at their AOV already come to more than the blended AOV, the three inputs do not describe the same month and the page asks you to fix them."}},{"@type":"Question","name":"Why does the tool cap the threshold at 1.25× AOV?","acceptedAnswer":{"@type":"Answer","text":"Because a threshold far above the average basket is crossed by far fewer shoppers than the share you typed. Above 1.25× AOV the stretch share you entered is not believable any more. The Home goods preset sets $110 on an $85 AOV — 1.29× — and the page brings it back to $106.25, where the same share returns $2,965 a month."}},{"@type":"Question","name":"What is a clawback?","acceptedAnswer":{"@type":"Answer","text":"Today's free-shipping orders average $85.33 on the default. A threshold above that — say $92 on the Beauty preset — pulls orders between $82.57 and $92 back under the line, and they pay $7.95 shipping they did not pay yesterday. Some leave the cart. Keep the threshold at or under the average free-shipping order, or warn those shoppers with a cart progress bar."}},{"@type":"Question","name":"Why 150 paid-shipping orders?","acceptedAnswer":{"@type":"Answer","text":"The stretch share is measured on the orders that pay shipping today. Under about 150 of them in a month, one refund or one corporate order moves the average and the share is a guess. The Supplements preset has 90 paid orders: pool the last 90 days, or hold the threshold for a month and collect the sample first. The break-even threshold does not depend on the stretch share."}},{"@type":"Question","name":"What if the threshold is at or under the paid-order AOV?","acceptedAnswer":{"@type":"Answer","text":"Then every paid order qualifies, so the offer is free shipping for everyone. No add-on arrives and the whole fee income goes: on the default that is $17,808 a month. The curve on the page sits at that loss up to the paid-order AOV for exactly this reason."}},{"@type":"Question","name":"What does the order lift input do?","acceptedAnswer":{"@type":"Answer","text":"It scales the month's orders once the threshold is live — positive if free shipping converts more carts, negative if charging a fee to mid-size orders pushes some away. It is applied to the whole new month on top of the AOV lift. Leave it at 0 unless you have a test result; it is the number most often invented."}},{"@type":"Question","name":"What does the threshold ladder show?","acceptedAnswer":{"@type":"Answer","text":"Five thresholds from the break-even line to the 1.25× reach ceiling, plus your threshold, each at the same stretch share. Every row shows the gap, the margin left after the fee, and the gain a month. On the default: $65.71 returns $0, $68.66 +$958, $71.60 +$1,915, $75 +$3,018, $77.50 +$3,830."}},{"@type":"Question","name":"Does the calculator connect to my store?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 10 inputs in the URL, Copy CSV hands the order ledger and the ladder to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Free shipping threshold &amp; AOV lift calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · offer economics · no login · runs in your browser</p>
+    <h1>Does a $75 free-shipping threshold pay for itself?</h1>
+    <p class="lede"><strong>A $62 AOV store that charges $7.95 shipping has 2,240 paid orders a month at a $52 average.</strong> Set free shipping at $75 and 25% of those orders add $23 to cross — <strong>+$3,018 a month of contribution, AOV $62.00 → $66.03</strong>. But every crossing order stops paying the fee, so the threshold has a break-even line: <strong>$65.71</strong>. Below it the offer loses money; above 1.25× AOV, shoppers stop stretching. This calculator puts the break-even threshold, the AOV lift, five gates and Fix #1 on your own numbers.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="balanced">Skincare · threshold that pays</button>
+      <button class="preset" type="button" data-preset="tooLow">Apparel · threshold too low</button>
+      <button class="preset" type="button" data-preset="thinGain">Pets · too few stretch</button>
+      <button class="preset" type="button" data-preset="tooFar">Home goods · threshold too far</button>
+      <button class="preset" type="button" data-preset="clawback">Beauty · clawback</button>
+      <button class="preset" type="button" data-preset="thinData">Supplements · thin data</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The order and the shipping</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="aov">Blended AOV today <span>$</span></label>
+            <input id="aov" type="number" min="1" max="10000" step="1" value="62" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="marginPct">Product gross margin <span>% of AOV</span></label>
+            <input id="marginPct" type="number" min="0" max="95" step="1" value="58" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="shipCost">Ship &amp; fulfil cost <span>$ / order</span></label>
+            <input id="shipCost" type="number" min="0" max="1000" step="0.5" value="8.5" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="shipFee">Shipping fee charged <span>$ / order</span></label>
+            <input id="shipFee" type="number" min="0" max="1000" step="0.5" value="7.95" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The month</h2>
+        <div class="field">
+          <label for="orders">Orders per month <span>orders</span></label>
+          <input id="orders" type="number" min="1" max="1000000" step="50" value="3200" inputmode="decimal">
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="paidShare">Share that pays shipping <span>% of orders</span></label>
+            <input id="paidShare" type="number" min="0" max="100" step="1" value="70" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="paidAov">Their average order <span>$</span></label>
+            <input id="paidAov" type="number" min="1" max="10000" step="1" value="52" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The offer you are testing</h2>
+        <div class="field">
+          <label for="threshold">Free-shipping threshold <span>$</span></label>
+          <input id="threshold" type="number" min="0" max="10000" step="1" value="75" inputmode="decimal">
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="gapShare">Paid orders that stretch <span>% of paid</span></label>
+            <input id="gapShare" type="number" min="0" max="100" step="1" value="25" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="orderLift">Order lift once live <span>% (can be −)</span></label>
+            <input id="orderLift" type="number" min="-50" max="100" step="1" value="0" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Break-even threshold</b> = paid-order AOV + shipping fee ÷ product margin %. <b>Gap</b> = threshold − paid-order AOV: what a crossing order adds. <b>Crossing orders</b> = orders × paid share × stretch share (every paid order if the threshold is at or under the paid-order AOV). <b>Break-even gain</b> = gap × margin % − fee: what one crossing order leaves before the order lift.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-gain"><div class="k">Contribution gain / month</div><div class="v" id="st-gain">—</div><div class="s" id="st-gain-s">—</div></div>
+          <div class="stat" id="stat-aov"><div class="k">AOV after the threshold</div><div class="v" id="st-aov">—</div><div class="s" id="st-aov-s">—</div></div>
+          <div class="stat" id="stat-contrib"><div class="k">Contribution / month after</div><div class="v" id="st-contrib">—</div><div class="s" id="st-contrib-s">—</div></div>
+          <div class="stat" id="stat-be"><div class="k">Break-even threshold</div><div class="v" id="st-be">—</div><div class="s" id="st-be-s">—</div></div>
+          <div class="stat" id="stat-per"><div class="k">Gain per crossing order</div><div class="v" id="st-per">—</div><div class="s" id="st-per-s">—</div></div>
+          <div class="stat" id="stat-cross"><div class="k">Crossing orders / month</div><div class="v" id="st-cross">—</div><div class="s" id="st-cross-s">—</div></div>
+          <div class="stat" id="stat-fee"><div class="k">Shipping fee given up / month</div><div class="v" id="st-fee">—</div><div class="s" id="st-fee-s">—</div></div>
+          <div class="stat" id="stat-ratio"><div class="k">Threshold vs AOV</div><div class="v" id="st-ratio">—</div><div class="s" id="st-ratio-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Contribution gain vs free-shipping threshold</h2>
+        <div class="chart" id="gain-chart">—</div>
+        <p class="calc-note" id="gain-note">—</p>
+
+        <h2 style="margin-top:20px">Contribution per order — paid, break-even, your threshold, free</h2>
+        <div class="chart" id="ladder-chart">—</div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The order ledger — today vs after</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="order-table">
+            <thead><tr><th>Group</th><th>Orders</th><th>AOV</th><th class="hide-sm">Fee</th><th class="hide-sm">Contrib. / order</th><th>Contrib. / month</th></tr></thead>
+            <tbody id="order-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="order-note">—</p>
+
+        <h2 style="margin-top:20px">The threshold ladder</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="thresh-table">
+            <thead><tr><th>Threshold</th><th>× AOV</th><th class="hide-sm">Gap</th><th>Gain / crossing</th><th>Gain / month</th><th>Read</th></tr></thead>
+            <tbody id="thresh-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="thresh-note">—</p>
+
+        <h2 style="margin-top:20px">Where the money moves</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="money-table">
+            <thead><tr><th>Line</th><th>Amount / month</th><th class="hide-sm">Sign</th></tr></thead>
+            <tbody id="money-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="money-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Shopify &amp; Meta LP CRO Kit · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">The threshold is one line on the product page. <b>Shopify &amp; Meta LP CRO Kit</b> is the 11-tab Google Sheets workbook that scores the whole page: 36 weighted checks across four areas (a free-shipping bar is one of them) become a CRO score out of 100 with a fix and a test on every finding, a GA4 funnel export prices the monthly revenue at stake at each step, a 16-test A/B backlog ranks itself with ICE + PXL, six copy blocks sit in a planner, and Code.gs writes a formatted Google Doc audit. <b>$29 Solo · $49 Agency</b>, 9 files, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/shopify-meta-lp-cro-kit" rel="noopener">See the LP CRO Kit — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/shopify-meta-lp-cro-kit.html">What’s inside the 11 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter. Each order group is averaged — the paid orders at their AOV, the free orders at the AOV the blended number implies — and a crossing order is assumed to land exactly on the threshold. It does not read a store, a checkout or a shipping account. Press a preset to see a worked threshold, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">"Spend $75 and shipping is free" is one line on a product page, and it moves three numbers at once: the order value of the shoppers who stretch, the shipping fee those orders stop paying, and the average order value of the whole store. Most teams pick the threshold by looking at the AOV and adding ten dollars. The fee is the number they forget. This is the arithmetic on the free Free Shipping Threshold &amp; AOV Lift Calculator: take one store, one month, the fee, the margin and the share of orders that stretch to the threshold — and get the break-even threshold, the AOV lift, the monthly contribution gain, five gates and Fix #1.</p>
+
+    <p>The numbers below come from one fictional store — a Skincare shop — and the six presets on the page, each of which puts one failure beside it. Every figure is printed on the page so you can argue with it.</p>
+
+    <h2>What a free-shipping threshold actually changes</h2>
+    <p>Start with the month as it runs today. Orders × AOV × product margin, plus the shipping fees paid orders hand over, minus the shipping and fulfillment cost the store pays on every order:</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">contribution = orders × AOV × m + paid orders × fee − orders × ship cost</p>
+    <p>On the default store: 3,200 orders at a $62 AOV and a 58% product margin is $115,072 of product margin; 70% of orders — 2,240 — pay the $7.95 fee, $17,808; and 3,200 orders at $8.50 of shipping cost is $27,200. Contribution is <b>$105,680</b> a month, and the store is still carrying $9,392 a month of net shipping cost.</p>
+    <p>The 2,240 paid orders average <b>$52</b>. The other 960 ship free; working back from the blended $62 AOV they average <b>$85.33</b>. Keep those two baskets apart — the threshold acts on the $52 order, and the $85.33 order tells you how high the line can go before it starts charging people who ship free today.</p>
+
+    <h2>The break-even threshold: the fee divided by the margin</h2>
+    <p>When a $52 order adds items to reach the threshold, two things happen. It brings product margin on the add-on — <b>gap × margin %</b> — and it stops paying the shipping fee. The fee has to be paid back out of that margin before the order is worth anything:</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">break-even gap = shipping fee ÷ margin % · break-even threshold = paid AOV + gap</p>
+    <p>At a $7.95 fee and a 58% margin the add-on has to be $7.95 ÷ 0.58 = <b>$13.71</b>. Add it to the $52 paid order and the <b>break-even threshold is $65.71</b>. Below that line every order that stretches loses money on the marginal dollar: a $60 threshold asks for an $8 add-on, brings $4.64 of margin, and gives up a $7.95 fee. On a $60 AOV at 52% the line sits at $75.29 — the Apparel preset sets a $66 threshold and loses <b>$2,260 a month</b> on 468 crossing orders.</p>
+    <p>At the $75 threshold the gap is $23.00, worth $13.34 of margin, against the $7.95 fee — <b>$5.39 per crossing order</b>. That is the whole offer in one number.</p>
+
+    <h2>Who crosses, and what the month looks like after</h2>
+    <p>Not every paid order stretches. Enter the share you expect — 25% on the default — and the crossing orders are the paid orders × that share: 2,240 × 25% = 560 orders, 17.5% of all orders. They land on the threshold, assumed to add exactly the $23 gap:</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">new AOV = AOV + crossing share × gap</p>
+    <p>$62.00 + 0.175 × $23 = <b>$66.03</b>, a <b>+6.5%</b> lift in blended AOV. The month after: 560 orders bring <b>$7,470</b> of product margin on the add-on and give up <b>$4,452</b> of shipping fees; nothing else moves. Contribution goes from $105,680 to <b>$108,698</b> — <b>+$3,018 a month, +2.9%</b>, $36,221 a year. A crossed order leaves <b>$35.00</b> after product cost and shipping; a paid order today leaves $29.61. The store can also lose 2.8% of its orders and still break even — the threshold's cushion.</p>
+    <p>If you have an order lift from the offer — fewer abandoned carts once shipping is free above a line — the 11th input adds it on top of the new month. It is not part of the default because it is the number most often invented.</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails a threshold on five checks: <b>the gap pays back the fee (gap × margin ≥ fee) · the move adds at least 1% of today's contribution · the threshold is no more than 1.25× AOV · the threshold is at or under today's average free-shipping order · at least 150 paid-shipping orders in the month</b>. On the default all five pass: $13.34 ≥ $7.95; +2.9% ≥ 1%; $75 ≤ $77.50; $75 ≤ $85.33; 2,240 ≥ 150 — <b>THE THRESHOLD PAYS … 5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. A threshold under the break-even line loses money on every crossing order — raise it or cut the fee first. A threshold that pays but adds under 1% is a <b>thin gain</b>: give shoppers a nudge or move the line closer. A threshold past 1.25× AOV is <b>too far</b> — the stretch share you typed stops being believable. A threshold above the average free-shipping order is a <b>clawback</b>: orders that ship free today start paying. And a month with under 150 paid orders is <b>thin data</b> — the stretch share is a guess until you pool a quarter.</p>
+
+    <h2>Six thresholds, six verdicts</h2>
+    <ul>
+      <li><b>Skincare — threshold that pays (default).</b> AOV $62, 58% margin, ship cost $8.50, fee $7.95, 3,200 orders, 70% pay at a $52 AOV. Threshold $75, 25% stretch. Gap $23.00 → $5.39 a crossing; 560 crossing orders; contribution $105,680 → $108,698, <b>+$3,018 (+2.9%)</b>; AOV $66.03; break-even $65.71 — <b>5 of 5 gates</b>.</li>
+      <li><b>Apparel — threshold too low.</b> AOV $78, 52% margin, $9.50 cost, $7.95 fee, 2,400 orders, 65% pay at $60. A $66 threshold asks for $6.00: $3.12 of margin against $7.95. It costs <b>$2,260 a month</b> and fails the gap gate; the break-even threshold is $75.29.</li>
+      <li><b>Pets — too few stretch.</b> AOV $58, 55% margin, $9.00 cost, $6.95 fee, 1,900 orders, 80% pay at $44. Threshold $72, 3% stretch. The gap pays $8.45 a crossing, but only 45.6 orders cross: <b>+$385 (+0.7%)</b> — under the 1% line. 4.2% of paid orders have to cross for the line.</li>
+      <li><b>Home goods — threshold too far.</b> AOV $85, 50% margin, $14.00 cost, $9.95 fee, 1,400 orders, 50% pay at $44. A $110 threshold is <b>1.29× AOV</b> — past the $106.25 reach line. At the 20% stretch share it would add +$3,227 (6.9%), but that share was guessed at a threshold shoppers rarely stretch to.</li>
+      <li><b>Beauty — clawback.</b> AOV $80, 62% margin, $10.50 cost, $7.95 fee, 4,000 orders, 30% pay at $74. Threshold $92 adds $18 → $3.21 a crossing and <b>+$1,926 (+1.16%)</b>, but free-shipping orders today average <b>$82.57</b> — 10.2% of them sit under $92 and would start paying shipping.</li>
+      <li><b>Supplements — thin data.</b> AOV $96, 68% margin, $11.00 cost, $9.95 fee, 300 orders, 30% pay at $64. Threshold $105, 25% stretch: +$403 (+2.35%), but only <b>90 paid orders</b> — under the 150-order line where the stretch share is a measurement.</li>
+    </ul>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>Contribution gain vs threshold</b> is the month's gain at every threshold from $0 up, at the stretch share you entered. Up to the paid-order AOV every paid order qualifies and no add-on arrives, so the line sits flat at minus the fee income (default −$17,808). From there it climbs by the margin on each dollar of gap; the amber dashed line is the break-even threshold ($65.71), the red dashed line and the shaded block start at the 1.25× reach ceiling ($77.50), and the dot is your threshold.</li>
+      <li><b>Contribution per order</b> is four bars: a paid order today ($29.61 at $52), the break-even threshold ($29.61 at $65.71 — the extra margin replaces the fee exactly), your threshold ($35.00 at $75) and a free order today ($40.99 at $85.33). A red bar means your threshold is under the break-even line.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read a store, a checkout or a shipping account. Every number is one you type from your own month.</li>
+      <li>It averages each order group. Real baskets cluster: some sit $5 under the threshold and some $40 under. The stretch share is the one input that captures that, and it is a judgment until you test.</li>
+      <li>A crossing order is assumed to land exactly on the threshold. Shoppers who overshoot add a little more margin — the answer is conservative there.</li>
+      <li>It ignores what the order lift does to repeat rate, returns and shipping cost per item. Heavy add-ons can cost more to ship and returns can rise; raise the ship cost input to see the drag.</li>
+      <li>The 1% gain line, the 1.25× reach line and the 150-order line are planning thresholds, not laws. They are printed on the page so you can argue with them.</li>
+      <li>It prices one month at one fee. Shipping tables by weight or region, member tiers and tiered fees are folded into one average.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — twenty-one free calculators, builders and checkers plus five Apify actors</a>
+    <a href="landing-page-cro-checker.html"><span>Free tool</span>Landing page CRO checker — 18 checks, leaked revenue and the top three fixes</a>
+    <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — the contribution margin behind the add-on</a>
+    <a href="discount-bundle-ltv-calculator.html"><span>Free calculator</span>Discount, bundle &amp; LTV:CAC calculator — what a discount does to break-even ROAS</a>
+    <a href="creative-hook-thumbstop-analyzer.html"><span>Free tool</span>Creative hook &amp; thumbstop rate analyzer — where the traffic leaks before the page</a>
+    <a href="ad-spend-allocation-optimizer.html"><span>Free calculator</span>Ad spend allocation &amp; channel mix optimizer — where the next ad dollar goes</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Shopify &amp; Meta LP CRO Kit · $29 Solo / $49 Agency · Excel + Google Sheets + Apps Script</p>
+    <h2>The threshold is one line on the page. The kit is the other thirty-five checks around it.</h2>
+    <p><strong>Shopify &amp; Meta LP CRO Kit</strong> is the 11-tab workbook: 36 weighted checks across four areas become a CRO score out of 100 with a fix and a test on every finding — a free-shipping progress bar is one of the 36. A GA4 funnel export prices the monthly revenue at stake at each step, a 16-test A/B backlog ranks itself with ICE + PXL and prints the MDE sample size each test needs, six copy blocks sit in a planner with character limits, and Code.gs writes a formatted Google Doc audit and a test brief email for your designer or developer. Nothing logs in to your store or GA4 — you paste your own exports.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/shopify-meta-lp-cro-kit" rel="noopener">See the LP CRO Kit — $29 →</a>
+      <a class="btn btn--ghost" href="../products/shopify-meta-lp-cro-kit.html">What’s inside the 11 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (1 store or brand) or $49 Agency (unlimited client audits) · 9 files · instant download · 30-day refund. The checkout always shows the current price.</p>
+  </div>
+</div>
+<h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How is the break-even threshold calculated?</summary><div class="a"><p>The fee a crossing order stops paying has to be replaced by the product margin on the add-on: break-even gap = shipping fee ÷ product margin %. Add it to the paid-order AOV. On the default store $7.95 ÷ 0.58 = $13.71, so the break-even threshold is $52 + $13.71 = $65.71. Below that line every order that stretches loses money.</p></div></details>
+      <details><summary>What is the gap, and what does one crossing order earn?</summary><div class="a"><p>The gap is threshold − paid-order AOV: what a shopper adds to reach the line. It brings gap × margin % of product margin and gives up the shipping fee, so the gain per crossing order is gap × margin % − fee. At a $75 threshold the gap is $23, worth $13.34 of margin against the $7.95 fee — $5.39 a crossing order.</p></div></details>
+      <details><summary>Where do the blended AOV and the free-order AOV come from?</summary><div class="a"><p>You enter the blended AOV, the paid share and the paid-order AOV. The free-order AOV is what the blended number implies: (orders × AOV − paid orders × paid AOV) ÷ free orders. On the default that is (3,200 × $62 − 2,240 × $52) ÷ 960 = $85.33. If the paid orders at their AOV already come to more than the blended AOV, the three inputs do not describe the same month and the page asks you to fix them.</p></div></details>
+      <details><summary>Why does the tool cap the threshold at 1.25× AOV?</summary><div class="a"><p>Because a threshold far above the average basket is crossed by far fewer shoppers than the share you typed. Above 1.25× AOV the stretch share you entered is not believable any more. The Home goods preset sets $110 on an $85 AOV — 1.29× — and the page brings it back to $106.25, where the same share returns $2,965 a month.</p></div></details>
+      <details><summary>What is a clawback?</summary><div class="a"><p>Today's free-shipping orders average $85.33 on the default. A threshold above that — say $92 on the Beauty preset — pulls orders between $82.57 and $92 back under the line, and they pay $7.95 shipping they did not pay yesterday. Some leave the cart. Keep the threshold at or under the average free-shipping order, or warn those shoppers with a cart progress bar.</p></div></details>
+      <details><summary>Why 150 paid-shipping orders?</summary><div class="a"><p>The stretch share is measured on the orders that pay shipping today. Under about 150 of them in a month, one refund or one corporate order moves the average and the share is a guess. The Supplements preset has 90 paid orders: pool the last 90 days, or hold the threshold for a month and collect the sample first. The break-even threshold does not depend on the stretch share.</p></div></details>
+      <details><summary>What if the threshold is at or under the paid-order AOV?</summary><div class="a"><p>Then every paid order qualifies, so the offer is free shipping for everyone. No add-on arrives and the whole fee income goes: on the default that is $17,808 a month. The curve on the page sits at that loss up to the paid-order AOV for exactly this reason.</p></div></details>
+      <details><summary>What does the order lift input do?</summary><div class="a"><p>It scales the month's orders once the threshold is live — positive if free shipping converts more carts, negative if charging a fee to mid-size orders pushes some away. It is applied to the whole new month on top of the AOV lift. Leave it at 0 unless you have a test result; it is the number most often invented.</p></div></details>
+      <details><summary>What does the threshold ladder show?</summary><div class="a"><p>Five thresholds from the break-even line to the 1.25× reach ceiling, plus your threshold, each at the same stretch share. Every row shows the gap, the margin left after the fee, and the gain a month. On the default: $65.71 returns $0, $68.66 +$958, $71.60 +$1,915, $75 +$3,018, $77.50 +$3,830.</p></div></details>
+      <details><summary>Does the calculator connect to my store?</summary><div class="a"><p>No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 10 inputs in the URL, Copy CSV hands the order ledger and the ladder to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the AOV, margin, fee and stretch share you enter. The order groups are averages, not a forecast of next month.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 21 free tools + 5 actors</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · FREE SHIPPING THRESHOLD &amp; AOV LIFT CALCULATOR</p>
+  <p class="pr-title">Break-even threshold, the order ledger, the ladder and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The store and the offer</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-gain"></div>
+    <div class="chart" id="pr-ladderchart"></div>
+  </div>
+  <table><thead><tr><th>Group</th><th>Orders</th><th>AOV</th><th>Contrib. / order</th><th>Contrib. / month</th></tr></thead><tbody id="pr-order"></tbody></table>
+  <table><thead><tr><th>Threshold</th><th>× AOV</th><th>Gap</th><th>Gain / crossing</th><th>Gain / month</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  <table><thead><tr><th>Where the money moves</th><th>Amount / month</th></tr></thead><tbody id="pr-money"></tbody></table>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. The order groups are averages and the stretch share is your own assumption. hmadae.github.io/tools/free-shipping-threshold-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function usdSign(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (x > 0) return '+$' + usd(x, d).slice(1);
+    return usd(x, d);
+  }
+  function pct(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return (x * 100).toFixed(d).replace('-', '−') + '%';
+  }
+  function f1(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(1).replace('-', '−'); }
+  function f2(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(2).replace('-', '−'); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+
+  var FIELD_IDS = ['aov', 'marginPct', 'shipCost', 'shipFee', 'orders',
+    'paidShare', 'paidAov', 'threshold', 'gapShare', 'orderLift'];
+  var MAXV = {aov: 10000, marginPct: 95, shipCost: 1000, shipFee: 1000, orders: 1000000,
+    paidShare: 100, paidAov: 10000, threshold: 10000, gapShare: 100, orderLift: 100};
+  var MINV = {aov: 1, marginPct: 0, shipCost: 0, shipFee: 0, orders: 1,
+    paidShare: 0, paidAov: 1, threshold: 0, gapShare: 0, orderLift: -50};
+
+  var REACH = 1.25;
+  var MIN_PAID = 150;
+  var GAIN_LINE = 0.01;
+
+  var PRESETS = {
+    balanced: {aov: 62, marginPct: 58, shipCost: 8.5, shipFee: 7.95, orders: 3200, paidShare: 70, paidAov: 52, threshold: 75, gapShare: 25, orderLift: 0},
+    tooLow: {aov: 78, marginPct: 52, shipCost: 9.5, shipFee: 7.95, orders: 2400, paidShare: 65, paidAov: 60, threshold: 66, gapShare: 30, orderLift: 0},
+    thinGain: {aov: 58, marginPct: 55, shipCost: 9, shipFee: 6.95, orders: 1900, paidShare: 80, paidAov: 44, threshold: 72, gapShare: 3, orderLift: 0},
+    tooFar: {aov: 85, marginPct: 50, shipCost: 14, shipFee: 9.95, orders: 1400, paidShare: 50, paidAov: 44, threshold: 110, gapShare: 20, orderLift: 0},
+    clawback: {aov: 80, marginPct: 62, shipCost: 10.5, shipFee: 7.95, orders: 4000, paidShare: 30, paidAov: 74, threshold: 92, gapShare: 50, orderLift: 0},
+    thinData: {aov: 96, marginPct: 68, shipCost: 11, shipFee: 9.95, orders: 300, paidShare: 30, paidAov: 64, threshold: 105, gapShare: 25, orderLift: 0}
+  };
+
+  var WATCH = 'gap × margin ≥ the shipping fee · gain ≥ 1% of today’s contribution · threshold ≤ 1.25 × AOV · threshold ≤ today’s average free-shipping order · ≥ 150 paid-shipping orders in the month';
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    return o;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M); M.ladder = [];
+      return M;
+    }
+    var i, k;
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (typeof inp[k] !== 'number' || !isFinite(inp[k])) return bad();
+    }
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (inp[k] > MAXV[k] || inp[k] < MINV[k]) return bad();
+    }
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id] + 0; });
+    M.inp = I;
+
+    var m = I.marginPct / 100;
+    if (m <= 0) return bad('nomargin');
+    var p = I.paidShare / 100;
+    var paidOrders = I.orders * p;
+    var freeOrders = I.orders - paidOrders;
+    var freeAov;
+    if (freeOrders > 1e-9){
+      freeAov = (I.orders * I.aov - paidOrders * I.paidAov) / freeOrders;
+      if (freeAov <= 0) return bad('mix');
+    } else {
+      freeAov = null;
+    }
+
+    var cm = I.aov * m;
+    var todayRevenue = I.orders * I.aov;
+    var todayMargin = todayRevenue * m;
+    var todayShipIncome = paidOrders * I.shipFee;
+    var todayShipCost = I.orders * I.shipCost;
+    var today = todayMargin + todayShipIncome - todayShipCost;
+
+    var T = I.threshold;
+    var gap = Math.max(0, T - I.paidAov);
+    var sitewide = T <= I.paidAov + 1e-12;
+    var x = sitewide ? p : p * I.gapShare / 100;
+    var crossingOrders = I.orders * x;
+    var newOrders = I.orders * (1 + I.orderLift / 100);
+    var newAov = I.aov + x * gap;
+    var newRevenue = newOrders * newAov;
+    var newMargin = newRevenue * m;
+    var newShipIncome = newOrders * (p - x) * I.shipFee;
+    var newShipCost = newOrders * I.shipCost;
+    var newC = newMargin + newShipIncome - newShipCost;
+    var gain = newC - today;
+    var gainPct = today > 0 ? gain / today : (gain > 0 ? Infinity : 0);
+
+    var beGap = I.shipFee / m;
+    var beThreshold = I.paidAov + beGap;
+    var g = gap * m - I.shipFee;
+    var addedMargin = crossingOrders * gap * m;
+    var feeLost = crossingOrders * I.shipFee;
+    var liftEffect = gain - crossingOrders * g;
+    var A = I.orders > 0 ? today / I.orders : 0;
+    var denom = A + x * g;
+    var cushion = (A > 0 && denom > 0) ? (A / denom - 1) * 100 : null;
+    var mNewPerOrder = newAov * m + (p - x) * I.shipFee - I.shipCost;
+
+    M.m = m; M.cm = cm; M.p = p; M.paidOrders = paidOrders; M.freeOrders = freeOrders; M.freeAov = freeAov;
+    M.todayRevenue = todayRevenue; M.todayMargin = todayMargin; M.todayShipIncome = todayShipIncome;
+    M.todayShipCost = todayShipCost; M.todayContribution = today; M.todaySubsidy = todayShipCost - todayShipIncome;
+    M.gap = gap; M.crossingShare = x; M.crossingOrders = crossingOrders; M.newOrders = newOrders;
+    M.newAov = newAov; M.newRevenue = newRevenue; M.newMargin = newMargin; M.newShipIncome = newShipIncome;
+    M.newShipCost = newShipCost; M.newContribution = newC; M.newSubsidy = newShipCost - newShipIncome;
+    M.gain = gain; M.gainPct = gainPct; M.gainYear = gain * 12;
+    M.beGap = beGap; M.beThreshold = beThreshold; M.gainPerCrossing = g;
+    M.addedMargin = addedMargin; M.feeLost = feeLost; M.liftEffect = liftEffect;
+    M.aovLiftPct = newAov / I.aov - 1; M.thresholdRatio = T / I.aov; M.reachCeil = REACH * I.aov;
+    M.paidOrderProfit = I.paidAov * m + I.shipFee - I.shipCost;
+    M.beOrderProfit = beThreshold * m - I.shipCost;
+    M.crossedOrderProfit = T * m - I.shipCost;
+    M.freeOrderProfit = freeAov == null ? null : freeAov * m - I.shipCost;
+    M.cushion = cushion; M.perOrderToday = A; M.perOrderNew = mNewPerOrder;
+    M.sitewide = sitewide;
+
+    var eps = 1e-9;
+    M.g1 = (gap * m - I.shipFee) >= -eps;
+    M.g2 = (gain > 0 && (today <= 0 || gainPct >= GAIN_LINE - 1e-12));
+    M.g3 = T <= REACH * I.aov + eps;
+    M.g4 = (freeAov === null) || (T <= freeAov + eps);
+    M.g5 = paidOrders >= MIN_PAID - eps;
+    M.gates = (M.g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+
+    M.ladder = ladderRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    return M;
+  }
+
+  function gainAt(M, T){
+    var I = M.inp, p = M.p, m = M.m;
+    var gapT = Math.max(0, T - I.paidAov);
+    var sitewide = T <= I.paidAov + 1e-12;
+    var xT = sitewide ? p : p * I.gapShare / 100;
+    var gT = gapT * m - I.shipFee;
+    return M.newOrders * (M.perOrderToday + xT * gT) - M.todayContribution;
+  }
+
+  function makeRow(M, T, yours){
+    var I = M.inp, p = M.p, m = M.m;
+    var gapT = Math.max(0, T - I.paidAov);
+    var sitewide = T <= I.paidAov + 1e-12;
+    var xT = sitewide ? p : p * I.gapShare / 100;
+    var gT = gapT * m - I.shipFee;
+    var gainT = gainAt(M, T);
+    return {t: T, gap: gapT, ratio: T / I.aov, g: gT, gain: gainT,
+      gainPct: M.todayContribution > 0 ? gainT / M.todayContribution : 0,
+      yours: !!yours, sitewide: sitewide, ceiling: T <= REACH * I.aov + 1e-9,
+      aovAfter: I.aov + xT * gapT};
+  }
+
+  function ladderRows(M){
+    var I = M.inp;
+    var lo = M.beThreshold;
+    var hi = Math.max(REACH * I.aov, lo * 1.02);
+    var vals = [], i;
+    for (i = 0; i < 5; i++) vals.push(lo + (hi - lo) * i / 4);
+    vals.push(I.threshold);
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    for (i = 0; i < vals.length; i++){
+      var v = vals[i];
+      if (out.length && Math.abs(v - out[out.length - 1].t) <= Math.max(0.005 * v, 1e-9)){
+        out[out.length - 1].yours = out[out.length - 1].yours || Math.abs(v - I.threshold) < 1e-9;
+        continue;
+      }
+      out.push(makeRow(M, v, Math.abs(v - I.threshold) < 1e-9));
+    }
+    var anyYours = out.some(function(r){ return r.yours; });
+    if (!anyYours){
+      for (i = 0; i < out.length; i++){
+        if (Math.abs(out[i].t - I.threshold) / Math.max(I.threshold, 1e-9) < 0.05){ out[i].yours = true; break; }
+      }
+    }
+    return out;
+  }
+
+  function classify(M){
+    if (!M.ok){
+      var v;
+      if (M.reason === 'nomargin') v = {pill: 'GROSS MARGIN IS ZERO — NO ADD-ON CAN PAY FOR THE FEE', cls: 'pill--warn', key: 'invalid'};
+      else if (M.reason === 'mix') v = {pill: 'THE PAID-ORDER MIX DOESN’T ADD UP — PAID AOV × SHARE EXCEEDS THE BLENDED AOV', cls: 'pill--warn', key: 'invalid'};
+      else v = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.verdict = v; M.classKey = 'invalid';
+      return v;
+    }
+    var I = M.inp;
+    if (!M.g1){
+      v = {pill: 'TOO LOW — THE THRESHOLD ADDS ' + usd(M.gap, 2) + ' TO A ' + usd(I.paidAov) + ' PAID ORDER; THAT PAYS ' + usd(M.gap * M.m, 2) + ' OF THE ' + usd(I.shipFee, 2) + ' FEE',
+        cls: 'pill--bad', key: 'belowFloor'};
+    } else if (!M.g2){
+      if (M.gain <= 0) v = {pill: 'NO GAIN — THE THRESHOLD RETURNS ' + usd(M.gain) + ' A MONTH', cls: 'pill--bad', key: 'thinGain'};
+      else v = {pill: 'THIN GAIN — +' + usd(M.gain) + ' A MONTH (' + pct(M.gainPct) + ') — UNDER THE 1% LINE', cls: 'pill--warn', key: 'thinGain'};
+    } else if (!M.g3){
+      v = {pill: 'TOO FAR — ' + usd(I.threshold) + ' IS ' + f2(M.thresholdRatio) + '× YOUR ' + usd(I.aov) + ' AOV (CEILING 1.25×)', cls: 'pill--warn', key: 'tooFar'};
+    } else if (!M.g4){
+      v = {pill: 'CLAWBACK — ' + usd(I.threshold) + ' SITS ABOVE YOUR ' + usd(M.freeAov, 2) + ' AVERAGE FREE-SHIPPING ORDER', cls: 'pill--warn', key: 'clawback'};
+    } else if (!M.g5){
+      v = {pill: 'THIN DATA — ONLY ' + grp(M.paidOrders) + ' PAID-SHIPPING ORDERS IN THE MONTH', cls: 'pill--warn', key: 'thinData'};
+    } else {
+      v = {pill: 'THE THRESHOLD PAYS — +' + usd(M.gain) + '/MO CONTRIBUTION · AOV ' + usd(M.newAov, 2) + ' · 5 OF 5 GATES', cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp, i, out;
+    if (k === 'invalid'){
+      var title, text;
+      if (M.reason === 'nomargin'){
+        title = 'Gross margin is 0% — the add-on leaves nothing to pay the fee with';
+        text = 'A free-shipping threshold is paid for out of the product margin on the extra items a shopper adds. With a 0% product margin — or a $0 AOV — no add-on can cover the shipping fee that crossing orders stop paying. Enter the gross margin the store keeps after COGS, before shipping.';
+      } else if (M.reason === 'mix'){
+        title = 'The paid-order mix does not add up — paid AOV × paid share is more than the blended AOV';
+        text = 'The share of orders that pay shipping, at their average order value, cannot come to more than the blended AOV. Lower the paid-order AOV, lower the paid share, or raise the blended AOV until the three numbers describe the same month.';
+      } else {
+        title = 'Fill the ten inputs — order value, margin, shipping cost and fee, orders, the paid share, the threshold';
+        text = 'Enter the store’s blended AOV and gross margin, the shipping and fulfillment cost per order, the fee a customer pays below the threshold, monthly orders, the share of orders that pay the fee and their average order value, the threshold you are testing, the share of paid orders you expect to stretch, and any order lift you expect.';
+      }
+      return {tag: 'FIX #1', pillCls: 'pill--warn', title: title, text: text, watch: WATCH};
+    }
+    if (k === 'belowFloor'){
+      var be = M.beThreshold;
+      return {tag: 'FIX #1 · RAISE THE THRESHOLD', pillCls: 'pill--bad',
+        title: 'The threshold has to reach ' + usd(be, 2) + ' — the ' + usd(M.gap, 2) + ' gap only pays ' + usd(M.gap * M.m, 2) + ' of the ' + usd(I.shipFee, 2) + ' fee',
+        text: 'A paid order averages ' + usd(I.paidAov, 2) + ' at a ' + pct(M.m) + ' margin, so each dollar added brings ' + usd(M.m, 2) + ' of product margin. The fee a crossing order stops paying is ' + usd(I.shipFee, 2) + '; replacing it takes ' + usd(M.beGap, 2) + ' of add-on, so the break-even threshold is ' + usd(I.paidAov) + ' + ' + usd(M.beGap, 2) + ' = ' + usd(be, 2) + '. Below it, every order that stretches loses money — today the threshold loses ' + usd(-M.gain) + ' a month. Raise it to ' + usd(be, 2) + ' or more, or cut the shipping fee, or raise the margin until the break-even threshold sits under the line you want. If the threshold is at or under the paid-order AOV, the offer is sitewide free shipping: ' + usd(I.paidShare * I.orders / 100 * I.shipFee) + ' of fee income goes and no add-on arrives to pay for it.',
+        watch: WATCH};
+    }
+    if (k === 'thinGain'){
+      var g = M.gainPerCrossing, A = M.perOrderToday;
+      var target = 0.01 * M.todayContribution;
+      var xNeed = (M.todayContribution + target) / M.newOrders - A;
+      var xs = g > 0 ? xNeed / g : Infinity;
+      var paidNeed = (M.p > 0 && isFinite(xs)) ? xs / M.p : Infinity;
+      var needStr = (paidNeed < 1) ? (pct(paidNeed) + ' of') : 'more than 100% of';
+      return {tag: 'FIX #1 · GIVE SHOPPERS A REASON TO STRETCH', pillCls: M.gain > 0 ? 'pill--warn' : 'pill--bad',
+        title: 'At a ' + pct(I.gapShare / 100) + ' crossing share the threshold adds ' + usd(M.gain) + ' a month — ' + needStr + ' paid orders have to cross for a 1% gain',
+        text: 'Each crossing order adds ' + usd(M.gap, 2) + ' to the basket and ' + usd(M.gap * M.m, 2) + ' of margin, against the ' + usd(I.shipFee, 2) + ' fee it stops paying — ' + usd(g, 2) + ' a crossing order. At ' + grp(I.orders) + ' orders a month, ' + f1(M.crossingOrders) + ' crossing orders is ' + usd(M.gain) + '. To clear the 1% line (' + usd(target) + ') about ' + needStr + ' paid orders have to stretch: a progress bar in the cart, a “spend X more for free shipping” nudge, or a threshold closer to the ' + usd(I.paidAov) + ' paid-order average. Test the nudge on the cart page before moving the threshold.',
+        watch: WATCH};
+    }
+    if (k === 'tooFar'){
+      var ceil = REACH * I.aov;
+      var g2 = gainAt(M, ceil);
+      return {tag: 'FIX #1 · BRING THE THRESHOLD INSIDE THE REACH LINE', pillCls: 'pill--warn',
+        title: usd(I.threshold) + ' is ' + f2(M.thresholdRatio) + '× the ' + usd(I.aov) + ' AOV — the reach line is 1.25× (' + usd(ceil, 2) + '); at ' + usd(ceil, 2) + ' the same crossing share returns ' + usd(g2),
+        text: 'A threshold at ' + f2(M.thresholdRatio) + '× the average basket asks the average shopper to add more than a quarter of a basket, and the share that stretches drops. Keep the threshold at or under ' + usd(ceil, 2) + ': the gap is ' + usd(Math.max(0, ceil - I.paidAov), 2) + ', worth ' + usd(Math.max(0, ceil - I.paidAov) * M.m, 2) + ' of margin against the ' + usd(I.shipFee, 2) + ' fee — ' + usd(g2) + ' a month at the same crossing share. The stretch share you entered is a guess at the threshold you picked; re-enter it for the lower number before you commit.',
+        watch: WATCH};
+    }
+    if (k === 'clawback'){
+      return {tag: 'FIX #1 · PROTECT TODAY’S FREE-SHIPPING ORDERS', pillCls: 'pill--warn',
+        title: usd(I.threshold) + ' is above the ' + usd(M.freeAov, 2) + ' average free-shipping order — ' + pct(Math.max(0, 1 - M.freeAov / I.threshold)) + ' of today’s free-shipping orders would start paying',
+        text: 'Orders that ship free today average ' + usd(M.freeAov, 2) + '. A ' + usd(I.threshold) + ' threshold pulls the orders between those two numbers back under the line: they pay ' + usd(I.shipFee, 2) + ' shipping they did not pay yesterday. Some leave the cart. Keep the threshold at or under ' + usd(M.freeAov, 2) + ', or add a “free shipping over ' + usd(M.freeAov, 2) + '” note on the cart and check the drop-off before you raise it. The add-on itself still pays: ' + usd(M.gainPerCrossing, 2) + ' a crossing order.',
+        watch: WATCH};
+    }
+    if (k === 'thinData'){
+      var need = I.paidShare > 0 ? MIN_PAID / (I.paidShare / 100) : 0;
+      return {tag: 'FIX #1 · WAIT FOR THE SAMPLE, OR TEST IT', pillCls: 'pill--warn',
+        title: 'Only ' + grp(M.paidOrders) + ' paid-shipping orders this month — under the ' + MIN_PAID + '-order line where the crossing share is a measurement',
+        text: 'At ' + grp(M.paidOrders) + ' paid orders in a month, one refund or one corporate order moves the average. Run the calculator on the last 90 days of paid orders instead, or hold the threshold for one month with a cart progress bar and collect ' + MIN_PAID + ' paid orders before you change the sitewide threshold — at this paid share that is about ' + grp(need) + ' orders a month, or the whole quarter you already have.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · SET THE THRESHOLD AND MEASURE IT', pillCls: 'pill--good',
+      title: 'Set free shipping at ' + usd(I.threshold) + ': ' + pct(I.gapShare / 100) + ' of paid orders crossing adds ' + usd(M.gain) + ' a month (' + pct(M.gainPct) + '), AOV ' + usd(I.aov, 2) + ' → ' + usd(M.newAov, 2),
+      text: 'Today ' + grp(I.orders) + ' orders return ' + usd(M.todayContribution) + ' contribution at a ' + usd(I.aov, 2) + ' AOV. At a ' + usd(I.threshold) + ' threshold, the ' + pct(I.gapShare / 100) + ' of paid orders that add ' + usd(M.gap, 2) + ' to cross bring ' + usd(M.addedMargin) + ' of product margin and give up ' + usd(M.feeLost) + ' of shipping fees: ' + usd(M.gain) + ' a month, ' + usd(M.gainYear) + ' a year. Every crossing order is worth ' + usd(M.crossedOrderProfit - M.paidOrderProfit, 2) + ' more than a paid order today (' + usd(M.crossedOrderProfit, 2) + ' against ' + usd(M.paidOrderProfit, 2) + '). The threshold sits ' + f2(M.thresholdRatio) + '× the AOV (reach line 1.25×), the ' + usd(M.gap, 2) + ' gap clears the ' + usd(I.shipFee, 2) + ' fee by ' + usd(M.gainPerCrossing, 2) + ', and paid orders can fall ' + (M.cushion != null ? pct(-M.cushion / 100) : '—') + ' before the threshold loses money. Put a “spend ' + usd(Math.max(0, I.threshold - I.aov), 2) + ' more for free shipping” bar in the cart and re-run in 30 days with the real crossing share.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp, g, A, target, xNeed, xs, paidNeed, ceil, i, out;
+    if (k === 'invalid'){
+      return [
+        {tag: 'ORDERS', text: 'Blended AOV, monthly orders, the share of orders that pay shipping today and their average order value, in the same month.'},
+        {tag: 'MARGIN', text: 'Product gross margin % and the shipping and fulfillment cost per order — the two numbers the fee is paid out of.'},
+        {tag: 'OFFER', text: 'The shipping fee a customer pays below the threshold, the threshold you are testing, the share of paid orders you expect to stretch, and any order lift.'}
+      ];
+    }
+    if (k === 'belowFloor'){
+      var be = M.beThreshold;
+      return [
+        {tag: 'RAISE', text: 'Move the threshold to ' + usd(be, 2) + ' or more — the gap has to reach ' + usd(M.beGap, 2) + ' to pay back the ' + usd(I.shipFee, 2) + ' fee.'},
+        {tag: 'OR CUT', text: 'Or lower the fee, or lift the margin: the break-even threshold is paid AOV + fee ÷ margin = ' + usd(be, 2) + '.'},
+        {tag: 'CHECK', text: 'At ' + usd(be, 2) + ' the gap is ' + usd(be - I.paidAov, 2) + ' — ' + usd((be - I.paidAov) * M.m, 2) + ' of margin against the ' + usd(I.shipFee, 2) + ' fee.'}
+      ];
+    }
+    if (k === 'thinGain'){
+      g = M.gainPerCrossing; A = M.perOrderToday;
+      target = 0.01 * M.todayContribution;
+      xNeed = (M.todayContribution + target) / M.newOrders - A;
+      xs = g > 0 ? xNeed / g : Infinity;
+      paidNeed = (M.p > 0 && isFinite(xs)) ? xs / M.p : Infinity;
+      return [
+        {tag: 'NUDGE', text: 'Put a progress bar in the cart: “spend ' + usd(Math.max(0, I.threshold - I.paidAov), 2) + ' more for free shipping” — the ' + usd(M.gap, 2) + ' gap is the whole offer.'},
+        {tag: 'TARGET', text: 'A 1% gain needs ' + (paidNeed < 1 ? pct(paidNeed) : 'more than 100%') + ' of paid orders to cross (now ' + pct(I.gapShare / 100) + '): about ' + grp(I.orders * M.p * Math.min(paidNeed, 1)) + ' paid orders a month.'},
+        {tag: 'MEASURE', text: 'Or lower the threshold toward the ' + usd(I.paidAov) + ' paid-order average: the gap shrinks and more baskets sit close.'}
+      ];
+    }
+    if (k === 'tooFar'){
+      ceil = REACH * I.aov;
+      return [
+        {tag: 'LOWER', text: 'Bring the threshold to ' + usd(ceil, 2) + ' — 1.25× the ' + usd(I.aov) + ' AOV — for a ' + usd(ceil - I.paidAov, 2) + ' gap worth ' + usd((ceil - I.paidAov) * M.m, 2) + ' of margin.'},
+        {tag: 'RETEST', text: 'Re-enter the crossing share for the lower threshold: at ' + usd(ceil, 2) + ' the formula returns ' + usd(gainAt(M, ceil)) + ' a month at today’s share.'},
+        {tag: 'STAGE', text: 'Or run ' + usd(I.threshold) + ' as a 30-day test against ' + usd(ceil, 2) + ' and compare AOV and orders before making it the sitewide line.'}
+      ];
+    }
+    if (k === 'clawback'){
+      return [
+        {tag: 'MOVE', text: 'Set the threshold at or under ' + usd(M.freeAov, 2) + ' — today’s average free-shipping order — so no free order starts paying.'},
+        {tag: 'WARN', text: 'Or keep ' + usd(I.threshold) + ' and tell shoppers who are close: a “add ' + usd(I.threshold - M.freeAov, 2) + ' for free shipping” bar in the cart.'},
+        {tag: 'WATCH', text: pct(Math.max(0, 1 - M.freeAov / I.threshold)) + ' of current free orders sit under the new line; watch the checkout drop-off on them for 14 days.'}
+      ];
+    }
+    if (k === 'thinData'){
+      return [
+        {tag: 'POOL', text: 'Use the last 90 days of paid-shipping orders — ' + grp(M.paidOrders) + ' a month is under the 150-order line.'},
+        {tag: 'TEST', text: 'Or hold the threshold for 30 days with a cart progress bar and collect 150 paid orders before changing it.'},
+        {tag: 'READ', text: 'Until then the ' + pct(I.gapShare / 100) + ' of paid orders crossing is a guess; the break-even threshold (' + usd(M.beThreshold, 2) + ') does not depend on it.'}
+      ];
+    }
+    return [
+      {tag: 'SET', text: 'Set free shipping at ' + usd(I.threshold) + ' and put a “spend ' + usd(M.gap, 2) + ' more” progress bar in the cart for paid orders.'},
+      {tag: 'MEASURE', text: '30 days: track the share of paid orders that cross (now assumed ' + pct(I.gapShare / 100) + ') and the paid-order AOV against ' + usd(I.paidAov, 2) + '.'},
+      {tag: 'RERUN', text: 'Re-run with the real crossing share. The gap pays ' + usd(M.gainPerCrossing, 2) + ' per crossing — below ' + usd(I.shipFee, 2) + ' the threshold loses money.'}
+    ];
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      if (M.reason === 'nomargin') return 'Product margin is AOV × gross margin %, and it is zero — no add-on can pay for the shipping fee. Enter the average order value and the margin the store keeps before shipping.';
+      if (M.reason === 'mix') return 'The paid-shipping share at its average order value comes to more than the blended AOV. Lower the paid-order AOV or the paid share, or raise the blended AOV.';
+      return 'A value is out of range. Check that every input sits inside the range the form shows (order lift can be negative, down to −50%).';
+    }
+    var I = M.inp;
+    if (M.classKey === 'belowFloor'){
+      if (M.sitewide){
+        return 'A ' + usd(I.threshold) + ' threshold is at or under the ' + usd(I.paidAov) + ' average paid order — every paid order qualifies, so this is free shipping for everyone. No add-on arrives to pay for it: <b>' + usd(M.paidOrders * I.shipFee) + '</b> of fee income a month goes, and contribution falls to <b>' + usd(M.newContribution) + '</b> (' + usdSign(M.gain) + ').';
+      }
+      return 'A paid order averages <b>' + usd(I.paidAov) + '</b>. A ' + usd(I.threshold) + ' threshold asks it to add <b>' + usd(M.gap, 2) + '</b>, which brings ' + usd(M.gap * M.m, 2) + ' of margin at a ' + pct(M.m) + ' margin — against the ' + usd(I.shipFee, 2) + ' shipping fee the order stops paying. Every crossing order loses money, and the threshold costs <b>' + usd(-M.gain) + ' a month</b>. The break-even threshold is <b>' + usd(M.beThreshold, 2) + '</b>.';
+    }
+    if (M.classKey === 'thinGain'){
+      if (M.gain <= 0){
+        return 'At a ' + pct(I.gapShare / 100) + ' crossing share the threshold returns ' + usd(M.gain) + ' a month, and any order lift is not enough to cover it. Each crossing order brings ' + usd(M.gap * M.m, 2) + ' of margin against the ' + usd(I.shipFee, 2) + ' fee, but too few orders cross: <b>' + f1(M.crossingOrders) + '</b> of the ' + grp(M.paidOrders) + ' paid orders a month. Contribution goes from ' + usd(M.todayContribution) + ' to <b>' + usd(M.newContribution) + '</b>.';
+      }
+      return 'At a ' + pct(I.gapShare / 100) + ' crossing share ' + f1(M.crossingOrders) + ' paid orders a month stretch to the ' + usd(I.threshold) + ' threshold: contribution goes from ' + usd(M.todayContribution) + ' to <b>' + usd(M.newContribution) + '</b> — <b>+' + usd(M.gain) + ' a month (' + pct(M.gainPct) + ')</b>, under the 1% line. Each crossing order adds ' + usd(M.gainPerCrossing, 2) + '; the share has to be larger or the threshold closer to the ' + usd(I.paidAov) + ' paid-order average.';
+    }
+    if (M.classKey === 'tooFar'){
+      return 'A ' + usd(I.threshold) + ' threshold is <b>' + f2(M.thresholdRatio) + '×</b> the ' + usd(I.aov) + ' AOV — past the 1.25× reach line (' + usd(M.reachCeil, 2) + '). At the same ' + pct(I.gapShare / 100) + ' crossing share it would add <b>+' + usd(M.gain) + '</b> a month, but a threshold that far from the average basket is crossed by fewer shoppers than the share you entered assumes.';
+    }
+    if (M.classKey === 'clawback'){
+      return 'Orders that ship free today average <b>' + usd(M.freeAov, 2) + '</b>. A ' + usd(I.threshold) + ' threshold drops the free orders between those two numbers back under the line — they would pay ' + usd(I.shipFee, 2) + ' shipping they did not pay yesterday (' + pct(Math.max(0, 1 - M.freeAov / I.threshold)) + ' of today’s free orders). The add-on itself pays: <b>+' + usd(M.gain) + '</b> a month.';
+    }
+    if (M.classKey === 'thinData'){
+      return 'Only <b>' + grp(M.paidOrders) + '</b> paid-shipping orders this month (' + pct(M.p) + ' of ' + grp(I.orders) + '). That is under the 150-order line where the crossing share is a measurement — one refund moves the average. The threshold would add ' + usd(M.gain) + ' a month at the share you entered.';
+    }
+    return 'Today ' + grp(I.orders) + ' orders return <b>' + usd(M.todayContribution) + '</b> contribution at a ' + usd(I.aov, 2) + ' AOV. A ' + usd(I.threshold) + ' threshold adds <b>' + usd(M.gain) + ' a month (' + pct(M.gainPct) + ')</b> — contribution <b>' + usd(M.newContribution) + '</b>, AOV <b>' + usd(M.newAov, 2) + '</b>. The gap clears the fee by ' + usd(M.gainPerCrossing, 2) + ' a crossing order, the threshold sits ' + f2(M.thresholdRatio) + '× AOV, and the break-even line is ' + usd(M.beThreshold, 2) + '.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Gap</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var I = M.inp;
+    var rows = [
+      ['Gap', M.g1, I.shipFee > 0 ? clamp((M.gap * M.m) / I.shipFee, 0, 1) : 1, 'gap pays ' + usd(M.gap * M.m, 2) + ' of ' + usd(I.shipFee, 2)],
+      ['Gain', M.g2, clamp(M.gainPct / GAIN_LINE, 0, 1), 'gain ' + usdSign(M.gain) + ' (' + pct(M.gainPct) + ')'],
+      ['Reach', M.g3, M.g3 ? 1 : clamp(M.reachCeil / Math.max(I.threshold, 1e-9), 0, 1), f2(M.thresholdRatio) + '× AOV vs 1.25×'],
+      ['No clawback', M.g4, (M.freeAov == null) ? 1 : clamp(M.freeAov / Math.max(I.threshold, 1e-9), 0, 1), (M.freeAov == null) ? 'no free orders today' : 'free orders avg ' + usd(M.freeAov, 2)],
+      ['Data', M.g5, clamp(M.paidOrders / MIN_PAID, 0, 1), grp(M.paidOrders) + ' paid orders vs ' + MIN_PAID]
+    ];
+    var out = '';
+    rows.forEach(function(r){
+      out += '<div class="gate-row' + (r[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(r[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(r[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(r[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: gap × margin ≥ the shipping fee · gain ≥ 1% of today’s contribution · threshold ≤ 1.25 × AOV · threshold ≤ the average free-shipping order · ≥ 150 paid-shipping orders in the month.';
+    var I = M.inp, fails = [];
+    if (!M.g1) fails.push('gap (' + usd(M.gap * M.m, 2) + ' of margin against the ' + usd(I.shipFee, 2) + ' fee)');
+    if (!M.g2) fails.push('gain (' + usdSign(M.gain) + ' is ' + pct(M.gainPct) + ' of today’s contribution, line 1%)');
+    if (!M.g3) fails.push('reach (' + f2(M.thresholdRatio) + '× AOV, line 1.25×)');
+    if (!M.g4) fails.push('clawback (threshold ' + usd(I.threshold) + ' above the ' + usd(M.freeAov, 2) + ' free-order average)');
+    if (!M.g5) fails.push('data (' + grp(M.paidOrders) + ' paid orders, line ' + MIN_PAID + ')');
+    if (!fails.length) return 'All five gates pass: the ' + usd(M.gap, 2) + ' gap pays ' + usd(M.gap * M.m, 2) + ' of margin against the ' + usd(I.shipFee, 2) + ' fee, the move adds ' + pct(M.gainPct) + ' (line 1%), the threshold is ' + f2(M.thresholdRatio) + '× AOV (line 1.25×), it sits under the ' + usd(M.freeAov, 2) + ' average free-shipping order, and ' + grp(M.paidOrders) + ' paid orders clear the ' + MIN_PAID + '-order line.';
+    return 'Fails: ' + fails.join('; ') + '. Gates: gap × margin ≥ fee · gain ≥ 1% · threshold ≤ 1.25 × AOV · threshold ≤ free-order average · ≥ 150 paid orders.';
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + (fs || 11) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(5.5, fs * maxW / w);
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73';
+
+  // ---- chart 1: contribution gain vs threshold ----
+  function gainSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 168 : 206;
+    if (!M.ok) return msgSvg(W, H, 'Enter the ten inputs to see the gain curve.', compact ? 10 : 11);
+    var I = M.inp;
+    var x0 = compact ? 44 : 58, x1 = W - (compact ? 8 : 10);
+    var yTop = compact ? 34 : 42, yBase = H - (compact ? 28 : 30);
+    var tMax = Math.max(I.threshold * 1.15, I.aov * 1.6, M.reachCeil * 1.08, 1);
+    var g0 = M.newOrders * (M.perOrderToday - M.p * I.shipFee) - M.todayContribution;
+    var gMax = gainAt(M, tMax);
+    var vMin = Math.min(0, g0, gMax), vMax = Math.max(0, g0, gMax);
+    if (vMax - vMin < 1e-9) vMax = vMin + 1;
+    var pad = (vMax - vMin) * 0.12;
+    vMin -= pad; vMax += pad;
+    function xp(t){ return x0 + (t / tMax) * (x1 - x0); }
+    function yp(v){ return yBase - ((v - vMin) / (vMax - vMin)) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsS = compact ? 6.2 : 8.6, fsA = compact ? 6.2 : 8.4, fsL = compact ? 6.6 : 9;
+    var s = svgOpen(W, H, 'Contribution gain by free-shipping threshold: your ' + usd(I.threshold) + ' threshold returns ' + usdSign(M.gain) + ' a month; break-even is ' + usd(M.beThreshold, 2) + '.');
+    s += txt(6, compact ? 11 : 14, 'CONTRIBUTION GAIN vs THRESHOLD · $ / MONTH', fsT, '#8e8981');
+    // shade past reach ceiling
+    var xr = xp(Math.min(M.reachCeil, tMax));
+    if (xr < x1) s += '<rect x="' + xr.toFixed(1) + '" y="' + yTop + '" width="' + (x1 - xr).toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#fbeee9"></rect>';
+    // zero line
+    var y0 = yp(0);
+    s += '<line x1="' + x0 + '" y1="' + y0.toFixed(1) + '" x2="' + x1 + '" y2="' + y0.toFixed(1) + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    // curve samples
+    var N = 48, pts = [], i, t, v;
+    for (i = 0; i <= N; i++){
+      t = tMax * i / N;
+      if (t <= I.paidAov) v = g0;
+      else v = gainAt(M, t);
+      pts.push(xp(t).toFixed(1) + ',' + yp(v).toFixed(1));
+    }
+    s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#2d2d33" stroke-width="' + (compact ? 1.6 : 2) + '"></polyline>';
+    // break-even vertical
+    var xb = xp(M.beThreshold);
+    if (xb >= x0 && xb <= x1){
+      s += '<line x1="' + xb.toFixed(1) + '" y1="' + yTop + '" x2="' + xb.toFixed(1) + '" y2="' + yBase + '" stroke="#b07a2a" stroke-width="1" stroke-dasharray="3 3"></line>';
+    }
+    // reach ceiling vertical
+    if (M.reachCeil <= tMax){
+      s += '<line x1="' + xr.toFixed(1) + '" y1="' + yTop + '" x2="' + xr.toFixed(1) + '" y2="' + yBase + '" stroke="#a8432a" stroke-width="1" stroke-dasharray="2 3"></line>';
+    }
+    // chosen threshold dot
+    var xt = xp(I.threshold), yt = yp(M.gain);
+    s += '<circle cx="' + xt.toFixed(1) + '" cy="' + yt.toFixed(1) + '" r="' + (compact ? 3 : 4) + '" fill="' + (M.gain >= 0 ? '#2f6b4a' : '#a8432a') + '" stroke="#ffffff" stroke-width="1"></circle>';
+    // dot label
+    var lab = usdSign(M.gain) + '/mo at ' + usd(I.threshold);
+    var fl = fitFs(lab, fsL, (x1 - x0) * 0.55);
+    var right = xt > x0 + (x1 - x0) * 0.55;
+    var ly = clamp(yt - (compact ? 5 : 7), yTop + fsL, yBase - 3);
+    s += txt(right ? xt - 5 : xt + 5, ly, lab, fl, M.gain >= 0 ? '#204d33' : '#8a3520', right ? 'end' : 'start', '600');
+    // y-axis labels
+    s += txt(x0 - 3, yp(vMax) + 6, usd(vMax), fsA, '#8e8981', 'end');
+    s += txt(x0 - 3, y0 + 3, '$0', fsA, '#8e8981', 'end');
+    if (vMin < -0.5 && (y0 - yp(vMin)) > (compact ? 11 : 13)) s += txt(x0 - 3, yp(vMin) - 1, usd(vMin), fsA, '#8e8981', 'end');
+    // x ticks: $0, paidAov, threshold, reach, tMax — only those that fit without running into each other
+    var ticks = [0, I.paidAov, M.beThreshold, I.threshold, M.reachCeil, tMax];
+    ticks.sort(function(a, b){ return a - b; });
+    var lastX = -999, lastW = 0;
+    var ty = yBase + (compact ? 10 : 12);
+    ticks.forEach(function(tv){
+      var label = usd(tv, (Math.abs(tv - Math.round(tv)) > 1e-9 && tv < 1000) ? 0 : 0);
+      var lw = tw(label, fsA) + 3;
+      var px = clamp(xp(tv), x0 + lw / 2, x1 - lw / 2);
+      if (px - lw / 2 < lastX + lastW + 2) return;
+      s += txt(px, ty, label, fsA, '#8e8981', 'middle');
+      lastX = px - lw / 2; lastW = lw;
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function gainNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the gain curve.';
+    var I = M.inp;
+    return 'Contribution gain a month against every free-shipping threshold, at the ' + pct(I.gapShare / 100) + ' crossing share you entered. Up to ' + usd(I.paidAov) + ' every paid order qualifies and no add-on arrives, so the curve sits at ' + usd(M.newOrders * (M.perOrderToday - M.p * I.shipFee) - M.todayContribution) + ' a month — the fee income you would give up. From there it climbs: each dollar on the threshold adds ' + usd(M.p * I.gapShare / 100 * M.m, 2) + ' a crossing order. The amber dashed line is the break-even threshold (' + usd(M.beThreshold, 2) + '), the red dashed line and shaded block start at the 1.25× reach ceiling (' + usd(M.reachCeil, 2) + '), and the dot is your threshold, ' + usd(I.threshold) + '.';
+  }
+
+  // ---- chart 2: contribution per order ladder ----
+  function ladderSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 168 : 196;
+    if (!M.ok) return msgSvg(W, H, 'Enter the ten inputs to see the per-order ladder.', compact ? 10 : 11);
+    var I = M.inp;
+    var bars = [
+      {name: 'Paid today', sub: usd(I.paidAov), v: M.paidOrderProfit, col: C_DARK},
+      {name: 'Break-even', sub: usd(M.beThreshold, 2), v: M.beOrderProfit, col: C_AMBER},
+      {name: 'Your threshold', sub: usd(I.threshold), v: M.crossedOrderProfit, col: M.crossedOrderProfit >= M.paidOrderProfit ? C_GREEN : C_RED}
+    ];
+    if (M.freeAov != null) bars.push({name: 'Free today', sub: usd(M.freeAov, 2), v: M.freeOrderProfit, col: C_GREY});
+    var n = bars.length;
+    var x0 = compact ? 8 : 12, x1 = W - (compact ? 8 : 12);
+    var yTop = compact ? 28 : 34, yBase = H - (compact ? 30 : 32);
+    var vMax = 0, vMin = 0, i;
+    bars.forEach(function(b){ if (b.v > vMax) vMax = b.v; if (b.v < vMin) vMin = b.v; });
+    if (vMax - vMin < 1e-9) vMax = vMin + 1;
+    vMax += (vMax - vMin) * 0.18;
+    if (vMin < 0) vMin -= (vMax - vMin) * 0.08;
+    function yp(v){ return yBase - ((v - vMin) / (vMax - vMin)) * (yBase - yTop); }
+    var y0 = yp(0);
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 7.4 : 9.6, fsN = compact ? 6.6 : 8.8, fsS = compact ? 6.2 : 8.2;
+    var s = svgOpen(W, H, 'Contribution per order: paid order ' + usd(M.paidOrderProfit, 2) + ' at ' + usd(I.paidAov) + ', break-even ' + usd(M.beOrderProfit, 2) + ' at ' + usd(M.beThreshold, 2) + ', your threshold ' + usd(M.crossedOrderProfit, 2) + ' at ' + usd(I.threshold) + '.');
+    s += txt(6, compact ? 11 : 14, 'CONTRIBUTION PER ORDER · PAID vs CROSSED', fsT, '#8e8981');
+    s += '<line x1="' + x0 + '" y1="' + y0.toFixed(1) + '" x2="' + x1 + '" y2="' + y0.toFixed(1) + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var slot = (x1 - x0) / n;
+    var bw = Math.min(slot * 0.56, compact ? 46 : 84);
+    for (i = 0; i < n; i++){
+      var b = bars[i];
+      var cx = x0 + slot * (i + 0.5);
+      var yv = yp(b.v);
+      var top = Math.min(yv, y0), h = Math.max(1, Math.abs(yv - y0));
+      s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + b.col + '"></rect>';
+      var lab = usd(b.v, 2);
+      s += txt(cx, top - (compact ? 4 : 5), lab, fsV, '#16161a', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 10 : 12), b.name, fsN, '#16161a', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 19 : 23), b.sub, fsS, '#8e8981', 'middle');
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the per-order ladder.';
+    var I = M.inp;
+    return 'What one order leaves after product cost, the shipping fee and the shipping cost. A paid order today averages ' + usd(I.paidAov) + ' and pays ' + usd(I.shipFee, 2) + ' shipping: ' + usd(M.paidOrderProfit, 2) + '. An order that adds ' + usd(M.beGap, 2) + ' to reach the break-even threshold (' + usd(M.beThreshold, 2) + ') leaves the same ' + usd(M.beOrderProfit, 2) + ' — it pays no fee, but the extra margin replaces it exactly. At your ' + usd(I.threshold) + ' threshold a crossed order leaves ' + usd(M.crossedOrderProfit, 2) + ', ' + usd(M.crossedOrderProfit - M.paidOrderProfit, 2) + (M.crossedOrderProfit >= M.paidOrderProfit ? ' more' : ' less') + ' than a paid order today' + (M.freeAov != null ? '. A free-shipping order today averages ' + usd(M.freeAov, 2) + ' and leaves ' + usd(M.freeOrderProfit, 2) + '.' : '.');
+  }
+
+  // ---- tables ----
+  function orderRows(M){
+    var I = M.inp, rows = [];
+    rows.push(['Today · paying', grp(M.paidOrders), usd(I.paidAov), usd(I.shipFee, 2), usd(M.paidOrderProfit, 2), usd(M.paidOrders * M.paidOrderProfit), 'now']);
+    if (M.freeAov != null) rows.push(['Today · free', grp(M.freeOrders), usd(M.freeAov, 2), '$0', usd(M.freeOrderProfit, 2), usd(M.freeOrders * M.freeOrderProfit), 'now']);
+    else rows.push(['Today · free', '0', '—', '$0', '—', '$0', 'now']);
+    rows.push(['Today · total', grp(I.orders), usd(I.aov, 2), '—', usd(M.todayContribution / I.orders, 2), usd(M.todayContribution), 'now']);
+    var stay = M.newOrders * (M.p - M.crossingShare);
+    rows.push(['After · paying', grp(stay), usd(I.paidAov), usd(I.shipFee, 2), usd(M.paidOrderProfit, 2), usd(stay * M.paidOrderProfit), 'after']);
+    rows.push(['After · crossing', grp(M.crossingOrders), usd(I.threshold), '$0', usd(M.crossedOrderProfit, 2), usd(M.crossingOrders * M.crossedOrderProfit), 'after']);
+    rows.push(['After · free', grp(M.newOrders * (1 - M.p)), (M.freeAov != null ? usd(M.freeAov, 2) : '—'), '$0', (M.freeAov != null ? usd(M.freeOrderProfit, 2) : '—'), usd(M.newOrders * (1 - M.p) * (M.freeAov != null ? M.freeOrderProfit : 0)), 'after']);
+    rows.push(['After · total', grp(M.newOrders), usd(M.newAov, 2), '—', usd(M.newContribution / M.newOrders, 2), usd(M.newContribution), 'after']);
+    return rows;
+  }
+  function orderHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var out = '';
+    orderRows(M).forEach(function(r){
+      out += '<tr class="' + (r[6] === 'after' ? 'is-new' : '') + '"><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td class="hide-sm">' + esc(r[4]) + '</td><td>' + esc(r[5]) + '</td></tr>';
+    });
+    return out;
+  }
+  function orderNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the order ledger.';
+    var I = M.inp;
+    return 'Orders a month by group. Today ' + grp(M.paidOrders) + ' orders pay the ' + usd(I.shipFee, 2) + ' fee and ' + grp(M.freeOrders) + ' ship free; after the change ' + grp(M.crossingOrders) + ' paid orders cross to ' + usd(I.threshold) + ', ' + grp(M.newOrders * (M.p - M.crossingShare)) + ' stay below and pay, and ' + grp(M.newOrders * (1 - M.p)) + ' ship free. Blended AOV moves from ' + usd(I.aov, 2) + ' to ' + usd(M.newAov, 2) + ' (+' + pct(M.aovLiftPct) + ').';
+  }
+
+  function threshRows(M){
+    return M.ladder.map(function(r){
+      var read = r.yours ? 'YOURS' : (r.g >= -1e-9 ? 'PAYS' : 'LOSES');
+      return {t: usd(r.t, 2), ratio: f2(r.ratio) + '×', gap: usd(r.gap, 2), g: usdSign(r.g, 2), gain: usdSign(r.gain), pct: pct(r.gainPct), read: read, yours: r.yours, positive: r.gain >= 0};
+    });
+  }
+  function threshHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var out = '';
+    threshRows(M).forEach(function(r){
+      var cls = r.yours ? 'is-now' : '';
+      var rd = r.read === 'PAYS' ? 'read--open' : (r.read === 'LOSES' ? 'read--bad' : 'read--mid');
+      out += '<tr class="' + cls + '"><td>' + esc(r.t) + '</td><td>' + esc(r.ratio) + '</td><td class="hide-sm">' + esc(r.gap) + '</td><td>' + esc(r.g) + '</td><td class="' + (r.positive ? 'pos' : 'neg') + '">' + esc(r.gain) + '</td><td><span class="read ' + rd + '">' + esc(r.read) + '</span></td></tr>';
+    });
+    return out;
+  }
+  function threshNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the threshold ladder.';
+    var I = M.inp;
+    return 'Five thresholds from the break-even line (' + usd(M.beThreshold, 2) + ') to the 1.25× reach ceiling (' + usd(M.reachCeil, 2) + '), plus your threshold, each at the same ' + pct(I.gapShare / 100) + ' crossing share. “Gain / crossing” is the product margin on the add-on minus the shipping fee the order stops paying; “Gain / month” is the whole month at that share. Thresholds under the break-even line lose money on every crossing order.';
+  }
+
+  function moneyRows(M){
+    var I = M.inp;
+    return [
+      ['Product margin on the add-on', usd(M.addedMargin), 'crossing', M.addedMargin >= 0],
+      ['Shipping fee no longer charged', usd(-M.feeLost), 'fee', true],
+      ['Order lift (' + pct(I.orderLift / 100, 1) + ')', usdSign(M.liftEffect), 'lift', M.liftEffect >= 0],
+      ['Net contribution gain', usdSign(M.gain), 'net', M.gain >= 0]
+    ];
+  }
+  function moneyHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    moneyRows(M).forEach(function(r){
+      out += '<tr' + (r[2] === 'net' ? ' class="is-now"' : '') + '><td>' + esc(r[0]) + '</td><td class="' + (r[1] ? 'pos' : 'neg') + '">' + esc(r[1]) + '</td><td>' + (r[3] ? (r[2] === 'net' ? 'a month' : '+') : (r[2] === 'net' ? 'a month' : '−')) + '</td></tr>';
+    });
+    return out;
+  }
+  function moneyNote(M){
+    if (!M.ok) return 'Where the money moves.';
+    var I = M.inp;
+    return 'Where the ' + usd(M.gain) + ' comes from: ' + grp(M.crossingOrders) + ' crossing orders add ' + usd(M.gap, 2) + ' each and bring ' + usd(M.addedMargin) + ' of product margin at ' + pct(M.m) + ', while giving up ' + usd(M.feeLost) + ' of shipping fees. Any order lift (' + pct(I.orderLift / 100, 1) + ') is added on top. Net: ' + usdSign(M.gain) + ' a month, ' + usdSign(M.gainYear) + ' a year.';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'free-shipping-threshold-calculator', version: '2026-12-24',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {reachMultiple: REACH, minPaidOrders: MIN_PAID, gainLinePct: GAIN_LINE * 100};
+    o.outputs = {
+      marginRate: r4(M.m), marginPerAov: r2(M.cm), paidOrders: r2(M.paidOrders), freeOrders: r2(M.freeOrders),
+      freeOrderAov: r2(M.freeAov), todayContribution: r2(M.todayContribution), todaySubsidy: r2(M.todaySubsidy),
+      gap: r2(M.gap), crossingShare: r4(M.crossingShare), crossingOrders: r2(M.crossingOrders),
+      newOrders: r2(M.newOrders), newAov: r2(M.newAov), newContribution: r2(M.newContribution),
+      gain: r2(M.gain), gainPct: r4(M.gainPct), gainYear: r2(M.gainYear),
+      breakEvenGap: r2(M.beGap), breakEvenThreshold: r2(M.beThreshold), gainPerCrossing: r2(M.gainPerCrossing),
+      addedMargin: r2(M.addedMargin), feeLost: r2(M.feeLost), liftEffect: r2(M.liftEffect),
+      aovLiftPct: r4(M.aovLiftPct), thresholdRatio: r4(M.thresholdRatio), reachCeiling: r2(M.reachCeil),
+      paidOrderProfit: r2(M.paidOrderProfit), beOrderProfit: r2(M.beOrderProfit),
+      crossedOrderProfit: r2(M.crossedOrderProfit), freeOrderProfit: r2(M.freeOrderProfit),
+      orderCushionPct: r4(M.cushion), gatesPassed: M.gates,
+      verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {gap: M.g1, gain: M.g2, reach: M.g3, clawback: M.g4, data: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {threshold: r2(r.t), ratioToAov: r4(r.ratio), gap: r2(r.gap), gainPerCrossing: r2(r.g),
+        gain: r2(r.gain), yours: r.yours};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Free shipping threshold & AOV lift calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    var I = M.inp;
+    FIELD_IDS.forEach(function(id){ row(id, I[id]); });
+    row('margin_rate', M.m.toFixed(4));
+    row('paid_orders', M.paidOrders.toFixed(2));
+    row('free_orders', M.freeOrders.toFixed(2));
+    row('free_order_aov', M.freeAov == null ? '' : M.freeAov.toFixed(2));
+    row('today_contribution', M.todayContribution.toFixed(2));
+    row('gap', M.gap.toFixed(2));
+    row('crossing_share', M.crossingShare.toFixed(4));
+    row('crossing_orders', M.crossingOrders.toFixed(2));
+    row('new_orders', M.newOrders.toFixed(2));
+    row('new_aov', M.newAov.toFixed(2));
+    row('new_contribution', M.newContribution.toFixed(2));
+    row('gain', M.gain.toFixed(2));
+    row('gain_pct', M.gainPct.toFixed(4));
+    row('gain_year', M.gainYear.toFixed(2));
+    row('break_even_gap', M.beGap.toFixed(2));
+    row('break_even_threshold', M.beThreshold.toFixed(2));
+    row('gain_per_crossing', M.gainPerCrossing.toFixed(2));
+    row('added_margin', M.addedMargin.toFixed(2));
+    row('fee_lost', M.feeLost.toFixed(2));
+    row('lift_effect', M.liftEffect.toFixed(2));
+    row('aov_lift_pct', M.aovLiftPct.toFixed(4));
+    row('threshold_ratio', M.thresholdRatio.toFixed(4));
+    row('reach_ceiling', M.reachCeil.toFixed(2));
+    row('paid_order_profit', M.paidOrderProfit.toFixed(2));
+    row('be_order_profit', M.beOrderProfit.toFixed(2));
+    row('crossed_order_profit', M.crossedOrderProfit.toFixed(2));
+    row('free_order_profit', M.freeOrderProfit == null ? '' : M.freeOrderProfit.toFixed(2));
+    row('order_cushion_pct', M.cushion == null ? '' : M.cushion.toFixed(4));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('group,orders,aov,fee,contribution_per_order,contribution_month');
+    orderRows(M).forEach(function(r){
+      L.push(['"' + r[0] + '"', r[1].replace(/,/g, ''), r[2], r[3], r[4], r[5].replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }) || '0'].join(','));
+    });
+    L.push('');
+    L.push('threshold,ratio_to_aov,gap,gain_per_crossing,gain_month,read');
+    threshRows(M).forEach(function(r){
+      L.push([r.t, r.ratio, r.gap, r.g, r.gain.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }) || '0', r.read].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) return '**Free shipping threshold — inputs incomplete**';
+    L.push('**Free shipping threshold at ' + usd(I.threshold) + ' — ' + usd(I.aov) + ' AOV, ' + grp(I.orders) + ' orders a month**');
+    L.push('');
+    L.push('- Contribution today ' + usd(M.todayContribution) + ' → ' + usd(M.newContribution) + ' · gain **' + usdSign(M.gain) + '/mo (' + pct(M.gainPct) + ')** · ' + usdSign(M.gainYear) + '/year');
+    L.push('- AOV ' + usd(I.aov, 2) + ' → ' + usd(M.newAov, 2) + ' (+' + pct(M.aovLiftPct) + ') · crossing orders ' + f1(M.crossingOrders) + ' (' + pct(M.crossingShare) + ' of all orders)');
+    L.push('- Break-even threshold ' + usd(M.beThreshold, 2) + ' · gap ' + usd(M.gap, 2) + ' · ' + usdSign(M.gainPerCrossing, 2) + ' a crossing order');
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('**Threshold ladder**');
+    threshRows(M).forEach(function(r){
+      L.push('- ' + r.t + ' (' + r.ratio + ' AOV): gap ' + r.gap + ' · ' + r.g + ' a crossing · ' + r.gain + '/mo · ' + r.read);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Free Shipping Threshold & AOV Lift Calculator — https://hmadae.github.io/tools/free-shipping-threshold-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  function renderAllEmpty(){
+    ['st-gain', 'st-aov', 'st-contrib', 'st-be', 'st-per', 'st-cross', 'st-fee', 'st-ratio'].forEach(function(id){ setText(id, '—'); });
+    ['st-gain-s', 'st-aov-s', 'st-contrib-s', 'st-be-s', 'st-per-s', 'st-cross-s', 'st-fee-s', 'st-ratio-s'].forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('gain-chart', gainSvg(M, {compact: false})); setText('gain-note', gainNote(M));
+      setHtml('ladder-chart', ladderSvg(M, {compact: false})); setText('ladder-note', ladderNote(M));
+      setHtml('order-body', orderHtml(M)); setText('order-note', orderNote(M));
+      setHtml('thresh-body', threshHtml(M)); setText('thresh-note', threshNote(M));
+      setHtml('money-body', moneyHtml(M)); setText('money-note', moneyNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, gainSvg(M, {compact: false}), ladderSvg(M, {compact: false}));
+      return;
+    }
+    var I = M.inp;
+
+    setText('st-gain', usdSign(M.gain));
+    setText('st-gain-s', pct(M.gainPct) + ' vs today · ' + usdSign(M.gainYear) + ' a year');
+    setCls('stat-gain', 'stat ' + (M.gain >= 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-aov', usd(M.newAov, 2));
+    setText('st-aov-s', 'today ' + usd(I.aov, 2) + ' · ' + (M.aovLiftPct >= 0 ? '+' : '') + pct(M.aovLiftPct));
+    setCls('stat-aov', 'stat ' + (M.aovLiftPct >= 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-contrib', usd(M.newContribution));
+    setText('st-contrib-s', 'today ' + usd(M.todayContribution) + ' · ' + usd(M.newContribution * 12) + '/yr');
+    setCls('stat-contrib', 'stat');
+
+    setText('st-be', usd(M.beThreshold, 2));
+    setText('st-be-s', 'gap ' + usd(M.beGap, 2) + ' = fee ' + usd(I.shipFee, 2) + ' ÷ ' + pct(M.m, 0) + ' margin');
+    setCls('stat-be', 'stat ' + (M.g1 ? '' : 'is-neg'));
+
+    setText('st-per', usdSign(M.gainPerCrossing, 2));
+    setText('st-per-s', 'margin ' + usd(M.gap * M.m, 2) + ' − fee ' + usd(I.shipFee, 2));
+    setCls('stat-per', 'stat ' + (M.gainPerCrossing >= 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-cross', M.crossingOrders >= 100 ? grp(M.crossingOrders) : f1(M.crossingOrders));
+    setText('st-cross-s', pct(M.crossingShare) + ' of all orders · ' + pct(M.crossingOrders / Math.max(M.paidOrders, 1e-9)) + ' of paid');
+    setCls('stat-cross', 'stat');
+
+    setText('st-fee', usd(M.feeLost));
+    setText('st-fee-s', 'fee given up vs ' + usd(M.addedMargin) + ' margin added');
+    setCls('stat-fee', 'stat');
+
+    setText('st-ratio', f2(M.thresholdRatio) + '×');
+    setText('st-ratio-s', 'reach ceiling 1.25× = ' + usd(M.reachCeil, 2));
+    setCls('stat-ratio', 'stat ' + (M.g3 ? '' : 'is-neg'));
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('gain-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var gainHtml = gainSvg(M, {compact: compact});
+    var ladderHtml = ladderSvg(M, {compact: compact});
+    setHtml('gain-chart', gainHtml); setText('gain-note', gainNote(M));
+    setHtml('ladder-chart', ladderHtml); setText('ladder-note', ladderNote(M));
+
+    setHtml('order-body', orderHtml(M)); setText('order-note', orderNote(M));
+    setHtml('thresh-body', threshHtml(M)); setText('thresh-note', threshNote(M));
+    setHtml('money-body', moneyHtml(M)); setText('money-note', moneyNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, gainSvg(M, {compact: false}), ladderSvg(M, {compact: false}));
+  }
+
+  function renderPrint(M, gainHtml, ladderHtml){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setText('pr-verdict', '—');
+      setHtml('pr-gain', ''); setHtml('pr-ladderchart', ''); setHtml('pr-order', ''); setHtml('pr-ladder', ''); setHtml('pr-money', '');
+      setText('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['AOV / gross margin', usd(I.aov) + ' / ' + pct(I.marginPct / 100, 0)],
+      ['Ship cost / ship fee', usd(I.shipCost, 2) + ' / ' + usd(I.shipFee, 2)],
+      ['Orders / month', grp(I.orders)],
+      ['Paid share / paid AOV', pct(I.paidShare / 100, 0) + ' / ' + usd(I.paidAov)],
+      ['Threshold tested', usd(I.threshold)],
+      ['Stretch share / order lift', pct(I.gapShare / 100, 0) + ' / ' + pct(I.orderLift / 100, 1)]
+    ];
+    var outRows = [
+      ['Contribution / month', usd(M.newContribution) + ' (today ' + usd(M.todayContribution) + ')'],
+      ['Gain vs today', usdSign(M.gain) + ' (' + pct(M.gainPct) + ') · ' + usdSign(M.gainYear) + '/yr'],
+      ['AOV after', usd(M.newAov, 2) + ' (+' + pct(M.aovLiftPct) + ')'],
+      ['Break-even threshold', usd(M.beThreshold, 2) + ' (gap ' + usd(M.beGap, 2) + ')'],
+      ['Gain per crossing', usdSign(M.gainPerCrossing, 2)],
+      ['Crossing orders', f1(M.crossingOrders) + ' (' + pct(M.crossingShare) + ')'],
+      ['Fee given up / month', usd(M.feeLost)],
+      ['Threshold / AOV', f2(M.thresholdRatio) + '× (ceiling 1.25×)'],
+      ['Gates passed', M.gates + ' of 5']
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-gain', gainHtml);
+    setHtml('pr-ladderchart', ladderHtml);
+    var oh = '';
+    orderRows(M).forEach(function(r){
+      oh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[4]) + '</td><td class="num">' + esc(r[5]) + '</td></tr>';
+    });
+    setHtml('pr-order', oh);
+    var lh = '';
+    threshRows(M).forEach(function(r){
+      lh += '<tr><td>' + esc(r.t) + '</td><td class="num">' + esc(r.ratio) + '</td><td class="num">' + esc(r.gap) + '</td><td class="num">' + esc(r.g) + '</td><td class="num">' + esc(r.gain) + '</td><td>' + esc(r.read) + '</td></tr>';
+    });
+    setHtml('pr-ladder', lh);
+    var mh = '';
+    moneyRows(M).forEach(function(r){
+      mh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>';
+    });
+    setHtml('pr-money', mh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'balanced', changed = false, cfg = {}, k;
+    for (k in PRESETS.balanced) cfg[k] = PRESETS.balanced[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'balanced')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledgers and the threshold ladder.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__free = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
