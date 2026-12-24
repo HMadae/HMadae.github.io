@@ -1,0 +1,1667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment fee &amp; chargeback calculator — what 2.9% + $0.30 really costs</title>
+<meta name="description" content="Free checkout cost calculator: enter monthly orders, AOV, margin, processing fee % and fixed fee, chargeback rate and fee, win rate and a cheaper rail. Get the take rate, chargeback cost, payment drag on margin, break-even ROAS after fees, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/payment-fee-chargeback-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Payment fee &amp; chargeback calculator — what 2.9% + $0.30 really costs">
+<meta property="og:description" content="A $62 AOV store with 3,200 orders pays $6,714 in processing fees — 3.38%, not 2.9% — and 14.4 chargebacks add $544. Break-even ROAS 1.72× → 1.84×. Five gates, Fix #1 and a rail-shift test.">
+<meta property="og:url" content="https://hmadae.github.io/tools/payment-fee-chargeback-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-payment-fee-chargeback-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Payment fee &amp; chargeback calculator — what 2.9% + $0.30 really costs">
+<meta name="twitter:description" content="Free, no login: enter orders, AOV, margin, processing fee % and fixed fee, chargeback rate, fee and win rate, and a cheaper rail. Get the take rate, drag on margin, break-even ROAS after fees, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-payment-fee-chargeback-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- payment fee & chargeback calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:17px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.7px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.1px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:86px}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Payment Processing Fee, Chargeback & Payment-Rail Cost Calculator","url":"https://hmadae.github.io/tools/payment-fee-chargeback-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for checkout economics: enter monthly orders, AOV, product margin, the processor's percentage fee and fixed fee, the chargeback rate and fee per dispute, the win rate and a cheaper rail's fee and share. Get the effective take rate, processing fees, chargeback cost, payment drag on product margin, break-even ROAS after payment costs, the break-even AOV, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-24","availability":"https://schema.org/InStock"},"featureList":["Inputs: monthly orders, AOV, product margin %, processing fee %, fixed fee per transaction, chargeback rate % of orders, chargeback fee, win rate %, share of orders to shift to a cheaper rail and that rail's fee %","Effective take rate = processing fees ÷ revenue; processing = revenue × fee % + orders × fixed fee","Chargeback cost = disputes × fee + lost disputes × AOV × margin; payment drag = (processing + chargeback cost) ÷ product margin","Break-even ROAS after payment costs = net revenue ÷ contribution; before payment costs it is 1 ÷ margin","Break-even AOV = fixed fee ÷ (3.5% − fee %) and the break-even chargeback rate where payment drag hits 10% of margin","Rail shift: moved orders × today's fee vs the cheaper rail's fee; take rate, drag and break-even ROAS after the shift","Five gates: chargeback rate ≤ 0.65% of orders, win rate ≥ 40% of disputes, take rate ≤ 3.5% of revenue, payment cost ≤ 10% of product margin, ≥ 1,000 orders in the month","Six verdicts (chargebacks over the line, fees drain the margin, expensive rail, disputes left unworked, thin data, payment costs under control), Fix #1 and three checks","Two SVG charts: processing take rate by order value against the 3.5% line, and what $100 of revenue keeps after processing, chargebacks and the rail shift","Payment ledger, chargeback-rate ladder and rail-shift ledger; Copy CSV, Copy JSON, Copy Markdown, Copy share link (10 inputs in the URL) and a printable one-page summary","Six presets: fees under control, chargebacks over the line, fees drain the margin, expensive rail, disputes left unworked and thin data","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Payment fee, chargeback & payment-rail cost calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the effective take rate calculated?","acceptedAnswer":{"@type":"Answer","text":"Processing fees ÷ revenue: (revenue × fee % + orders × fixed fee) ÷ revenue — the same as fee % + fixed fee ÷ AOV. On the default store, $198,400 × 2.9% = $5,753.60 plus 3,200 × $0.30 = $960 is $6,713.60, or 3.38% of revenue and $2.10 an order."}},{"@type":"Question","name":"What does a single chargeback cost?","acceptedAnswer":{"@type":"Answer","text":"The chargeback fee plus the margin on the lost order: fee + (1 − win rate) × AOV × margin. On the default store that is $18.00 + 0.55 × $62 × 58% = $37.78. Every 0.1 point of chargeback rate is $121 a month at 3,200 orders."}},{"@type":"Question","name":"Why is the chargeback line 0.65%?","acceptedAnswer":{"@type":"Answer","text":"It is the planning line card networks use to flag a merchant account: a chargeback-to-transaction ratio above roughly 0.65% puts the account in a monitoring programme. The page prints the line so you can argue with it — the actual thresholds change, so your processor's current notice is the authority. The Apparel preset runs at 1.20%, 0.55 points over."}},{"@type":"Question","name":"What is payment drag on margin?","acceptedAnswer":{"@type":"Answer","text":"(Processing fees + chargeback cost) ÷ product margin. On the default store $6,714 + $544 = $7,258 against $115,072 of product margin — 6.3%. The gate is 10%; the 10% line sits at a 3.97% chargeback rate on this store, or a 5.53% take rate, or a 36.7% product margin."}},{"@type":"Question","name":"How does the 3.5% take-rate line work, and what is the break-even AOV?","acceptedAnswer":{"@type":"Answer","text":"Take rate = fee % + fixed fee ÷ AOV, so the fixed fee is what pushes small orders over the line. At 2.9% + $0.30 the break-even AOV is $50: below a $50 order the same fee structure pays more than 3.5% of revenue. At the default $62 order the fee % can rise to 3.02% or the fixed fee to $0.37 before the line is crossed."}},{"@type":"Question","name":"Why does payment cost change break-even ROAS?","acceptedAnswer":{"@type":"Answer","text":"Break-even ROAS is 1 ÷ margin: at a 58% margin every ad dollar has to return 1.72×. Payment costs come out before ads, so the real floor is net revenue ÷ contribution — 1.84× on the default store. Reading the floor from the margin alone understates it by 0.11×; on the Low-margin preset it is 3.13× vs 3.50×."}},{"@type":"Question","name":"What does the rail shift assume?","acceptedAnswer":{"@type":"Answer","text":"That the share of orders you enter can move to a cheaper rail — bank debit, wallet or ACH — at the percentage fee you type, with no fixed fee and the same chargeback rate. On the default store 20% of orders is 640; fees on them fall from $1,343 to $397, saving $946 a month and taking the take rate from 3.38% to 2.91% and break-even ROAS to 1.82×. The alternative rail pays as long as its fee is below 3.38%."}},{"@type":"Question","name":"Why 40% as the win-rate line?","acceptedAnswer":{"@type":"Answer","text":"Below about a 40% win rate the representment work is usually not being done — evidence goes in late or not at all. The Shoes preset wins 12% of 21.6 disputes: 19.0 lost, $839 of margin gone. At 40% it would win 8.6 and save $267 a month. The line is a planning threshold, not a rule."}},{"@type":"Question","name":"When is the chargeback rate too thin to act on?","acceptedAnswer":{"@type":"Answer","text":"Under 1,000 orders a month. The New store preset runs 420 orders — 1.89 disputes — so one dispute moves the rate by 0.24 points. Pool the last 90 days (about 1,260 orders at that pace) or wait for 1,000 orders — $68,000 of revenue at a $68 AOV — before setting the fee or rail mix on the rate."}},{"@type":"Question","name":"Does the calculator connect to my payment processor?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 10 inputs in the URL, Copy CSV hands the payment ledger and the chargeback-rate ladder to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Payment fee, chargeback &amp; payment-rail calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · checkout economics · no login · runs in your browser</p>
+    <h1>2.9% + $0.30 is 3.38% on a $62 order — and a 0.45% chargeback rate costs $544 a month</h1>
+    <p class="lede"><strong>A $62 AOV store with 3,200 orders pays $6,714 a month in processing fees — 3.38% of revenue, not 2.9%.</strong> <strong>14.4 chargebacks</strong> add <strong>$544</strong> (a $259 fee plus <strong>$285</strong> of lost margin), and the two together take <strong>6.3% of product margin</strong>. Payment costs lift break-even ROAS from <strong>1.72× to 1.84×</strong>. Moving 20% of orders to a 1.0% rail saves <strong>$946 a month</strong>. This calculator puts the take rate, the chargeback cost, the drag on margin, five gates and Fix #1 on your own numbers.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">Skincare · fees under control</button>
+      <button class="preset" type="button" data-preset="cbOver">Apparel · chargebacks over the line</button>
+      <button class="preset" type="button" data-preset="marginDrained">Low-margin · fees drain the margin</button>
+      <button class="preset" type="button" data-preset="expensiveRail">International · expensive rail</button>
+      <button class="preset" type="button" data-preset="noRepresentment">Shoes · disputes left unworked</button>
+      <button class="preset" type="button" data-preset="thinData">New store · thin data</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The store and the ticket</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="orders">Monthly orders <span>orders</span></label>
+            <input id="orders" type="number" min="100" max="10000000" step="50" value="3200" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="aov">Average order value <span>$</span></label>
+            <input id="aov" type="number" min="1" max="10000" step="1" value="62" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field">
+          <label for="marginPct">Product margin <span>% of AOV · after COGS, before payment fees</span></label>
+          <input id="marginPct" type="number" min="1" max="95" step="1" value="58" inputmode="decimal">
+        </div>
+
+        <h2 class="grp">The processor's fee</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="feePct">Processing fee <span>% of revenue</span></label>
+            <input id="feePct" type="number" min="0" max="20" step="0.1" value="2.9" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="feeFixed">Fixed fee <span>$ per transaction</span></label>
+            <input id="feeFixed" type="number" min="0" max="20" step="0.01" value="0.30" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">Chargebacks and disputes</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cbRatePct">Chargeback rate <span>% of orders</span></label>
+            <input id="cbRatePct" type="number" min="0" max="20" step="0.05" value="0.45" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="cbFee">Chargeback fee <span>$ per dispute</span></label>
+            <input id="cbFee" type="number" min="0" max="500" step="1" value="18" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field">
+          <label for="winRatePct">Disputes won <span>% of disputes · 0 if you never fight one</span></label>
+          <input id="winRatePct" type="number" min="0" max="100" step="1" value="45" inputmode="decimal">
+        </div>
+
+        <h2 class="grp">The cheaper rail — bank debit, wallet or ACH</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="altSharePct">Orders shifted <span>% of orders</span></label>
+            <input id="altSharePct" type="number" min="0" max="100" step="5" value="20" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="altFeePct">Cheaper rail fee <span>% of revenue</span></label>
+            <input id="altFeePct" type="number" min="0" max="20" step="0.1" value="1.0" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Effective take rate</b> = processing fees ÷ revenue. <b>Payment drag</b> = (processing + chargeback cost) ÷ product margin. <b>Break-even ROAS</b> = net revenue ÷ contribution — 1 ÷ margin before payment costs. <b>Chargeback cost</b> = disputes × fee + lost disputes × AOV × margin. <b>Break-even AOV</b> = fixed fee ÷ (3.5% − fee %).</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-take"><div class="k">Effective take rate</div><div class="v" id="st-take">—</div><div class="s" id="st-take-s">—</div></div>
+          <div class="stat" id="stat-fees"><div class="k">Processing fees a month</div><div class="v" id="st-fees">—</div><div class="s" id="st-fees-s">—</div></div>
+          <div class="stat" id="stat-cb"><div class="k">Chargebacks a month</div><div class="v" id="st-cb">—</div><div class="s" id="st-cb-s">—</div></div>
+          <div class="stat" id="stat-cbcost"><div class="k">Chargeback cost a month</div><div class="v" id="st-cbcost">—</div><div class="s" id="st-cbcost-s">—</div></div>
+          <div class="stat" id="stat-drag"><div class="k">Payment drag on margin</div><div class="v" id="st-drag">—</div><div class="s" id="st-drag-s">—</div></div>
+          <div class="stat" id="stat-be"><div class="k">Break-even ROAS after fees</div><div class="v" id="st-be">—</div><div class="s" id="st-be-s">—</div></div>
+          <div class="stat" id="stat-contrib"><div class="k">Kept after payment costs</div><div class="v" id="st-contrib">—</div><div class="s" id="st-contrib-s">—</div></div>
+          <div class="stat" id="stat-rail"><div class="k">Rail shift saving</div><div class="v" id="st-rail">—</div><div class="s" id="st-rail-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Take rate vs order value — where 2.9% + $0.30 crosses 3.5%</h2>
+        <div class="chart" id="take-chart">—</div>
+        <p class="calc-note" id="take-note">—</p>
+
+        <h2 style="margin-top:20px">What $100 of revenue keeps — after processing, chargebacks and the rail shift</h2>
+        <div class="chart" id="kept-chart">—</div>
+        <p class="calc-note" id="kept-note">—</p>
+
+        <h2 style="margin-top:20px">The payment ledger — processing, dispute fees, lost margin and the rail shift</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Per month</th><th class="hide-sm">Per order</th><th class="hide-sm">% of margin</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The chargeback-rate ladder</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>CB rate</th><th class="hide-sm">Disputes</th><th class="hide-sm">Lost</th><th>CB cost</th><th>Drag</th><th>Contrib.</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="7">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">Where the shifted orders go</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="money-table">
+            <thead><tr><th>Line</th><th>Amount / month</th><th>Sign</th></tr></thead>
+            <tbody id="money-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="money-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">Payment fee % is one of the six numbers behind break-even ROAS. <b>Ad Profit OS</b> is the 12-tab Google Sheets and Excel dashboard that turns AOV, COGS %, shipping, payment fee %, returns and the margin you want to keep into break-even ROAS, target ROAS, break-even CPA and target CPA — then judges every campaign and creative in a Meta, Google Ads or TikTok export as SCALE, KEEP or CUT with the reason, a fatigue date, a test-budget planner, four charts and an 8:00 digest email. Use the take rate this calculator finds, not the 2.9% headline. <b>$29 Solo · $49 Agency</b>, 9 files, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter. Processing fees are charged on gross revenue and are not refunded on a chargeback; a lost dispute loses the order's margin; the cheaper rail is assumed to pay no fixed fee and to carry the same chargeback rate. It does not read a Stripe, PayPal, Shopify or ad account. Press a preset to see a worked month, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">Every checkout has a line item nobody puts on the price list: the processor's fee. 2.9% + $0.30 sounds like a rounding error until it lands on a $62 order — 3.38% of revenue, $2.10 an order, $6,714 a month for a 3,200-order store. Add chargebacks and the bill grows again: a 0.45% rate is 14.4 disputes a month, a $259 fee and $285 of margin on orders you lose. This is the arithmetic on the free Payment Processing Fee, Chargeback &amp; Payment-Rail Cost Calculator: take one store, one month — orders, AOV, margin, fee %, fixed fee, chargeback rate, chargeback fee, win rate and a cheaper rail — and get the take rate, the chargeback cost, the payment drag on margin, break-even ROAS after payment costs, five gates and Fix #1.</p>
+
+    <p>The numbers below come from one fictional store — a Skincare shop — and the six presets on the page, each of which puts one failure beside it. Every figure is printed on the page so you can argue with it.</p>
+
+    <h2>What 2.9% + $0.30 really is</h2>
+    <p>Start with the month. 3,200 orders at a $62 average order value is <b>$198,400</b> of revenue and, at a 58% product margin, <b>$115,072</b> of product margin. The processor takes 2.9% of revenue — $5,753.60 — plus $0.30 on every one of the 3,200 orders, $960. That is <b>$6,713.60</b> a month, or <b>$6,714</b>: <b>3.38%</b> of revenue and <b>$2.10</b> an order, not 2.9% and not $1.80. The headline rate is $0.48 short on every order.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">effective take rate = fee % + fixed fee ÷ AOV</p>
+    <p>The fixed fee is the whole reason the rate moves with the ticket. On a $20 order 2.9% + $0.30 is 4.40%; on a $62 order it is 3.38%; on a $150 order it is 3.10%. The <b>break-even AOV</b> for the 3.5% line is <b>$50</b> — below it the same fee structure breaks the line. At the default $62 order the fee % can rise to <b>3.02%</b>, or the fixed fee to <b>$0.37</b>, before 3.5% is crossed.</p>
+
+    <h2>What a chargeback costs</h2>
+    <p>A chargeback is not a refund. The dispute fee is charged whether you win or lose, and when you lose you also lose the order's margin — the goods shipped and the revenue gone. On the default store, 0.45% of 3,200 orders is <b>14.4 disputes</b> a month. At a 45% win rate, <b>6.48</b> are won and <b>7.92</b> are lost. Dispute fees are 14.4 × $18 = <b>$259.20</b>; lost revenue is 7.92 × $62 = <b>$491.04</b>, and its margin is <b>$284.80</b>. Chargeback cost: <b>$544.00</b> a month — 0.5% of product margin, and $37.78 for each dispute.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">cost per chargeback = fee + (1 − win rate) × AOV × margin</p>
+    <p>That is $18.00 + 0.55 × $62 × 58% = <b>$37.78</b>. Every 0.1 point of chargeback rate is <b>$121</b> a month at 3,200 orders. The 0.65% line is 20.8 disputes a month; at that line the bill would be <b>$786</b>. And the rate can go a lot higher before it wipes out the month: the 10% payment-drag line sits at a <b>3.97%</b> chargeback rate, and contribution hits zero at <b>89.6%</b>.</p>
+
+    <h2>Break-even ROAS after payment costs</h2>
+    <p>Refunded orders from a chargeback keep their processing fee; only the lost order's revenue leaves. Net revenue = gross revenue − lost revenue: $198,400 − $491 = <b>$197,909</b>. Contribution after payment costs = net revenue × margin − processing − dispute fees: $114,787 − $6,714 − $259 = <b>$107,814</b>. Break-even ROAS is net revenue ÷ contribution: <b>1.84×</b>, against <b>1.72×</b> before payment costs (1 ÷ 58% margin). Payment costs add <b>0.11×</b> to the floor every ad dollar is judged against.</p>
+    <p>Per order the store keeps <b>$33.69</b> after payment costs and $2.27 goes to the processor and the disputes. On the Low-margin preset the same arithmetic moves the floor from 3.13× to <b>3.50×</b> — a 0.37× gap that a 2.6% fee structure puts on a 32% margin.</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails a store on five checks: <b>chargeback rate ≤ 0.65% of orders · win rate ≥ 40% of disputes · take rate ≤ 3.5% of revenue · payment cost ≤ 10% of product margin · at least 1,000 orders in the month</b>. On the default all five pass: 0.45% ≤ 0.65%; 45.0% ≥ 40%; 3.38% ≤ 3.5%; 6.3% ≤ 10%; 3,200 ≥ 1,000 — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. A chargeback rate over 0.65% is <b>chargebacks over the line</b> — the account is one monitoring notice away from a reserve. Payment cost over 10% of margin is <b>fees drain the margin</b> — the fee structure and the ticket no longer fit. A take rate over 3.5% is an <b>expensive rail</b> — you are on the wrong fee schedule for your AOV. A win rate under 40% is <b>disputes left unworked</b> — the evidence is not going in. And under 1,000 orders is <b>thin data</b> — the chargeback rate is noise until you pool a quarter.</p>
+
+    <h2>Where the $6,714 and $544 go</h2>
+    <ul>
+      <li><b>Payment processing</b> — $6,714 a month, $2.10 an order, 5.8% of product margin.</li>
+      <li><b>Chargeback fees</b> — $259 a month, $0.08 an order, 0.2% of margin.</li>
+      <li><b>Lost dispute margin</b> — $285 a month, $0.09 an order, 0.2% of margin.</li>
+      <li><b>Fees saved by the rail shift</b> — +$946 a month, +$1.48 an order, 0.8% of margin.</li>
+      <li><b>Net payment cost today</b> — $7,258 a month, $2.27 an order, 6.3% of the $115,072 product margin.</li>
+    </ul>
+    <p>Read it as a bill: $6,714 of processing on gross revenue, $259 of dispute fees on all 14.4 disputes, $285 of margin on the 7.9 orders lost, and $946 saved if a 20% shift to a 1.0% rail works. Net, payment costs are $7,258 a month — $87,091 a year.</p>
+
+    <h2>The chargeback-rate ladder for the default store</h2>
+    <ul>
+      <li><b>0.00%</b> — 0.0 disputes · $0 chargeback cost · drag 5.8% · contribution $108,358 · CLEAR</li>
+      <li><b>0.25%</b> — 8.0 disputes · $302 · drag 6.1% · contribution $108,056 · CLEAR</li>
+      <li><b>0.45%</b> — 14.4 disputes · $544 · drag 6.3% · contribution $107,814 · YOURS</li>
+      <li><b>0.65%</b> — 20.8 disputes · $786 · drag 6.5% · contribution $107,573 · CLEAR</li>
+      <li><b>1.00%</b> — 32.0 disputes · $1,209 · drag 6.9% · contribution $107,150 · OVER</li>
+      <li><b>1.50%</b> — 48.0 disputes · $1,813 · drag 7.4% · contribution $106,545 · OVER</li>
+      <li><b>2.00%</b> — 64.0 disputes · $2,418 · drag 7.9% · contribution $105,941 · OVER</li>
+    </ul>
+    <p>Seven chargeback rates from 0% to 2%, plus your store, each at the same 45% win rate, $18 dispute fee and 2.9% + $0.30 processing fee. “Drag” is processing plus chargeback cost over the $115,072 product margin; “Contrib.” is product margin less processing and chargeback cost. Rows at or under 0.65% are CLEAR; above it OVER. On the Apparel preset the 10% drag line sits at a 3.7% chargeback rate, and the preset runs 1.20%.</p>
+
+    <h2>Six checkout profiles, six verdicts</h2>
+    <ul>
+      <li><b>Skincare — fees under control (default).</b> 3,200 orders · $62 · 58% margin · 2.9% + $0.30 · 0.45% chargebacks · 45% won · 20% rail. Take rate <b>3.38%</b>, $6,714 a month; 14.4 disputes cost $544; payment drag <b>6.3%</b>; break-even ROAS 1.72× → <b>1.84×</b>; the 20% rail shift saves <b>$946</b> a month — <b>5 of 5 gates</b>.</li>
+      <li><b>Apparel — chargebacks over the line.</b> 2,600 orders · $78 · 52% · 2.9% + $0.30 · <b>1.20% chargebacks</b> · 45% won · 15% rail. 31.2 disputes a month, 0.55 points over the 0.65% line, cost <b>$1,258</b>: $562 in fees and $696 of lost margin. Drag 7.5%; break-even ROAS 1.92× → 2.07×. Bring the rate to 0.65% — 16.9 disputes — and save <b>$576</b> a month ($6,917 a year); a chargeback costs $40.31 here.</li>
+      <li><b>Low-margin — fees drain the margin.</b> 4,800 orders · $34 · <b>32% margin</b> · 2.6% + $0.20 · 0.40% chargebacks · 45% won · 25% rail. Processing fees of $5,203 (3.19%) and $460 of chargebacks are <b>10.8%</b> of the $52,224 product margin — $441 over the 10% line. Break-even ROAS 3.13× → <b>3.50×</b>. Even a zero chargeback rate leaves a 9.96% drag. Raise margin to 34.8%, cut the take rate to 2.92%, or move 12.4% of orders to the 1.0% rail (the 25% split saves $893 and brings the drag to 9.1%).</li>
+      <li><b>International — expensive rail.</b> 2,200 orders · $85 · 60% · <b>4.4% + $0.30</b> · 0.30% chargebacks · 50% won · 30% rail. The processor keeps $4.04 of every $85 order — a <b>4.75%</b> take rate, $8,888 a month and $2,343 over the 3.5% line. Break-even ROAS 1.67× → 1.81×. The fee % can be at most 3.15% at this AOV. Moving 35.3% of orders to the 1.2% rail reaches the line; the 30% split saves <b>$1,993</b> a month and takes the take rate to 3.69%.</li>
+      <li><b>Shoes — disputes left unworked.</b> 3,600 orders · $92 · 48% · 2.9% + $0.30 · 0.60% chargebacks · <b>12% won</b> · 18% rail. 21.6 disputes, 19.0 lost — $1,749 of revenue and $839 of margin gone. A lost dispute costs $38.86 of margin plus the $18 fee; one chargeback is $56.86. Winning at 40% would win 8.6 disputes and save <b>$267</b> a month; chargeback cost falls from $1,228 to $961.</li>
+      <li><b>New store — thin data.</b> 420 orders · $68 · 55% · 2.9% + $0.30 · 0.45% chargebacks · 40% won · 20% rail. Only <b>420 orders</b> a month — 1.89 disputes — under the 1,000-order line. One dispute moves the rate by 0.24 points. The take rate (3.34%), $954 of fees and the 6.6% drag hold; the chargeback rate is a guess until 90 days (1,260 orders) or 1,000 orders a month ($68,000 of revenue).</li>
+    </ul>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>Take rate vs order value</b> is the effective take rate at every AOV from $5 to $124 at the 2.9% + $0.30 fee you entered: fee % + fixed fee ÷ AOV, falling toward 2.9% as the ticket grows. The amber dashed line is the 3.5% take-rate line; the red dashed vertical and the shaded block start at the break-even AOV, $50.00. The dot is your store at $62 — 3.38%.</li>
+      <li><b>What $100 of revenue keeps</b> is four bars: product margin ($58.00 before payment costs), after processing ($54.62), after chargebacks ($54.34) and after the rail shift ($54.82). The dashed line is 90% of margin ($52.20) — the 10% drag line. A bar under it means payment costs take more than a tenth of product margin.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read a Stripe, PayPal, Shopify, Adyen or ad account. Every number is one you type from your own statement.</li>
+      <li>It charges processing on gross revenue and does not refund the fee on a chargeback — most processors keep it. If yours rebates the fee on a won dispute, your real cost is a little lower.</li>
+      <li>It assumes a lost dispute loses the order's margin. Goods returned after a chargeback, a recovered shipment or a later re-bill are not modelled.</li>
+      <li>It assumes the cheaper rail carries no fixed fee and the same chargeback rate as the current rail. Bank debit and wallet disputes are rarer but not zero, and schemes differ by market.</li>
+      <li>The 0.65% chargeback line and the 40% win-rate line are planning thresholds. Card-network thresholds change and your processor's notice is the authority.</li>
+      <li>It prices one month at one fee schedule and one win rate. Seasonal peaks, a rate review or a new product mix change all of them — re-run it.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — twenty-four free calculators, builders and checkers plus five Apify actors</a>
+    <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — the 1 ÷ margin floor before payment costs</a>
+    <a href="return-rate-refund-calculator.html"><span>Free calculator</span>Return rate, refund cost &amp; exchange recovery calculator — the other leak in the P&amp;L</a>
+    <a href="ad-spend-allocation-optimizer.html"><span>Free calculator</span>Ad spend allocation &amp; channel mix optimizer — where the ad budget goes against that floor</a>
+    <a href="landing-page-cro-checker.html"><span>Free tool</span>Landing page CRO checker — the 18 checks on the page that sells the order</a>
+    <a href="attribution-discrepancy-checker.html"><span>Free tool</span>Attribution discrepancy checker — why the platform count is not the order count</a>
+    <a href="ad-account-audit.html"><span>Free audit</span>Ad account audit — the 40-line account check before the next budget</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Excel + Google Sheets + Apps Script</p>
+    <h2>Payment fee % is one of the six numbers behind break-even ROAS. Put the real take rate in the workbook.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab workbook that turns AOV, COGS %, shipping, payment fee %, returns and the margin you want to keep into break-even ROAS, target ROAS, break-even CPA and target CPA. Paste a Meta, Google Ads or TikTok export and every campaign and creative gets SCALE, KEEP or CUT with the reason, a fatigue date, a test-budget planner, four charts and an 8:00 digest email. It opens in Excel 2019+ and Google Sheets, and nothing logs in to an ad account — you paste your own CSV export.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (1 store or brand) or $49 Agency (unlimited client accounts) · 9 files · instant download · 30-day refund. The checkout always shows the current price.</p>
+  </div>
+</div>
+<h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How is the effective take rate calculated?</summary><div class="a"><p>Processing fees ÷ revenue: (revenue × fee % + orders × fixed fee) ÷ revenue — the same as fee % + fixed fee ÷ AOV. On the default store, $198,400 × 2.9% = $5,753.60 plus 3,200 × $0.30 = $960 is $6,713.60, or 3.38% of revenue and $2.10 an order.</p></div></details>
+      <details><summary>What does a single chargeback cost?</summary><div class="a"><p>The chargeback fee plus the margin on the lost order: fee + (1 − win rate) × AOV × margin. On the default store that is $18.00 + 0.55 × $62 × 58% = $37.78. Every 0.1 point of chargeback rate is $121 a month at 3,200 orders.</p></div></details>
+      <details><summary>Why is the chargeback line 0.65%?</summary><div class="a"><p>It is the planning line card networks use to flag a merchant account: a chargeback-to-transaction ratio above roughly 0.65% puts the account in a monitoring programme. The page prints the line so you can argue with it — the actual thresholds change, so your processor's current notice is the authority. The Apparel preset runs at 1.20%, 0.55 points over.</p></div></details>
+      <details><summary>What is payment drag on margin?</summary><div class="a"><p>(Processing fees + chargeback cost) ÷ product margin. On the default store $6,714 + $544 = $7,258 against $115,072 of product margin — 6.3%. The gate is 10%; the 10% line sits at a 3.97% chargeback rate on this store, or a 5.53% take rate, or a 36.7% product margin.</p></div></details>
+      <details><summary>How does the 3.5% take-rate line work, and what is the break-even AOV?</summary><div class="a"><p>Take rate = fee % + fixed fee ÷ AOV, so the fixed fee is what pushes small orders over the line. At 2.9% + $0.30 the break-even AOV is $50: below a $50 order the same fee structure pays more than 3.5% of revenue. At the default $62 order the fee % can rise to 3.02% or the fixed fee to $0.37 before the line is crossed.</p></div></details>
+      <details><summary>Why does payment cost change break-even ROAS?</summary><div class="a"><p>Break-even ROAS is 1 ÷ margin: at a 58% margin every ad dollar has to return 1.72×. Payment costs come out before ads, so the real floor is net revenue ÷ contribution — 1.84× on the default store. Reading the floor from the margin alone understates it by 0.11×; on the Low-margin preset it is 3.13× vs 3.50×.</p></div></details>
+      <details><summary>What does the rail shift assume?</summary><div class="a"><p>That the share of orders you enter can move to a cheaper rail — bank debit, wallet or ACH — at the percentage fee you type, with no fixed fee and the same chargeback rate. On the default store 20% of orders is 640; fees on them fall from $1,343 to $397, saving $946 a month and taking the take rate from 3.38% to 2.91% and break-even ROAS to 1.82×. The alternative rail pays as long as its fee is below 3.38%.</p></div></details>
+      <details><summary>Why 40% as the win-rate line?</summary><div class="a"><p>Below about a 40% win rate the representment work is usually not being done — evidence goes in late or not at all. The Shoes preset wins 12% of 21.6 disputes: 19.0 lost, $839 of margin gone. At 40% it would win 8.6 and save $267 a month. The line is a planning threshold, not a rule.</p></div></details>
+      <details><summary>When is the chargeback rate too thin to act on?</summary><div class="a"><p>Under 1,000 orders a month. The New store preset runs 420 orders — 1.89 disputes — so one dispute moves the rate by 0.24 points. Pool the last 90 days (about 1,260 orders at that pace) or wait for 1,000 orders — $68,000 of revenue at a $68 AOV — before setting the fee or rail mix on the rate.</p></div></details>
+      <details><summary>Does the calculator connect to my payment processor?</summary><div class="a"><p>No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 10 inputs in the URL, Copy CSV hands the payment ledger and the chargeback-rate ladder to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the orders, AOV, margin, fee schedule, chargeback rate, win rate and rail fee you enter. Processing fees are charged on gross revenue and are not refunded on a chargeback; the cheaper rail is assumed to carry the same chargeback rate.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 24 free tools + 5 actors</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · PAYMENT PROCESSING FEE, CHARGEBACK &amp; PAYMENT-RAIL CALCULATOR</p>
+  <p class="pr-title">Take rate, payment drag, break-even ROAS and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The store and the fee schedule</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-take"></div>
+    <div class="chart" id="pr-kept"></div>
+  </div>
+  <table><thead><tr><th>Line</th><th>Per month</th><th>Per order</th><th>% of margin</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+  <table><thead><tr><th>CB rate</th><th>CB cost</th><th>Drag</th><th>Contrib.</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  <table><thead><tr><th>Where the shifted orders go</th><th>Amount / month</th></tr></thead><tbody id="pr-money"></tbody></table>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. Processing fees are charged on gross revenue and are not refunded on a chargeback; the cheaper rail is assumed to carry the same chargeback rate. hmadae.github.io/tools/payment-fee-chargeback-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function usdSign(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (x > 0) return '+$' + usd(x, d).slice(1);
+    return usd(x, d);
+  }
+  function pct(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return (x * 100).toFixed(d).replace('-', '−') + '%';
+  }
+  function f1(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(1).replace('-', '−'); }
+  function f2(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(2).replace('-', '−'); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+
+  var FIELD_IDS = ['orders', 'aov', 'marginPct', 'feePct', 'feeFixed', 'cbRatePct', 'cbFee', 'winRatePct',
+    'altSharePct', 'altFeePct'];
+  var MAXV = {orders: 10000000, aov: 10000, marginPct: 95, feePct: 20, feeFixed: 20,
+    cbRatePct: 20, cbFee: 500, winRatePct: 100, altSharePct: 100, altFeePct: 20};
+  var MINV = {orders: 100, aov: 1, marginPct: 1, feePct: 0, feeFixed: 0,
+    cbRatePct: 0, cbFee: 0, winRatePct: 0, altSharePct: 0, altFeePct: 0};
+
+  var CB_LINE = 0.65;
+  var WIN_LINE = 40;
+  var TAKE_LINE = 0.035;
+  var DRAG_LINE = 0.10;
+  var MIN_ORDERS = 1000;
+
+  var PRESETS = {
+    healthy: {orders: 3200, aov: 62, marginPct: 58, feePct: 2.9, feeFixed: 0.30, cbRatePct: 0.45, cbFee: 18, winRatePct: 45, altSharePct: 20, altFeePct: 1.0},
+    cbOver: {orders: 2600, aov: 78, marginPct: 52, feePct: 2.9, feeFixed: 0.30, cbRatePct: 1.20, cbFee: 18, winRatePct: 45, altSharePct: 15, altFeePct: 1.0},
+    marginDrained: {orders: 4800, aov: 34, marginPct: 32, feePct: 2.6, feeFixed: 0.20, cbRatePct: 0.40, cbFee: 18, winRatePct: 45, altSharePct: 25, altFeePct: 1.0},
+    expensiveRail: {orders: 2200, aov: 85, marginPct: 60, feePct: 4.4, feeFixed: 0.30, cbRatePct: 0.30, cbFee: 20, winRatePct: 50, altSharePct: 30, altFeePct: 1.2},
+    noRepresentment: {orders: 3600, aov: 92, marginPct: 48, feePct: 2.9, feeFixed: 0.30, cbRatePct: 0.60, cbFee: 18, winRatePct: 12, altSharePct: 18, altFeePct: 1.0},
+    thinData: {orders: 420, aov: 68, marginPct: 55, feePct: 2.9, feeFixed: 0.30, cbRatePct: 0.45, cbFee: 18, winRatePct: 40, altSharePct: 20, altFeePct: 1.0}
+  };
+
+  var WATCH = 'chargeback rate ≤ 0.65% of orders · win rate ≥ 40% of disputes · take rate ≤ 3.5% of revenue · payment cost ≤ 10% of product margin · ≥ 1,000 orders in the month';
+
+  var LADDER_RATES = [0, 0.25, 0.65, 1.0, 1.5, 2.0];
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    return o;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M); M.ladder = [];
+      return M;
+    }
+    var i, k;
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (typeof inp[k] !== 'number' || !isFinite(inp[k])) return bad();
+    }
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (inp[k] > MAXV[k] || inp[k] < MINV[k]) return bad();
+    }
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id] + 0; });
+    M.inp = I;
+
+    var m = I.marginPct / 100;
+    var w = I.winRatePct / 100;
+    var alt = I.altSharePct / 100;
+
+    var revenue = I.orders * I.aov;
+    var grossMargin = revenue * m;
+    var processing = revenue * I.feePct / 100 + I.orders * I.feeFixed;
+    var takeRate = processing / revenue;
+    var procPerOrder = processing / I.orders;
+    var feeDrag = processing / grossMargin;
+
+    var disputes = I.orders * I.cbRatePct / 100;
+    var won = disputes * w;
+    var lost = disputes - won;
+    var disputeFee = disputes * I.cbFee;
+    var lostRevenue = lost * I.aov;
+    var lostMargin = lostRevenue * m;
+    var cbCost = disputeFee + lostMargin;
+    var cbDrag = cbCost / grossMargin;
+    var totalDrag = (processing + cbCost) / grossMargin;
+
+    var netRevenue = revenue - lostRevenue;
+    var contribution = netRevenue * m - processing - disputeFee;
+    var beRoasBase = 1 / m;
+    var beRoas = Math.abs(contribution) > 1e-12 ? netRevenue / contribution : null;
+    var beLift = beRoas != null ? (beRoas - beRoasBase) : null;
+
+    var costPerOrder = (processing + cbCost) / I.orders;
+    var keptPerOrder = contribution / I.orders;
+    var costPerDispute = I.cbFee + (1 - w) * I.aov * m;
+    var lostPerDispute = (1 - w) * I.aov * m;
+    var perTenth = I.orders * 0.001 * costPerDispute;
+
+    var lineDisputes = CB_LINE / 100 * I.orders;
+    var savingAtLine = (disputes - lineDisputes) * costPerDispute;
+    var cbCutPts = I.cbRatePct - CB_LINE;
+
+    var lineCost = DRAG_LINE * grossMargin;
+    var excessCost = processing + cbCost - lineCost;
+    var excessTake = processing - TAKE_LINE * revenue;
+
+    var denomRate = I.orders * costPerDispute;
+    var dragLineRate = denomRate > 1e-12 ? (lineCost - processing) / denomRate : null;
+    var beCbRate = denomRate > 1e-12 ? (grossMargin - processing) / denomRate : null;
+    var cbCostAtLine = (CB_LINE / 100) * denomRate;
+    var takeCeil = (lineCost - cbCost) / revenue;
+    var marginNeeded = netRevenue > 1e-12 ? (processing + cbCost) / (DRAG_LINE * netRevenue) : null;
+    var feeCutNeeded = processing - (lineCost - cbCost);
+
+    var allowance = lineCost - processing;
+    var winRateNeeded;
+    if (allowance >= cbCost - 1e-9) winRateNeeded = 0;
+    else if (allowance < disputeFee - 1e-9 || disputes <= 1e-12) winRateNeeded = null;
+    else {
+      var lostAllowed = (allowance - disputeFee) / (I.aov * m);
+      winRateNeeded = 1 - lostAllowed / disputes;
+    }
+
+    var aovLine = (TAKE_LINE > I.feePct / 100 && I.feeFixed > 0) ? (I.feeFixed / (TAKE_LINE - I.feePct / 100)) : null;
+    var feeCeil = (TAKE_LINE * I.aov - I.feeFixed) / I.aov * 100;
+    var fixedCeil = TAKE_LINE * I.aov - I.feePct / 100 * I.aov;
+
+    var movedOrders = I.orders * alt;
+    var feesTodayMoved = movedOrders * (I.aov * I.feePct / 100 + I.feeFixed);
+    var altFees = movedOrders * I.aov * I.altFeePct / 100;
+    var railSaving = feesTodayMoved - altFees;
+    var railPerOrder = movedOrders > 1e-12 ? railSaving / movedOrders : 0;
+    var processingAfter = processing - railSaving;
+    var takeRateAfter = processingAfter / revenue;
+    var contributionAfter = contribution + railSaving;
+    var beRoasAfter = Math.abs(contributionAfter) > 1e-12 ? netRevenue / contributionAfter : null;
+    var dragAfter = (processingAfter + cbCost) / grossMargin;
+    var altBeRate = takeRate;
+    var perOrderSaving = (I.aov * I.feePct / 100 + I.feeFixed) - I.aov * I.altFeePct / 100;
+
+    var railShareForTake;
+    if (excessTake > 1e-9) railShareForTake = perOrderSaving > 1e-12 ? excessTake / (I.orders * perOrderSaving) : null;
+    else railShareForTake = 0;
+    var railShareForDrag;
+    if (excessCost > 1e-9) railShareForDrag = perOrderSaving > 1e-12 ? excessCost / (I.orders * perOrderSaving) : null;
+    else railShareForDrag = 0;
+
+    var winSaving = w < WIN_LINE / 100 ? (WIN_LINE / 100 - w) * disputes * I.aov * m : 0;
+    var wonAtLine = disputes * WIN_LINE / 100;
+    var cbCostAfterWin = cbCost - winSaving;
+    var oneDisputePts = 100 / I.orders;
+
+    M.m = m; M.w = w; M.alt = alt;
+    M.revenue = revenue; M.grossMargin = grossMargin; M.processing = processing; M.takeRate = takeRate;
+    M.procPerOrder = procPerOrder; M.feeDrag = feeDrag;
+    M.disputes = disputes; M.won = won; M.lost = lost; M.disputeFee = disputeFee;
+    M.lostRevenue = lostRevenue; M.lostMargin = lostMargin; M.cbCost = cbCost; M.cbDrag = cbDrag;
+    M.totalDrag = totalDrag;
+    M.netRevenue = netRevenue; M.contribution = contribution; M.beRoasBase = beRoasBase;
+    M.beRoas = beRoas; M.beLift = beLift;
+    M.costPerOrder = costPerOrder; M.keptPerOrder = keptPerOrder; M.costPerDispute = costPerDispute;
+    M.lostPerDispute = lostPerDispute; M.perTenth = perTenth;
+    M.lineDisputes = lineDisputes; M.savingAtLine = savingAtLine; M.cbCutPts = cbCutPts;
+    M.lineCost = lineCost; M.excessCost = excessCost; M.excessTake = excessTake;
+    M.dragLineRate = dragLineRate; M.beCbRate = beCbRate; M.cbCostAtLine = cbCostAtLine;
+    M.takeCeil = takeCeil; M.marginNeeded = marginNeeded; M.feeCutNeeded = feeCutNeeded;
+    M.winRateNeeded = winRateNeeded; M.aovLine = aovLine; M.feeCeil = feeCeil; M.fixedCeil = fixedCeil;
+    M.movedOrders = movedOrders; M.feesTodayMoved = feesTodayMoved; M.altFees = altFees;
+    M.railSaving = railSaving; M.railPerOrder = railPerOrder; M.processingAfter = processingAfter;
+    M.takeRateAfter = takeRateAfter; M.contributionAfter = contributionAfter; M.beRoasAfter = beRoasAfter;
+    M.dragAfter = dragAfter; M.altBeRate = altBeRate; M.perOrderSaving = perOrderSaving;
+    M.railShareForTake = railShareForTake; M.railShareForDrag = railShareForDrag;
+    M.winSaving = winSaving; M.wonAtLine = wonAtLine; M.cbCostAfterWin = cbCostAfterWin;
+    M.oneDisputePts = oneDisputePts;
+
+    var eps = 1e-9;
+    M.g1 = I.cbRatePct <= CB_LINE + eps;
+    M.g2 = (disputes <= 1e-12) || (I.winRatePct >= WIN_LINE - eps);
+    M.g3 = takeRate <= TAKE_LINE + eps;
+    M.g4 = totalDrag <= DRAG_LINE + eps;
+    M.g5 = I.orders >= MIN_ORDERS - eps;
+    M.gates = (M.g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+
+    M.ladder = ladderRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    return M;
+  }
+
+  function makeRow(M, r, yours){
+    var I = M.inp;
+    var disputes = I.orders * r / 100;
+    var lost = disputes * (1 - M.w);
+    var cbCost = disputes * I.cbFee + lost * I.aov * M.m;
+    var drag = (M.processing + cbCost) / M.grossMargin;
+    var netRev = M.revenue - lost * I.aov;
+    var contrib = M.grossMargin - M.processing - cbCost;
+    var be = Math.abs(contrib) > 1e-12 ? netRev / contrib : null;
+    return {r: r, disputes: disputes, lost: lost, cbCost: cbCost, drag: drag, contrib: contrib,
+      beRoas: be, yours: !!yours, clear: r <= CB_LINE + 1e-9};
+  }
+
+  function ladderRows(M){
+    var mine = M.inp.cbRatePct;
+    var vals = LADDER_RATES.concat([mine]);
+    vals.sort(function(a, b){ return a - b; });
+    var out = [], i;
+    for (i = 0; i < vals.length; i++){
+      var v = vals[i];
+      if (out.length && Math.abs(v - out[out.length - 1].r) <= 1e-9){
+        out[out.length - 1].yours = out[out.length - 1].yours || Math.abs(v - mine) < 1e-9;
+        continue;
+      }
+      out.push(makeRow(M, v, Math.abs(v - mine) < 1e-9));
+    }
+    return out;
+  }
+
+  function classify(M){
+    if (!M.ok){
+      var v = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.verdict = v; M.classKey = 'invalid';
+      return v;
+    }
+    var r = M.inp.cbRatePct;
+    if (!M.g1){
+      v = {pill: 'CHARGEBACKS OVER THE LINE — ' + pct(r / 100, 2) + ' OF ORDERS vs 0.65% LINE · ' + usd(M.cbCost) + ' A MONTH',
+        cls: 'pill--bad', key: 'cbOver'};
+    } else if (!M.g4){
+      v = {pill: 'FEES DRAIN THE MARGIN — ' + pct(M.totalDrag) + ' OF PRODUCT MARGIN ON PAYMENT COSTS (LINE 10%)',
+        cls: 'pill--bad', key: 'marginDrained'};
+    } else if (!M.g3){
+      v = {pill: 'EXPENSIVE RAIL — TAKE RATE ' + pct(M.takeRate, 2) + ' vs 3.5% LINE · ' + usd(M.processing) + ' A MONTH IN PROCESSING',
+        cls: 'pill--warn', key: 'expensiveRail'};
+    } else if (!M.g2){
+      v = {pill: 'DISPUTES LEFT UNWORKED — WIN RATE ' + pct(M.w) + ' vs 40% LINE · ' + grp(M.lost) + ' DISPUTES LOST',
+        cls: 'pill--warn', key: 'noRepresentment'};
+    } else if (!M.g5){
+      v = {pill: 'THIN DATA — ONLY ' + grp(M.inp.orders) + ' ORDERS IN THE MONTH (LINE 1,000)',
+        cls: 'pill--warn', key: 'thinData'};
+    } else {
+      var sv = M.railSaving;
+      var tail = sv >= -1e-9 ? ('SAVES ' + usd(sv) + ' A MONTH') : ('COSTS ' + usd(-sv) + ' A MONTH');
+      v = {pill: 'PAYMENT COSTS UNDER CONTROL — TAKE RATE ' + pct(M.takeRate, 2) + ' · DRAG ' + pct(M.totalDrag) + ' · RAIL SHIFT ' + pct(M.alt, 0) + ' ' + tail + ' · 5 OF 5 GATES',
+        cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the ten inputs — orders, AOV, margin, the fee % and fixed fee, the chargeback rate and fee, the win rate, and the rail shift',
+        text: 'Enter monthly orders and the average order value, the product margin % (after COGS, before payment fees), the processor\'s percentage fee and fixed fee per transaction, the share of orders that come back as chargebacks and the fee per dispute, the share of disputes you win, and the share of orders you would move to a cheaper rail with its fee %.',
+        watch: WATCH};
+    }
+    if (k === 'cbOver'){
+      var text = 'At ' + pct(I.cbRatePct / 100, 2) + ' of ' + grp(I.orders) + ' orders the store takes ' + f1(M.disputes) + ' chargebacks a month — ' + f2(M.cbCutPts) + ' points over the 0.65% line, which is ' + f1(M.lineDisputes) + ' disputes — costing ' + usd(M.cbCost) + ': ' + usd(M.disputeFee) + ' in fees and ' + usd(M.lostMargin) + ' of lost margin on ' + grp(M.lost) + ' orders. A chargeback costs ' + usd(M.costPerDispute, 2) + ' on this store: the ' + usd(I.cbFee, 2) + ' fee plus ' + usd(M.lostPerDispute, 2) + ' of margin on a lost order. Every 0.1 point of rate is ' + usd(M.perTenth) + ' a month. Bring the rate to 0.65% or below — ' + grp(M.disputes - M.lineDisputes) + ' fewer disputes — and the bill falls by ' + usd(M.savingAtLine) + ' a month (' + usd(M.savingAtLine * 12) + ' a year). Fix it at the source: a clear billing descriptor, 3-D Secure on high-risk orders, tracking that reaches the door, and a 24-hour reply to ‘item not received’.';
+      return {tag: 'FIX #1 · BRING THE CHARGEBACK RATE UNDER 0.65%', pillCls: 'pill--bad',
+        title: 'Chargebacks run at ' + pct(I.cbRatePct / 100, 2) + ' of orders — ' + f1(M.disputes) + ' disputes a month, ' + f2(M.cbCutPts) + ' points over the 0.65% line',
+        text: text, watch: WATCH};
+    }
+    if (k === 'marginDrained'){
+      var share = M.railShareForDrag == null ? '—' : pct(M.railShareForDrag);
+      var text2 = 'Processing fees of ' + usd(M.processing) + ' (' + pct(M.takeRate, 2) + ' of revenue — a ' + f2(I.feePct) + '% + ' + usd(I.feeFixed, 2) + ' fee on a ' + usd(I.aov) + ' order) and ' + usd(M.cbCost) + ' of chargebacks are ' + pct(M.totalDrag) + ' of the ' + usd(M.grossMargin) + ' product margin; the 10% line is ' + usd(M.lineCost) + ' and the store is ' + usd(M.excessCost) + ' over it. At this margin every 0.1 point of take rate is ' + usd(M.perTenth) + ' a month, and even a zero chargeback rate leaves a ' + pct(M.feeDrag, 2) + ' drag. Three ways under the line: raise product margin from ' + pct(I.marginPct / 100) + ' to ' + pct(M.marginNeeded) + ', cut the take rate from ' + pct(M.takeRate, 2) + ' to ' + pct(M.takeCeil, 2) + ' (the fee % from ' + f2(I.feePct) + '% to ' + f2(M.feeCeil) + '% at this AOV), or move ' + share + ' of orders to the ' + f1(I.altFeePct) + '% rail — the ' + pct(M.alt, 0) + ' split you entered saves ' + usd(M.railSaving) + ' a month and brings the drag to ' + pct(M.dragAfter) + '. A win rate cannot fix this one: even winning every dispute leaves the ' + usd(M.disputeFee) + ' of dispute fees.';
+      return {tag: 'FIX #1 · CUT THE FEE OR RAISE THE MARGIN', pillCls: 'pill--bad',
+        title: 'Payment costs take ' + pct(M.totalDrag) + ' of product margin — ' + usd(M.processing + M.cbCost) + ' a month against a 10% line (' + usd(M.excessCost) + ' over)',
+        text: text2, watch: WATCH};
+    }
+    if (k === 'expensiveRail'){
+      var share2 = M.railShareForTake == null ? '—' : pct(M.railShareForTake);
+      var feeFix = M.fixedCeil > 1e-9
+        ? ('or the fixed fee at most ' + usd(M.fixedCeil, 2) + ' (today ' + usd(I.feeFixed, 2) + ')')
+        : '— the fixed fee is not the obstacle';
+      var text3 = 'At a ' + f2(I.feePct) + '% + ' + usd(I.feeFixed, 2) + ' fee on a ' + usd(I.aov) + ' order the processor keeps ' + usd(M.procPerOrder, 2) + ' of every order — ' + pct(M.takeRate, 2) + ' of revenue, not ' + f2(I.feePct) + '%. The 3.5% line allows ' + usd(TAKE_LINE * M.revenue) + ' a month; the store pays ' + usd(M.processing) + ', ' + usd(M.excessTake) + ' over. At this AOV the fee % can be at most ' + f2(M.feeCeil) + '% (today ' + f2(I.feePct) + '%) ' + feeFix + '. Moving ' + share2 + ' of orders to the ' + f1(I.altFeePct) + '% rail reaches the line — the ' + pct(M.alt, 0) + ' split you entered saves ' + usd(M.railSaving) + ' a month and takes the take rate to ' + pct(M.takeRateAfter, 2) + '. Renegotiate the rate at volume, turn on a bank-debit or wallet option at checkout, and route high-ticket orders away from premium cards.';
+      return {tag: 'FIX #1 · MOVE OFF THE EXPENSIVE RAIL', pillCls: 'pill--warn',
+        title: 'Effective take rate ' + pct(M.takeRate, 2) + ' — ' + usd(M.processing) + ' a month of processing fees against the 3.5% line',
+        text: text3, watch: WATCH};
+    }
+    if (k === 'noRepresentment'){
+      var text4 = 'At a ' + pct(M.w) + ' win rate, ' + f1(M.won) + ' of ' + f1(M.disputes) + ' chargebacks are won and ' + f1(M.lost) + ' are lost — ' + usd(M.lostRevenue) + ' of revenue and ' + usd(M.lostMargin) + ' of margin gone. A lost dispute costs ' + usd(M.lostPerDispute, 2) + ' of margin on top of the ' + usd(I.cbFee, 2) + ' fee. Winning at 40% (the line) would make ' + f1(M.wonAtLine) + ' disputes a month and save ' + usd(M.winSaving) + '; chargeback cost would fall from ' + usd(M.cbCost) + ' to ' + usd(M.cbCostAfterWin) + '. Work every dispute before the deadline: the tracking number, the delivery scan, the card-holder name and IP match, and the return policy as it was shown at checkout. An unanswered dispute is a lost one.';
+      return {tag: 'FIX #1 · WORK THE DISPUTES', pillCls: 'pill--warn',
+        title: 'Win rate ' + pct(M.w) + ' — ' + f1(M.lost) + ' of ' + f1(M.disputes) + ' disputes lost, ' + usd(M.lostMargin) + ' of margin gone a month',
+        text: text4, watch: WATCH};
+    }
+    if (k === 'thinData'){
+      var text5 = 'At ' + f1(M.disputes) + ' disputes a month, one dispute moves the chargeback rate by ' + f2(M.oneDisputePts) + ' points. Pool the last 90 days (about ' + grp(I.orders * 3) + ' orders at this pace) or wait for ' + grp(MIN_ORDERS) + ' orders a month — ' + usd(MIN_ORDERS * I.aov) + ' of revenue at this AOV — before setting the fee or the rail mix on the rate. Until then trust the take rate (' + pct(M.takeRate, 2) + ', ' + usd(M.processing) + ' a month) and the fee structure: the ' + pct(I.cbRatePct / 100, 2) + ' chargeback rate is a guess, and the store is ' + grp(MIN_ORDERS - I.orders) + ' away from the 1,000-order line.';
+      return {tag: 'FIX #1 · WAIT FOR 1,000 ORDERS', pillCls: 'pill--warn',
+        title: 'Only ' + grp(I.orders) + ' orders this month — under the 1,000-order line where the chargeback rate is a measurement',
+        text: text5, watch: WATCH};
+    }
+    var text6 = 'Processing fees are ' + usd(M.processing) + ' a month (' + pct(M.takeRate, 2) + ' of revenue — ' + usd(M.procPerOrder, 2) + ' an order) and chargebacks add ' + usd(M.cbCost) + ' (' + f1(M.disputes) + ' disputes, ' + f1(M.lost) + ' lost) — ' + pct(M.totalDrag) + ' of the ' + usd(M.grossMargin) + ' product margin, inside the 10% line. Break-even ROAS is ' + f2(M.beRoasBase) + '× before payment costs and ' + f2(M.beRoas) + '× after. Moving ' + pct(M.alt, 0) + ' of orders to the ' + f1(I.altFeePct) + '% rail saves ' + usd(M.railSaving) + ' a month and takes break-even ROAS to ' + f2(M.beRoasAfter) + '×. Keep the take rate under 3.5%, re-check the chargeback rate monthly against the 0.65% line, and quote break-even ROAS at ' + f2(M.beRoas) + '× — not ' + f2(M.beRoasBase) + '×.';
+    return {tag: 'FIX #1 · KEEP IT AND TEST THE RAIL', pillCls: 'pill--good',
+      title: 'Take rate ' + pct(M.takeRate, 2) + ', drag ' + pct(M.totalDrag) + ' and a ' + usd(M.railSaving) + '-a-month rail shift — 5 of 5 gates',
+      text: text6, watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return [
+        {tag: 'ORDERS', text: 'Monthly orders, average order value, and product margin % — after COGS, before payment fees.'},
+        {tag: 'FEES', text: 'The processor\'s percentage fee and fixed fee per transaction, and the fee % of the cheaper rail you would test.'},
+        {tag: 'DISPUTES', text: 'Chargebacks as % of orders, the fee per dispute, the share you win, and the share of orders to move to the cheaper rail.'}
+      ];
+    }
+    if (k === 'cbOver'){
+      return [
+        {tag: 'LINE', text: 'Cut chargebacks from ' + pct(I.cbRatePct / 100, 2) + ' to 0.65%: ' + f1(M.disputes) + ' → ' + f1(M.lineDisputes) + ' disputes a month, ' + usd(M.savingAtLine) + ' saved.'},
+        {tag: 'COST', text: 'One chargeback costs ' + usd(M.costPerDispute, 2) + ': the ' + usd(I.cbFee, 2) + ' fee plus ' + usd(M.lostPerDispute, 2) + ' of margin on a lost order; 0.1 point of rate is ' + usd(M.perTenth) + ' a month.'},
+        {tag: 'SOURCE', text: 'Billing descriptor, 3-D Secure on high-risk orders, tracking that reaches the door, and a 24-hour reply to ‘item not received’.'}
+      ];
+    }
+    if (k === 'marginDrained'){
+      var share = M.railShareForDrag == null ? '—' : pct(M.railShareForDrag);
+      return [
+        {tag: 'MARGIN', text: 'Raise product margin from ' + pct(I.marginPct / 100) + ' to ' + pct(M.marginNeeded) + ' — ' + usd(M.excessCost) + ' a month over the 10% line.'},
+        {tag: 'RAIL', text: 'Cut the take rate from ' + pct(M.takeRate, 2) + ' to ' + pct(M.takeCeil, 2) + ' — a lower fee %, or move ' + share + ' of orders to the ' + f1(I.altFeePct) + '% rail (' + usd(M.railSaving) + ' a month at today’s ' + pct(M.alt, 0) + ' split).'},
+        {tag: 'FREEZE', text: 'Chargebacks are not the cause — ' + usd(M.cbCost) + ' of ' + usd(M.processing + M.cbCost) + '; even a zero chargeback rate leaves a ' + pct(M.feeDrag, 2) + ' drag.'}
+      ];
+    }
+    if (k === 'expensiveRail'){
+      var share2 = M.railShareForTake == null ? '—' : pct(M.railShareForTake);
+      var lineTxt = M.fixedCeil > 1e-9
+        ? ('Cut the take rate from ' + pct(M.takeRate, 2) + ' to 3.5%: fee % ' + f2(I.feePct) + '% → ' + f2(M.feeCeil) + '% or fixed fee ' + usd(I.feeFixed, 2) + ' → ' + usd(M.fixedCeil, 2) + ' at this AOV.')
+        : ('Cut the take rate from ' + pct(M.takeRate, 2) + ' to 3.5%: fee % ' + f2(I.feePct) + '% → ' + f2(M.feeCeil) + '% at this AOV — the fixed fee is not the problem.');
+      return [
+        {tag: 'LINE', text: lineTxt},
+        {tag: 'RAIL', text: 'Move ' + share2 + ' of orders to the ' + f1(I.altFeePct) + '% rail — the ' + pct(M.alt, 0) + ' split saves ' + usd(M.railSaving) + ' a month and takes the take rate to ' + pct(M.takeRateAfter, 2) + '.'},
+        {tag: 'TERMS', text: 'Renegotiate the rate at volume and add a bank-debit or wallet option at checkout.'}
+      ];
+    }
+    if (k === 'noRepresentment'){
+      return [
+        {tag: 'WIN', text: 'Raise the win rate from ' + pct(M.w) + ' to 40%: ' + f1(M.won) + ' → ' + f1(M.wonAtLine) + ' disputes won a month, ' + usd(M.winSaving) + ' saved.'},
+        {tag: 'COST', text: 'A lost dispute costs ' + usd(M.lostPerDispute, 2) + ' of margin plus the ' + usd(I.cbFee, 2) + ' fee — ' + usd(M.lostMargin) + ' a month today.'},
+        {tag: 'EVIDENCE', text: 'Submit tracking, the delivery scan, the name and IP match and the checkout policy for every dispute before the deadline.'}
+      ];
+    }
+    if (k === 'thinData'){
+      return [
+        {tag: 'POOL', text: 'Use the last 90 days of orders — ' + grp(I.orders) + ' a month is under the 1,000-order line.'},
+        {tag: 'WAIT', text: 'At ' + grp(I.orders) + ' orders a month one dispute moves the rate by ' + f2(M.oneDisputePts) + ' points; 1,000 orders is ' + usd(MIN_ORDERS * I.aov) + ' of revenue at this AOV.'},
+        {tag: 'TRUST', text: 'Until then trust the take rate (' + pct(M.takeRate, 2) + ') and the fee structure — the ' + pct(I.cbRatePct / 100, 2) + ' chargeback rate is a guess.'}
+      ];
+    }
+    return [
+      {tag: 'RAIL', text: 'Move ' + pct(M.alt, 0) + ' of orders to the ' + f1(I.altFeePct) + '% rail — ' + usd(M.railSaving) + ' a month, break-even ROAS ' + f2(M.beRoas) + '× → ' + f2(M.beRoasAfter) + '×.'},
+      {tag: 'WATCH', text: 'Chargebacks are ' + pct(I.cbRatePct / 100, 2) + ' of orders (line 0.65%) at a ' + pct(M.w) + ' win rate — one chargeback costs ' + usd(M.costPerDispute, 2) + '.'},
+      {tag: 'FLOOR', text: 'Quote break-even ROAS at ' + f2(M.beRoas) + '×, not ' + f2(M.beRoasBase) + '× — payment costs add ' + f2(M.beLift) + '× to the floor.'}
+    ];
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      return 'A value is out of range. Check that every input sits inside the range the form shows: orders 100–10,000,000, AOV $1–$10,000, margin 1–95%, fee % 0–20%, fixed fee $0–$20, chargeback rate 0–20%, chargeback fee $0–$500, win rate 0–100%, rail share 0–100%, rail fee % 0–20%.';
+    }
+    var I = M.inp;
+    if (M.classKey === 'cbOver'){
+      return 'Chargebacks run at <b>' + pct(I.cbRatePct / 100, 2) + '</b> of ' + grp(I.orders) + ' orders — <b>' + f1(M.disputes) + '</b> a month against the <b>0.65%</b> line (' + f1(M.lineDisputes) + ' disputes), ' + f2(M.cbCutPts) + ' points over. They cost <b>' + usd(M.cbCost) + '</b>: ' + usd(M.disputeFee) + ' of fees and ' + usd(M.lostMargin) + ' of lost margin on ' + grp(M.lost) + ' orders lost. One chargeback costs <b>' + usd(M.costPerDispute, 2) + '</b> — the ' + usd(I.cbFee, 2) + ' fee plus ' + usd(M.lostPerDispute, 2) + ' of margin — and every 0.1 point of rate is ' + usd(M.perTenth) + ' a month.';
+    }
+    if (M.classKey === 'marginDrained'){
+      return 'Processing fees of <b>' + usd(M.processing) + '</b> (' + pct(M.takeRate, 2) + ' of revenue) and <b>' + usd(M.cbCost) + '</b> of chargebacks are <b>' + pct(M.totalDrag) + '</b> of the ' + usd(M.grossMargin) + ' product margin — ' + usd(M.excessCost) + ' over the 10% line (' + usd(M.lineCost) + '). Break-even ROAS is ' + f2(M.beRoasBase) + '× before payment costs and <b>' + f2(M.beRoas) + '×</b> after. The take rate (' + pct(M.takeRate, 2) + ') is inside the 3.5% line; the margin of ' + pct(I.marginPct / 100) + ' is not: even a zero chargeback rate leaves a ' + pct(M.feeDrag, 2) + ' drag.';
+    }
+    if (M.classKey === 'expensiveRail'){
+      return 'The processor keeps <b>' + usd(M.procPerOrder, 2) + '</b> of every ' + usd(I.aov) + ' order — a <b>' + pct(M.takeRate, 2) + '</b> take rate against the 3.5% line. That is <b>' + usd(M.processing) + '</b> a month, ' + usd(M.excessTake) + ' over the line (' + usd(TAKE_LINE * M.revenue) + '). Break-even ROAS is ' + f2(M.beRoasBase) + '× before payment costs and <b>' + f2(M.beRoas) + '×</b> after. At this AOV the fee % can be at most ' + f2(M.feeCeil) + '% (today ' + f2(I.feePct) + '%) to clear 3.5%.';
+    }
+    if (M.classKey === 'noRepresentment'){
+      return 'A <b>' + pct(M.w) + '</b> win rate: ' + f1(M.won) + ' of ' + f1(M.disputes) + ' chargebacks won, <b>' + f1(M.lost) + '</b> lost — <b>' + usd(M.lostRevenue) + '</b> of revenue and <b>' + usd(M.lostMargin) + '</b> of margin gone. A lost dispute costs ' + usd(M.lostPerDispute, 2) + ' of margin on top of the ' + usd(I.cbFee, 2) + ' fee. At the 40% line the store would win ' + f1(M.wonAtLine) + ' disputes and save <b>' + usd(M.winSaving) + '</b> a month; the chargeback rate itself (' + pct(I.cbRatePct / 100, 2) + ') is inside the 0.65% line.';
+    }
+    if (M.classKey === 'thinData'){
+      return 'Only <b>' + grp(I.orders) + '</b> orders this month — under the 1,000-order line where the chargeback rate is a measurement. ' + f1(M.disputes) + ' disputes a month; one dispute moves the rate by ' + f2(M.oneDisputePts) + ' points. The take rate (<b>' + pct(M.takeRate, 2) + '</b>), processing fees (<b>' + usd(M.processing) + '</b>) and drag (<b>' + pct(M.totalDrag) + '</b>) hold; the ' + pct(I.cbRatePct / 100, 2) + ' chargeback rate is a guess.';
+    }
+    return 'Processing fees are <b>' + usd(M.processing) + '</b> a month — <b>' + pct(M.takeRate, 2) + '</b> of revenue, ' + usd(M.procPerOrder, 2) + ' an order, against the 3.5% line — and chargebacks add <b>' + usd(M.cbCost) + '</b> (' + f1(M.disputes) + ' disputes, ' + f1(M.lost) + ' lost). Together <b>' + pct(M.totalDrag) + '</b> of the ' + usd(M.grossMargin) + ' product margin, inside the 10% line. Break-even ROAS is ' + f2(M.beRoasBase) + '× before payment costs and <b>' + f2(M.beRoas) + '×</b> after. Moving <b>' + pct(M.alt, 0) + '</b> of orders to the ' + f1(I.altFeePct) + '% rail saves <b>' + usd(M.railSaving) + '</b> a month and takes break-even ROAS to ' + f2(M.beRoasAfter) + '×.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Chargebacks</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var r = M.inp.cbRatePct;
+    var rows = [
+      ['Chargebacks', M.g1, r > 0 ? clamp(CB_LINE / r, 0, 1) : 1, pct(r / 100, 2) + ' vs 0.65% line'],
+      ['Win rate', M.g2, M.disputes <= 1e-12 ? 1 : clamp(M.inp.winRatePct / WIN_LINE, 0, 1), pct(M.w) + ' vs 40% line'],
+      ['Take rate', M.g3, M.takeRate > 0 ? clamp(TAKE_LINE / M.takeRate, 0, 1) : 1, pct(M.takeRate, 2) + ' vs 3.5% line'],
+      ['Drag', M.g4, M.totalDrag > 0 ? clamp(DRAG_LINE / M.totalDrag, 0, 1) : 1, pct(M.totalDrag) + ' vs 10% line'],
+      ['Data', M.g5, clamp(M.inp.orders / MIN_ORDERS, 0, 1), grp(M.inp.orders) + ' orders vs 1,000']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: chargeback rate ≤ 0.65% of orders · win rate ≥ 40% of disputes · take rate ≤ 3.5% of revenue · payment cost ≤ 10% of product margin · ≥ 1,000 orders in the month.';
+    var fails = [];
+    if (!M.g1) fails.push('chargebacks (' + pct(M.inp.cbRatePct / 100, 2) + ' of orders vs 0.65% line)');
+    if (!M.g2) fails.push('win rate (' + pct(M.w) + ' vs 40% line)');
+    if (!M.g3) fails.push('take rate (' + pct(M.takeRate, 2) + ' vs 3.5% line)');
+    if (!M.g4) fails.push('drag (' + pct(M.totalDrag) + ' of margin vs 10% line)');
+    if (!M.g5) fails.push('data (' + grp(M.inp.orders) + ' orders vs 1,000)');
+    if (!fails.length) return 'All five gates pass: chargebacks are ' + pct(M.inp.cbRatePct / 100, 2) + ' of orders (line 0.65%), the win rate is ' + pct(M.w) + ' (line 40%), the take rate is ' + pct(M.takeRate, 2) + ' (line 3.5%), payment costs are ' + pct(M.totalDrag) + ' of margin (line 10%), and ' + grp(M.inp.orders) + ' orders clear the 1,000-order line.';
+    return 'Fails: ' + fails.join('; ') + '. Gates: chargeback rate ≤ 0.65% · win rate ≥ 40% · take rate ≤ 3.5% · drag ≤ 10% of margin · ≥ 1,000 orders.';
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + (fs || 11) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(5.5, fs * maxW / w);
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73';
+
+  // ---- chart 1: take rate vs order value ----
+  function takeSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 168 : 206;
+    if (!M.ok) return msgSvg(W, H, 'Enter the ten inputs to see the take-rate curve.', compact ? 10 : 11);
+    var I = M.inp;
+    var xMin = I.aov >= 10 ? 5 : I.aov / 2;
+    var xMax = Math.max(I.aov * 2, 100);
+    var x0 = compact ? 46 : 58, x1 = W - (compact ? 8 : 10);
+    var yTop = compact ? 34 : 42, yBase = H - (compact ? 28 : 30);
+    function rateAt(v){ return I.feePct / 100 + I.feeFixed / v; }
+    var vMax = Math.max(rateAt(xMin), TAKE_LINE, M.takeRate) * 1.15;
+    if (vMax < 1e-9) vMax = 1;
+    function xp(v){ return x0 + clamp((v - xMin) / (xMax - xMin), 0, 1) * (x1 - x0); }
+    function yp(v){ return yBase - clamp(v / vMax, 0, 1.2) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsS = compact ? 6.2 : 8.6, fsA = compact ? 6.2 : 8.4, fsL = compact ? 6.6 : 9;
+    var cross = M.aovLine;
+    var crossIn = cross != null && cross > xMin && cross < xMax;
+    var overAll = (cross == null) && (I.feePct / 100 >= TAKE_LINE);
+    var s = svgOpen(W, H, 'Processing take rate by order value: your ' + usd(I.aov) + ' order pays ' + pct(M.takeRate, 2) + ' against the 3.5% line.');
+    s += txt(6, compact ? 11 : 14, 'TAKE RATE vs ORDER VALUE · ' + f2(I.feePct) + '% + ' + usd(I.feeFixed, 2) + ' BY AOV', fsT, '#8e8981');
+    var xl = null;
+    if (overAll) xl = x0;
+    else if (crossIn) xl = xp(cross);
+    if (xl != null){
+      s += '<rect x="' + xl.toFixed(1) + '" y="' + yTop + '" width="' + Math.max(0, x1 - xl).toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#fbeee9"></rect>';
+    }
+    var yf = yp(TAKE_LINE);
+    s += '<line x1="' + x0 + '" y1="' + yf.toFixed(1) + '" x2="' + x1 + '" y2="' + yf.toFixed(1) + '" stroke="#b07a2a" stroke-width="1" stroke-dasharray="3 3"></line>';
+    s += '<line x1="' + x0 + '" y1="' + yBase + '" x2="' + x1 + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    // the curve: log-spaced samples of fee % + fixed / AOV
+    var N = 40, pts = [], i;
+    for (i = 0; i <= N; i++){
+      var xv = xMin * Math.pow(xMax / xMin, i / N);
+      pts.push(xp(xv).toFixed(1) + ',' + yp(rateAt(xv)).toFixed(1));
+    }
+    s += '<polyline fill="none" stroke="#2d2d33" stroke-width="' + (compact ? 1.6 : 2) + '" points="' + pts.join(' ') + '"></polyline>';
+    if (crossIn){
+      var xc = xp(cross);
+      s += '<line x1="' + xc.toFixed(1) + '" y1="' + yTop + '" x2="' + xc.toFixed(1) + '" y2="' + yBase + '" stroke="#a8432a" stroke-width="1" stroke-dasharray="2 3"></line>';
+    }
+    var xt = xp(I.aov), yt = yp(M.takeRate);
+    s += '<circle cx="' + xt.toFixed(1) + '" cy="' + yt.toFixed(1) + '" r="' + (compact ? 3 : 4) + '" fill="' + (M.g3 ? '#2f6b4a' : '#a8432a') + '" stroke="#ffffff" stroke-width="1"></circle>';
+    var lab = pct(M.takeRate, 2) + ' at ' + usd(I.aov);
+    var fl = fitFs(lab, fsL, (x1 - x0) * 0.5);
+    var rightSide = xt > x0 + (x1 - x0) * 0.55;
+    var ly = clamp(yt - (compact ? 9 : 13), yTop + fsL + 3, yBase - 3);
+    s += txt(rightSide ? xt - 5 : xt + 5, ly, lab, fl, M.g3 ? '#204d33' : '#8a3520', rightSide ? 'end' : 'start', '600');
+    var showTop = Math.abs(yp(vMax) - yf) > (compact ? 10 : 12);
+    if (showTop) s += txt(x0 - 3, yTop + fsA, pct(vMax, 1), fsA, '#8e8981', 'end');
+    if (yBase - yf >= (compact ? 12 : 14)) s += txt(x0 - 3, yf + 3, '3.5%', fsA, '#b07a2a', 'end');
+    else s += txt(x0 + 3, yf - 3, '3.5%', fsA, '#b07a2a', 'start');
+    s += txt(x0 - 3, yBase + 3, '0', fsA, '#8e8981', 'end');
+    var ticks = [xMin, I.aov, xMax];
+    if (crossIn) ticks.push(cross);
+    ticks.sort(function(a, b){ return a - b; });
+    var lastX = -999, lastW = 0;
+    var ty = yBase + (compact ? 10 : 12);
+    ticks.forEach(function(tv){
+      var label = usd(tv);
+      var lw = tw(label, fsA) + 3;
+      var px = clamp(xp(tv), x0 + lw / 2, x1 - lw / 2);
+      if (px - lw / 2 < lastX + lastW + 2) return;
+      s += txt(px, ty, label, fsA, '#8e8981', 'middle');
+      lastX = px - lw / 2; lastW = lw;
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function takeNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the take-rate curve.';
+    var I = M.inp;
+    var head = 'Processing take rate at every order value from ' + usd(I.aov >= 10 ? 5 : I.aov / 2) + ' to ' + usd(Math.max(I.aov * 2, 100)) + ' at the ' + f2(I.feePct) + '% + ' + usd(I.feeFixed, 2) + ' fee you entered. It falls toward the ' + f2(I.feePct) + '% percentage fee as the order grows — the fixed fee is ' + pct(I.feeFixed / I.aov, 2) + ' of a ' + usd(I.aov) + ' order — ' + pct((I.feeFixed / I.aov) / M.takeRate) + ' of the ' + pct(M.takeRate, 2) + ' take rate. The amber dashed line is the 3.5% take-rate line. ';
+    if (M.aovLine != null && M.aovLine > (I.aov >= 10 ? 5 : I.aov / 2) && M.aovLine < Math.max(I.aov * 2, 100)){
+      head += 'The red dashed vertical and the shaded block start at the break-even AOV, ' + usd(M.aovLine, 2) + ' — below it this fee structure breaks the line. ';
+    } else if (I.feePct / 100 >= TAKE_LINE){
+      head += 'The percentage fee alone sits above the line, so no order value clears it. ';
+    } else {
+      head += 'This fee structure stays under the line at every order value shown. ';
+    }
+    head += 'The dot is your store: ' + usd(I.aov) + ' AOV, ' + pct(M.takeRate, 2) + ' take rate (' + (M.g3 ? 'inside' : 'over') + ' the line).';
+    return head;
+  }
+
+  // ---- chart 2: what $100 of revenue keeps ----
+  function keptSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 182 : 210;
+    if (!M.ok) return msgSvg(W, H, 'Enter the ten inputs to see the kept-revenue bars.', compact ? 10 : 11);
+    var bars = [
+      {name: 'Product margin', sub: 'before payment costs', v: M.m, col: C_DARK},
+      {name: 'After processing', sub: '− ' + usd(M.procPerOrder, 2) + ' an order', v: M.m - M.takeRate, col: M.g3 ? C_GREEN : C_RED},
+      {name: 'After chargebacks', sub: '− ' + usd(M.cbCost / M.inp.orders, 2) + ' an order', v: M.contribution / M.revenue, col: M.g4 ? C_GREEN : C_RED},
+      {name: 'After rail shift', sub: '+ ' + usd(M.railPerOrder, 2) + ' an order', v: M.contributionAfter / M.revenue, col: C_AMBER}
+    ];
+    var n = bars.length;
+    var x0 = compact ? 8 : 12, x1 = W - (compact ? 8 : 12);
+    var yTop = compact ? 28 : 34, yBase = H - (compact ? 32 : 34);
+    var vMax = Math.max(M.m, 1e-9) * 1.16;
+    function yp(v){ return yBase - clamp(v / vMax, 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 7.2 : 9.4, fsN = compact ? 6.2 : 8.8, fsS = compact ? 5.8 : 8.2;
+    var s = svgOpen(W, H, 'What $100 of revenue keeps: product margin ' + pct(M.m, 2) + ', after processing ' + pct(M.m - M.takeRate, 2) + ', after chargebacks ' + pct(M.contribution / M.revenue, 2) + ', after the rail shift ' + pct(M.contributionAfter / M.revenue, 2) + '; floor ' + pct(0.9 * M.m, 2) + '.');
+    s += txt(6, compact ? 11 : 14, 'WHAT $100 OF REVENUE KEEPS · AFTER FEES AND CHARGEBACKS', fsT, '#8e8981');
+    var y0 = yp(0);
+    s += '<line x1="' + x0 + '" y1="' + y0.toFixed(1) + '" x2="' + x1 + '" y2="' + y0.toFixed(1) + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var floor = 0.9 * M.m;
+    var yf = yp(floor);
+    s += '<line x1="' + x0 + '" y1="' + yf.toFixed(1) + '" x2="' + x1 + '" y2="' + yf.toFixed(1) + '" stroke="#b07a2a" stroke-width="1" stroke-dasharray="3 3"></line>';
+    var slot = (x1 - x0) / n;
+    var bw = Math.min(slot * 0.56, compact ? 44 : 84);
+    for (var i = 0; i < n; i++){
+      var b = bars[i];
+      var cx = x0 + slot * (i + 0.5);
+      var yv = yp(b.v);
+      var top = Math.min(yv, y0), h = Math.max(1, Math.abs(yv - y0));
+      s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + b.col + '"></rect>';
+      s += txt(cx, top - (compact ? 4 : 5), pct(b.v, 2), fsV, '#16161a', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 11 : 13), b.name, fsN, '#16161a', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 20 : 24), b.sub, fsS, '#8e8981', 'middle');
+    }
+    var labY = yf - 3;
+    var flool = Math.abs(labY - (yp(bars[0].v) - (compact ? 4 : 5)));
+    var flast = Math.abs(labY - (yp(bars[n - 1].v) - (compact ? 4 : 5)));
+    var flabel = 'floor ' + pct(floor, 2) + ' (90% of margin)';
+    var flw = tw(flabel, fsS) + 4;
+    var leftSide = flool >= flast;
+    var fx = leftSide ? (x0 + 2) : (x1 - 2);
+    s += '<rect x="' + (leftSide ? fx - 1 : fx - flw + 1).toFixed(1) + '" y="' + (labY - fsS).toFixed(1) + '" width="' + flw.toFixed(1) + '" height="' + (fsS + 3).toFixed(1) + '" fill="#ffffff" opacity="0.92"></rect>';
+    s += txt(fx, labY, flabel, fsS, '#b07a2a', leftSide ? 'start' : 'end');
+    s += '</svg>';
+    return s;
+  }
+
+  function keptNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the kept-revenue bars.';
+    var I = M.inp;
+    return 'What $100 of revenue keeps. Product margin is ' + usd(M.m * 100, 2) + ' before payment costs; processing fees take ' + usd(M.takeRate * 100, 2) + ' (' + pct(M.takeRate, 2) + '); chargebacks take ' + usd(M.cbCost / M.revenue * 100, 2) + '; the rail shift adds ' + usd(M.railSaving / M.revenue * 100, 2) + '. The dashed line is 90% of margin (' + pct(0.9 * M.m, 2) + ', ' + usd(0.9 * M.m * 100, 2) + ') — the 10% drag line. A bar under it means payment costs take more than a tenth of product margin.';
+  }
+
+  // ---- tables ----
+  function ledgerRows(M){
+    var I = M.inp;
+    return [
+      ['Payment processing', usd(M.processing), usd(M.procPerOrder, 2), pct(M.feeDrag), 'cut'],
+      ['Chargeback fees', usd(M.disputeFee), usd(M.disputeFee / I.orders, 2), pct(M.disputeFee / M.grossMargin), 'cut'],
+      ['Lost dispute margin', usd(M.lostMargin), usd(M.lostMargin / I.orders, 2), pct(M.lostMargin / M.grossMargin), 'cut'],
+      ['Fees saved by the rail shift', usdSign(M.railSaving), usd(M.railPerOrder, 2), pct(M.railSaving / M.grossMargin), 'add'],
+      ['Net payment cost today', usd(M.processing + M.cbCost), usd(M.costPerOrder, 2), pct(M.totalDrag), 'total']
+    ];
+  }
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    ledgerRows(M).forEach(function(r){
+      var sign = r[4] === 'total' ? 'net' : (r[4] === 'add' ? (M.railSaving < 0 ? '−' : '+') : '−');
+      var cls = r[4] === 'total' ? 'is-now' : (r[4] === 'add' ? (M.railSaving < 0 ? 'neg' : 'pos') : '');
+      out += '<tr class="' + cls + '"><td>' + esc(r[0]) + '</td><td class="' + cls + '">' + esc(r[1]) + '</td><td class="hide-sm">' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the payment ledger.';
+    var I = M.inp;
+    var rail = M.railSaving >= 0 ? ('saves ' + usd(M.railSaving)) : ('costs ' + usd(-M.railSaving));
+    return 'Where the ' + usd(M.processing + M.cbCost) + ' goes. Processing is ' + usd(M.processing) + ' (' + pct(M.takeRate, 2) + ' of revenue — ' + usd(M.procPerOrder, 2) + ' an order), dispute fees ' + usd(M.disputeFee) + ' and lost margin ' + usd(M.lostMargin) + ' from ' + f1(M.lost) + ' lost disputes. The ' + pct(M.alt, 0) + ' rail shift ' + rail + ' a month. Net payment cost is ' + usd(M.processing + M.cbCost) + ' a month — ' + pct(M.totalDrag) + ' of the ' + usd(M.grossMargin) + ' product margin, or ' + usd(M.costPerOrder, 2) + ' an order.';
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="7">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      var neg = r.contrib < 0;
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + esc(pct(r.r / 100, 2)) + '</td><td class="hide-sm">' + esc(f1(r.disputes)) + '</td><td class="hide-sm">' + esc(f1(r.lost)) + '</td><td>' + esc(usd(r.cbCost)) + '</td><td>' + esc(pct(r.drag)) + '</td><td' + (neg ? ' class="neg"' : '') + '>' + esc(usd(r.contrib)) + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the chargeback-rate ladder.';
+    var I = M.inp;
+    var dl = M.dragLineRate == null ? '—' : pct(M.dragLineRate, 2);
+    return 'What the same ' + grp(I.orders) + ' orders at ' + usd(I.aov) + ' pay at a different chargeback rate, at the same ' + pct(M.w) + ' win rate, ' + usd(I.cbFee, 2) + ' dispute fee and ' + f2(I.feePct) + '% + ' + usd(I.feeFixed, 2) + ' processing fee. “Drag” is processing plus chargeback cost over the ' + usd(M.grossMargin) + ' product margin; “Contrib.” is product margin less processing and chargeback cost. Rows at or under 0.65% are CLEAR; above it OVER. The 10% drag line sits at a ' + dl + ' chargeback rate on this store (break-even is ' + (M.beCbRate == null ? '—' : pct(M.beCbRate)) + ').';
+  }
+
+  function moneyRows(M){
+    var I = M.inp;
+    return [
+      ['Revenue on the moved orders', usd(M.movedOrders * I.aov), 'base'],
+      ['Processing fees on them today', usd(M.feesTodayMoved), 'cut'],
+      ['Processing fees on the ' + f1(I.altFeePct) + '% rail', usd(M.altFees), 'cut'],
+      ['Fees saved a month', usdSign(M.railSaving), 'save'],
+      ['Contribution after the shift', usd(M.contributionAfter), 'net']
+    ];
+  }
+  function moneyHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    moneyRows(M).forEach(function(r){
+      var sign, cls;
+      if (r[2] === 'base'){ sign = 'base'; cls = ''; }
+      else if (r[2] === 'cut'){ sign = '−'; cls = 'neg'; }
+      else if (r[2] === 'save'){ sign = M.railSaving < 0 ? '−' : '+'; cls = M.railSaving < 0 ? 'neg' : 'pos'; }
+      else { sign = 'a month'; cls = ''; }
+      out += '<tr' + (r[2] === 'net' ? ' class="is-now"' : '') + '><td>' + esc(r[0]) + '</td><td class="' + cls + '">' + esc(r[1]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+  function moneyNote(M){
+    if (!M.ok) return 'Where the rail shift goes.';
+    var I = M.inp;
+    return 'What the ' + pct(M.alt, 0) + ' rail shift does: ' + grp(M.movedOrders) + ' orders move from the ' + f2(I.feePct) + '% + ' + usd(I.feeFixed, 2) + ' rail to the ' + f1(I.altFeePct) + '% rail. Fees on them fall from ' + usd(M.feesTodayMoved) + ' to ' + usd(M.altFees) + ' — ' + usdSign(M.railSaving) + ' a month (' + usd(M.railPerOrder, 2) + ' an order). Contribution rises to ' + usd(M.contributionAfter) + ', the take rate falls to ' + pct(M.takeRateAfter, 2) + ', the drag to ' + pct(M.dragAfter) + ' and break-even ROAS to ' + (M.beRoasAfter == null ? '—' : f2(M.beRoasAfter) + '×') + '. The alternative rail pays as long as its fee is under ' + pct(M.takeRate, 2) + '.';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'payment-fee-chargeback-calculator', version: '2026-12-24',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {cbLinePct: CB_LINE, winRateLinePct: WIN_LINE, takeRateLinePct: TAKE_LINE * 100,
+      dragLinePct: DRAG_LINE * 100, minOrders: MIN_ORDERS};
+    o.outputs = {
+      marginRate: r4(M.m), winRate: r4(M.w), altShare: r4(M.alt),
+      revenue: r2(M.revenue), grossMargin: r2(M.grossMargin), processing: r2(M.processing),
+      takeRate: r4(M.takeRate), processingPerOrder: r2(M.procPerOrder), feeDrag: r4(M.feeDrag),
+      disputes: r2(M.disputes), wonDisputes: r2(M.won), lostDisputes: r2(M.lost), disputeFees: r2(M.disputeFee),
+      lostRevenue: r2(M.lostRevenue), lostMargin: r2(M.lostMargin), chargebackCost: r2(M.cbCost),
+      chargebackDrag: r4(M.cbDrag), totalDrag: r4(M.totalDrag),
+      netRevenue: r2(M.netRevenue), contribution: r2(M.contribution), breakEvenRoasBase: r4(M.beRoasBase),
+      breakEvenRoas: r4(M.beRoas), breakEvenRoasLift: r4(M.beLift),
+      costPerOrder: r2(M.costPerOrder), keptPerOrder: r2(M.keptPerOrder),
+      costPerDispute: r2(M.costPerDispute), lostMarginPerDispute: r2(M.lostPerDispute), costPerTenthPoint: r2(M.perTenth),
+      lineDisputes: r2(M.lineDisputes), savingAtLine: r2(M.savingAtLine), chargebackPtsOver: r4(M.cbCutPts),
+      lineCost: r2(M.lineCost), excessCost: r2(M.excessCost), excessTake: r2(M.excessTake),
+      dragLineRate: r4(M.dragLineRate), breakEvenChargebackRate: r4(M.beCbRate), chargebackCostAtLine: r2(M.cbCostAtLine),
+      takeRateCeiling: r4(M.takeCeil), marginNeeded: r4(M.marginNeeded), feeCutNeeded: r2(M.feeCutNeeded),
+      winRateNeeded: r4(M.winRateNeeded), breakEvenAov: r2(M.aovLine), feePctCeiling: r4(M.feeCeil),
+      fixedFeeCeiling: r2(M.fixedCeil),
+      movedOrders: r2(M.movedOrders), feesTodayMoved: r2(M.feesTodayMoved), altRailFees: r2(M.altFees),
+      railSaving: r2(M.railSaving), railSavingPerOrder: r2(M.railPerOrder), processingAfterShift: r2(M.processingAfter),
+      takeRateAfterShift: r4(M.takeRateAfter), contributionAfterShift: r2(M.contributionAfter),
+      breakEvenRoasAfterShift: r4(M.beRoasAfter), dragAfterShift: r4(M.dragAfter), altRailBreakEven: r4(M.altBeRate),
+      railShareNeededTake: r4(M.railShareForTake), railShareNeededDrag: r4(M.railShareForDrag),
+      winRateSaving: r2(M.winSaving), disputesWonAtLine: r2(M.wonAtLine), chargebackCostAfterWin: r2(M.cbCostAfterWin),
+      oneDisputePoints: r4(M.oneDisputePts),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {chargebacks: M.g1, winRate: M.g2, takeRate: M.g3, drag: M.g4, data: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {cbRatePct: r4(r.r), disputes: r2(r.disputes), lost: r2(r.lost), chargebackCost: r2(r.cbCost),
+        drag: r4(r.drag), contribution: r2(r.contrib), breakEvenRoas: r4(r.beRoas), clear: r.clear, yours: r.yours};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Payment processing fee, chargeback & payment-rail cost calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    var I = M.inp;
+    FIELD_IDS.forEach(function(id){ row(id, I[id]); });
+    row('revenue', M.revenue.toFixed(2));
+    row('gross_margin', M.grossMargin.toFixed(2));
+    row('processing_fees', M.processing.toFixed(2));
+    row('take_rate', M.takeRate.toFixed(4));
+    row('processing_per_order', M.procPerOrder.toFixed(2));
+    row('fee_drag', M.feeDrag.toFixed(4));
+    row('disputes', M.disputes.toFixed(2));
+    row('won_disputes', M.won.toFixed(2));
+    row('lost_disputes', M.lost.toFixed(2));
+    row('dispute_fees', M.disputeFee.toFixed(2));
+    row('lost_revenue', M.lostRevenue.toFixed(2));
+    row('lost_margin', M.lostMargin.toFixed(2));
+    row('chargeback_cost', M.cbCost.toFixed(2));
+    row('chargeback_drag', M.cbDrag.toFixed(4));
+    row('total_drag', M.totalDrag.toFixed(4));
+    row('net_revenue', M.netRevenue.toFixed(2));
+    row('contribution', M.contribution.toFixed(2));
+    row('break_even_roas_base', M.beRoasBase.toFixed(4));
+    row('break_even_roas', M.beRoas == null ? '' : M.beRoas.toFixed(4));
+    row('cost_per_order', M.costPerOrder.toFixed(2));
+    row('cost_per_dispute', M.costPerDispute.toFixed(2));
+    row('cost_per_tenth_point', M.perTenth.toFixed(2));
+    row('saving_at_line', M.savingAtLine.toFixed(2));
+    row('excess_cost', M.excessCost.toFixed(2));
+    row('excess_take', M.excessTake.toFixed(2));
+    row('drag_line_rate', M.dragLineRate == null ? '' : M.dragLineRate.toFixed(4));
+    row('break_even_chargeback_rate', M.beCbRate == null ? '' : M.beCbRate.toFixed(4));
+    row('take_rate_ceiling', M.takeCeil.toFixed(4));
+    row('margin_needed', M.marginNeeded == null ? '' : M.marginNeeded.toFixed(4));
+    row('fee_pct_ceiling', M.feeCeil.toFixed(4));
+    row('fixed_fee_ceiling', M.fixedCeil.toFixed(2));
+    row('moved_orders', M.movedOrders.toFixed(2));
+    row('fees_today_moved', M.feesTodayMoved.toFixed(2));
+    row('alt_rail_fees', M.altFees.toFixed(2));
+    row('rail_saving', M.railSaving.toFixed(2));
+    row('take_rate_after_shift', M.takeRateAfter.toFixed(4));
+    row('contribution_after_shift', M.contributionAfter.toFixed(2));
+    row('break_even_roas_after_shift', M.beRoasAfter == null ? '' : M.beRoasAfter.toFixed(4));
+    row('drag_after_shift', M.dragAfter.toFixed(4));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('line,per_month,per_order,pct_of_margin,sign');
+    ledgerRows(M).forEach(function(r){
+      function num(s){ return s.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }) || '0'; }
+      L.push(['"' + r[0] + '"', num(r[1]).replace(/,/g, ''), num(r[2]).replace(/,/g, ''), r[3].replace('%', ''), r[4]].join(','));
+    });
+    L.push('');
+    L.push('cb_rate_pct,disputes,lost,chargeback_cost,drag,contribution,clear');
+    M.ladder.forEach(function(r){
+      L.push([(r.r).toFixed(2), r.disputes.toFixed(2), r.lost.toFixed(2), r.cbCost.toFixed(2), r.drag.toFixed(4), r.contrib.toFixed(2), r.clear ? 'CLEAR' : 'OVER'].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) return '**Payment fees & chargebacks — inputs incomplete**';
+    L.push('**Checkout: ' + grp(I.orders) + ' orders · ' + usd(I.aov) + ' AOV · ' + pct(M.m, 0) + ' margin · ' + f2(I.feePct) + '% + ' + usd(I.feeFixed, 2) + ' · ' + pct(I.cbRatePct / 100, 2) + ' chargebacks · ' + pct(M.w) + ' won**');
+    L.push('');
+    L.push('- Take rate **' + pct(M.takeRate, 2) + '** — ' + usd(M.processing) + ' a month in processing fees (' + usd(M.procPerOrder, 2) + ' an order) vs the 3.5% line');
+    L.push('- ' + f1(M.disputes) + ' disputes · ' + f1(M.lost) + ' lost · chargeback cost ' + usd(M.cbCost) + ' (' + usd(M.disputeFee) + ' fees + ' + usd(M.lostMargin) + ' margin)');
+    L.push('- Payment drag **' + pct(M.totalDrag) + '** of the ' + usd(M.grossMargin) + ' product margin · contribution after fees ' + usd(M.contribution));
+    L.push('- Break-even ROAS ' + f2(M.beRoasBase) + '× → **' + f2(M.beRoas) + '×** after payment costs');
+    L.push('- ' + pct(M.alt, 0) + ' rail shift (' + grp(M.movedOrders) + ' orders) → ' + usdSign(M.railSaving) + ' a month · break-even ROAS ' + f2(M.beRoas) + '× → ' + f2(M.beRoasAfter) + '×');
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('**Chargeback-rate ladder**');
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      L.push('- ' + pct(r.r / 100, 2) + ': ' + f1(r.disputes) + ' disputes · ' + f1(r.lost) + ' lost · ' + usd(r.cbCost) + ' · drag ' + pct(r.drag) + ' · contribution ' + usd(r.contrib) + ' · ' + read);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Payment Processing Fee, Chargeback & Payment-Rail Cost Calculator — https://hmadae.github.io/tools/payment-fee-chargeback-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  function renderAllEmpty(){
+    ['st-take', 'st-fees', 'st-cb', 'st-cbcost', 'st-drag', 'st-be', 'st-contrib', 'st-rail'].forEach(function(id){ setText(id, '—'); });
+    ['st-take-s', 'st-fees-s', 'st-cb-s', 'st-cbcost-s', 'st-drag-s', 'st-be-s', 'st-contrib-s', 'st-rail-s'].forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('take-chart', takeSvg(M, {compact: false})); setText('take-note', takeNote(M));
+      setHtml('kept-chart', keptSvg(M, {compact: false})); setText('kept-note', keptNote(M));
+      setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+      setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+      setHtml('money-body', moneyHtml(M)); setText('money-note', moneyNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, takeSvg(M, {compact: false}), keptSvg(M, {compact: false}));
+      return;
+    }
+    var I = M.inp;
+
+    setText('st-take', pct(M.takeRate, 2));
+    setText('st-take-s', f2(I.feePct) + '% + ' + usd(I.feeFixed, 2) + ' → ' + usd(M.procPerOrder, 2) + ' an order');
+    setCls('stat-take', 'stat ' + (M.g3 ? 'is-pos' : 'is-neg'));
+
+    setText('st-fees', usd(M.processing));
+    setText('st-fees-s', pct(M.takeRate, 2) + ' of ' + usd(M.revenue) + ' revenue');
+    setCls('stat-fees', 'stat ' + (M.g3 ? '' : 'is-neg'));
+
+    setText('st-cb', f1(M.disputes));
+    setText('st-cb-s', pct(I.cbRatePct / 100, 2) + ' of ' + grp(I.orders) + ' orders · ' + f1(M.lost) + ' lost');
+    setCls('stat-cb', 'stat ' + (M.g1 ? '' : 'is-neg'));
+
+    setText('st-cbcost', usd(M.cbCost));
+    setText('st-cbcost-s', usd(M.disputeFee) + ' fees + ' + usd(M.lostMargin) + ' lost margin');
+    setCls('stat-cbcost', 'stat ' + (M.cbCost > 0 ? '' : ''));
+
+    setText('st-drag', pct(M.totalDrag));
+    setText('st-drag-s', usd(M.processing + M.cbCost) + ' of ' + usd(M.grossMargin) + ' product margin');
+    setCls('stat-drag', 'stat ' + (M.g4 ? '' : 'is-neg'));
+
+    setText('st-be', M.beRoas == null ? '—' : f2(M.beRoas) + '×');
+    setText('st-be-s', f2(M.beRoasBase) + '× before payment costs · ' + (M.beLift == null ? '—' : '+' + f2(M.beLift) + '×'));
+    setCls('stat-be', 'stat ' + (M.g4 ? '' : 'is-neg'));
+
+    setText('st-contrib', usd(M.contribution));
+    setText('st-contrib-s', usd(M.processing + M.cbCost) + ' a month in fees and chargebacks');
+    setCls('stat-contrib', 'stat ' + (M.contribution > 0 ? '' : 'is-neg'));
+
+    setText('st-rail', usdSign(M.railSaving));
+    setText('st-rail-s', pct(M.alt, 0) + ' of orders at ' + f1(I.altFeePct) + '% · ' + grp(M.movedOrders) + ' orders');
+    setCls('stat-rail', 'stat ' + (M.railSaving < 0 ? 'is-neg' : (M.railSaving > 0 ? 'is-pos' : '')));
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('take-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var tHtml = takeSvg(M, {compact: compact});
+    var kHtml = keptSvg(M, {compact: compact});
+    setHtml('take-chart', tHtml); setText('take-note', takeNote(M));
+    setHtml('kept-chart', kHtml); setText('kept-note', keptNote(M));
+
+    setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+    setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+    setHtml('money-body', moneyHtml(M)); setText('money-note', moneyNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, takeSvg(M, {compact: false}), keptSvg(M, {compact: false}));
+  }
+
+  function renderPrint(M, takeHtml, keptHtml){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setText('pr-verdict', '—');
+      setHtml('pr-take', ''); setHtml('pr-kept', ''); setHtml('pr-ledger', ''); setHtml('pr-ladder', ''); setHtml('pr-money', '');
+      setText('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['Orders / AOV', grp(I.orders) + ' / ' + usd(I.aov)],
+      ['Product margin', pct(M.m, 0)],
+      ['Fee % + fixed fee', f2(I.feePct) + '% + ' + usd(I.feeFixed, 2)],
+      ['Chargeback rate / fee', pct(I.cbRatePct / 100, 2) + ' / ' + usd(I.cbFee, 2)],
+      ['Win rate', pct(M.w)],
+      ['Rail shift', pct(M.alt, 0) + ' at ' + f1(I.altFeePct) + '%']
+    ];
+    var outRows = [
+      ['Effective take rate', pct(M.takeRate, 2) + ' (line 3.5%) · ' + usd(M.procPerOrder, 2) + ' an order'],
+      ['Processing fees', usd(M.processing) + ' a month'],
+      ['Chargebacks', f1(M.disputes) + ' · ' + f1(M.lost) + ' lost · ' + usd(M.cbCost) + ' a month'],
+      ['Payment drag on margin', pct(M.totalDrag) + ' of ' + usd(M.grossMargin) + ' (line 10%)'],
+      ['Break-even ROAS', f2(M.beRoasBase) + '× → ' + f2(M.beRoas) + '× after payment costs'],
+      ['Contribution after fees', usd(M.contribution) + ' a month'],
+      ['Cost per chargeback', usd(M.costPerDispute, 2) + ' (fee ' + usd(I.cbFee, 2) + ' + margin ' + usd(M.lostPerDispute, 2) + ')'],
+      ['Rail shift ' + pct(M.alt, 0), usdSign(M.railSaving) + ' a month · take rate ' + pct(M.takeRateAfter, 2)],
+      ['10% drag line at a chargeback rate of', pct(M.dragLineRate, 2)],
+      ['Gates passed', M.gates + ' of 5']
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-take', takeHtml);
+    setHtml('pr-kept', keptHtml);
+    var lh = '';
+    ledgerRows(M).forEach(function(r){
+      lh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[3]) + '</td></tr>';
+    });
+    setHtml('pr-ledger', lh);
+    var rh = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      rh += '<tr><td>' + esc(pct(r.r / 100, 2)) + '</td><td class="num">' + esc(usd(r.cbCost)) + '</td><td class="num">' + esc(pct(r.drag)) + '</td><td class="num">' + esc(usd(r.contrib)) + '</td><td>' + esc(read) + '</td></tr>';
+    });
+    setHtml('pr-ladder', rh);
+    var mh = '';
+    moneyRows(M).forEach(function(r){
+      mh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>';
+    });
+    setHtml('pr-money', mh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the payment ledger and the chargeback-rate ladder.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__payfee = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
