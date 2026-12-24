@@ -1,0 +1,1594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Return rate &amp; refund cost calculator — what returns cost, and the break-even</title>
+<meta name="description" content="Free e-commerce return calculator: enter orders, AOV, gross margin, return rate, exchange share, return cost and restock rate. Get the cost per return, the returns drag on product margin, break-even ROAS after returns, value of one point of return rate, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/return-rate-refund-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Return rate &amp; refund cost calculator — what returns cost, and the break-even">
+<meta property="og:description" content="A $62 AOV store with 4,200 orders: a 5.0% return rate costs $7,483 a month — 5.0% of product margin — and $35.63 a return. Break-even ROAS goes from 1.72× to 1.74×. Then check the drag, exchange, restock and handling gates.">
+<meta property="og:url" content="https://hmadae.github.io/tools/return-rate-refund-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-return-rate-refund-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Return rate &amp; refund cost calculator — what returns cost, and the break-even">
+<meta name="twitter:description" content="Free, no login: enter orders, AOV, margin, return rate, exchange share, return cost and restock rate. Get the cost per return, the drag on product margin, break-even ROAS after returns, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-return-rate-refund-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- return rate & refund cost calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:17px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.7px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.1px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:86px}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Return Rate, Refund Cost & Exchange Recovery Calculator","url":"https://hmadae.github.io/tools/return-rate-refund-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for e-commerce returns: enter monthly orders, AOV, product gross margin, the return rate, the exchange share, the cost per return, any return fee, the restock rate, monthly ad spend and a target ROAS. Get the cost per return, the annual cost of returns, the returns drag on product margin, net revenue after refunds, break-even ROAS after returns, the value of one point of return rate or exchange share, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-24","availability":"https://schema.org/InStock"},"featureList":["Inputs: monthly orders, AOV, product gross margin %, return rate % of orders, exchange share % of returns, cost per return (label, inspection, restocking labor), return fee charged to the customer, restock rate %, monthly ad spend and a target ROAS","Cost per return = (1 − exchange share) × AOV × margin + handling + (1 − restock rate) × COGS − return fee","Returns drag = cost of returns ÷ product margin (orders × AOV × margin); break-even ROAS after returns = net revenue ÷ contribution","Net revenue = orders × AOV − refunded orders × AOV; contribution = net revenue × margin − handling − lost COGS + return fee income","Value of one point of return rate = orders × 1% × cost per return; value of one point of exchange share = orders × return rate × 1% × AOV × margin","Five gates: returns cost ≤ 15% of product margin, ≥ 10% of returns exchanged, ≥ 80% of returned items resell, handling ≤ 10% of AOV, ≥ 30 returns in the month","Six verdicts (returns too heavy, refunds only, low restock, costly handling, thin data, healthy), Fix #1 and three checks","Two SVG charts: returns drag against the return rate with the 15% line, and what one order leaves — kept, exchanged, refunded and the blended return","Order ledger (kept, exchanged, refunded), a return-rate ladder and a return-cost ledger; Copy CSV, Copy JSON, Copy Markdown, Copy share link (10 inputs in the URL) and a printable one-page summary","Six presets: returns under control, returns too heavy, refunds only, low restock, costly handling and thin data","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Return rate, refund cost & exchange recovery calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the cost of one return calculated?","acceptedAnswer":{"@type":"Answer","text":"Three pieces, less any return fee: the product margin on the refunded share of returns, the handling cost (label, inspection, restocking labor), and the COGS on the share of returned items that cannot be resold. On the default store: (1 − 22%) × $62 × 58% = $28.05, plus $5.50 handling, plus 8% × $26.04 = $2.08 of COGS, less $0 fee = $35.63 a return."}},{"@type":"Question","name":"What is the returns drag, and why is 15% of product margin the line?","acceptedAnswer":{"@type":"Answer","text":"The drag is the cost of returns divided by the product margin the store makes before returns. On the default, $7,483 ÷ $151,032 = 5.0%. A 15% line means returns may take at most one dollar in seven of product margin — past that, the page calls the store \"returns too heavy\" and asks for the return rate to fall or the exchange share to rise. It is a planning threshold, printed on the page so you can argue with it."}},{"@type":"Question","name":"How do returns change break-even ROAS?","acceptedAnswer":{"@type":"Answer","text":"Break-even ROAS after returns is net revenue after refunds divided by contribution after returns. On the default that is $250,244 ÷ $143,549 = 1.74×, against 1.72× before returns (1 ÷ 58% margin). Exchanged orders keep their revenue, so the exchange share is what keeps the floor from rising: the Apparel preset with a 26% return rate runs a 2.19× floor against 1.92× before returns."}},{"@type":"Question","name":"What is the exchange share and why does it matter?","acceptedAnswer":{"@type":"Answer","text":"The share of returned orders that are exchanged for another item instead of refunded. An exchanged order keeps its revenue and its product margin, so it pays only the handling and restock loss. On the default every point of returns moved from refund to exchange is worth $76 a month; on the Shoes preset (3% exchanged) every point is worth $157, and the page asks for the exchange option to come before the refund button."}},{"@type":"Question","name":"What does the restock rate do?","acceptedAnswer":{"@type":"Answer","text":"It is the share of returned items that resell at full price. The rest do not come back to stock, so their COGS is lost on top of the handling. On the Cosmetics preset only 35% of returned items resell: $2,957 of COGS a month goes in the bin, 65.0% of 234 returns. Moving the restock rate to 80% saves $2,047 a month at that return rate."}},{"@type":"Question","name":"Why is the handling gate 10% of the AOV?","acceptedAnswer":{"@type":"Answer","text":"The label, inspection and restocking labor for one return should not exceed a tenth of the order value. On the Low-ticket preset a $5.00 handling cost less a $1.50 fee is $3.50 net on a $26 order — 13.5%, over the $2.60 line. The page then asks for a return fee, a keep-it credit, consolidated drop-off or a cheaper carrier arrangement."}},{"@type":"Question","name":"How do you get the return rate to fall?","acceptedAnswer":{"@type":"Answer","text":"The levers are usually on the product page before they are in the warehouse: a size guide, fit photos, material and measurements, a fit note on each size, honest reviews, and an exchange-first returns portal. One point of return rate is worth orders × 1% × cost per return — $1,497 a month on the default store, $1,396 on the Apparel preset. The page says how many points the return rate has to fall to reach the 15% drag line."}},{"@type":"Question","name":"Why 30 returns as the data line?","acceptedAnswer":{"@type":"Answer","text":"The exchange share and the restock rate are measured on returns. Under about 30 returns in a month, one exchange instead of a refund moves the exchange share by several points and the mix is a guess. The Supplements preset has 16.8 returns a month: pool the last 90 days, or hold the policy for a month first. The cost per return and the break-even ROAS do not depend on the mix."}},{"@type":"Question","name":"What does a return fee do to the calculation?","acceptedAnswer":{"@type":"Answer","text":"Any return shipping or restocking fee the customer pays is subtracted from the cost of one return — and from the handling gate, which is net of the fee. On the Low-ticket preset a $1.50 fee brings the net handling from $5.00 to $3.50, still 13.5% of the $26 AOV. The page also shows what fee would bring the net cost to the 10% line."}},{"@type":"Question","name":"Does the calculator connect to my store?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 10 inputs in the URL, Copy CSV hands the order ledger, the return-rate ladder and the cost ledger to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Return rate, refund cost &amp; exchange recovery calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · returns economics · no login · runs in your browser</p>
+    <h1>What does a 5% return rate cost a $260k store?</h1>
+    <p class="lede"><strong>A $62 AOV store with 4,200 orders a month and a 5.0% return rate gets 210 orders back.</strong> Each one costs <strong>$35.63</strong> — refunded margin, the label and inspection, and the COGS on items that cannot be resold — so returns take <strong>$7,483 a month, 5.0% of product margin</strong>. They also push break-even ROAS from 1.72× to <strong>1.74×</strong>. Above a 15% drag the line is crossed; below a 10% exchange share or an 80% restock rate, the fix is different. This calculator puts the cost per return, the drag, five gates and Fix #1 on your own numbers.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">Skincare · returns under control</button>
+      <button class="preset" type="button" data-preset="highRate">Apparel · returns too heavy</button>
+      <button class="preset" type="button" data-preset="refundOnly">Shoes · refunds only</button>
+      <button class="preset" type="button" data-preset="lowRestock">Cosmetics · low restock</button>
+      <button class="preset" type="button" data-preset="lowTicket">Low-ticket · costly handling</button>
+      <button class="preset" type="button" data-preset="thinData">Supplements · thin data</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The store</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="orders">Orders per month <span>orders</span></label>
+            <input id="orders" type="number" min="1" max="1000000" step="50" value="4200" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="aov">Average order value <span>$</span></label>
+            <input id="aov" type="number" min="1" max="10000" step="1" value="62" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="marginPct">Product gross margin <span>% of AOV</span></label>
+            <input id="marginPct" type="number" min="1" max="95" step="1" value="58" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="adSpend">Monthly ad spend <span>$</span></label>
+            <input id="adSpend" type="number" min="0" max="100000000" step="500" value="38000" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field">
+          <label for="targetRoas">Target ROAS <span>× revenue ÷ ad spend</span></label>
+          <input id="targetRoas" type="number" min="0.1" max="50" step="0.1" value="4.5" inputmode="decimal">
+        </div>
+
+        <h2 class="grp">The returns</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="returnRate">Return rate <span>% of orders</span></label>
+            <input id="returnRate" type="number" min="0" max="95" step="0.5" value="5" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="exchangeShare">Exchange share <span>% of returns</span></label>
+            <input id="exchangeShare" type="number" min="0" max="100" step="1" value="22" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="returnCost">Cost per return <span>$ label + inspection</span></label>
+            <input id="returnCost" type="number" min="0" max="1000" step="0.5" value="5.5" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="returnFee">Return fee charged <span>$ / return</span></label>
+            <input id="returnFee" type="number" min="0" max="1000" step="0.5" value="0" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field">
+          <label for="restockPct">Restock rate <span>% of returned items that resell at full price</span></label>
+          <input id="restockPct" type="number" min="0" max="100" step="1" value="92" inputmode="decimal">
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Cost per return</b> = (1 − exchange share) × AOV × margin % + cost per return + (1 − restock rate) × COGS − return fee. <b>Returns drag</b> = cost of returns ÷ product margin (orders × AOV × margin %). <b>Break-even ROAS after returns</b> = net revenue after refunds ÷ contribution after returns. <b>One point of return rate</b> = orders × 1% × cost per return.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-cost"><div class="k">Cost of returns / month</div><div class="v" id="st-cost">—</div><div class="s" id="st-cost-s">—</div></div>
+          <div class="stat" id="stat-cpr"><div class="k">Cost per return</div><div class="v" id="st-cpr">—</div><div class="s" id="st-cpr-s">—</div></div>
+          <div class="stat" id="stat-be"><div class="k">Break-even ROAS after returns</div><div class="v" id="st-be">—</div><div class="s" id="st-be-s">—</div></div>
+          <div class="stat" id="stat-net"><div class="k">Net revenue after refunds</div><div class="v" id="st-net">—</div><div class="s" id="st-net-s">—</div></div>
+          <div class="stat" id="stat-contrib"><div class="k">Contribution after returns</div><div class="v" id="st-contrib">—</div><div class="s" id="st-contrib-s">—</div></div>
+          <div class="stat" id="stat-value"><div class="k">One point of return rate</div><div class="v" id="st-value">—</div><div class="s" id="st-value-s">—</div></div>
+          <div class="stat" id="stat-exch"><div class="k">One point of exchange share</div><div class="v" id="st-exch">—</div><div class="s" id="st-exch-s">—</div></div>
+          <div class="stat" id="stat-maxad"><div class="k">Max ad spend at target ROAS</div><div class="v" id="st-maxad">—</div><div class="s" id="st-maxad-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Returns drag vs return rate</h2>
+        <div class="chart" id="drag-chart">—</div>
+        <p class="calc-note" id="drag-note">—</p>
+
+        <h2 style="margin-top:20px">What one order leaves — kept, exchanged, refunded, blended</h2>
+        <div class="chart" id="order-chart">—</div>
+        <p class="calc-note" id="order-note">—</p>
+
+        <h2 style="margin-top:20px">The order ledger — kept, exchanged, refunded</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Group</th><th>Orders</th><th class="hide-sm">Revenue</th><th class="hide-sm">Contrib. / order</th><th>Contrib. / month</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The return-rate ladder</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="rate-table">
+            <thead><tr><th>Return rate</th><th class="hide-sm">Returns</th><th>Cost / mo</th><th class="hide-sm">Drag</th><th>BE ROAS</th><th>Read</th></tr></thead>
+            <tbody id="rate-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="rate-note">—</p>
+
+        <h2 style="margin-top:20px">Where the return cost comes from</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="money-table">
+            <thead><tr><th>Line</th><th>Amount / month</th><th class="hide-sm">Sign</th></tr></thead>
+            <tbody id="money-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="money-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">Returns are one of the six numbers behind your break-even ROAS. <b>Ad Profit OS</b> is the 12-tab Google Sheets and Excel dashboard that turns AOV, COGS %, shipping, payment fee %, <b>returns</b> and the margin you want to keep into break-even ROAS, target ROAS, break-even CPA and target CPA — then judges every campaign and creative in a Meta, Google Ads or TikTok export as SCALE, KEEP or CUT with the reason, a fatigue date, a test-budget planner, four charts and an 8:00 digest email. <b>$29 Solo · $49 Agency</b>, 9 files, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter. Returned orders are averaged — refunded orders at the AOV, exchanged orders at the same AOV — and a returned item that resells is assumed to come back sellable at full price. It does not read a store, a help desk or a carrier account. Press a preset to see a worked month, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">Returns are the line in the P&amp;L nobody prices until it is too late. A 5% return rate sounds small; on a $62 AOV store with 4,200 orders a month it is 210 orders back and $7,483 of product margin gone every month — before a single ad is paid for. The arithmetic is not just "refund the order". A returned order loses its product margin, pays a label and an inspection, and sometimes loses the COGS too when the item cannot be resold. This is the arithmetic on the free Return Rate, Refund Cost &amp; Exchange Recovery Calculator: take one store, one month — orders, AOV, margin, return rate, exchange share, cost per return, restock rate and ad spend — and get the cost per return, the drag on product margin, the break-even ROAS after returns, five gates and Fix #1.</p>
+
+    <p>The numbers below come from one fictional store — a Skincare shop — and the six presets on the page, each of which puts one failure beside it. Every figure is printed on the page so you can argue with it.</p>
+
+    <h2>What one return costs</h2>
+    <p>Start from the month before returns. Orders × AOV × product margin is the product margin the store makes; returns take a slice of it. For one returned order, three pieces add up:</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">cost per return = (1 − exchange share) × AOV × margin + handling + (1 − restock rate) × COGS − return fee</p>
+    <p>On the default store: a 58% margin on a $62 order is $35.96. 78% of returns are refunded, so the refunded share of the margin is $28.05. Handling — the label, inspection and restocking labor — is $5.50. 8% of returned items cannot be resold at full price, so 8% of the $26.04 COGS is lost, $2.08. No return fee is charged. Cost per return: <b>$35.63</b>. With 210 returns a month that is <b>$7,483 a month</b>, <b>5.0% of the $151,032 product margin</b> — the <b>returns drag</b>.</p>
+    <p>An exchanged order behaves differently: it keeps its revenue and its product margin and pays only the handling and the restock loss. That is why the exchange share is the first lever a small store can pull without touching the product page.</p>
+
+    <h2>Net revenue, contribution and break-even ROAS after returns</h2>
+    <p>Refunded orders lose their revenue; exchanged orders do not. Net revenue = gross revenue − refunded orders × AOV. Contribution after returns = net revenue × margin − handling − lost COGS + return fees. On the default: 4,200 × $62 = $260,400 gross; 163.8 refunded orders × $62 = $10,156 refunded; <b>$250,244 net revenue</b>. Product margin on it is $145,142; less $1,155 of handling and $437 of lost COGS gives <b>$143,549 of contribution</b>.</p>
+    <p>The break-even ROAS is net revenue ÷ contribution: <b>1.74×</b>, against 1.72× before returns. Returns move the floor every campaign is judged against. And at a 4.5× target ROAS the store can spend up to <b>$55,610</b> a month on ads against $38,000 today — <b>$17,610 of headroom</b> the returns drag has not eaten.</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails a store on five checks: <b>returns cost ≤ 15% of product margin · at least 10% of returns exchanged · at least 80% of returned items resell at full price · handling ≤ 10% of AOV after any return fee · at least 30 returns in the month</b>. On the default all five pass: 5.0% ≤ 15%; 22.0% ≥ 10%; 92.0% ≥ 80%; $5.50 ≤ $6.20; 210 ≥ 30 — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. A drag over 15% is <b>returns too heavy</b> — cut the return rate or raise the exchange share first. An exchange share under 10% is <b>refunds only</b>: the store is giving back revenue it could have kept. A restock rate under 80% is <b>low restock</b> — the COGS is going in the bin. A handling cost over 10% of the AOV is <b>costly handling</b> — the label costs more than the order can carry. And under 30 returns a month is <b>thin data</b>: the mix is a guess until you pool a quarter.</p>
+
+    <h2>Six returns profiles, six verdicts</h2>
+    <ul>
+      <li><b>Skincare — returns under control (default).</b> 4,200 orders, AOV $62, 58% margin, 5.0% return rate, 22% exchanged, $5.50 handling, 92% restock. 210 returns cost <b>$7,483 a month (5.0% of margin)</b>, $35.63 a return; break-even ROAS 1.72× → 1.74×; one point of return rate worth $1,497 a month — <b>5 of 5 gates</b>.</li>
+      <li><b>Apparel — returns too heavy.</b> 2,800 orders at $78, 52% margin, 26.0% return rate, 14% exchanged, $7.50 handling, 80% restock. 728 returns cost <b>$36,305 a month — 32.0% of product margin</b> — $49.87 a return. The return rate has to fall to 12.2% (13.8 points) or the exchange share rise to 79.3% to reach the 15% line; the gap is worth $19,270 a month.</li>
+      <li><b>Shoes — refunds only.</b> 3,400 orders at $84, 50% margin, 11.0% return rate, <b>3% exchanged</b>, $7.00 handling, 86% restock. 374 returns cost $24,081 (14.0% drag) — inside the line — but 363 of them are refunded: $30,474 of revenue gone, $15,237 of margin. Every point moved to exchange is worth $157 a month; raising the exchange share to 10% clears the gate.</li>
+      <li><b>Cosmetics — low restock.</b> 2,600 orders at $54, 64% margin, 9.0% return rate, 20% exchanged, $5.00 handling, <b>35% restock</b>. Opened items cannot be resold: $2,957 of COGS a month goes in the bin — 65.0% of 234 returns. Moving restock from 35% to 80% saves $2,047 a month.</li>
+      <li><b>Low-ticket — costly handling.</b> 9,000 orders at $26, 45% margin, 8.0% return rate, 15% exchanged, $5.00 handling less $1.50 fee, 88% restock. Net $3.50 a return is <b>13.5% of the $26 AOV</b> (line 10%: $2.60). The drag is 10.4% and fine; the label is the problem. $2,520 a month goes to handling.</li>
+      <li><b>Supplements — thin data.</b> 420 orders at $72, 66% margin, 4.0% return rate, 25% exchanged, $6.00 handling, 90% restock. Only <b>16.8 returns a month</b> — under the 30-return line. The drag (3.7%) and cost per return ($44.09) hold; the exchange share is a guess.</li>
+    </ul>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>Returns drag vs return rate</b> is the drag at every return rate from 0% up, at the exchange share, cost per return and restock rate you entered. It climbs in a straight line — every point of return rate adds the same cost per return — the amber dashed line is the 15% drag line, the red dashed vertical is the return rate where the line is crossed (default 15.1%), the shaded block past it is over the line, and the dot is your return rate.</li>
+      <li><b>What one order leaves</b> is four bars: a kept order ($35.96 at $62), an exchanged return ($28.38), a refunded return (−$7.58) and the blended return — your exchange share and restock rate together (default $0.33 against $35.96 for a kept order).</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read a store, a help desk, a returns portal or a carrier account. Every number is one you type from your own month.</li>
+      <li>It averages returned orders at the AOV. Real returns skew to the sizes and colours that fit badly; if your returned orders average more than the store AOV, raise the AOV or lower the margin to see the drag.</li>
+      <li>It assumes a restocked item resells at full price. Refurbishment, markdown to an outlet and the time the cash sits in stock are not modelled — lower the restock rate to price the markdown.</li>
+      <li>It ignores repeat-customer loss and the cost of a bad review. Both are real; both are judgment, and the gates are printed so you can argue with them.</li>
+      <li>The 15% drag line, the 10% exchange line, the 80% restock line, the 10% handling line and the 30-return line are planning thresholds, not laws.</li>
+      <li>It prices one month at one exchange share and one cost per return. Seasonal peaks (BFCM, January) change both — re-run them.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — twenty-two free calculators, builders and checkers plus five Apify actors</a>
+    <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — the contribution margin returns are taken out of</a>
+    <a href="discount-bundle-ltv-calculator.html"><span>Free calculator</span>Discount, bundle &amp; LTV:CAC calculator — what a discount does to break-even ROAS</a>
+    <a href="free-shipping-threshold-calculator.html"><span>Free calculator</span>Free shipping threshold &amp; AOV lift calculator — what a threshold does to the next order</a>
+    <a href="landing-page-cro-checker.html"><span>Free tool</span>Landing page CRO checker — 18 checks, leaked revenue and the top three fixes</a>
+    <a href="ad-spend-allocation-optimizer.html"><span>Free calculator</span>Ad spend allocation &amp; channel mix optimizer — where the next ad dollar goes</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Excel + Google Sheets + Apps Script</p>
+    <h2>Returns are one of the six numbers. The OS is the other five — and every campaign judged against them.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab workbook that turns AOV, COGS %, shipping, payment fee %, <strong>returns</strong> and the margin you want to keep into break-even ROAS, target ROAS, break-even CPA and target CPA. Paste a Meta, Google Ads or TikTok export and every campaign and creative gets SCALE, KEEP or CUT with the reason, a fatigue date, a test-budget planner, four charts and an 8:00 digest email. It opens in Excel 2019+ and Google Sheets, and nothing logs in to an ad account — you paste your own CSV export.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (1 store or brand) or $49 Agency (unlimited client accounts) · 9 files · instant download · 30-day refund. The checkout always shows the current price.</p>
+  </div>
+</div>
+<h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How is the cost of one return calculated?</summary><div class="a"><p>Three pieces, less any return fee: the product margin on the refunded share of returns, the handling cost (label, inspection, restocking labor), and the COGS on the share of returned items that cannot be resold. On the default store: (1 − 22%) × $62 × 58% = $28.05, plus $5.50 handling, plus 8% × $26.04 = $2.08 of COGS, less $0 fee = $35.63 a return.</p></div></details>
+      <details><summary>What is the returns drag, and why is 15% of product margin the line?</summary><div class="a"><p>The drag is the cost of returns divided by the product margin the store makes before returns. On the default, $7,483 ÷ $151,032 = 5.0%. A 15% line means returns may take at most one dollar in seven of product margin — past that, the page calls the store "returns too heavy" and asks for the return rate to fall or the exchange share to rise. It is a planning threshold, printed on the page so you can argue with it.</p></div></details>
+      <details><summary>How do returns change break-even ROAS?</summary><div class="a"><p>Break-even ROAS after returns is net revenue after refunds divided by contribution after returns. On the default that is $250,244 ÷ $143,549 = 1.74×, against 1.72× before returns (1 ÷ 58% margin). Exchanged orders keep their revenue, so the exchange share is what keeps the floor from rising: the Apparel preset with a 26% return rate runs a 2.19× floor against 1.92× before returns.</p></div></details>
+      <details><summary>What is the exchange share and why does it matter?</summary><div class="a"><p>The share of returned orders that are exchanged for another item instead of refunded. An exchanged order keeps its revenue and its product margin, so it pays only the handling and restock loss. On the default every point of returns moved from refund to exchange is worth $76 a month; on the Shoes preset (3% exchanged) every point is worth $157, and the page asks for the exchange option to come before the refund button.</p></div></details>
+      <details><summary>What does the restock rate do?</summary><div class="a"><p>It is the share of returned items that resell at full price. The rest do not come back to stock, so their COGS is lost on top of the handling. On the Cosmetics preset only 35% of returned items resell: $2,957 of COGS a month goes in the bin, 65.0% of 234 returns. Moving the restock rate to 80% saves $2,047 a month at that return rate.</p></div></details>
+      <details><summary>Why is the handling gate 10% of the AOV?</summary><div class="a"><p>The label, inspection and restocking labor for one return should not exceed a tenth of the order value. On the Low-ticket preset a $5.00 handling cost less a $1.50 fee is $3.50 net on a $26 order — 13.5%, over the $2.60 line. The page then asks for a return fee, a keep-it credit, consolidated drop-off or a cheaper carrier arrangement.</p></div></details>
+      <details><summary>How do you get the return rate to fall?</summary><div class="a"><p>The levers are usually on the product page before they are in the warehouse: a size guide, fit photos, material and measurements, a fit note on each size, honest reviews, and an exchange-first returns portal. One point of return rate is worth orders × 1% × cost per return — $1,497 a month on the default store, $1,396 on the Apparel preset. The page says how many points the return rate has to fall to reach the 15% drag line.</p></div></details>
+      <details><summary>Why 30 returns as the data line?</summary><div class="a"><p>The exchange share and the restock rate are measured on returns. Under about 30 returns in a month, one exchange instead of a refund moves the exchange share by several points and the mix is a guess. The Supplements preset has 16.8 returns a month: pool the last 90 days, or hold the policy for a month first. The cost per return and the break-even ROAS do not depend on the mix.</p></div></details>
+      <details><summary>What does a return fee do to the calculation?</summary><div class="a"><p>Any return shipping or restocking fee the customer pays is subtracted from the cost of one return — and from the handling gate, which is net of the fee. On the Low-ticket preset a $1.50 fee brings the net handling from $5.00 to $3.50, still 13.5% of the $26 AOV. The page also shows what fee would bring the net cost to the 10% line.</p></div></details>
+      <details><summary>Does the calculator connect to my store?</summary><div class="a"><p>No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 10 inputs in the URL, Copy CSV hands the order ledger, the return-rate ladder and the cost ledger to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the orders, AOV, margin, return rate and cost per return you enter. The returned orders are averages, not a forecast of next month.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 22 free tools + 5 actors</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · RETURN RATE, REFUND COST &amp; EXCHANGE RECOVERY CALCULATOR</p>
+  <p class="pr-title">Cost per return, the drag on product margin, the ladder and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The store and the returns</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-drag"></div>
+    <div class="chart" id="pr-orderchart"></div>
+  </div>
+  <table><thead><tr><th>Group</th><th>Orders</th><th>Revenue</th><th>Contrib. / order</th><th>Contrib. / month</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+  <table><thead><tr><th>Return rate</th><th>Returns</th><th>Cost / mo</th><th>Drag</th><th>BE ROAS</th><th>Read</th></tr></thead><tbody id="pr-rate"></tbody></table>
+  <table><thead><tr><th>Where the return cost comes from</th><th>Amount / month</th></tr></thead><tbody id="pr-money"></tbody></table>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. Returned orders are averages and the exchange share is your own assumption. hmadae.github.io/tools/return-rate-refund-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function usdSign(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (x > 0) return '+$' + usd(x, d).slice(1);
+    return usd(x, d);
+  }
+  function pct(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return (x * 100).toFixed(d).replace('-', '−') + '%';
+  }
+  function f1(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(1).replace('-', '−'); }
+  function f2(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(2).replace('-', '−'); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+
+  var FIELD_IDS = ['orders', 'aov', 'marginPct', 'returnRate', 'exchangeShare',
+    'returnCost', 'returnFee', 'restockPct', 'adSpend', 'targetRoas'];
+  var MAXV = {orders: 1000000, aov: 10000, marginPct: 95, returnRate: 95, exchangeShare: 100,
+    returnCost: 1000, returnFee: 1000, restockPct: 100, adSpend: 100000000, targetRoas: 50};
+  var MINV = {orders: 1, aov: 1, marginPct: 1, returnRate: 0, exchangeShare: 0,
+    returnCost: 0, returnFee: 0, restockPct: 0, adSpend: 0, targetRoas: 0.1};
+
+  var DRAG_LINE = 0.15;
+  var EXCHANGE_LINE = 0.10;
+  var RESTOCK_LINE = 0.80;
+  var HANDLING_LINE = 0.10;
+  var MIN_RETURNS = 30;
+
+  var PRESETS = {
+    healthy: {orders: 4200, aov: 62, marginPct: 58, returnRate: 5, exchangeShare: 22, returnCost: 5.5, returnFee: 0, restockPct: 92, adSpend: 38000, targetRoas: 4.5},
+    highRate: {orders: 2800, aov: 78, marginPct: 52, returnRate: 26, exchangeShare: 14, returnCost: 7.5, returnFee: 0, restockPct: 80, adSpend: 34000, targetRoas: 4.5},
+    refundOnly: {orders: 3400, aov: 84, marginPct: 50, returnRate: 11, exchangeShare: 3, returnCost: 7, returnFee: 0, restockPct: 86, adSpend: 45000, targetRoas: 4.5},
+    lowRestock: {orders: 2600, aov: 54, marginPct: 64, returnRate: 9, exchangeShare: 20, returnCost: 5, returnFee: 0, restockPct: 35, adSpend: 28000, targetRoas: 4.0},
+    lowTicket: {orders: 9000, aov: 26, marginPct: 45, returnRate: 8, exchangeShare: 15, returnCost: 5, returnFee: 1.5, restockPct: 88, adSpend: 30000, targetRoas: 4.0},
+    thinData: {orders: 420, aov: 72, marginPct: 66, returnRate: 4, exchangeShare: 25, returnCost: 6, returnFee: 0, restockPct: 90, adSpend: 8500, targetRoas: 4.5}
+  };
+
+  var WATCH = 'returns cost ≤ 15% of product margin · ≥ 10% of returned orders exchanged · ≥ 80% of returned items resell at full price · label + inspection ≤ 10% of AOV after any return fee · ≥ 30 returns in the month';
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    return o;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M); M.ladder = [];
+      return M;
+    }
+    var i, k;
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (typeof inp[k] !== 'number' || !isFinite(inp[k])) return bad();
+    }
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (inp[k] > MAXV[k] || inp[k] < MINV[k]) return bad();
+    }
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id] + 0; });
+    M.inp = I;
+
+    var m = I.marginPct / 100;
+    var r = I.returnRate / 100;
+    var e = I.exchangeShare / 100;
+    var s = I.restockPct / 100;
+    var cogs = I.aov * (1 - m);
+    var grossRevenue = I.orders * I.aov;
+    var grossMargin = grossRevenue * m;
+    var returns = I.orders * r;
+    var refunds = returns * (1 - e);
+    var exchanges = returns - refunds;
+    var refundedRevenue = refunds * I.aov;
+    var netRevenue = grossRevenue - refundedRevenue;
+    var keptMargin = netRevenue * m;
+    var handling = returns * I.returnCost;
+    var lostCogs = returns * (1 - s) * cogs;
+    var feeIncome = returns * I.returnFee;
+    var contribution = keptMargin - handling - lostCogs + feeIncome;
+    var costOfReturns = grossMargin - contribution;
+    var costPerReturn = (1 - e) * I.aov * m + I.returnCost + (1 - s) * cogs - I.returnFee;
+    var costPerOrder = I.orders > 0 ? returns * costPerReturn / I.orders : 0;
+    var drag = grossMargin > 0 ? costOfReturns / grossMargin : 0;
+    var cmAfter = netRevenue > 0 ? contribution / netRevenue : 0;
+    var beRoas = contribution > 0 ? netRevenue / contribution : null;
+    var beRoasBase = 1 / m;
+    var roasToday = I.adSpend > 0 ? netRevenue / I.adSpend : null;
+    var adProfit = contribution - I.adSpend;
+    var maxAdSpend = I.targetRoas > 0 ? netRevenue / I.targetRoas : null;
+    var adHeadroom = maxAdSpend == null ? null : maxAdSpend - I.adSpend;
+    var valuePoint = I.orders * 0.01 * costPerReturn;
+    var valuePointYear = valuePoint * 12;
+    var exchValuePoint = I.orders * r * 0.01 * I.aov * m;
+    var denomRate = (1 - e) * m + (1 - s) * (1 - m) + (I.returnCost - I.returnFee) / I.aov;
+    var beReturnRate = denomRate > 0 ? m / denomRate : null;
+    var dragLineRate = beReturnRate == null ? null : DRAG_LINE * beReturnRate;
+    var eNeed = null;
+    if (r > 1e-12 && I.aov * m > 0){
+      var budget = DRAG_LINE * I.aov * m / r - ((1 - s) * cogs + I.returnCost - I.returnFee);
+      eNeed = 1 - budget / (I.aov * m);
+    }
+    var eNeedFeasible = eNeed != null && eNeed <= 1 + 1e-12;
+    var eNeedFloor = eNeed == null ? null : Math.max(0, eNeed);
+    var dragAtFullExchange = grossMargin > 0 ? (returns * ((1 - s) * cogs + I.returnCost - I.returnFee)) / grossMargin : 0;
+    var handlingNet = I.returnCost - I.returnFee;
+    var handlingShare = I.aov > 0 ? handlingNet / I.aov : 0;
+    var refundShare = r * (1 - e);
+    var exchangeShareOfAll = r * e;
+
+    M.m = m; M.r = r; M.e = e; M.s = s; M.cogs = cogs; M.grossRevenue = grossRevenue; M.grossMargin = grossMargin;
+    M.returns = returns; M.refunds = refunds; M.exchanges = exchanges; M.refundedRevenue = refundedRevenue;
+    M.netRevenue = netRevenue; M.keptMargin = keptMargin; M.handling = handling; M.lostCogs = lostCogs;
+    M.feeIncome = feeIncome; M.contribution = contribution; M.costOfReturns = costOfReturns;
+    M.costPerReturn = costPerReturn; M.costPerOrder = costPerOrder; M.drag = drag;
+    M.cmAfter = cmAfter; M.beRoas = beRoas; M.beRoasBase = beRoasBase;
+    M.beRoasDelta = beRoas == null ? null : beRoas - beRoasBase;
+    M.roasToday = roasToday; M.adProfit = adProfit; M.maxAdSpend = maxAdSpend; M.adHeadroom = adHeadroom;
+    M.valuePoint = valuePoint; M.valuePointYear = valuePointYear; M.exchValuePoint = exchValuePoint;
+    M.beReturnRate = beReturnRate; M.dragLineRate = dragLineRate; M.eNeed = eNeed;
+    M.eNeedFeasible = eNeedFeasible; M.eNeedFloor = eNeedFloor;
+    M.dragAtFullExchange = dragAtFullExchange;
+    M.handlingNet = handlingNet; M.handlingShare = handlingShare;
+    M.refundShare = refundShare; M.exchangeShareOfAll = exchangeShareOfAll;
+    M.returnShare = r;
+    M.refundMargin = refunds * I.aov * m; M.exchKeep = exchanges * I.aov * m;
+    M.dragLineCost = DRAG_LINE * grossMargin;
+    M.restockLoss = (1 - s) * cogs;
+
+    var eps = 1e-9;
+    M.g1 = drag <= DRAG_LINE + eps;
+    M.g2 = e >= EXCHANGE_LINE - eps;
+    M.g3 = s >= RESTOCK_LINE - eps;
+    M.g4 = handlingNet <= HANDLING_LINE * I.aov + eps;
+    M.g5 = returns >= MIN_RETURNS - eps;
+    M.gates = (M.g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+
+    M.ladder = ladderRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    return M;
+  }
+
+  function dragAt(M, rr){
+    var I = M.inp, m = M.m, e = M.e, s = M.s;
+    if (rr <= 0) return 0;
+    var perReturn = (1 - e) * I.aov * m + I.returnCost + (1 - s) * M.cogs - I.returnFee;
+    return rr * perReturn / (I.aov * m);
+  }
+
+  function makeRow(M, rr, yours){
+    var I = M.inp, m = M.m, e = M.e, s = M.s;
+    var perReturn = (1 - e) * I.aov * m + I.returnCost + (1 - s) * M.cogs - I.returnFee;
+    var returns = I.orders * rr;
+    var refundRev = returns * (1 - e) * I.aov;
+    var netRev = I.orders * I.aov - refundRev;
+    var cost = returns * perReturn;
+    var contrib = M.grossMargin - cost;
+    var drag = M.grossMargin > 0 ? cost / M.grossMargin : 0;
+    return {r: rr, returns: returns, refundRev: refundRev, netRev: netRev, cost: cost, drag: drag,
+      contrib: contrib, beRoas: contrib > 0 ? netRev / contrib : null,
+      yours: !!yours, over: drag > DRAG_LINE + 1e-9};
+  }
+
+  function ladderRows(M){
+    var I = M.inp, r = M.r;
+    var lo = 0;
+    var hi = Math.max(r * 1.6, (M.dragLineRate || 0) * 1.4, 0.30);
+    var vals = [], i;
+    for (i = 0; i < 5; i++) vals.push(lo + (hi - lo) * i / 4);
+    vals.push(r);
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    for (i = 0; i < vals.length; i++){
+      var v = vals[i];
+      if (out.length && Math.abs(v - out[out.length - 1].r) <= Math.max(0.004 * Math.max(v, 0.01), 1e-9)){
+        out[out.length - 1].yours = out[out.length - 1].yours || Math.abs(v - r) < 1e-9;
+        continue;
+      }
+      out.push(makeRow(M, v, Math.abs(v - r) < 1e-9));
+    }
+    var anyYours = out.some(function(x){ return x.yours; });
+    if (!anyYours){
+      for (i = 0; i < out.length; i++){
+        if (Math.abs(out[i].r - r) / Math.max(r, 1e-9) < 0.05){ out[i].yours = true; break; }
+      }
+    }
+    return out;
+  }
+
+  function classify(M){
+    if (!M.ok){
+      var v = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.verdict = v; M.classKey = 'invalid';
+      return v;
+    }
+    var I = M.inp;
+    if (!M.g1){
+      v = {pill: 'RETURNS TOO HEAVY — ' + usd(M.costOfReturns) + ' A MONTH, ' + pct(M.drag) + ' OF PRODUCT MARGIN (LINE 15%)',
+        cls: 'pill--bad', key: 'heavyReturns'};
+    } else if (!M.g2){
+      v = {pill: 'REFUNDS ONLY — ONLY ' + pct(M.e) + ' OF RETURNS ARE EXCHANGED (LINE 10%)',
+        cls: 'pill--warn', key: 'refundOnly'};
+    } else if (!M.g3){
+      v = {pill: 'LOW RESTOCK — ONLY ' + pct(M.s) + ' OF RETURNED ITEMS RESELL AT FULL PRICE (LINE 80%)',
+        cls: 'pill--warn', key: 'lowRestock'};
+    } else if (!M.g4){
+      v = {pill: 'COSTLY HANDLING — ' + usd(M.handlingNet, 2) + ' A RETURN IS ' + pct(M.handlingShare) + ' OF A ' + usd(I.aov) + ' ORDER (LINE 10%)',
+        cls: 'pill--warn', key: 'costlyHandling'};
+    } else if (!M.g5){
+      v = {pill: 'THIN DATA — ONLY ' + grp(M.returns) + ' RETURNS IN THE MONTH (LINE 30)',
+        cls: 'pill--warn', key: 'thinData'};
+    } else {
+      v = {pill: 'RETURNS UNDER CONTROL — ' + usd(M.costOfReturns) + ' A MONTH (' + pct(M.drag) + ' OF MARGIN) · BE ROAS ' + f2(M.beRoas) + '× · 5 OF 5 GATES',
+        cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the ten inputs — orders, AOV, margin, return rate, exchange share, return cost and restock',
+        text: 'Enter the store\'s monthly orders and average order value, its product gross margin %, the share of orders that come back, the share of returned orders that are exchanged rather than refunded, the cost of handling one return (label, inspection, restocking labor), any return fee charged to the customer, the share of returned items that resell at full price, monthly ad spend and the target ROAS you run the store to.',
+        watch: WATCH};
+    }
+    if (k === 'heavyReturns'){
+      var line = DRAG_LINE * M.grossMargin;
+      var cut = M.dragLineRate;
+      var perPoint = M.valuePoint;
+      var savings = Math.max(0, (M.drag - DRAG_LINE) * M.grossMargin);
+      var need = cut == null ? null : Math.max(0, M.r - cut);
+      var extra = '';
+      if (cut != null){
+        extra = 'Cutting the return rate from ' + pct(M.r) + ' to ' + pct(cut) + ' — ' + pct(need) + ' — is worth ' + usd(savings) + ' a month (' + usd(savings * 12) + ' a year). ';
+      }
+      var exch;
+      if (M.eNeedFeasible){
+        exch = 'Raising the exchange share from ' + pct(M.e) + ' to ' + pct(Math.max(0, M.eNeed)) + ' would also bring the drag under 15% at this return rate. ';
+      } else {
+        exch = 'Exchange alone cannot fix it: even if every return were exchanged, the restocked share and handling (' + usd(M.handlingNet + M.restockLoss, 2) + ' a return) would keep the drag at ' + pct(M.dragAtFullExchange) + '. ';
+      }
+      var text = 'At a ' + pct(M.r) + ' return rate, ' + grp(M.returns) + ' returns a month cost ' + usd(M.costPerReturn, 2) + ' each: ' + usd(M.refundMargin) + ' of lost product margin on the refunds, ' + usd(M.handling) + ' of handling, ' + usd(M.lostCogs) + ' of COGS on items that cannot be resold, less ' + usd(M.feeIncome) + ' of return fees. To hold the drag at 15% the return rate has to fall to ' + (cut == null ? '—' : pct(cut)) + ' (' + (need == null ? '—' : f1(need * 100)) + ' points lower). ' + extra + exch + 'The levers that move a return rate are the product page: a size guide, fit photos, material and measurements, a fit note on each size, honest reviews and an exchange-first returns portal. One point of return rate is worth ' + usd(perPoint) + ' a month here.';
+      return {tag: 'FIX #1 · CUT THE RETURN RATE', pillCls: 'pill--bad',
+        title: grp(M.returns) + ' orders come back — returns cost ' + usd(M.costOfReturns) + ' a month, ' + pct(M.drag) + ' of product margin (line 15%: ' + usd(line) + ')',
+        text: text, watch: WATCH};
+    }
+    if (k === 'refundOnly'){
+      var eNeed = M.eNeed;
+      var save = M.exchValuePoint;
+      var toGate = (eNeed != null && eNeed > M.e) ? Math.max(EXCHANGE_LINE, eNeed) : EXCHANGE_LINE;
+      var target = 'Raising the exchange share to ' + pct(toGate) + ' clears the exchange gate';
+      if (M.drag > DRAG_LINE + 1e-9){
+        target += ' and brings the returns drag to the 15% line';
+      } else if (eNeed != null && eNeed > toGate + 1e-9){
+        target += '; reaching the 15% drag line at this return rate takes ' + pct(eNeed);
+      }
+      target += '. ';
+      return {tag: 'FIX #1 · OFFER AN EXCHANGE FIRST', pillCls: 'pill--warn',
+        title: 'Only ' + pct(M.e) + ' of ' + grp(M.returns) + ' returns are exchanged — converting one point of returns is worth ' + usd(save) + ' a month',
+        text: 'An exchanged order keeps its revenue and its product margin; a refunded order gives both back. On this store ' + grp(M.refunds) + ' of ' + grp(M.returns) + ' returns are refunded — ' + usd(M.refundedRevenue) + ' of revenue a month gone, ' + usd(M.refundMargin) + ' of product margin with it. The restock and handling cost is paid either way (' + usd(M.costPerReturn, 2) + ' a return). ' + target + 'Every point of returns moved from refund to exchange is worth ' + usd(save) + ' a month. Put an exchange option on the returns page before the refund button, offer a swap for another size or colour with a prepaid label, and add a small exchange-only credit.',
+        watch: WATCH};
+    }
+    if (k === 'lowRestock'){
+      return {tag: 'FIX #1 · RESELL MORE OF WHAT COMES BACK', pillCls: 'pill--warn',
+        title: pct(1 - M.s) + ' of returned items cannot be resold — ' + usd(M.lostCogs) + ' of COGS a month goes in the bin',
+        text: 'A returned item that resells at full price costs only its handling (' + usd(I.returnCost, 2) + '). One that does not loses its COGS as well: ' + usd(M.lostCogs) + ' a month, ' + pct(1 - M.s) + ' of the ' + grp(M.returns) + ' returns cost. Moving the restock rate from ' + pct(M.s) + ' to 80% saves ' + usd(M.returns * (RESTOCK_LINE - M.s) * M.cogs) + ' a month at this return rate. Close the box for hygiene items, sell opened units through a ‘like new’ outlet or bundle at a lower price, and ask customers to seal returns in the original packaging. On the page, a shade or size guide and a good unboxing photo cut the ‘not what I expected’ returns that come back opened.',
+        watch: WATCH};
+    }
+    if (k === 'costlyHandling'){
+      var needFee = Math.max(0, M.handlingNet - HANDLING_LINE * I.aov);
+      return {tag: 'FIX #1 · MAKE RETURNS CHEAPER TO HANDLE', pillCls: 'pill--warn',
+        title: usd(M.handlingNet, 2) + ' a return is ' + pct(M.handlingShare) + ' of a ' + usd(I.aov) + ' order — the gate is 10% of the AOV',
+        text: 'A return costs ' + usd(I.returnCost, 2) + ' in label and inspection; the customer pays back ' + usd(I.returnFee, 2) + ', so the store is out ' + usd(M.handlingNet, 2) + ' — ' + pct(M.handlingShare) + ' of the ' + usd(I.aov) + ' order. On a low-ticket basket the return is expensive before the product is even checked. Charge ' + usd(needFee, 2) + ' more in return shipping or a restocking fee, offer ‘keep it and get a credit’ when the item is worth less than the return label, consolidate returns into one drop-off, or ask for a carrier drop-off. Bringing the net cost to 10% of the AOV means ' + usd(HANDLING_LINE * I.aov, 2) + ' a return or less; today it costs ' + usd(M.handlingNet, 2) + ' — ' + usd(M.handling - M.feeIncome) + ' a month on handling.',
+        watch: WATCH};
+    }
+    if (k === 'thinData'){
+      var needOrders = M.r > 0 ? MIN_RETURNS / M.r : 0;
+      return {tag: 'FIX #1 · WAIT FOR THE SAMPLE', pillCls: 'pill--warn',
+        title: 'Only ' + grp(M.returns) + ' returns this month — under the 30-return line where the mix is a measurement',
+        text: 'At ' + grp(M.returns) + ' returns a month, one exchange instead of a refund moves the exchange share by ' + pct(1 / Math.max(M.returns, 1)) + '. Pool the last 90 days, or collect a month or two before changing the returns policy — at this return rate that is about ' + grp(needOrders) + ' orders a month. Until then the drag (' + pct(M.drag) + '), the cost per return (' + usd(M.costPerReturn, 2) + ') and the break-even ROAS (' + f2(M.beRoas) + '×) are the numbers to trust; the exchange share is a guess.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP IT AND MEASURE IT', pillCls: 'pill--good',
+      title: 'Returns cost ' + usd(M.costOfReturns) + ' a month (' + pct(M.drag) + ' of product margin) and ' + usd(M.costPerReturn, 2) + ' a return — break-even ROAS ' + f2(M.beRoas) + '× after them',
+      text: 'Today ' + grp(I.orders) + ' orders return ' + usd(M.contribution) + ' contribution on ' + usd(M.netRevenue) + ' net revenue after ' + usd(M.refundedRevenue) + ' of refunds. Returns cost ' + usd(M.costOfReturns) + ' a month: ' + usd(M.refundMargin) + ' of product margin on refunded orders, ' + usd(M.handling) + ' of handling, ' + usd(M.lostCogs) + ' of COGS on items that do not resell, less ' + usd(M.feeIncome) + ' of return fees. Every return costs ' + usd(M.costPerReturn, 2) + '; one point of return rate is worth ' + usd(M.valuePoint) + ' a month. The break-even ROAS after returns is ' + f2(M.beRoas) + '× (1 ÷ ' + pct(M.m, 0) + ' margin) against ' + f2(M.beRoasBase) + '× before them, and at a ' + f1(I.targetRoas) + '× target ROAS the store can spend up to ' + (M.maxAdSpend == null ? '—' : usd(M.maxAdSpend)) + ' a month on ads against ' + usd(I.adSpend) + ' today. Keep the exchange option first on the returns page and re-run in 30 days.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp, cut, need = null;
+    if (k === 'invalid'){
+      return [
+        {tag: 'ORDERS', text: 'Monthly orders, AOV and product gross margin % — after COGS, before ads.'},
+        {tag: 'RETURNS', text: 'Return rate % of orders, the exchange share, and the cost and fee of one return (label, inspection, restocking labor).'},
+        {tag: 'RESTOCK', text: 'The share of returned items that resell at full price, monthly ad spend and the target ROAS you run the store to.'}
+      ];
+    }
+    if (k === 'heavyReturns'){
+      cut = M.dragLineRate;
+      var gain = (cut == null) ? 0 : M.valuePoint * (M.r - cut) * 100;
+      return [
+        {tag: 'TARGET', text: 'Bring the return rate from ' + pct(M.r) + ' to ' + pct(cut) + ' or lower — that is the 15% drag line, worth ' + usd(gain) + ' a month at today\'s cost per return.'},
+        {tag: 'EXCHANGE', text: M.eNeedFeasible ? ('Raise the exchange share from ' + pct(M.e) + ' to ' + pct(M.eNeed) + ': an exchanged order keeps its margin.') : 'Exchange alone cannot fix it — the restock loss and handling cost keep the drag above the line.'},
+        {tag: 'PAGE', text: 'Sizing guide, fit photos, measurements and reviews on every size — the cheapest point of return rate you can cut.'}
+      ];
+    }
+    if (k === 'refundOnly'){
+      return [
+        {tag: 'EXCHANGE', text: 'Put an exchange option before the refund button — every point converted is worth ' + usd(M.exchValuePoint) + ' a month.'},
+        {tag: 'TARGET', text: 'Lift the exchange share from ' + pct(M.e) + ' to 10% or more to clear the exchange gate; the returns drag is ' + pct(M.drag) + ' (line 15%).'},
+        {tag: 'OFFER', text: 'A swap for another size or colour with a prepaid label, plus an exchange-only credit, beats a refund.'}
+      ];
+    }
+    if (k === 'lowRestock'){
+      return [
+        {tag: 'RESTOCK', text: 'Lift the resell rate from ' + pct(M.s) + ' to 80% — ' + usd(M.returns * (RESTOCK_LINE - M.s) * M.cogs) + ' a month of COGS back at this return rate.'},
+        {tag: 'OUTLET', text: 'Sell opened units as ‘like new’ or in a bundle instead of writing the COGS off.'},
+        {tag: 'PREVENT', text: 'Shade and size guides plus unboxing photos cut the ‘not what I expected’ returns that come back opened.'}
+      ];
+    }
+    if (k === 'costlyHandling'){
+      return [
+        {tag: 'FEE', text: 'Charge a return shipping or restocking fee — the net cost today is ' + usd(M.handlingNet, 2) + ', ' + pct(M.handlingShare) + ' of the ' + usd(I.aov) + ' AOV.'},
+        {tag: 'KEEP IT', text: 'When the item is worth less than the label, offer a keep-it credit instead of a return.'},
+        {tag: 'LIMIT', text: 'Bring the net return cost to ' + usd(HANDLING_LINE * I.aov, 2) + ' or less (10% of AOV) — ' + usd(M.handling - M.feeIncome) + ' a month goes to handling today.'}
+      ];
+    }
+    if (k === 'thinData'){
+      return [
+        {tag: 'POOL', text: 'Use the last 90 days of returns — ' + grp(M.returns) + ' a month is under the 30-return line.'},
+        {tag: 'WAIT', text: 'Or hold the returns policy for one month and collect 30 returns before changing it.'},
+        {tag: 'TRUST', text: 'Until then trust the drag (' + pct(M.drag) + '), the cost per return (' + usd(M.costPerReturn, 2) + ') and the break-even ROAS (' + f2(M.beRoas) + '×): they do not depend on the exchange mix.'}
+      ];
+    }
+    return [
+      {tag: 'MEASURE', text: 'Track the return rate (' + pct(M.r) + '), exchange share (' + pct(M.e) + ') and restock rate (' + pct(M.s) + ') for 30 days against these numbers.'},
+      {tag: 'KEEP', text: 'Keep the exchange option first on the returns page — every point of exchange is worth ' + usd(M.exchValuePoint) + ' a month.'},
+      {tag: 'RERUN', text: 'Re-run each month: one point of return rate is worth ' + usd(M.valuePoint) + ' a month at this cost per return.'}
+    ];
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      return 'A value is out of range. Check that every input sits inside the range the form shows: margin 1–95%, return rate 0–95%, exchange share and restock 0–100%, target ROAS at least 0.1×, orders at least 1.';
+    }
+    var I = M.inp;
+    if (M.classKey === 'heavyReturns'){
+      return 'At a <b>' + pct(M.r) + '</b> return rate, <b>' + grp(M.returns) + '</b> orders a month come back. Each return costs <b>' + usd(M.costPerReturn, 2) + '</b>: ' + usd(M.refundMargin) + ' of refunded product margin, ' + usd(M.handling) + ' of handling and ' + usd(M.lostCogs) + ' of COGS on items that do not resell, less ' + usd(M.feeIncome) + ' of return fees. Returns cost <b>' + usd(M.costOfReturns) + ' a month — ' + pct(M.drag) + ' of product margin</b>, over the 15% line (' + usd(M.dragLineCost) + '). Break-even ROAS after returns is ' + f2(M.beRoas) + '× against ' + f2(M.beRoasBase) + '× before returns.';
+    }
+    if (M.classKey === 'refundOnly'){
+      return 'Only <b>' + pct(M.e) + '</b> of <b>' + grp(M.returns) + '</b> returns are exchanged — under the 10% line. ' + grp(M.refunds) + ' refunded orders give back <b>' + usd(M.refundedRevenue) + '</b> of revenue and <b>' + usd(M.refundMargin) + '</b> of product margin a month. The returns drag is ' + pct(M.drag) + ' (line 15%) and the cost per return is ' + usd(M.costPerReturn, 2) + '.';
+    }
+    if (M.classKey === 'lowRestock'){
+      return 'Only <b>' + pct(M.s) + '</b> of returned items resell at full price — under the 80% line. ' + grp(M.returns) + ' returns a month lose <b>' + usd(M.lostCogs) + '</b> of COGS on items that cannot be resold, ' + pct(1 - M.s) + ' of returned items. The returns drag is ' + pct(M.drag) + ' (line 15%) and the cost per return is ' + usd(M.costPerReturn, 2) + '.';
+    }
+    if (M.classKey === 'costlyHandling'){
+      return 'A return costs <b>' + usd(I.returnCost, 2) + '</b> in label and inspection and the customer pays back ' + usd(I.returnFee, 2) + ': the store is out <b>' + usd(M.handlingNet, 2) + '</b>, <b>' + pct(M.handlingShare) + '</b> of the ' + usd(I.aov) + ' AOV — over the 10% line (' + usd(HANDLING_LINE * I.aov, 2) + '). Handling costs ' + usd(M.handling - M.feeIncome) + ' a month. The returns drag is ' + pct(M.drag) + ' (line 15%).';
+    }
+    if (M.classKey === 'thinData'){
+      return 'Only <b>' + grp(M.returns) + '</b> returns this month — under the 30-return line where the exchange share and restock rate are measurements. The cost per return (' + usd(M.costPerReturn, 2) + '), the drag (' + pct(M.drag) + ') and the break-even ROAS (' + f2(M.beRoas) + '×) still hold; the exchange mix is a guess.';
+    }
+    return 'Today ' + grp(I.orders) + ' orders return <b>' + usd(M.contribution) + '</b> contribution on <b>' + usd(M.netRevenue) + '</b> net revenue after ' + usd(M.refundedRevenue) + ' of refunds. Returns cost <b>' + usd(M.costOfReturns) + ' a month (' + pct(M.drag) + ' of product margin)</b> — ' + usd(M.costPerReturn, 2) + ' a return — and push break-even ROAS to <b>' + f2(M.beRoas) + '×</b>. One point of return rate is worth ' + usd(M.valuePoint) + ' a month; one point of exchange share ' + usd(M.exchValuePoint) + '.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Drag</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var I = M.inp;
+    var rows = [
+      ['Drag', M.g1, clamp(M.drag / DRAG_LINE, 0, 1), pct(M.drag) + ' of margin vs 15%'],
+      ['Exchange', M.g2, clamp(M.e / EXCHANGE_LINE, 0, 1), pct(M.e) + ' vs 10%'],
+      ['Restock', M.g3, clamp(M.s / RESTOCK_LINE, 0, 1), pct(M.s) + ' vs 80%'],
+      ['Handling', M.g4, clamp(M.handlingShare / HANDLING_LINE, 0, 1), usd(M.handlingNet, 2) + ' vs 10% of AOV (' + usd(HANDLING_LINE * I.aov, 2) + ')'],
+      ['Data', M.g5, clamp(M.returns / MIN_RETURNS, 0, 1), (M.returns >= 100 ? grp(M.returns) : f1(M.returns)) + ' returns vs ' + MIN_RETURNS]
+    ];
+    var out = '';
+    rows.forEach(function(r){
+      out += '<div class="gate-row' + (r[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(r[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(r[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(r[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: returns cost ≤ 15% of product margin · ≥ 10% of returned orders exchanged · ≥ 80% of returned items resell at full price · label + inspection ≤ 10% of AOV after any return fee · ≥ 30 returns in the month.';
+    var I = M.inp, fails = [];
+    if (!M.g1) fails.push('drag (' + pct(M.drag) + ' of product margin, line 15%)');
+    if (!M.g2) fails.push('exchange (' + pct(M.e) + ' of returns, line 10%)');
+    if (!M.g3) fails.push('restock (' + pct(M.s) + ' resell, line 80%)');
+    if (!M.g4) fails.push('handling (' + usd(M.handlingNet, 2) + ' is ' + pct(M.handlingShare) + ' of AOV, line 10%)');
+    if (!M.g5) fails.push('data (' + f1(M.returns) + ' returns, line 30)');
+    if (!fails.length) return 'All five gates pass: returns cost ' + pct(M.drag) + ' of product margin (line 15%), ' + pct(M.e) + ' of returns are exchanged (line 10%), ' + pct(M.s) + ' of returned items resell (line 80%), handling is ' + usd(M.handlingNet, 2) + ' — ' + pct(M.handlingShare) + ' of the AOV (line 10%) — and ' + grp(M.returns) + ' returns clear the 30-return line.';
+    return 'Fails: ' + fails.join('; ') + '. Gates: drag ≤ 15% of product margin · exchange ≥ 10% · restock ≥ 80% · handling ≤ 10% of AOV · ≥ 30 returns.';
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + (fs || 11) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(5.5, fs * maxW / w);
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73';
+
+  // ---- chart 1: returns drag vs return rate ----
+  function dragSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 168 : 206;
+    if (!M.ok) return msgSvg(W, H, 'Enter the ten inputs to see the drag curve.', compact ? 10 : 11);
+    var I = M.inp, r = M.r;
+    var x0 = compact ? 44 : 58, x1 = W - (compact ? 8 : 10);
+    var yTop = compact ? 34 : 42, yBase = H - (compact ? 28 : 30);
+    var tMax = Math.max(r * 1.6, (M.dragLineRate || 0) * 1.35, 0.30);
+    var dEnd = dragAt(M, tMax);
+    var vMax = Math.max(dEnd, DRAG_LINE) * 1.10;
+    if (vMax < 1e-9) vMax = 0.2;
+    function xp(rr){ return x0 + (rr / tMax) * (x1 - x0); }
+    function yp(v){ return yBase - (v / vMax) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsS = compact ? 6.2 : 8.6, fsA = compact ? 6.2 : 8.4, fsL = compact ? 6.6 : 9;
+    var s = svgOpen(W, H, 'Returns drag by return rate: your ' + pct(r) + ' return rate is a ' + pct(M.drag) + ' drag on product margin; the 15% line sits at ' + (M.dragLineRate == null ? '—' : pct(M.dragLineRate)) + '.');
+    s += txt(6, compact ? 11 : 14, 'RETURNS DRAG vs RETURN RATE · % OF PRODUCT MARGIN', fsT, '#8e8981');
+    // shade past the 15% crossing
+    if (M.dragLineRate != null && M.dragLineRate < tMax){
+      var xl = xp(M.dragLineRate);
+      s += '<rect x="' + xl.toFixed(1) + '" y="' + yTop + '" width="' + (x1 - xl).toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#fbeee9"></rect>';
+    }
+    // 15% line
+    var y15 = yp(DRAG_LINE);
+    s += '<line x1="' + x0 + '" y1="' + y15.toFixed(1) + '" x2="' + x1 + '" y2="' + y15.toFixed(1) + '" stroke="#b07a2a" stroke-width="1" stroke-dasharray="3 3"></line>';
+    // axis
+    s += '<line x1="' + x0 + '" y1="' + yBase + '" x2="' + x1 + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    // drag line (straight)
+    s += '<line x1="' + xp(0).toFixed(1) + '" y1="' + yp(0).toFixed(1) + '" x2="' + xp(tMax).toFixed(1) + '" y2="' + yp(dEnd).toFixed(1) + '" stroke="#2d2d33" stroke-width="' + (compact ? 1.6 : 2) + '"></line>';
+    // crossing vertical
+    if (M.dragLineRate != null && M.dragLineRate >= x0 && M.dragLineRate <= tMax){
+      var xc = xp(M.dragLineRate);
+      s += '<line x1="' + xc.toFixed(1) + '" y1="' + yTop + '" x2="' + xc.toFixed(1) + '" y2="' + yBase + '" stroke="#a8432a" stroke-width="1" stroke-dasharray="2 3"></line>';
+    }
+    // your point
+    var xt = xp(r), yt = yp(M.drag);
+    s += '<circle cx="' + xt.toFixed(1) + '" cy="' + yt.toFixed(1) + '" r="' + (compact ? 3 : 4) + '" fill="' + (M.drag <= DRAG_LINE ? '#2f6b4a' : '#a8432a') + '" stroke="#ffffff" stroke-width="1"></circle>';
+    var lab = pct(M.drag) + ' drag at ' + pct(r);
+    var fl = fitFs(lab, fsL, (x1 - x0) * 0.55);
+    var rightSide = xt > x0 + (x1 - x0) * 0.55;
+    var ly = clamp(yt - (compact ? 9 : 13), yTop + fsL + 3, yBase - 3);
+    s += txt(rightSide ? xt - 5 : xt + 5, ly, lab, fl, M.drag <= DRAG_LINE ? '#204d33' : '#8a3520', rightSide ? 'end' : 'start', '600');
+    // y labels
+    var showTop = Math.abs(yp(vMax) - y15) > (compact ? 10 : 12);
+    if (showTop) s += txt(x0 - 3, yp(vMax) + 5, pct(vMax, 0), fsA, '#8e8981', 'end');
+    if (yBase - y15 >= (compact ? 12 : 14)) s += txt(x0 - 3, y15 + 3, '15%', fsA, '#b07a2a', 'end');
+    else s += txt(x0 + 3, y15 - 3, '15%', fsA, '#b07a2a', 'start');
+    s += txt(x0 - 3, yBase + 3, '0%', fsA, '#8e8981', 'end');
+    // x ticks
+    var ticks = [0, r];
+    if (M.dragLineRate != null) ticks.push(M.dragLineRate);
+    ticks.push(tMax);
+    ticks.sort(function(a, b){ return a - b; });
+    var lastX = -999, lastW = 0;
+    var ty = yBase + (compact ? 10 : 12);
+    ticks.forEach(function(tv){
+      var label = pct(tv, 0);
+      var lw = tw(label, fsA) + 3;
+      var px = clamp(xp(tv), x0 + lw / 2, x1 - lw / 2);
+      if (px - lw / 2 < lastX + lastW + 2) return;
+      s += txt(px, ty, label, fsA, '#8e8981', 'middle');
+      lastX = px - lw / 2; lastW = lw;
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function dragNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the drag curve.';
+    var I = M.inp;
+    var perReturn = M.costPerReturn;
+    return 'Returns drag at every return rate from 0% up, at the ' + pct(M.e) + ' exchange share, ' + usd(I.returnCost, 2) + ' cost per return and ' + pct(M.s) + ' restock rate you entered. Each point of return rate adds the same ' + usd(perReturn, 2) + ' a return, so the line is straight. The amber dashed line is the 15% drag line (' + usd(M.dragLineCost) + ' a month at this margin); the red dashed vertical and the shaded block start where the line is crossed, at ' + (M.dragLineRate == null ? '—' : pct(M.dragLineRate)) + ' return rate. The dot is your store, ' + pct(M.r) + '.';
+  }
+
+  // ---- chart 2: what one order leaves ----
+  function orderSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 182 : 210;
+    if (!M.ok) return msgSvg(W, H, 'Enter the ten inputs to see the per-order bars.', compact ? 10 : 11);
+    var I = M.inp;
+    var kept = I.aov * M.m;
+    var exch = kept - M.handlingNet - M.restockLoss;
+    var refu = -M.handlingNet - M.restockLoss;
+    var blend = kept - M.costPerReturn;
+    var bars = [
+      {name: 'Kept order', sub: 'not returned', v: kept, col: C_DARK},
+      {name: 'Exchanged', sub: pct(M.e) + ' of returns', v: exch, col: C_GREEN},
+      {name: 'Refunded', sub: pct(1 - M.e) + ' of returns', v: refu, col: C_RED},
+      {name: 'Blended return', sub: 'your return', v: blend, col: blend >= 0 ? C_AMBER : C_RED}
+    ];
+    var n = bars.length;
+    var x0 = compact ? 8 : 12, x1 = W - (compact ? 8 : 12);
+    var yTop = compact ? 28 : 34, yBase = H - (compact ? 32 : 34);
+    var vMax = 0, vMin = 0, i;
+    bars.forEach(function(b){ if (b.v > vMax) vMax = b.v; if (b.v < vMin) vMin = b.v; });
+    if (vMax - vMin < 1e-9) vMax = vMin + 1;
+    var range = vMax - vMin;
+    vMax += range * 0.16;
+    if (vMin < 0) vMin -= range * 0.10;
+    function yp(v){ return yBase - ((v - vMin) / (vMax - vMin)) * (yBase - yTop); }
+    var y0 = yp(0);
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 7.2 : 9.4, fsN = compact ? 6.6 : 8.8, fsS = compact ? 6.2 : 8.2;
+    var s = svgOpen(W, H, 'Contribution per order: kept order ' + usd(kept, 2) + ', exchanged return ' + usd(exch, 2) + ', refunded return ' + usd(refu, 2) + ', blended return ' + usd(blend, 2) + '.');
+    s += txt(6, compact ? 11 : 14, 'WHAT ONE ORDER LEAVES · KEPT vs RETURNED', fsT, '#8e8981');
+    s += '<line x1="' + x0 + '" y1="' + y0.toFixed(1) + '" x2="' + x1 + '" y2="' + y0.toFixed(1) + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var slot = (x1 - x0) / n;
+    var bw = Math.min(slot * 0.56, compact ? 46 : 84);
+    for (i = 0; i < n; i++){
+      var b = bars[i];
+      var cx = x0 + slot * (i + 0.5);
+      var yv = yp(b.v);
+      var top = Math.min(yv, y0), h = Math.max(1, Math.abs(yv - y0));
+      s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + b.col + '"></rect>';
+      var lab = usd(b.v, 2);
+      if (b.v >= 0){
+        s += txt(cx, top - (compact ? 4 : 5), lab, fsV, '#16161a', 'middle', '600');
+      } else {
+        s += txt(cx, y0 - (compact ? 4 : 5), lab, fsV, '#8a3520', 'middle', '600');
+      }
+      s += txt(cx, yBase + (compact ? 11 : 13), b.name, fsN, '#16161a', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 20 : 24), b.sub, fsS, '#8e8981', 'middle');
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function orderNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the per-order bars.';
+    var I = M.inp;
+    var kept = I.aov * M.m;
+    var exch = kept - M.handlingNet - M.restockLoss;
+    var refu = -M.handlingNet - M.restockLoss;
+    var blend = kept - M.costPerReturn;
+    return 'What one order leaves after product cost, the refund and the return handling. A kept order makes ' + usd(kept, 2) + ' at a ' + pct(M.m, 0) + ' margin. An exchanged return keeps its revenue and pays the handling and restock loss: ' + usd(exch, 2) + '. A refunded return gives its revenue back and still pays them: ' + usd(refu, 2) + '. Blended at your ' + pct(M.e) + ' exchange share and ' + pct(M.s) + ' restock rate a returned order leaves ' + usd(blend, 2) + ' against ' + usd(kept, 2) + ' for a kept one.';
+  }
+
+  // ---- tables ----
+  function ledgerRows(M){
+    var I = M.inp;
+    var keptCount = I.orders - M.returns;
+    var kept = I.aov * M.m;
+    var exch = kept - M.handlingNet - M.restockLoss;
+    var refu = -M.handlingNet - M.restockLoss;
+    return [
+      ['Kept · not returned', grp(keptCount), usd(keptCount * I.aov), usd(kept, 2), usd(keptCount * kept), 'kept'],
+      ['Exchanged returns', grp(M.exchanges), usd(M.exchanges * I.aov), usd(exch, 2), usd(M.exchanges * exch), 'exch'],
+      ['Refunded returns', grp(M.refunds), '$0', usd(refu, 2), usd(M.refunds * refu), 'refu'],
+      ['Total', grp(I.orders), usd(M.netRevenue), usd(M.contribution / I.orders, 2), usd(M.contribution), 'total']
+    ];
+  }
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    ledgerRows(M).forEach(function(r){
+      var neg = parseFloat(String(r[4]).replace(/[^0-9.\-−]/g, '').replace('−', '-')) < 0;
+      out += '<tr class="' + (r[5] === 'total' ? 'is-now' : '') + '"><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td class="hide-sm">' + esc(r[2]) + '</td><td class="hide-sm' + (neg ? ' neg' : '') + '">' + esc(r[3]) + '</td><td' + (neg ? ' class="neg"' : '') + '>' + esc(r[4]) + '</td></tr>';
+    });
+    return out;
+  }
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the order ledger.';
+    var I = M.inp;
+    return 'Orders a month by group. ' + grp(I.orders - M.returns) + ' kept orders make ' + usd(I.aov * M.m, 2) + ' each; ' + grp(M.exchanges) + ' exchanged returns keep their revenue and pay handling and restock loss; ' + grp(M.refunds) + ' refunded returns give the revenue back and still pay them. Blended: ' + usd(M.contribution) + ' a month, ' + usd(M.contribution / I.orders, 2) + ' an order.';
+  }
+
+  function rateRows(M){
+    return M.ladder.map(function(r){
+      var read = r.yours ? 'YOURS' : (r.over ? 'OVER' : 'UNDER');
+      return {r: pct(r.r, 1), returns: r.returns >= 100 ? grp(r.returns) : f1(r.returns), cost: usd(r.cost),
+        drag: pct(r.drag), beRoas: (r.beRoas == null || !isFinite(r.beRoas)) ? '—' : f2(r.beRoas) + '×', read: read, yours: r.yours, over: r.over};
+    });
+  }
+  function rateHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var out = '';
+    rateRows(M).forEach(function(r){
+      var cls = r.yours ? 'is-now' : '';
+      var rd = r.read === 'UNDER' ? 'read--open' : (r.read === 'OVER' ? 'read--bad' : 'read--mid');
+      out += '<tr class="' + cls + '"><td>' + esc(r.r) + '</td><td class="hide-sm">' + esc(r.returns) + '</td><td>' + esc(r.cost) + '</td><td class="hide-sm">' + esc(r.drag) + '</td><td>' + esc(r.beRoas) + '</td><td><span class="read ' + rd + '">' + esc(r.read) + '</span></td></tr>';
+    });
+    return out;
+  }
+  function rateNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the return-rate ladder.';
+    var I = M.inp;
+    return 'Five return rates from 0% up to ' + pct(Math.max(M.r * 1.6, (M.dragLineRate || 0) * 1.4, 0.30), 0) + ', plus your store, each at the same ' + pct(M.e) + ' exchange share, ' + usd(I.returnCost, 2) + ' cost per return and ' + pct(M.s) + ' restock rate. “Cost / mo” is orders × return rate × ' + usd(M.costPerReturn, 2) + '; “Drag” is that cost over the ' + usd(M.grossMargin) + ' product margin; “BE ROAS” is net revenue after refunds over contribution. Rows over 15% drag are marked OVER.';
+  }
+
+  function moneyRows(M){
+    return [
+      ['Refunded product margin', usd(M.refundMargin), 'cost', false],
+      ['Return handling', usd(M.handling), 'cost', false],
+      ['COGS on items that don’t resell', usd(M.lostCogs), 'cost', false],
+      ['Return fees charged', usd(M.feeIncome), 'fee', true],
+      ['Cost of returns', usd(M.costOfReturns), 'net', false]
+    ];
+  }
+  function moneyHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    moneyRows(M).forEach(function(r){
+      var sign = r[2] === 'net' ? 'a month' : (r[2] === 'fee' ? '+' : '−');
+      out += '<tr' + (r[2] === 'net' ? ' class="is-now"' : '') + '><td>' + esc(r[0]) + '</td><td class="' + (r[3] ? 'pos' : 'neg') + '">' + esc(r[1]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+  function moneyNote(M){
+    if (!M.ok) return 'Where the return cost comes from.';
+    return 'Where the ' + usd(M.costOfReturns) + ' comes from: ' + usd(M.refundMargin) + ' of product margin on refunded orders, ' + usd(M.handling) + ' of handling on every return, ' + usd(M.lostCogs) + ' of COGS on items that do not resell, less ' + usd(M.feeIncome) + ' of return fees. That is ' + usd(M.costPerReturn, 2) + ' a return and ' + usd(M.valuePoint) + ' a month for every point of return rate.';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'return-rate-refund-calculator', version: '2026-12-24',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {dragLinePct: DRAG_LINE * 100, exchangeLinePct: EXCHANGE_LINE * 100,
+      restockLinePct: RESTOCK_LINE * 100, handlingLinePct: HANDLING_LINE * 100, minReturns: MIN_RETURNS};
+    o.outputs = {
+      marginRate: r4(M.m), cogs: r2(M.cogs), grossRevenue: r2(M.grossRevenue), grossMargin: r2(M.grossMargin),
+      returns: r2(M.returns), refunds: r2(M.refunds), exchanges: r2(M.exchanges),
+      refundedRevenue: r2(M.refundedRevenue), netRevenue: r2(M.netRevenue), keptMargin: r2(M.keptMargin),
+      handling: r2(M.handling), lostCogs: r2(M.lostCogs), feeIncome: r2(M.feeIncome),
+      contribution: r2(M.contribution), costOfReturns: r2(M.costOfReturns), costPerReturn: r2(M.costPerReturn),
+      costPerOrder: r2(M.costPerOrder), returnsDrag: r4(M.drag), contributionMarginAfterReturns: r4(M.cmAfter),
+      breakEvenRoas: r4(M.beRoas), breakEvenRoasBaseline: r4(M.beRoasBase), breakEvenRoasDelta: r4(M.beRoasDelta),
+      roasToday: r4(M.roasToday), adProfit: r2(M.adProfit), maxAdSpendAtTarget: r2(M.maxAdSpend),
+      adHeadroom: r2(M.adHeadroom), valueOfReturnPoint: r2(M.valuePoint),
+      valueOfReturnPointYear: r2(M.valuePointYear), valueOfExchangePoint: r2(M.exchValuePoint),
+      breakEvenReturnRate: r4(M.beReturnRate), dragLineReturnRate: r4(M.dragLineRate),
+      exchangeShareNeeded: r4(M.eNeed), exchangeShareFeasible: !!M.eNeedFeasible,
+      dragAtFullExchange: r4(M.dragAtFullExchange), handlingNet: r2(M.handlingNet), handlingShare: r4(M.handlingShare),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {drag: M.g1, exchange: M.g2, restock: M.g3, handling: M.g4, data: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {returnRate: r4(r.r), returns: r2(r.returns), cost: r2(r.cost), drag: r4(r.drag),
+        contribution: r2(r.contrib), breakEvenRoas: (r.beRoas == null || !isFinite(r.beRoas)) ? null : r4(r.beRoas), yours: r.yours};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Return rate, refund cost & exchange recovery calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    var I = M.inp;
+    FIELD_IDS.forEach(function(id){ row(id, I[id]); });
+    row('cogs_per_order', M.cogs.toFixed(2));
+    row('gross_revenue', M.grossRevenue.toFixed(2));
+    row('gross_margin', M.grossMargin.toFixed(2));
+    row('returns', M.returns.toFixed(2));
+    row('refunds', M.refunds.toFixed(2));
+    row('exchanges', M.exchanges.toFixed(2));
+    row('refunded_revenue', M.refundedRevenue.toFixed(2));
+    row('net_revenue', M.netRevenue.toFixed(2));
+    row('handling', M.handling.toFixed(2));
+    row('lost_cogs', M.lostCogs.toFixed(2));
+    row('fee_income', M.feeIncome.toFixed(2));
+    row('contribution', M.contribution.toFixed(2));
+    row('cost_of_returns', M.costOfReturns.toFixed(2));
+    row('cost_per_return', M.costPerReturn.toFixed(2));
+    row('cost_per_order', M.costPerOrder.toFixed(2));
+    row('returns_drag', M.drag.toFixed(4));
+    row('cm_after_returns', M.cmAfter.toFixed(4));
+    row('break_even_roas', (M.beRoas == null || !isFinite(M.beRoas)) ? '' : M.beRoas.toFixed(4));
+    row('break_even_roas_baseline', M.beRoasBase.toFixed(4));
+    row('roas_today', M.roasToday == null ? '' : M.roasToday.toFixed(4));
+    row('ad_profit', M.adProfit.toFixed(2));
+    row('max_ad_spend_at_target', M.maxAdSpend == null ? '' : M.maxAdSpend.toFixed(2));
+    row('ad_headroom', M.adHeadroom == null ? '' : M.adHeadroom.toFixed(2));
+    row('value_of_return_point', M.valuePoint.toFixed(2));
+    row('value_of_return_point_year', M.valuePointYear.toFixed(2));
+    row('value_of_exchange_point', M.exchValuePoint.toFixed(2));
+    row('break_even_return_rate', M.beReturnRate == null ? '' : M.beReturnRate.toFixed(4));
+    row('drag_line_return_rate', M.dragLineRate == null ? '' : M.dragLineRate.toFixed(4));
+    row('exchange_share_needed', M.eNeed == null ? '' : M.eNeed.toFixed(4));
+    row('handling_net', M.handlingNet.toFixed(2));
+    row('handling_share', M.handlingShare.toFixed(4));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('group,orders,revenue,contribution_per_order,contribution_month');
+    ledgerRows(M).forEach(function(r){
+      L.push(['"' + r[0] + '"', r[1].replace(/,/g, ''), r[2].replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }) || '0', r[3].replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }) || '0', r[4].replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }) || '0'].join(','));
+    });
+    L.push('');
+    L.push('return_rate,returns,cost_month,drag,break_even_roas,read');
+    rateRows(M).forEach(function(r){
+      L.push([r.r, r.returns.replace(/,/g, ''), r.cost.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }), r.drag, r.beRoas.replace('×', ''), r.read].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) return '**Return rate & refund cost — inputs incomplete**';
+    L.push('**Returns at ' + pct(M.r) + ' of ' + grp(I.orders) + ' orders — ' + usd(I.aov) + ' AOV, ' + pct(M.m, 0) + ' margin**');
+    L.push('');
+    L.push('- Cost of returns ' + usd(M.costOfReturns) + '/mo (' + pct(M.drag) + ' of product margin) · ' + usd(M.costPerReturn, 2) + ' a return · ' + usd(M.valuePoint) + ' per point of return rate');
+    L.push('- Net revenue ' + usd(M.netRevenue) + ' · contribution ' + usd(M.contribution) + ' · break-even ROAS ' + f2(M.beRoasBase) + '× → ' + f2(M.beRoas) + '×');
+    L.push('- Exchange share ' + pct(M.e) + ' · restock ' + pct(M.s) + ' · handling net ' + usd(M.handlingNet, 2) + ' (' + pct(M.handlingShare) + ' of AOV)');
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('**Return-rate ladder**');
+    rateRows(M).forEach(function(r){
+      L.push('- ' + r.r + ': ' + r.returns + ' returns · ' + r.cost + '/mo · drag ' + r.drag + ' · BE ROAS ' + r.beRoas + ' · ' + r.read);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Return Rate, Refund Cost & Exchange Recovery Calculator — https://hmadae.github.io/tools/return-rate-refund-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  function renderAllEmpty(){
+    ['st-cost', 'st-cpr', 'st-be', 'st-net', 'st-contrib', 'st-value', 'st-exch', 'st-maxad'].forEach(function(id){ setText(id, '—'); });
+    ['st-cost-s', 'st-cpr-s', 'st-be-s', 'st-net-s', 'st-contrib-s', 'st-value-s', 'st-exch-s', 'st-maxad-s'].forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('drag-chart', dragSvg(M, {compact: false})); setText('drag-note', dragNote(M));
+      setHtml('order-chart', orderSvg(M, {compact: false})); setText('order-note', orderNote(M));
+      setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+      setHtml('rate-body', rateHtml(M)); setText('rate-note', rateNote(M));
+      setHtml('money-body', moneyHtml(M)); setText('money-note', moneyNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, dragSvg(M, {compact: false}), orderSvg(M, {compact: false}));
+      return;
+    }
+    var I = M.inp;
+
+    setText('st-cost', usd(M.costOfReturns));
+    setText('st-cost-s', pct(M.drag) + ' of product margin · line 15%');
+    setCls('stat-cost', 'stat ' + (M.g1 ? '' : 'is-neg'));
+
+    setText('st-cpr', usd(M.costPerReturn, 2));
+    setText('st-cpr-s', 'refund ' + usd(M.refundMargin / Math.max(M.returns, 1e-9), 2) + ' + handling ' + usd(M.handlingNet, 2) + ' + COGS ' + usd(M.restockLoss, 2));
+    setCls('stat-cpr', 'stat');
+
+    setText('st-be', (M.beRoas == null || !isFinite(M.beRoas)) ? '—' : f2(M.beRoas) + '×');
+    setText('st-be-s', 'before returns ' + f2(M.beRoasBase) + '× · ' + (M.beRoasDelta == null ? '—' : usdSign(M.beRoasDelta, 2) + '×'));
+    setCls('stat-be', 'stat ' + (M.beRoasDelta != null && M.beRoasDelta > 1e-9 ? 'is-neg' : ''));
+
+    setText('st-net', usd(M.netRevenue));
+    setText('st-net-s', 'refunds ' + usd(M.refundedRevenue) + ' · ' + pct(M.refundedRevenue / Math.max(M.grossRevenue, 1e-9)) + ' of revenue');
+    setCls('stat-net', 'stat');
+
+    setText('st-contrib', usd(M.contribution));
+    setText('st-contrib-s', 'after ' + usd(I.adSpend) + ' ad spend: ' + usdSign(M.adProfit));
+    setCls('stat-contrib', 'stat');
+
+    setText('st-value', usd(M.valuePoint));
+    setText('st-value-s', usd(M.valuePointYear) + ' a year at this cost per return');
+    setCls('stat-value', 'stat');
+
+    setText('st-exch', usd(M.exchValuePoint));
+    setText('st-exch-s', 'converting 1% of returns from refund to exchange');
+    setCls('stat-exch', 'stat');
+
+    setText('st-maxad', M.maxAdSpend == null || !isFinite(M.maxAdSpend) ? '—' : usd(M.maxAdSpend));
+    setText('st-maxad-s', 'at ' + f1(I.targetRoas) + '× target · ' + usd(I.adSpend) + ' today (' + usdSign(M.adHeadroom) + ' headroom)');
+    setCls('stat-maxad', 'stat ' + (M.adHeadroom != null && M.adHeadroom < 0 ? 'is-neg' : (M.adHeadroom > 0 ? 'is-pos' : '')));
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('drag-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var dragHtml = dragSvg(M, {compact: compact});
+    var orderHtmlS = orderSvg(M, {compact: compact});
+    setHtml('drag-chart', dragHtml); setText('drag-note', dragNote(M));
+    setHtml('order-chart', orderHtmlS); setText('order-note', orderNote(M));
+
+    setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+    setHtml('rate-body', rateHtml(M)); setText('rate-note', rateNote(M));
+    setHtml('money-body', moneyHtml(M)); setText('money-note', moneyNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, dragSvg(M, {compact: false}), orderSvg(M, {compact: false}));
+  }
+
+  function renderPrint(M, dragHtml, orderHtmlS){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setText('pr-verdict', '—');
+      setHtml('pr-drag', ''); setHtml('pr-orderchart', ''); setHtml('pr-ledger', ''); setHtml('pr-rate', ''); setHtml('pr-money', '');
+      setText('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['Orders / AOV / margin', grp(I.orders) + ' / ' + usd(I.aov) + ' / ' + pct(M.m, 0)],
+      ['Return rate / exchange share', pct(M.r) + ' / ' + pct(M.e, 0)],
+      ['Cost per return / return fee', usd(I.returnCost, 2) + ' / ' + usd(I.returnFee, 2)],
+      ['Restock rate', pct(M.s, 0)],
+      ['Ad spend / target ROAS', usd(I.adSpend) + ' / ' + f1(I.targetRoas) + '×']
+    ];
+    var outRows = [
+      ['Cost of returns / month', usd(M.costOfReturns) + ' (' + pct(M.drag) + ' of margin)'],
+      ['Cost per return', usd(M.costPerReturn, 2)],
+      ['Net revenue after refunds', usd(M.netRevenue)],
+      ['Contribution after returns', usd(M.contribution)],
+      ['Break-even ROAS', (M.beRoas == null ? '—' : f2(M.beRoas) + '×') + ' (before ' + f2(M.beRoasBase) + '×)'],
+      ['One point of return rate', usd(M.valuePoint) + '/mo · ' + usd(M.valuePointYear) + '/yr'],
+      ['One point of exchange share', usd(M.exchValuePoint) + '/mo'],
+      ['Max ad spend at target', (M.maxAdSpend == null ? '—' : usd(M.maxAdSpend) + ' (' + usdSign(M.adHeadroom) + ')')],
+      ['Gates passed', M.gates + ' of 5']
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-drag', dragHtml);
+    setHtml('pr-orderchart', orderHtmlS);
+    var lh = '';
+    ledgerRows(M).forEach(function(r){
+      lh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[3]) + '</td><td class="num">' + esc(r[4]) + '</td></tr>';
+    });
+    setHtml('pr-ledger', lh);
+    var rh = '';
+    rateRows(M).forEach(function(r){
+      rh += '<tr><td>' + esc(r.r) + '</td><td class="num">' + esc(r.returns) + '</td><td class="num">' + esc(r.cost) + '</td><td class="num">' + esc(r.drag) + '</td><td class="num">' + esc(r.beRoas) + '</td><td>' + esc(r.read) + '</td></tr>';
+    });
+    setHtml('pr-rate', rh);
+    var mh = '';
+    moneyRows(M).forEach(function(r){
+      mh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>';
+    });
+    setHtml('pr-money', mh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledgers and the return-rate ladder.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__returns = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
