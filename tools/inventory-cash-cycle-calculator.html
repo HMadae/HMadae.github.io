@@ -1,0 +1,1637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory reorder point, cash cycle &amp; ad budget cap calculator — free</title>
+<meta name="description" content="Free inventory cash calculator: enter monthly orders, AOV, COGS %, units on hand, lead time, safety stock, supplier terms, payout delay, ad spend and a planned ad increase. Get days of cover, the reorder point, the cash conversion cycle, working capital, MER, the self-funded ad budget cap, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/inventory-cash-cycle-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Inventory reorder point, cash cycle &amp; ad budget cap calculator">
+<meta property="og:description" content="3,200 orders at $62 with 6,000 units on hand is 56.3 days of cover, a 29.3-day cash cycle and $24,094 of self-funded ad headroom. A 15% ad increase needs $17,371 of cash. Five gates, Fix #1 and a days-of-cover ladder.">
+<meta property="og:url" content="https://hmadae.github.io/tools/inventory-cash-cycle-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-inventory-cash-cycle-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inventory reorder point, cash cycle &amp; ad budget cap calculator">
+<meta name="twitter:description" content="Free, no login: enter orders, AOV, COGS, units on hand, lead time, safety stock, supplier terms, payout delay, ad spend and a growth plan. Get days of cover, the reorder point, the cash conversion cycle, the self-funded ad budget cap, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-inventory-cash-cycle-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- inventory reorder point, cash cycle & ad budget cap calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:17px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.7px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.1px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:86px}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Inventory Reorder Point, Cash Conversion Cycle & Ad Budget Cap Calculator","url":"https://hmadae.github.io/tools/inventory-cash-cycle-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for stock and cash: enter monthly orders, AOV, COGS %, units on hand, supplier lead time, safety stock, supplier payment terms, the payout delay on sales, monthly ad spend and a planned ad-spend increase. Get days of cover, the reorder point, the cash conversion cycle, working capital tied up, MER, the self-funded ad budget cap, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-24","availability":"https://schema.org/InStock"},"featureList":["Inputs: monthly orders, AOV, COGS % of AOV, units on hand, supplier lead time in days, safety stock in days, supplier payment terms (DPO) in days, payout delay (DSO) in days, monthly ad spend and the planned monthly ad-spend increase %","Days of cover = units on hand ÷ daily orders; reorder point = daily orders × (lead time + safety stock); days of slack = cover − reorder point","Cash conversion cycle = days of cover + payout delay − supplier terms; working capital = inventory value + payout delay × revenue − supplier terms × COGS","MER = revenue ÷ ad spend; contribution = revenue × gross margin − ad spend; each incremental ad dollar locks 1 + MER × working-capital factor of cash","Self-funded ad headroom = contribution ÷ (1 + MER × working-capital factor); ad budget cap = ad spend + headroom; growth cap % = headroom ÷ ad spend","Growth MER floor = 1 ÷ (gross margin − working-capital factor) — the MER above which growth stops consuming cash","Five gates: days of cover ≥ lead time + safety stock, cash conversion cycle ≤ 30 days, planned ad growth ≤ self-funded cap, MER ≥ growth floor, ≥ 1,000 orders in the month","Six verdicts (stockout scheduled, below the reorder point, ad plan outruns cash, cash trapped in stock, growth burns cash, thin data, cover and growth in order), Fix #1 and three checks","Two SVG charts: the cash conversion cycle vs days of cover against the 30-day line, and days of cover vs lead time, safety stock and the reorder point","Cash ledger, days-of-cover ladder and growth-plan ledger; Copy CSV, Copy JSON, Copy Markdown, Copy share link (10 inputs in the URL) and a printable one-page summary","Six presets: cover and growth in order, stockout scheduled, below the reorder point, ad plan outruns cash, cash trapped in stock and thin data","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Inventory reorder point, cash cycle & ad budget cap calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are days of cover and the reorder point calculated?","acceptedAnswer":{"@type":"Answer","text":"Days of cover = units on hand ÷ daily orders. On the default store, 6,000 units ÷ 106.7 orders a day = 56.3 days. The reorder point = daily orders × (lead time + safety stock) = 106.7 × (21 + 14) = 3,733 units, or $87,957 at a $23.56 unit cost."}},{"@type":"Question","name":"What is the cash conversion cycle?","acceptedAnswer":{"@type":"Answer","text":"Days of cover + payout delay − supplier terms. On the default store: 56.3 + 3 − 30 = 29.3 days. It is the number of days cash is tied up between paying for inventory and collecting the sale. The dollar version is working capital: inventory value + payout delay × revenue − supplier terms × COGS = $141,360 + $19,840 − $75,392 = $85,808."}},{"@type":"Question","name":"How much ad spend can the business self-fund?","acceptedAnswer":{"@type":"Answer","text":"Each incremental ad dollar locks 1 + MER × working-capital factor of cash. On the default store that is 1 + 6.61 × 0.4325 = $3.86, so the contribution of $93,008 funds $24,094 of headroom: 93,008 ÷ 3.86 = $24,094. Add today's $30,000 and the ad budget cap is $54,094 a month — a growth cap of 80.3%."}},{"@type":"Question","name":"What is the growth MER floor?","acceptedAnswer":{"@type":"Answer","text":"The MER above which growth stops consuming cash: 1 ÷ (gross margin − working-capital factor). On the default store: 1 ÷ (0.62 − 0.4325) = 5.33×. MER is 6.61× today, so growth is still self-funding. Below the floor, every added ad dollar locks more working capital than its incremental margin returns."}},{"@type":"Question","name":"Why is the cash conversion cycle line 30 days?","acceptedAnswer":{"@type":"Answer","text":"It is a planning line for a small DTC store: a cycle under a month means the business is not financing its suppliers and its customers for longer than one monthly close. The page prints the line so you can argue with it. On the default store the line sits at 57 days of cover (30 + 30 terms − 3 payout) and the store is at 56.3."}},{"@type":"Question","name":"What happens when days of cover drop below the lead time?","acceptedAnswer":{"@type":"Answer","text":"A stockout is scheduled: a purchase order placed today lands after the shelf is empty. The Apparel preset runs 20.8 days of cover against a 35-day lead time — about 1,233 units short, and 28.2 days short of its 49-day reorder point. Order today, then cut the lead time or raise safety stock."}},{"@type":"Question","name":"Why does a growing ad plan need more cash than the ad spend itself?","acceptedAnswer":{"@type":"Answer","text":"Because the extra revenue carries working capital at the same factor. On the default store the 15% plan is $4,500 of ad spend and buys $29,760 of new revenue at the 6.61× MER; that revenue locks $12,871 of working capital (43.3% of it), so the plan needs $17,371 of cash in total."}},{"@type":"Question","name":"How do I raise the ad budget cap?","acceptedAnswer":{"@type":"Answer","text":"Three levers: cut days of cover (each day is $2,513 on the default store — bringing 56.3 days down to the 35-day reorder point frees $53,403 and lifts the cap to 149.0%), stretch supplier terms, or raise gross margin. On the default store the cap is $54,094 a month against $30,000 today."}},{"@type":"Question","name":"Why 1,000 orders as the data line?","acceptedAnswer":{"@type":"Answer","text":"Under 1,000 orders a month the cover figure is noise — the New store preset runs 420 orders, where one day of cover is 14.00 units. Pool the last 90 days (about 1,260 orders) or wait for 1,000 orders — $68,000 of revenue at a $68 AOV — before setting safety stock on the cover number."}},{"@type":"Question","name":"Does the calculator connect to my store or ERP?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 10 inputs in the URL, Copy CSV hands the cash ledger and the days-of-cover ladder to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Inventory reorder point, cash cycle &amp; ad budget cap calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · inventory &amp; cash · no login · runs in your browser</p>
+    <h1>56.3 days of cover, a 29.3-day cash cycle and $24,094 of self-funded ad headroom — a 15% ad increase needs $17,371 of cash</h1>
+    <p class="lede"><strong>A $62 AOV store with 3,200 orders and 6,000 units on hand holds 56.3 days of cover against a 35-day reorder point</strong> — 3,733 units, 21.3 days of slack. Its cash conversion cycle is <strong>29.3 days</strong> (56.3 cover + 3 payout − 30 supplier terms) and <strong>$85,808</strong> of working capital is tied up. The contribution of <strong>$93,008</strong> funds a <strong>$24,094</strong> ad-spend increase — an ad budget cap of <strong>$54,094</strong> a month. This calculator puts days of cover, the reorder point, the cash cycle, five gates and Fix #1 on your own numbers.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">Skincare · cover and growth in order</button>
+      <button class="preset" type="button" data-preset="stockout">Apparel · stockout scheduled</button>
+      <button class="preset" type="button" data-preset="belowReorder">Home goods · below the reorder point</button>
+      <button class="preset" type="button" data-preset="overGrowth">Supplements · ad plan outruns cash</button>
+      <button class="preset" type="button" data-preset="cashTrapped">Furniture · cash trapped in stock</button>
+      <button class="preset" type="button" data-preset="thinData">New store · thin data</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The store and the unit</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="orders">Monthly orders <span>orders</span></label>
+            <input id="orders" type="number" min="100" max="10000000" step="50" value="3200" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="aov">Average order value <span>$</span></label>
+            <input id="aov" type="number" min="1" max="10000" step="1" value="62" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cogsPct">COGS <span>% of AOV</span></label>
+            <input id="cogsPct" type="number" min="1" max="95" step="1" value="38" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="invUnits">Units on hand <span>units</span></label>
+            <input id="invUnits" type="number" min="0" max="10000000" step="50" value="6000" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">Supply, lead time and terms</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="leadDays">Lead time <span>days</span></label>
+            <input id="leadDays" type="number" min="1" max="365" step="1" value="21" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="safetyDays">Safety stock <span>days of cover</span></label>
+            <input id="safetyDays" type="number" min="0" max="120" step="1" value="14" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="dpoDays">Supplier terms <span>DPO · days to pay</span></label>
+            <input id="dpoDays" type="number" min="0" max="180" step="1" value="30" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="payoutDays">Payout delay <span>days · sale to bank</span></label>
+            <input id="payoutDays" type="number" min="0" max="90" step="1" value="3" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The ad plan</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="adSpend">Monthly ad spend <span>$</span></label>
+            <input id="adSpend" type="number" min="100" max="10000000" step="500" value="30000" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="growthPct">Planned ad-spend increase <span>% a month</span></label>
+            <input id="growthPct" type="number" min="0" max="200" step="5" value="15" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Days of cover</b> = units on hand ÷ daily orders. <b>Reorder point</b> = daily orders × (lead time + safety stock). <b>Cash conversion cycle</b> = cover + payout delay − supplier terms. <b>Working capital</b> = inventory value + payout delay × revenue − supplier terms × COGS. <b>Self-funded ad headroom</b> = contribution ÷ (1 + MER × working-capital factor). <b>Growth floor MER</b> = 1 ÷ (gross margin − working-capital factor).</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-cover"><div class="k">Days of cover</div><div class="v" id="st-cover">—</div><div class="s" id="st-cover-s">—</div></div>
+          <div class="stat" id="stat-rop"><div class="k">Reorder point</div><div class="v" id="st-rop">—</div><div class="s" id="st-rop-s">—</div></div>
+          <div class="stat" id="stat-slack"><div class="k">Days to the reorder point</div><div class="v" id="st-slack">—</div><div class="s" id="st-slack-s">—</div></div>
+          <div class="stat" id="stat-ccc"><div class="k">Cash conversion cycle</div><div class="v" id="st-ccc">—</div><div class="s" id="st-ccc-s">—</div></div>
+          <div class="stat" id="stat-wcr"><div class="k">Working capital tied up</div><div class="v" id="st-wcr">—</div><div class="s" id="st-wcr-s">—</div></div>
+          <div class="stat" id="stat-contrib"><div class="k">Monthly contribution</div><div class="v" id="st-contrib">—</div><div class="s" id="st-contrib-s">—</div></div>
+          <div class="stat" id="stat-headroom"><div class="k">Self-funded ad headroom</div><div class="v" id="st-headroom">—</div><div class="s" id="st-headroom-s">—</div></div>
+          <div class="stat" id="stat-cap"><div class="k">Ad budget cap</div><div class="v" id="st-cap">—</div><div class="s" id="st-cap-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Cash conversion cycle vs days of cover — where the 30-day line sits</h2>
+        <div class="chart" id="ccc-chart">—</div>
+        <p class="calc-note" id="ccc-note">—</p>
+
+        <h2 style="margin-top:20px">Days of cover vs the lead time, safety stock and reorder point</h2>
+        <div class="chart" id="cover-chart">—</div>
+        <p class="calc-note" id="cover-note">—</p>
+
+        <h2 style="margin-top:20px">The cash ledger — what this month’s growth plan does to cash</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Per month</th><th class="hide-sm">Per order</th><th class="hide-sm">% of revenue</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The days-of-cover ladder</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Days of cover</th><th class="hide-sm">CCC</th><th class="hide-sm">Cash tied up</th><th>Growth cap</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">Where the planned ad increase goes</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="money-table">
+            <thead><tr><th>Line</th><th>Amount / month</th><th>Sign</th></tr></thead>
+            <tbody id="money-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="money-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">A cash cycle decides how much ad spend a month can carry — <b>Ad Profit OS</b> decides what each ad dollar has to return. It is the 12-tab Google Sheets and Excel dashboard that turns AOV, COGS %, shipping, payment fee %, returns and the margin you want to keep into break-even ROAS, target ROAS, break-even CPA and target CPA — then judges every campaign and creative in a Meta, Google Ads or TikTok export as SCALE, KEEP or CUT with the reason, a fatigue date, a test-budget planner, four charts and an 8:00 digest email. Use the ad budget cap this calculator finds as the ceiling on the next budget increase. <b>$29 Solo · $49 Agency</b>, 9 files, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter. Days of cover is units on hand ÷ daily orders; the reorder point is daily orders × (lead time + safety stock); the cash conversion cycle is cover + payout delay − supplier terms; working capital is inventory value + payout delay × revenue − supplier terms × COGS; the self-funded headroom is contribution ÷ (1 + MER × working-capital factor). It does not read a Shopify, ERP, supplier portal or ad account. Press a preset to see a worked month, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A paid-ads budget is a stock-and-cash decision before it is a media decision. A $62 AOV store with 3,200 orders a month sells 106.7 units a day; 6,000 units on hand is <b>56.3 days of cover</b> against a 35-day reorder point, and its cash conversion cycle is <b>29.3 days</b> — 56.3 days of inventory plus 3 days of payout delay minus 30 days of supplier terms. <b>$85,808</b> of working capital is tied up. The contribution of <b>$93,008</b> funds a <b>$24,094</b> ad-spend increase, an ad budget cap of <b>$54,094</b> a month. This is the arithmetic on the free Inventory Reorder Point, Cash Conversion Cycle &amp; Ad Budget Cap Calculator: take one store, one month — orders, AOV, COGS %, units on hand, lead time, safety stock, supplier terms, payout delay, ad spend and a growth plan — and get days of cover, the reorder point, the cash cycle, working capital, the self-funded ad budget cap, five gates and Fix #1.</p>
+
+    <p>The numbers below come from one fictional store — a Skincare shop — and the six presets on the page, each of which puts one failure beside it. Every figure is printed on the page so you can argue with it.</p>
+
+    <h2>What 56.3 days of cover is</h2>
+    <p>Start with the order. 3,200 orders a month at a $62 average order value is <b>$198,400</b> of revenue and 106.7 orders a day. At a 38% COGS a unit costs <b>$23.56</b>, so 6,000 units on hand is <b>$141,360</b> of inventory and <b>56.3 days of cover</b>. The reorder point is the lead time plus the safety stock — 21 + 14 = 35 days — which at 106.7 units a day is <b>3,733 units</b> or <b>$87,957</b>. You have 21.3 days of slack before the reorder point is reached. Each day of cover is <b>$2,513</b> of stock.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">days of cover = units on hand ÷ daily orders</p>
+    <p>The reorder point is the number that catches a stockout before it happens: <b>reorder point = daily orders × (lead time + safety stock)</b>. On this store, 3,733 units. Drop units on hand below that and the next shipment lands after the shelf empties — the Apparel preset runs 1,800 units, 20.8 days of cover against a 35-day lead time, and is 1,233 units short before a purchase order placed today can arrive.</p>
+
+    <h2>The cash conversion cycle: 29.3 days</h2>
+    <p>Cover is only half the story; the other half is when the money comes back. Cash leaves when inventory is bought, and returns after the sale clears your payout delay. Supplier terms hold some of it back. <b>Cash conversion cycle = days of cover + payout delay − supplier terms</b>: 56.3 + 3 − 30 = <b>29.3 days</b>. The dollar version is working capital: inventory <b>$141,360</b> + payout delay on revenue <b>$19,840</b> (3 days of $198,400) − supplier terms on COGS <b>$75,392</b> (30 days of $75,392) = <b>$85,808</b>, or <b>43.3%</b> of revenue. That is the cash the cycle keeps tied up month after month.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">cash conversion cycle = cover + payout delay − supplier terms</p>
+    <p>At a 3-day payout delay and 30-day terms the 30-day line sits at <b>57 days of cover</b>. The store is at 56.3 — 0.75 days inside the line. Each day of cover is $2,513; 10 fewer days of cover frees $25,131 of cash. Bring cover down from 56.3 to the 35-day reorder point and $53,403 of working capital comes back and the self-funded ad cap rises to 149.0%.</p>
+
+    <h2>The ad budget cap: $54,094 a month</h2>
+    <p>MER on this store is revenue ÷ ad spend = $198,400 ÷ $30,000 = <b>6.61×</b>. Contribution — revenue × 62% gross margin − ad spend — is <b>$93,008</b>. That is the cash a month generates. Growth spends it twice: the ad is paid up front, and the extra revenue carries working capital at the same 43.3% factor. Each incremental ad dollar therefore locks <b>1 + MER × working-capital factor</b> = 1 + 6.61 × 0.4325 = <b>$3.86</b> of cash. Divide the contribution by that: <b>$24,094</b> of self-funded headroom a month, an ad budget cap of <b>$54,094</b> and a growth cap of <b>80.3%</b>.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">self-funded ad headroom = contribution ÷ (1 + MER × working-capital factor)</p>
+    <p>The 15% plan on the page is $4,500 a month. It buys $29,760 of new revenue at the 6.61× MER, needs $11,309 of COGS and locks <b>$12,871</b> of working capital — <b>$17,371</b> of cash in total against a $93,008 contribution, leaving $75,637. Growth also has to clear a floor: MER above <b>1 ÷ (gross margin − working-capital factor)</b> = 1 ÷ (0.62 − 0.4325) = <b>5.33×</b>. Below it, each added ad dollar locks more working capital than its margin returns. This store has 1.28× of room on that floor.</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails a store on five checks: <b>days of cover ≥ lead time + safety stock · cash conversion cycle ≤ 30 days · planned ad growth ≤ self-funded cap · MER ≥ growth floor · at least 1,000 orders in the month</b>. On the default all five pass: 56.3 ≥ 35 days; 29.3 ≤ 30 days; 15% ≤ 80.3%; 6.61× ≥ 5.33×; 3,200 ≥ 1,000 — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. Days of cover under the lead time is a <b>stockout scheduled</b> — a purchase order placed today lands after the shelf is empty. Cover under the reorder point is <b>below the reorder point</b> — order today. A cycle over 30 days is <b>cash trapped in stock</b> — the shelf and the receivables are financing the business. MER under the growth floor is <b>growth burns cash</b> — the ad set is not the problem; each dollar added locks more than it returns. A plan larger than the cap is an <b>ad plan that outruns cash</b>. And under 1,000 orders is <b>thin data</b> — the cover figure is noise until you pool a quarter.</p>
+
+    <h2>Where the $93,008 goes</h2>
+    <ul>
+      <li><b>Monthly contribution (cash generated)</b> — $93,008 a month, $29.07 an order, 46.9% of revenue.</li>
+      <li><b>Planned ad-spend increase (+15%)</b> — $4,500 a month, $1.41 an order, 2.3% of revenue.</li>
+      <li><b>Working capital for the new revenue</b> — $12,871 a month, $4.02 an order, 6.5% of revenue.</li>
+      <li><b>Cash left after the plan</b> — +$75,637 a month, $23.64 an order, 38.1% of revenue.</li>
+      <li><b>Ad budget cap (self-funded)</b> — $54,094 a month, $16.90 an order, 27.3% of revenue.</li>
+    </ul>
+    <p>Read it as a cash plan: $93,008 of contribution, $4,500 of extra ad spend and $12,871 of working capital on the new revenue, $75,637 left over. The plan fits with room to spare; the cap is $54,094 of monthly ad spend — $24,094 more than today.</p>
+
+    <h2>The days-of-cover ladder for the default store</h2>
+    <ul>
+      <li><b>0.0d cover</b> — CCC −27.0d · cash tied up −$55,552 · growth cap — · CLEAR</li>
+      <li><b>14.0d cover</b> — CCC −13.0d · cash tied up −$20,369 · growth cap 965.7% · CLEAR</li>
+      <li><b>30.0d cover</b> — CCC 3.0d · cash tied up $19,840 · growth cap 186.6% · CLEAR</li>
+      <li><b>45.0d cover</b> — CCC 18.0d · cash tied up $57,536 · growth cap 106.3% · CLEAR</li>
+      <li><b>56.3d cover</b> — CCC 29.3d · cash tied up $85,808 · growth cap 80.3% · CLEAR · YOURS</li>
+      <li><b>60.0d cover</b> — CCC 33.0d · cash tied up $95,232 · growth cap 74.3% · OVER</li>
+      <li><b>90.0d cover</b> — CCC 63.0d · cash tied up $170,624 · growth cap 46.4% · OVER</li>
+    </ul>
+    <p>Seven days-of-cover figures from 0 to 90 days plus your store, at the same 6.61× MER, 3-day payout delay and 30-day terms. “CCC” is cover + payout − terms; “Cash tied up” is the working capital at that cover; “Growth cap” is the largest ad-spend increase the month self-funds. Rows at or under the 30-day line are CLEAR; above it OVER. The line sits at 57 days of cover on this store.</p>
+
+    <h2>Six stock-and-cash profiles, six verdicts</h2>
+    <ul>
+      <li><b>Skincare — cover and growth in order (default).</b> 3,200 orders · $62 · 38% COGS · 6,000 units · 21d lead + 14d safety · 30d terms · 3d payout · $30,000 ad spend · 15% growth. Cover <b>56.3</b> days against a 35-day reorder point (3,733 units, 21.3 days of slack); CCC <b>29.3</b> days inside the line; working capital $85,808; MER 6.61× vs 5.33× floor; self-funded headroom <b>$24,094</b>, ad budget cap <b>$54,094</b> — <b>5 of 5 gates</b>.</li>
+      <li><b>Apparel — stockout scheduled.</b> 2,600 orders · $78 · 42% COGS · 1,800 units · <b>35d lead</b> + 14d safety · $26,000 ad spend · 10% growth. 20.8 days of cover against a 35-day lead time: a purchase order placed today lands after the shelf is empty. About <b>1,233 units short</b>; the reorder point is 4,247 units (49 days). The cash cycle is −6.2 days and the MER 7.80×, so the ad plan is not the issue — place the purchase order today and cut lead time or raise safety stock.</li>
+      <li><b>Home goods — below the reorder point.</b> 1,800 orders · $95 · 45% COGS · 2,400 units · 30d lead + 21d safety · $22,000 ad spend · 10% growth. 40.0 days of cover against a <b>51-day reorder point</b> (3,060 units): 660 units and 11.0 days below the line. Order today; the 3,060-unit order costs about $130,815 at a $42.75 unit cost. Cash cycle 13.0 days, MER 7.77×, growth cap 111.3%.</li>
+      <li><b>Supplements — ad plan outruns cash.</b> 4,800 orders · $64 · 35% COGS · 9,000 units · 21d + 14d · $60,000 ad spend · <b>80% growth</b>. Cover 56.3 days, CCC 29.3 days, MER 5.12× against a 4.10× floor — but the self-funded cap is <b>75.6%</b> ($45,351). The 80% plan ($48,000) needs $147,840 of cash: $48,000 of ad spend plus $99,840 of working capital on $245,760 of new revenue. <b>$8,160 short</b> this month. Cut cover from 56.3 to the 35-day reorder point and $76,160 of cash frees up, lifting the cap to 128.6%.</li>
+      <li><b>Furniture — cash trapped in stock.</b> 1,200 orders · $210 · 48% COGS · 4,800 units · 45d + 21d · 5d payout · $28,000 ad spend. 120.0 days of cover means a <b>95.0-day cash cycle</b> against the 30-day line and <b>$404,880</b> of working capital (160.7% of revenue). Bring cover from 120 to 66 days (the reorder point) and $221,760 of inventory replaces $483,840, releasing <b>$262,080</b> of cash. The MER of 9.00× cannot clear a growth floor at this cycle: each ad dollar added locks $15.46.</li>
+      <li><b>New store — thin data.</b> 420 orders · $68 · 40% COGS · 760 units · 21d + 14d · $3,500 ad spend · 15% growth. 54.3 days of cover against a 35-day reorder point, CCC 27.3 days, MER 8.16×, headroom $3,059 — but only <b>420 orders</b> a month, under the 1,000-order line. One day of cover is 14.00 units at this pace; the cover figure is noise until 90 days (1,260 orders) are pooled.</li>
+    </ul>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>Cash conversion cycle vs days of cover</b> is the cycle at every cover figure from 0 to 112.5 days at the 3-day payout delay and 30-day terms you entered: cycle = cover + payout − terms, a straight line rising one day per day. The amber dashed line is the 30-day line; the red dashed vertical and the shaded block start at <b>57.0 days of cover</b> — above that the cycle breaks the line. The dot is your store at 56.3 days — 29.3 days.</li>
+      <li><b>Days of cover vs lead time and safety stock</b> is four bars: on hand (56.3 days, green when it clears the reorder point, red when it does not), lead time (21 days), safety stock (14 days) and the reorder point (35 days). A red on-hand bar means the shelf runs out before the reorder point is reached.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read a Shopify, ERP, supplier portal or ad account. Every number is one you type from your own records.</li>
+      <li>It treats demand as steady: revenue and orders are spread evenly across 30 days. Weekly spikes and seasonality raise the safety stock you actually need.</li>
+      <li>It assumes supplier terms (DPO) are taken in full and the payout delay is the same on every order. Early-payment discounts and BNPL settlement change both.</li>
+      <li>It assumes the working-capital factor stays the same as revenue grows. A bigger order, a new supplier or a longer lead time moves it.</li>
+      <li>It ignores stockout cost and lost goodwill: a stockout is shown as units short, not as lost margin or ad spend wasted on a page that cannot ship.</li>
+      <li>The 30-day cash-cycle line and the 1,000-order line are planning thresholds, not laws. They are printed on the page so you can argue with them.</li>
+      <li>It prices one month at one cost, one lead time and one payout delay. Re-run it when the supplier, the ticket or the ad plan changes.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — twenty-five free calculators, builders and checkers plus five Apify actors</a>
+    <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — the 1 ÷ margin floor before the stock and cash cycle</a>
+    <a href="payment-fee-chargeback-calculator.html"><span>Free calculator</span>Payment fee, chargeback &amp; payment-rail calculator — the other cost that leaves before the margin</a>
+    <a href="ad-spend-allocation-optimizer.html"><span>Free calculator</span>Ad spend allocation &amp; channel mix optimizer — where the self-funded budget goes</a>
+    <a href="retention-ltv-payback-calculator.html"><span>Free calculator</span>Email/SMS retention &amp; LTV payback calculator — what a customer is worth after the first order</a>
+    <a href="return-rate-refund-calculator.html"><span>Free calculator</span>Return rate, refund cost &amp; exchange recovery calculator — the leak in the P&amp;L</a>
+    <a href="ad-account-audit.html"><span>Free audit</span>Ad account audit — the 40-line account check before the next budget</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Excel + Google Sheets + Apps Script</p>
+    <h2>Cash sets the ad budget cap. Ad Profit OS sets what each ad dollar has to return.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab workbook that turns AOV, COGS %, shipping, payment fee %, returns and the margin you want to keep into break-even ROAS, target ROAS, break-even CPA and target CPA. Paste a Meta, Google Ads or TikTok export and every campaign and creative gets SCALE, KEEP or CUT with the reason, a fatigue date, a test-budget planner, four charts and an 8:00 digest email. It opens in Excel 2019+ and Google Sheets, and nothing logs in to an ad account — you paste your own CSV export.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (1 store or brand) or $49 Agency (unlimited client accounts) · 9 files · instant download · 30-day refund. The checkout always shows the current price.</p>
+  </div>
+</div>
+<h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How are days of cover and the reorder point calculated?</summary><div class="a"><p>Days of cover = units on hand ÷ daily orders. On the default store, 6,000 units ÷ 106.7 orders a day = 56.3 days. The reorder point = daily orders × (lead time + safety stock) = 106.7 × (21 + 14) = 3,733 units, or $87,957 at a $23.56 unit cost.</p></div></details>
+      <details><summary>What is the cash conversion cycle?</summary><div class="a"><p>Days of cover + payout delay − supplier terms. On the default store: 56.3 + 3 − 30 = 29.3 days. It is the number of days cash is tied up between paying for inventory and collecting the sale. The dollar version is working capital: inventory value + payout delay × revenue − supplier terms × COGS = $141,360 + $19,840 − $75,392 = $85,808.</p></div></details>
+      <details><summary>How much ad spend can the business self-fund?</summary><div class="a"><p>Each incremental ad dollar locks 1 + MER × working-capital factor of cash. On the default store that is 1 + 6.61 × 0.4325 = $3.86, so the contribution of $93,008 funds $24,094 of headroom: 93,008 ÷ 3.86 = $24,094. Add today's $30,000 and the ad budget cap is $54,094 a month — a growth cap of 80.3%.</p></div></details>
+      <details><summary>What is the growth MER floor?</summary><div class="a"><p>The MER above which growth stops consuming cash: 1 ÷ (gross margin − working-capital factor). On the default store: 1 ÷ (0.62 − 0.4325) = 5.33×. MER is 6.61× today, so growth is still self-funding. Below the floor, every added ad dollar locks more working capital than its incremental margin returns.</p></div></details>
+      <details><summary>Why is the cash conversion cycle line 30 days?</summary><div class="a"><p>It is a planning line for a small DTC store: a cycle under a month means the business is not financing its suppliers and its customers for longer than one monthly close. The page prints the line so you can argue with it. On the default store the line sits at 57 days of cover (30 + 30 terms − 3 payout) and the store is at 56.3.</p></div></details>
+      <details><summary>What happens when days of cover drop below the lead time?</summary><div class="a"><p>A stockout is scheduled: a purchase order placed today lands after the shelf is empty. The Apparel preset runs 20.8 days of cover against a 35-day lead time — about 1,233 units short, and 28.2 days short of its 49-day reorder point. Order today, then cut the lead time or raise safety stock.</p></div></details>
+      <details><summary>Why does a growing ad plan need more cash than the ad spend itself?</summary><div class="a"><p>Because the extra revenue carries working capital at the same factor. On the default store the 15% plan is $4,500 of ad spend and buys $29,760 of new revenue at the 6.61× MER; that revenue locks $12,871 of working capital (43.3% of it), so the plan needs $17,371 of cash in total.</p></div></details>
+      <details><summary>How do I raise the ad budget cap?</summary><div class="a"><p>Three levers: cut days of cover (each day is $2,513 on the default store — bringing 56.3 days down to the 35-day reorder point frees $53,403 and lifts the cap to 149.0%), stretch supplier terms, or raise gross margin. On the default store the cap is $54,094 a month against $30,000 today.</p></div></details>
+      <details><summary>Why 1,000 orders as the data line?</summary><div class="a"><p>Under 1,000 orders a month the cover figure is noise — the New store preset runs 420 orders, where one day of cover is 14.00 units. Pool the last 90 days (about 1,260 orders) or wait for 1,000 orders — $68,000 of revenue at a $68 AOV — before setting safety stock on the cover number.</p></div></details>
+      <details><summary>Does the calculator connect to my store or ERP?</summary><div class="a"><p>No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 10 inputs in the URL, Copy CSV hands the cash ledger and the days-of-cover ladder to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the orders, AOV, COGS %, units on hand, lead time, safety stock, supplier terms, payout delay, ad spend and growth plan you enter. Demand is assumed steady across the month and the working-capital factor is assumed constant as revenue grows.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 25 free tools + 5 actors</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · INVENTORY REORDER POINT, CASH CONVERSION CYCLE &amp; AD BUDGET CAP CALCULATOR</p>
+  <p class="pr-title">Days of cover, the cash cycle, the self-funded ad budget cap and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The store, the supply and the ad plan</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-ccc"></div>
+    <div class="chart" id="pr-cover"></div>
+  </div>
+  <table><thead><tr><th>Line</th><th>Per month</th><th>Per order</th><th>% of revenue</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+  <table><thead><tr><th>Days of cover</th><th>CCC</th><th>Cash tied up</th><th>Growth cap</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  <table><thead><tr><th>Where the planned ad increase goes</th><th>Amount / month</th></tr></thead><tbody id="pr-money"></tbody></table>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. Demand is assumed steady across the month and the working-capital factor is assumed constant as revenue grows. hmadae.github.io/tools/inventory-cash-cycle-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function usdSign(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (x > 0) return '+$' + usd(x, d).slice(1);
+    return usd(x, d);
+  }
+  function pct(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return (x * 100).toFixed(d).replace('-', '−') + '%';
+  }
+  function pctp(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return x.toFixed(d).replace('-', '−') + '%';
+  }
+  function f1(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(1).replace('-', '−'); }
+  function f2(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(2).replace('-', '−'); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+
+  var FIELD_IDS = ['orders', 'aov', 'cogsPct', 'invUnits', 'leadDays', 'safetyDays', 'dpoDays', 'payoutDays',
+    'adSpend', 'growthPct'];
+  var MAXV = {orders: 10000000, aov: 10000, cogsPct: 95, invUnits: 10000000, leadDays: 365,
+    safetyDays: 120, dpoDays: 180, payoutDays: 90, adSpend: 10000000, growthPct: 200};
+  var MINV = {orders: 100, aov: 1, cogsPct: 1, invUnits: 0, leadDays: 1,
+    safetyDays: 0, dpoDays: 0, payoutDays: 0, adSpend: 100, growthPct: 0};
+
+  var CCC_LINE = 30;
+  var MIN_ORDERS = 1000;
+  var DAYS = 30;
+
+  var PRESETS = {
+    healthy: {orders: 3200, aov: 62, cogsPct: 38, invUnits: 6000, leadDays: 21, safetyDays: 14, dpoDays: 30, payoutDays: 3, adSpend: 30000, growthPct: 15},
+    stockout: {orders: 2600, aov: 78, cogsPct: 42, invUnits: 1800, leadDays: 35, safetyDays: 14, dpoDays: 30, payoutDays: 3, adSpend: 26000, growthPct: 10},
+    belowReorder: {orders: 1800, aov: 95, cogsPct: 45, invUnits: 2400, leadDays: 30, safetyDays: 21, dpoDays: 30, payoutDays: 3, adSpend: 22000, growthPct: 10},
+    overGrowth: {orders: 4800, aov: 64, cogsPct: 35, invUnits: 9000, leadDays: 21, safetyDays: 14, dpoDays: 30, payoutDays: 3, adSpend: 60000, growthPct: 80},
+    cashTrapped: {orders: 1200, aov: 210, cogsPct: 48, invUnits: 4800, leadDays: 45, safetyDays: 21, dpoDays: 30, payoutDays: 5, adSpend: 28000, growthPct: 10},
+    thinData: {orders: 420, aov: 68, cogsPct: 40, invUnits: 760, leadDays: 21, safetyDays: 14, dpoDays: 30, payoutDays: 3, adSpend: 3500, growthPct: 15}
+  };
+
+  var WATCH = 'days of cover ≥ lead time + safety stock · cash conversion cycle ≤ 30 days · planned ad growth ≤ self-funded cap · MER ≥ growth floor · ≥ 1,000 orders in the month';
+
+  var LADDER_DAYS = [0, 14, 30, 45, 60, 90];
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    return o;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M); M.ladder = [];
+      return M;
+    }
+    var i, k;
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (typeof inp[k] !== 'number' || !isFinite(inp[k])) return bad();
+    }
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (inp[k] > MAXV[k] || inp[k] < MINV[k]) return bad();
+    }
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id] + 0; });
+    M.inp = I;
+
+    var cogsPct = I.cogsPct / 100;
+    var gm = 1 - cogsPct;
+    var growth = I.growthPct / 100;
+
+    var revenue = I.orders * I.aov;
+    var cogs = revenue * cogsPct;
+    var grossProfit = revenue * gm;
+    var unitCost = I.aov * cogsPct;
+    var dailyOrders = I.orders / DAYS;
+    var dailyCogs = cogs / DAYS;
+
+    var dio = I.invUnits / dailyOrders;
+    var invValue = I.invUnits * unitCost;
+    var ropDays = I.leadDays + I.safetyDays;
+    var ropUnits = dailyOrders * ropDays;
+    var ropValue = ropUnits * unitCost;
+    var slackDays = dio - ropDays;
+    var leadBufferDays = dio - I.leadDays;
+    var belowUnits = Math.max(0, ropUnits - I.invUnits);
+    var stockoutUnits = Math.max(0, I.leadDays - dio) * dailyOrders;
+
+    var ccc = dio + I.payoutDays - I.dpoDays;
+    var dioCeil = CCC_LINE + I.dpoDays - I.payoutDays;
+    var excessDio = dio - dioCeil;
+    var invValueAtCeil = dailyCogs * Math.max(0, dioCeil);
+    var cashToFree = invValue - invValueAtCeil;
+    var perDioDay = dailyCogs;
+
+    var wcr = invValue + (I.payoutDays / DAYS) * revenue - (I.dpoDays / DAYS) * cogs;
+    var wcrFactor = wcr / revenue;
+    var wcrDays = wcrFactor * DAYS;
+
+    var mer = revenue / I.adSpend;
+    var contribution = revenue * gm - I.adSpend;
+    var adPctRev = I.adSpend / revenue;
+    var adPerOrder = I.adSpend / I.orders;
+
+    var cashPerAdDollar = 1 + mer * wcrFactor;
+    var maxAdIncrease = cashPerAdDollar > 1e-9 ? contribution / cashPerAdDollar : null;
+    var adBudgetCap = maxAdIncrease != null ? I.adSpend + maxAdIncrease : null;
+    var growthCapPct = maxAdIncrease != null ? maxAdIncrease / I.adSpend * 100 : null;
+    var growthHeadroomPts = growthCapPct != null ? growthCapPct - I.growthPct : null;
+
+    var plannedIncrease = I.adSpend * growth;
+    var plannedRevenue = plannedIncrease * mer;
+    var plannedCogs = plannedRevenue * cogsPct;
+    var plannedContribution = plannedRevenue - plannedCogs - plannedIncrease;
+    var plannedWcr = plannedRevenue * wcrFactor;
+    var cashNeedForPlan = plannedIncrease + plannedWcr;
+    var cashSurplus = contribution - cashNeedForPlan;
+
+    var gmRoom = gm - wcrFactor;
+    var growthFloorMer = gmRoom > 1e-12 ? 1 / gmRoom : null;
+    var merGap = growthFloorMer != null ? mer - growthFloorMer : null;
+
+    var invTurns = invValue > 1e-12 ? cogs * 12 / invValue : null;
+
+    var freeRoom = Math.max(0, slackDays) * perDioDay;
+    var wcrAfterCut = wcr - freeRoom;
+    var denomAfterCut = 1 + mer * (wcrAfterCut / revenue);
+    var headroomAfterCut = denomAfterCut > 1e-9 ? contribution / denomAfterCut : null;
+    var capPctAfterCut = headroomAfterCut != null ? headroomAfterCut / I.adSpend * 100 : null;
+
+    M.cogsPct = cogsPct; M.gm = gm; M.growth = growth;
+    M.revenue = revenue; M.cogs = cogs; M.grossProfit = grossProfit; M.unitCost = unitCost;
+    M.dailyOrders = dailyOrders; M.dailyCogs = dailyCogs;
+    M.dio = dio; M.invValue = invValue; M.ropDays = ropDays; M.ropUnits = ropUnits; M.ropValue = ropValue;
+    M.slackDays = slackDays; M.leadBufferDays = leadBufferDays; M.belowUnits = belowUnits;
+    M.stockoutUnits = stockoutUnits;
+    M.ccc = ccc; M.dioCeil = dioCeil; M.excessDio = excessDio; M.invValueAtCeil = invValueAtCeil;
+    M.cashToFree = cashToFree; M.perDioDay = perDioDay;
+    M.wcr = wcr; M.wcrFactor = wcrFactor; M.wcrDays = wcrDays;
+    M.mer = mer; M.contribution = contribution; M.adPctRev = adPctRev; M.adPerOrder = adPerOrder;
+    M.cashPerAdDollar = cashPerAdDollar; M.maxAdIncrease = maxAdIncrease; M.adBudgetCap = adBudgetCap;
+    M.growthCapPct = growthCapPct; M.growthHeadroomPts = growthHeadroomPts;
+    M.plannedIncrease = plannedIncrease; M.plannedRevenue = plannedRevenue; M.plannedCogs = plannedCogs;
+    M.plannedContribution = plannedContribution; M.plannedWcr = plannedWcr;
+    M.cashNeedForPlan = cashNeedForPlan; M.cashSurplus = cashSurplus;
+    M.gmRoom = gmRoom; M.growthFloorMer = growthFloorMer; M.merGap = merGap; M.invTurns = invTurns;
+    M.freeRoom = freeRoom; M.wcrAfterCut = wcrAfterCut; M.headroomAfterCut = headroomAfterCut;
+    M.capPctAfterCut = capPctAfterCut;
+
+    var eps = 1e-9;
+    M.g1 = dio >= ropDays - eps;
+    M.g2 = ccc <= CCC_LINE + eps;
+    M.g3 = (maxAdIncrease == null) ? true : (I.growthPct <= growthCapPct + eps);
+    M.g4 = (growthFloorMer != null) && (mer >= growthFloorMer - eps);
+    M.g5 = I.orders >= MIN_ORDERS - eps;
+    M.gates = (M.g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+
+    M.ladder = ladderRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    return M;
+  }
+
+  function makeRow(M, r, yours){
+    var I = M.inp;
+    var invValue = M.dailyCogs * r;
+    var ccc = r + I.payoutDays - I.dpoDays;
+    var wcr = invValue + (I.payoutDays / DAYS) * M.revenue - (I.dpoDays / DAYS) * M.cogs;
+    var wcrFactor = wcr / M.revenue;
+    var denom = 1 + M.mer * wcrFactor;
+    var headroom = denom > 1e-9 ? M.contribution / denom : null;
+    var capPct = headroom != null ? headroom / I.adSpend * 100 : null;
+    return {r: r, invValue: invValue, ccc: ccc, wcr: wcr, wcrFactor: wcrFactor,
+      headroom: headroom, capPct: capPct, yours: !!yours, clear: ccc <= CCC_LINE + 1e-9};
+  }
+
+  function ladderRows(M){
+    var mine = M.dio;
+    var vals = LADDER_DAYS.concat([mine]);
+    vals.sort(function(a, b){ return a - b; });
+    var out = [], i;
+    for (i = 0; i < vals.length; i++){
+      var v = vals[i];
+      if (out.length && Math.abs(v - out[out.length - 1].r) <= 1e-9){
+        out[out.length - 1].yours = out[out.length - 1].yours || Math.abs(v - mine) < 1e-9;
+        continue;
+      }
+      out.push(makeRow(M, v, Math.abs(v - mine) < 1e-9));
+    }
+    return out;
+  }
+
+  function classify(M){
+    if (!M.ok){
+      var v = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.verdict = v; M.classKey = 'invalid';
+      return v;
+    }
+    var I = M.inp;
+    if (M.dio < I.leadDays - 1e-9){
+      v = {pill: 'STOCKOUT SCHEDULED — ' + f1(M.dio) + ' DAYS OF COVER vs A ' + grp(I.leadDays) + '-DAY LEAD TIME · ' + grp(M.stockoutUnits) + ' UNITS SHORT',
+        cls: 'pill--bad', key: 'stockout'};
+    } else if (!M.g1){
+      v = {pill: 'BELOW THE REORDER POINT — ' + f1(M.dio) + ' DAYS OF COVER vs A ' + grp(M.ropDays) + '-DAY REORDER POINT · ORDER ' + grp(M.belowUnits) + ' UNITS TODAY',
+        cls: 'pill--bad', key: 'belowReorder'};
+    } else if (!M.g2){
+      v = {pill: 'CASH TRAPPED IN STOCK — ' + f1(M.ccc) + '-DAY CASH CYCLE vs THE 30-DAY LINE · ' + usd(M.wcr) + ' TIED UP',
+        cls: 'pill--warn', key: 'cashTrapped'};
+    } else if (!M.g4){
+      var floor = M.growthFloorMer != null ? (f2(M.growthFloorMer) + '×') : 'no floor';
+      v = {pill: 'GROWTH BURNS CASH — MER ' + f2(M.mer) + '× vs A ' + floor + ' GROWTH FLOOR · EACH AD DOLLAR LOCKS ' + usd(M.cashPerAdDollar, 2),
+        cls: 'pill--warn', key: 'merBelowFloor'};
+    } else if (!M.g3){
+      v = {pill: 'AD PLAN OUTRUNS CASH — ' + grp(I.growthPct) + '% GROWTH vs A ' + f1(M.growthCapPct != null ? M.growthCapPct : 0) + '% SELF-FUNDED CAP · ' + usd(-M.cashSurplus) + ' SHORT A MONTH',
+        cls: 'pill--bad', key: 'overGrowth'};
+    } else if (!M.g5){
+      v = {pill: 'THIN DATA — ONLY ' + grp(I.orders) + ' ORDERS IN THE MONTH (LINE 1,000)',
+        cls: 'pill--warn', key: 'thinData'};
+    } else {
+      v = {pill: 'COVER, CASH AND GROWTH IN ORDER — COVER ' + f1(M.dio) + ' DAYS · CYCLE ' + f1(M.ccc) + ' DAYS · ' + usd(M.maxAdIncrease != null ? M.maxAdIncrease : 0) + ' SELF-FUNDED AD HEADROOM · 5 OF 5 GATES',
+        cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the ten inputs — orders, AOV, COGS %, units on hand, lead time, safety stock, supplier terms, payout delay, ad spend and the planned ad increase',
+        text: 'Enter monthly orders and the average order value, COGS as % of AOV, the units on hand, the supplier\'s lead time in days and the safety stock in days of cover, the days you take to pay the supplier (DPO), the days a sale\'s cash takes to reach your bank (payout delay), the monthly ad spend and the planned monthly ad-spend increase in %.',
+        watch: WATCH};
+    }
+    if (k === 'stockout'){
+      var text = 'At ' + f1(M.dailyOrders) + ' orders a day the ' + grp(I.invUnits) + ' units on hand cover ' + f1(M.dio) + ' days — the supplier\'s lead time is ' + grp(I.leadDays) + ' days, so a purchase order placed today would land after the shelf is already empty. You will be about ' + grp(M.stockoutUnits) + ' units short before anything arrives, and cover ' + f1(M.ropDays - M.dio) + ' days short of the ' + grp(M.ropDays) + '-day reorder point. Order today, then cut the lead time or raise safety stock: at ' + f1(M.dailyOrders) + ' orders a day, one day of lead time is ' + usd(M.dailyOrders * I.aov) + ' of revenue at risk. The reorder point is ' + grp(M.ropUnits) + ' units (lead ' + grp(I.leadDays) + ' + safety ' + grp(I.safetyDays) + '); the store holds ' + grp(I.invUnits) + '.';
+      return {tag: 'FIX #1 · ORDER TODAY AND SHORTEN THE LEAD TIME', pillCls: 'pill--bad',
+        title: 'Days of cover ' + f1(M.dio) + ' against a ' + grp(I.leadDays) + '-day lead time — ' + grp(M.stockoutUnits) + ' units short before a purchase order can land',
+        text: text, watch: WATCH};
+    }
+    if (k === 'belowReorder'){
+      var text2 = 'The reorder point is ' + grp(M.ropUnits) + ' units — ' + grp(M.ropDays) + ' days of cover (lead time ' + grp(I.leadDays) + ' + safety stock ' + grp(I.safetyDays) + ') at ' + f1(M.dailyOrders) + ' orders a day — and the store holds ' + grp(I.invUnits) + ' units, a ' + f1(M.dio) + '-day cover. That is ' + grp(M.belowUnits) + ' units and ' + f1(-M.slackDays) + ' days below the line: place the purchase order today (order at least ' + grp(M.belowUnits) + ' units, or up to the level you run the next lead time on). Waiting ' + f1(-M.slackDays) + ' more days leaves the shelf at zero before a shipment lands. Days of cover is the first gate: ' + grp(M.ropDays) + ' needed, ' + f1(M.dio) + ' on hand, ' + grp(M.belowUnits) + ' short.';
+      return {tag: 'FIX #1 · PLACE THE PURCHASE ORDER TODAY', pillCls: 'pill--bad',
+        title: 'Days of cover ' + f1(M.dio) + ' against a ' + grp(M.ropDays) + '-day reorder point — ' + grp(M.belowUnits) + ' short of the line, ' + f1(M.dio) + ' days to a stockout',
+        text: text2, watch: WATCH};
+    }
+    if (k === 'overGrowth'){
+      var cap = M.growthCapPct != null ? M.growthCapPct : 0;
+      var headroom = M.maxAdIncrease != null ? M.maxAdIncrease : 0;
+      var text3 = 'The plan is an ad-spend increase of ' + grp(I.growthPct) + '% — ' + usd(M.plannedIncrease) + ' a month — and the cash cycle can fund ' + usd(headroom) + ' a month. The plan needs ' + usd(M.cashNeedForPlan) + ' of cash: ' + usd(M.plannedIncrease) + ' of extra ad spend plus ' + usd(M.plannedWcr) + ' of working capital on the ' + usd(M.plannedRevenue) + ' of new revenue it buys at the ' + f2(M.mer) + '× MER (a ' + grp(I.cogsPct) + '% COGS and a ' + f1(M.ccc) + '-day cycle lock ' + usd(M.wcrFactor, 2) + ' per revenue dollar). That leaves the month ' + usd(-M.cashSurplus) + ' short. Cut the increase to the ' + f1(cap) + '% cap — ' + usd(headroom) + ' a month — or free ' + usd(Math.max(0, M.cashToFree)) + ' of working capital: take ' + f1(Math.max(0, M.excessDio)) + ' days out of the ' + f1(M.ccc) + '-day cash cycle (each day is ' + usd(M.perDioDay) + '), or stretch supplier terms. Cutting cover from ' + f1(M.dio) + ' to the ' + grp(M.ropDays) + '-day reorder point frees ' + usd(M.freeRoom) + ' and lifts the cap to ' + (M.capPctAfterCut != null ? f1(M.capPctAfterCut) + '%' : 'no cap') + '.';
+      return {tag: 'FIX #1 · CUT THE INCREASE TO THE SELF-FUNDED CAP', pillCls: 'pill--bad',
+        title: 'Ad-spend increase of ' + grp(I.growthPct) + '% needs ' + usd(M.cashNeedForPlan) + ' of cash — the self-funded cap is ' + usd(headroom) + ' (' + usd(-M.cashSurplus) + ' short this month)',
+        text: text3, watch: WATCH};
+    }
+    if (k === 'cashTrapped'){
+      var floorTxt = M.growthFloorMer != null
+        ? ('The MER (' + f2(M.mer) + '×) is under the growth floor (' + f2(M.growthFloorMer) + '×): every ad dollar added locks ' + usd(M.cashPerAdDollar, 2) + ' of cash — fix the cycle before growing.')
+        : ('The MER (' + f2(M.mer) + '×) cannot clear a growth floor at this margin and cycle: each ad dollar added locks ' + usd(M.cashPerAdDollar, 2) + ' of cash.');
+      var text4 = 'The cash conversion cycle is ' + f1(M.ccc) + ' days: ' + f1(M.dio) + ' days of cover + ' + grp(I.payoutDays) + ' days of payout delay − ' + grp(I.dpoDays) + ' days of supplier terms, against the 30-day line. ' + usd(M.wcr) + ' of working capital is tied up (' + pct(M.wcrFactor) + ' of revenue); each day of cover is ' + usd(M.perDioDay) + '. Bring cover from ' + f1(M.dio) + ' to ' + f1(Math.max(M.ropDays, M.dioCeil)) + ' days — ' + usd(M.invValueAtCeil) + ' of inventory instead of ' + usd(M.invValue) + ', releasing ' + usd(M.cashToFree) + ' of cash — or stretch supplier terms by ' + f1(M.excessDio) + ' days. The reorder point is ' + grp(M.ropUnits) + ' units (' + grp(M.ropDays) + ' days: lead ' + grp(I.leadDays) + ' + safety ' + grp(I.safetyDays) + '), so a ' + grp(M.ropDays) + '-day cover can still be cut without touching availability. ' + floorTxt;
+      return {tag: 'FIX #1 · TAKE DAYS OUT OF THE CASH CYCLE', pillCls: 'pill--warn',
+        title: 'A ' + f1(M.ccc) + '-day cash conversion cycle against the 30-day line — ' + usd(M.wcr) + ' of working capital tied up',
+        text: text4, watch: WATCH};
+    }
+    if (k === 'merBelowFloor'){
+      var floor2 = M.growthFloorMer != null ? (f2(M.growthFloorMer) + '×') : 'no level at this margin and cycle';
+      var text5 = 'MER is ' + f2(M.mer) + '× (revenue ' + usd(M.revenue) + ' ÷ ad spend ' + usd(I.adSpend) + ') and the growth floor is ' + floor2 + ' — 1 ÷ (gross margin ' + pct(M.gm) + ' − working capital factor ' + pct(M.wcrFactor) + '). Below that floor every additional ad dollar locks more working capital than its incremental margin returns: at this ' + f1(M.ccc) + '-day cycle and a ' + grp(I.cogsPct) + '% COGS the working-capital factor is ' + pct(M.wcrFactor) + ', so each ad dollar added locks ' + usd(M.cashPerAdDollar, 2) + ' of cash. Raise MER above the floor (cut the ad spend that is not pulling, or raise AOV), lift gross margin from ' + pct(M.gm) + ', or take days out of the cycle.';
+      return {tag: 'FIX #1 · RAISE MER OR SHORTEN THE CYCLE BEFORE GROWING', pillCls: 'pill--warn',
+        title: 'MER ' + f2(M.mer) + '× under ' + floor2 + ' — each ad dollar locks ' + usd(M.cashPerAdDollar, 2) + ' of cash',
+        text: text5, watch: WATCH};
+    }
+    if (k === 'thinData'){
+      var text6 = 'Only ' + grp(I.orders) + ' orders this month — under the 1,000-order line where days of cover is a measurement. At that pace one day of cover is ' + f2(M.dailyOrders) + ' units. The cover (' + f1(M.dio) + ' days), the ' + f1(M.ccc) + '-day cash cycle and the ' + usd(M.maxAdIncrease != null ? M.maxAdIncrease : 0) + ' self-funded ad headroom are still arithmetic you can use; the ' + f1(M.dio) + '-day cover is ' + f1(M.slackDays) + ' days above the ' + grp(M.ropDays) + '-day reorder point. Pool the last 90 days (about ' + grp(I.orders * 3) + ' orders at this pace) or wait for 1,000 orders — ' + usd(MIN_ORDERS * I.aov) + ' of revenue at this AOV — before setting safety stock on the cover figure.';
+      return {tag: 'FIX #1 · POOL 90 DAYS OF ORDERS', pillCls: 'pill--warn',
+        title: 'Only ' + grp(I.orders) + ' orders this month — under the 1,000-order line where days of cover is a measurement',
+        text: text6, watch: WATCH};
+    }
+    var cap2 = M.growthCapPct != null ? M.growthCapPct : 0;
+    var text7 = f1(M.dio) + ' days of cover against a ' + grp(M.ropDays) + '-day reorder point (' + grp(M.ropUnits) + ' units, ' + f1(M.slackDays) + ' days of slack); the cash conversion cycle is ' + f1(M.ccc) + ' days (' + f1(M.dio) + ' cover + ' + grp(I.payoutDays) + ' payout − ' + grp(I.dpoDays) + ' terms) inside the 30-day line; ' + usd(M.wcr) + ' of working capital is tied up; MER is ' + f2(M.mer) + '× against a ' + f2(M.growthFloorMer) + '× growth floor. The contribution of ' + usd(M.contribution) + ' funds a ' + pct(M.growth) + ' ad-spend increase (' + usd(M.plannedIncrease) + ') and still leaves ' + usd(M.cashSurplus) + ' of cash. The self-funded headroom is ' + usd(M.maxAdIncrease != null ? M.maxAdIncrease : 0) + ' a month (' + f1(cap2) + '% of ad spend) — an ad budget cap of ' + usd(M.adBudgetCap != null ? M.adBudgetCap : 0) + '. Re-check the reorder point whenever lead time moves, and keep growth under ' + f1(cap2) + '% a month until the cycle or the margin gives you more.';
+    return {tag: 'FIX #1 · KEEP IT AND WATCH THE CYCLE', pillCls: 'pill--good',
+      title: 'Cover ' + f1(M.dio) + ' days, cycle ' + f1(M.ccc) + ' days and ' + usd(M.maxAdIncrease != null ? M.maxAdIncrease : 0) + ' of self-funded ad headroom — 5 of 5 gates',
+      text: text7, watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return [
+        {tag: 'STOCK', text: 'Monthly orders, average order value, COGS % of AOV and units on hand.'},
+        {tag: 'SUPPLY', text: 'Supplier lead time in days, safety stock in days and the supplier\'s payment terms (DPO) in days.'},
+        {tag: 'CASH', text: 'Payout delay (days from sale to bank), monthly ad spend and the planned monthly ad-spend increase in %.'}
+      ];
+    }
+    if (k === 'stockout'){
+      return [
+        {tag: 'ORDER', text: 'Place the purchase order today — ' + grp(M.belowUnits) + ' units short of the ' + grp(M.ropUnits) + '-unit reorder point; ' + grp(M.stockoutUnits) + ' units short before it lands.'},
+        {tag: 'LEAD', text: 'Cut lead time from ' + grp(I.leadDays) + ' to at most ' + f1(M.dio) + ' days — cover today is ' + f1(M.dio) + ' days, so ' + f1(M.dio) + ' days of lead time is the ceiling.'},
+        {tag: 'BUFFER', text: 'Set the reorder point at ' + grp(M.ropUnits) + ' units (' + grp(M.ropDays) + ' days = lead ' + grp(I.leadDays) + ' + safety ' + grp(I.safetyDays) + ') and re-check it weekly.'}
+      ];
+    }
+    if (k === 'belowReorder'){
+      return [
+        {tag: 'ORDER', text: 'Place the purchase order today: ' + grp(M.belowUnits) + ' units short of the ' + grp(M.ropUnits) + '-unit reorder point (' + f1(-M.slackDays) + ' days short).'},
+        {tag: 'LINE', text: 'The reorder point is ' + grp(M.ropUnits) + ' units at ' + f1(M.dailyOrders) + ' orders a day and a ' + grp(I.leadDays) + '-day lead time + ' + grp(I.safetyDays) + '-day safety stock.'},
+        {tag: 'CASH', text: 'The ' + grp(M.ropUnits) + '-unit order costs about ' + usd(M.ropValue) + ' at a ' + usd(M.unitCost, 2) + ' unit cost — inside the ' + usd(M.wcr) + ' of working capital tied up.'}
+      ];
+    }
+    if (k === 'overGrowth'){
+      var cap = M.growthCapPct != null ? M.growthCapPct : 0;
+      var head = M.maxAdIncrease != null ? M.maxAdIncrease : 0;
+      return [
+        {tag: 'CAP', text: 'Cut the ad-spend increase from ' + grp(I.growthPct) + '% to ' + f1(cap) + '% (' + usd(head) + ' a month, not ' + usd(M.plannedIncrease) + ') — the self-funded cap is ' + usd(head) + '.'},
+        {tag: 'COVER', text: 'Cut cover from ' + f1(M.dio) + ' to the ' + grp(M.ropDays) + '-day reorder point: ' + f1(Math.max(0, M.slackDays)) + ' × ' + usd(M.perDioDay) + ' a day = ' + usd(M.freeRoom) + ' of cash freed, lifting the cap from ' + f1(cap) + '% to ' + (M.capPctAfterCut != null ? f1(M.capPctAfterCut) + '%' : 'no cap') + '.'},
+        {tag: 'FLOOR', text: 'MER is ' + f2(M.mer) + '× against a ' + (M.growthFloorMer != null ? f2(M.growthFloorMer) + '×' : '—') + ' growth floor — growth is profitable at this MER; it is the cash cycle, not the ad, that runs out.'}
+      ];
+    }
+    if (k === 'cashTrapped'){
+      return [
+        {tag: 'COVER', text: 'Bring days of cover from ' + f1(M.dio) + ' to ' + f1(Math.max(M.ropDays, M.dioCeil)) + ' days: ' + usd(M.invValue) + ' → ' + usd(M.invValueAtCeil) + ' of inventory, releasing ' + usd(M.cashToFree) + ' of cash.'},
+        {tag: 'TERMS', text: 'Or stretch supplier terms by ' + f1(M.excessDio) + ' days (DPO ' + grp(I.dpoDays) + ' → ' + grp(I.dpoDays + M.excessDio) + ') — the same ' + usd(M.cashToFree) + ' of cash, with the supplier\'s consent.'},
+        {tag: 'FLOOR', text: 'Each day of cover is ' + usd(M.perDioDay) + ' of inventory; the reorder point is ' + grp(M.ropUnits) + ' units (' + grp(M.ropDays) + ' days), so the cut holds.'}
+      ];
+    }
+    if (k === 'merBelowFloor'){
+      return [
+        {tag: 'MER', text: 'MER is ' + f2(M.mer) + '×; the growth floor is ' + (M.growthFloorMer != null ? f2(M.growthFloorMer) + '×' : '—') + ' — revenue ÷ ad spend has to clear 1 ÷ (gm − wcr factor).'},
+        {tag: 'MARGIN', text: 'Gross margin is ' + pct(M.gm) + ' and the working-capital factor is ' + pct(M.wcrFactor) + ' (' + f1(M.ccc) + '-day cycle) — each ad dollar locks ' + usd(M.cashPerAdDollar, 2) + '.'},
+        {tag: 'CYCLE', text: 'Take days out of the cycle: cover is ' + f1(M.dio) + ' days against a ' + grp(M.ropDays) + '-day reorder point.'}
+      ];
+    }
+    if (k === 'thinData'){
+      return [
+        {tag: 'POOL', text: 'Use the last 90 days of orders — ' + grp(I.orders) + ' a month is under the 1,000-order line.'},
+        {tag: 'WAIT', text: 'One day of cover is ' + f2(M.dailyOrders) + ' units at this pace; 1,000 orders is ' + usd(MIN_ORDERS * I.aov) + ' of revenue at this AOV.'},
+        {tag: 'TRUST', text: 'Trust the cover (' + f1(M.dio) + ' days), the cycle (' + f1(M.ccc) + ' days) and the headroom (' + usd(M.maxAdIncrease != null ? M.maxAdIncrease : 0) + ') — safety stock on the cover figure is a guess.'}
+      ];
+    }
+    return [
+      {tag: 'HEADROOM', text: 'Self-funded headroom is ' + usd(M.maxAdIncrease != null ? M.maxAdIncrease : 0) + ' a month (' + f1(M.growthCapPct != null ? M.growthCapPct : 0) + '% of ad spend) — an ad budget cap of ' + usd(M.adBudgetCap != null ? M.adBudgetCap : 0) + '; the ' + grp(I.growthPct) + '% plan uses ' + usd(M.plannedIncrease) + ' of it.'},
+      {tag: 'COVER', text: 'Days of cover ' + f1(M.dio) + ' against a ' + grp(M.ropDays) + '-day reorder point (' + grp(M.ropUnits) + ' units) — ' + f1(M.slackDays) + ' days of slack; ' + usd(M.perDioDay) + ' a day of cover.'},
+      {tag: 'CYCLE', text: 'Cash cycle ' + f1(M.ccc) + ' days (cover ' + f1(M.dio) + ' + payout ' + grp(I.payoutDays) + ' − terms ' + grp(I.dpoDays) + '); each day of cover is ' + usd(M.perDioDay) + ' of cash.'}
+    ];
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      return 'A value is out of range. Check that every input sits inside the range the form shows: orders 100–10,000,000, AOV $1–$10,000, COGS 1–95%, units on hand 0–10,000,000, lead time 1–365 days, safety stock 0–120 days, DPO 0–180 days, payout delay 0–90 days, ad spend $100–$10,000,000, planned ad increase 0–200%.';
+    }
+    var I = M.inp;
+    if (M.classKey === 'stockout'){
+      return 'At <b>' + f1(M.dailyOrders) + '</b> orders a day the ' + grp(I.invUnits) + ' units on hand cover <b>' + f1(M.dio) + '</b> days and the lead time is <b>' + grp(I.leadDays) + '</b> days — a purchase order placed today lands after the shelf is empty. About <b>' + grp(M.stockoutUnits) + '</b> units short; the reorder point is <b>' + grp(M.ropUnits) + '</b> units (' + grp(M.ropDays) + ' days = lead ' + grp(I.leadDays) + ' + safety ' + grp(I.safetyDays) + ').';
+    }
+    if (M.classKey === 'belowReorder'){
+      return 'The reorder point is <b>' + grp(M.ropUnits) + '</b> units — ' + grp(M.ropDays) + ' days of cover at ' + f1(M.dailyOrders) + ' orders a day — and the store holds <b>' + grp(I.invUnits) + '</b> units (' + f1(M.dio) + ' days). That is <b>' + grp(M.belowUnits) + '</b> units and ' + f1(-M.slackDays) + ' days below the line: place the purchase order today. Waiting ' + f1(-M.slackDays) + ' more days leaves the shelf at zero before a shipment lands.';
+    }
+    if (M.classKey === 'cashTrapped'){
+      return 'The cash conversion cycle is <b>' + f1(M.ccc) + '</b> days (' + f1(M.dio) + ' cover + ' + grp(I.payoutDays) + ' payout − ' + grp(I.dpoDays) + ' terms) against the 30-day line, with <b>' + usd(M.wcr) + '</b> of working capital tied up (' + pct(M.wcrFactor) + ' of revenue). Each day of cover is ' + usd(M.perDioDay) + '. Cover of ' + f1(M.dio) + ' days against a ' + grp(M.ropDays) + '-day reorder point can come down to ' + f1(Math.max(M.ropDays, M.dioCeil)) + ' days, releasing <b>' + usd(M.cashToFree) + '</b> of cash.';
+    }
+    if (M.classKey === 'merBelowFloor'){
+      return 'MER is <b>' + f2(M.mer) + '×</b> and the growth floor is <b>' + (M.growthFloorMer != null ? f2(M.growthFloorMer) + '×' : '—') + '</b> — 1 ÷ (gross margin ' + pct(M.gm) + ' − working-capital factor ' + pct(M.wcrFactor) + '). Each ad dollar added locks <b>' + usd(M.cashPerAdDollar, 2) + '</b> of cash — more than the incremental margin it returns. Fix the cycle or the margin before growing.';
+    }
+    if (M.classKey === 'overGrowth'){
+      return 'The plan is an ad-spend increase of <b>' + grp(I.growthPct) + '%</b> (' + usd(M.plannedIncrease) + ' a month) and the self-funded cap is <b>' + f1(M.growthCapPct != null ? M.growthCapPct : 0) + '%</b> (' + usd(M.maxAdIncrease != null ? M.maxAdIncrease : 0) + '). The plan needs ' + usd(M.cashNeedForPlan) + ' of cash — ' + usd(M.plannedIncrease) + ' of ad spend plus ' + usd(M.plannedWcr) + ' of working capital — against a contribution of ' + usd(M.contribution) + ': <b>' + usd(-M.cashSurplus) + '</b> short this month.';
+    }
+    if (M.classKey === 'thinData'){
+      return 'Only <b>' + grp(I.orders) + '</b> orders this month — under the 1,000-order line where days of cover is a measurement. One day of cover is ' + f2(M.dailyOrders) + ' units. The cover (<b>' + f1(M.dio) + '</b> days), the ' + f1(M.ccc) + '-day cash cycle and the ' + usd(M.maxAdIncrease != null ? M.maxAdIncrease : 0) + ' self-funded ad headroom hold; the cover figure is noise until the month is pooled.';
+    }
+    return '<b>' + f1(M.dio) + '</b> days of cover against a <b>' + grp(M.ropDays) + '</b>-day reorder point (' + grp(M.ropUnits) + ' units, ' + f1(M.slackDays) + ' days of slack). The cash conversion cycle is <b>' + f1(M.ccc) + '</b> days (' + f1(M.dio) + ' cover + ' + grp(I.payoutDays) + ' payout − ' + grp(I.dpoDays) + ' terms), inside the 30-day line. <b>' + usd(M.wcr) + '</b> of working capital is tied up and MER is ' + f2(M.mer) + '× against a ' + f2(M.growthFloorMer) + '× growth floor. The contribution of ' + usd(M.contribution) + ' funds a ' + pct(M.growth) + ' ad-spend increase (' + usd(M.plannedIncrease) + ') and leaves ' + usd(M.cashSurplus) + ' of cash — self-funded headroom of <b>' + usd(M.maxAdIncrease != null ? M.maxAdIncrease : 0) + '</b> a month, an ad budget cap of <b>' + usd(M.adBudgetCap != null ? M.adBudgetCap : 0) + '</b>.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Cover</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var rows = [
+      ['Cover', M.g1, M.dio > 0 ? clamp(M.ropDays / M.dio, 0, 1) : 1, f1(M.dio) + 'd vs ' + grp(M.ropDays) + 'd'],
+      ['Cash cycle', M.g2, M.ccc > 0 ? clamp(CCC_LINE / M.ccc, 0, 1) : 1, f1(M.ccc) + 'd vs 30d'],
+      ['Growth', M.g3, (M.growthCapPct != null && M.growthCapPct > 0) ? clamp(M.inp.growthPct / M.growthCapPct, 0, 1) : (M.growthCapPct == null ? 1 : 0), grp(M.inp.growthPct) + '% vs ' + (M.growthCapPct != null ? f1(M.growthCapPct) + '%' : 'no cap')],
+      ['MER', M.g4, (M.growthFloorMer != null && M.mer > 0) ? clamp(M.growthFloorMer / M.mer, 0, 1) : 0, f2(M.mer) + '× vs ' + (M.growthFloorMer != null ? f2(M.growthFloorMer) + '×' : '—')],
+      ['Data', M.g5, clamp(M.inp.orders / MIN_ORDERS, 0, 1), grp(M.inp.orders) + ' orders vs 1,000']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: days of cover ≥ lead time + safety stock · cash conversion cycle ≤ 30 days · planned ad growth ≤ self-funded cap · MER ≥ growth floor · ≥ 1,000 orders in the month.';
+    var fails = [];
+    if (!M.g1) fails.push('cover (' + f1(M.dio) + ' days vs a ' + grp(M.ropDays) + '-day reorder point)');
+    if (!M.g2) fails.push('cash cycle (' + f1(M.ccc) + ' days vs the 30-day line)');
+    if (!M.g3) fails.push('growth (' + grp(M.inp.growthPct) + '% vs a ' + (M.growthCapPct != null ? f1(M.growthCapPct) + '%' : 'no') + ' self-funded cap)');
+    if (!M.g4) fails.push('MER (' + f2(M.mer) + '× vs a ' + (M.growthFloorMer != null ? f2(M.growthFloorMer) + '×' : '—') + ' growth floor)');
+    if (!M.g5) fails.push('data (' + grp(M.inp.orders) + ' orders vs 1,000)');
+    if (!fails.length) return 'All five gates pass: cover is ' + f1(M.dio) + ' days against a ' + grp(M.ropDays) + '-day reorder point, the cash conversion cycle is ' + f1(M.ccc) + ' days (line 30), the planned ' + grp(M.inp.growthPct) + '% ad increase is inside the ' + f1(M.growthCapPct != null ? M.growthCapPct : 0) + '% self-funded cap, MER ' + f2(M.mer) + '× clears the ' + f2(M.growthFloorMer) + '× growth floor, and ' + grp(M.inp.orders) + ' orders clear the 1,000-order line.';
+    return 'Fails: ' + fails.join('; ') + '. Gates: days of cover ≥ lead + safety · cash cycle ≤ 30 days · growth ≤ self-funded cap · MER ≥ growth floor · ≥ 1,000 orders.';
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + (fs || 11) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(5.5, fs * maxW / w);
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73';
+
+  // ---- chart 1: cash conversion cycle vs days of cover ----
+  function cccSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 168 : 206;
+    if (!M.ok) return msgSvg(W, H, 'Enter the ten inputs to see the cash-cycle line.', compact ? 10 : 11);
+    var I = M.inp;
+    var xMin = 0;
+    var xMax = Math.max(M.dio * 2, 60);
+    var x0 = compact ? 46 : 58, x1 = W - (compact ? 8 : 10);
+    var yTop = compact ? 34 : 42, yBase = H - (compact ? 28 : 30);
+    function cccAt(v){ return v + I.payoutDays - I.dpoDays; }
+    var yMin = Math.min(0, cccAt(0), M.ccc);
+    var yMax = Math.max(cccAt(xMax), CCC_LINE, M.ccc) * 1.15;
+    if (yMax - yMin < 1e-9) yMax = yMin + 1;
+    function xp(v){ return x0 + clamp((v - xMin) / (xMax - xMin), 0, 1) * (x1 - x0); }
+    function yp(v){ return yBase - clamp((v - yMin) / (yMax - yMin), 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsS = compact ? 6.2 : 8.6, fsA = compact ? 6.2 : 8.4, fsL = compact ? 6.6 : 9;
+    var cross = M.dioCeil;
+    var crossIn = cross != null && cross > xMin && cross < xMax;
+    var overAll = cross != null && cross <= xMin;
+    var s = svgOpen(W, H, 'Cash conversion cycle by days of cover: your ' + f1(M.dio) + ' days of cover gives a ' + f1(M.ccc) + '-day cycle against the 30-day line.');
+    s += txt(6, compact ? 11 : 14, 'CASH CONVERSION CYCLE vs DAYS OF COVER · ' + grp(I.payoutDays) + 'D PAYOUT − ' + grp(I.dpoDays) + 'D TERMS', fsT, '#8e8981');
+    var xl = null;
+    if (overAll) xl = x0;
+    else if (crossIn) xl = xp(cross);
+    if (xl != null){
+      s += '<rect x="' + xl.toFixed(1) + '" y="' + yTop + '" width="' + Math.max(0, x1 - xl).toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#fbeee9"></rect>';
+    }
+    var yf = yp(CCC_LINE);
+    s += '<line x1="' + x0 + '" y1="' + yf.toFixed(1) + '" x2="' + x1 + '" y2="' + yf.toFixed(1) + '" stroke="#b07a2a" stroke-width="1" stroke-dasharray="3 3"></line>';
+    s += '<line x1="' + x0 + '" y1="' + yBase + '" x2="' + x1 + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var p0x = xp(xMin), p0y = yp(cccAt(xMin)), p1x = xp(xMax), p1y = yp(cccAt(xMax));
+    s += '<line x1="' + p0x.toFixed(1) + '" y1="' + p0y.toFixed(1) + '" x2="' + p1x.toFixed(1) + '" y2="' + p1y.toFixed(1) + '" stroke="#2d2d33" stroke-width="' + (compact ? 1.6 : 2) + '"></line>';
+    if (crossIn){
+      var xc = xp(cross);
+      s += '<line x1="' + xc.toFixed(1) + '" y1="' + yTop + '" x2="' + xc.toFixed(1) + '" y2="' + yBase + '" stroke="#a8432a" stroke-width="1" stroke-dasharray="2 3"></line>';
+    }
+    var xt = xp(M.dio), yt = yp(M.ccc);
+    s += '<circle cx="' + xt.toFixed(1) + '" cy="' + yt.toFixed(1) + '" r="' + (compact ? 3 : 4) + '" fill="' + (M.g2 ? '#2f6b4a' : '#a8432a') + '" stroke="#ffffff" stroke-width="1"></circle>';
+    var lab = f1(M.ccc) + 'd at ' + f1(M.dio) + 'd cover';
+    var fl = fitFs(lab, fsL, (x1 - x0) * 0.5);
+    var nearCross = crossIn && Math.abs(xc - xt) < 34;
+    var rightSide = (xt > x0 + (x1 - x0) * 0.55) || nearCross;
+    var ly = clamp(yt - (compact ? 9 : 13), yTop + fsL + 3, yBase - 3);
+    s += txt(rightSide ? xt - 5 : xt + 5, ly, lab, fl, M.g2 ? '#204d33' : '#8a3520', rightSide ? 'end' : 'start', '600');
+    var yTopLab = f1(yMax) + 'd';
+    if (Math.abs(yp(yMax) - yf) > (compact ? 10 : 12)) s += txt(x0 - 3, yTop + fsA, yTopLab, fsA, '#8e8981', 'end');
+    if (yBase - yf >= (compact ? 12 : 14)) s += txt(x0 - 3, yf + 3, '30d', fsA, '#b07a2a', 'end');
+    else s += txt(x0 + 3, yf - 3, '30d', fsA, '#b07a2a', 'start');
+    s += txt(x0 - 3, yBase + 3, yMin < -1e-9 ? (f1(yMin) + 'd') : '0', fsA, '#8e8981', 'end');
+    var ticks = [0, M.dio, xMax];
+    if (crossIn) ticks.push(cross);
+    ticks.sort(function(a, b){ return a - b; });
+    var lastX = -999, lastW = 0;
+    var ty = yBase + (compact ? 10 : 12);
+    ticks.forEach(function(tv){
+      var label = f1(tv) + 'd';
+      var lw = tw(label, fsA) + 3;
+      var px = clamp(xp(tv), x0 + lw / 2, x1 - lw / 2);
+      if (px - lw / 2 < lastX + lastW + 2) return;
+      s += txt(px, ty, label, fsA, '#8e8981', 'middle');
+      lastX = px - lw / 2; lastW = lw;
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function cccNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the cash-cycle line.';
+    var I = M.inp;
+    var head = 'The cash conversion cycle at every days-of-cover figure from 0 to ' + f1(Math.max(M.dio * 2, 60)) + ' days at the payout delay (' + grp(I.payoutDays) + 'd) and supplier terms (' + grp(I.dpoDays) + 'd) you entered: cycle = cover + payout − terms. The amber dashed line is the 30-day line. ';
+    if (M.dioCeil != null && M.dioCeil > 0 && M.dioCeil < Math.max(M.dio * 2, 60)){
+      head += 'The red dashed vertical and the shaded block start at ' + f1(M.dioCeil) + ' days of cover — above that cover the cycle breaks the 30-day line. ';
+    } else if (M.dioCeil != null && M.dioCeil <= 0){
+      head += 'Payout delay is longer than the 30-day line plus supplier terms, so even zero cover sits over the line. ';
+    } else {
+      head += 'Every cover shown stays inside the 30-day line at this payout delay and these terms. ';
+    }
+    head += 'The dot is your store: ' + f1(M.dio) + ' days of cover, a ' + f1(M.ccc) + '-day cycle (' + (M.g2 ? 'inside' : 'over') + ' the line).';
+    return head;
+  }
+
+  // ---- chart 2: days of cover vs the reorder point ----
+  function coverSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 182 : 210;
+    if (!M.ok) return msgSvg(W, H, 'Enter the ten inputs to see the days-of-cover bars.', compact ? 10 : 11);
+    var I = M.inp;
+    var bars = [
+      {name: 'On hand', v: M.dio, col: M.g1 ? C_GREEN : C_RED},
+      {name: 'Lead time', v: I.leadDays, col: C_DARK},
+      {name: 'Safety stock', v: I.safetyDays, col: C_AMBER},
+      {name: 'Reorder point', v: M.ropDays, col: C_DARK}
+    ];
+    var n = bars.length;
+    var x0 = compact ? 8 : 12, x1 = W - (compact ? 8 : 12);
+    var yTop = compact ? 28 : 34, yBase = H - (compact ? 32 : 34);
+    var vMax = Math.max(M.dio, M.ropDays, 1) * 1.18;
+    function yp(v){ return yBase - clamp(v / vMax, 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 7.2 : 9.4, fsN = compact ? 6.0 : 8.8;
+    var s = svgOpen(W, H, 'Days of cover ' + f1(M.dio) + ' against a reorder point of ' + grp(M.ropDays) + ' days (lead time ' + grp(I.leadDays) + ' plus safety stock ' + grp(I.safetyDays) + ').');
+    s += txt(6, compact ? 11 : 14, 'DAYS OF COVER vs LEAD TIME AND SAFETY STOCK', fsT, '#8e8981');
+    var y0 = yp(0);
+    s += '<line x1="' + x0 + '" y1="' + y0.toFixed(1) + '" x2="' + x1 + '" y2="' + y0.toFixed(1) + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var slot = (x1 - x0) / n;
+    var bw = Math.min(slot * 0.56, compact ? 44 : 84);
+    for (var i = 0; i < n; i++){
+      var b = bars[i];
+      var cx = x0 + slot * (i + 0.5);
+      var yv = yp(b.v);
+      var top = Math.min(yv, y0), h = Math.max(1, Math.abs(yv - y0));
+      s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + b.col + '"></rect>';
+      s += txt(cx, top - (compact ? 4 : 5), f1(b.v) + 'd', fsV, '#16161a', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 11 : 13), b.name, fsN, '#16161a', 'middle', '600');
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function coverNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the days-of-cover bars.';
+    return 'Days of cover is what the shelf holds ÷ what one day sells: ' + grp(M.inp.invUnits) + ' units ÷ ' + f1(M.dailyOrders) + ' units a day = ' + f1(M.dio) + ' days. The reorder point adds the lead time (' + grp(M.inp.leadDays) + ' days) and the safety stock (' + grp(M.inp.safetyDays) + ' days) = ' + grp(M.ropDays) + ' days, or ' + grp(M.ropUnits) + ' units. The on-hand bar is ' + (M.g1 ? 'green: the shelf covers the reorder point' : 'red: the shelf runs out before the reorder point is reached') + '. The gap between on-hand and the reorder point is ' + f1(M.slackDays) + ' days (' + (M.slackDays >= 0 ? 'above' : 'below') + ').';
+  }
+
+  // ---- tables ----
+  function ledgerRows(M){
+    var I = M.inp;
+    return [
+      ['Monthly contribution (cash generated)', usd(M.contribution), usd(M.contribution / I.orders, 2), pct(M.contribution / M.revenue), 'base'],
+      ['Planned ad-spend increase (+' + pct(M.growth, 0) + ')', usd(M.plannedIncrease), usd(M.plannedIncrease / I.orders, 2), pct(M.plannedIncrease / M.revenue), 'cut'],
+      ['Working capital for the new revenue', usd(M.plannedWcr), usd(M.plannedWcr / I.orders, 2), pct(M.plannedWcr / M.revenue), M.plannedWcr < 0 ? 'add' : 'cut'],
+      ['Cash left after the plan', usdSign(M.cashSurplus), usd(M.cashSurplus / I.orders, 2), pct(M.cashSurplus / M.revenue), 'total'],
+      ['Ad budget cap (self-funded)', usd(M.adBudgetCap != null ? M.adBudgetCap : 0), usd((M.adBudgetCap != null ? M.adBudgetCap : 0) / I.orders, 2), pct((M.adBudgetCap != null ? M.adBudgetCap : 0) / M.revenue), 'cap']
+    ];
+  }
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    ledgerRows(M).forEach(function(r){
+      var sign = r[4] === 'total' ? 'net' : (r[4] === 'add' ? '+' : (r[4] === 'cap' ? 'cap' : (r[4] === 'base' ? 'base' : '−')));
+      var cls = r[4] === 'total' ? (M.cashSurplus < 0 ? 'is-now neg' : 'is-now') : (r[4] === 'add' ? 'pos' : '');
+      out += '<tr class="' + cls + '"><td>' + esc(r[0]) + '</td><td class="' + (r[4] === 'total' && M.cashSurplus < 0 ? 'neg' : '') + '">' + esc(r[1]) + '</td><td class="hide-sm">' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the cash ledger.';
+    var I = M.inp;
+    return 'What the ' + grp(I.growthPct) + '% ad-spend plan does to a month of cash. Contribution is ' + usd(M.contribution) + ' (' + usd(M.revenue) + ' revenue × ' + pct(M.gm) + ' gross margin − ' + usd(I.adSpend) + ' ad spend). The plan adds ' + usd(M.plannedIncrease) + ' of ad spend and needs ' + usd(M.plannedWcr) + ' of working capital on ' + usd(M.plannedRevenue) + ' of new revenue (a working-capital factor of ' + pct(M.wcrFactor) + '). Cash left after the plan: ' + usdSign(M.cashSurplus) + ' a month. The self-funded ad budget cap is ' + usd(M.adBudgetCap != null ? M.adBudgetCap : 0) + ' a month against ' + usd(I.adSpend) + ' today.';
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + esc(f1(r.r) + 'd') + '</td><td class="hide-sm">' + esc(f1(r.ccc) + 'd') + '</td><td class="hide-sm">' + esc(usd(r.wcr)) + '</td><td>' + esc(r.capPct == null ? '—' : f1(r.capPct) + '%') + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the days-of-cover ladder.';
+    var I = M.inp;
+    return 'What the same ' + grp(I.orders) + ' orders, ' + usd(I.aov) + ' AOV, ' + pct(M.gm) + ' gross margin and ' + usd(I.adSpend) + ' ad spend look like at a different days-of-cover figure, at the same ' + f1(M.mer) + '× MER, ' + grp(I.dpoDays) + 'd supplier terms and ' + grp(I.payoutDays) + 'd payout delay. “CCC” is cover + payout − terms; “Cash tied up” is the working capital; “Growth cap” is the largest ad-spend increase the month self-funds. Rows at or under the 30-day cycle are CLEAR; above it OVER. The 30-day line sits at ' + f1(M.dioCeil) + ' days of cover on this store.';
+  }
+
+  function moneyRows(M){
+    return [
+      ['Incremental revenue at the ' + f2(M.mer) + '× MER', usd(M.plannedRevenue), 'base'],
+      ['Incremental COGS', usd(M.plannedCogs), 'cut'],
+      ['Incremental contribution', usdSign(M.plannedContribution), 'save'],
+      ['Working capital locked in the cycle', usd(M.plannedWcr), 'cut'],
+      ['Cash left after the plan', usdSign(M.cashSurplus), 'net']
+    ];
+  }
+  function moneyHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    moneyRows(M).forEach(function(r){
+      var sign, cls;
+      if (r[2] === 'base'){ sign = 'base'; cls = ''; }
+      else if (r[2] === 'cut'){ sign = '−'; cls = 'neg'; }
+      else if (r[2] === 'save'){ sign = M.plannedContribution < 0 ? '−' : '+'; cls = M.plannedContribution < 0 ? 'neg' : 'pos'; }
+      else { sign = M.cashSurplus < 0 ? '−' : '+'; cls = M.cashSurplus < 0 ? 'neg' : 'pos'; }
+      out += '<tr' + (r[2] === 'net' ? ' class="is-now"' : '') + '><td>' + esc(r[0]) + '</td><td class="' + cls + '">' + esc(r[1]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+  function moneyNote(M){
+    if (!M.ok) return 'Where the planned ad increase goes.';
+    var I = M.inp;
+    return 'What the ' + grp(I.growthPct) + '% ad-spend increase (' + usd(M.plannedIncrease) + ') buys: ' + usd(M.plannedRevenue) + ' of new revenue at the ' + f2(M.mer) + '× MER you have today. It costs ' + usd(M.plannedCogs) + ' of COGS and locks ' + usd(M.plannedWcr) + ' of working capital — the same ' + pct(M.wcrFactor) + ' per revenue dollar as today’s cycle. Incremental contribution is ' + usdSign(M.plannedContribution) + ', and the month leaves ' + usdSign(M.cashSurplus) + ' of cash after paying for it. The headroom is ' + usd(M.maxAdIncrease != null ? M.maxAdIncrease : 0) + ' (' + f1(M.growthCapPct != null ? M.growthCapPct : 0) + '% of ad spend).';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'inventory-cash-cycle-calculator', version: '2026-12-24',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {cccLineDays: CCC_LINE, minOrders: MIN_ORDERS, daysPerMonth: DAYS};
+    o.outputs = {
+      cogsPct: r4(M.cogsPct), grossMargin: r4(M.gm), growth: r4(M.growth),
+      revenue: r2(M.revenue), cogs: r2(M.cogs), grossProfit: r2(M.grossProfit), unitCost: r2(M.unitCost),
+      dailyOrders: r2(M.dailyOrders), dailyCogs: r2(M.dailyCogs),
+      daysOfCover: r2(M.dio), inventoryValue: r2(M.invValue), reorderPointDays: r2(M.ropDays),
+      reorderPointUnits: r2(M.ropUnits), reorderPointValue: r2(M.ropValue), slackDays: r2(M.slackDays),
+      leadBufferDays: r2(M.leadBufferDays), belowUnits: r2(M.belowUnits), stockoutUnits: r2(M.stockoutUnits),
+      cashConversionCycle: r2(M.ccc), dioCeiling: r2(M.dioCeil), excessDio: r2(M.excessDio),
+      invValueAtCeil: r2(M.invValueAtCeil), cashToFree: r2(M.cashToFree), perDioDay: r2(M.perDioDay),
+      workingCapital: r2(M.wcr), wcrFactor: r4(M.wcrFactor), wcrDays: r2(M.wcrDays),
+      mer: r4(M.mer), contribution: r2(M.contribution), adPctRev: r4(M.adPctRev), adPerOrder: r2(M.adPerOrder),
+      cashPerAdDollar: r4(M.cashPerAdDollar), maxAdIncrease: r2(M.maxAdIncrease), adBudgetCap: r2(M.adBudgetCap),
+      growthCapPct: r2(M.growthCapPct), growthHeadroomPts: r2(M.growthHeadroomPts),
+      plannedIncrease: r2(M.plannedIncrease), plannedRevenue: r2(M.plannedRevenue), plannedCogs: r2(M.plannedCogs),
+      plannedContribution: r2(M.plannedContribution), plannedWcr: r2(M.plannedWcr),
+      cashNeedForPlan: r2(M.cashNeedForPlan), cashSurplus: r2(M.cashSurplus),
+      growthFloorMer: r4(M.growthFloorMer), merGap: r4(M.merGap), inventoryTurns: r2(M.invTurns),
+      freeRoom: r2(M.freeRoom), wcrAfterCut: r2(M.wcrAfterCut), headroomAfterCut: r2(M.headroomAfterCut),
+      capPctAfterCut: r2(M.capPctAfterCut),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {cover: M.g1, cashCycle: M.g2, growth: M.g3, mer: M.g4, data: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {daysOfCover: r4(r.r), invValue: r2(r.invValue), ccc: r2(r.ccc), workingCapital: r2(r.wcr),
+        wcrFactor: r4(r.wcrFactor), headroom: r2(r.headroom), capPct: r2(r.capPct), clear: r.clear, yours: r.yours};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Inventory reorder point, cash conversion cycle & ad budget cap calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    function nv(x){ return x == null ? '' : x.toFixed(2); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    var I = M.inp;
+    FIELD_IDS.forEach(function(id){ row(id, I[id]); });
+    row('revenue', M.revenue.toFixed(2));
+    row('cogs', M.cogs.toFixed(2));
+    row('gross_profit', M.grossProfit.toFixed(2));
+    row('unit_cost', M.unitCost.toFixed(2));
+    row('daily_orders', M.dailyOrders.toFixed(2));
+    row('daily_cogs', M.dailyCogs.toFixed(2));
+    row('days_of_cover', M.dio.toFixed(2));
+    row('inventory_value', M.invValue.toFixed(2));
+    row('reorder_point_days', M.ropDays.toFixed(2));
+    row('reorder_point_units', M.ropUnits.toFixed(2));
+    row('reorder_point_value', M.ropValue.toFixed(2));
+    row('slack_days', M.slackDays.toFixed(2));
+    row('below_units', M.belowUnits.toFixed(2));
+    row('stockout_units', M.stockoutUnits.toFixed(2));
+    row('cash_conversion_cycle', M.ccc.toFixed(2));
+    row('dio_ceiling', M.dioCeil.toFixed(2));
+    row('excess_dio', M.excessDio.toFixed(2));
+    row('inv_value_at_ceil', M.invValueAtCeil.toFixed(2));
+    row('cash_to_free', M.cashToFree.toFixed(2));
+    row('per_dio_day', M.perDioDay.toFixed(2));
+    row('working_capital', M.wcr.toFixed(2));
+    row('wcr_factor', M.wcrFactor.toFixed(4));
+    row('mer', M.mer.toFixed(4));
+    row('contribution', M.contribution.toFixed(2));
+    row('cash_per_ad_dollar', M.cashPerAdDollar.toFixed(4));
+    row('max_ad_increase', nv(M.maxAdIncrease));
+    row('ad_budget_cap', nv(M.adBudgetCap));
+    row('growth_cap_pct', nv(M.growthCapPct));
+    row('planned_increase', M.plannedIncrease.toFixed(2));
+    row('planned_revenue', M.plannedRevenue.toFixed(2));
+    row('planned_cogs', M.plannedCogs.toFixed(2));
+    row('planned_contribution', M.plannedContribution.toFixed(2));
+    row('planned_wcr', M.plannedWcr.toFixed(2));
+    row('cash_need_for_plan', M.cashNeedForPlan.toFixed(2));
+    row('cash_surplus', M.cashSurplus.toFixed(2));
+    row('growth_floor_mer', M.growthFloorMer == null ? '' : M.growthFloorMer.toFixed(4));
+    row('inventory_turns', M.invTurns == null ? '' : M.invTurns.toFixed(2));
+    row('free_room', M.freeRoom.toFixed(2));
+    row('cap_pct_after_cut', nv(M.capPctAfterCut));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('line,per_month,per_order,pct_of_revenue,sign');
+    ledgerRows(M).forEach(function(r){
+      function num(s){ return s.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }).replace(/,/g, '') || '0'; }
+      L.push(['"' + r[0] + '"', num(r[1]), num(r[2]), r[3].replace('%', ''), r[4]].join(','));
+    });
+    L.push('');
+    L.push('days_of_cover,ccc,working_capital,growth_cap_pct,clear');
+    M.ladder.forEach(function(r){
+      L.push([r.r.toFixed(2), r.ccc.toFixed(2), r.wcr.toFixed(2), r.capPct == null ? '' : r.capPct.toFixed(2), r.clear ? 'CLEAR' : 'OVER'].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) return '**Inventory, cash cycle & ad budget cap — inputs incomplete**';
+    L.push('**Stock & cash: ' + grp(I.orders) + ' orders · ' + usd(I.aov) + ' AOV · ' + grp(I.cogsPct) + '% COGS · ' + grp(I.invUnits) + ' units on hand · ' + grp(I.leadDays) + 'd lead + ' + grp(I.safetyDays) + 'd safety · ' + grp(I.dpoDays) + 'd terms · ' + grp(I.payoutDays) + 'd payout · ' + usd(I.adSpend) + ' ad spend · ' + grp(I.growthPct) + '% growth**');
+    L.push('');
+    L.push('- Days of cover **' + f1(M.dio) + '** against a ' + grp(M.ropDays) + '-day reorder point (' + grp(M.ropUnits) + ' units) — ' + f1(M.slackDays) + ' days of slack');
+    L.push('- Cash conversion cycle **' + f1(M.ccc) + ' days** (' + f1(M.dio) + ' cover + ' + grp(I.payoutDays) + ' payout − ' + grp(I.dpoDays) + ' terms) vs the 30-day line · working capital ' + usd(M.wcr) + ' (' + pct(M.wcrFactor) + ' of revenue)');
+    L.push('- MER ' + f2(M.mer) + '× vs a ' + (M.growthFloorMer != null ? f2(M.growthFloorMer) + '×' : '—') + ' growth floor · contribution ' + usd(M.contribution) + ' · each ad dollar locks ' + usd(M.cashPerAdDollar, 2));
+    L.push('- Self-funded ad headroom **' + usd(M.maxAdIncrease != null ? M.maxAdIncrease : 0) + '** (' + f1(M.growthCapPct != null ? M.growthCapPct : 0) + '% of ad spend) → ad budget cap **' + usd(M.adBudgetCap != null ? M.adBudgetCap : 0) + '** a month');
+    L.push('- The ' + grp(I.growthPct) + '% plan (' + usd(M.plannedIncrease) + ') needs ' + usd(M.cashNeedForPlan) + ' of cash · cash left after the plan ' + usdSign(M.cashSurplus));
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('**Days-of-cover ladder**');
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      L.push('- ' + f1(r.r) + 'd cover: CCC ' + f1(r.ccc) + 'd · cash tied up ' + usd(r.wcr) + ' · growth cap ' + (r.capPct == null ? '—' : f1(r.capPct) + '%') + ' · ' + read);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Inventory Reorder Point, Cash Conversion Cycle & Ad Budget Cap Calculator — https://hmadae.github.io/tools/inventory-cash-cycle-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  function renderAllEmpty(){
+    ['st-cover', 'st-rop', 'st-slack', 'st-ccc', 'st-wcr', 'st-contrib', 'st-headroom', 'st-cap'].forEach(function(id){ setText(id, '—'); });
+    ['st-cover-s', 'st-rop-s', 'st-slack-s', 'st-ccc-s', 'st-wcr-s', 'st-contrib-s', 'st-headroom-s', 'st-cap-s'].forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('ccc-chart', cccSvg(M, {compact: false})); setText('ccc-note', cccNote(M));
+      setHtml('cover-chart', coverSvg(M, {compact: false})); setText('cover-note', coverNote(M));
+      setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+      setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+      setHtml('money-body', moneyHtml(M)); setText('money-note', moneyNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, cccSvg(M, {compact: false}), coverSvg(M, {compact: false}));
+      return;
+    }
+    var I = M.inp;
+
+    setText('st-cover', f1(M.dio) + ' days');
+    setText('st-cover-s', grp(I.invUnits) + ' units on hand · ' + usd(M.dailyCogs) + ' a day of cover');
+    setCls('stat-cover', 'stat ' + (M.g1 ? 'is-pos' : 'is-neg'));
+
+    setText('st-rop', grp(M.ropUnits));
+    setText('st-rop-s', 'units · ' + grp(M.ropDays) + '-day reorder point · ' + usd(M.ropValue));
+    setCls('stat-rop', 'stat ' + (M.g1 ? '' : 'is-neg'));
+
+    setText('st-slack', (M.slackDays >= 0 ? f1(M.slackDays) : '−' + f1(-M.slackDays)) + ' days');
+    setText('st-slack-s', M.slackDays >= 0 ? ('above the reorder point · ' + f1(M.dailyOrders) + ' orders a day') : ('below the reorder point · order ' + grp(M.belowUnits) + ' units today'));
+    setCls('stat-slack', 'stat ' + (M.slackDays >= 0 ? '' : 'is-neg'));
+
+    setText('st-ccc', f1(M.ccc) + ' days');
+    setText('st-ccc-s', f1(M.dio) + ' cover + ' + grp(I.payoutDays) + ' payout − ' + grp(I.dpoDays) + ' terms');
+    setCls('stat-ccc', 'stat ' + (M.g2 ? '' : 'is-neg'));
+
+    setText('st-wcr', usd(M.wcr));
+    setText('st-wcr-s', pct(M.wcrFactor) + ' of revenue · ' + usd(M.perDioDay) + ' a day of cover');
+    setCls('stat-wcr', 'stat ' + (M.wcr < 0 ? 'is-pos' : ''));
+
+    setText('st-contrib', usd(M.contribution));
+    setText('st-contrib-s', pct(M.contribution / M.revenue) + ' of revenue · MER ' + f2(M.mer) + '×');
+    setCls('stat-contrib', 'stat ' + (M.contribution > 0 ? '' : 'is-neg'));
+
+    setText('st-headroom', M.maxAdIncrease == null ? 'no cap' : usd(M.maxAdIncrease));
+    setText('st-headroom-s', M.maxAdIncrease == null ? 'growth releases cash at this cycle' : (f1(M.growthCapPct) + '% of ' + usd(I.adSpend) + ' ad spend · growth floor ' + f2(M.growthFloorMer) + '×'));
+    setCls('stat-headroom', 'stat ' + (M.g3 ? (M.maxAdIncrease != null && M.maxAdIncrease > 0 ? 'is-pos' : '') : 'is-neg'));
+
+    setText('st-cap', M.adBudgetCap == null ? 'no cap' : usd(M.adBudgetCap));
+    setText('st-cap-s', M.adBudgetCap == null ? 'self-funded' : ('self-funded · vs ' + usd(I.adSpend) + ' today · ' + (M.cashSurplus >= 0 ? usd(M.cashSurplus) + ' left after the plan' : usd(-M.cashSurplus) + ' short on the plan')));
+    setCls('stat-cap', 'stat ' + (M.cashSurplus >= 0 ? '' : 'is-neg'));
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('ccc-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var cHtml = cccSvg(M, {compact: compact});
+    var vHtml = coverSvg(M, {compact: compact});
+    setHtml('ccc-chart', cHtml); setText('ccc-note', cccNote(M));
+    setHtml('cover-chart', vHtml); setText('cover-note', coverNote(M));
+
+    setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+    setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+    setHtml('money-body', moneyHtml(M)); setText('money-note', moneyNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, cccSvg(M, {compact: false}), coverSvg(M, {compact: false}));
+  }
+
+  function renderPrint(M, cccHtml, coverHtml){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setText('pr-verdict', '—');
+      setHtml('pr-ccc', ''); setHtml('pr-cover', ''); setHtml('pr-ledger', ''); setHtml('pr-ladder', ''); setHtml('pr-money', '');
+      setText('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['Orders / AOV', grp(I.orders) + ' / ' + usd(I.aov)],
+      ['COGS / gross margin', grp(I.cogsPct) + '% / ' + pct(M.gm)],
+      ['Units on hand / value', grp(I.invUnits) + ' / ' + usd(M.invValue)],
+      ['Lead time / safety stock', grp(I.leadDays) + 'd / ' + grp(I.safetyDays) + 'd'],
+      ['Supplier terms / payout delay', grp(I.dpoDays) + 'd / ' + grp(I.payoutDays) + 'd'],
+      ['Ad spend / planned growth', usd(I.adSpend) + ' / ' + grp(I.growthPct) + '%']
+    ];
+    var outRows = [
+      ['Days of cover', f1(M.dio) + ' vs a ' + grp(M.ropDays) + '-day reorder point'],
+      ['Reorder point', grp(M.ropUnits) + ' units (' + usd(M.ropValue) + ')'],
+      ['Days to the reorder point', f1(M.slackDays) + ' days (' + (M.slackDays >= 0 ? 'slack' : 'below') + ')'],
+      ['Cash conversion cycle', f1(M.ccc) + ' days (line 30)'],
+      ['Working capital tied up', usd(M.wcr) + ' (' + pct(M.wcrFactor) + ' of revenue)'],
+      ['MER / growth floor', f2(M.mer) + '× / ' + (M.growthFloorMer != null ? f2(M.growthFloorMer) + '×' : '—')],
+      ['Contribution', usd(M.contribution) + ' a month'],
+      ['Self-funded ad headroom', (M.maxAdIncrease != null ? usd(M.maxAdIncrease) : 'no cap') + ' (' + (M.growthCapPct != null ? f1(M.growthCapPct) + '%' : '—') + ')'],
+      ['Ad budget cap', (M.adBudgetCap != null ? usd(M.adBudgetCap) : 'no cap') + ' vs ' + usd(I.adSpend) + ' today'],
+      ['Cash left after the ' + grp(I.growthPct) + '% plan', usdSign(M.cashSurplus) + ' a month'],
+      ['Gates passed', M.gates + ' of 5']
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-ccc', cccHtml);
+    setHtml('pr-cover', coverHtml);
+    var lh = '';
+    ledgerRows(M).forEach(function(r){
+      lh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[3]) + '</td></tr>';
+    });
+    setHtml('pr-ledger', lh);
+    var rh = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      rh += '<tr><td>' + esc(f1(r.r) + 'd') + '</td><td class="num">' + esc(f1(r.ccc) + 'd') + '</td><td class="num">' + esc(usd(r.wcr)) + '</td><td class="num">' + esc(r.capPct == null ? '—' : f1(r.capPct) + '%') + '</td><td>' + esc(read) + '</td></tr>';
+    });
+    setHtml('pr-ladder', rh);
+    var mh = '';
+    moneyRows(M).forEach(function(r){
+      mh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>';
+    });
+    setHtml('pr-money', mh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the cash ledger and the days-of-cover ladder.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__invcap = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
