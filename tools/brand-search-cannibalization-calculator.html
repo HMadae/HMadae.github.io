@@ -1,0 +1,1599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand vs non-brand search calculator — cannibalization, iROAS and the shift</title>
+<meta name="description" content="Free paid search calculator: enter budget, brand share, CPCs, conversion rates, AOV, margin and the organic overlap. Get brand incremental ROAS, the break-even overlap, truly incremental ROAS, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/brand-search-cannibalization-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Brand vs non-brand search calculator — cannibalization, iROAS and the shift">
+<meta property="og:description" content="Brand at 4.53× reported is 2.04× incremental once 55% organic overlap is removed — above the 1.61× floor. 38% of brand orders would have arrived anyway. Five gates, the shift test and true ROAS.">
+<meta property="og:url" content="https://hmadae.github.io/tools/brand-search-cannibalization-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-brand-search-cannibalization-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brand vs non-brand search calculator — cannibalization, iROAS and the shift">
+<meta name="twitter:description" content="Free, no login: enter search budget, brand share, CPCs, conversion rates, AOV, margin and organic overlap. Get brand incremental ROAS, the break-even overlap, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-brand-search-cannibalization-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- brand vs non-brand search calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:17px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.7px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.1px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:86px}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Brand vs Non-Brand Paid Search Cannibalization & Incrementality Calculator","url":"https://hmadae.github.io/tools/brand-search-cannibalization-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for paid search economics: enter the monthly search budget, the brand share of it, the brand and non-brand CPCs and conversion rates, AOV, product margin %, the organic overlap (share of paid brand orders that would have arrived organically anyway) and a shift %. Get brand incremental ROAS, the break-even overlap, truly incremental ROAS, reported contribution overstated, the value of a shift to non-brand, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-24","availability":"https://schema.org/InStock"},"featureList":["Inputs: monthly search budget, brand share % of budget, brand CPC, brand conversion rate %, non-brand CPC, non-brand conversion rate %, AOV, product margin %, organic overlap % of brand orders, and the shift % of brand budget tested to non-brand","Brand iROAS = brand orders × (1 − organic overlap) × AOV ÷ brand spend; break-even floor = 1 ÷ margin","Break-even overlap = 1 − floor ÷ brand ROAS; truly incremental ROAS = (incremental brand revenue + non-brand revenue) ÷ budget","Reported contribution overstated = cannibalized brand orders × AOV × margin; shift gain = moved spend × margin × (non-brand ROAS − brand iROAS)","Five gates: brand iROAS ≥ 1 ÷ margin, non-brand ROAS ≥ brand iROAS, brand share ≤ 25% of budget, non-brand ROAS ≥ 1 ÷ margin, ≥ 30 brand orders in the month","Six verdicts (brand cannibalized, non-brand under water, brand-heavy mix, thin data, brand is the cheaper dollar, brand earns its keep), Fix #1 and three checks","Two SVG charts: brand iROAS against the organic overlap with the floor line, and what $1 of search returns — brand reported, brand incremental, non-brand and all truly incremental","Budget ledger (brand paid, brand incremental, organic overlap, non-brand, total), a brand-share ladder and a shift ledger; Copy CSV, Copy JSON, Copy Markdown, Copy share link (10 inputs in the URL) and a printable one-page summary","Six presets: brand earns its keep, brand cannibalized, brand-heavy mix, brand is the cheaper dollar, non-brand under water and thin data","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Brand vs non-brand paid search cannibalization & incrementality calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is brand incremental ROAS calculated?","acceptedAnswer":{"@type":"Answer","text":"Brand orders × (1 − organic overlap) × AOV ÷ brand spend. On the default store, 400 brand orders at 55% overlap leave 180 incremental orders × $68 = $12,240 of revenue against $6,000 of brand spend — a 2.04× incremental ROAS, against 4.53× reported ($27,200 ÷ $6,000)."}},{"@type":"Question","name":"What is organic overlap, and how do you measure it?","acceptedAnswer":{"@type":"Answer","text":"The share of paid brand orders that would have arrived from the organic listing anyway if the ad were not there. It is a hypothesis until you test it: pause the brand campaign for two weeks and compare total orders — paid plus organic plus direct — against the two weeks before. The orders that do not come back are the incremental share. On the default store each point of overlap is worth $169 a month of brand revenue margin."}},{"@type":"Question","name":"What is the break-even overlap?","acceptedAnswer":{"@type":"Answer","text":"The overlap at which brand incremental ROAS equals the break-even floor of 1 ÷ margin: 1 − floor ÷ brand ROAS. On the default, 1 − 1.61 ÷ 4.53 = 64.4%. Above that overlap the brand campaign stops covering its own spend. The Apparel preset sits at 85% against a 78.6% break-even — 6.4 points past the line."}},{"@type":"Question","name":"Why is the floor 1 ÷ margin, and why is brand different?","acceptedAnswer":{"@type":"Answer","text":"At a 62% product margin, each $1 of ad spend has to return $1 ÷ 0.62 = $1.61 of revenue to break even. That floor is the same for every campaign. Brand is different because only the incremental share of its revenue counts: with 55% overlap, the 1.61× floor is really a 3.58× reported brand ROAS (1.61 ÷ 0.45). Below that reported number at that overlap, the brand campaign is not paying for itself."}},{"@type":"Question","name":"What does the shift test do?","acceptedAnswer":{"@type":"Answer","text":"It moves the share of brand spend you enter to non-brand and prices the trade: the incremental brand revenue given up against the non-brand revenue bought. On the default, 30% of $6,000 = $1,800 moves; brand gives up $3,672 of incremental revenue, non-brand buys $3,917 at its $31.25 CPA — a net +$152 a month of contribution and true ROAS 2.15× → 2.16×. It pays when non-brand ROAS is above brand iROAS."}},{"@type":"Question","name":"Why is the brand share cap 25%?","acceptedAnswer":{"@type":"Answer","text":"A working planning line, not a law. When more than a quarter of paid search sits on brand terms, the budget is usually following habit rather than incrementality — on the Home goods preset 42% of $32,000 is on brand and $5,440 of it is above the cap, worth +$699 a month moved to non-brand. Some stores legitimately run higher to defend against competitor conquesting; the page shows the number so you can argue with it."}},{"@type":"Question","name":"When does moving budget from brand to non-brand pay?","acceptedAnswer":{"@type":"Answer","text":"When non-brand ROAS is at least the brand incremental ROAS. That is the shift gate. On the default it is 2.18× against 2.04× and the move pays a little; on the Apparel preset 2.08× against 1.28× and the 40% shift adds $3,890 a month; on the Supplements preset non-brand is 1.61× against a 3.30× brand iROAS, so moving anything loses $1,326 a month."}},{"@type":"Question","name":"Why 30 brand orders as the data line?","acceptedAnswer":{"@type":"Answer","text":"The overlap is measured on brand orders. Under about 30 brand orders in a month, one order moves the overlap by 3 points or more — the New store preset has 26.3 brand orders, so one order moves the overlap 3.8%. Pool the last 90 days, or run a brand pause test, before setting budget on a number that thin. At that store's brand CPA, 30 orders is about $686 of brand spend a month."}},{"@type":"Question","name":"What is “contribution overstated”?","acceptedAnswer":{"@type":"Answer","text":"The contribution the account reports for brand orders that would have arrived organically anyway: cannibalized brand orders × AOV × margin. On the default that is 220 orders × $68 × 62% = $9,275 a month — the gap between reported contribution ($19,243) and truly incremental contribution ($9,968). It is not cash you will ever see twice."}},{"@type":"Question","name":"Does the calculator connect to my Google Ads account?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 10 inputs in the URL, Copy CSV hands the budget ledger, the brand-share ladder and the shift ledger to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Brand vs non-brand paid search cannibalization calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · paid search economics · no login · runs in your browser</p>
+    <h1>How much of your brand search is incremental — and how much just pays for orders organic already wins?</h1>
+    <p class="lede"><strong>A $30,000 search budget with 20% on brand gets 400 brand orders at $15.00 each and a 4.53× reported ROAS.</strong> At a <strong>55.0% organic overlap</strong>, 220 of those orders would have arrived anyway: brand incremental ROAS is <strong>2.04×</strong> against a <strong>1.61×</strong> break-even floor, and reported contribution overstates by <strong>$9,275 a month</strong>. Non-brand returns <strong>2.18×</strong>, so shifting 30% of brand spend adds <strong>$152 a month</strong>. This calculator puts brand iROAS, the break-even overlap, five gates and Fix #1 on your own numbers.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">Skincare · brand earns its keep</button>
+      <button class="preset" type="button" data-preset="blindBrand">Apparel · brand cannibalized</button>
+      <button class="preset" type="button" data-preset="brandHeavy">Home goods · brand-heavy mix</button>
+      <button class="preset" type="button" data-preset="brandCheap">Supplements · brand is the cheap dollar</button>
+      <button class="preset" type="button" data-preset="nonBrandLoses">Low-margin · non-brand under water</button>
+      <button class="preset" type="button" data-preset="thinData">New store · thin brand data</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The search budget</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="budget">Monthly search budget <span>$</span></label>
+            <input id="budget" type="number" min="100" max="100000000" step="500" value="30000" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="brandSharePct">Brand share of budget <span>% of budget</span></label>
+            <input id="brandSharePct" type="number" min="0" max="100" step="1" value="20" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="brandCpc">Brand CPC <span>$</span></label>
+            <input id="brandCpc" type="number" min="0.05" max="100" step="0.1" value="1.5" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="brandCvrPct">Brand conversion rate <span>% of clicks</span></label>
+            <input id="brandCvrPct" type="number" min="0.1" max="50" step="0.5" value="10" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="nonCpc">Non-brand CPC <span>$</span></label>
+            <input id="nonCpc" type="number" min="0.05" max="100" step="0.1" value="1.5" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="nonCvrPct">Non-brand conversion rate <span>% of clicks</span></label>
+            <input id="nonCvrPct" type="number" min="0.1" max="50" step="0.1" value="4.8" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The unit economics and the overlap</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="aov">Average order value <span>$</span></label>
+            <input id="aov" type="number" min="1" max="10000" step="1" value="68" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="marginPct">Product margin <span>% of AOV</span></label>
+            <input id="marginPct" type="number" min="1" max="95" step="1" value="62" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field">
+          <label for="overlapPct">Organic overlap <span>% of paid brand orders organic would have won anyway</span></label>
+          <input id="overlapPct" type="number" min="0" max="100" step="1" value="55" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="shiftPct">Shift test <span>% of brand budget moved to non-brand</span></label>
+          <input id="shiftPct" type="number" min="0" max="100" step="5" value="30" inputmode="decimal">
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Brand iROAS</b> = brand orders × (1 − overlap) × AOV ÷ brand spend. <b>Break-even floor</b> = 1 ÷ margin %. <b>Break-even overlap</b> = 1 − floor ÷ brand ROAS. <b>Truly incremental ROAS</b> = (incremental brand revenue + non-brand revenue) ÷ budget. <b>Shift gain</b> = moved spend × margin × (non-brand ROAS − brand iROAS).</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-iron"><div class="k">Brand incremental ROAS</div><div class="v" id="st-iron">—</div><div class="s" id="st-iron-s">—</div></div>
+          <div class="stat" id="stat-cann"><div class="k">Cannibalized brand orders</div><div class="v" id="st-cann">—</div><div class="s" id="st-cann-s">—</div></div>
+          <div class="stat" id="stat-waste"><div class="k">Brand spend behind organic</div><div class="v" id="st-waste">—</div><div class="s" id="st-waste-s">—</div></div>
+          <div class="stat" id="stat-beo"><div class="k">Break-even overlap</div><div class="v" id="st-beo">—</div><div class="s" id="st-beo-s">—</div></div>
+          <div class="stat" id="stat-troas"><div class="k">Truly incremental ROAS</div><div class="v" id="st-troas">—</div><div class="s" id="st-troas-s">—</div></div>
+          <div class="stat" id="stat-over"><div class="k">Contribution overstated</div><div class="v" id="st-over">—</div><div class="s" id="st-over-s">—</div></div>
+          <div class="stat" id="stat-shift"><div class="k">The shift to non-brand</div><div class="v" id="st-shift">—</div><div class="s" id="st-shift-s">—</div></div>
+          <div class="stat" id="stat-cpa"><div class="k">True cost per order</div><div class="v" id="st-cpa">—</div><div class="s" id="st-cpa-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Brand iROAS vs organic overlap</h2>
+        <div class="chart" id="overlap-chart">—</div>
+        <p class="calc-note" id="overlap-note">—</p>
+
+        <h2 style="margin-top:20px">What $1 of search returns — reported vs truly incremental</h2>
+        <div class="chart" id="dollar-chart">—</div>
+        <p class="calc-note" id="dollar-note">—</p>
+
+        <h2 style="margin-top:20px">The budget ledger — brand paid, brand incremental, organic overlap, non-brand</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Spend</th><th class="hide-sm">Orders</th><th class="hide-sm">Revenue</th><th>Rev / $</th><th>Contrib.</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The brand-share ladder</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Brand share</th><th class="hide-sm">Brand $</th><th class="hide-sm">Incr. orders</th><th class="hide-sm">Non-brand orders</th><th>True ROAS</th><th>Contrib.</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="7">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">Where the shifted budget goes</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="money-table">
+            <thead><tr><th>Line</th><th>Amount / month</th><th class="hide-sm">Sign</th></tr></thead>
+            <tbody id="money-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="money-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">Brand ROAS is the number every campaign judge gets wrong. <b>Ad Profit OS</b> is the 12-tab Google Sheets and Excel dashboard that turns AOV, COGS %, shipping, payment fee %, returns and the margin you want to keep into break-even ROAS, target ROAS, break-even CPA and target CPA — then judges every campaign and creative in a Meta, Google Ads or TikTok export as SCALE, KEEP or CUT with the reason, a fatigue date, a test-budget planner, four charts and an 8:00 digest email. Give the brand campaign its own incremental target, not the blended one. <b>$29 Solo · $49 Agency</b>, 9 files, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter. Non-brand is assumed incremental and brand orders are averaged at the AOV; the overlap is your own estimate until you measure it with a brand pause test. It does not read a Google Ads or GA4 account. Press a preset to see a worked month, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">Brand search is the campaign every agency reports with pride: a 4.5× ROAS, a $15 cost per order, top position on the company name. The question the report never answers is how many of those orders would have arrived anyway. A shopper who types your brand name is often one click from the organic result directly below the ad. This is the arithmetic on the free Brand vs Non-Brand Paid Search Cannibalization &amp; Incrementality Calculator: take one store, one month — budget, brand share, the two CPCs, the two conversion rates, AOV, margin, organic overlap and a shift — and get brand incremental ROAS, the break-even overlap, truly incremental ROAS, five gates and Fix #1.</p>
+
+    <p>The numbers below come from one fictional store — a Skincare shop — and the six presets on the page, each of which puts one failure beside it. Every figure is printed on the page so you can argue with it.</p>
+
+    <h2>What the brand campaign really returns</h2>
+    <p>Split the budget first. On the default store, $30,000 of paid search with 20% on brand is <b>$6,000</b> of brand spend and <b>$24,000</b> of non-brand spend. At a $1.50 brand CPC the brand campaign buys 4,000 clicks; at a 10% conversion rate that is 400 orders at <b>$15.00</b> each — $27,200 of revenue and a <b>4.53×</b> reported ROAS. Non-brand at a $1.50 CPC and 4.8% conversion buys 768 orders at $31.25 — $52,224 of revenue, a <b>2.18×</b> ROAS.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">brand iROAS = brand orders × (1 − organic overlap) × AOV ÷ brand spend</p>
+    <p>Now the number the report leaves out: the <b>organic overlap</b> — the share of paid brand orders that would have arrived from the organic listing anyway. At 55% on the default, 220 of the 400 brand orders are not incremental. The 180 that are bring <b>$12,240</b> of revenue against $6,000 of brand spend: <b>brand iROAS 2.04×</b>. The break-even floor is 1 ÷ margin: at a 62% product margin every paid dollar has to return <b>1.61×</b>. Brand clears it — but at 2.04×, not 4.53×. The <b>break-even overlap</b> is where brand iROAS meets the floor: 1 − 1.61 ÷ 4.53 = <b>64.4%</b>. Present this store with 64.4% or more of brand orders won organically and the brand campaign stops paying for itself.</p>
+
+    <h2>Reported ROAS against truly incremental ROAS</h2>
+    <p>Add the two channels up and the whole budget is reported at <b>2.65×</b> ($79,424 ÷ $30,000). Count only incremental brand orders plus non-brand and it is <b>2.15×</b> ($64,464 ÷ $30,000). The gap of 0.50× is the 220 cannibalized brand orders — <b>$14,960</b> of revenue and <b>$9,275</b> of contribution the report claims for the ads but the organic listing would have won. Reported contribution is $19,243 a month; truly incremental it is $9,968. A brand campaign can be the best line in the account and still be a bill for traffic that was free.</p>
+    <p>The shift is the other half of the question. Move <b>30%</b> of brand spend — $1,800 — to non-brand. Brand gives up 54 incremental orders and $3,672 of revenue (its iROAS on the dollar); non-brand at $31.25 a CPA buys 57.6 more orders and $3,917 of revenue. Net: <b>+$152 a month</b> of contribution, true ROAS 2.15× → 2.16×. Small, because 2.04× and 2.18× are close. On a store where brand iROAS is 1.28× and non-brand is 2.08×, the same move is worth thousands.</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails a store on five checks: <b>brand iROAS ≥ 1 ÷ margin · non-brand ROAS ≥ brand iROAS (the shift pays) · brand share ≤ 25% of the budget · non-brand ROAS ≥ 1 ÷ margin · at least 30 brand orders in the month</b>. On the default all five pass: 2.04× ≥ 1.61×; 2.18× ≥ 2.04×; 20.0% ≤ 25%; 2.18× ≥ 1.61×; 400 ≥ 30 — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. A brand iROAS under the floor is <b>brand cannibalized</b> — the spend is buying orders organic already wins; cut the overlap or the budget. Non-brand under the floor is <b>non-brand under water</b> — do not shift a dollar into it until it pays. Brand over 25% of the budget is a <b>brand-heavy mix</b> — trim to the cap and move the excess. Under 30 brand orders is <b>thin data</b> — the overlap is a guess until you pool a quarter. And a non-brand ROAS under brand iROAS is <b>brand is the cheaper dollar</b> — the shift you typed loses money.</p>
+
+    <h2>Six search profiles, six verdicts</h2>
+    <ul>
+      <li><b>Skincare — brand earns its keep (default).</b> $30,000 · 20% brand · brand CPC $1.50, CVR 10% · non-brand CPC $1.50, CVR 4.8% · AOV $68 · 62% margin · 55% overlap · 30% shift. Brand 400 orders at $15.00, reported 4.53×, iROAS <b>2.04×</b> vs floor 1.61×; 220 cannibalized orders → $14,960 revenue, $9,275 overstated; non-brand 2.18×; shift +$152 a month — <b>5 of 5 gates</b>.</li>
+      <li><b>Apparel — brand cannibalized.</b> $40,000 · 55% brand · brand CPC $1.10, CVR 12% · AOV $78 · 55% margin · <b>85% overlap</b> · 40% shift. Brand is reported at 8.51× and 2,400 orders — but 2,040 of them would have arrived organically. iROAS <b>1.28×</b> against a 1.82× floor; the store is 6.4 points past the 78.6% break-even overlap. True ROAS 1.64× vs 5.62× reported; the 40% shift adds $3,890 a month.</li>
+      <li><b>Home goods — brand-heavy mix.</b> $32,000 · <b>42% brand</b> · brand CPC $2.10, CVR 12% · non-brand CPC $1.90, CVR 5.4% · AOV $95 · 50% margin · 55% overlap. Brand is incremental (2.44×) and non-brand is better still (2.70×): $13,440 on brand is $5,440 over the 25% cap and worth <b>+$699 a month</b> moved to non-brand.</li>
+      <li><b>Supplements — brand is the cheaper dollar.</b> $18,000 · 22% brand · brand CPC $1.80, CVR 11% · non-brand CPC $1.70, CVR 3.8% · AOV $72 · 66% margin · 25% overlap. Brand iROAS <b>3.30×</b> against non-brand 1.61× — the 30% shift would lose <b>$1,326 a month</b>. Non-brand clears the 1.52× floor at 1.61× (its $1.70 CPC sits under the $1.81 ceiling) but it is far behind brand; fix non-brand before touching brand budget.</li>
+      <li><b>Low-margin — non-brand under water.</b> $26,000 · 18% brand · AOV $54 · 44% margin · 40% overlap. Non-brand runs <b>1.25×</b> against a 2.27× floor: $21,320 a month loses <b>$9,589</b>. It needs a 4.0% conversion rate (today 2.2%) or a $0.52 CPC (today $0.95) before any brand budget moves.</li>
+      <li><b>New store — thin brand data.</b> $6,000 · 10% brand · brand CPC $0.80, CVR 3.5% · AOV $58 · 58% margin · 20% overlap. Only <b>26.3 brand orders</b> a month — under the 30-order line. One order moves the overlap by 3.8%.</li>
+    </ul>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>Brand iROAS vs organic overlap</b> is the brand campaign's incremental ROAS at every overlap from 0% to 100%: a straight line falling from the reported 4.53× to zero. The amber dashed line is the 1.61× floor (1 ÷ margin); the red dashed vertical and the shaded block start at the break-even overlap, 64.4%; the dot is your store at 55%.</li>
+      <li><b>What $1 of search returns</b> is four bars: brand reported (4.53×), brand incremental (2.04×), non-brand (2.18×) and the whole budget truly incremental (2.15×). A bar under the dashed floor line does not pay for itself.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read a Google Ads, Search Console or GA4 account. Every number is one you type from your own report.</li>
+      <li>It assumes non-brand is incremental. Non-brand has its own overlap with organic and with competitors — lower, but not zero. Treat its ROAS as an upper bound.</li>
+      <li>It assumes a brand pause moves every overlapping order to organic. In practice some are lost, some convert later. A two-week pause test is the only way to measure the overlap; the number you type is a hypothesis until then.</li>
+      <li>It ignores brand halo — the lift a brand impression may give on a later non-brand or direct visit. It also ignores competitor conquesting on your brand terms, which is the reason a brand budget exists at all.</li>
+      <li>The brand-share ladder is linear: it holds brand and non-brand CPA fixed as the share moves. Past the point where the non-brand auction saturates, CPA rises.</li>
+      <li>The 25% brand cap and the 30-order data line are planning thresholds, not laws. They are printed on the page so you can argue with them.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — twenty-three free calculators, builders and checkers plus five Apify actors</a>
+    <a href="incremental-lift-holdout-calculator.html"><span>Free calculator</span>Incremental lift &amp; holdout test calculator — the measured version of the overlap</a>
+    <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — the 1 ÷ margin floor this tool uses</a>
+    <a href="ad-spend-allocation-optimizer.html"><span>Free calculator</span>Ad spend allocation &amp; channel mix optimizer — where the shifted budget should go</a>
+    <a href="attribution-discrepancy-checker.html"><span>Free tool</span>Attribution discrepancy checker — why the platform count is not the order count</a>
+    <a href="ad-account-audit.html"><span>Free audit</span>Ad account audit — the 40-line account check before the next budget</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Excel + Google Sheets + Apps Script</p>
+    <h2>Brand ROAS is the number the campaign judge gets wrong. Give it its own incremental target.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab workbook that turns AOV, COGS %, shipping, payment fee %, returns and the margin you want to keep into break-even ROAS, target ROAS, break-even CPA and target CPA. Paste a Meta, Google Ads or TikTok export and every campaign and creative gets SCALE, KEEP or CUT with the reason, a fatigue date, a test-budget planner, four charts and an 8:00 digest email. It opens in Excel 2019+ and Google Sheets, and nothing logs in to an ad account — you paste your own CSV export.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (1 store or brand) or $49 Agency (unlimited client accounts) · 9 files · instant download · 30-day refund. The checkout always shows the current price.</p>
+  </div>
+</div>
+<h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How is brand incremental ROAS calculated?</summary><div class="a"><p>Brand orders × (1 − organic overlap) × AOV ÷ brand spend. On the default store, 400 brand orders at 55% overlap leave 180 incremental orders × $68 = $12,240 of revenue against $6,000 of brand spend — a 2.04× incremental ROAS, against 4.53× reported ($27,200 ÷ $6,000).</p></div></details>
+      <details><summary>What is organic overlap, and how do you measure it?</summary><div class="a"><p>The share of paid brand orders that would have arrived from the organic listing anyway if the ad were not there. It is a hypothesis until you test it: pause the brand campaign for two weeks and compare total orders — paid plus organic plus direct — against the two weeks before. The orders that do not come back are the incremental share. On the default store each point of overlap is worth $169 a month of brand revenue margin.</p></div></details>
+      <details><summary>What is the break-even overlap?</summary><div class="a"><p>The overlap at which brand incremental ROAS equals the break-even floor of 1 ÷ margin: 1 − floor ÷ brand ROAS. On the default, 1 − 1.61 ÷ 4.53 = 64.4%. Above that overlap the brand campaign stops covering its own spend. The Apparel preset sits at 85% against a 78.6% break-even — 6.4 points past the line.</p></div></details>
+      <details><summary>Why is the floor 1 ÷ margin, and why is brand different?</summary><div class="a"><p>At a 62% product margin, each $1 of ad spend has to return $1 ÷ 0.62 = $1.61 of revenue to break even. That floor is the same for every campaign. Brand is different because only the incremental share of its revenue counts: with 55% overlap, the 1.61× floor is really a 3.58× reported brand ROAS (1.61 ÷ 0.45). Below that reported number at that overlap, the brand campaign is not paying for itself.</p></div></details>
+      <details><summary>What does the shift test do?</summary><div class="a"><p>It moves the share of brand spend you enter to non-brand and prices the trade: the incremental brand revenue given up against the non-brand revenue bought. On the default, 30% of $6,000 = $1,800 moves; brand gives up $3,672 of incremental revenue, non-brand buys $3,917 at its $31.25 CPA — a net +$152 a month of contribution and true ROAS 2.15× → 2.16×. It pays when non-brand ROAS is above brand iROAS.</p></div></details>
+      <details><summary>Why is the brand share cap 25%?</summary><div class="a"><p>A working planning line, not a law. When more than a quarter of paid search sits on brand terms, the budget is usually following habit rather than incrementality — on the Home goods preset 42% of $32,000 is on brand and $5,440 of it is above the cap, worth +$699 a month moved to non-brand. Some stores legitimately run higher to defend against competitor conquesting; the page shows the number so you can argue with it.</p></div></details>
+      <details><summary>When does moving budget from brand to non-brand pay?</summary><div class="a"><p>When non-brand ROAS is at least the brand incremental ROAS. That is the shift gate. On the default it is 2.18× against 2.04× and the move pays a little; on the Apparel preset 2.08× against 1.28× and the 40% shift adds $3,890 a month; on the Supplements preset non-brand is 1.61× against a 3.30× brand iROAS, so moving anything loses $1,326 a month.</p></div></details>
+      <details><summary>Why 30 brand orders as the data line?</summary><div class="a"><p>The overlap is measured on brand orders. Under about 30 brand orders in a month, one order moves the overlap by 3 points or more — the New store preset has 26.3 brand orders, so one order moves the overlap 3.8%. Pool the last 90 days, or run a brand pause test, before setting budget on a number that thin. At that store's brand CPA, 30 orders is about $686 of brand spend a month.</p></div></details>
+      <details><summary>What is “contribution overstated”?</summary><div class="a"><p>The contribution the account reports for brand orders that would have arrived organically anyway: cannibalized brand orders × AOV × margin. On the default that is 220 orders × $68 × 62% = $9,275 a month — the gap between reported contribution ($19,243) and truly incremental contribution ($9,968). It is not cash you will ever see twice.</p></div></details>
+      <details><summary>Does the calculator connect to my Google Ads account?</summary><div class="a"><p>No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 10 inputs in the URL, Copy CSV hands the budget ledger, the brand-share ladder and the shift ledger to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the budget, CPCs, conversion rates, margin and organic overlap you enter. The overlap is your estimate until a pause test measures it; non-brand is assumed incremental.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 23 free tools + 5 actors</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · BRAND VS NON-BRAND PAID SEARCH CANNIBALIZATION CALCULATOR</p>
+  <p class="pr-title">Brand iROAS, the break-even overlap, the ladder and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The search budget and the overlap</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-overlap"></div>
+    <div class="chart" id="pr-dollar"></div>
+  </div>
+  <table><thead><tr><th>Line</th><th>Spend</th><th>Orders</th><th>Revenue</th><th>Rev / $</th><th>Contrib.</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+  <table><thead><tr><th>Brand share</th><th>True ROAS</th><th>Contribution</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  <table><thead><tr><th>Where the shifted budget goes</th><th>Amount / month</th></tr></thead><tbody id="pr-money"></tbody></table>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. Non-brand is assumed incremental and the overlap is your own estimate. hmadae.github.io/tools/brand-search-cannibalization-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function usdSign(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (x > 0) return '+$' + usd(x, d).slice(1);
+    return usd(x, d);
+  }
+  function pct(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return (x * 100).toFixed(d).replace('-', '−') + '%';
+  }
+  function f1(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(1).replace('-', '−'); }
+  function f2(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(2).replace('-', '−'); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+
+  var FIELD_IDS = ['budget', 'brandSharePct', 'brandCpc', 'brandCvrPct', 'nonCpc', 'nonCvrPct',
+    'aov', 'marginPct', 'overlapPct', 'shiftPct'];
+  var MAXV = {budget: 100000000, brandSharePct: 100, brandCpc: 100, brandCvrPct: 50, nonCpc: 100,
+    nonCvrPct: 50, aov: 10000, marginPct: 95, overlapPct: 100, shiftPct: 100};
+  var MINV = {budget: 100, brandSharePct: 0, brandCpc: 0.05, brandCvrPct: 0.1, nonCpc: 0.05,
+    nonCvrPct: 0.1, aov: 1, marginPct: 1, overlapPct: 0, shiftPct: 0};
+
+  var BRAND_CAP = 0.25;
+  var MIN_BRAND_ORDERS = 30;
+
+  var PRESETS = {
+    healthy: {budget: 30000, brandSharePct: 20, brandCpc: 1.5, brandCvrPct: 10, nonCpc: 1.5, nonCvrPct: 4.8, aov: 68, marginPct: 62, overlapPct: 55, shiftPct: 30},
+    blindBrand: {budget: 40000, brandSharePct: 55, brandCpc: 1.1, brandCvrPct: 12, nonCpc: 1.2, nonCvrPct: 3.2, aov: 78, marginPct: 55, overlapPct: 85, shiftPct: 40},
+    brandHeavy: {budget: 32000, brandSharePct: 42, brandCpc: 2.1, brandCvrPct: 12, nonCpc: 1.9, nonCvrPct: 5.4, aov: 95, marginPct: 50, overlapPct: 55, shiftPct: 30},
+    brandCheap: {budget: 18000, brandSharePct: 22, brandCpc: 1.8, brandCvrPct: 11, nonCpc: 1.7, nonCvrPct: 3.8, aov: 72, marginPct: 66, overlapPct: 25, shiftPct: 30},
+    nonBrandLoses: {budget: 26000, brandSharePct: 18, brandCpc: 1.2, brandCvrPct: 9.5, nonCpc: 0.95, nonCvrPct: 2.2, aov: 54, marginPct: 44, overlapPct: 40, shiftPct: 30},
+    thinData: {budget: 6000, brandSharePct: 10, brandCpc: 0.8, brandCvrPct: 3.5, nonCpc: 1.1, nonCvrPct: 4.2, aov: 58, marginPct: 58, overlapPct: 20, shiftPct: 20}
+  };
+
+  var WATCH = 'brand iROAS ≥ 1 ÷ margin (incremental brand revenue pays for brand spend) · non-brand ROAS ≥ brand incremental ROAS (the shift pays) · brand share ≤ 25% of search budget · non-brand ROAS ≥ 1 ÷ margin · ≥ 30 brand orders in the month';
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    return o;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M); M.ladder = [];
+      return M;
+    }
+    var i, k;
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (typeof inp[k] !== 'number' || !isFinite(inp[k])) return bad();
+    }
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (inp[k] > MAXV[k] || inp[k] < MINV[k]) return bad();
+    }
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id] + 0; });
+    M.inp = I;
+
+    var m = I.marginPct / 100;
+    var s = I.brandSharePct / 100;
+    var o = I.overlapPct / 100;
+    var sh = I.shiftPct / 100;
+    var nv = I.nonCvrPct / 100;
+
+    var brandSpend = I.budget * s;
+    var nonSpend = I.budget - brandSpend;
+    var brandClicks = brandSpend > 0 ? brandSpend / I.brandCpc : 0;
+    var brandOrders = brandClicks * I.brandCvrPct / 100;
+    var brandCpa = brandOrders > 0 ? brandSpend / brandOrders : 0;
+    var brandRevenue = brandOrders * I.aov;
+    var brandRoas = brandSpend > 0 ? brandRevenue / brandSpend : 0;
+    var nonClicks = nonSpend > 0 ? nonSpend / I.nonCpc : 0;
+    var nonOrders = nonClicks * nv;
+    var nonCpa = nonOrders > 0 ? nonSpend / nonOrders : null;
+    var nonRevenue = nonOrders * I.aov;
+    var nonRoas = nonSpend > 0 ? nonRevenue / nonSpend : 0;
+
+    var floor = 1 / m;
+    var incrementalOrders = brandOrders * (1 - o);
+    var cannOrders = brandOrders * o;
+    var incrementalRevenue = incrementalOrders * I.aov;
+    var cannRevenue = cannOrders * I.aov;
+    var iRoas = brandSpend > 0 ? incrementalRevenue / brandSpend : 0;
+    var beOverlap = brandRoas > 0 ? (1 - floor / brandRoas) : null;
+    var incrementalCpa = incrementalOrders > 0 ? brandSpend / incrementalOrders : null;
+    var brandSpendOrganic = brandSpend * o;
+
+    var reportedRevenue = brandRevenue + nonRevenue;
+    var reportedRoas = reportedRevenue / I.budget;
+    var reportedOrders = brandOrders + nonOrders;
+    var reportedCpa = reportedOrders > 0 ? I.budget / reportedOrders : null;
+    var trueRevenue = incrementalRevenue + nonRevenue;
+    var trueRoas = trueRevenue / I.budget;
+    var trueOrders = incrementalOrders + nonOrders;
+    var trueCpa = trueOrders > 0 ? I.budget / trueOrders : null;
+    var reportedContribution = reportedRevenue * m - I.budget;
+    var trueContribution = trueRevenue * m - I.budget;
+    var overstated = reportedContribution - trueContribution;
+    var brandContribution = brandRevenue * m - brandSpend;
+    var brandIncContribution = incrementalRevenue * m - brandSpend;
+    var nonContribution = nonRevenue * m - nonSpend;
+
+    var moved = brandSpend * sh;
+    var lostIncOrders = incrementalOrders * sh;
+    var lostIncRevenue = lostIncOrders * I.aov;
+    var addedNonOrders = nonCpa ? moved / nonCpa : 0;
+    var addedNonRevenue = addedNonOrders * I.aov;
+    var deltaRevenue = addedNonRevenue - lostIncRevenue;
+    var deltaContribution = deltaRevenue * m;
+    var trueRevenueAfter = trueRevenue - lostIncRevenue + addedNonRevenue;
+    var trueRoasAfter = trueRevenueAfter / I.budget;
+    var trueOrdersAfter = trueOrders - lostIncOrders + addedNonOrders;
+    var trueContributionAfter = trueRevenueAfter * m - I.budget;
+    var brandSpendAfter = brandSpend - moved;
+    var brandShareAfter = s * (1 - sh);
+    var spendOrganicAfter = brandSpendAfter * o;
+
+    var brandRoasNeeded = o < 1 ? floor / (1 - o) : null;
+    var brandCpaNeeded = I.aov * m * (1 - o);
+    var overlapCut = beOverlap != null ? (o - beOverlap) : null;
+    var nonCpaNeeded = I.aov * m;
+    var nonCvrNeeded = nonCpaNeeded > 0 ? I.nonCpc / nonCpaNeeded : null;
+    var nonCpcNeeded = nonCpaNeeded * nv;
+    var brandCapSpend = BRAND_CAP * I.budget;
+    var excessBrandSpend = Math.max(0, brandSpend - brandCapSpend);
+    var excessGain = excessBrandSpend > 0 ? excessBrandSpend * m * (nonRoas - iRoas) : 0;
+    var perOverlapPoint = brandRevenue * m * 0.01;
+
+    M.m = m; M.s = s; M.o = o; M.sh = sh; M.nv = nv;
+    M.brandSpend = brandSpend; M.nonSpend = nonSpend; M.brandClicks = brandClicks; M.brandOrders = brandOrders;
+    M.brandCpa = brandCpa; M.brandRevenue = brandRevenue; M.brandRoas = brandRoas;
+    M.nonClicks = nonClicks; M.nonOrders = nonOrders; M.nonCpa = nonCpa; M.nonRevenue = nonRevenue;
+    M.nonRoas = nonRoas; M.floor = floor;
+    M.incrementalOrders = incrementalOrders; M.cannOrders = cannOrders;
+    M.incrementalRevenue = incrementalRevenue; M.cannRevenue = cannRevenue; M.iRoas = iRoas;
+    M.beOverlap = beOverlap; M.incrementalCpa = incrementalCpa; M.brandSpendOrganic = brandSpendOrganic;
+    M.reportedRevenue = reportedRevenue; M.reportedRoas = reportedRoas;
+    M.reportedOrders = reportedOrders; M.reportedCpa = reportedCpa;
+    M.trueRevenue = trueRevenue; M.trueRoas = trueRoas; M.trueOrders = trueOrders; M.trueCpa = trueCpa;
+    M.reportedContribution = reportedContribution; M.trueContribution = trueContribution;
+    M.overstated = overstated; M.brandContribution = brandContribution;
+    M.brandIncContribution = brandIncContribution; M.nonContribution = nonContribution;
+    M.moved = moved; M.lostIncOrders = lostIncOrders; M.lostIncRevenue = lostIncRevenue;
+    M.addedNonOrders = addedNonOrders; M.addedNonRevenue = addedNonRevenue;
+    M.deltaRevenue = deltaRevenue; M.deltaContribution = deltaContribution;
+    M.trueRevenueAfter = trueRevenueAfter; M.trueRoasAfter = trueRoasAfter;
+    M.trueOrdersAfter = trueOrdersAfter; M.trueContributionAfter = trueContributionAfter;
+    M.brandSpendAfter = brandSpendAfter; M.brandShareAfter = brandShareAfter;
+    M.spendOrganicAfter = spendOrganicAfter; M.brandRoasNeeded = brandRoasNeeded;
+    M.brandCpaNeeded = brandCpaNeeded; M.overlapCut = overlapCut; M.nonCpaNeeded = nonCpaNeeded;
+    M.nonCvrNeeded = nonCvrNeeded; M.nonCpcNeeded = nonCpcNeeded;
+    M.brandCapSpend = brandCapSpend; M.excessBrandSpend = excessBrandSpend; M.excessGain = excessGain;
+    M.perOverlapPoint = perOverlapPoint;
+
+    var eps = 1e-9;
+    M.g1 = iRoas >= floor - eps;
+    M.g2 = nonRoas >= iRoas - eps;
+    M.g3 = s <= BRAND_CAP + eps;
+    M.g4 = nonRoas >= floor - eps;
+    M.g5 = brandOrders >= MIN_BRAND_ORDERS - eps;
+    M.gates = (M.g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+
+    M.ladder = ladderRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    return M;
+  }
+
+  function makeRow(M, sv, yours){
+    var I = M.inp;
+    var bspend = I.budget * sv;
+    var bOrders = M.brandCpa > 0 ? bspend / M.brandCpa : 0;
+    var iOrders = bOrders * (1 - M.o);
+    var nspend = I.budget * (1 - sv);
+    var nOrders = M.nonCpa ? nspend / M.nonCpa : 0;
+    var trueRev = (iOrders + nOrders) * I.aov;
+    var trueRoas = trueRev / I.budget;
+    var contrib = trueRev * M.m - I.budget;
+    return {s: sv, brandSpend: bspend, brandOrders: bOrders, incOrders: iOrders, nonOrders: nOrders,
+      trueRoas: trueRoas, contrib: contrib, yours: !!yours, better: false, worse: false};
+  }
+
+  function ladderRows(M){
+    var s = M.s;
+    var hi = Math.min(1, Math.max(s * 1.6, 0.5));
+    var vals = [], i;
+    for (i = 0; i < 5; i++) vals.push(hi * i / 4);
+    vals.push(s);
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    for (i = 0; i < vals.length; i++){
+      var v = vals[i];
+      if (out.length && Math.abs(v - out[out.length - 1].s) <= Math.max(0.004 * Math.max(v, 0.01), 1e-9)){
+        out[out.length - 1].yours = out[out.length - 1].yours || Math.abs(v - s) < 1e-9;
+        continue;
+      }
+      out.push(makeRow(M, v, Math.abs(v - s) < 1e-9));
+    }
+    if (!out.some(function(x){ return x.yours; })){
+      for (i = 0; i < out.length; i++){
+        if (Math.abs(out[i].s - s) <= 0.02){ out[i].yours = true; break; }
+      }
+    }
+    var base = null;
+    out.forEach(function(x){ if (x.yours) base = x.contrib; });
+    if (base == null) base = M.trueContribution;
+    out.forEach(function(x){
+      x.better = (x.contrib > base + 0.005) && !x.yours;
+      x.worse = (x.contrib < base - 0.005) && !x.yours;
+    });
+    return out;
+  }
+
+  function classify(M){
+    if (!M.ok){
+      var v = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.verdict = v; M.classKey = 'invalid';
+      return v;
+    }
+    if (!M.g1){
+      v = {pill: 'BRAND CANNIBALIZED — ' + pct(M.o) + ' OVERLAP LEAVES iROAS ' + f2(M.iRoas) + '× UNDER THE ' + f2(M.floor) + '× FLOOR',
+        cls: 'pill--bad', key: 'blindBrand'};
+    } else if (!M.g4){
+      v = {pill: 'NON-BRAND UNDER WATER — ROAS ' + f2(M.nonRoas) + '× vs FLOOR ' + f2(M.floor) + '×, ' + usd(M.nonSpend) + ' A MONTH ON NON-BRAND',
+        cls: 'pill--bad', key: 'nonBrandLoses'};
+    } else if (!M.g3){
+      v = {pill: 'BRAND-HEAVY MIX — ' + pct(M.s) + ' OF BUDGET ON BRAND (CAP 25%) · ' + usd(M.excessBrandSpend) + ' OVER',
+        cls: 'pill--warn', key: 'brandHeavy'};
+    } else if (!M.g5){
+      v = {pill: 'THIN DATA — ONLY ' + f1(M.brandOrders) + ' BRAND ORDERS IN THE MONTH (LINE 30)',
+        cls: 'pill--warn', key: 'thinData'};
+    } else if (!M.g2){
+      var tail = M.deltaContribution < -1e-9 ? ('THE ' + pct(M.sh, 0) + ' SHIFT LOSES ' + usd(-M.deltaContribution) + ' A MONTH')
+        : 'KEEP BRAND — NON-BRAND IS THE WORSE DOLLAR';
+      v = {pill: 'BRAND IS THE CHEAPER DOLLAR — iROAS ' + f2(M.iRoas) + '× vs NON-BRAND ' + f2(M.nonRoas) + '×; ' + tail,
+        cls: 'pill--warn', key: 'brandCheap'};
+    } else {
+      var dc = M.deltaContribution;
+      var tail2 = dc >= -1e-9 ? ('ADDS ' + usd(dc) + ' A MONTH') : ('COSTS ' + usd(-dc) + ' A MONTH');
+      v = {pill: 'BRAND EARNS ITS KEEP — iROAS ' + f2(M.iRoas) + '× vs FLOOR ' + f2(M.floor) + '× · SHIFT ' + pct(M.sh, 0) + ' ' + tail2 + ' · 5 OF 5 GATES',
+        cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the ten inputs — budget, brand share, the two CPCs, the two conversion rates, AOV, margin, overlap and shift',
+        text: 'Enter the monthly paid search budget and the share of it on brand terms, the brand and non-brand CPCs and conversion rates, the average order value and product margin %, the share of paid brand orders that would have arrived organically anyway (your organic overlap), and the share of brand budget you want to test moving to non-brand.',
+        watch: WATCH};
+    }
+    if (k === 'blindBrand'){
+      var shift = M.deltaContribution > 1e-9
+        ? ('Moving the ' + pct(M.sh, 0) + ' shift (' + usd(M.moved) + ') to non-brand adds ' + usdSign(M.deltaContribution) + ' a month (' + usdSign(M.deltaContribution * 12) + ' a year) and takes true ROAS from ' + f2(M.trueRoas) + '× to ' + f2(M.trueRoasAfter) + '×. ')
+        : ('The ' + pct(M.sh, 0) + ' shift you entered (' + usd(M.moved) + ') does not pay yet — fix non-brand conversion first. ');
+      var text = 'With an organic overlap of ' + pct(M.o) + ', ' + grp(M.brandOrders) + ' brand orders a month hold ' + grp(M.cannOrders) + ' that the organic listing already wins — ' + usd(M.cannRevenue) + ' of revenue, ' + usd(M.cannRevenue * M.m) + ' of margin, carried by ' + usd(M.brandSpendOrganic) + ' of brand spend. To reach the ' + f2(M.floor) + '× floor at this brand ROAS the overlap has to fall to ' + (M.beOverlap == null ? '—' : pct(M.beOverlap)) + ' — ' + (M.overlapCut == null ? '—' : f1(M.overlapCut * 100)) + ' points lower — or the reported brand ROAS at this overlap has to reach ' + (M.brandRoasNeeded == null ? '—' : f2(M.brandRoasNeeded)) + '× (a brand CPA of ' + usd(M.brandCpaNeeded, 2) + ' or less, against ' + usd(M.brandCpa, 2) + ' today). The fastest fix is budget: ' + shift + 'Trim brand to the queries where no organic result ranks, run a two-week brand pause test to measure the overlap, and count only incremental orders.';
+      return {tag: 'FIX #1 · STOP PAYING FOR ORGANIC ORDERS', pillCls: 'pill--bad',
+        title: 'Brand iROAS ' + f2(M.iRoas) + '× is under the ' + f2(M.floor) + '× floor — ' + grp(M.cannOrders) + ' of ' + grp(M.brandOrders) + ' brand orders would have arrived organically',
+        text: text, watch: WATCH};
+    }
+    if (k === 'nonBrandLoses'){
+      var ratio = (M.nonCvrNeeded != null && M.nv > 0) ? M.nonCvrNeeded / M.nv : null;
+      var text2 = 'Non-brand spend of ' + usd(M.nonSpend) + ' a month buys ' + grp(M.nonOrders) + ' orders at ' + usd(M.nonCpa, 2) + ' — a ' + f2(M.nonRoas) + '× ROAS against the ' + f2(M.floor) + '× break-even floor, so non-brand contribution is ' + usd(M.nonContribution) + '. To reach the floor the conversion rate has to rise from ' + pct(M.nv) + ' to ' + (M.nonCvrNeeded == null ? '—' : pct(M.nonCvrNeeded)) + ' (' + (ratio == null ? '—' : f2(ratio)) + '× today) or the CPC to fall from ' + usd(I.nonCpc, 2) + ' to ' + usd(M.nonCpcNeeded, 2) + '. Do not move brand budget into non-brand while it is under the floor: the ' + pct(M.sh, 0) + ' shift (' + usd(M.moved) + ') would lose ' + (M.deltaContribution < 0 ? usd(-M.deltaContribution) : usd(M.deltaContribution)) + ' a month. Fix the landing page, the keyword mix and the negative list first, then re-run.';
+      return {tag: 'FIX #1 · FIX NON-BRAND BEFORE SHIFTING ANYTHING', pillCls: 'pill--bad',
+        title: 'Non-brand ROAS ' + f2(M.nonRoas) + '× is under the ' + f2(M.floor) + '× floor — ' + usd(M.nonSpend) + ' a month loses ' + usd(-M.nonContribution),
+        text: text2, watch: WATCH};
+    }
+    if (k === 'brandHeavy'){
+      var text3 = 'Brand takes ' + usd(M.brandSpend) + ' of the ' + usd(I.budget) + ' search budget — ' + pct(M.s) + ' against a 25% cap (' + usd(M.brandCapSpend) + '). Brand is still incremental (' + f2(M.iRoas) + '× against the ' + f2(M.floor) + '× floor at ' + pct(M.o) + ' overlap) and non-brand is the better dollar (' + f2(M.nonRoas) + '×): the ' + usd(M.excessBrandSpend) + ' above the cap is worth ' + usdSign(M.excessGain) + ' a month in contribution. Bring brand down to the cap, keep the queries where brand is the only result, and put the freed budget into the non-brand campaigns with the lowest CPA. The ' + pct(M.sh, 0) + ' shift you entered (' + usd(M.moved) + ') is worth ' + usdSign(M.deltaContribution) + ' a month.';
+      return {tag: 'FIX #1 · TRIM BRAND TO THE 25% CAP', pillCls: 'pill--warn',
+        title: pct(M.s) + ' of the budget is on brand — ' + usd(M.excessBrandSpend) + ' over the 25% cap; moved to non-brand it is worth ' + usdSign(M.excessGain) + ' a month',
+        text: text3, watch: WATCH};
+    }
+    if (k === 'thinData'){
+      var needSpend = MIN_BRAND_ORDERS * M.brandCpa;
+      var needBudget = needSpend / Math.max(M.s, 1e-9);
+      var text4 = 'At ' + f1(M.brandOrders) + ' brand orders a month, one order moves the overlap by ' + pct(1 / Math.max(M.brandOrders, 1)) + '. Pool the last 90 days, or run brand for a month or two more before setting budget on the overlap — at this brand CPA that is about ' + usd(needSpend) + ' of brand spend a month (' + usd(needBudget) + ' of total budget). Until then trust the reported numbers — brand ROAS ' + f2(M.brandRoas) + '×, non-brand ROAS ' + f2(M.nonRoas) + '× — and treat the ' + pct(M.o) + ' overlap as a guess; a two-week brand pause test measures it.';
+      return {tag: 'FIX #1 · WAIT FOR 30 BRAND ORDERS', pillCls: 'pill--warn',
+        title: 'Only ' + f1(M.brandOrders) + ' brand orders this month — under the 30-order line where the organic overlap is a measurement',
+        text: text4, watch: WATCH};
+    }
+    if (k === 'brandCheap'){
+      var tailc = M.deltaContribution < -1e-9
+        ? ('Moving ' + usd(M.moved) + ' — the ' + pct(M.sh, 0) + ' shift — from brand to non-brand would lose ' + usd(-M.deltaContribution) + ' a month (' + usd(-M.deltaContribution * 12) + ' a year). ')
+        : ('The ' + pct(M.sh, 0) + ' shift you entered moves ' + usd(M.moved) + ' and changes nothing — non-brand does not pay better per dollar. ');
+      var text5 = 'Brand is the cheaper dollar on this store: ' + f2(M.iRoas) + '× incremental against ' + f2(M.nonRoas) + '× for non-brand (' + (M.incrementalCpa == null ? '—' : usd(M.incrementalCpa, 2)) + ' incremental CPA against ' + usd(M.nonCpa, 2) + '). ' + tailc + 'Keep brand where it is: its share is ' + pct(M.s) + ', inside the 25% cap, and the overlap is ' + pct(M.o) + ' against a ' + (M.beOverlap == null ? '—' : pct(M.beOverlap)) + ' break-even. The gap is non-brand: at ' + pct(M.nv) + ' conversion and a ' + usd(I.nonCpc, 2) + ' CPC it clears the ' + f2(M.floor) + '× floor at ' + f2(M.nonRoas) + '× (the floor needs only ' + (M.nonCvrNeeded == null ? '—' : pct(M.nonCvrNeeded)) + ' conversion or a ' + usd(M.nonCpcNeeded, 2) + ' CPC ceiling) but it is far behind brand\'s ' + f2(M.iRoas) + '×. Fix non-brand before touching brand budget.';
+      return {tag: 'FIX #1 · KEEP BRAND — FIX NON-BRAND', pillCls: 'pill--warn',
+        title: 'Brand iROAS ' + f2(M.iRoas) + '× beats non-brand ' + f2(M.nonRoas) + '× — the ' + pct(M.sh, 0) + ' shift loses ' + (M.deltaContribution < 0 ? usd(-M.deltaContribution) : usd(0)) + ' a month',
+        text: text5, watch: WATCH};
+    }
+    var text6 = 'Reported search ROAS is ' + f2(M.reportedRoas) + '×, but truly incremental it is ' + f2(M.trueRoas) + '×: ' + pct(M.o) + ' of ' + grp(M.brandOrders) + ' brand orders (' + grp(M.cannOrders) + ') would have arrived organically, so reported contribution overstates by ' + usd(M.overstated) + ' a month. Brand incremental ROAS is ' + f2(M.iRoas) + '× against the ' + f2(M.floor) + '× floor; non-brand is ' + f2(M.nonRoas) + '×, so the ' + pct(M.sh, 0) + ' shift (' + usd(M.moved) + ') adds ' + usd(M.deltaContribution) + ' a month and takes true ROAS to ' + f2(M.trueRoasAfter) + '×. Keep the shift inside the 25% brand cap, re-measure the overlap with a two-week brand pause test once a quarter, and judge brand campaigns on incremental ROAS, not the reported column.';
+    return {tag: 'FIX #1 · KEEP IT AND MEASURE IT', pillCls: 'pill--good',
+      title: 'Brand iROAS ' + f2(M.iRoas) + '× clears the ' + f2(M.floor) + '× floor and the ' + pct(M.sh, 0) + ' shift adds ' + usd(M.deltaContribution) + ' a month — true ROAS ' + f2(M.trueRoas) + '×',
+      text: text6, watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return [
+        {tag: 'BUDGET', text: 'Monthly search budget, the brand share of it, and the brand and non-brand CPCs and conversion rates.'},
+        {tag: 'ECONOMICS', text: 'Average order value and product margin % — after COGS, before ads.'},
+        {tag: 'OVERLAP', text: 'The share of paid brand orders that would have arrived organically anyway, and the shift % you want to test.'}
+      ];
+    }
+    if (k === 'blindBrand'){
+      return [
+        {tag: 'CAP', text: 'Bring the overlap to ' + (M.beOverlap == null ? '—' : pct(M.beOverlap)) + ' or lower — ' + (M.overlapCut == null ? '—' : f1(M.overlapCut * 100)) + ' points — or raise brand ROAS at this overlap to ' + (M.brandRoasNeeded == null ? '—' : f2(M.brandRoasNeeded)) + '× (brand CPA ' + usd(M.brandCpaNeeded, 2) + ' or less).'},
+        {tag: 'TEST', text: 'Pause the brand campaign for two weeks and compare total orders (paid + organic) — the drop is the true incremental share.'},
+        {tag: 'SHIFT', text: 'Move the ' + pct(M.sh, 0) + ' shift (' + usd(M.moved) + ') to non-brand: ' + (Math.abs(M.deltaContribution) > 1e-9 ? usdSign(M.deltaContribution) : 'no change at this shift') + ' a month.'}
+      ];
+    }
+    if (k === 'nonBrandLoses'){
+      return [
+        {tag: 'FLOOR', text: 'Lift non-brand ROAS from ' + f2(M.nonRoas) + '× to the ' + f2(M.floor) + '× floor: conversion ' + pct(M.nv) + ' → ' + (M.nonCvrNeeded == null ? '—' : pct(M.nonCvrNeeded)) + ', or CPC ' + usd(I.nonCpc, 2) + ' → ' + usd(M.nonCpcNeeded, 2) + '.'},
+        {tag: 'HOLD', text: 'Do not shift brand budget into non-brand while non-brand contribution is ' + usd(M.nonContribution) + ' a month.'},
+        {tag: 'PAGE', text: 'Landing page, keyword mix and negatives first — non-brand CPA is ' + usd(M.nonCpa, 2) + ' against a ' + usd(M.nonCpaNeeded, 2) + ' ceiling.'}
+      ];
+    }
+    if (k === 'brandHeavy'){
+      return [
+        {tag: 'CAP', text: 'Bring brand from ' + pct(M.s) + ' to 25% of the budget — ' + usd(M.excessBrandSpend) + ' a month moved to non-brand is worth ' + usdSign(M.excessGain) + '.'},
+        {tag: 'KEEP', text: 'Keep the brand queries where no organic result ranks — ' + f2(M.iRoas) + '× incremental against a ' + f2(M.floor) + '× floor.'},
+        {tag: 'MOVE', text: 'Put the freed ' + usd(M.excessBrandSpend) + ' into the non-brand campaigns with the lowest CPA (' + usd(M.nonCpa, 2) + ' today).'}
+      ];
+    }
+    if (k === 'thinData'){
+      return [
+        {tag: 'POOL', text: 'Use the last 90 days of brand orders — ' + f1(M.brandOrders) + ' a month is under the 30-order line.'},
+        {tag: 'TEST', text: 'Run a two-week brand pause test to measure the overlap instead of guessing it.'},
+        {tag: 'TRUST', text: 'Until then trust brand ROAS (' + f2(M.brandRoas) + '×) and non-brand ROAS (' + f2(M.nonRoas) + '×): the ' + pct(M.o) + ' overlap is a guess.'}
+      ];
+    }
+    if (k === 'brandCheap'){
+      return [
+        {tag: 'KEEP', text: 'Keep brand budget: ' + f2(M.iRoas) + '× incremental beats non-brand ' + f2(M.nonRoas) + '× — the shift loses ' + (M.deltaContribution < 0 ? usd(-M.deltaContribution) : usd(0)) + ' a month.'},
+        {tag: 'NON-BRAND', text: 'Close the gap to brand: non-brand is ' + f2(M.nonRoas) + '× at ' + pct(M.nv) + ' conversion and a ' + usd(I.nonCpc, 2) + ' CPC — the floor needs only ' + (M.nonCvrNeeded == null ? '—' : pct(M.nonCvrNeeded)) + ' conversion or a ' + usd(M.nonCpcNeeded, 2) + ' CPC ceiling.'},
+        {tag: 'CAP', text: 'Brand is ' + pct(M.s) + ' of the budget, inside the 25% cap — keep it there.'}
+      ];
+    }
+    return [
+      {tag: 'MEASURE', text: 'Re-measure the organic overlap (' + pct(M.o) + ') with a two-week brand pause test once a quarter.'},
+      {tag: 'SHIFT', text: 'Move the ' + pct(M.sh, 0) + ' shift (' + usd(M.moved) + ') to non-brand — worth ' + usdSign(M.deltaContribution) + ' a month, true ROAS ' + f2(M.trueRoas) + '× → ' + f2(M.trueRoasAfter) + '×.'},
+      {tag: 'JUDGE', text: 'Judge brand on incremental ROAS (' + f2(M.iRoas) + '×), not the reported ' + f2(M.brandRoas) + '× — reported contribution overstates by ' + usd(M.overstated) + ' a month.'}
+    ];
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      return 'A value is out of range. Check that every input sits inside the range the form shows: budget $100–$100,000,000, shares 0–100%, CPCs $0.05–$100, conversion rates 0.1–50%, AOV $1–$10,000, margin 1–95%.';
+    }
+    var I = M.inp;
+    if (M.classKey === 'blindBrand'){
+      return 'Brand spend of <b>' + usd(M.brandSpend) + '</b> buys <b>' + grp(M.brandOrders) + '</b> orders at a <b>' + f2(M.brandRoas) + '×</b> reported ROAS. At a <b>' + pct(M.o) + '</b> organic overlap only <b>' + grp(M.incrementalOrders) + '</b> of them are incremental: <b>' + usd(M.incrementalRevenue) + '</b> of revenue — an incremental ROAS of <b>' + f2(M.iRoas) + '×</b> against the <b>' + f2(M.floor) + '×</b> break-even floor (1 ÷ ' + pct(M.m, 0) + ' margin). Break-even overlap is ' + (M.beOverlap == null ? '—' : pct(M.beOverlap)) + '; the store is ' + (M.overlapCut == null ? '—' : f1(M.overlapCut * 100)) + ' points past it. Incremental brand contribution is ' + usd(M.brandIncContribution) + ' a month — the brand campaign is paying the search engine for orders the organic listing already wins.';
+    }
+    if (M.classKey === 'nonBrandLoses'){
+      return 'Non-brand spend of <b>' + usd(M.nonSpend) + '</b> returns <b>' + usd(M.nonRevenue) + '</b> — a <b>' + f2(M.nonRoas) + '×</b> ROAS against the <b>' + f2(M.floor) + '×</b> break-even floor (1 ÷ ' + pct(M.m, 0) + ' margin). Non-brand contribution is <b>' + usd(M.nonContribution) + '</b> a month. The store needs a ' + pct(M.nonCvrNeeded) + ' non-brand conversion rate (today ' + pct(M.nv) + ') or a ' + usd(M.nonCpcNeeded, 2) + ' CPC (today ' + usd(I.nonCpc, 2) + ') to reach the floor.';
+    }
+    if (M.classKey === 'brandHeavy'){
+      return '<b>' + pct(M.s) + '</b> of the ' + usd(I.budget) + ' search budget — <b>' + usd(M.brandSpend) + '</b> — goes to brand, over the 25% cap by <b>' + usd(M.excessBrandSpend) + '</b>. Brand is incremental at <b>' + f2(M.iRoas) + '×</b> (floor ' + f2(M.floor) + '×) and non-brand runs <b>' + f2(M.nonRoas) + '×</b>, so the excess moved to non-brand is worth <b>' + usdSign(M.excessGain) + '</b> a month.';
+    }
+    if (M.classKey === 'thinData'){
+      return 'Only <b>' + f1(M.brandOrders) + '</b> brand orders this month — under the 30-order line where the organic overlap is a measurement. One order moves the overlap by ' + pct(1 / Math.max(M.brandOrders, 1)) + '. The brand iROAS (<b>' + f2(M.iRoas) + '×</b>), non-brand ROAS (<b>' + f2(M.nonRoas) + '×</b>) and true ROAS (<b>' + f2(M.trueRoas) + '×</b>) hold; the ' + pct(M.o) + ' overlap is a guess.';
+    }
+    if (M.classKey === 'brandCheap'){
+      return 'Brand incremental ROAS is <b>' + f2(M.iRoas) + '×</b> against non-brand <b>' + f2(M.nonRoas) + '×</b> (floor ' + f2(M.floor) + '×). Brand is the cheaper dollar: moving the <b>' + pct(M.sh, 0) + '</b> shift (<b>' + usd(M.moved) + '</b>) to non-brand would lose <b>' + usd(-M.deltaContribution) + '</b> a month — ' + (M.incrementalCpa == null ? '—' : usd(M.incrementalCpa, 2)) + ' incremental brand CPA against ' + usd(M.nonCpa, 2) + ' on non-brand. Keep brand; fix non-brand first.';
+    }
+    return 'Reported search ROAS is <b>' + f2(M.reportedRoas) + '×</b>; truly incremental it is <b>' + f2(M.trueRoas) + '×</b>. Brand pulls <b>' + f2(M.brandRoas) + '×</b> as reported and <b>' + f2(M.iRoas) + '×</b> once the <b>' + pct(M.o) + '</b> organic overlap is taken out — above the <b>' + f2(M.floor) + '×</b> floor. Non-brand runs <b>' + f2(M.nonRoas) + '×</b>, so moving <b>' + pct(M.sh, 0) + '</b> of brand spend (<b>' + usd(M.moved) + '</b>) adds <b>' + usdSign(M.deltaContribution) + '</b> a month in contribution. Reported contribution overstates by <b>' + usd(M.overstated) + '</b> a month.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Overlap</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var rows = [
+      ['Overlap', M.g1, clamp(M.iRoas / M.floor, 0, 1), f2(M.iRoas) + '× vs floor ' + f2(M.floor) + '×'],
+      ['Shift', M.g2, clamp(M.nonRoas / Math.max(M.iRoas, 1e-9), 0, 1), f2(M.nonRoas) + '× vs iROAS ' + f2(M.iRoas) + '×'],
+      ['Mix', M.g3, M.s > 0 ? clamp(BRAND_CAP / M.s, 0, 1) : 1, pct(M.s) + ' vs 25% cap'],
+      ['Non-brand', M.g4, clamp(M.nonRoas / M.floor, 0, 1), f2(M.nonRoas) + '× vs floor ' + f2(M.floor) + '×'],
+      ['Data', M.g5, clamp(M.brandOrders / MIN_BRAND_ORDERS, 0, 1), f1(M.brandOrders) + ' brand orders vs 30']
+    ];
+    var out = '';
+    rows.forEach(function(r){
+      out += '<div class="gate-row' + (r[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(r[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(r[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(r[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: brand iROAS ≥ 1 ÷ margin · non-brand ROAS ≥ brand iROAS · brand share ≤ 25% of search budget · non-brand ROAS ≥ 1 ÷ margin · ≥ 30 brand orders in the month.';
+    var fails = [];
+    if (!M.g1) fails.push('overlap (brand iROAS ' + f2(M.iRoas) + '× vs floor ' + f2(M.floor) + '×)');
+    if (!M.g2) fails.push('shift (non-brand ' + f2(M.nonRoas) + '× vs brand iROAS ' + f2(M.iRoas) + '×)');
+    if (!M.g3) fails.push('mix (brand ' + pct(M.s) + ' of budget vs 25% cap)');
+    if (!M.g4) fails.push('non-brand (ROAS ' + f2(M.nonRoas) + '× vs floor ' + f2(M.floor) + '×)');
+    if (!M.g5) fails.push('data (' + f1(M.brandOrders) + ' brand orders vs 30)');
+    if (!fails.length) return 'All five gates pass: brand iROAS ' + f2(M.iRoas) + '× clears the ' + f2(M.floor) + '× floor at ' + pct(M.o) + ' overlap (break-even ' + pct(M.beOverlap) + '), non-brand ROAS ' + f2(M.nonRoas) + '× beats brand iROAS, brand is ' + pct(M.s) + ' of the budget (cap 25%), non-brand clears the floor at ' + f2(M.nonRoas) + '×, and ' + grp(M.brandOrders) + ' brand orders clear the 30-order line.';
+    return 'Fails: ' + fails.join('; ') + '. Gates: brand iROAS ≥ ' + f2(M.floor) + '× · non-brand ROAS ≥ brand iROAS · brand share ≤ 25% · non-brand ROAS ≥ ' + f2(M.floor) + '× · ≥ 30 brand orders.';
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + (fs || 11) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(5.5, fs * maxW / w);
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73';
+
+  // ---- chart 1: brand iROAS vs organic overlap ----
+  function overlapSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 168 : 206;
+    if (!M.ok) return msgSvg(W, H, 'Enter the ten inputs to see the overlap curve.', compact ? 10 : 11);
+    var o = M.o;
+    var x0 = compact ? 44 : 58, x1 = W - (compact ? 8 : 10);
+    var yTop = compact ? 34 : 42, yBase = H - (compact ? 28 : 30);
+    var vMax = Math.max(M.brandRoas, M.floor) * 1.10;
+    if (vMax < 1e-9) vMax = 1;
+    function xp(v){ return x0 + v * (x1 - x0); }
+    function yp(v){ return yBase - clamp((v / vMax), 0, 1.2) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsS = compact ? 6.2 : 8.6, fsA = compact ? 6.2 : 8.4, fsL = compact ? 6.6 : 9;
+    var s = svgOpen(W, H, 'Brand incremental ROAS by organic overlap: your ' + pct(o) + ' overlap is a ' + f2(M.iRoas) + '× iROAS; the ' + f2(M.floor) + '× floor sits at ' + (M.beOverlap == null ? '—' : pct(M.beOverlap)) + ' overlap.');
+    s += txt(6, compact ? 11 : 14, 'BRAND iROAS vs ORGANIC OVERLAP · REVENUE PER $1', fsT, '#8e8981');
+    var be = M.beOverlap;
+    if (be != null && be < 1){
+      var bs = Math.max(0, be);
+      var xl = xp(bs);
+      s += '<rect x="' + xl.toFixed(1) + '" y="' + yTop + '" width="' + Math.max(0, x1 - xl).toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#fbeee9"></rect>';
+    }
+    var yf = yp(M.floor);
+    s += '<line x1="' + x0 + '" y1="' + yf.toFixed(1) + '" x2="' + x1 + '" y2="' + yf.toFixed(1) + '" stroke="#b07a2a" stroke-width="1" stroke-dasharray="3 3"></line>';
+    s += '<line x1="' + x0 + '" y1="' + yBase + '" x2="' + x1 + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    s += '<line x1="' + xp(0).toFixed(1) + '" y1="' + yp(M.brandRoas).toFixed(1) + '" x2="' + xp(1).toFixed(1) + '" y2="' + yp(0).toFixed(1) + '" stroke="#2d2d33" stroke-width="' + (compact ? 1.6 : 2) + '"></line>';
+    if (be != null && be > 0 && be < 1){
+      var xc = xp(be);
+      s += '<line x1="' + xc.toFixed(1) + '" y1="' + yTop + '" x2="' + xc.toFixed(1) + '" y2="' + yBase + '" stroke="#a8432a" stroke-width="1" stroke-dasharray="2 3"></line>';
+    }
+    var xt = xp(o), yt = yp(M.iRoas);
+    s += '<circle cx="' + xt.toFixed(1) + '" cy="' + yt.toFixed(1) + '" r="' + (compact ? 3 : 4) + '" fill="' + (M.g1 ? '#2f6b4a' : '#a8432a') + '" stroke="#ffffff" stroke-width="1"></circle>';
+    var lab = f2(M.iRoas) + '× at ' + pct(o);
+    var fl = fitFs(lab, fsL, (x1 - x0) * 0.5);
+    var rightSide = xt > x0 + (x1 - x0) * 0.55;
+    var ly = clamp(yt - (compact ? 9 : 13), yTop + fsL + 3, yBase - 3);
+    s += txt(rightSide ? xt - 5 : xt + 5, ly, lab, fl, M.g1 ? '#204d33' : '#8a3520', rightSide ? 'end' : 'start', '600');
+    var showTop = Math.abs(yp(vMax) - yf) > (compact ? 10 : 12);
+    if (showTop) s += txt(x0 - 3, yp(vMax) + 5, f2(vMax) + '×', fsA, '#8e8981', 'end');
+    if (yBase - yf >= (compact ? 12 : 14)) s += txt(x0 - 3, yf + 3, f2(M.floor) + '×', fsA, '#b07a2a', 'end');
+    else s += txt(x0 + 3, yf - 3, f2(M.floor) + '×', fsA, '#b07a2a', 'start');
+    s += txt(x0 - 3, yBase + 3, '0', fsA, '#8e8981', 'end');
+    var ticks = [0, o];
+    if (be != null && be > 0 && be < 1) ticks.push(be);
+    ticks.push(1);
+    ticks.sort(function(a, b){ return a - b; });
+    var lastX = -999, lastW = 0;
+    var ty = yBase + (compact ? 10 : 12);
+    ticks.forEach(function(tv){
+      var label = pct(tv, 0);
+      var lw = tw(label, fsA) + 3;
+      var px = clamp(xp(tv), x0 + lw / 2, x1 - lw / 2);
+      if (px - lw / 2 < lastX + lastW + 2) return;
+      s += txt(px, ty, label, fsA, '#8e8981', 'middle');
+      lastX = px - lw / 2; lastW = lw;
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function overlapNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the overlap curve.';
+    return 'Brand incremental ROAS at every organic overlap from 0% to 100%, at the ' + f2(M.brandRoas) + '× reported brand ROAS you entered. It falls in a straight line — each point of overlap removes 1% of the brand revenue the ads can claim. The amber dashed line is the break-even floor, 1 ÷ margin = ' + f2(M.floor) + '×; the red dashed vertical and the shaded block start at the break-even overlap, ' + (M.beOverlap == null ? '—' : pct(M.beOverlap)) + '. The dot is your store: ' + pct(M.o) + ' overlap, iROAS ' + f2(M.iRoas) + '×.';
+  }
+
+  // ---- chart 2: what $1 of search returns ----
+  function dollarSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 182 : 210;
+    if (!M.ok) return msgSvg(W, H, 'Enter the ten inputs to see the per-dollar bars.', compact ? 10 : 11);
+    var bars = [
+      {name: 'Brand · reported', sub: 'as the platform reports', v: M.brandRoas, col: C_DARK},
+      {name: 'Brand · incremental', sub: '(1 − ' + pct(M.o, 0) + ') of orders', v: M.iRoas, col: M.g1 ? C_GREEN : C_RED},
+      {name: 'Non-brand', sub: 'all incremental', v: M.nonRoas, col: M.g4 ? C_GREEN : C_RED},
+      {name: 'All · incremental', sub: 'truly incremental', v: M.trueRoas, col: M.trueRoas >= M.floor ? C_AMBER : C_RED}
+    ];
+    var n = bars.length;
+    var x0 = compact ? 8 : 12, x1 = W - (compact ? 8 : 12);
+    var yTop = compact ? 28 : 34, yBase = H - (compact ? 32 : 34);
+    var vMax = Math.max(M.brandRoas, M.floor * 1.05, 1e-9) * 1.16;
+    function yp(v){ return yBase - clamp(v / vMax, 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 7.2 : 9.4, fsN = compact ? 6.2 : 8.8, fsS = compact ? 5.8 : 8.2;
+    var s = svgOpen(W, H, 'Revenue per dollar: brand reported ' + f2(M.brandRoas) + '×, brand incremental ' + f2(M.iRoas) + '×, non-brand ' + f2(M.nonRoas) + '×, all incremental ' + f2(M.trueRoas) + '×; floor ' + f2(M.floor) + '×.');
+    s += txt(6, compact ? 11 : 14, 'WHAT $1 OF SEARCH RETURNS · REPORTED vs INCREMENTAL', fsT, '#8e8981');
+    var y0 = yp(0);
+    s += '<line x1="' + x0 + '" y1="' + y0.toFixed(1) + '" x2="' + x1 + '" y2="' + y0.toFixed(1) + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var yf = yp(M.floor);
+    s += '<line x1="' + x0 + '" y1="' + yf.toFixed(1) + '" x2="' + x1 + '" y2="' + yf.toFixed(1) + '" stroke="#b07a2a" stroke-width="1" stroke-dasharray="3 3"></line>';
+    var slot = (x1 - x0) / n;
+    var bw = Math.min(slot * 0.56, compact ? 44 : 84);
+    for (var i = 0; i < n; i++){
+      var b = bars[i];
+      var cx = x0 + slot * (i + 0.5);
+      var yv = yp(b.v);
+      var top = Math.min(yv, y0), h = Math.max(1, Math.abs(yv - y0));
+      s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + b.col + '"></rect>';
+      s += txt(cx, top - (compact ? 4 : 5), f2(b.v) + '×', fsV, '#16161a', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 11 : 13), b.name, fsN, '#16161a', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 20 : 24), b.sub, fsS, '#8e8981', 'middle');
+    }
+    // the floor label goes on whichever end has more clearance from that bar's value label, with a white backing plate
+    var labY = yf - 3;
+    var flool = Math.abs(labY - (yp(bars[0].v) - (compact ? 4 : 5)));
+    var flast = Math.abs(labY - (yp(bars[n - 1].v) - (compact ? 4 : 5)));
+    var flabel = 'floor ' + f2(M.floor) + '×';
+    var flw = tw(flabel, fsS) + 4;
+    var leftSide = flool >= flast;
+    var fx = leftSide ? (x0 + 2) : (x1 - 2);
+    s += '<rect x="' + (leftSide ? fx - 1 : fx - flw + 1).toFixed(1) + '" y="' + (labY - fsS).toFixed(1) + '" width="' + flw.toFixed(1) + '" height="' + (fsS + 3).toFixed(1) + '" fill="#ffffff" opacity="0.92"></rect>';
+    s += txt(fx, labY, flabel, fsS, '#b07a2a', leftSide ? 'start' : 'end');
+    s += '</svg>';
+    return s;
+  }
+
+  function dollarNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the per-dollar bars.';
+    return 'Revenue per $1 of spend. Brand is reported at ' + f2(M.brandRoas) + '× and truly incremental at ' + f2(M.iRoas) + '× (' + pct(M.o) + ' of its orders would have arrived organically). Non-brand returns ' + f2(M.nonRoas) + '×. The whole budget is truly incremental at ' + f2(M.trueRoas) + '× against ' + f2(M.reportedRoas) + '× reported — the gap is ' + f2(M.reportedRoas - M.trueRoas) + '×. A bar below the dashed ' + f2(M.floor) + '× floor does not pay for itself at a ' + pct(M.m, 0) + ' margin.';
+  }
+
+  // ---- tables ----
+  function ledgerRows(M){
+    return [
+      ['Brand · paid (as reported)', usd(M.brandSpend), grp(M.brandOrders), usd(M.brandRevenue), f2(M.brandRoas) + '×', usd(M.brandContribution), 'paid'],
+      ['Brand · incremental only', usd(M.brandSpend), grp(M.incrementalOrders), usd(M.incrementalRevenue), f2(M.iRoas) + '×', usd(M.brandIncContribution), 'inc'],
+      ['Brand · organic overlap', '$0', grp(M.cannOrders), usd(M.cannRevenue), '—', usd(M.cannRevenue * M.m), 'cann'],
+      ['Non-brand', usd(M.nonSpend), grp(M.nonOrders), usd(M.nonRevenue), f2(M.nonRoas) + '×', usd(M.nonContribution), 'non'],
+      ['Total · truly incremental', usd(M.inp.budget), grp(M.trueOrders), usd(M.trueRevenue), f2(M.trueRoas) + '×', usd(M.trueContribution), 'total']
+    ];
+  }
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var out = '';
+    ledgerRows(M).forEach(function(r){
+      var neg = r[5].charAt(0) === '−';
+      var cls = r[6] === 'total' ? 'is-now' : (r[6] === 'cann' ? 'is-new' : '');
+      out += '<tr class="' + cls + '"><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td class="hide-sm">' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + esc(r[4]) + '</td><td' + (neg ? ' class="neg"' : (r[6] === 'cann' ? ' class="warn"' : '')) + '>' + esc(r[5]) + '</td></tr>';
+    });
+    return out;
+  }
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the budget ledger.';
+    return 'Where the ' + usd(M.inp.budget) + ' goes. Brand is reported at ' + f2(M.brandRoas) + '× and ' + usd(M.brandContribution) + ' of contribution; once the ' + pct(M.o) + ' organic overlap is split out, ' + grp(M.incrementalOrders) + ' incremental orders leave ' + usd(M.brandIncContribution) + ' and ' + grp(M.cannOrders) + ' orders worth ' + usd(M.cannRevenue * M.m) + ' of margin came from organic anyway. Non-brand leaves ' + usd(M.nonContribution) + '. Blended, truly incremental: ' + usd(M.trueContribution) + ' a month, ' + usd(M.trueCpa, 2) + ' an order.';
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="7">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.better ? 'BETTER' : (r.worse ? 'WORSE' : 'FLAT'));
+      var rd = r.yours ? 'read--mid' : (r.better ? 'read--open' : (r.worse ? 'read--bad' : 'read--none'));
+      var neg = r.contrib < 0;
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + esc(pct(r.s, 1)) + '</td><td class="hide-sm">' + esc(usd(r.brandSpend)) + '</td><td class="hide-sm">' + esc(f1(r.incOrders)) + '</td><td class="hide-sm">' + esc(f1(r.nonOrders)) + '</td><td>' + esc(f2(r.trueRoas) + '×') + '</td><td' + (neg ? ' class="neg"' : '') + '>' + esc(usd(r.contrib)) + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the brand-share ladder.';
+    return 'What the same ' + usd(M.inp.budget) + ' earns at a different brand share, at the same brand CPA ' + usd(M.brandCpa, 2) + ', non-brand CPA ' + usd(M.nonCpa, 2) + ' and ' + pct(M.o) + ' overlap. “True ROAS” counts only incremental brand orders plus all non-brand orders; “Contribution” is that revenue × ' + pct(M.m, 0) + ' margin less the budget. Rows above yours by contribution are marked BETTER. The ladder is linear — it assumes non-brand CPA holds as budget grows, which it will not past the point where the auction saturates.';
+  }
+
+  function moneyRows(M){
+    return [
+      ['Brand spend cut (' + pct(M.sh, 0) + ')', usd(M.moved), 'cut'],
+      ['Non-brand spend added', usd(M.moved), 'add'],
+      ['Incremental brand revenue lost', usd(M.lostIncRevenue), 'cost'],
+      ['Non-brand revenue added', usd(M.addedNonRevenue), 'add'],
+      ['Net contribution change', usdSign(M.deltaContribution), 'net']
+    ];
+  }
+  function moneyHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    moneyRows(M).forEach(function(r){
+      var sign = r[2] === 'net' ? 'a month' : (r[2] === 'add' ? '+' : '−');
+      var cls = r[2] === 'net' ? (M.deltaContribution < 0 ? 'neg' : 'pos') : (r[2] === 'add' ? 'pos' : 'neg');
+      out += '<tr' + (r[2] === 'net' ? ' class="is-now"' : '') + '><td>' + esc(r[0]) + '</td><td class="' + cls + '">' + esc(r[1]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+  function moneyNote(M){
+    if (!M.ok) return 'Where the shifted budget goes.';
+    return 'What the ' + pct(M.sh, 0) + ' shift does: ' + usd(M.moved) + ' of brand spend moves to non-brand. The brand cut gives up ' + grp(M.lostIncOrders) + ' incremental orders and ' + usd(M.lostIncRevenue) + ' of revenue (' + f2(M.iRoas) + '× on the dollar); non-brand buys ' + grp(M.addedNonOrders) + ' more orders and ' + usd(M.addedNonRevenue) + ' of revenue (' + f2(M.nonRoas) + '×). Net contribution ' + usdSign(M.deltaContribution) + ' a month, true ROAS ' + f2(M.trueRoas) + '× → ' + f2(M.trueRoasAfter) + '×, truly incremental orders ' + grp(M.trueOrders) + ' → ' + grp(M.trueOrdersAfter) + '.';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'brand-search-cannibalization-calculator', version: '2026-12-24',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {brandCapPct: BRAND_CAP * 100, minBrandOrders: MIN_BRAND_ORDERS};
+    o.outputs = {
+      marginRate: r4(M.m), brandShare: r4(M.s), overlap: r4(M.o), shift: r4(M.sh),
+      brandSpend: r2(M.brandSpend), nonBrandSpend: r2(M.nonSpend), brandClicks: r2(M.brandClicks),
+      brandOrders: r2(M.brandOrders), brandCpa: r2(M.brandCpa), brandRevenue: r2(M.brandRevenue),
+      brandRoas: r4(M.brandRoas), nonBrandClicks: r2(M.nonClicks), nonBrandOrders: r2(M.nonOrders),
+      nonBrandCpa: r2(M.nonCpa), nonBrandRevenue: r2(M.nonRevenue), nonBrandRoas: r4(M.nonRoas),
+      breakEvenFloor: r4(M.floor), incrementalBrandOrders: r2(M.incrementalOrders),
+      cannibalizedBrandOrders: r2(M.cannOrders), incrementalBrandRevenue: r2(M.incrementalRevenue),
+      cannibalizedRevenue: r2(M.cannRevenue), brandIRoas: r4(M.iRoas), breakEvenOverlap: r4(M.beOverlap),
+      incrementalBrandCpa: r2(M.incrementalCpa), brandSpendBehindOrganic: r2(M.brandSpendOrganic),
+      reportedRevenue: r2(M.reportedRevenue), reportedRoas: r4(M.reportedRoas),
+      reportedOrders: r2(M.reportedOrders), reportedCpa: r2(M.reportedCpa),
+      trueRevenue: r2(M.trueRevenue), trueRoas: r4(M.trueRoas), trueOrders: r2(M.trueOrders), trueCpa: r2(M.trueCpa),
+      reportedContribution: r2(M.reportedContribution), trueContribution: r2(M.trueContribution),
+      overstatedContribution: r2(M.overstated), brandContribution: r2(M.brandContribution),
+      brandIncrementalContribution: r2(M.brandIncContribution), nonBrandContribution: r2(M.nonContribution),
+      shiftedSpend: r2(M.moved), incrementalOrdersLost: r2(M.lostIncOrders), incrementalRevenueLost: r2(M.lostIncRevenue),
+      nonBrandOrdersAdded: r2(M.addedNonOrders), nonBrandRevenueAdded: r2(M.addedNonRevenue),
+      deltaRevenue: r2(M.deltaRevenue), deltaContribution: r2(M.deltaContribution),
+      trueRoasAfter: r4(M.trueRoasAfter), trueOrdersAfter: r2(M.trueOrdersAfter),
+      trueContributionAfter: r2(M.trueContributionAfter),
+      brandRoasNeeded: r4(M.brandRoasNeeded), brandCpaCeiling: r2(M.brandCpaNeeded),
+      overlapCut: r4(M.overlapCut), nonBrandCpaCeiling: r2(M.nonCpaNeeded),
+      nonBrandCvrNeeded: r4(M.nonCvrNeeded), nonBrandCpcCeiling: r2(M.nonCpcNeeded),
+      excessBrandSpend: r2(M.excessBrandSpend), excessGain: r2(M.excessGain),
+      valueOfOverlapPoint: r2(M.perOverlapPoint), gatesPassed: M.gates,
+      verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {overlap: M.g1, shift: M.g2, mix: M.g3, nonBrand: M.g4, data: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {brandShare: r4(r.s), brandSpend: r2(r.brandSpend), brandOrders: r2(r.brandOrders),
+        incrementalOrders: r2(r.incOrders), nonBrandOrders: r2(r.nonOrders), trueRoas: r4(r.trueRoas),
+        contribution: r2(r.contrib), yours: r.yours};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Brand vs non-brand paid search cannibalization calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    var I = M.inp;
+    FIELD_IDS.forEach(function(id){ row(id, I[id]); });
+    row('brand_spend', M.brandSpend.toFixed(2));
+    row('non_brand_spend', M.nonSpend.toFixed(2));
+    row('brand_orders', M.brandOrders.toFixed(2));
+    row('brand_cpa', M.brandCpa.toFixed(2));
+    row('brand_revenue', M.brandRevenue.toFixed(2));
+    row('brand_roas', M.brandRoas.toFixed(4));
+    row('non_brand_orders', M.nonOrders.toFixed(2));
+    row('non_brand_cpa', M.nonCpa == null ? '' : M.nonCpa.toFixed(2));
+    row('non_brand_revenue', M.nonRevenue.toFixed(2));
+    row('non_brand_roas', M.nonRoas.toFixed(4));
+    row('break_even_floor', M.floor.toFixed(4));
+    row('incremental_brand_orders', M.incrementalOrders.toFixed(2));
+    row('cannibalized_brand_orders', M.cannOrders.toFixed(2));
+    row('incremental_brand_revenue', M.incrementalRevenue.toFixed(2));
+    row('cannibalized_revenue', M.cannRevenue.toFixed(2));
+    row('brand_iroas', M.iRoas.toFixed(4));
+    row('break_even_overlap', M.beOverlap == null ? '' : M.beOverlap.toFixed(4));
+    row('brand_spend_behind_organic', M.brandSpendOrganic.toFixed(2));
+    row('reported_roas', M.reportedRoas.toFixed(4));
+    row('true_roas', M.trueRoas.toFixed(4));
+    row('reported_cpa', M.reportedCpa == null ? '' : M.reportedCpa.toFixed(2));
+    row('true_cpa', M.trueCpa == null ? '' : M.trueCpa.toFixed(2));
+    row('reported_contribution', M.reportedContribution.toFixed(2));
+    row('true_contribution', M.trueContribution.toFixed(2));
+    row('overstated_contribution', M.overstated.toFixed(2));
+    row('brand_contribution', M.brandContribution.toFixed(2));
+    row('brand_incremental_contribution', M.brandIncContribution.toFixed(2));
+    row('non_brand_contribution', M.nonContribution.toFixed(2));
+    row('shifted_spend', M.moved.toFixed(2));
+    row('incremental_revenue_lost', M.lostIncRevenue.toFixed(2));
+    row('non_brand_revenue_added', M.addedNonRevenue.toFixed(2));
+    row('delta_contribution', M.deltaContribution.toFixed(2));
+    row('true_roas_after', M.trueRoasAfter.toFixed(4));
+    row('brand_roas_needed', M.brandRoasNeeded == null ? '' : M.brandRoasNeeded.toFixed(4));
+    row('brand_cpa_ceiling', M.brandCpaNeeded.toFixed(2));
+    row('non_brand_cpa_ceiling', M.nonCpaNeeded.toFixed(2));
+    row('non_brand_cvr_needed', M.nonCvrNeeded == null ? '' : M.nonCvrNeeded.toFixed(4));
+    row('non_brand_cpc_ceiling', M.nonCpcNeeded.toFixed(2));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('line,spend,orders,revenue,revenue_per_dollar,contribution');
+    ledgerRows(M).forEach(function(r){
+      function num(s){ return s.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }) || '0'; }
+      L.push(['"' + r[0] + '"', num(r[1]).replace(/,/g, ''), num(r[2]).replace(/,/g, ''), num(r[3]).replace(/,/g, ''), r[4].replace('×', ''), num(r[5]).replace(/,/g, '')].join(','));
+    });
+    L.push('');
+    L.push('brand_share,brand_spend,incremental_orders,non_brand_orders,true_roas,contribution,read');
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.better ? 'BETTER' : (r.worse ? 'WORSE' : 'FLAT'));
+      L.push([(r.s * 100).toFixed(1), r.brandSpend.toFixed(2), r.incOrders.toFixed(2), r.nonOrders.toFixed(2), r.trueRoas.toFixed(4), r.contrib.toFixed(2), read].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) return '**Brand vs non-brand search — inputs incomplete**';
+    L.push('**Paid search: ' + usd(I.budget) + ' · ' + pct(M.s, 0) + ' brand · ' + pct(M.o) + ' organic overlap · ' + usd(I.aov) + ' AOV, ' + pct(M.m, 0) + ' margin**');
+    L.push('');
+    L.push('- Brand reported ' + f2(M.brandRoas) + '× → incremental **' + f2(M.iRoas) + '×** vs floor ' + f2(M.floor) + '× · break-even overlap ' + pct(M.beOverlap));
+    L.push('- Cannibalized ' + grp(M.cannOrders) + ' of ' + grp(M.brandOrders) + ' brand orders · ' + usd(M.cannRevenue) + ' revenue · overstated contribution ' + usd(M.overstated) + '/mo');
+    L.push('- Non-brand ' + f2(M.nonRoas) + '× · truly incremental ROAS ' + f2(M.trueRoas) + '× (reported ' + f2(M.reportedRoas) + '×) · true CPA ' + usd(M.trueCpa, 2));
+    L.push('- ' + pct(M.sh, 0) + ' shift (' + usd(M.moved) + ') → ' + usdSign(M.deltaContribution) + ' a month · true ROAS ' + f2(M.trueRoas) + '× → ' + f2(M.trueRoasAfter) + '×');
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('**Brand-share ladder**');
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.better ? 'BETTER' : (r.worse ? 'WORSE' : 'FLAT'));
+      L.push('- ' + pct(r.s, 1) + ': ' + usd(r.brandSpend) + ' brand · ' + f1(r.incOrders) + ' incr. orders · ' + f1(r.nonOrders) + ' non-brand orders · true ROAS ' + f2(r.trueRoas) + '× · ' + usd(r.contrib) + ' · ' + read);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Brand vs Non-Brand Paid Search Cannibalization & Incrementality Calculator — https://hmadae.github.io/tools/brand-search-cannibalization-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  function renderAllEmpty(){
+    ['st-iron', 'st-cann', 'st-waste', 'st-beo', 'st-troas', 'st-over', 'st-shift', 'st-cpa'].forEach(function(id){ setText(id, '—'); });
+    ['st-iron-s', 'st-cann-s', 'st-waste-s', 'st-beo-s', 'st-troas-s', 'st-over-s', 'st-shift-s', 'st-cpa-s'].forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('overlap-chart', overlapSvg(M, {compact: false})); setText('overlap-note', overlapNote(M));
+      setHtml('dollar-chart', dollarSvg(M, {compact: false})); setText('dollar-note', dollarNote(M));
+      setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+      setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+      setHtml('money-body', moneyHtml(M)); setText('money-note', moneyNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, overlapSvg(M, {compact: false}), dollarSvg(M, {compact: false}));
+      return;
+    }
+    var I = M.inp;
+
+    setText('st-iron', f2(M.iRoas) + '×');
+    setText('st-iron-s', 'reported ' + f2(M.brandRoas) + '× · floor ' + f2(M.floor) + '×');
+    setCls('stat-iron', 'stat ' + (M.g1 ? 'is-pos' : 'is-neg'));
+
+    setText('st-cann', grp(M.cannOrders));
+    setText('st-cann-s', 'of ' + grp(M.brandOrders) + ' orders · ' + usd(M.cannRevenue) + ' revenue');
+    setCls('stat-cann', 'stat ' + (M.cannOrders > 0 ? 'is-neg' : ''));
+
+    setText('st-waste', usd(M.brandSpendOrganic));
+    setText('st-waste-s', pct(M.o) + ' of ' + usd(M.brandSpend) + ' brand spend');
+    setCls('stat-waste', 'stat ' + (M.o > 0 ? 'is-neg' : ''));
+
+    setText('st-beo', pct(M.beOverlap));
+    setText('st-beo-s', 'at ' + f2(M.brandRoas) + '× brand ROAS · you ' + pct(M.o));
+    setCls('stat-beo', 'stat ' + (M.g1 ? '' : 'is-neg'));
+
+    setText('st-troas', f2(M.trueRoas) + '×');
+    setText('st-troas-s', 'reported ' + f2(M.reportedRoas) + '× · gap ' + f2(M.reportedRoas - M.trueRoas) + '×');
+    setCls('stat-troas', 'stat ' + (M.trueRoas >= M.floor ? 'is-pos' : 'is-neg'));
+
+    setText('st-over', usd(M.overstated));
+    setText('st-over-s', 'cannibalized ' + usd(M.cannRevenue) + ' × ' + pct(M.m, 0) + ' margin');
+    setCls('stat-over', 'stat ' + (M.overstated > 0 ? 'is-neg' : ''));
+
+    setText('st-shift', usdSign(M.deltaContribution));
+    setText('st-shift-s', pct(M.sh, 0) + ' · ' + usd(M.moved) + ' moved · ' + grp(M.addedNonOrders - M.lostIncOrders) + ' net orders');
+    setCls('stat-shift', 'stat ' + (M.deltaContribution < 0 ? 'is-neg' : (M.deltaContribution > 0 ? 'is-pos' : '')));
+
+    setText('st-cpa', usd(M.trueCpa, 2));
+    setText('st-cpa-s', 'reported ' + usd(M.reportedCpa, 2) + ' · non-brand ' + usd(M.nonCpa, 2));
+    setCls('stat-cpa', 'stat');
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('overlap-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var oHtml = overlapSvg(M, {compact: compact});
+    var dHtml = dollarSvg(M, {compact: compact});
+    setHtml('overlap-chart', oHtml); setText('overlap-note', overlapNote(M));
+    setHtml('dollar-chart', dHtml); setText('dollar-note', dollarNote(M));
+
+    setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+    setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+    setHtml('money-body', moneyHtml(M)); setText('money-note', moneyNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, overlapSvg(M, {compact: false}), dollarSvg(M, {compact: false}));
+  }
+
+  function renderPrint(M, overlapHtml, dollarHtml){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setText('pr-verdict', '—');
+      setHtml('pr-overlap', ''); setHtml('pr-dollar', ''); setHtml('pr-ledger', ''); setHtml('pr-ladder', ''); setHtml('pr-money', '');
+      setText('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['Budget / brand share', usd(I.budget) + ' / ' + pct(M.s, 0)],
+      ['Brand CPC / CVR', usd(I.brandCpc, 2) + ' / ' + pct(I.brandCvrPct)],
+      ['Non-brand CPC / CVR', usd(I.nonCpc, 2) + ' / ' + pct(I.nonCvrPct)],
+      ['AOV / margin', usd(I.aov) + ' / ' + pct(M.m, 0)],
+      ['Organic overlap', pct(M.o)],
+      ['Shift test', pct(M.sh, 0) + ' of brand budget']
+    ];
+    var outRows = [
+      ['Brand iROAS', f2(M.iRoas) + '× (reported ' + f2(M.brandRoas) + '×, floor ' + f2(M.floor) + '×)'],
+      ['Break-even overlap', pct(M.beOverlap)],
+      ['Cannibalized brand orders', grp(M.cannOrders) + ' of ' + grp(M.brandOrders) + ' (' + usd(M.cannRevenue) + ')'],
+      ['Brand spend behind organic', usd(M.brandSpendOrganic)],
+      ['Non-brand ROAS', f2(M.nonRoas) + '×'],
+      ['Truly incremental ROAS', f2(M.trueRoas) + '× (reported ' + f2(M.reportedRoas) + '×)'],
+      ['Contribution overstated', usd(M.overstated) + ' a month'],
+      ['Shift ' + pct(M.sh, 0), usdSign(M.deltaContribution) + ' a month · true ROAS ' + f2(M.trueRoasAfter) + '×'],
+      ['True cost per order', usd(M.trueCpa, 2) + ' (reported ' + usd(M.reportedCpa, 2) + ')'],
+      ['Gates passed', M.gates + ' of 5']
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-overlap', overlapHtml);
+    setHtml('pr-dollar', dollarHtml);
+    var lh = '';
+    ledgerRows(M).forEach(function(r){
+      lh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[3]) + '</td><td class="num">' + esc(r[4]) + '</td><td class="num">' + esc(r[5]) + '</td></tr>';
+    });
+    setHtml('pr-ledger', lh);
+    var rh = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.better ? 'BETTER' : (r.worse ? 'WORSE' : 'FLAT'));
+      rh += '<tr><td>' + esc(pct(r.s, 1)) + '</td><td class="num">' + esc(f2(r.trueRoas) + '×') + '</td><td class="num">' + esc(usd(r.contrib)) + '</td><td>' + esc(read) + '</td></tr>';
+    });
+    setHtml('pr-ladder', rh);
+    var mh = '';
+    moneyRows(M).forEach(function(r){
+      mh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>';
+    });
+    setHtml('pr-money', mh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the budget ledger and the brand-share ladder.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__brandsearch = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
