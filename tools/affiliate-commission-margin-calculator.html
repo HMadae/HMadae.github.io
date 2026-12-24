@@ -1,0 +1,1677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiliate commission, code discount &amp; CAC calculator — what a 20% commission really costs</title>
+<meta name="description" content="Free affiliate commission calculator: enter tracked orders, AOV, COGS %, commission %, code discount %, platform fee %, return rate, new-customer share, paid CAC and program cost. Get the effective take, cost as a share of gross profit, incremental CAC against paid media, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/affiliate-commission-margin-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Affiliate commission, code discount &amp; CAC calculator">
+<meta property="og:description" content="1,800 tracked orders at $62 with a 20% commission and a 10% code take 23.2% of net revenue and 38.0% of gross profit — $21.62 a new customer against $42 paid. Five gates, Fix #1 and a commission ladder.">
+<meta property="og:url" content="https://hmadae.github.io/tools/affiliate-commission-margin-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-affiliate-commission-margin-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Affiliate commission, code discount &amp; CAC calculator">
+<meta name="twitter:description" content="Free, no login: enter tracked orders, AOV, COGS %, commission %, code %, platform fee %, returns, new-customer share, paid CAC and program cost. Get the effective take, the margin share, incremental CAC, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-affiliate-commission-margin-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- inventory reorder point, cash cycle & ad budget cap calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:17px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.7px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.1px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:86px}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Affiliate & Creator Commission Margin Calculator","url":"https://hmadae.github.io/tools/affiliate-commission-margin-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for affiliate and creator commission programs: enter tracked orders per month, AOV, COGS %, commission %, code discount %, platform fee %, return rate, new-customer share, paid-media CAC and the fixed monthly program cost. Get the effective take, program cost as a share of gross profit, incremental CAC against paid media, commission ceilings, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-24","availability":"https://schema.org/InStock"},"featureList":["Inputs: monthly affiliate-tracked orders, AOV, COGS % of AOV, commission % of order value, code discount %, platform or network fee %, return rate %, new-customer share %, paid-media CAC and fixed monthly program cost","Gross profit = kept GMV after returns and code - COGS; program cost = commission + platform fee + fixed program cost","Effective take = program cost ÷ net revenue; margin drag = program cost ÷ gross profit; incremental CAC = program cost ÷ new customers","Commission ceilings: the commission at which cost reaches 40% of gross profit, the take reaches 30% of net revenue, or CAC reaches paid-media CAC","Five gates: return rate ≤ 10% of tracked orders, program cost ≤ 40% of gross profit, effective take ≤ 30% of net revenue, incremental CAC ≤ paid-media CAC, ≥ 1,000 affiliate orders in the month","Six verdicts (returns over the line, commission drains the margin, take over the line, affiliate dearer than paid, thin data, affiliate cheaper than paid), Fix #1 and three checks","Two SVG charts: incremental CAC vs new-customer share against the paid-media CAC, and what $100 of tracked affiliate GMV keeps","Program ledger, commission-rate ladder and break-even lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (10 inputs in the URL) and a printable one-page summary","Six presets: affiliate cheaper than paid, commission and code stack, dearer than paid media, returns over the line, take over 30% and thin data","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Affiliate commission, code discount & CAC calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the effective take different from the commission rate?","acceptedAnswer":{"@type":"Answer","text":"The commission rate is a percentage of net revenue; the effective take adds the platform fee and the fixed program cost to it. On the default store 20% commission is $19,284, the 2% platform fee $1,928 and the fixed cost $1,200 — $22,413 against $96,422 of net revenue, a 23.2% effective take and 38.0% of gross profit."}},{"@type":"Question","name":"Why is the cost measured as a share of gross profit?","acceptedAnswer":{"@type":"Answer","text":"Because gross profit is what the program is paid from. On the default store program cost is $22,413 against $58,925 of gross profit after the code — 38.0%. The 40% line is the point where the affiliate channel keeps less than 60 cents of every gross-profit dollar it touches."}},{"@type":"Question","name":"How is incremental CAC calculated?","acceptedAnswer":{"@type":"Answer","text":"Program cost ÷ new customers. On the default store 60% of 1,728 kept orders are new — 1,037 new customers — and $22,413 ÷ 1,037 = $21.62 against $42.00 through paid media. Commission paid on returning-customer orders is included in the cost; that is the part of the bill that does not acquire anyone."}},{"@type":"Question","name":"What commission can the program afford?","acceptedAnswer":{"@type":"Answer","text":"Three ceilings: the commission at which program cost reaches 40% of gross profit (21.20% here), the commission at which the take reaches 30% of net revenue (26.76%), and the commission at which CAC reaches paid media ($41.92%). The first line to break is the 40% of gross profit line, so 21.20% is the ceiling — you are at 20.0%."}},{"@type":"Question","name":"Why does the code discount matter so much?","acceptedAnswer":{"@type":"Answer","text":"It comes out of revenue before COGS is paid, so every point of code is a point of gross profit. On the Fashion preset a 20% code and 25% commission put program cost at 61.4% of gross profit — $13,114 over the line. Cutting the code to zero only gets the cost to 49.9% there; the commission has to come down to 14.84%."}},{"@type":"Question","name":"What happens when the return rate goes over 10%?","acceptedAnswer":{"@type":"Answer","text":"Returns over the line are a quality problem first: the Apparel preset returns 14% of tracked orders — 224 of 1,600 — which is $16,128 of tracked GMV shipped, packed and processed. At 10% the store keeps 64 more orders, gross profit goes from $51,517 to $53,914 and contribution from $35,023 to $36,698."}},{"@type":"Question","name":"What does the new-customer share change?","acceptedAnswer":{"@type":"Answer","text":"It is the denominator of the CAC comparison. On the Supplements preset only 15% of kept orders are new, so $14,684 of program cost buys 218 new customers at $67.28 each against $40 paid. At 25.2% the CAC reaches parity; at 7.82% the commission would do the same at today’s share."}},{"@type":"Question","name":"Is a 40% cost line or a 30% take line too strict?","acceptedAnswer":{"@type":"Answer","text":"They are planning lines printed on the page so you can argue with them. A creator program that also produces content you run as paid ads can be worth more than the commission math shows; a pure code-only affiliate that mostly reaches existing customers is worth less. Change the new-customer share and the paid CAC to match what you actually observe."}},{"@type":"Question","name":"Why 1,000 orders as the data line?","acceptedAnswer":{"@type":"Answer","text":"Under 1,000 affiliate orders a month a single return moves the return rate too far to judge a program. The New program preset runs 320 orders, where one return moves the rate by 0.31 points. Pool the last 90 days — about 960 orders — or wait for 1,000 orders, $64,000 of tracked GMV at a $64 AOV."}},{"@type":"Question","name":"Does the calculator connect to my store or affiliate network?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 10 inputs in the URL, Copy CSV hands the program ledger and the commission ladder to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Affiliate commission, code discount &amp; CAC calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · affiliate &amp; creator programs · no login · runs in your browser</p>
+    <h1>A 20% affiliate commission plus a 10% code and a 2% platform fee costs 38.0% of gross profit, not 20% — $21.62 a new customer against $42 paid</h1>
+    <p class="lede"><strong>1,800 affiliate-tracked orders at $62 with a 20% commission and a 10% code is $111,600 of GMV, $96,422 of net revenue and $58,925 of gross profit.</strong> Commission ($19,284), the platform fee ($1,928) and a $1,200 program cost come to <strong>$22,413</strong> a month — an <strong>effective take of 23.2%</strong> and <strong>38.0% of gross profit</strong>. It brings 1,037 new customers at a <strong>$21.62 incremental CAC</strong> against $42 through paid media, leaving $36,512 of contribution. This calculator puts the take, the margin share, incremental CAC, five gates and Fix #1 on your own numbers.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">Skincare · affiliate cheaper than paid</button>
+      <button class="preset" type="button" data-preset="codeStacked">Fashion · commission and code stack</button>
+      <button class="preset" type="button" data-preset="cacWorse">Supplements · dearer than paid media</button>
+      <button class="preset" type="button" data-preset="returnsOut">Apparel · returns over the line</button>
+      <button class="preset" type="button" data-preset="takeOver">High-margin set · take over 30%</button>
+      <button class="preset" type="button" data-preset="thinData">New program · thin data</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The program and the order</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="orders">Affiliate orders <span>orders / mo</span></label>
+            <input id="orders" type="number" min="100" max="10000000" step="50" value="1800" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="aov">Average order value <span>$</span></label>
+            <input id="aov" type="number" min="1" max="10000" step="1" value="62" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cogsPct">COGS <span>% of AOV</span></label>
+            <input id="cogsPct" type="number" min="1" max="95" step="1" value="35" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="commPct">Commission <span>% of order value</span></label>
+            <input id="commPct" type="number" min="0" max="60" step="1" value="20" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="codePct">Affiliate code <span>% off</span></label>
+            <input id="codePct" type="number" min="0" max="50" step="1" value="10" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="platformPct">Platform fee <span>% of order value</span></label>
+            <input id="platformPct" type="number" min="0" max="10" step="0.5" value="2" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">Quality, and the comparison with paid media</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="returnPct">Return rate <span>% of tracked orders</span></label>
+            <input id="returnPct" type="number" min="0" max="50" step="1" value="4" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="newPct">New-customer share <span>% of kept orders</span></label>
+            <input id="newPct" type="number" min="1" max="100" step="5" value="60" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="paidCac">Paid-media CAC <span>$ / new customer</span></label>
+            <input id="paidCac" type="number" min="1" max="10000" step="1" value="42" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="programCost">Fixed program cost <span>$ a month</span></label>
+            <input id="programCost" type="number" min="0" max="1000000" step="50" value="1200" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Net revenue</b> = kept orders × AOV × (1 − code %). <b>Gross profit</b> = net revenue − COGS. <b>Program cost</b> = commission + platform fee + fixed program cost. <b>Effective take</b> = program cost ÷ net revenue. <b>Margin drag</b> = program cost ÷ gross profit. <b>Incremental CAC</b> = program cost ÷ new customers. <b>Commission ceiling</b> = the commission at which the first line breaks.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-take"><div class="k">Effective take</div><div class="v" id="st-take">—</div><div class="s" id="st-take-s">—</div></div>
+          <div class="stat" id="stat-drag"><div class="k">Cost as % of gross profit</div><div class="v" id="st-drag">—</div><div class="s" id="st-drag-s">—</div></div>
+          <div class="stat" id="stat-cac"><div class="k">Incremental CAC</div><div class="v" id="st-cac">—</div><div class="s" id="st-cac-s">—</div></div>
+          <div class="stat" id="stat-newcust"><div class="k">New customers</div><div class="v" id="st-newcust">—</div><div class="s" id="st-newcust-s">—</div></div>
+          <div class="stat" id="stat-progcost"><div class="k">Program cost a month</div><div class="v" id="st-progcost">—</div><div class="s" id="st-progcost-s">—</div></div>
+          <div class="stat" id="stat-contrib"><div class="k">Contribution after the program</div><div class="v" id="st-contrib">—</div><div class="s" id="st-contrib-s">—</div></div>
+          <div class="stat" id="stat-headroom"><div class="k">Commission ceiling</div><div class="v" id="st-headroom">—</div><div class="s" id="st-headroom-s">—</div></div>
+          <div class="stat" id="stat-allin"><div class="k">All-in cost incl. code</div><div class="v" id="st-allin">—</div><div class="s" id="st-allin-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Incremental CAC vs new-customer share — where paid media gets cheaper</h2>
+        <div class="chart" id="cac-chart">—</div>
+        <p class="calc-note" id="cac-note">—</p>
+
+        <h2 style="margin-top:20px">What $100 of tracked affiliate GMV keeps</h2>
+        <div class="chart" id="keep-chart">—</div>
+        <p class="calc-note" id="keep-note">—</p>
+
+        <h2 style="margin-top:20px">The program ledger — where the gross profit goes</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Per month</th><th class="hide-sm">Per kept order</th><th class="hide-sm">% of gross profit</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The commission-rate ladder</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Commission</th><th class="hide-sm">Take</th><th class="hide-sm">% of GP</th><th>CAC</th><th class="hide-sm">Contribution</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">What would move this program inside the lines</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · UGC &amp; Influencer Seeding OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">An affiliate commission is the same question as a seeding parcel: what does one creator cost, and what does the traffic they send have to return? <b>UGC &amp; Influencer Seeding OS</b> is the 11-tab Google Sheets and Excel workbook that runs a 60-creator pipeline — shipment and cost ledger, usage-rights tracker, affiliate code attribution, whitelisting ROAS judged SCALE / ITERATE / CUT, a weighted scorecard, a 13-week dashboard and Apps Script D+7 / D+14 reminders. Put the commission ceiling this calculator finds into your affiliate tier table. <b>$29 Solo · $49 Agency</b>, 9 files, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ugc-influencer-seeding-os" rel="noopener">See the Seeding OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ugc-influencer-seeding-os.html">What’s inside the 11 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter. Net revenue is kept orders × AOV × (1 − code %); gross profit is net revenue − COGS; program cost is commission + platform fee + fixed program cost; the effective take is program cost ÷ net revenue; the margin drag is program cost ÷ gross profit; incremental CAC is program cost ÷ new customers. It does not read a Shopify, affiliate network or ad account. Press a preset to see a worked month, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">“20% affiliate commission” is not a 20% cost. On an order paid with the creator’s 10% code, 20% of the net order plus a 2% platform fee and a fixed program cost is <b>23.2% of net revenue</b> and <b>38.0% of gross profit</b>. On a $62 AOV store with 1,800 tracked orders a month that is <b>$22,413</b> a month, and it brings 1,037 new customers — a <b>$21.62 incremental CAC</b> against $42 through paid media. This is the arithmetic on the free Affiliate &amp; Creator Commission Margin Calculator: take one store, one month — tracked orders, AOV, COGS %, commission %, code discount %, platform fee %, return rate, new-customer share, paid CAC and the fixed program cost — and get the effective take, the cost as a share of gross profit, incremental CAC, five gates and Fix #1.</p>
+
+    <p>The numbers below come from one fictional store — a Skincare shop — and the six presets on the page, each of which puts one failure beside it. Every figure is printed on the page so you can argue with it.</p>
+
+    <h2>What a 20% commission really is</h2>
+    <p>Start with the month. 1,800 affiliate-tracked orders at a $62 average order value is <b>$111,600</b> of GMV. At a 4% return rate, 72 orders come back and 1,728 are kept — <b>$107,136</b> of kept GMV. The affiliate code is 10% off, so <b>$10,714</b> leaves before anything else: net revenue is <b>$96,422</b>. COGS at 35% of the kept order value is $37,498, leaving <b>$58,925</b> of gross profit.</p>
+    <p>Now the program. Commission is 20% of net revenue — <b>$19,284</b>. The platform fee is 2% of net revenue — <b>$1,928</b>. The fixed program cost (the app subscription and the time that runs it) is <b>$1,200</b>. Program cost: <b>$22,413</b> a month. That is <b>23.2% of net revenue</b> and <b>38.0% of gross profit</b>. Add the code and the all-in cost of this channel is $33,127 — 34.4% of net revenue and 56.2% of gross profit.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">effective take = (commission + platform fee + fixed cost) ÷ net revenue</p>
+    <p>Per kept order that is $55.80 of net revenue, $11.16 of commission, $1.12 of platform fee, $0.69 of fixed cost and $6.20 of code discount — $12.97 of program cost against $34.10 of gross profit before the code. The margin number is the one that matters: a 38% share of gross profit is not a 20% line item.</p>
+
+    <h2>What one new customer costs</h2>
+    <p>Commission is paid on every order the link tracks, but only some of those orders are new customers. On the default store 60% of the 1,728 kept orders are new — <b>1,037 new customers</b> a month. The program costs $22,413, so the incremental CAC is <b>$21.62</b> a new customer against <b>$42.00</b> through paid media. That is the number to compare with ads, not the commission rate.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">incremental CAC = program cost ÷ (kept orders × new-customer share)</p>
+    <p>The other 40% of the cost — <b>$8,965</b> a month — goes on orders from returning customers, who would have come back anyway. That is not automatically waste (a creator’s reminder may be what brought them back), but it is the part of the bill paid without acquiring anyone. If only 15% of orders were new, the same $14,684 program would cost <b>$67.28</b> a new customer — the Supplements preset — and the fix would be a commission tier that pays full rate on a first order and a smaller rate after it.</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails a program on five checks: <b>return rate ≤ 10% of tracked orders · program cost ≤ 40% of gross profit · effective take ≤ 30% of net revenue · incremental CAC ≤ paid-media CAC · at least 1,000 affiliate orders in the month</b>. On the default all five pass: 4.0% ≤ 10%; 38.0% ≤ 40%; 23.2% ≤ 30%; $21.62 ≤ $42.00; 1,800 ≥ 1,000 — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. A return rate over 10% is <b>returns over the line</b> — the traffic is being paid for twice. Program cost over 40% of gross profit is <b>commission drains the margin</b> — the commission and the code no longer fit inside the product. A take over 30% of net revenue is <b>take over the line</b> — the rate may look normal but it is eating the revenue line. A CAC above paid media is <b>affiliate dearer than paid</b> — the program is mostly paying commission on existing customers. And under 1,000 orders is <b>thin data</b> — one return moves the rate too far to judge.</p>
+
+    <h2>Where the $58,925 of gross profit goes</h2>
+    <ul>
+      <li><b>Gross profit before the code (kept GMV − COGS)</b> — $69,638 a month, $40.30 a kept order, 118.2% of gross profit after the code.</li>
+      <li><b>Code discount (10% off)</b> — $10,714 a month, $6.20 a kept order, 18.2%.</li>
+      <li><b>Commission (20% of net revenue)</b> — $19,284 a month, $11.16 a kept order, 32.7%.</li>
+      <li><b>Platform fee + fixed program cost</b> — $3,128 a month, $1.81 a kept order, 5.3%.</li>
+      <li><b>Contribution after the code and the program</b> — +$36,512 a month, $21.13 a kept order, 62.0%.</li>
+    </ul>
+    <p>Read it as a waterfall: the kept order earns $40.30 before any discount, the code and the commission take $17.36 of it, the platform and fixed cost $1.81, and $21.13 reaches the business. On $100 of tracked affiliate GMV the path is $96.00 kept, $86.40 after the code, $52.80 of gross profit and $32.72 of contribution — the dashed floor at $31.68 is 60% of gross profit, the point where program cost reaches 40%.</p>
+
+    <h2>The commission-rate ladder for the default store</h2>
+    <ul>
+      <li><b>0% commission</b> — take 3.2% · cost 5.3% of GP · CAC $3.02 · contribution $55,796 · CLEAR</li>
+      <li><b>10% commission</b> — take 13.2% · cost 21.7% of GP · CAC $12.32 · contribution $46,154 · CLEAR</li>
+      <li><b>15% commission</b> — take 18.2% · cost 29.9% of GP · CAC $16.97 · contribution $41,333 · CLEAR</li>
+      <li><b>20% commission</b> — take 23.2% · cost 38.0% of GP · CAC $21.62 · contribution $36,512 · CLEAR · YOURS</li>
+      <li><b>25% commission</b> — take 28.2% · cost 46.2% of GP · CAC $26.27 · contribution $31,691 · OVER</li>
+      <li><b>30% commission</b> — take 33.2% · cost 54.4% of GP · CAC $30.92 · contribution $26,870 · OVER</li>
+      <li><b>40% commission</b> — take 43.2% · cost 70.8% of GP · CAC $40.22 · contribution $17,227 · OVER</li>
+    </ul>
+    <p>Seven commission rates from 0% to 40%, plus yours, at the same $96,422 of net revenue and 1,037 new customers. A row is CLEAR when the take is under 30%, program cost is under 40% of gross profit and the CAC is under $42 paid — all three at once. The first line to break here is the 40% of gross profit line, at a <b>21.20%</b> commission: you are 1.2 points from it. Contribution hits zero at 59.9%.</p>
+
+    <h2>Six affiliate profiles, six verdicts</h2>
+    <ul>
+      <li><b>Skincare — affiliate cheaper than paid (default).</b> 1,800 orders · $62 · 35% COGS · 20% commission · 10% code · 2% platform · 4% returns · 60% new · $42 paid CAC · $1,200 fixed. Take <b>23.2%</b>, cost <b>38.0%</b> of gross profit, CAC <b>$21.62</b> vs $42, contribution $36,512 — <b>5 of 5 gates</b>.</li>
+      <li><b>Fashion — commission and code stack.</b> 2,200 orders · $78 · 42% COGS · 25% commission · 20% code · 3% platform · 6% returns · 45% new · $55 paid CAC · $1,500 fixed. Commission $32,261 plus code $32,261 is <b>$69,893</b> — program cost alone is <b>61.4%</b> of the $61,296 gross profit, $13,114 over the line. The commission can be at most <b>14.84%</b>; the code alone cannot fix it (at a zero code the cost is still 49.9% of gross profit).</li>
+      <li><b>Supplements — dearer than paid media.</b> 1,500 orders · $60 · 25% COGS · 15% commission · 5% code · 1.5% platform · 3% returns · <b>15% new</b> · $40 paid CAC · $1,000 fixed. The program costs $14,684 for 218 new customers: <b>$67.28</b> against $40 paid. 85.0% of the cost ($12,482) lands on returning-customer orders. CAC parity needs a 25.2% new share — or a <b>7.82%</b> commission at today’s share.</li>
+      <li><b>Apparel — returns over the line.</b> 1,600 orders · $72 · 40% COGS · 15% commission · 8% code · 2% platform · <b>14% returns</b> · 50% new · $50 paid CAC · $1,000 fixed. 224 orders come back a month. At 10.0% the store keeps 64 more orders: gross profit $51,517 → $53,914, contribution $35,023 → $36,698, CAC $23.98 → $23.91.</li>
+      <li><b>High-margin set — take over the line.</b> 1,200 orders · $85 · 14% COGS · 30% commission · 0% code · 3% platform · 3% returns · 55% new · $60 paid CAC · $800 fixed. Cost is 39.3% of gross profit — inside that line — but the take is <b>33.8% of net revenue</b>, $3,768 over the 30% line. The commission can be at most <b>26.19%</b>; the $800 fixed cost and 3% platform no longer fit beside a 30% commission.</li>
+      <li><b>New program — thin data.</b> 320 orders · $64 · 34% COGS · 18% commission · 10% code · 2% platform · 4% returns · 65% new · $40 paid CAC · $600 fixed. Take 23.4%, cost 37.6% of gross profit, CAC $20.73 — but only <b>320 orders</b>, under the 1,000-order line. One return moves the return rate 0.31 points.</li>
+    </ul>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>Incremental CAC vs new-customer share</b> is the CAC at every new-customer share from 5% to 100% at the program cost you entered: CAC = program cost ÷ (kept orders × share). The amber dashed line is the paid-media CAC. The red dashed vertical and the shaded block end at 30.9% — below that share the affiliate program is dearer than ads. The dot is your program at 60%, $21.62.</li>
+      <li><b>What $100 of tracked affiliate GMV keeps</b> is five bars: tracked GMV ($100.00), kept after returns ($96.00), after the code ($86.40), gross profit ($52.80) and contribution ($32.72). The amber dashed line is $31.68 — 60% of gross profit, the floor at the 40% cost line. A red contribution bar means the program cost has crossed it.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read a Shopify, affiliate network, creator platform or ad account. Every number is one you type from your own reports.</li>
+      <li>It assumes the platform fee and commission are charged on the discounted order value and are reversed on a return. A network that pays on full price, or keeps its fee on a return, costs more than shown.</li>
+      <li>It assumes the new-customer share is the only overlap with organic demand. A creator whose code is shared on a brand’s own deals page is paying commission on orders that would have happened anyway.</li>
+      <li>It prices one month at one commission tier. Tiered rates (first order, repeat order, lifetime), a rising tier as volume grows or a bonus for launches all change the average.</li>
+      <li>The 10% return line, the 40% of gross profit line and the 30% take line are planning thresholds, not laws. They are printed on the page so you can argue with them.</li>
+      <li>It ignores LTV after the first order: a customer acquired at a $21.62 CAC may be worth more than one at $42, and the opposite. Retention is a separate calculator.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — twenty-six free calculators, builders and checkers plus five Apify actors</a>
+    <a href="influencer-seeding-roi-calculator.html"><span>Free calculator</span>UGC &amp; influencer seeding ROI calculator — the gift and usage rights before the commission</a>
+    <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — the 1 ÷ margin floor behind every CAC comparison</a>
+    <a href="retention-ltv-payback-calculator.html"><span>Free calculator</span>Email/SMS retention &amp; LTV payback calculator — what a new customer is worth after the first order</a>
+    <a href="discount-bundle-ltv-calculator.html"><span>Free calculator</span>Discount, bundle &amp; LTV:CAC calculator — what a discount actually leaves</a>
+    <a href="payment-fee-chargeback-calculator.html"><span>Free calculator</span>Payment fee, chargeback &amp; payment-rail calculator — the other cost that leaves before the margin</a>
+    <a href="inventory-cash-cycle-calculator.html"><span>Free calculator</span>Inventory reorder point, cash cycle &amp; ad budget cap calculator — the cash side of growth</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">UGC &amp; Influencer Seeding OS · $29 Solo / $49 Agency · Excel + Google Sheets + Apps Script</p>
+    <h2>A commission ceiling is only useful if you track who earned it.</h2>
+    <p><strong>UGC &amp; Influencer Seeding OS</strong> is the 11-tab workbook that runs a creator program end to end: a 60-creator pipeline, shipment and cost ledger, usage-rights tracker, affiliate code attribution, whitelisting ROAS judged SCALE / ITERATE / CUT, a weighted scorecard, a 13-week dashboard and Apps Script D+7 / D+14 reminders. It opens in Excel 2019+ and Google Sheets, and nothing logs in to an ad account — you paste your own exports.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ugc-influencer-seeding-os" rel="noopener">See the Seeding OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ugc-influencer-seeding-os.html">What’s inside the 11 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">Or Ad Profit OS — $29 →</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (1 brand) or $49 Agency (unlimited client campaigns) · 9 files · instant download · 30-day refund. The checkout always shows the current price.</p>
+  </div>
+</div>
+<h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How is the effective take different from the commission rate?</summary><div class="a"><p>The commission rate is a percentage of net revenue; the effective take adds the platform fee and the fixed program cost to it. On the default store 20% commission is $19,284, the 2% platform fee $1,928 and the fixed cost $1,200 — $22,413 against $96,422 of net revenue, a 23.2% effective take and 38.0% of gross profit.</p></div></details>
+      <details><summary>Why is the cost measured as a share of gross profit?</summary><div class="a"><p>Because gross profit is what the program is paid from. On the default store program cost is $22,413 against $58,925 of gross profit after the code — 38.0%. The 40% line is the point where the affiliate channel keeps less than 60 cents of every gross-profit dollar it touches.</p></div></details>
+      <details><summary>How is incremental CAC calculated?</summary><div class="a"><p>Program cost ÷ new customers. On the default store 60% of 1,728 kept orders are new — 1,037 new customers — and $22,413 ÷ 1,037 = $21.62 against $42.00 through paid media. Commission paid on returning-customer orders is included in the cost; that is the part of the bill that does not acquire anyone.</p></div></details>
+      <details><summary>What commission can the program afford?</summary><div class="a"><p>Three ceilings: the commission at which program cost reaches 40% of gross profit (21.20% here), the commission at which the take reaches 30% of net revenue (26.76%), and the commission at which CAC reaches paid media ($41.92%). The first line to break is the 40% of gross profit line, so 21.20% is the ceiling — you are at 20.0%.</p></div></details>
+      <details><summary>Why does the code discount matter so much?</summary><div class="a"><p>It comes out of revenue before COGS is paid, so every point of code is a point of gross profit. On the Fashion preset a 20% code and 25% commission put program cost at 61.4% of gross profit — $13,114 over the line. Cutting the code to zero only gets the cost to 49.9% there; the commission has to come down to 14.84%.</p></div></details>
+      <details><summary>What happens when the return rate goes over 10%?</summary><div class="a"><p>Returns over the line are a quality problem first: the Apparel preset returns 14% of tracked orders — 224 of 1,600 — which is $16,128 of tracked GMV shipped, packed and processed. At 10% the store keeps 64 more orders, gross profit goes from $51,517 to $53,914 and contribution from $35,023 to $36,698.</p></div></details>
+      <details><summary>What does the new-customer share change?</summary><div class="a"><p>It is the denominator of the CAC comparison. On the Supplements preset only 15% of kept orders are new, so $14,684 of program cost buys 218 new customers at $67.28 each against $40 paid. At 25.2% the CAC reaches parity; at 7.82% the commission would do the same at today’s share.</p></div></details>
+      <details><summary>Is a 40% cost line or a 30% take line too strict?</summary><div class="a"><p>They are planning lines printed on the page so you can argue with them. A creator program that also produces content you run as paid ads can be worth more than the commission math shows; a pure code-only affiliate that mostly reaches existing customers is worth less. Change the new-customer share and the paid CAC to match what you actually observe.</p></div></details>
+      <details><summary>Why 1,000 orders as the data line?</summary><div class="a"><p>Under 1,000 affiliate orders a month a single return moves the return rate too far to judge a program. The New program preset runs 320 orders, where one return moves the rate by 0.31 points. Pool the last 90 days — about 960 orders — or wait for 1,000 orders, $64,000 of tracked GMV at a $64 AOV.</p></div></details>
+      <details><summary>Does the calculator connect to my store or affiliate network?</summary><div class="a"><p>No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 10 inputs in the URL, Copy CSV hands the program ledger and the commission ladder to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the orders, AOV, COGS %, commission, code, platform fee, return rate, new-customer share, paid CAC and program cost you enter. Commission and platform fees are assumed to fall on the discounted order value and to reverse on a return.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 26 free tools + 5 actors</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · AFFILIATE COMMISSION, CODE DISCOUNT &amp; CAC CALCULATOR</p>
+  <p class="pr-title">The effective take, the margin share, incremental CAC and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The program, the order and the comparison</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-cac"></div>
+    <div class="chart" id="pr-keep"></div>
+  </div>
+  <table><thead><tr><th>Line</th><th>Per month</th><th>Per kept order</th><th>% of gross profit</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+  <table><thead><tr><th>Commission</th><th>Take</th><th>% of GP</th><th>CAC</th><th>Contribution</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. Commission and platform fees are assumed to fall on the discounted order value and to reverse on a return. hmadae.github.io/tools/affiliate-commission-margin-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function usdSign(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (x > 0) return '+$' + usd(x, d).slice(1);
+    return usd(x, d);
+  }
+  function pct(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return (x * 100).toFixed(d).replace('-', '−') + '%';
+  }
+  function pp(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return x.toFixed(d).replace('-', '−') + '%';
+  }
+  function f1(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(1).replace('-', '−'); }
+  function f2(x){ return (x == null || !isFinite(x)) ? '—' : x.toFixed(2).replace('-', '−'); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+
+  var FIELD_IDS = ['orders', 'aov', 'cogsPct', 'commPct', 'codePct', 'platformPct', 'returnPct', 'newPct',
+    'paidCac', 'programCost'];
+  var MAXV = {orders: 10000000, aov: 10000, cogsPct: 95, commPct: 60, codePct: 50, platformPct: 10,
+    returnPct: 50, newPct: 100, paidCac: 10000, programCost: 1000000};
+  var MINV = {orders: 100, aov: 1, cogsPct: 1, commPct: 0, codePct: 0, platformPct: 0,
+    returnPct: 0, newPct: 1, paidCac: 1, programCost: 0};
+
+  var RETURN_LINE = 10.0;
+  var DRAG_LINE = 0.40;
+  var TAKE_LINE = 0.30;
+  var MIN_ORDERS = 1000;
+
+  var PRESETS = {
+    healthy: {orders: 1800, aov: 62, cogsPct: 35, commPct: 20, codePct: 10, platformPct: 2, returnPct: 4, newPct: 60, paidCac: 42, programCost: 1200},
+    codeStacked: {orders: 2200, aov: 78, cogsPct: 42, commPct: 25, codePct: 20, platformPct: 3, returnPct: 6, newPct: 45, paidCac: 55, programCost: 1500},
+    cacWorse: {orders: 1500, aov: 60, cogsPct: 25, commPct: 15, codePct: 5, platformPct: 1.5, returnPct: 3, newPct: 15, paidCac: 40, programCost: 1000},
+    returnsOut: {orders: 1600, aov: 72, cogsPct: 40, commPct: 15, codePct: 8, platformPct: 2, returnPct: 14, newPct: 50, paidCac: 50, programCost: 1000},
+    takeOver: {orders: 1200, aov: 85, cogsPct: 14, commPct: 30, codePct: 0, platformPct: 3, returnPct: 3, newPct: 55, paidCac: 60, programCost: 800},
+    thinData: {orders: 320, aov: 64, cogsPct: 34, commPct: 18, codePct: 10, platformPct: 2, returnPct: 4, newPct: 65, paidCac: 40, programCost: 600}
+  };
+
+  var WATCH = 'return rate ≤ 10% of tracked orders · program cost ≤ 40% of gross profit · effective take ≤ 30% of net revenue · incremental CAC ≤ paid-media CAC · ≥ 1,000 affiliate orders in the month';
+
+  var LADDER_COMM = [0, 10, 15, 20, 25, 30, 40];
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    return o;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M); M.ladder = [];
+      return M;
+    }
+    var i, k;
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (typeof inp[k] !== 'number' || !isFinite(inp[k])) return bad();
+    }
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (inp[k] > MAXV[k] || inp[k] < MINV[k]) return bad();
+    }
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id] + 0; });
+    M.inp = I;
+
+    var ret = I.returnPct / 100;
+    var code = I.codePct / 100;
+    var cogsPct = I.cogsPct / 100;
+    var comm = I.commPct / 100;
+    var platPct = I.platformPct / 100;
+    var newShare = I.newPct / 100;
+
+    var keep = 1 - ret;
+    var keptOrders = I.orders * keep;
+    var gmv = I.orders * I.aov;
+    var keptGmv = keptOrders * I.aov;
+    var discount = keptGmv * code;
+    var netRev = keptGmv * (1 - code);
+    var cogs = keptGmv * cogsPct;
+    var grossProfit = netRev - cogs;
+    var gpBeforeCode = keptGmv - cogs;
+
+    var commission = netRev * comm;
+    var platform = netRev * platPct;
+    var fixed = I.programCost;
+    var progCost = commission + platform + fixed;
+    var allInCost = progCost + discount;
+
+    var take = progCost / netRev;
+    var allInTake = allInCost / netRev;
+    var drag = grossProfit > 1e-9 ? progCost / grossProfit : null;
+    var allInDrag = grossProfit > 1e-9 ? allInCost / grossProfit : null;
+    var contribution = grossProfit - progCost;
+    var contributionMargin = contribution / netRev;
+
+    var newCust = keptOrders * newShare;
+    var cac = progCost / newCust;
+    var allInCac = allInCost / newCust;
+    var cacGap = cac - I.paidCac;
+    var cacRatio = cac / I.paidCac;
+
+    var netRevPerOrder = netRev / keptOrders;
+    var commPerOrder = commission / keptOrders;
+    var platPerOrder = platform / keptOrders;
+    var fixedPerOrder = fixed / keptOrders;
+    var codePerOrder = discount / keptOrders;
+    var progPerOrder = progCost / keptOrders;
+    var contributionPerOrder = contribution / keptOrders;
+    var contributionPerNew = contribution / newCust;
+
+    var waste = progCost * (1 - newShare);
+    var wasteShare = 1 - newShare;
+    var fixedShare = progCost > 1e-9 ? fixed / progCost : null;
+
+    var maxCommCac = (I.paidCac * newCust - platform - fixed) / netRev * 100;
+    var maxCommDrag = grossProfit > 1e-9 ? (DRAG_LINE * grossProfit - platform - fixed) / netRev * 100 : null;
+    var maxCommTake = (TAKE_LINE * netRev - platform - fixed) / netRev * 100;
+    var cands = maxCommDrag != null ? [maxCommCac, maxCommTake, maxCommDrag] : [maxCommCac, maxCommTake];
+    var maxComm = Math.min.apply(null, cands);
+    var commHeadroomPts = maxComm - I.commPct;
+    var breakEvenComm = netRev > 1e-9 ? (grossProfit - fixed) / netRev * 100 : null;
+
+    var minNewForCac = progCost / (I.paidCac * keptOrders);
+    var maxFixedForCac = I.paidCac * newCust - commission - platform;
+    var maxFixedForDrag = grossProfit > 1e-9 ? (DRAG_LINE * grossProfit - commission - platform) : null;
+    var maxFixedForTake = TAKE_LINE * netRev - commission - platform;
+
+    var den = DRAG_LINE - (comm + platPct);
+    var codeCeilDrag = null;
+    if (den > 1e-9 && keptGmv > 1e-9){
+      var xAt = (fixed + DRAG_LINE * cogs) / den;
+      if (xAt <= keptGmv) codeCeilDrag = 1 - xAt / keptGmv;
+    }
+    var dragAtZeroCode = (keptGmv - cogs) > 1e-9 ? (keptGmv * (comm + platPct) + fixed) / (keptGmv - cogs) : null;
+    var platCeilTake = (TAKE_LINE * netRev - commission - fixed) / netRev;
+
+    var atLine = null;
+    if (ret > RETURN_LINE / 100 + 1e-9){
+      var ko2 = I.orders * (1 - RETURN_LINE / 100);
+      var kg2 = ko2 * I.aov;
+      var nr2 = kg2 * (1 - code);
+      var gp2 = nr2 - kg2 * cogsPct;
+      var pc2 = nr2 * (comm + platPct) + fixed;
+      var nc2 = ko2 * newShare;
+      atLine = {keptOrders: ko2, keptGmv: kg2, netRev: nr2, grossProfit: gp2, progCost: pc2,
+        contribution: gp2 - pc2, cac: pc2 / nc2, newCust: nc2,
+        drag: gp2 > 1e-9 ? pc2 / gp2 : null, take: pc2 / nr2,
+        keptGain: ko2 - keptOrders, lessReturns: I.orders * ret - I.orders * RETURN_LINE / 100};
+    }
+
+    var per100 = {
+      gmv: 100,
+      kept: 100 * keep,
+      afterCode: 100 * keep * (1 - code),
+      grossProfit: 100 * grossProfit / gmv,
+      contribution: 100 * contribution / gmv,
+      floor: 100 * (1 - DRAG_LINE) * grossProfit / gmv
+    };
+
+    M.ret = ret; M.code = code; M.cogsPct = cogsPct; M.comm = comm; M.platPct = platPct; M.newShare = newShare;
+    M.keep = keep; M.keptOrders = keptOrders; M.gmv = gmv; M.keptGmv = keptGmv; M.discount = discount;
+    M.netRev = netRev; M.cogs = cogs; M.grossProfit = grossProfit; M.gpBeforeCode = gpBeforeCode;
+    M.commission = commission; M.platform = platform; M.fixed = fixed; M.progCost = progCost;
+    M.allInCost = allInCost; M.take = take; M.allInTake = allInTake; M.drag = drag; M.allInDrag = allInDrag;
+    M.contribution = contribution; M.contributionMargin = contributionMargin;
+    M.newCust = newCust; M.cac = cac; M.allInCac = allInCac; M.cacGap = cacGap; M.cacRatio = cacRatio;
+    M.netRevPerOrder = netRevPerOrder; M.commPerOrder = commPerOrder; M.platPerOrder = platPerOrder;
+    M.fixedPerOrder = fixedPerOrder; M.codePerOrder = codePerOrder; M.progPerOrder = progPerOrder;
+    M.contributionPerOrder = contributionPerOrder; M.contributionPerNew = contributionPerNew;
+    M.waste = waste; M.wasteShare = wasteShare; M.fixedShare = fixedShare;
+    M.maxCommCac = maxCommCac; M.maxCommDrag = maxCommDrag; M.maxCommTake = maxCommTake; M.maxComm = maxComm;
+    M.commHeadroomPts = commHeadroomPts; M.breakEvenComm = breakEvenComm;
+    M.minNewForCac = minNewForCac; M.maxFixedForCac = maxFixedForCac; M.maxFixedForDrag = maxFixedForDrag;
+    M.maxFixedForTake = maxFixedForTake; M.codeCeilDrag = codeCeilDrag; M.dragAtZeroCode = dragAtZeroCode;
+    M.platCeilTake = platCeilTake;
+    M.atLine = atLine; M.per100 = per100;
+
+    var eps = 1e-9;
+    M.g1 = I.returnPct <= RETURN_LINE + eps;
+    M.g2 = (grossProfit > 1e-9) && (drag != null) && (drag <= DRAG_LINE + eps);
+    M.g3 = take <= TAKE_LINE + eps;
+    M.g4 = cac <= I.paidCac + eps;
+    M.g5 = I.orders >= MIN_ORDERS - eps;
+    M.gates = (M.g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+
+    M.ladder = ladderRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    return M;
+  }
+
+  function makeRow(M, r, yours){
+    var I = M.inp;
+    var commission = M.netRev * r / 100;
+    var progCost = commission + M.platform + M.fixed;
+    var take = progCost / M.netRev;
+    var drag = M.grossProfit > 1e-9 ? progCost / M.grossProfit : null;
+    var cac = progCost / M.newCust;
+    var contribution = M.grossProfit - progCost;
+    var clear = (take <= TAKE_LINE + 1e-9) && (drag != null) && (drag <= DRAG_LINE + 1e-9) && (cac <= I.paidCac + 1e-9);
+    return {r: r, commission: commission, progCost: progCost, take: take, drag: drag, cac: cac,
+      contribution: contribution, yours: !!yours, clear: clear};
+  }
+
+  function ladderRows(M){
+    var mine = M.inp.commPct;
+    var vals = LADDER_COMM.concat([mine]);
+    vals.sort(function(a, b){ return a - b; });
+    var out = [], i;
+    for (i = 0; i < vals.length; i++){
+      var v = vals[i];
+      if (out.length && Math.abs(v - out[out.length - 1].r) <= 1e-9){
+        out[out.length - 1].yours = out[out.length - 1].yours || Math.abs(v - mine) < 1e-9;
+        continue;
+      }
+      out.push(makeRow(M, v, Math.abs(v - mine) < 1e-9));
+    }
+    return out;
+  }
+
+  function classify(M){
+    if (!M.ok){
+      var v = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.verdict = v; M.classKey = 'invalid';
+      return v;
+    }
+    var I = M.inp;
+    if (!M.g1){
+      v = {pill: 'RETURNS OVER THE LINE — ' + pp(I.returnPct, 1) + ' RETURN RATE vs THE 10% LINE · ' + grp(I.orders * M.ret) + ' OF ' + grp(I.orders) + ' TRACKED ORDERS COME BACK',
+        cls: 'pill--bad', key: 'returnsOut'};
+    } else if (!M.g2){
+      var dragTxt = M.drag != null ? pp(M.drag * 100, 1) : 'no gross profit';
+      v = {pill: 'COMMISSION DRAINS THE MARGIN — PROGRAM COST ' + dragTxt + ' OF GROSS PROFIT vs THE 40% LINE · ' + usd(M.progCost) + ' A MONTH',
+        cls: 'pill--bad', key: 'costDrains'};
+    } else if (!M.g3){
+      v = {pill: 'TAKE OVER THE LINE — ' + pp(M.take * 100, 1) + ' OF NET REVENUE vs THE 30% LINE · ' + usd(M.progCost) + ' A MONTH ON COMMISSION, PLATFORM AND FEES',
+        cls: 'pill--warn', key: 'takeOver'};
+    } else if (!M.g4){
+      v = {pill: 'AFFILIATE DEARER THAN PAID — CAC ' + usd(M.cac, 2) + ' vs ' + usd(I.paidCac, 2) + ' PAID MEDIA · ' + usd(M.progCost) + ' A MONTH FOR ' + grp(M.newCust) + ' NEW CUSTOMERS',
+        cls: 'pill--warn', key: 'cacWorse'};
+    } else if (!M.g5){
+      v = {pill: 'THIN DATA — ONLY ' + grp(I.orders) + ' AFFILIATE ORDERS IN THE MONTH (LINE 1,000)',
+        cls: 'pill--warn', key: 'thinData'};
+    } else {
+      v = {pill: 'AFFILIATE CHEAPER THAN PAID — TAKE ' + pp(M.take * 100, 1) + ' · ' + pp(M.drag * 100, 1) + ' OF GROSS PROFIT · CAC ' + usd(M.cac, 2) + ' vs ' + usd(I.paidCac, 2) + ' PAID · 5 OF 5 GATES',
+        cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the ten inputs — orders, AOV, COGS %, commission %, code discount %, platform fee %, return rate, new-customer share, paid CAC and the monthly program cost',
+        text: 'Enter the affiliate-attributed orders per month and their average order value, COGS as % of AOV, the commission you pay affiliates as % of the order value, the code they share as % of the order value, the affiliate platform or network fee as % of the order value, the return rate on those orders in %, the share of those orders from new customers in %, the blended CAC you pay for a new customer through paid media, and the fixed monthly program cost (app subscription, management) in dollars.',
+        watch: WATCH};
+    }
+    if (k === 'returnsOut'){
+      var A = M.atLine;
+      var text = 'Affiliate traffic returns at ' + pp(I.returnPct, 1) + ' — above the 10% line. Of ' + grp(I.orders) + ' tracked orders a month, ' + grp(I.orders * M.ret) + ' come back: ' + usd(M.gmv * M.ret) + ' of tracked GMV that was shipped, packed and processed. Commission and the platform fee fall away on a return, so the program cost is ' + usd(M.progCost) + ' (' + (M.drag != null ? pp(M.drag * 100, 1) : 'no gross profit') + ' of gross profit) and the incremental CAC is ' + usd(M.cac, 2) + ' against ' + usd(I.paidCac, 2) + ' paid. Bring the return rate from ' + pp(I.returnPct, 1) + ' to 10.0% and ' + grp(A.keptGain) + ' more orders a month stay: kept orders ' + grp(M.keptOrders) + ' → ' + grp(A.keptOrders) + ', gross profit ' + usd(M.grossProfit) + ' → ' + usd(A.grossProfit) + ', contribution ' + usd(M.contribution) + ' → ' + usd(A.contribution) + ', CAC ' + usd(M.cac, 2) + ' → ' + usd(A.cac, 2) + '. Fix the page, the size chart or the promise the creator made before you pay for more of the same traffic.';
+      return {tag: 'FIX #1 · FIX THE RETURN RATE BEFORE BUYING MORE TRAFFIC', pillCls: 'pill--bad',
+        title: 'Return rate ' + pp(I.returnPct, 1) + ' against the 10% line — ' + grp(I.orders * M.ret) + ' of ' + grp(I.orders) + ' tracked orders come back',
+        text: text, watch: WATCH};
+    }
+    if (k === 'costDrains'){
+      if (M.grossProfit <= 1e-9){
+        var text0 = 'The affiliate orders leave no gross profit at all: ' + usd(M.netRev) + ' of net revenue minus ' + usd(M.cogs) + ' of COGS after the ' + f1(I.codePct) + '% code and a ' + f1(I.returnPct) + '% return rate. Program cost of ' + usd(M.progCost) + ' a month is paid out of nothing. Cut the code or the commission, or raise the price or the margin, before running the program.';
+        return {tag: 'FIX #1 · CUT THE CODE OR THE COMMISSION', pillCls: 'pill--bad',
+          title: 'No gross profit left after a ' + f1(I.codePct) + '% code and a ' + f1(I.returnPct) + '% return rate — ' + usd(M.progCost) + ' a month of program cost',
+          text: text0, watch: WATCH};
+      }
+      var dragPct = M.drag * 100;
+      var over = M.progCost - DRAG_LINE * M.grossProfit;
+      var mc = M.maxCommDrag != null ? M.maxCommDrag : 0;
+      var thead = 'Program cost is ' + usd(M.progCost) + ' a month — ' + usd(M.commission) + ' of commission, ' + usd(M.platform) + ' of platform fee and ' + usd(M.fixed) + ' of fixed program cost — against ' + usd(M.grossProfit) + ' of gross profit (' + usd(M.netRev) + ' revenue − ' + usd(M.cogs) + ' COGS after the ' + f1(I.codePct) + '% code). That is ' + pp(dragPct, 1) + ' of gross profit, over the 40% line by ' + usd(over) + ' a month. The stack is what does it: ' + f1(I.commPct) + '% commission + ' + f1(I.codePct) + '% code + ' + f1(I.platformPct) + '% platform + ' + usd(M.fixedPerOrder, 2) + ' fixed per kept order. At this margin and volume the commission can be at most ' + f2(mc) + '% and stay inside the line (you are at ' + f1(I.commPct) + '%)';
+      var tail;
+      if (M.codeCeilDrag != null){
+        var codeCut = Math.max(0, Math.min(100, M.codeCeilDrag * 100));
+        var xAt2 = M.keptGmv * (1 - codeCut / 100);
+        var gpAt = xAt2 - M.cogs;
+        tail = ', or the code at most ' + pp(codeCut, 1) + ' — a cut of ' + f1(Math.max(0, I.codePct - codeCut)) + ' points. A code of ' + pp(codeCut, 1) + ' leaves ' + usd(gpAt) + ' of gross profit and brings the cost to 40.0%; cutting commission from ' + f1(I.commPct) + '% to ' + f2(mc) + '% does the same job.';
+      } else {
+        var dz = M.dragAtZeroCode != null ? pp(M.dragAtZeroCode * 100, 1) : '—';
+        tail = '. The code alone cannot get there: at a zero code the cost is still ' + dz + ' of gross profit; the commission has to come down from ' + f1(I.commPct) + '% to ' + f2(mc) + '%, or COGS up from ' + f1(I.cogsPct) + '%.';
+      }
+      var text3 = thead + tail;
+      return {tag: 'FIX #1 · CUT THE COMMISSION OR THE CODE TO THE 40% LINE', pillCls: 'pill--bad',
+        title: 'Program cost ' + pp(dragPct, 1) + ' of gross profit against the 40% line — ' + usd(over) + ' over, a month',
+        text: text3, watch: WATCH};
+    }
+    if (k === 'takeOver'){
+      var over4 = M.progCost - TAKE_LINE * M.netRev;
+      var mc4 = M.maxCommTake;
+      var other;
+      if (M.platCeilTake > 0 && M.maxFixedForTake > 0){
+        other = 'the platform fee at most ' + pp(M.platCeilTake * 100, 1) + ' (you are at ' + pp(I.platformPct, 1) + ') or the fixed cost at most ' + usd(M.maxFixedForTake) + ' a month (you are at ' + usd(M.fixed) + ')';
+      } else if (M.maxFixedForTake > 0){
+        other = 'the platform fee has to go to zero, and then the fixed cost at most ' + usd(M.maxFixedForTake) + ' a month (you are at ' + usd(M.fixed) + ')';
+      } else {
+        other = 'the platform fee and the fixed cost no longer fit at all — the ' + pp(I.commPct, 1) + ' commission alone is ' + pp(M.comm * 100, 1) + ' of net revenue, the whole 30% line';
+      }
+      var text4 = 'Program cost is ' + usd(M.progCost) + ' a month against ' + usd(M.netRev) + ' of net revenue — an effective take of ' + pp(M.take * 100, 1) + ', over the 30% line by ' + usd(over4) + ' a month. The margin is high enough that the 40% of gross profit line still holds (' + pp(M.drag * 100, 1) + '), so the take line is what binds: the commission can be at most ' + pp(mc4, 2) + ' (you are at ' + pp(I.commPct, 1) + '), and ' + other + '. Every point off the commission is ' + usd(M.netRev / 100) + ' a month; cutting the commission from ' + pp(I.commPct, 1) + ' to ' + pp(mc4, 2) + ' puts the take at 30.0%.';
+      return {tag: 'FIX #1 · BRING THE TAKE UNDER 30% OF NET REVENUE', pillCls: 'pill--warn',
+        title: 'Effective take ' + pp(M.take * 100, 1) + ' of net revenue against the 30% line — ' + usd(over4) + ' a month over',
+        text: text4, watch: WATCH};
+    }
+    if (k === 'cacWorse'){
+      var mc5 = M.maxCommCac;
+      var gap = M.cac - I.paidCac;
+      var text5 = 'The program costs ' + usd(M.progCost) + ' a month (' + usd(M.commission) + ' commission + ' + usd(M.platform) + ' platform + ' + usd(M.fixed) + ' fixed) and brings ' + grp(M.newCust) + ' new customers — ' + grp(M.newCust) + ' of ' + grp(M.keptOrders) + ' kept orders are new. That is ' + usd(M.cac, 2) + ' a new customer against ' + usd(I.paidCac, 2) + ' through paid media: ' + usd(gap, 2) + ' more for every acquisition. Either the affiliate base is mostly existing customers (the commission is being paid on orders you would have had anyway — ' + usd(M.waste) + ' a month of it, ' + pp(M.wasteShare * 100, 1) + ' of the cost), or the commission has to come down: at ' + pp(M.newShare * 100, 1) + ' new-customer share the CAC reaches parity at a ' + pp(mc5, 2) + ' commission (you are at ' + pp(I.commPct, 1) + '), or the new-customer share has to rise to ' + pp(M.minNewForCac * 100, 1) + ' (from ' + pp(I.newPct, 1) + '), or the fixed cost to at most ' + usd(Math.max(0, M.maxFixedForCac)) + ' a month.';
+      return {tag: 'FIX #1 · SHIFT THE COMMISSION TO NEW CUSTOMERS OR CUT IT', pillCls: 'pill--warn',
+        title: 'Incremental CAC ' + usd(M.cac, 2) + ' against ' + usd(I.paidCac, 2) + ' paid media — ' + usd(M.progCost) + ' a month for ' + grp(M.newCust) + ' new customers',
+        text: text5, watch: WATCH};
+    }
+    if (k === 'thinData'){
+      var text6 = 'Only ' + grp(I.orders) + ' affiliate orders this month — under the 1,000-order line where a take rate is a measurement. At this pace one day of tracked orders is ' + f1(I.orders / 30) + '. The take (' + pp(M.take * 100, 1) + '), the ' + (M.drag != null ? pp(M.drag * 100, 1) : '—') + ' share of gross profit and the ' + usd(M.cac, 2) + ' CAC against ' + usd(I.paidCac, 2) + ' paid hold as arithmetic, but one return moves the return rate by ' + f2(100 / I.orders) + ' points. Pool the last 90 days (about ' + grp(I.orders * 3) + ' orders at this pace) or wait for 1,000 orders — ' + usd(MIN_ORDERS * I.aov) + ' of tracked GMV at this AOV — before setting commission or budget on this number.';
+      return {tag: 'FIX #1 · POOL 90 DAYS OF AFFILIATE ORDERS', pillCls: 'pill--warn',
+        title: 'Only ' + grp(I.orders) + ' affiliate orders this month — under the 1,000-order line where a take rate is a measurement',
+        text: text6, watch: WATCH};
+    }
+    var mc7 = M.maxComm;
+    var text7 = grp(I.orders) + ' tracked orders at ' + usd(I.aov) + ' AOV is ' + usd(M.gmv) + ' of GMV; after ' + f1(I.returnPct) + '% returns and a ' + f1(I.codePct) + '% code that is ' + usd(M.netRev) + ' of net revenue and ' + usd(M.grossProfit) + ' of gross profit. Commission ' + usd(M.commission) + ' + platform ' + usd(M.platform) + ' + fixed ' + usd(M.fixed) + ' = ' + usd(M.progCost) + ' a month — an effective take of ' + pp(M.take * 100, 1) + ' and ' + pp(M.drag * 100, 1) + ' of gross profit. It brings ' + grp(M.newCust) + ' new customers, so the incremental CAC is ' + usd(M.cac, 2) + ' against ' + usd(I.paidCac, 2) + ' through paid media. Contribution after the program is ' + usd(M.contribution) + ' a month (' + usd(M.contributionPerNew, 2) + ' a new customer). The commission can rise to ' + pp(mc7, 2) + ' before the first line breaks (you are at ' + pp(I.commPct, 1) + '); contribution hits zero at ' + pp(M.breakEvenComm != null ? M.breakEvenComm : 0, 1) + '. Keep the new-customer share above ' + pp(M.minNewForCac * 100, 1) + ' for the CAC comparison to hold, and re-run when the commission tier or the code changes.';
+    return {tag: 'FIX #1 · KEEP IT AND WATCH THE COMMISSION LINE', pillCls: 'pill--good',
+      title: 'Take ' + pp(M.take * 100, 1) + ', ' + pp(M.drag * 100, 1) + ' of gross profit and a ' + usd(M.cac, 2) + ' CAC against ' + usd(I.paidCac, 2) + ' paid — 5 of 5 gates',
+      text: text7, watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return [
+        {tag: 'PROGRAM', text: 'Affiliate-attributed orders per month, AOV, COGS % of AOV and the commission % paid to affiliates.'},
+        {tag: 'STACK', text: 'The code % affiliates share, the platform or network fee % and the fixed monthly program cost ($).'},
+        {tag: 'QUALITY', text: 'Return rate on affiliate orders (%), the new-customer share (%) and the paid-media CAC per new customer ($).'}
+      ];
+    }
+    if (k === 'returnsOut'){
+      var A = M.atLine;
+      return [
+        {tag: 'RETURNS', text: 'Return rate ' + pp(I.returnPct, 1) + ' against the 10% line: ' + grp(I.orders * M.ret) + ' of ' + grp(I.orders) + ' tracked orders come back a month, ' + usd(M.gmv * M.ret) + ' of GMV.'},
+        {tag: 'AT 10%', text: 'At 10.0% the store keeps ' + grp(A.keptGain) + ' more orders: gross profit ' + usd(M.grossProfit) + ' → ' + usd(A.grossProfit) + ', contribution ' + usd(M.contribution) + ' → ' + usd(A.contribution) + ', CAC ' + usd(M.cac, 2) + ' → ' + usd(A.cac, 2) + '.'},
+        {tag: 'CAUSE', text: 'Ask the top three creators which hook they ran: size, fit and expectation should match the product page before more traffic is paid for.'}
+      ];
+    }
+    if (k === 'costDrains'){
+      var mc = M.maxCommDrag != null ? M.maxCommDrag : 0;
+      return [
+        {tag: 'COMMISSION', text: 'At this ' + f1(I.cogsPct) + '% COGS and a ' + f1(I.codePct) + '% code the commission can be at most ' + f2(mc) + '% — ' + usd(M.netRev * Math.max(0, mc) / 100) + ' a month, ' + usd(M.commission - M.netRev * Math.max(0, mc) / 100) + ' less than the ' + f1(I.commPct) + '% being paid.'},
+        {tag: 'CODE', text: (M.codeCeilDrag != null ? ('Or cut the code from ' + pp(I.codePct, 1) + ' to ' + pp(Math.max(0, Math.min(100, M.codeCeilDrag * 100)), 1) + ' — the code cost falls from ' + usd(M.discount) + ' to ' + usd(M.keptGmv * Math.max(0, Math.min(1, M.codeCeilDrag))) + ' a month and the drag lands at 40.0%.') : ('The code alone cannot get there — at a zero code the cost is still ' + pp((M.dragAtZeroCode != null ? M.dragAtZeroCode * 100 : 0), 1) + ' of gross profit.'))},
+        {tag: 'CHECK', text: (M.drag != null ? ('Program cost ' + usd(M.progCost) + ' is ' + pp(M.drag * 100, 1) + ' of gross profit (' + usd(M.progCost - DRAG_LINE * M.grossProfit) + ' over the line); the take is ' + pp(M.take * 100, 1) + ' and the CAC ' + usd(M.cac, 2) + ' against ' + usd(I.paidCac, 2) + ' paid.') : ('Program cost ' + usd(M.progCost) + ' against no gross profit after the ' + f1(I.codePct) + '% code; the take is ' + pp(M.take * 100, 1) + ' and the CAC ' + usd(M.cac, 2) + ' against ' + usd(I.paidCac, 2) + ' paid.'))}
+      ];
+    }
+    if (k === 'takeOver'){
+      var fees;
+      if (M.platCeilTake > 0 && M.maxFixedForTake > 0){
+        fees = 'Or cut the platform fee to ' + pp(M.platCeilTake * 100, 1) + ' (from ' + pp(I.platformPct, 1) + ') or the fixed cost to ' + usd(M.maxFixedForTake) + ' a month (from ' + usd(M.fixed) + ').';
+      } else if (M.maxFixedForTake > 0){
+        fees = 'The platform fee has to go to zero; then the fixed cost can be at most ' + usd(M.maxFixedForTake) + ' a month (from ' + usd(M.fixed) + ').';
+      } else {
+        fees = 'Even a zero platform fee and zero fixed cost leaves the ' + pp(I.commPct, 1) + ' commission alone at ' + pp(M.comm * 100, 1) + ' of net revenue — the 30% line.';
+      }
+      return [
+        {tag: 'COMMISSION', text: 'Commission can be at most ' + pp(M.maxCommTake, 2) + ' (you are at ' + pp(I.commPct, 1) + ') — ' + usd(M.netRev * Math.max(0, M.maxCommTake) / 100) + ' a month or ' + usd(M.commission - M.netRev * Math.max(0, M.maxCommTake) / 100) + ' less.'},
+        {tag: 'FEES', text: fees},
+        {tag: 'MARGIN', text: 'Take ' + pp(M.take * 100, 1) + ' of net revenue (' + usd(M.progCost - TAKE_LINE * M.netRev) + ' over the 30% line) while cost is ' + pp(M.drag * 100, 1) + ' of gross profit — the take line binds here, not the margin.'}
+      ];
+    }
+    if (k === 'cacWorse'){
+      return [
+        {tag: 'SHARE', text: 'New-customer share is ' + pp(I.newPct, 1) + ' — CAC parity with ' + usd(I.paidCac, 2) + ' paid needs ' + pp(M.minNewForCac * 100, 1) + ' (from ' + pp(I.newPct, 1) + ').'},
+        {tag: 'COMMISSION', text: 'Or lower commission from ' + pp(I.commPct, 1) + ' to ' + pp(M.maxCommCac, 2) + ' at this new-customer share — ' + usd(Math.max(0, M.commission - M.netRev * Math.max(0, M.maxCommCac) / 100)) + ' a month.'},
+        {tag: 'WASTE', text: usd(M.waste) + ' a month (' + pp(M.wasteShare * 100, 1) + ' of the program cost) goes on orders from returning customers — ' + pp(M.newShare * 100, 1) + ' of ' + grp(M.keptOrders) + ' kept orders are new.'}
+      ];
+    }
+    if (k === 'thinData'){
+      return [
+        {tag: 'POOL', text: 'Use the last 90 days — ' + grp(I.orders) + ' affiliate orders a month is under the 1,000-order line.'},
+        {tag: 'WAIT', text: 'One return moves the return rate ' + f2(100 / I.orders) + ' points; 1,000 orders is ' + usd(MIN_ORDERS * I.aov) + ' of tracked GMV at this ' + usd(I.aov) + ' AOV.'},
+        {tag: 'TRUST', text: 'Trust the take (' + pp(M.take * 100, 1) + '), the CAC (' + usd(M.cac, 2) + ' vs ' + usd(I.paidCac, 2) + ' paid) and the cost share (' + (M.drag != null ? pp(M.drag * 100, 1) : '—') + ') — the return rate and new-customer share are noise at this volume.'}
+      ];
+    }
+    return [
+      {tag: 'LINE', text: 'Commission can rise from ' + pp(I.commPct, 1) + ' to ' + pp(M.maxComm, 2) + ' before a line breaks; contribution hits zero at ' + pp(M.breakEvenComm != null ? M.breakEvenComm : 0, 1) + '.'},
+      {tag: 'CAC', text: 'CAC is ' + usd(M.cac, 2) + ' against ' + usd(I.paidCac, 2) + ' paid — keep the new-customer share above ' + pp(M.minNewForCac * 100, 1) + '; ' + usd(M.waste) + ' a month of the cost is on returning-customer orders.'},
+      {tag: 'STACK', text: 'Each commission point is ' + usd(M.netRev / 100) + ' a month; the ' + pp(I.codePct, 1) + ' code costs ' + usd(M.discount) + ' and the ' + pp(I.platformPct, 1) + ' platform fee ' + usd(M.platform) + '.'}
+    ];
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      return 'A value is out of range. Check that every input sits inside the range the form shows: affiliate orders 100–10,000,000, AOV $1–$10,000, COGS 1–95%, commission 0–60%, code discount 0–50%, platform fee 0–10%, return rate 0–50%, new-customer share 1–100%, paid CAC $1–$10,000, fixed program cost $0–$1,000,000.';
+    }
+    var I = M.inp;
+    if (M.classKey === 'returnsOut'){
+      return 'Affiliate traffic returns at <b>' + pp(I.returnPct, 1) + '</b> — above the 10% line. Of ' + grp(I.orders) + ' tracked orders a month, <b>' + grp(I.orders * M.ret) + '</b> come back: ' + usd(M.gmv * M.ret) + ' of tracked GMV that was shipped, packed and processed. Commission and the platform fee fall away on a return, so the program cost is ' + usd(M.progCost) + ' (' + (M.drag != null ? pp(M.drag * 100, 1) : 'no gross profit') + ' of gross profit) and the incremental CAC is ' + usd(M.cac, 2) + ' against ' + usd(I.paidCac, 2) + ' paid.';
+    }
+    if (M.classKey === 'costDrains'){
+      if (M.grossProfit <= 1e-9){
+        return 'The affiliate orders leave <b>no gross profit at all</b>: ' + usd(M.netRev) + ' of net revenue minus ' + usd(M.cogs) + ' of COGS after the ' + f1(I.codePct) + '% code and a ' + f1(I.returnPct) + '% return rate. Program cost of ' + usd(M.progCost) + ' a month is paid out of nothing.';
+      }
+      return 'Program cost is <b>' + usd(M.progCost) + '</b> a month — ' + usd(M.commission) + ' commission, ' + usd(M.platform) + ' platform fee and ' + usd(M.fixed) + ' fixed — against <b>' + usd(M.grossProfit) + '</b> of gross profit. That is <b>' + pp(M.drag * 100, 1) + '</b> of gross profit, ' + usd(M.progCost - DRAG_LINE * M.grossProfit) + ' over the 40% line. The commission can be at most ' + pp(M.maxCommDrag != null ? M.maxCommDrag : 0, 2) + ' at this margin and code.';
+    }
+    if (M.classKey === 'takeOver'){
+      return 'Program cost is <b>' + usd(M.progCost) + '</b> a month against ' + usd(M.netRev) + ' of net revenue — an effective take of <b>' + pp(M.take * 100, 1) + '</b>, ' + usd(M.progCost - TAKE_LINE * M.netRev) + ' over the 30% line. The margin is high enough that the 40% of gross profit line still holds (' + pp(M.drag * 100, 1) + '), so the take line is what binds: the commission can be at most <b>' + pp(M.maxCommTake, 2) + '</b> (you are at ' + pp(I.commPct, 1) + ').';
+    }
+    if (M.classKey === 'cacWorse'){
+      return 'The program costs <b>' + usd(M.progCost) + '</b> a month and brings <b>' + grp(M.newCust) + '</b> new customers — ' + pp(M.newShare * 100, 1) + ' of ' + grp(M.keptOrders) + ' kept orders. That is <b>' + usd(M.cac, 2) + '</b> a new customer against ' + usd(I.paidCac, 2) + ' through paid media: ' + usd(M.cac - I.paidCac, 2) + ' more for every acquisition. ' + usd(M.waste) + ' a month of the cost is on returning-customer orders.';
+    }
+    if (M.classKey === 'thinData'){
+      return 'Only <b>' + grp(I.orders) + '</b> affiliate orders this month — under the 1,000-order line where a take rate is a measurement. One return moves the return rate by ' + f2(100 / I.orders) + ' points. The take (<b>' + pp(M.take * 100, 1) + '</b>), the ' + (M.drag != null ? pp(M.drag * 100, 1) : '—') + ' share of gross profit and the ' + usd(M.cac, 2) + ' CAC against ' + usd(I.paidCac, 2) + ' paid hold as arithmetic; the return rate and new-customer share are noise until the month is pooled.';
+    }
+    return 'After ' + f1(I.returnPct) + '% returns and a ' + f1(I.codePct) + '% code, the ' + grp(I.orders) + ' tracked orders are <b>' + usd(M.netRev) + '</b> of net revenue and <b>' + usd(M.grossProfit) + '</b> of gross profit. Commission, platform and fixed cost come to <b>' + usd(M.progCost) + '</b> — an effective take of <b>' + pp(M.take * 100, 1) + '</b> and <b>' + pp(M.drag * 100, 1) + '</b> of gross profit. It brings ' + grp(M.newCust) + ' new customers at <b>' + usd(M.cac, 2) + '</b> against ' + usd(I.paidCac, 2) + ' through paid media, leaving <b>' + usd(M.contribution) + '</b> of contribution.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Returns</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var drag = M.drag;
+    var rows = [
+      ['Returns', M.g1, M.inp.returnPct > 0 ? clamp(RETURN_LINE / M.inp.returnPct, 0, 1) : 1, f1(M.inp.returnPct) + '% vs 10%'],
+      ['Margin share', M.g2, (drag != null && drag > 0) ? clamp(DRAG_LINE / drag, 0, 1) : (drag == null ? 0 : 1), (drag != null ? f1(drag * 100) + '%' : '—') + ' vs 40%'],
+      ['Take', M.g3, M.take > 0 ? clamp(TAKE_LINE / M.take, 0, 1) : 1, f1(M.take * 100) + '% vs 30%'],
+      ['CAC', M.g4, M.cac > 0 ? clamp(M.inp.paidCac / M.cac, 0, 1) : 1, usd(M.cac, 2) + ' vs ' + usd(M.inp.paidCac, 2)],
+      ['Data', M.g5, clamp(M.inp.orders / MIN_ORDERS, 0, 1), grp(M.inp.orders) + ' orders vs 1,000']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: return rate ≤ 10% of tracked orders · program cost ≤ 40% of gross profit · effective take ≤ 30% of net revenue · incremental CAC ≤ paid-media CAC · ≥ 1,000 affiliate orders in the month.';
+    var fails = [];
+    if (!M.g1) fails.push('returns (' + f1(M.inp.returnPct) + '% vs the 10% line)');
+    if (!M.g2) fails.push('margin share (' + (M.drag != null ? f1(M.drag * 100) + '% of gross profit vs the 40% line' : 'no gross profit') + ')');
+    if (!M.g3) fails.push('take (' + f1(M.take * 100) + '% of net revenue vs the 30% line)');
+    if (!M.g4) fails.push('CAC (' + usd(M.cac, 2) + ' vs ' + usd(M.inp.paidCac, 2) + ' paid)');
+    if (!M.g5) fails.push('data (' + grp(M.inp.orders) + ' orders vs 1,000)');
+    if (!fails.length) return 'All five gates pass: the return rate is ' + f1(M.inp.returnPct) + '% (line 10%), program cost is ' + f1(M.drag * 100) + '% of gross profit (line 40%), the effective take is ' + f1(M.take * 100) + '% of net revenue (line 30%), incremental CAC is ' + usd(M.cac, 2) + ' against ' + usd(M.inp.paidCac, 2) + ' paid, and ' + grp(M.inp.orders) + ' orders clear the 1,000-order line.';
+    return 'Fails: ' + fails.join('; ') + '. Gates: returns ≤ 10% · cost ≤ 40% of gross profit · take ≤ 30% of net revenue · CAC ≤ paid-media CAC · ≥ 1,000 orders.';
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + (fs || 11) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(5.5, fs * maxW / w);
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73';
+
+  // ---- chart 1: incremental CAC vs new-customer share ----
+  function cacSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 168 : 206;
+    if (!M.ok) return msgSvg(W, H, 'Enter the ten inputs to see the CAC curve.', compact ? 10 : 11);
+    var I = M.inp, paid = I.paidCac, cost = M.progCost, ko = M.keptOrders;
+    var xMin = 5, xMax = 100;
+    var x0 = compact ? 46 : 58, x1 = W - (compact ? 8 : 10);
+    var yTop = compact ? 34 : 42, yBase = H - (compact ? 28 : 30);
+    var yMax = Math.max(paid, M.cac) * 1.25;
+    if (!(yMax > 0)) yMax = 1;
+    function cacAt(u){ return cost / (ko * u / 100); }
+    function xp(v){ return x0 + clamp((v - xMin) / (xMax - xMin), 0, 1) * (x1 - x0); }
+    function yp(v){ return yBase - clamp(v / yMax, 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsS = compact ? 6.2 : 8.6, fsA = compact ? 6.2 : 8.4, fsL = compact ? 6.6 : 9;
+    var uMinPct = M.minNewForCac * 100;
+    var crossIn = uMinPct > xMin && uMinPct < xMax;
+    var overAll = uMinPct >= xMax;
+    var s = svgOpen(W, H, 'Incremental CAC by new-customer share: your ' + f1(I.newPct) + '% share gives a ' + usd(M.cac, 2) + ' CAC against ' + usd(paid, 2) + ' paid media.');
+    s += txt(6, compact ? 11 : 14, 'INCREMENTAL CAC vs NEW-CUSTOMER SHARE · PAID ' + usd(paid, 2), fsT, '#8e8981');
+    var xl = null;
+    if (overAll) xl = x1;
+    else if (crossIn) xl = xp(uMinPct);
+    else if (uMinPct <= xMin) xl = x0;
+    if (xl != null && xl < x1){
+      s += '<rect x="' + x0 + '" y="' + yTop + '" width="' + Math.max(0, xl - x0).toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#fbeee9"></rect>';
+    }
+    var yf = yp(paid);
+    s += '<line x1="' + x0 + '" y1="' + yf.toFixed(1) + '" x2="' + x1 + '" y2="' + yf.toFixed(1) + '" stroke="#b07a2a" stroke-width="1" stroke-dasharray="3 3"></line>';
+    s += '<line x1="' + x0 + '" y1="' + yBase + '" x2="' + x1 + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    // curve: sample from the share where CAC enters the chart to 100%
+    var uStart = Math.max(xMin, yMax > 0 ? cost / (yMax * ko) * 100 : xMin);
+    if (uStart < xMax){
+      var pts = [], n = 36, i;
+      for (i = 0; i <= n; i++){
+        var u = uStart + (xMax - uStart) * i / n;
+        pts.push(xp(u).toFixed(1) + ',' + yp(cacAt(u)).toFixed(1));
+      }
+      s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#2d2d33" stroke-width="' + (compact ? 1.6 : 2) + '"></polyline>';
+    }
+    if (crossIn){
+      var xc = xp(uMinPct);
+      s += '<line x1="' + xc.toFixed(1) + '" y1="' + yTop + '" x2="' + xc.toFixed(1) + '" y2="' + yBase + '" stroke="#a8432a" stroke-width="1" stroke-dasharray="2 3"></line>';
+    }
+    var xt = xp(clamp(I.newPct, xMin, xMax)), yt = yp(clamp(M.cac, 0, yMax));
+    s += '<circle cx="' + xt.toFixed(1) + '" cy="' + yt.toFixed(1) + '" r="' + (compact ? 3 : 4) + '" fill="' + (M.g4 ? '#2f6b4a' : '#a8432a') + '" stroke="#ffffff" stroke-width="1"></circle>';
+    var lab = usd(M.cac, 2) + ' at ' + f1(I.newPct) + '% new';
+    var fl = fitFs(lab, fsL, (x1 - x0) * 0.5);
+    var nearCross = crossIn && Math.abs(xc - xt) < 34;
+    var rightSide = (xt > x0 + (x1 - x0) * 0.6) || nearCross;
+    var ly = yt - (compact ? 9 : 13);
+    if (ly < yTop + fsL + 8) ly = Math.min(yBase - 3, yt + fsL + 4);
+    ly = clamp(ly, yTop + fsL + 2, yBase - 3);
+    s += txt(rightSide ? xt - 5 : xt + 5, ly, lab, fl, M.g4 ? '#204d33' : '#8a3520', rightSide ? 'end' : 'start', '600');
+    if (Math.abs(yp(yMax) - yf) > (compact ? 10 : 12)) s += txt(x0 - 3, yTop + fsA, usd(yMax, 2), fsA, '#8e8981', 'end');
+    if (yBase - yf >= (compact ? 12 : 14)) s += txt(x0 - 3, yf + 3, usd(paid, 2), fsA, '#b07a2a', 'end');
+    else s += txt(x0 + 3, yf - 3, usd(paid, 2), fsA, '#b07a2a', 'start');
+    s += txt(x0 - 3, yBase + 3, '0', fsA, '#8e8981', 'end');
+    var ticks = [xMin, I.newPct, xMax];
+    if (crossIn) ticks.push(uMinPct);
+    ticks.sort(function(a, b){ return a - b; });
+    var lastX = -999, lastW = 0;
+    var ty = yBase + (compact ? 10 : 12);
+    ticks.forEach(function(tv){
+      var label = f1(tv) + '%';
+      var lw = tw(label, fsA) + 3;
+      var px = clamp(xp(tv), x0 + lw / 2, x1 - lw / 2);
+      if (px - lw / 2 < lastX + lastW + 2) return;
+      s += txt(px, ty, label, fsA, '#8e8981', 'middle');
+      lastX = px - lw / 2; lastW = lw;
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function cacNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the CAC curve.';
+    var I = M.inp;
+    var head = 'Incremental CAC at every new-customer share from ' + f1(5) + '% to 100% at the ' + usd(M.progCost) + ' a month the program costs today and ' + grp(M.keptOrders) + ' kept orders: CAC = program cost ÷ (kept orders × new-customer share). The amber dashed line is the ' + usd(I.paidCac, 2) + ' you pay through paid media. ';
+    var uMinPct = M.minNewForCac * 100;
+    if (uMinPct > 100){
+      head += 'Even at a 100% new-customer share the CAC stays above paid media — every share shown is red. ';
+    } else if (uMinPct > 5){
+      head += 'The red dashed vertical and the shaded block end at ' + f1(uMinPct) + '% — below that share the affiliate CAC is worse than paid media. ';
+    } else {
+      head += 'Even at a ' + f1(5) + '% share the CAC is at or under paid media. ';
+    }
+    head += 'The dot is your program: ' + f1(I.newPct) + '% new customers, a ' + usd(M.cac, 2) + ' CAC (' + (M.g4 ? 'cheaper' : 'dearer') + ' than paid).';
+    return head;
+  }
+
+  // ---- chart 2: what $100 of tracked affiliate GMV keeps ----
+  function keepSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 182 : 210;
+    if (!M.ok) return msgSvg(W, H, 'Enter the ten inputs to see the $100 breakdown.', compact ? 10 : 11);
+    var p = M.per100;
+    var bars = [
+      {name: 'Tracked GMV', v: p.gmv, col: C_DARK},
+      {name: 'Kept', v: p.kept, col: C_DARK},
+      {name: 'After code', v: p.afterCode, col: C_AMBER},
+      {name: 'Gross profit', v: p.grossProfit, col: C_DARK},
+      {name: 'Contribution', v: p.contribution, col: M.g2 ? C_GREEN : C_RED}
+    ];
+    var n = bars.length;
+    var x0 = compact ? 8 : 12, x1 = W - (compact ? 8 : 12);
+    var yTop = compact ? 28 : 34, yBase = H - (compact ? 32 : 34);
+    var vMax = Math.max(p.gmv, 1) * 1.18;
+    function yp(v){ return yBase - clamp(v / vMax, 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 7.2 : 9.4, fsN = compact ? 5.7 : 8.8, fsF = compact ? 5.8 : 8;
+    var s = svgOpen(W, H, 'What $100 of tracked affiliate GMV keeps: ' + usd(p.kept, 2) + ' after returns, ' + usd(p.afterCode, 2) + ' after the code, ' + usd(p.grossProfit, 2) + ' of gross profit and ' + usd(p.contribution, 2) + ' of contribution.');
+    s += txt(6, compact ? 11 : 14, 'WHAT $100 OF TRACKED AFFILIATE GMV KEEPS', fsT, '#8e8981');
+    var y0 = yp(0);
+    s += '<line x1="' + x0 + '" y1="' + y0.toFixed(1) + '" x2="' + x1 + '" y2="' + y0.toFixed(1) + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var yfl = yp(p.floor);
+    s += '<line x1="' + x0 + '" y1="' + yfl.toFixed(1) + '" x2="' + x1 + '" y2="' + yfl.toFixed(1) + '" stroke="#b07a2a" stroke-width="1" stroke-dasharray="3 3"></line>';
+    var slot = (x1 - x0) / n;
+    var bw = Math.min(slot * 0.56, compact ? 44 : 84);
+    for (var i = 0; i < n; i++){
+      var b = bars[i];
+      var cx = x0 + slot * (i + 0.5);
+      var yv = yp(b.v);
+      var top = Math.min(yv, y0), h = Math.max(1, Math.abs(yv - y0));
+      s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + b.col + '"></rect>';
+      s += txt(cx, top - (compact ? 4 : 5), usd(b.v, 2), fsV, '#16161a', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 11 : 13), b.name, fsN, '#16161a', 'middle', '600');
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function keepNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the $100 breakdown.';
+    var p = M.per100;
+    return 'Every $100 of tracked affiliate GMV pays back ' + usd(100 - p.kept, 2) + ' in returns and arrives as ' + usd(p.kept, 2) + ' of kept GMV; the ' + f1(M.inp.codePct) + '% code takes it to ' + usd(p.afterCode, 2) + ' of net revenue and COGS of ' + f1(M.inp.cogsPct) + '% leaves ' + usd(p.grossProfit, 2) + ' of gross profit. Commission, platform fee and fixed cost take it to ' + usd(p.contribution, 2) + ' of contribution. The amber dashed line is ' + usd(p.floor, 2) + ' — 60% of gross profit, the floor at the 40% cost line. The contribution bar is ' + (M.g2 ? 'green: above the floor' : 'red: below the floor') + '.';
+  }
+
+  // ---- tables ----
+  function ledgerRows(M){
+    var I = M.inp;
+    return [
+      ['Gross profit before the code (kept GMV − COGS)', usd(M.gpBeforeCode), usd(M.gpBeforeCode / M.keptOrders, 2), pct(M.gpBeforeCode / M.grossProfit), 'base'],
+      ['Code discount (' + f1(I.codePct) + '% off)', usd(M.discount), usd(M.discount / M.keptOrders, 2), pct(M.discount / M.grossProfit), 'cut'],
+      ['Commission (' + f1(I.commPct) + '% of net revenue)', usd(M.commission), usd(M.commission / M.keptOrders, 2), pct(M.commission / M.grossProfit), 'cut'],
+      ['Platform fee + fixed program cost', usd(M.platform + M.fixed), usd((M.platform + M.fixed) / M.keptOrders, 2), pct((M.platform + M.fixed) / M.grossProfit), 'cut'],
+      ['Contribution after the code and the program', usdSign(M.contribution), usd(M.contribution / M.keptOrders, 2), pct(M.contribution / M.grossProfit), 'total']
+    ];
+  }
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    ledgerRows(M).forEach(function(r){
+      var sign = r[4] === 'total' ? 'net' : (r[4] === 'base' ? 'base' : '−');
+      var cls = r[4] === 'total' ? (M.contribution < 0 ? 'is-now neg' : 'is-now') : '';
+      out += '<tr class="' + cls + '"><td class="wrap">' + esc(r[0]) + '</td><td class="' + (r[4] === 'total' && M.contribution < 0 ? 'neg' : '') + '">' + esc(r[1]) + '</td><td class="hide-sm">' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the program ledger.';
+    var I = M.inp;
+    return 'Where the ' + usd(M.grossProfit) + ' of gross profit goes. The ' + grp(I.orders) + ' tracked orders minus ' + grp(I.orders * M.ret) + ' returns are ' + grp(M.keptOrders) + ' kept orders and ' + usd(M.keptGmv) + ' of kept GMV; COGS of ' + usd(M.cogs) + ' leaves ' + usd(M.gpBeforeCode) + '. The ' + f1(I.codePct) + '% code costs ' + usd(M.discount) + ', commission ' + usd(M.commission) + ', the platform fee and fixed cost ' + usd(M.platform + M.fixed) + ' — and ' + usdSign(M.contribution) + ' is left. Percentages are of gross profit after the code (' + usd(M.grossProfit) + ').';
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + esc(f1(r.r) + '%') + '</td><td class="hide-sm">' + esc(f1(r.take * 100) + '%') + '</td><td class="hide-sm">' + esc(r.drag == null ? '—' : f1(r.drag * 100) + '%') + '</td><td>' + esc(usd(r.cac, 2)) + '</td><td class="hide-sm">' + esc(usd(r.contribution)) + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the commission-rate ladder.';
+    var I = M.inp;
+    return 'What the same ' + grp(I.orders) + ' tracked orders, ' + usd(I.aov) + ' AOV, ' + f1(I.cogsPct) + '% COGS, ' + f1(I.codePct) + '% code, ' + f1(I.platformPct) + '% platform fee, ' + f1(I.returnPct) + '% returns and ' + usd(I.programCost) + ' fixed program cost look like at a different commission rate. “Take” is program cost ÷ net revenue; “% of GP” is program cost ÷ gross profit; “CAC” is program cost ÷ the same ' + grp(M.newCust) + ' new customers. A row is CLEAR when take ≤ 30%, cost ≤ 40% of gross profit and CAC ≤ ' + usd(I.paidCac, 2) + ' paid all hold. The tightest line sits at ' + pp(M.maxComm, 2) + ' commission on this program.';
+  }
+
+  function leverRows(M){
+    var I = M.inp;
+    return [
+      ['Commission — CAC parity with paid (' + usd(I.paidCac, 2) + ')', pp(M.maxCommCac, 2), pp(I.commPct, 1)],
+      ['Commission — cost at 40% of gross profit', pp(M.maxCommDrag, 2), pp(I.commPct, 1)],
+      ['Commission — take at 30% of net revenue', pp(M.maxCommTake, 2), pp(I.commPct, 1)],
+      ['New-customer share — CAC parity (minimum)', pp(M.minNewForCac * 100, 1), pp(I.newPct, 1)],
+      ['Fixed program cost — CAC parity (maximum)', usd(M.maxFixedForCac), usd(I.programCost)]
+    ];
+  }
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    leverRows(M).forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+  function leverNote(M){
+    if (!M.ok) return 'Enter the ten inputs to see the break-even levers.';
+    var I = M.inp;
+    return 'The ceiling on each lever before one of the three lines breaks. At this margin and code the first line to give is the 40% of gross profit line: the commission can be ' + pp(M.maxComm, 2) + ' against the ' + pp(I.commPct, 1) + ' you pay. Contribution hits zero at a ' + pp(M.breakEvenComm != null ? M.breakEvenComm : 0, 1) + ' commission. The new-customer share has to stay above ' + pp(M.minNewForCac * 100, 1) + '% for the affiliate CAC to beat ' + usd(I.paidCac, 2) + ' paid, and the fixed cost can be as much as ' + usd(M.maxFixedForCac) + ' a month before that comparison flips.';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'affiliate-commission-margin-calculator', version: '2026-12-24',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {returnLinePct: RETURN_LINE, dragLine: DRAG_LINE, takeLine: TAKE_LINE, minOrders: MIN_ORDERS};
+    o.outputs = {
+      keepRate: r4(M.keep), keptOrders: r2(M.keptOrders), gmv: r2(M.gmv), keptGmv: r2(M.keptGmv),
+      discount: r2(M.discount), netRevenue: r2(M.netRev), cogs: r2(M.cogs), grossProfit: r2(M.grossProfit),
+      grossProfitBeforeCode: r2(M.gpBeforeCode), commission: r2(M.commission), platform: r2(M.platform),
+      fixed: r2(M.fixed), programCost: r2(M.progCost), allInCost: r2(M.allInCost), effectiveTake: r4(M.take),
+      allInTake: r4(M.allInTake), marginDrag: r4(M.drag), allInDrag: r4(M.allInDrag), contribution: r2(M.contribution),
+      contributionMargin: r4(M.contributionMargin), newCustomers: r2(M.newCust), incrementalCac: r2(M.cac),
+      allInCac: r2(M.allInCac), cacGap: r2(M.cacGap), cacRatio: r4(M.cacRatio),
+      netRevenuePerOrder: r2(M.netRevPerOrder), commissionPerOrder: r2(M.commPerOrder), platformPerOrder: r2(M.platPerOrder),
+      fixedPerOrder: r2(M.fixedPerOrder), codePerOrder: r2(M.codePerOrder), programPerOrder: r2(M.progPerOrder),
+      contributionPerOrder: r2(M.contributionPerOrder), contributionPerNew: r2(M.contributionPerNew),
+      returningCustomerCost: r2(M.waste), returningCustomerShare: r4(M.wasteShare), fixedShare: r4(M.fixedShare),
+      maxCommCac: r2(M.maxCommCac), maxCommDrag: r2(M.maxCommDrag), maxCommTake: r2(M.maxCommTake),
+      maxComm: r2(M.maxComm), commHeadroomPts: r2(M.commHeadroomPts), breakEvenComm: r2(M.breakEvenComm),
+      minNewShareForCac: r4(M.minNewForCac), maxFixedForCac: r2(M.maxFixedForCac), maxFixedForDrag: r2(M.maxFixedForDrag),
+      maxFixedForTake: r2(M.maxFixedForTake), codeCeilDrag: r4(M.codeCeilDrag), dragAtZeroCode: r4(M.dragAtZeroCode), platformCeilTake: r4(M.platCeilTake),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.per100 = {gmv: r2(M.per100.gmv), kept: r2(M.per100.kept), afterCode: r2(M.per100.afterCode),
+      grossProfit: r2(M.per100.grossProfit), contribution: r2(M.per100.contribution), floor: r2(M.per100.floor)};
+    o.gates = {returns: M.g1, marginShare: M.g2, take: M.g3, cac: M.g4, data: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {commissionPct: r4(r.r), programCost: r2(r.progCost), take: r4(r.take), drag: r4(r.drag), cac: r2(r.cac),
+        contribution: r2(r.contribution), clear: r.clear, yours: r.yours};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Affiliate commission, code discount & CAC calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    function nv(x){ return x == null ? '' : x.toFixed(2); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    var I = M.inp;
+    FIELD_IDS.forEach(function(id){ row(id, I[id]); });
+    row('gmv', M.gmv.toFixed(2));
+    row('kept_orders', M.keptOrders.toFixed(2));
+    row('kept_gmv', M.keptGmv.toFixed(2));
+    row('code_discount', M.discount.toFixed(2));
+    row('net_revenue', M.netRev.toFixed(2));
+    row('cogs', M.cogs.toFixed(2));
+    row('gross_profit', M.grossProfit.toFixed(2));
+    row('gross_profit_before_code', M.gpBeforeCode.toFixed(2));
+    row('commission', M.commission.toFixed(2));
+    row('platform_fee', M.platform.toFixed(2));
+    row('fixed_program_cost', M.fixed.toFixed(2));
+    row('program_cost', M.progCost.toFixed(2));
+    row('all_in_cost', M.allInCost.toFixed(2));
+    row('effective_take', M.take.toFixed(4));
+    row('all_in_take', M.allInTake.toFixed(4));
+    row('margin_drag', M.drag == null ? '' : M.drag.toFixed(4));
+    row('contribution', M.contribution.toFixed(2));
+    row('new_customers', M.newCust.toFixed(2));
+    row('incremental_cac', M.cac.toFixed(2));
+    row('all_in_cac', M.allInCac.toFixed(2));
+    row('cac_gap', M.cacGap.toFixed(2));
+    row('returning_customer_cost', M.waste.toFixed(2));
+    row('max_comm_cac', nv(M.maxCommCac));
+    row('max_comm_drag', nv(M.maxCommDrag));
+    row('max_comm_take', nv(M.maxCommTake));
+    row('max_comm', nv(M.maxComm));
+    row('break_even_comm', nv(M.breakEvenComm));
+    row('min_new_share_for_cac', (M.minNewForCac * 100).toFixed(2));
+    row('max_fixed_for_cac', nv(M.maxFixedForCac));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('line,per_month,per_kept_order,pct_of_gross_profit,sign');
+    ledgerRows(M).forEach(function(r){
+      function num(s){ return s.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }).replace(/,/g, '') || '0'; }
+      L.push(['"' + r[0] + '"', num(r[1]), num(r[2]), r[3].replace('%', ''), r[4]].join(','));
+    });
+    L.push('');
+    L.push('commission_pct,effective_take,margin_drag,incremental_cac,contribution,clear');
+    M.ladder.forEach(function(r){
+      L.push([r.r.toFixed(2), (r.take * 100).toFixed(2), r.drag == null ? '' : (r.drag * 100).toFixed(2),
+        r.cac.toFixed(2), r.contribution.toFixed(2), r.clear ? 'CLEAR' : 'OVER'].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) return '**Affiliate commission program — inputs incomplete**';
+    L.push('**Affiliate program: ' + grp(I.orders) + ' tracked orders · ' + usd(I.aov) + ' AOV · ' + grp(I.cogsPct) + '% COGS · ' + grp(I.commPct) + '% commission · ' + grp(I.codePct) + '% code · ' + grp(I.platformPct) + '% platform · ' + grp(I.returnPct) + '% returns · ' + grp(I.newPct) + '% new · paid CAC ' + usd(I.paidCac) + ' · ' + usd(I.programCost) + ' fixed**');
+    L.push('');
+    L.push('- Net revenue **' + usd(M.netRev) + '** · gross profit **' + usd(M.grossProfit) + '** · program cost **' + usd(M.progCost) + '** (' + usd(M.commission) + ' commission + ' + usd(M.platform) + ' platform + ' + usd(M.fixed) + ' fixed)');
+    L.push('- Effective take **' + pp(M.take * 100, 1) + '** of net revenue (line 30%) · **' + pp(M.drag * 100, 1) + '** of gross profit (line 40%) · all-in incl. code ' + pp(M.allInTake * 100, 1) + ' of net revenue');
+    L.push('- New customers **' + grp(M.newCust) + '** · incremental CAC **' + usd(M.cac, 2) + '** vs ' + usd(I.paidCac, 2) + ' paid · contribution **' + usd(M.contribution) + '** a month');
+    L.push('- Commission ceiling **' + pp(M.maxComm, 1) + '** (you are at ' + pp(I.commPct, 1) + ') · break-even commission ' + pp(M.breakEvenComm != null ? M.breakEvenComm : 0, 1) + ' · minimum new-customer share ' + pp(M.minNewForCac * 100, 1) + '%');
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('**Commission-rate ladder**');
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      L.push('- ' + f1(r.r) + '% commission: take ' + f1(r.take * 100) + '% · cost ' + (r.drag == null ? '—' : f1(r.drag * 100) + '% of GP') + ' · CAC ' + usd(r.cac, 2) + ' · contribution ' + usd(r.contribution) + ' · ' + read);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Affiliate & Creator Commission Margin Calculator — https://hmadae.github.io/tools/affiliate-commission-margin-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  function renderAllEmpty(){
+    ['st-take', 'st-drag', 'st-cac', 'st-newcust', 'st-progcost', 'st-contrib', 'st-headroom', 'st-allin'].forEach(function(id){ setText(id, '—'); });
+    ['st-take-s', 'st-drag-s', 'st-cac-s', 'st-newcust-s', 'st-progcost-s', 'st-contrib-s', 'st-headroom-s', 'st-allin-s'].forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('cac-chart', cacSvg(M, {compact: false})); setText('cac-note', cacNote(M));
+      setHtml('keep-chart', keepSvg(M, {compact: false})); setText('keep-note', keepNote(M));
+      setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+      setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+      setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, cacSvg(M, {compact: false}), keepSvg(M, {compact: false}));
+      return;
+    }
+    var I = M.inp;
+
+    setText('st-take', pp(M.take * 100, 1));
+    setText('st-take-s', usd(M.progCost) + ' program cost ÷ ' + usd(M.netRev) + ' net revenue');
+    setCls('stat-take', 'stat ' + (M.g3 ? '' : 'is-neg'));
+
+    setText('st-drag', pp(M.drag * 100, 1));
+    setText('st-drag-s', usd(M.progCost) + ' ÷ ' + usd(M.grossProfit) + ' gross profit · line 40%');
+    setCls('stat-drag', 'stat ' + (M.g2 ? '' : 'is-neg'));
+
+    setText('st-cac', usd(M.cac, 2));
+    setText('st-cac-s', 'vs ' + usd(I.paidCac, 2) + ' paid media · ' + grp(M.newCust) + ' new customers');
+    setCls('stat-cac', 'stat ' + (M.g4 ? 'is-pos' : 'is-neg'));
+
+    setText('st-newcust', grp(M.newCust));
+    setText('st-newcust-s', f1(I.newPct) + '% of ' + grp(M.keptOrders) + ' kept orders · ' + usd(M.waste) + ' on returning-customer orders');
+    setCls('stat-newcust', 'stat ' + (M.g5 ? '' : 'is-neg'));
+
+    setText('st-progcost', usd(M.progCost));
+    setText('st-progcost-s', usd(M.commission) + ' commission + ' + usd(M.platform) + ' platform + ' + usd(M.fixed) + ' fixed');
+    setCls('stat-progcost', 'stat ' + (M.contribution > 0 ? '' : 'is-neg'));
+
+    setText('st-contrib', usd(M.contribution));
+    setText('st-contrib-s', pct(M.contributionMargin) + ' of net revenue · ' + usd(M.contributionPerNew, 2) + ' a new customer');
+    setCls('stat-contrib', 'stat ' + (M.contribution > 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-headroom', pp(M.maxComm, 2));
+    setText('st-headroom-s', (M.commHeadroomPts >= 0 ? f1(M.commHeadroomPts) + ' points above ' : f1(-M.commHeadroomPts) + ' points over ') + f1(I.commPct) + '% commission · break-even ' + pp(M.breakEvenComm != null ? M.breakEvenComm : 0, 1));
+    setCls('stat-headroom', 'stat ' + (M.commHeadroomPts >= 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-allin', pp(M.allInTake * 100, 1));
+    setText('st-allin-s', usd(M.allInCost) + ' incl. ' + usd(M.discount) + ' code · ' + pct(M.allInDrag) + ' of gross profit');
+    setCls('stat-allin', 'stat ' + (M.g2 ? '' : 'is-neg'));
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('cac-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var cHtml = cacSvg(M, {compact: compact});
+    var kHtml = keepSvg(M, {compact: compact});
+    setHtml('cac-chart', cHtml); setText('cac-note', cacNote(M));
+    setHtml('keep-chart', kHtml); setText('keep-note', keepNote(M));
+
+    setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+    setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+    setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, cacSvg(M, {compact: false}), keepSvg(M, {compact: false}));
+  }
+
+  function renderPrint(M, cacHtml, keepHtml){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setText('pr-verdict', '—');
+      setHtml('pr-cac', ''); setHtml('pr-keep', ''); setHtml('pr-ledger', ''); setHtml('pr-ladder', ''); setHtml('pr-lever', '');
+      setText('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['Orders / AOV', grp(I.orders) + ' / ' + usd(I.aov)],
+      ['COGS / commission', grp(I.cogsPct) + '% / ' + grp(I.commPct) + '%'],
+      ['Code / platform fee', grp(I.codePct) + '% / ' + grp(I.platformPct) + '%'],
+      ['Returns / new-customer share', grp(I.returnPct) + '% / ' + grp(I.newPct) + '%'],
+      ['Paid CAC / fixed program cost', usd(I.paidCac) + ' / ' + usd(I.programCost)]
+    ];
+    var outRows = [
+      ['Net revenue / gross profit', usd(M.netRev) + ' / ' + usd(M.grossProfit)],
+      ['Commission / platform / fixed', usd(M.commission) + ' / ' + usd(M.platform) + ' / ' + usd(M.fixed)],
+      ['Effective take', pp(M.take * 100, 1) + ' (line 30%)'],
+      ['Cost as % of gross profit', pp(M.drag * 100, 1) + ' (line 40%)'],
+      ['New customers / incremental CAC', grp(M.newCust) + ' / ' + usd(M.cac, 2) + ' vs ' + usd(I.paidCac, 2)],
+      ['Contribution after the program', usd(M.contribution) + ' a month'],
+      ['All-in cost incl. code', usd(M.allInCost) + ' (' + pp(M.allInTake * 100, 1) + ' of net revenue)'],
+      ['Commission ceiling', pp(M.maxComm, 2) + ' vs ' + pp(I.commPct, 1) + ' today'],
+      ['Gates passed', M.gates + ' of 5']
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-cac', cacHtml);
+    setHtml('pr-keep', keepHtml);
+    var lh = '';
+    ledgerRows(M).forEach(function(r){
+      lh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[3]) + '</td></tr>';
+    });
+    setHtml('pr-ledger', lh);
+    var rh = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      rh += '<tr><td>' + esc(f1(r.r) + '%') + '</td><td class="num">' + esc(f1(r.take * 100) + '%') + '</td><td class="num">' + esc(r.drag == null ? '—' : f1(r.drag * 100) + '%') + '</td><td class="num">' + esc(usd(r.cac, 2)) + '</td><td class="num">' + esc(usd(r.contribution)) + '</td><td>' + esc(read) + '</td></tr>';
+    });
+    setHtml('pr-ladder', rh);
+    var vh = '';
+    leverRows(M).forEach(function(r){
+      vh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td></tr>';
+    });
+    setHtml('pr-lever', vh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the program ledger and the commission ladder.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__affcomm = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
