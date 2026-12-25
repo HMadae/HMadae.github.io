@@ -1,0 +1,1725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referral program, reward cost &amp; referred-customer CAC calculator — what a referral really costs</title>
+<meta name="description" content="Free referral program calculator: enter new customers, order value, margin, referral share, friend and advocate rewards, redemption, repeat orders, organic share, paid CAC and app fee. Get the referral CAC, the saving vs paid, the break-even reward, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/referral-program-cac-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Referral program, reward cost &amp; referred-customer CAC calculator">
+<meta property="og:description" content="3,000 new customers at a 12.0% referral share is 360 referred customers. A 15% + 15% reward costs $6,485 a month; the referral CAC is $21.19 against $32 paid — $3,307 saved. Break-even reward 31.81%. Five gates and Fix #1.">
+<meta property="og:url" content="https://hmadae.github.io/tools/referral-program-cac-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-referral-program-cac-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Referral program, reward cost &amp; referred-customer CAC calculator">
+<meta name="twitter:description" content="Free, no login: new customers, order value, margin, referral share, friend and advocate rewards, redemption, repeat orders, organic share, paid CAC and app fee become the referral CAC, the saving vs paid, the break-even reward, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-referral-program-cac-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- referral program, reward cost & referred-customer CAC calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:17px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.7px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.1px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:86px}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Referral Program, Reward Cost & Referred-Customer CAC Calculator","url":"https://hmadae.github.io/tools/referral-program-cac-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for referral programs: enter new customers a month, average first-order value, gross margin, the share of new customers from referrals, the friend discount, the advocate credit, the share of credits redeemed, orders per referred customer over their lifetime, the organic share of referred customers, your paid CAC and the monthly referral app fee. Get referred customers, the program cost, the referral CAC against paid CAC, the saving vs paid, the break-even reward, the break-even organic share, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-25","availability":"https://schema.org/InStock"},"featureList":["Inputs: new customers a month, average first-order value, gross margin, share of new customers from referrals, friend discount, advocate credit, share of credits redeemed, orders per referred customer, organic share of referred customers, paid CAC and monthly referral app fee","Referred customers = new customers x referral share; reward per referred = order value x (friend % + advocate % x redeemed %); program cost = referred customers x reward + app fee","First-order margin = order value x (margin - friend %); lifetime margin adds (orders - 1) x order value x margin; referral CAC = program cost / genuine referred customers","Break-even reward = (genuine referred customers x paid CAC - app fee) / (referred customers x order value) x 100; break-even organic share = (1 - program cost / (referred x paid CAC)) x 100","Five gates: reward <= 25% of the first order, organic share <= 30%, referral CAC <= paid CAC, program cost <= 25% of referred lifetime margin, >= 30 referred customers a month","Eight verdicts (friend discount eats the margin, no referrals, reward too rich, organic share too high, referral costs more than paid, program cost share over 25%, thin data, inside the line), Fix #1 and three checks","Two SVG charts: referral CAC by reward rate against the paid CAC line, and where the referred lifetime margin goes against the 25% cost line","Reward ladder, referred-customer ledger, unit economics of a referred customer and break-even lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (11 inputs in the URL) and a printable one-page summary","Six presets: referrals pay for themselves, a 42% reward on both sides, 55% organic referrals, dearer than paid CAC, a $349 app on 40 referrals, thin data","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Referral program, reward cost & referred-customer CAC calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What counts as a referral here?","acceptedAnswer":{"@type":"Answer","text":"A new customer whose first order came from an existing customer’s link or code. The calculator takes the share of monthly new customers that comes from referrals: on 3,000 new customers a month at 12.0% that is 360 referred customers and $30,600 of first orders at an $85 average."}},{"@type":"Question","name":"How is the referral CAC different from paid CAC?","acceptedAnswer":{"@type":"Answer","text":"Paid CAC is what a paid channel charges you per new customer — $32 here. Referral CAC is the program cost divided by the genuine new customers it brings: $6,485 ÷ 306 = $21.19. The gap is the saving: 306 × $32 = $9,792 against $6,485 is $3,307 a month."}},{"@type":"Question","name":"How is the reward per referred customer calculated?","acceptedAnswer":{"@type":"Answer","text":"Order value × (friend % + advocate % × redeemed %). On the default: $85 × (15% + 15% × 40%) = $17.85 a referred customer — $4,590 of friend discounts and $1,836 of advocate credits, $6,426 a month on 360 referred customers, plus the $59 app fee."}},{"@type":"Question","name":"How is the break-even reward found?","acceptedAnswer":{"@type":"Answer","text":"It is the reward at which the referral CAC equals your paid CAC: (genuine referred customers × paid CAC − app fee) ÷ (referred customers × order value) × 100. On the default — (306 × 32 − 59) ÷ (360 × 85) × 100 — that is 31.81% of the first order, or $27.04 a referred customer against the $17.85 you pay."}},{"@type":"Question","name":"Why is the organic share a gate?","acceptedAnswer":{"@type":"Answer","text":"Because a referral reward paid to someone who would have bought anyway is a discount with no acquisition behind it. At a 55% organic share (the Home goods preset), 149 of 270 referred customers were coming anyway — $3,119 of reward a month paid to them. The gate is 30%; the break-even organic share on the default is 43.71%."}},{"@type":"Question","name":"What is the 25% cost-share line?","acceptedAnswer":{"@type":"Answer","text":"Program cost as a share of the referred lifetime margin it produces. The gate is 25%: on $45,349 of referred lifetime margin the line is $11,337 a month, against $6,485 spent — 14.3%. Above 25% the program still pays but eats the margin it was meant to protect."}},{"@type":"Question","name":"Why 25% as the reward line?","acceptedAnswer":{"@type":"Answer","text":"A double-sided reward is a percentage of the first order, and on a 60–70% margin store a reward over a quarter of the order leaves the first order close to nothing. The Fashion preset at 42.0% of the order — 30% off for the friend and 30% credit for the advocate — puts the first order at −$4,369 before later orders rescue it, even though its paid-CAC break-even is 52.99%."}},{"@type":"Question","name":"Why 30% as the organic-share line?","acceptedAnswer":{"@type":"Answer","text":"Up to about a third of referred customers can be people who would have found you anyway before a referral program stops being acquisition and starts being a discount. Measure it with a first-order-only code or a new-email check; above 30% the calculator names the gate and tells you the dollar amount paid to organic customers."}},{"@type":"Question","name":"Why 30 referred customers as the data line?","acceptedAnswer":{"@type":"Answer","text":"Below 30 referred customers a month one referral moves the CAC too far to read: at 18 referred customers (the Boutique preset) one customer is 5.6% of the month and the CAC is $23.79. Pool the last 90 days — about 54 referred customers at that pace — or wait for 30 a month, which is 250 new customers at the 12.0% share."}},{"@type":"Question","name":"Does the calculator connect to Shopify, Stripe or my referral app?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 11 inputs in the URL, Copy CSV hands the ledger and the reward ladder to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Referral program, reward cost &amp; referred-customer CAC calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · referral program, reward cost &amp; referred-customer CAC · no login · runs in your browser</p>
+    <h1>Referrals on 3,000 new customers at 12% are 360 a month — a $21.19 CAC against $32 paid and a 31.81% break-even reward</h1>
+    <p class="lede"><strong>3,000 new customers a month at a 12.0% referral share is 360 referred customers and $30,600 of first orders.</strong> A 15% friend discount and a 15% advocate credit (40% redeemed) cost <strong>$6,426</strong>, the app fee <strong>$59</strong>, and the program <strong>$6,485</strong> a month. On the <strong>306</strong> genuine new customers the referral CAC is <strong>$21.19</strong> against a <strong>$32</strong> paid CAC — <strong>$3,307 saved a month</strong>. The break-even reward is <strong>31.81%</strong> of the first order; the break-even organic share is <strong>43.71%</strong>. This calculator puts the referral CAC, the saving against paid, the break-even reward, five gates and Fix #1 on your own numbers.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">Skincare · referrals pay for themselves</button>
+      <button class="preset" type="button" data-preset="rewardRich">Fashion · 42% reward on both sides</button>
+      <button class="preset" type="button" data-preset="organicHigh">Home goods · 55% organic referrals</button>
+      <button class="preset" type="button" data-preset="abovePaid">Meal-kit box · dearer than paid CAC</button>
+      <button class="preset" type="button" data-preset="costHigh">New subscription · $349 app on 40 referrals</button>
+      <button class="preset" type="button" data-preset="thinData">Boutique · 18 referrals a month</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The new customers and the referral share</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="customers">New customers a month <span>customers / mo</span></label>
+            <input id="customers" type="number" min="20" max="1000000" step="50" value="3000" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="aov">Average first-order value <span>$</span></label>
+            <input id="aov" type="number" min="1" max="10000" step="1" value="85" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="marginPct">Gross margin on an order <span>%</span></label>
+            <input id="marginPct" type="number" min="1" max="99" step="1" value="68" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="refShare">New customers from referrals <span>%</span></label>
+            <input id="refShare" type="number" min="0" max="100" step="0.5" value="12" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The reward on both sides</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="friendPct">Friend discount on the first order <span>% off</span></label>
+            <input id="friendPct" type="number" min="0" max="90" step="1" value="15" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="advocatePct">Advocate credit <span>% of the order</span></label>
+            <input id="advocatePct" type="number" min="0" max="90" step="1" value="15" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="redeemPct">Advocate credits redeemed <span>%</span></label>
+            <input id="redeemPct" type="number" min="0" max="100" step="5" value="40" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="repeatOrders">Orders per referred customer <span>lifetime</span></label>
+            <input id="repeatOrders" type="number" min="1" max="60" step="0.1" value="2.4" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">Organic overlap, paid CAC and the app</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="organicShare">Referred who would have bought anyway <span>%</span></label>
+            <input id="organicShare" type="number" min="0" max="100" step="1" value="15" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="paidCac">Paid CAC per new customer <span>$</span></label>
+            <input id="paidCac" type="number" min="0" max="10000" step="1" value="32" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="toolCost">Referral app fee <span>$/mo</span></label>
+            <input id="toolCost" type="number" min="0" max="100000" step="5" value="59" inputmode="decimal">
+          </div>
+          <div class="field"></div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Referred customers</b> = new customers × referral share; <b>referred first orders</b> = referred customers × order value. <b>Reward per referred</b> = order value × (friend % + advocate % × redeemed %). <b>First-order margin</b> = order value × (margin − friend %); the <b>lifetime margin</b> adds (orders − 1) × order value × margin. <b>Program cost</b> = referred customers × reward + app fee. <b>Referral CAC</b> = program cost ÷ genuine referred customers (referred × (1 − organic share)). <b>Saving vs paid</b> = genuine × paid CAC − program cost. <b>Break-even reward</b> = (genuine × paid CAC − app fee) ÷ (referred × order value) × 100. <b>Cost share</b> = program cost ÷ referred lifetime margin.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-ref"><div class="k">Referred customers a month</div><div class="v" id="st-ref">—</div><div class="s" id="st-ref-s">—</div></div>
+          <div class="stat" id="stat-cost"><div class="k">Program cost a month</div><div class="v" id="st-cost">—</div><div class="s" id="st-cost-s">—</div></div>
+          <div class="stat" id="stat-cac"><div class="k">Referral CAC — genuine customer</div><div class="v" id="st-cac">—</div><div class="s" id="st-cac-s">—</div></div>
+          <div class="stat" id="stat-save"><div class="k">Saved vs paid CAC a month</div><div class="v" id="st-save">—</div><div class="s" id="st-save-s">—</div></div>
+          <div class="stat" id="stat-margin"><div class="k">Referred lifetime margin a month</div><div class="v" id="st-margin">—</div><div class="s" id="st-margin-s">—</div></div>
+          <div class="stat" id="stat-net"><div class="k">Net kept over the lifetime</div><div class="v" id="st-net">—</div><div class="s" id="st-net-s">—</div></div>
+          <div class="stat" id="stat-be"><div class="k">Break-even reward</div><div class="v" id="st-be">—</div><div class="s" id="st-be-s">—</div></div>
+          <div class="stat" id="stat-org"><div class="k">Break-even organic share</div><div class="v" id="st-org">—</div><div class="s" id="st-org-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Referral CAC by reward rate, against your paid CAC</h2>
+        <div class="chart" id="cac-chart">—</div>
+        <p class="calc-note" id="cac-note">—</p>
+
+        <h2 style="margin-top:20px">Where the referred lifetime margin goes, against the 25% cost line</h2>
+        <div class="chart" id="split-chart">—</div>
+        <p class="calc-note" id="split-note">—</p>
+
+        <h2 style="margin-top:20px">The referred-customer ledger</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Per month</th><th class="hide-sm">Per referred customer</th><th class="hide-sm">% of referred orders</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The reward ladder</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Reward</th><th class="hide-sm">Reward per referred</th><th>Program cost a month</th><th>Saving vs paid</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The unit economics of a referred customer</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="unit-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="unit-body"><tr><td colspan="2">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="unit-note">—</p>
+
+        <h2 style="margin-top:20px">What would move this inside the line</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Retention &amp; LTV Email/SMS Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">A referred customer is <b>$125.97</b> of lifetime margin over 2.4 orders — and the same customer then has to be kept. <b>Retention &amp; LTV Email/SMS Profit OS</b> is the 12-tab workbook that runs the programme: nine flows judged <b>SCALE / OPTIMIZE / REBUILD / BUILD</b> against your revenue-per-send lines, a 54-campaign log, 13-week list growth and deliverability health, eight RFM segments with the monthly revenue at risk, 12 monthly cohorts, a CAC payback calculator, a three-period P&amp;L and 114 validation checks — with a Code.gs Apps Script that imports your flow, campaign and list-growth CSVs, drafts the Monday 8:00 digest and writes a 9-section review Doc. Put this calculator’s referred customers and their $125.97 lifetime margin into the cohort tab and judge the referral flow beside your winback and browse-abandon flows. <b>$29 Solo / $49 Agency</b>, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/retention-ltv-os" rel="noopener">See the Retention OS — $29 Solo →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/retention-ltv-os.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter. Referred customers are new customers × referral share; the reward per referred customer is the order value × (friend % + advocate % × redeemed %); the program cost is the reward bill plus the app fee; the referral CAC is the program cost ÷ genuine referred customers; the break-even reward is where the referral CAC equals your paid CAC. It does not read a Shopify, Stripe or referral app. Press a preset to see a worked month, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A referral program is not free acquisition: it is a discount you pay for a customer you might have had to buy. On 3,000 new customers a month at a 12.0% referral share there are <b>360 referred customers</b> and <b>$30,600</b> of first orders. A 15% friend discount and a 15% advocate credit (40% redeemed) cost <b>$6,426</b>, the app fee <b>$59</b> — a program cost of <b>$6,485</b>. On the <b>306</b> genuine new customers that is a referral CAC of <b>$21.19</b> against a <b>$32</b> paid CAC, <b>$3,307 saved a month</b>. The break-even reward is <b>31.81%</b> of the first order and the break-even organic share is <b>43.71%</b>. This is the arithmetic on the free Referral Program, Reward Cost &amp; Referred-Customer CAC Calculator: take one month of new customers — customers, order value, margin, referral share, friend and advocate rewards, redemption, repeat orders, organic share, paid CAC and app fee — and get the referral CAC, the saving against paid, the break-even reward, five gates and Fix #1.</p>
+
+    <p>The numbers below come from one fictional Skincare store — the calculator’s default — and the five presets beside it, each built around a different way a referral program goes wrong. Every figure is printed on the page so you can argue with it.</p>
+
+    <h2>What referrals cost: $6,485 a month for 360 customers</h2>
+    <p>Start with the share. 3,000 new customers a month at a 12.0% referral share is <b>360 referred customers</b> and <b>$30,600</b> of first orders. The friend discount takes 15.0% — <b>$4,590</b>. The advocate credit is 15.0% of the order value, but only 40.0% of credits are ever redeemed — <b>$1,836</b>. The reward per referred customer is <b>$17.85</b> (85 × (15% + 15% × 40%)), the reward bill <b>$6,426</b>, and with the <b>$59</b> app fee the program costs <b>$6,485</b> a month.</p>
+    <p>Then the margin. The first-order margin is $57.80 (85 × 68%). The friend discount comes off that order at full price — not at margin — so the margin on a referred first order is <b>$45.05</b> (<b>$16,218</b> across the 360). After the advocate credit and the app fee, the first order still leaves <b>$9,733</b> — <b>$27.04</b> a customer, <b>31.8%</b> of the order value. Every further order pays full price: at 2.4 orders a referred customer is worth <b>$125.97</b> of margin, <b>$45,349</b> a month across the cohort, and <b>$38,864</b> stays after the program cost is paid — <b>$466,370</b> a year.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">referred customers = new customers × referral share<br>reward per referred = order value × (friend % + advocate % × redeemed %)</p>
+
+    <h2>The referral CAC: $21.19 against $32 paid</h2>
+    <p>Not every referred customer is a new customer. At a 15.0% organic share, 54 of the 360 would have bought anyway — <b>$964</b> of reward a month (<b>$11,567</b> a year) paid to people who were already coming. Only <b>306</b> are genuine, so the referral CAC is the program cost ÷ 306 = <b>$21.19</b> (<b>$18.01</b> on every referred customer, if you are generous to yourself). At a <b>$32</b> paid CAC, those 306 would have cost <b>$9,792</b> — the program costs <b>$6,485</b>, so referrals save <b>$3,307</b> a month, <b>$39,684</b> a year. The return on the program spend is <b>5.94×</b> of incremental lifetime margin ($38,547).</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">referral CAC = program cost ÷ (referred customers × (1 − organic share))<br>saving vs paid = genuine referred customers × paid CAC − program cost</p>
+    <p>Read it per referred customer: <b>$17.85</b> of reward against <b>$57.80</b> of first-order margin and <b>$125.97</b> over the lifetime. That is <b>30.9%</b> of the first-order margin and <b>14.2%</b> of the lifetime margin. On a 42% reward (the Fashion preset) the reward is $50.40 against $72.00 of first-order margin — 70.0% of it — and the first order lands at <b>−$4,369</b> before later orders rescue it.</p>
+
+    <h2>The break-even reward is 31.81% — the break-even organic share is 43.71%</h2>
+    <p>The break-even reward is the reward at which the referral CAC equals your paid CAC: <b>(genuine referred customers × paid CAC − app fee) ÷ (referred customers × order value) × 100</b> — (306 × 32 − 59) ÷ (360 × 85) × 100 = <b>31.81%</b> of the first order, or <b>$27.04</b> a referred customer against the $17.85 you pay. You have <b>10.8 points</b> of headroom. The 25% reward line is the planning limit, not the paid-CAC line: at 25% the reward bill would be <b>$7,650</b> a month and the referral CAC <b>$25.19</b>, still under $32.</p>
+    <p>The organic share is the quiet one. Solve <b>break-even organic share = (1 − program cost ÷ (referred customers × paid CAC)) × 100</b> — (1 − 6,485 ÷ 11,520) × 100 = <b>43.71%</b>. Above that share, the reward paid to customers who would have bought anyway costs more than the paid CAC you avoided. The app fee can rise from $59 to <b>$4,911</b> before the 25% cost-share line breaks, and to <b>$3,366</b> before the referral CAC reaches $32. The app fee breaks even against paid CAC at a <b>0.21%</b> referral share — about 6.3 referred customers a month.</p>
+    <p>A 30% + 30% reward at 40% redeemed (the Fashion preset, 2,000 new customers at 15%) is <b>42.0%</b> of the order — <b>$50.40</b> a referred customer, <b>$15,120</b> a month — against the 25% line of $30.00 and $9,000. The 25% line fails even though the 52.99% paid-CAC break-even would pass: at 25% the referral CAC is <b>$35.49</b> against $75 paid, so this store can afford the rich reward — but the 25% line exists to stop a reward from eating the margin on a store that cannot.</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails the referral program on five checks: <b>reward ≤ 25% of the first-order value · organic share ≤ 30% of referred customers · referral CAC ≤ paid CAC · program cost ≤ 25% of referred lifetime margin · at least 30 referred customers a month</b>. On the default all five pass — 21.0% ≤ 25%; 15.0% ≤ 30%; $21.19 ≤ $32; 14.3% ≤ 25%; 360 ≥ 30 — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. A friend discount at or above the margin is <b>friend discount eats the margin</b> — the first order pays for the reward and nothing else. Zero referrals is <b>no referrals yet</b> — the app fee is all cost. A reward over 25% of the order is <b>reward too rich</b>. An organic share over 30% is <b>organic share too high</b> — you are paying people who were coming anyway. A referral CAC above paid CAC is <b>referral costs more than paid</b>. A cost share over 25% is <b>program eats the referred lifetime margin</b> — it pays, but too little. And under 30 referred customers a month is <b>thin data</b> — one referral moves the CAC too far to read.</p>
+
+    <h2>Six referral profiles, six verdicts</h2>
+    <ul>
+      <li><b>Skincare — referrals pay for themselves (default).</b> 3,000 · $85 · 68% margin · 12% share · 15% friend · 15% advocate · 40% redeemed · 2.4 orders · 15% organic · $32 paid CAC · $59 app. 360 referred, <b>$30,600</b> of first orders, reward <b>21.0%</b> ($17.85), reward bill <b>$6,426</b>, program <b>$6,485</b> (14.3% of the <b>$45,349</b> lifetime margin), referral CAC <b>$21.19</b> vs $32 paid — <b>$3,307 saved a month</b> · break-even reward <b>31.81%</b> · <b>5 of 5 gates</b>.</li>
+      <li><b>Fashion — 42% reward on both sides.</b> 2,000 · $120 · 60% · 15% share · <b>30% friend · 30% advocate</b> · 40% redeemed · 3.6 orders · 15% organic · $75 paid CAC · $49 app. 300 referred, $36,000 of first orders; reward <b>42.0%</b> of the order — <b>$50.40</b> a referral and <b>$15,120</b> a month against the 25% line ($30.00 a customer, $9,000). First-order net <b>−$4,369</b>; lifetime margin $66,960, net kept $51,791. <b>4 of 5 gates</b> — the reward fails.</li>
+      <li><b>Home goods — 55% organic referrals.</b> 1,500 · $140 · 55% · 18% share · 10% friend · 10% advocate · 50% redeemed · 2.2 orders · <b>55% organic</b> · $56 paid CAC · $89 app. 270 referred, $37,800; reward 15.0% ($21.00), program $5,759. <b>149 of 270</b> would have bought anyway — <b>$3,119</b> of reward a month to them; genuine 121 and the referral CAC <b>$47.40</b> against $56 paid. Break-even organic share <b>61.91%</b>. <b>4 of 5 gates</b> — organic share fails.</li>
+      <li><b>Meal-kit box — dearer than paid CAC.</b> 900 · $95 · 55% · 10% share · 15% friend · 15% advocate · 60% redeemed · 2.2 orders · 20% organic · <b>$28 paid CAC</b> · $99 app. 90 referred, $8,550; reward 24.0% ($22.80), program <b>$2,151</b> on 72 genuine customers — <b>$29.88</b> a customer against $28, <b>$135</b> more a month. Break-even reward <b>22.42%</b> ($21.30 a referral vs $22.80). <b>4 of 5 gates</b> — the CAC fails.</li>
+      <li><b>New subscription — $349 app on 40 referrals.</b> 500 · $75 · 70% · 8% share · 10% friend · 10% advocate · 50% redeemed · 1.6 orders · 15% organic · $36 paid CAC · <b>$349 app</b>. 40 referred, $3,000; reward 15.0% ($11.25) $450, program <b>$799</b> against <b>$3,060</b> of referred lifetime margin — <b>26.1%</b> against the <b>$765</b> 25% line, $34 over. The app fee can be at most <b>$315</b>. <b>4 of 5 gates</b> — cost share fails.</li>
+      <li><b>Boutique — 18 referrals a month.</b> 150 · $110 · 65% · 12% share · 12% friend · 12% advocate · 50% redeemed · 2.0 orders · 10% organic · $34 paid CAC · $29 app. 18 referred, $1,980; reward 18.0% ($19.80), program $385, CAC <b>$23.79</b> against $34, cost share 16.5% — every rate passes, but only <b>18 referred customers</b> against the 30 line. One referral is <b>5.6%</b> of the month. <b>4 of 5 gates</b> — thin data.</li>
+    </ul>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>Referral CAC by reward rate</b> plots CAC = (referred customers × order value × reward % + app fee) ÷ genuine referred customers at every reward from 0% to 50% of the first order. The amber dashed line is your <b>$32</b> paid CAC. The red dashed vertical and the shaded block start at the <b>31.81%</b> break-even reward — above it a referral costs more than paid. The dot is your reward: 21.0% is <b>$21.19</b> a genuine customer.</li>
+      <li><b>Where the referred lifetime margin goes</b> splits the <b>$45,349</b> of referred lifetime margin into four bars: friend discount $4,590, advocate credit $1,836, app fee $59 and net kept $38,864, against the amber dashed <b>25% cost line</b> ($11,337 a month). Bars under the line are green, bars over it red; the cost share is 14.3% against the 25% line.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read Shopify, Stripe, your ESP or a referral app. Every number is one you type from your own records.</li>
+      <li>It treats one month as one cohort and assumes every referred customer’s reward, repeat order and organic share follow the averages you enter — the point-in-time lag between the invite and the first order is not modeled.</li>
+      <li>It calculates the advocate credit as % of the referred order value × the share redeemed. A flat-dollar credit, a credit with an expiry or a tiered reward must be converted to that percentage before you type it.</li>
+      <li>The organic share is one number: it assumes the same share of referred customers would have bought anyway at every reward level. A first-order-only code and a new-email check lower it; an open “give 10%” link raises it.</li>
+      <li>It does not value the advocate’s next-order cost timing, the cash flow of a credit redeemed months later, or the support cost of a broken referral link.</li>
+      <li>It treats a referred customer as a first order plus (orders − 1) full-price orders at the same value. Discounted repeats, subscriptions and returns move the numbers.</li>
+      <li>The 25% reward line, the 30% organic line, the 25% cost line and the 30-referral line are planning thresholds, not laws. They are printed on the page so you can argue with them.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    <h2>Run it on your own numbers</h2>
+    <p>The calculator is free and runs in the browser: type new customers, order value, margin, referral share, friend discount, advocate credit, redeemed share, repeat orders, organic share, paid CAC and app fee — and read referred customers, the program cost, the referral CAC, the saving vs paid, the referred lifetime margin, the net kept, the break-even reward, the break-even organic share, five gates and Fix #1. Copy share link puts all 11 inputs in the URL; Copy CSV, Copy JSON and Copy Markdown hand the result to a sheet or a client note; Print summary opens a one-page view with both charts and the checklist. Press a preset to see a worked month, then replace every number with your own.</p>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — twenty-nine free calculators, builders and checkers plus five Apify actors</a>
+    <a href="retention-ltv-payback-calculator.html"><span>Free calculator</span>Email/SMS retention &amp; LTV payback calculator — what a referred customer is worth after the first order</a>
+    <a href="failed-payment-recovery-dunning-calculator.html"><span>Free calculator</span>Failed payment recovery, dunning &amp; involuntary churn calculator — the other half of churn you can get back</a>
+    <a href="discount-bundle-ltv-calculator.html"><span>Free calculator</span>Discount, bundle &amp; LTV:CAC calculator — what the friend discount actually leaves</a>
+    <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — the margin a referral has to clear</a>
+    <a href="payment-fee-chargeback-calculator.html"><span>Free calculator</span>Payment fee &amp; chargeback calculator — the other cost that leaves before the margin</a>
+    <a href="subscription-runway-calculator.html"><span>Free calculator</span>Subscription spend &amp; runway calculator — the other side of a monthly app bill</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Retention &amp; LTV Email/SMS Profit OS · $29 Solo / $49 Agency · Excel + Google Sheets</p>
+    <h2>A referred customer is $125.97 of lifetime margin. The workbook is what keeps the next one.</h2>
+    <p><strong>Retention &amp; LTV Email/SMS Profit OS</strong> is the 12-tab Google Sheets and Excel workbook that runs the retention programme: nine flows judged SCALE / OPTIMIZE / REBUILD / BUILD against your revenue-per-send lines, a 54-campaign log, 13-week list growth and deliverability health, eight RFM segments with the monthly revenue at risk, 12 monthly cohorts, a CAC payback calculator, a three-period P&amp;L and 114 validation checks — with a Code.gs Apps Script that imports your flow, campaign and list-growth CSVs, drafts the Monday 8:00 digest and writes a 9-section review Doc. Put this calculator’s referred customers and their $125.97 lifetime margin into the cohort tab, and judge the referral flow beside your winback and browse-abandon flows. Nothing logs in to your store or ESP — you paste your own CSV export.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/retention-ltv-os" rel="noopener">See the Retention OS — $29 Solo →</a>
+      <a class="btn btn--ghost" href="../products/retention-ltv-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (1 brand) or $49 Agency (unlimited client campaigns) · instant download · 30-day refund. The checkout always shows the current price.</p>
+  </div>
+</div>
+<h2>Questions</h2>
+    <div class="faq">
+      <details><summary>What counts as a referral here?</summary><div class="a"><p>A new customer whose first order came from an existing customer’s link or code. The calculator takes the share of monthly new customers that comes from referrals: on 3,000 new customers a month at 12.0% that is 360 referred customers and $30,600 of first orders at an $85 average.</p></div></details>
+      <details><summary>How is the referral CAC different from paid CAC?</summary><div class="a"><p>Paid CAC is what a paid channel charges you per new customer — $32 here. Referral CAC is the program cost divided by the genuine new customers it brings: $6,485 ÷ 306 = $21.19. The gap is the saving: 306 × $32 = $9,792 against $6,485 is $3,307 a month.</p></div></details>
+      <details><summary>How is the reward per referred customer calculated?</summary><div class="a"><p>Order value × (friend % + advocate % × redeemed %). On the default: $85 × (15% + 15% × 40%) = $17.85 a referred customer — $4,590 of friend discounts and $1,836 of advocate credits, $6,426 a month on 360 referred customers, plus the $59 app fee.</p></div></details>
+      <details><summary>How is the break-even reward found?</summary><div class="a"><p>It is the reward at which the referral CAC equals your paid CAC: (genuine referred customers × paid CAC − app fee) ÷ (referred customers × order value) × 100. On the default — (306 × 32 − 59) ÷ (360 × 85) × 100 — that is 31.81% of the first order, or $27.04 a referred customer against the $17.85 you pay.</p></div></details>
+      <details><summary>Why is the organic share a gate?</summary><div class="a"><p>Because a referral reward paid to someone who would have bought anyway is a discount with no acquisition behind it. At a 55% organic share (the Home goods preset), 149 of 270 referred customers were coming anyway — $3,119 of reward a month paid to them. The gate is 30%; the break-even organic share on the default is 43.71%.</p></div></details>
+      <details><summary>What is the 25% cost-share line?</summary><div class="a"><p>Program cost as a share of the referred lifetime margin it produces. The gate is 25%: on $45,349 of referred lifetime margin the line is $11,337 a month, against $6,485 spent — 14.3%. Above 25% the program still pays but eats the margin it was meant to protect.</p></div></details>
+      <details><summary>Why 25% as the reward line?</summary><div class="a"><p>A double-sided reward is a percentage of the first order, and on a 60–70% margin store a reward over a quarter of the order leaves the first order close to nothing. The Fashion preset at 42.0% of the order — 30% off for the friend and 30% credit for the advocate — puts the first order at −$4,369 before later orders rescue it, even though its paid-CAC break-even is 52.99%.</p></div></details>
+      <details><summary>Why 30% as the organic-share line?</summary><div class="a"><p>Up to about a third of referred customers can be people who would have found you anyway before a referral program stops being acquisition and starts being a discount. Measure it with a first-order-only code or a new-email check; above 30% the calculator names the gate and tells you the dollar amount paid to organic customers.</p></div></details>
+      <details><summary>Why 30 referred customers as the data line?</summary><div class="a"><p>Below 30 referred customers a month one referral moves the CAC too far to read: at 18 referred customers (the Boutique preset) one customer is 5.6% of the month and the CAC is $23.79. Pool the last 90 days — about 54 referred customers at that pace — or wait for 30 a month, which is 250 new customers at the 12.0% share.</p></div></details>
+      <details><summary>Does the calculator connect to Shopify, Stripe or my referral app?</summary><div class="a"><p>No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 11 inputs in the URL, Copy CSV hands the ledger and the reward ladder to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the new customers, order value, margin, referral share, friend and advocate rewards, redeemed share, repeat orders, organic share, paid CAC and app fee you enter. A month is one cohort; the reward, repeat orders and organic share are averages you enter.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 29 free tools + 5 actors</a></li>
+          <li><a href="referral-program-cac-calculator.html">Referral program, reward cost &amp; referred-customer CAC calculator (free)</a></li>
+          <li><a href="failed-payment-recovery-dunning-calculator.html">Failed payment recovery, dunning &amp; involuntary churn calculator (free)</a></li>
+          <li><a href="wholesale-net-terms-factoring-calculator.html">Wholesale net-terms, early-pay discount &amp; factoring calculator (free)</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail cost calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · REFERRAL PROGRAM, REWARD COST &amp; REFERRED-CUSTOMER CAC CALCULATOR</p>
+  <p class="pr-title">The referral CAC, the saving vs paid, the break-even reward and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The new customers, the reward and the app</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-cac"></div>
+    <div class="chart" id="pr-split"></div>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Line</th><th>Per month</th><th>Per referred</th><th>% of orders</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+    <table><thead><tr><th>Reward</th><th>Reward/ref</th><th>Cost / mo</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="pr-unit"></tbody></table>
+    <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. A month is one cohort; the reward, repeat orders and organic share are averages you enter. hmadae.github.io/tools/referral-program-cac-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function usdSign(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (x > 0) return '+$' + usd(x, d).slice(1);
+    return usd(x, d);
+  }
+  function pct(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return (x * 100).toFixed(d).replace('-', '−') + '%';
+  }
+  function p1(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return x.toFixed(d).replace('-', '−') + '%';
+  }
+  function num(x, d){ if (d == null) d = 0; return (x == null || !isFinite(x)) ? '—' : x.toFixed(d).replace('-', '−'); }
+  function ints(x){ return grp(Math.round(x)); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+  function axisUsd(x){
+    if (x == null || !isFinite(x)) return '—';
+    var ax = Math.abs(x), sign = x < 0 ? '−' : '';
+    if (ax >= 1e9) return sign + '$' + (ax / 1e9).toFixed(1) + 'B';
+    if (ax >= 1e6) return sign + '$' + (ax / 1e6).toFixed(1) + 'M';
+    if (ax >= 1e5) return sign + '$' + Math.round(ax / 1e3) + 'k';
+    return usd(x);
+  }
+
+  var FIELD_IDS = ['customers', 'aov', 'marginPct', 'refShare', 'friendPct', 'advocatePct',
+    'redeemPct', 'repeatOrders', 'organicShare', 'paidCac', 'toolCost'];
+  var MAXV = {customers: 1000000, aov: 10000, marginPct: 99, refShare: 100, friendPct: 90,
+    advocatePct: 90, redeemPct: 100, repeatOrders: 60, organicShare: 100, paidCac: 10000, toolCost: 100000};
+  var MINV = {customers: 20, aov: 1, marginPct: 1, refShare: 0, friendPct: 0,
+    advocatePct: 0, redeemPct: 0, repeatOrders: 1, organicShare: 0, paidCac: 0, toolCost: 0};
+
+  var REWARD_LINE = 25.0;
+  var ORGANIC_LINE = 30.0;
+  var COST_LINE = 25.0;
+  var MIN_REFERRED = 30.0;
+  var EPS = 1e-9;
+
+  var PRESETS = {
+    healthy: {customers: 3000, aov: 85, marginPct: 68, refShare: 12, friendPct: 15, advocatePct: 15, redeemPct: 40, repeatOrders: 2.4, organicShare: 15, paidCac: 32, toolCost: 59},
+    rewardRich: {customers: 2000, aov: 120, marginPct: 60, refShare: 15, friendPct: 30, advocatePct: 30, redeemPct: 40, repeatOrders: 3.6, organicShare: 15, paidCac: 75, toolCost: 49},
+    organicHigh: {customers: 1500, aov: 140, marginPct: 55, refShare: 18, friendPct: 10, advocatePct: 10, redeemPct: 50, repeatOrders: 2.2, organicShare: 55, paidCac: 56, toolCost: 89},
+    abovePaid: {customers: 900, aov: 95, marginPct: 55, refShare: 10, friendPct: 15, advocatePct: 15, redeemPct: 60, repeatOrders: 2.2, organicShare: 20, paidCac: 28, toolCost: 99},
+    costHigh: {customers: 500, aov: 75, marginPct: 70, refShare: 8, friendPct: 10, advocatePct: 10, redeemPct: 50, repeatOrders: 1.6, organicShare: 15, paidCac: 36, toolCost: 349},
+    thinData: {customers: 150, aov: 110, marginPct: 65, refShare: 12, friendPct: 12, advocatePct: 12, redeemPct: 50, repeatOrders: 2.0, organicShare: 10, paidCac: 34, toolCost: 29}
+  };
+
+  var WATCH = 'reward ≤ 25% of the first-order value · organic share ≤ 30% of referred customers · referral CAC ≤ paid CAC · program cost ≤ 25% of referred lifetime margin · ≥ 30 referred customers a month';
+  var BASE_LADDER_REWARD = [0, 5, 10, 15, 20, 25, 30, 35, 40, 50];
+  var LADDER_XMAX = 50;
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    return o;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M);
+      M.ladder = []; M.ledger = []; M.levers = []; M.units = [];
+      return M;
+    }
+    var i, k;
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (typeof inp[k] !== 'number' || !isFinite(inp[k])) return bad();
+    }
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (inp[k] > MAXV[k] || inp[k] < MINV[k]) return bad();
+    }
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id] + 0; });
+    M.inp = I;
+
+    var refShare = I.refShare / 100;
+    var m = I.marginPct / 100;
+    var fr = I.friendPct / 100;
+    var ad = I.advocatePct / 100;
+    var rd = I.redeemPct / 100;
+    var genShare = 1 - I.organicShare / 100;
+
+    var refCustomers = I.customers * refShare;
+    var refRevenue = refCustomers * I.aov;
+    var friendSpend = refRevenue * fr;
+    var advocateSpend = refRevenue * ad * rd;
+    var rewardPct = I.friendPct + I.advocatePct * rd;
+    var rewardPerReferred = I.aov * rewardPct / 100;
+    var rewardSpend = refCustomers * rewardPerReferred;
+    var programCost = rewardSpend + I.toolCost;
+
+    var firstMarginPer = I.aov * (m - fr);
+    var repeatMarginPer = (I.repeatOrders - 1) * I.aov * m;
+    var ltvMarginPer = firstMarginPer + repeatMarginPer;
+    var firstOrderMarginPer = I.aov * m;
+    var firstNetPer = I.aov * (m - rewardPct / 100);
+
+    var firstMargin = refCustomers * firstMarginPer;
+    var ltvMargin = refCustomers * ltvMarginPer;
+    var firstNet = firstMargin - programCost;
+    var netKept = ltvMargin - programCost;
+    var netKeptYear = netKept * 12;
+    var firstNetYear = firstNet * 12;
+
+    var genuine = refCustomers * genShare;
+    var organicRef = refCustomers - genuine;
+    var organicShare = I.organicShare / 100;
+
+    var cacAll = refCustomers > 1e-9 ? (programCost / refCustomers) : null;
+    var cacGenuine = genuine > 1e-9 ? (programCost / genuine) : null;
+    var costShare = ltvMargin > 1e-9 ? (programCost / ltvMargin) : null;
+    var costPctFirst = firstMargin > 1e-9 ? (programCost / firstMargin) : null;
+    var rewardPctFirstMargin = firstOrderMarginPer > 1e-9 ? (rewardPerReferred / firstOrderMarginPer * 100) : null;
+
+    var paidSpend = genuine * I.paidCac;
+    var savingVsPaid = paidSpend - programCost;
+    var savingYear = savingVsPaid * 12;
+    var incrementalLtv = genuine * ltvMarginPer;
+    var roiMultiple = programCost > 1e-9 ? (incrementalLtv / programCost) : null;
+    var wastedReward = organicRef * rewardPerReferred;
+    var wastedYear = wastedReward * 12;
+    var ltvCacMultiple = (cacGenuine != null && cacGenuine > 1e-9) ? (ltvMarginPer / cacGenuine) : null;
+
+    var cost25 = 0.25 * ltvMargin;
+    var costOver25 = programCost - cost25;
+    var reward25line = 0.25 * refRevenue;
+    var rewardOver25 = rewardSpend - reward25line;
+
+    var beNum = genuine * I.paidCac - I.toolCost;
+    var breakEvenRewardPct = (refCustomers > 1e-9 && I.aov > 0) ? (beNum / (refCustomers * I.aov) * 100) : null;
+    var maxRewardPer = refCustomers > 1e-9 ? (beNum / refCustomers) : null;
+    var breakEvenTool = genuine * I.paidCac - rewardSpend;
+    var maxTool25 = cost25 - rewardSpend;
+    var breakEvenOrganic = (refCustomers > 1e-9 && I.paidCac > 0) ? ((1 - programCost / (refCustomers * I.paidCac)) * 100) : null;
+    var organOver = I.organicShare - ORGANIC_LINE;
+    var rewardOver = rewardPct - REWARD_LINE;
+    var shareDen = I.customers * (genShare * I.paidCac - rewardPerReferred);
+    var breakEvenShare = shareDen > 1e-9 ? (I.toolCost / shareDen * 100) : null;
+    var tenPtsReward = 0.10 * refRevenue;
+
+    var rewardAt25 = 0.25 * refRevenue;
+    var rewardAt25Per = 0.25 * I.aov;
+    var programAt25 = rewardAt25 + I.toolCost;
+    var cacAt25 = genuine > 1e-9 ? (programAt25 / genuine) : null;
+
+    var per100 = {
+      friend: refRevenue > 1e-9 ? 100 * friendSpend / refRevenue : 0,
+      advocate: refRevenue > 1e-9 ? 100 * advocateSpend / refRevenue : 0,
+      fee: refRevenue > 1e-9 ? 100 * I.toolCost / refRevenue : 0,
+      firstMargin: refRevenue > 1e-9 ? 100 * firstMargin / refRevenue : 0,
+      firstNet: refRevenue > 1e-9 ? 100 * firstNet / refRevenue : 0,
+      ltvMargin: refRevenue > 1e-9 ? 100 * ltvMargin / refRevenue : 0,
+      cost: refRevenue > 1e-9 ? 100 * programCost / refRevenue : 0,
+      net: refRevenue > 1e-9 ? 100 * netKept / refRevenue : 0
+    };
+
+    M.refShare = refShare; M.m = m; M.fr = fr; M.ad = ad; M.rd = rd; M.genShare = genShare;
+    M.toolSpend = I.toolCost;
+    M.refCustomers = refCustomers; M.refRevenue = refRevenue; M.friendSpend = friendSpend;
+    M.advocateSpend = advocateSpend; M.rewardPct = rewardPct; M.rewardPerReferred = rewardPerReferred;
+    M.rewardSpend = rewardSpend; M.programCost = programCost;
+    M.firstMarginPer = firstMarginPer; M.repeatMarginPer = repeatMarginPer; M.ltvMarginPer = ltvMarginPer;
+    M.firstOrderMarginPer = firstOrderMarginPer; M.firstNetPer = firstNetPer;
+    M.firstMargin = firstMargin; M.ltvMargin = ltvMargin; M.firstNet = firstNet;
+    M.netKept = netKept; M.netKeptYear = netKeptYear; M.firstNetYear = firstNetYear;
+    M.genuine = genuine; M.organicRef = organicRef; M.organicShare = organicShare;
+    M.cacAll = cacAll; M.cacGenuine = cacGenuine; M.costShare = costShare;
+    M.costPctFirst = costPctFirst; M.rewardPctFirstMargin = rewardPctFirstMargin;
+    M.paidSpend = paidSpend; M.savingVsPaid = savingVsPaid; M.savingYear = savingYear;
+    M.incrementalLtv = incrementalLtv; M.roiMultiple = roiMultiple;
+    M.wastedReward = wastedReward; M.wastedYear = wastedYear; M.ltvCacMultiple = ltvCacMultiple;
+    M.cost25 = cost25; M.costOver25 = costOver25; M.reward25line = reward25line; M.rewardOver25 = rewardOver25;
+    M.beNum = beNum; M.breakEvenRewardPct = breakEvenRewardPct; M.maxRewardPer = maxRewardPer;
+    M.breakEvenTool = breakEvenTool; M.maxTool25 = maxTool25; M.breakEvenOrganic = breakEvenOrganic;
+    M.organOver = organOver; M.rewardOver = rewardOver; M.breakEvenShare = breakEvenShare;
+    M.tenPtsReward = tenPtsReward;
+    M.rewardAt25 = rewardAt25; M.rewardAt25Per = rewardAt25Per; M.programAt25 = programAt25; M.cacAt25 = cacAt25;
+    M.per100 = per100;
+
+    M.g1 = rewardPct <= REWARD_LINE + EPS;
+    M.g2 = I.organicShare <= ORGANIC_LINE + EPS;
+    M.g3 = (cacGenuine != null) && (cacGenuine <= I.paidCac + EPS);
+    M.g4 = ((costShare != null) && (costShare * 100 <= COST_LINE + 1e-7)) || (programCost <= EPS && ltvMargin <= EPS);
+    M.g5 = refCustomers >= MIN_REFERRED - EPS;
+    M.gates = (M.g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+
+    M.ladder = ladderRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    M.ledger = ledgerRows(M);
+    M.levers = leverRows(M);
+    M.units = unitRows(M);
+    return M;
+  }
+
+  function ladderRow(M, r, yours){
+    var I = M.inp;
+    var rewardSpend = M.refCustomers * I.aov * r / 100;
+    var programCost = rewardSpend + I.toolCost;
+    var cac = M.genuine > 1e-9 ? (programCost / M.genuine) : null;
+    var saving = M.genuine * I.paidCac - programCost;
+    var clear = (cac != null) && (cac <= I.paidCac + EPS);
+    return {r: r, rewardSpend: rewardSpend, rewardPer: I.aov * r / 100,
+      programCost: programCost, cac: cac, saving: saving, yours: !!yours, clear: !!clear};
+  }
+
+  function ladderRows(M){
+    var mine = M.rewardPct;
+    var vals = BASE_LADDER_REWARD.concat([mine]);
+    vals.sort(function(a, b){ return a - b; });
+    var out = [], i;
+    for (i = 0; i < vals.length; i++){
+      var v = vals[i];
+      if (out.length && Math.abs(v - out[out.length - 1].r) <= 1e-9){
+        out[out.length - 1].yours = out[out.length - 1].yours || Math.abs(v - mine) < 1e-9;
+        continue;
+      }
+      out.push(ladderRow(M, v, Math.abs(v - mine) < 1e-9));
+    }
+    return out;
+  }
+
+  function ledgerRows(M){
+    if (!M.ok) return [];
+    var I = M.inp, base = M.refRevenue;
+    function share(x){ return base > 1e-9 ? pct(x / base, 1) : '—'; }
+    function per(x){ return M.refCustomers > 1e-9 ? usd(x / M.refCustomers, 2) : '—'; }
+    return [
+      ['Referred first orders (' + p1(I.refShare, 1) + ' of ' + ints(I.customers) + ' new customers)', usd(base), per(base), share(base), 'base'],
+      ['Friend discount (' + p1(I.friendPct, 1) + ' off the first order)', usd(M.friendSpend), per(M.friendSpend), share(M.friendSpend), 'cut'],
+      ['Advocate credit (' + p1(I.advocatePct, 1) + ' × ' + p1(I.redeemPct, 1) + ' redeemed)', usd(M.advocateSpend), per(M.advocateSpend), share(M.advocateSpend), 'cut'],
+      ['Referral app fee (fixed a month)', usd(I.toolCost), per(I.toolCost), share(I.toolCost), 'cut'],
+      ['First-order net after program cost (' + p1(I.marginPct, 1) + ' of discounted orders − reward − fee)', usd(M.firstNet), per(M.firstNet), share(M.firstNet), 'base'],
+      ['Net kept over the lifetime (' + num(I.repeatOrders, 1) + ' orders)', usdSign(M.netKept), per(M.netKept), share(M.netKept), 'total']
+    ];
+  }
+
+  function leverRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    return [
+      ['Break-even reward — referral CAC equals your paid CAC', M.breakEvenRewardPct != null ? p1(M.breakEvenRewardPct, 2) : '—', p1(M.rewardPct, 2)],
+      ['Max organic share — referral CAC equals your paid CAC', M.breakEvenOrganic != null ? p1(M.breakEvenOrganic, 2) : '—', p1(I.organicShare, 1)],
+      ['Max reward per referred customer at your paid CAC', M.maxRewardPer != null ? usd(M.maxRewardPer, 2) : '—', usd(M.rewardPerReferred, 2)],
+      ['Break-even referral share — saving vs paid covers the app fee', M.breakEvenShare != null ? p1(M.breakEvenShare, 2) : '—', p1(I.refShare, 2)],
+      ['Max app fee at 25% of referred lifetime margin', M.maxTool25 != null ? usd(M.maxTool25) : '—', usd(I.toolCost)]
+    ];
+  }
+
+  function unitRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    return [
+      ['Reward per referred customer', usd(M.rewardPerReferred, 2)],
+      ['First-order margin before the reward', usd(M.firstOrderMarginPer, 2)],
+      ['First-order net after the reward', usd(M.firstNetPer, 2)],
+      ['Lifetime margin per referred customer (' + num(I.repeatOrders, 1) + ' orders)', usd(M.ltvMarginPer, 2)],
+      ['Referral CAC — every referred customer', M.cacAll != null ? usd(M.cacAll, 2) : '—'],
+      ['Referral CAC — genuine new customer only', M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—']
+    ];
+  }
+
+  function csTxt(M){ return M.costShare != null ? pct(M.costShare, 1) : '—'; }
+
+  function classify(M){
+    if (!M.ok){
+      M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var I = M.inp, v;
+    if (I.friendPct >= I.marginPct - EPS){
+      v = {pill: 'FRIEND DISCOUNT EATS THE MARGIN — ' + p1(I.friendPct, 1) + ' OFF THE FIRST ORDER AGAINST A ' + p1(I.marginPct, 1) + ' MARGIN', cls: 'pill--bad', key: 'noMargin'};
+    } else if (M.refCustomers < 1e-9){
+      v = {pill: 'NO REFERRALS YET — 0 OF ' + ints(I.customers) + ' NEW CUSTOMERS CAME FROM THE PROGRAM', cls: 'pill--warn', key: 'noReferrals'};
+    } else if (!M.g1){
+      v = {pill: 'REWARD TOO RICH — ' + p1(M.rewardPct, 1) + ' OF THE FIRST ORDER vs THE 25% LINE · ' + usd(M.rewardPerReferred, 2) + ' A REFERRED CUSTOMER', cls: 'pill--bad', key: 'rewardRich'};
+    } else if (!M.g2){
+      v = {pill: 'ORGANIC SHARE TOO HIGH — ' + p1(I.organicShare, 1) + ' OF REFERRED CUSTOMERS WOULD HAVE BOUGHT ANYWAY · ' + usd(M.wastedReward) + ' WASTED A MONTH', cls: 'pill--bad', key: 'organicHigh'};
+    } else if (!M.g3){
+      if (M.cacGenuine != null){
+        v = {pill: 'REFERRAL COSTS MORE THAN PAID — ' + usd(M.cacGenuine, 2) + ' PER GENUINE CUSTOMER vs ' + usd(I.paidCac) + ' PAID CAC', cls: 'pill--bad', key: 'abovePaid'};
+      } else {
+        v = {pill: 'REFERRALS ARE ALL ORGANIC — 0 GENUINE CUSTOMERS · ' + usd(M.programCost) + ' A MONTH IN REWARDS AND FEES', cls: 'pill--bad', key: 'abovePaid'};
+      }
+    } else if (!M.g4){
+      v = {pill: 'PROGRAM EATS ' + csTxt(M) + ' OF THE REFERRED LIFETIME MARGIN — ' + usd(M.programCost) + ' AGAINST THE ' + usd(M.cost25) + ' 25% LINE', cls: 'pill--warn', key: 'costHigh'};
+    } else if (!M.g5){
+      v = {pill: 'THIN DATA — ONLY ' + ints(M.refCustomers) + ' REFERRED CUSTOMERS A MONTH (LINE 30)', cls: 'pill--warn', key: 'thinData'};
+    } else {
+      v = {pill: 'REFERRALS INSIDE THE LINE — CAC ' + usd(M.cacGenuine, 2) + ' vs ' + usd(I.paidCac) + ' PAID · ' + usd(M.savingVsPaid) + ' SAVED A MONTH · 5 OF 5 GATES', cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the eleven inputs — new customers, order value, margin, referral share, friend and advocate rewards, redemption, repeat orders, organic share, paid CAC and app fee',
+        text: 'Enter the new customers acquired each month and their average first-order value, the gross margin on an order, the share of new customers that come from referrals, the friend discount on the first order (% off), the advocate credit (% of the order value), the share of credits that are actually redeemed, the orders a referred customer places over their lifetime, the share of referred customers who would have bought anyway, your paid CAC per new customer and the fixed monthly referral app fee.',
+        watch: WATCH};
+    }
+    if (k === 'noMargin'){
+      return {tag: 'FIX #1 · CUT THE FRIEND DISCOUNT BELOW THE MARGIN', pillCls: 'pill--bad',
+        title: 'Friend discount ' + p1(I.friendPct, 1) + ' off against a ' + p1(I.marginPct, 1) + ' margin — the first order leaves nothing',
+        text: 'A ' + p1(I.friendPct, 1) + ' friend discount on a ' + p1(I.marginPct, 1) + ' gross margin leaves ' + num(I.marginPct - I.friendPct, 1) + ' points of margin on the first order, before the advocate credit. On ' + usd(M.refRevenue) + ' of referred first orders that is ' + usd(M.friendSpend) + ' of discount. Keep the friend discount under the margin (' + p1(I.marginPct, 1) + ') or fund the referral from the advocate side: the first order has to pay for itself before the lifetime does.',
+        watch: WATCH};
+    }
+    if (k === 'noReferrals'){
+      return {tag: 'FIX #1 · TURN THE PROGRAM ON OR ENTER THE SHARE YOU MEASURE', pillCls: 'pill--warn',
+        title: 'No referrals — 0 of ' + ints(I.customers) + ' new customers came from the program',
+        text: 'At ' + p1(I.refShare, 1) + ' of ' + ints(I.customers) + ' new customers there are no referred customers to judge, and the ' + usd(I.toolCost) + ' a month of app fee is all cost. Put in the referral share you measure — even 1% of ' + ints(I.customers) + ' is ' + ints(I.customers * 0.01) + ' referred customers a month — then judge the reward, the organic share and the CAC.',
+        watch: WATCH};
+    }
+    if (k === 'rewardRich'){
+      return {tag: 'FIX #1 · CUT THE REWARD BELOW 25% OF THE FIRST ORDER', pillCls: 'pill--bad',
+        title: 'Reward is ' + p1(M.rewardPct, 1) + ' of the first order against the 25% line — ' + usd(M.rewardPerReferred, 2) + ' a referred customer',
+        text: 'A friend discount of ' + p1(I.friendPct, 1) + ' and an advocate credit of ' + p1(I.advocatePct, 1) + ' at ' + p1(I.redeemPct, 1) + ' redeemed is ' + p1(M.rewardPct, 1) + ' of the order — ' + usd(M.rewardPerReferred, 2) + ' on a ' + usd(I.aov) + ' first order and ' + usd(M.rewardSpend) + ' a month on ' + ints(M.refCustomers) + ' referred customers. The 25% line is ' + usd(M.rewardAt25Per, 2) + ' a customer (' + usd(M.rewardAt25) + ' a month). At 25% the reward bill is ' + usd(M.rewardAt25) + ' and the referral CAC is ' + (M.cacAt25 != null ? usd(M.cacAt25, 2) : '—') + ' against ' + usd(I.paidCac) + ' paid CAC. Cut the friend discount or the advocate credit until the total reward sits at or under 25% of the first order.' + (M.breakEvenRewardPct != null ? (' The break-even reward against your paid CAC is ' + p1(M.breakEvenRewardPct, 2) + '.') : ''),
+        watch: WATCH};
+    }
+    if (k === 'organicHigh'){
+      return {tag: 'FIX #1 · STOP REWARDING CUSTOMERS WHO WOULD HAVE BOUGHT ANYWAY', pillCls: 'pill--bad',
+        title: p1(I.organicShare, 1) + ' of referred customers would have bought anyway — ' + usd(M.wastedReward) + ' a month paid to them',
+        text: 'At ' + p1(I.organicShare, 1) + ' organic, ' + ints(M.organicRef) + ' of ' + ints(M.refCustomers) + ' referred customers were coming anyway — ' + usd(M.wastedReward) + ' of reward a month (' + usd(M.wastedYear) + ' a year) for nothing. Only ' + ints(M.genuine) + ' are genuine new customers, so the referral CAC is ' + (M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—') + ' against a paid CAC of ' + usd(I.paidCac) + '. The break-even organic share is ' + (M.breakEvenOrganic != null ? p1(M.breakEvenOrganic, 2) : '—') + ' — you are at ' + p1(I.organicShare, 1) + '. Add a verification step — a first-order-only reward, a code that only works for new email addresses — and re-measure the organic share before the next payout.',
+        watch: WATCH};
+    }
+    if (k === 'abovePaid'){
+      var title, leversTxt;
+      if (M.cacGenuine != null){
+        title = 'Referral CAC ' + usd(M.cacGenuine, 2) + ' against ' + usd(I.paidCac) + ' paid CAC — ' + usd(M.cacGenuine - I.paidCac, 2) + ' a customer dearer';
+      } else {
+        title = 'Every referred customer is organic — 0 genuine customers and ' + usd(M.programCost) + ' a month spent';
+      }
+      if (M.breakEvenTool >= -EPS){
+        leversTxt = 'Two levers: cut the reward to the break-even ' + (M.breakEvenRewardPct != null ? p1(M.breakEvenRewardPct, 2) : '—') + ' of the order (the break-even reward per referred customer is ' + (M.maxRewardPer != null ? usd(M.maxRewardPer, 2) : '—') + ' against ' + usd(M.rewardPerReferred, 2) + ' today), or cut the app fee to ' + usd(M.breakEvenTool) + ' or less (you pay ' + usd(I.toolCost) + ').';
+      } else {
+        leversTxt = 'The app fee (' + usd(I.toolCost) + ') cannot close the gap on its own — cut the reward to the break-even ' + (M.breakEvenRewardPct != null ? p1(M.breakEvenRewardPct, 2) : '—') + ' of the order (' + (M.maxRewardPer != null ? usd(M.maxRewardPer, 2) : '—') + ' a referred customer against ' + usd(M.rewardPerReferred, 2) + ' today), or raise the organic verification.';
+      }
+      return {tag: 'FIX #1 · CUT THE REWARD OR THE APP FEE TO BEAT PAID CAC', pillCls: 'pill--bad',
+        title: title,
+        text: 'On ' + ints(M.genuine) + ' genuine referred customers a month the program costs ' + usd(M.programCost) + ' — ' + (M.cacGenuine != null ? (usd(M.cacGenuine, 2) + ' a customer') : '—') + ' against ' + usd(I.paidCac) + ' paid CAC, ' + usd(-M.savingVsPaid) + ' more a month. ' + leversTxt + ' The break-even organic share at this cost is ' + (M.breakEvenOrganic != null ? p1(M.breakEvenOrganic, 2) : '—') + ' — you are at ' + p1(I.organicShare, 1) + '.',
+        watch: WATCH};
+    }
+    if (k === 'costHigh'){
+      return {tag: 'FIX #1 · BRING THE PROGRAM COST UNDER 25% OF THE REFERRED LIFETIME MARGIN', pillCls: 'pill--warn',
+        title: 'Program eats ' + csTxt(M) + ' of the referred lifetime margin — ' + usd(M.programCost) + ' a month against the ' + usd(M.cost25) + ' 25% line',
+        text: 'Referred lifetime margin is ' + usd(M.ltvMargin) + ' a month on ' + ints(M.refCustomers) + ' referred customers. The program costs ' + usd(M.programCost) + ' (' + csTxt(M) + ' of it): ' + usd(M.friendSpend) + ' of friend discount, ' + usd(M.advocateSpend) + ' of advocate credit and ' + usd(I.toolCost) + ' of app fee. The 25% line is ' + usd(M.cost25) + ' a month, so you are ' + usd(M.costOver25) + ' over. The app fee can be at most ' + usd(M.maxTool25) + ' (you pay ' + usd(I.toolCost) + '), or the reward at most ' + (M.maxRewardPer != null ? usd(M.maxRewardPer, 2) : '—') + ' per referred customer at your paid CAC. On ' + ints(M.refCustomers) + ' referred customers a fixed fee is the usual culprit.',
+        watch: WATCH};
+    }
+    if (k === 'thinData'){
+      return {tag: 'FIX #1 · POOL 90 DAYS OF REFERRALS', pillCls: 'pill--warn',
+        title: 'Only ' + ints(M.refCustomers) + ' referred customers a month — under the 30-referral line',
+        text: 'Only ' + ints(M.refCustomers) + ' referred customers a month — under the 30-referral line where the CAC is a measurement. One referred customer is ' + p1(100 / M.refCustomers, 1) + ' of the month. The program cost (' + usd(M.programCost) + '), the reward bill (' + usd(M.rewardSpend) + ') and the referral CAC (' + (M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—') + ') hold as arithmetic, but 30 referred customers a month is the first volume at which the CAC means something. Pool the last 90 days (about ' + ints(M.refCustomers * 3) + ' referred customers at this pace) or wait for 30 a month — ' + ints(30 / (I.refShare / 100)) + ' new customers a month at this ' + p1(I.refShare, 1) + ' share.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP IT AND WATCH THE REWARD AND THE ORGANIC SHARE', pillCls: 'pill--good',
+      title: 'Referrals inside the line — ' + usd(M.cacGenuine, 2) + ' CAC vs ' + usd(I.paidCac) + ' paid, ' + usd(M.savingVsPaid) + ' saved a month',
+      text: ints(I.customers) + ' new customers a month; ' + p1(I.refShare, 1) + ' are referred — ' + ints(M.refCustomers) + ' customers. The program costs ' + usd(M.programCost) + ' (' + usd(M.rewardSpend) + ' of rewards and ' + usd(I.toolCost) + ' of app fee) — ' + csTxt(M) + ' of the ' + usd(M.ltvMargin) + ' of referred lifetime margin — and the referral CAC is ' + usd(M.cacGenuine, 2) + ' a genuine customer against ' + usd(I.paidCac) + ' paid (' + usd(M.savingVsPaid) + ' saved a month, ' + usd(M.savingYear) + ' a year). The break-even reward is ' + (M.breakEvenRewardPct != null ? p1(M.breakEvenRewardPct, 2) : '—') + ' of the order and the break-even organic share is ' + (M.breakEvenOrganic != null ? p1(M.breakEvenOrganic, 2) : '—') + '; the app fee can rise to ' + usd(M.maxTool25) + ' before the 25% line breaks. Re-run when the reward, the redemption or the organic share changes.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return [
+        {tag: 'ORDERS', text: 'New customers a month, average first-order value ($), gross margin (%) and the share of new customers that come from referrals (%).'},
+        {tag: 'REWARD', text: 'Friend discount (% off the first order), advocate credit (% of the order value), share of credits redeemed (%), orders per referred customer over their lifetime and the monthly app fee ($).'},
+        {tag: 'COMPARE', text: 'Share of referred customers who would have bought anyway (%), and your paid CAC per new customer ($).'}
+      ];
+    }
+    if (k === 'noMargin'){
+      return [
+        {tag: 'MARGIN', text: 'Friend discount ' + p1(I.friendPct, 1) + ' vs margin ' + p1(I.marginPct, 1) + ' — margin left on the first order ' + num(I.marginPct - I.friendPct, 1) + ' points.'},
+        {tag: 'COST', text: 'Referred first orders ' + usd(M.refRevenue) + ' · friend discount ' + usd(M.friendSpend) + ' · advocate credit ' + usd(M.advocateSpend) + ' · app fee ' + usd(I.toolCost) + '.'},
+        {tag: 'FIX', text: 'Cap the friend discount under the margin, or move the reward to the advocate side (credit on the next order) and compare the first-order net.'}
+      ];
+    }
+    if (k === 'noReferrals'){
+      return [
+        {tag: 'SHARE', text: p1(I.refShare, 1) + ' of ' + ints(I.customers) + ' new customers is 0 referred customers — the app fee ' + usd(I.toolCost) + ' is all cost.'},
+        {tag: 'MEASURE', text: 'Measure the share of new customers whose first order came from a referral link or code before judging the program.'},
+        {tag: 'TRY', text: 'Even 1% of ' + ints(I.customers) + ' new customers is ' + ints(I.customers * 0.01) + ' referred customers a month.'}
+      ];
+    }
+    if (k === 'rewardRich'){
+      return [
+        {tag: 'REWARD', text: 'Reward ' + p1(M.rewardPct, 1) + ' of the first order (' + p1(I.friendPct, 1) + ' friend + ' + p1(I.advocatePct, 1) + ' × ' + p1(I.redeemPct, 1) + ' redeemed) vs the 25% line — ' + usd(M.rewardPerReferred, 2) + ' a referred customer.'},
+        {tag: 'AT 25%', text: 'At 25%: reward bill ' + usd(M.rewardAt25) + ' a month (' + usd(M.rewardAt25Per, 2) + ' a customer) vs ' + usd(M.rewardSpend) + ' now; referral CAC ' + (M.cacAt25 != null ? usd(M.cacAt25, 2) : '—') + ' vs ' + usd(I.paidCac) + ' paid.'},
+        {tag: 'CUT', text: 'Cut the friend discount or the advocate credit until the total reward sits at or under 25% of the first order.'}
+      ];
+    }
+    if (k === 'organicHigh'){
+      return [
+        {tag: 'ORGANIC', text: p1(I.organicShare, 1) + ' of ' + ints(M.refCustomers) + ' referred customers would have bought anyway — ' + usd(M.wastedReward) + ' a month.'},
+        {tag: 'GENUINE', text: 'Genuine new customers ' + ints(M.genuine) + ' a month · referral CAC ' + (M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—') + ' vs ' + usd(I.paidCac) + ' paid · break-even organic share ' + (M.breakEvenOrganic != null ? p1(M.breakEvenOrganic, 2) : '—') + '.'},
+        {tag: 'VERIFY', text: 'Reward only new email addresses / first orders and re-measure the organic share before the next payout.'}
+      ];
+    }
+    if (k === 'abovePaid'){
+      return [
+        {tag: 'CAC', text: 'Program cost ' + usd(M.programCost) + ' on ' + ints(M.genuine) + ' genuine customers = ' + (M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—') + ' vs ' + usd(I.paidCac) + ' paid CAC (' + usd(-M.savingVsPaid) + ' more a month).'},
+        {tag: 'BREAK-EVEN', text: 'Break-even reward ' + (M.breakEvenRewardPct != null ? p1(M.breakEvenRewardPct, 2) : '—') + ' of the order (' + (M.maxRewardPer != null ? usd(M.maxRewardPer, 2) : '—') + ' a referred customer vs ' + usd(M.rewardPerReferred, 2) + '); break-even app fee ' + usd(M.breakEvenTool) + ' (you pay ' + usd(I.toolCost) + ').'},
+        {tag: 'MOVE', text: 'Cut the reward toward ' + (M.breakEvenRewardPct != null ? p1(M.breakEvenRewardPct, 2) : '—') + ', or cut the app fee, or raise the organic verification before paying again.'}
+      ];
+    }
+    if (k === 'costHigh'){
+      return [
+        {tag: 'SHARE', text: 'Program cost ' + usd(M.programCost) + ' is ' + csTxt(M) + ' of the ' + usd(M.ltvMargin) + ' referred lifetime margin; the 25% line is ' + usd(M.cost25) + ' (' + usd(M.costOver25) + ' over).'},
+        {tag: 'LEVERS', text: 'App fee ≤ ' + usd(M.maxTool25) + ' (you pay ' + usd(I.toolCost) + ') · reward ≤ ' + (M.maxRewardPer != null ? usd(M.maxRewardPer, 2) : '—') + ' a referred customer at your paid CAC.'},
+        {tag: 'FIRST', text: 'Move the lever furthest over its limit first — a fixed app fee is the usual one on a small referral base.'}
+      ];
+    }
+    if (k === 'thinData'){
+      return [
+        {tag: 'POOL', text: 'Use the last 90 days — ' + ints(M.refCustomers) + ' referred customers a month is under the 30 line (about ' + ints(M.refCustomers * 3) + ' pooled).'},
+        {tag: 'WAIT', text: 'One referred customer is ' + p1(100 / M.refCustomers, 1) + ' of the month; 30 a month is ' + ints(30 / (I.refShare / 100)) + ' new customers at this ' + p1(I.refShare, 1) + ' share.'},
+        {tag: 'TRUST', text: 'Trust the cost share (' + csTxt(M) + ') and the referral CAC (' + (M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—') + ') — the organic share is noise at this volume.'}
+      ];
+    }
+    return [
+      {tag: 'LINE', text: 'Break-even reward ' + (M.breakEvenRewardPct != null ? p1(M.breakEvenRewardPct, 2) : '—') + ' of the order, organic share ' + (M.breakEvenOrganic != null ? p1(M.breakEvenOrganic, 2) : '—') + ' — you are at ' + p1(M.rewardPct, 1) + ' and ' + p1(I.organicShare, 1) + '.'},
+      {tag: 'ROOM', text: 'App fee can rise from ' + usd(I.toolCost) + ' to ' + usd(M.maxTool25) + '; the reward per referred customer to ' + (M.maxRewardPer != null ? usd(M.maxRewardPer, 2) : '—') + ' at your paid CAC.'},
+      {tag: 'LOST', text: 'Organic overlap ' + ints(M.organicRef) + ' referred customers a month · ' + usd(M.wastedReward) + ' of reward paid to them (' + usd(M.wastedYear) + ' a year).'}
+    ];
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      return 'A value is out of range. Check that every input sits inside the range the form shows: new customers 20–1,000,000, order value $1–$10,000, margin 1–99%, referral share 0–100%, friend 0–90%, advocate 0–90%, redeemed 0–100%, repeat orders 1–60, organic share 0–100%, paid CAC $0–$10,000, app fee $0–$100,000.';
+    }
+    var I = M.inp;
+    if (M.classKey === 'noMargin'){
+      return 'A <b>' + p1(I.friendPct, 1) + '</b> friend discount on a <b>' + p1(I.marginPct, 1) + '</b> gross margin leaves ' + num(I.marginPct - I.friendPct, 1) + ' points of margin on the first order — before the advocate credit.';
+    }
+    if (M.classKey === 'noReferrals'){
+      return 'No referred customers to judge: <b>0</b> of ' + grp(I.customers) + ' new customers came from the program and the <b>' + usd(I.toolCost) + '</b> app fee is all cost.';
+    }
+    if (M.classKey === 'rewardRich'){
+      return 'Referral rewards take <b>' + p1(M.rewardPct, 1) + '</b> of the first order — <b>' + usd(M.rewardPerReferred, 2) + '</b> a referred customer — against the 25% line. The reward bill is <b>' + usd(M.rewardSpend) + '</b> a month.';
+    }
+    if (M.classKey === 'organicHigh'){
+      return 'At <b>' + p1(I.organicShare, 1) + '</b> organic, ' + ints(M.organicRef) + ' of ' + grp(M.refCustomers) + ' referred customers would have bought anyway — <b>' + usd(M.wastedReward) + '</b> of reward a month paid to them. The referral CAC on genuine customers is <b>' + (M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—') + '</b> against a ' + usd(I.paidCac) + ' paid CAC.';
+    }
+    if (M.classKey === 'abovePaid'){
+      return 'The program costs <b>' + usd(M.programCost) + '</b> for <b>' + ints(M.genuine) + '</b> genuine referred customers — <b>' + (M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—') + '</b> a customer against a <b>' + usd(I.paidCac) + '</b> paid CAC.';
+    }
+    if (M.classKey === 'costHigh'){
+      return 'The program costs <b>' + usd(M.programCost) + '</b> a month against <b>' + usd(M.ltvMargin) + '</b> of referred lifetime margin — <b>' + csTxt(M) + '</b> of it, against the 25% line (' + usd(M.cost25) + ').';
+    }
+    if (M.classKey === 'thinData'){
+      return 'Only <b>' + grp(M.refCustomers) + '</b> referred customers a month — under the 30-referral line where the CAC is a measurement. One referred customer is ' + p1(100 / M.refCustomers, 1) + ' of the month.';
+    }
+    return '<b>' + grp(I.customers) + '</b> new customers a month; <b>' + p1(I.refShare, 1) + '</b> are referred — <b>' + grp(M.refCustomers) + '</b> customers and <b>' + usd(M.refRevenue) + '</b> of first orders. The program costs <b>' + usd(M.programCost) + '</b> and the referral CAC is <b>' + usd(M.cacGenuine, 2) + '</b> a genuine customer against a <b>' + usd(I.paidCac) + '</b> paid CAC — <b>' + usd(M.savingVsPaid) + '</b> saved a month.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Reward</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var I = M.inp;
+    var cs = M.costShare;
+    var csBar = cs == null ? 0 : (cs <= 1e-9 ? 1 : clamp(0.25 / cs, 0, 1));
+    var cacBar = M.cacGenuine == null ? 0 : (M.cacGenuine <= 1e-9 ? 1 : (I.paidCac <= 0 ? 0 : clamp(I.paidCac / M.cacGenuine, 0, 1)));
+    var rows = [
+      ['Reward', M.g1, M.rewardPct > 0 ? clamp(REWARD_LINE / M.rewardPct, 0, 1) : 1, p1(M.rewardPct, 1) + ' vs 25%'],
+      ['Organic share', M.g2, I.organicShare > 0 ? clamp(ORGANIC_LINE / I.organicShare, 0, 1) : 1, p1(I.organicShare, 1) + ' vs 30%'],
+      ['Beats paid', M.g3, cacBar, (M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—') + ' vs ' + usd(I.paidCac)],
+      ['Cost share', M.g4, csBar, (cs != null ? pct(cs, 1) : '—') + ' vs 25%'],
+      ['Data', M.g5, clamp(M.refCustomers / MIN_REFERRED, 0, 1), grp(M.refCustomers) + ' referred vs 30']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: reward ≤ 25% of the first-order value · organic share ≤ 30% of referred customers · referral CAC ≤ paid CAC · program cost ≤ 25% of referred lifetime margin · ≥ 30 referred customers a month.';
+    var I = M.inp, fails = [];
+    if (!M.g1) fails.push('reward (' + p1(M.rewardPct, 1) + ' of the order vs the 25% line)');
+    if (!M.g2) fails.push('organic share (' + p1(I.organicShare, 1) + ' vs the 30% line)');
+    if (!M.g3) fails.push('CAC (' + (M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—') + ' vs ' + usd(I.paidCac) + ' paid)');
+    if (!M.g4) fails.push('cost share (' + (M.costShare != null ? pct(M.costShare, 1) : '—') + ' of referred lifetime margin vs the 25% line)');
+    if (!M.g5) fails.push('data (' + grp(M.refCustomers) + ' referred vs 30)');
+    if (!fails.length) return 'All five gates pass: the reward is ' + p1(M.rewardPct, 1) + ' of the first order (line 25%), the organic share is ' + p1(I.organicShare, 1) + ' (line 30%), the referral CAC is ' + usd(M.cacGenuine, 2) + ' against ' + usd(I.paidCac) + ' paid, the program costs ' + pct(M.costShare, 1) + ' of the referred lifetime margin (line 25%), and ' + grp(M.refCustomers) + ' referred customers clear the 30 line.';
+    return 'Fails: ' + fails.join('; ') + '. Gates: reward ≤ 25% · organic ≤ 30% · CAC ≤ paid CAC · cost share ≤ 25% · ≥ 30 referred.';
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    var f = fitFs(msg, fs || 11, W - 16);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + f.toFixed(1) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(5.5, fs * maxW / w);
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73';
+
+  function cacAt(M, r){
+    return (M.refCustomers * M.inp.aov * r / 100 + M.inp.toolCost) / M.genuine;
+  }
+
+  // ---- chart 1: referral CAC by reward rate, against the paid CAC line ----
+  function cacSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 172 : 210;
+    if (!M.ok) return msgSvg(W, H, 'Enter the eleven inputs to see the referral CAC curve.', compact ? 10 : 11);
+    if (!(M.genuine > 1e-9)) return msgSvg(W, H, 'Every referred customer is organic — no genuine new customers to compute a CAC.', compact ? 8.5 : 11);
+    var I = M.inp;
+    var x0 = compact ? 46 : 58, x1 = W - (compact ? 8 : 10);
+    var yTop = compact ? 34 : 42, yBase = H - (compact ? 28 : 30);
+    var v0 = cacAt(M, 0);
+    var vMax = cacAt(M, LADDER_XMAX);
+    var vNow = M.cacGenuine;
+    var yMax = Math.max(vMax, I.paidCac, vNow != null ? vNow : 0, 0.01) * 1.08;
+    function xp(v){ return x0 + clamp(v / LADDER_XMAX, 0, 1) * (x1 - x0); }
+    function yp(v){ return yBase - clamp(v / yMax, 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsA = compact ? 6.2 : 8.4, fsL = compact ? 6.6 : 9;
+    var be = M.breakEvenRewardPct;
+    var title = 'REFERRAL CAC BY REWARD RATE vs YOUR PAID CAC';
+    var s = svgOpen(W, H, 'Referral CAC at every reward from 0% to 50% of the first order: your ' + p1(M.rewardPct, 1) + ' reward is ' + usd(vNow, 2) + ' a genuine customer against ' + usd(I.paidCac) + ' paid; the break-even reward is ' + (be != null ? p1(be, 2) : 'above 50%') + '.');
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+    if (be != null && be > 0 && be < LADDER_XMAX){
+      var xbe = xp(be);
+      s += '<rect x="' + xbe.toFixed(1) + '" y="' + yTop + '" width="' + Math.max(0, x1 - xbe).toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#fbeee9"></rect>';
+      s += '<line x1="' + xbe.toFixed(1) + '" y1="' + yTop + '" x2="' + xbe.toFixed(1) + '" y2="' + yBase + '" stroke="#a8432a" stroke-width="1" stroke-dasharray="2 3"></line>';
+    }
+    var yPaid = yp(I.paidCac);
+    s += '<line x1="' + x0 + '" y1="' + yPaid.toFixed(1) + '" x2="' + x1 + '" y2="' + yPaid.toFixed(1) + '" stroke="#2d2d33" stroke-width="1" stroke-dasharray="3 3"></line>'.replace('#2d2d33', C_AMBER);
+    s += '<line x1="' + x0 + '" y1="' + yBase + '" x2="' + x1 + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    s += '<polyline points="' + xp(0).toFixed(1) + ',' + yp(v0).toFixed(1) + ' ' + xp(LADDER_XMAX).toFixed(1) + ',' + yp(vMax).toFixed(1) + '" fill="none" stroke="#2d2d33" stroke-width="' + (compact ? 1.6 : 2) + '"></polyline>';
+    var xt = xp(clamp(M.rewardPct, 0, LADDER_XMAX)), yt = yp(vNow != null ? vNow : 0);
+    if (vNow != null){
+      s += '<circle cx="' + xt.toFixed(1) + '" cy="' + yt.toFixed(1) + '" r="' + (compact ? 3 : 4) + '" fill="' + (M.g3 ? '#2f6b4a' : '#a8432a') + '" stroke="#ffffff" stroke-width="1"></circle>';
+      var lab = p1(M.rewardPct, 1) + ' → ' + usd(vNow, 2);
+      var fl = fitFs(lab, fsL, (x1 - x0) * 0.5);
+      var rightSide = xt > x0 + (x1 - x0) * 0.6;
+      var ly = yt - (compact ? 9 : 13);
+      if (ly < yTop + fsL + 8) ly = Math.min(yBase - 3, yt + fsL + 4);
+      ly = clamp(ly, yTop + fsL + 2, yBase - 3);
+      s += txt(rightSide ? xt - 5 : xt + 5, ly, lab, fl, M.g3 ? '#204d33' : '#8a3520', rightSide ? 'end' : 'start', '600');
+    }
+    // y-axis labels: paid CAC line and the top value
+    var paidLab = usd(I.paidCac);
+    var showTop = (yPaid - yTop) > fsA * 2.6 && Math.abs(yTop + fsA - (yPaid - 3)) > (compact ? 12 : 14);
+    if (showTop){
+      var ylab = axisUsd(yMax);
+      s += txt(x0 - 3, yTop + fsA, ylab, fitFs(ylab, fsA, x0 - 6), '#8e8981', 'end');
+    }
+    if (I.paidCac > 0.02 * yMax && (yBase - yPaid) > (compact ? 14 : 16) && Math.abs(yPaid + 3 - (yTop + fsA)) > 10){
+      s += txt(x0 - 3, yPaid - 3, paidLab, fsA, C_AMBER, 'end');
+    }
+    s += txt(x0 - 3, yBase - 2, '$0', fsA, '#8e8981', 'end');
+    var ticks = [0, LADDER_XMAX];
+    if (be != null && be > 0 && be < LADDER_XMAX) ticks.push(be);
+    if (M.rewardPct >= 0 && M.rewardPct <= LADDER_XMAX) ticks.push(M.rewardPct);
+    ticks.sort(function(a, b){ return a - b; });
+    var lastX = -999, lastW = 0;
+    var ty = yBase + (compact ? 10 : 12);
+    ticks.forEach(function(tv){
+      var label = p1(tv, tv === 0 || tv === LADDER_XMAX ? 0 : 2);
+      var lw = tw(label, fsA) + 3;
+      var px = clamp(xp(tv), x0 + lw / 2, x1 - lw / 2);
+      if (px - lw / 2 < lastX + lastW + 2) return;
+      s += txt(px, ty, label, fsA, (Math.abs(tv - M.rewardPct) < 1e-9 ? '#204d33' : (be != null && Math.abs(tv - be) < 1e-9 ? '#a8432a' : '#8e8981')), 'middle');
+      lastX = px - lw / 2; lastW = lw;
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function cacNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see the referral CAC curve.';
+    if (!(M.genuine > 1e-9)) return 'Every referred customer is organic — no genuine new customers to compute a CAC. Cut the organic share below 100%.';
+    var I = M.inp;
+    return 'Referral CAC at every reward level from 0% to 50% of the first order: CAC = (referred customers × order value × reward % + app fee) ÷ genuine referred customers. The amber dashed line is your ' + usd(I.paidCac) + ' paid CAC. The red dashed vertical and the shaded block start at the ' + (M.breakEvenRewardPct != null ? p1(M.breakEvenRewardPct, 2) : '—') + ' break-even reward — above it a referral costs more than paid. The dot is your reward: ' + p1(M.rewardPct, 1) + ' is ' + (M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—') + ' a genuine customer (' + (M.g3 ? 'inside' : 'above') + ' the line).';
+  }
+
+  // ---- chart 2: where the referred lifetime margin goes, against the 25% cost line ----
+  function splitSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 176 : 214;
+    if (!M.ok) return msgSvg(W, H, 'Enter the eleven inputs to see the cost split.', compact ? 10 : 11);
+    if (!(M.ltvMargin > 1e-9) || M.netKept < -EPS) return msgSvg(W, H, 'The program costs more than the referred lifetime margin — cut the reward or the app fee.', compact ? 8.5 : 11);
+    var bars = [
+      {name: 'Friend discount', v: M.friendSpend, ok: M.g4},
+      {name: 'Advocate credit', v: M.advocateSpend, ok: M.g4},
+      {name: 'App fee', v: M.toolSpend, ok: M.g4},
+      {name: 'Net kept', v: M.netKept, ok: M.netKept >= 0}
+    ];
+    var n = bars.length;
+    var x0 = compact ? 8 : 12, x1 = W - (compact ? 8 : 12);
+    var yTop = compact ? 30 : 36, yBase = H - (compact ? 32 : 34);
+    var vMax = Math.max(M.cost25, 0.001) * 1.2;
+    for (var i = 0; i < n; i++) if (bars[i].v > vMax / 1.2) vMax = bars[i].v * 1.2;
+    function yp(v){ return yBase - clamp(v / vMax, 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 7.2 : 9.4, fsN = compact ? 5.9 : 8.8;
+    var title = 'WHERE THE REFERRED LIFETIME MARGIN GOES vs THE 25% COST LINE';
+    var s = svgOpen(W, H, 'Where the ' + usd(M.ltvMargin) + ' of referred lifetime margin goes: friend discount ' + usd(M.friendSpend) + ', advocate credit ' + usd(M.advocateSpend) + ', app fee ' + usd(M.toolSpend) + ', net kept ' + usd(M.netKept) + ', against a 25% cost line of ' + usd(M.cost25) + '.');
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+    var y0 = yp(0);
+    s += '<line x1="' + x0 + '" y1="' + y0.toFixed(1) + '" x2="' + x1 + '" y2="' + y0.toFixed(1) + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var yf = yp(M.cost25);
+    s += '<line x1="' + x0 + '" y1="' + yf.toFixed(1) + '" x2="' + x1 + '" y2="' + yf.toFixed(1) + '" stroke="#b07a2a" stroke-width="1" stroke-dasharray="3 3"></line>';
+    var slot = (x1 - x0) / n;
+    var bw = Math.min(slot * 0.52, compact ? 62 : 128);
+    for (var j = 0; j < n; j++){
+      var b = bars[j];
+      var cx = x0 + slot * (j + 0.5);
+      var yv = yp(b.v);
+      var top = Math.min(yv, y0), h = Math.max(1, Math.abs(yv - y0));
+      var col = b.name === 'Net kept' ? (b.ok ? C_DARK : C_RED) : (b.ok ? C_GREEN : C_RED);
+      s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + col + '"></rect>';
+      s += txt(cx, Math.max(yTop + fsV, top - (compact ? 4 : 5)), axisUsd(b.v), fitFs(axisUsd(b.v), fsV, slot - 4), '#16161a', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 12 : 14), b.name, fitFs(b.name, fsN, slot - 4), '#16161a', 'middle', '600');
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function splitNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see the cost split.';
+    if (!(M.ltvMargin > 1e-9) || M.netKept < -EPS) return 'The program costs ' + usd(M.programCost) + ' a month against ' + usd(M.ltvMargin) + ' of referred lifetime margin — there is no net to split. Cut the reward to ' + (M.breakEvenRewardPct != null ? p1(M.breakEvenRewardPct, 2) : '—') + ' or less, or the app fee to ' + usd(M.breakEvenTool) + ' or less.';
+    var I = M.inp;
+    return 'The ' + usd(M.ltvMargin) + ' of referred lifetime margin splits into ' + usd(M.friendSpend) + ' of friend discount (' + p1(I.friendPct, 2) + ' of the ' + usd(M.refRevenue) + ' of referred first orders), ' + usd(M.advocateSpend) + ' of advocate credit (' + p1(I.advocatePct, 2) + ' × ' + p1(I.redeemPct, 1) + ' redeemed), ' + usd(M.toolSpend) + ' of app fee and ' + usd(M.netKept) + ' kept. The amber dashed line is the 25% cost line — ' + usd(M.cost25) + ' a month. Bars under it are green, bars over it red; the cost share is ' + csTxt(M) + ' against the 25% line.';
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + esc(p1(r.r, 0)) + '</td><td class="hide-sm">' + esc(usd(r.rewardPer, 2)) + '</td><td>' + esc(usd(r.programCost)) + '</td><td>' + esc(usdSign(r.saving)) + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see the reward ladder.';
+    var I = M.inp;
+    return 'What the same ' + ints(M.refCustomers) + ' referred customers and ' + usd(I.aov) + ' first-order value look like at a different reward level. “Reward per referred” is the total expected reward (friend discount + advocate credit × redeemed share) in dollars; “Program cost a month” is ' + ints(M.refCustomers) + ' × that reward plus the ' + usd(I.toolCost) + ' app fee; “Saving vs paid” is ' + ints(M.genuine) + ' genuine customers × ' + usd(I.paidCac) + ' paid CAC less that cost. A row is CLEAR while the referral CAC is at or under your paid CAC — at or below the ' + (M.breakEvenRewardPct != null ? p1(M.breakEvenRewardPct, 2) : '—') + ' break-even reward — and OVER above it.';
+  }
+
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ledger.forEach(function(r){
+      var sign = r[4] === 'total' ? 'net' : (r[4] === 'plus' ? '+' : (r[4] === 'base' ? 'base' : '−'));
+      var isNeg = (r[4] === 'total' && M.netKept < 0) || (r[4] === 'base' && M.firstNet < 0 && r[0].indexOf('First-order') === 0);
+      out += '<tr class="' + (r[4] === 'total' ? (isNeg ? 'is-now neg' : 'is-now') : '') + '"><td class="wrap">' + esc(r[0]) + '</td><td class="' + (isNeg ? 'neg' : '') + '">' + esc(r[1]) + '</td><td class="hide-sm">' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see the referred-customer ledger.';
+    var I = M.inp;
+    return 'Where the ' + usd(M.refRevenue) + ' of referred first orders go. ' + grp(I.customers) + ' new customers a month at a ' + p1(I.refShare, 1) + ' referral share is ' + grp(M.refCustomers) + ' referred customers. The friend discount takes ' + usd(M.friendSpend) + ', the advocate credit ' + usd(M.advocateSpend) + ' and the app fee ' + usd(I.toolCost) + ' — a program cost of ' + usd(M.programCost) + ' — leaving ' + usd(M.firstNet) + ' of first-order margin. Over ' + num(I.repeatOrders, 1) + ' orders the referred lifetime margin is ' + usd(M.ltvMargin) + ' and the net kept ' + usd(M.netKept) + '. Percentages are of the referred first-order revenue. Per $100 of referred first orders the path is ' + usd(M.per100.firstMargin, 2) + ' of first-order margin, ' + usd(M.per100.friend, 2) + ' of friend discount, ' + usd(M.per100.advocate, 2) + ' of advocate credit, ' + usd(M.per100.fee, 2) + ' of app fee and ' + usd(M.per100.firstNet, 2) + ' kept on the first order; over the lifetime ' + usd(M.per100.ltvMargin, 2) + ' of margin and ' + usd(M.per100.net, 2) + ' kept.';
+  }
+
+  function unitHtml(M){
+    if (!M.ok) return '<tr><td colspan="2">—</td></tr>';
+    var out = '';
+    M.units.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function unitNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see the unit economics of a referred customer.';
+    var I = M.inp;
+    return 'What one referred customer costs and is worth. Reward per referred customer is ' + usd(M.rewardPerReferred, 2) + '; the first-order margin before the reward is ' + usd(M.firstOrderMarginPer, 2) + ' (' + usd(I.aov) + ' × ' + p1(I.marginPct, 1) + ') and the first-order net after the reward is ' + usd(M.firstNetPer, 2) + '. Over ' + num(I.repeatOrders, 1) + ' orders a referred customer is worth ' + usd(M.ltvMarginPer, 2) + ' of margin. The referral CAC is ' + (M.cacAll != null ? usd(M.cacAll, 2) : '—') + ' on every referred customer and ' + (M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—') + ' on a genuine one.';
+  }
+
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    M.levers.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function leverNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see the break-even levers.';
+    var I = M.inp;
+    return 'The limit on each lever at your ' + usd(I.toolCost) + ' app fee. Break-even reward is ' + (M.breakEvenRewardPct != null ? p1(M.breakEvenRewardPct, 2) : '—') + ' of the first order against the ' + p1(M.rewardPct, 2) + ' you pay; the break-even organic share is ' + (M.breakEvenOrganic != null ? p1(M.breakEvenOrganic, 2) : '—') + ' against ' + p1(I.organicShare, 1) + '. The reward per referred customer can rise to ' + (M.maxRewardPer != null ? usd(M.maxRewardPer, 2) : '—') + ' (you pay ' + usd(M.rewardPerReferred, 2) + ') and the app fee to ' + usd(M.maxTool25) + ' before the 25% line breaks. The break-even referral share is ' + (M.breakEvenShare != null ? p1(M.breakEvenShare, 2) : '—') + ' — the share at which the saving against paid CAC covers the app fee.';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'referral-program-cac-calculator', version: '2026-12-25',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {rewardLinePct: REWARD_LINE, organicLinePct: ORGANIC_LINE, costLinePct: COST_LINE, minReferred: MIN_REFERRED};
+    o.outputs = {
+      refCustomers: r2(M.refCustomers), refRevenue: r2(M.refRevenue), friendSpend: r2(M.friendSpend),
+      advocateSpend: r2(M.advocateSpend), rewardPct: r4(M.rewardPct), rewardPerReferred: r2(M.rewardPerReferred),
+      rewardSpend: r2(M.rewardSpend), programCost: r2(M.programCost),
+      firstMarginPer: r2(M.firstMarginPer), ltvMarginPer: r2(M.ltvMarginPer), firstOrderMarginPer: r2(M.firstOrderMarginPer),
+      firstNetPer: r2(M.firstNetPer), firstMargin: r2(M.firstMargin), ltvMargin: r2(M.ltvMargin),
+      firstNet: r2(M.firstNet), netKept: r2(M.netKept), netKeptYear: r2(M.netKeptYear),
+      genuine: r2(M.genuine), organicRef: r2(M.organicRef), cacAll: r4(M.cacAll), cacGenuine: r4(M.cacGenuine),
+      costShare: r4(M.costShare), costPctFirst: r4(M.costPctFirst), rewardPctFirstMargin: r4(M.rewardPctFirstMargin),
+      paidSpend: r2(M.paidSpend), savingVsPaid: r2(M.savingVsPaid), savingYear: r2(M.savingYear),
+      incrementalLtv: r2(M.incrementalLtv), roiMultiple: r4(M.roiMultiple), wastedReward: r2(M.wastedReward),
+      wastedYear: r2(M.wastedYear), cost25: r2(M.cost25), costOver25: r2(M.costOver25),
+      breakEvenRewardPct: r4(M.breakEvenRewardPct), maxRewardPer: r2(M.maxRewardPer), breakEvenTool: r2(M.breakEvenTool),
+      maxTool25: r2(M.maxTool25), breakEvenOrganic: r4(M.breakEvenOrganic), breakEvenShare: r4(M.breakEvenShare),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.per100 = {friend: r2(M.per100.friend), advocate: r2(M.per100.advocate), fee: r2(M.per100.fee),
+      firstMargin: r2(M.per100.firstMargin), firstNet: r2(M.per100.firstNet), ltvMargin: r2(M.per100.ltvMargin),
+      cost: r2(M.per100.cost), net: r2(M.per100.net)};
+    o.gates = {reward: M.g1, organicShare: M.g2, beatsPaid: M.g3, costShare: M.g4, data: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {rewardPct: r4(r.r), rewardPer: r2(r.rewardPer), rewardSpend: r2(r.rewardSpend),
+        programCost: r2(r.programCost), cac: r4(r.cac), saving: r2(r.saving), clear: r.clear, yours: r.yours};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Referral program, reward cost & referred-customer CAC calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    var I = M.inp;
+    FIELD_IDS.forEach(function(id){ row(id, I[id]); });
+    row('ref_customers', M.refCustomers.toFixed(2));
+    row('ref_revenue', M.refRevenue.toFixed(2));
+    row('friend_spend', M.friendSpend.toFixed(2));
+    row('advocate_spend', M.advocateSpend.toFixed(2));
+    row('reward_pct', M.rewardPct.toFixed(4));
+    row('reward_per_referred', M.rewardPerReferred.toFixed(4));
+    row('reward_spend', M.rewardSpend.toFixed(2));
+    row('program_cost', M.programCost.toFixed(2));
+    row('first_margin_per', M.firstMarginPer.toFixed(4));
+    row('ltv_margin_per', M.ltvMarginPer.toFixed(4));
+    row('first_margin', M.firstMargin.toFixed(2));
+    row('ltv_margin', M.ltvMargin.toFixed(2));
+    row('first_net', M.firstNet.toFixed(2));
+    row('net_kept', M.netKept.toFixed(2));
+    row('genuine', M.genuine.toFixed(2));
+    row('cac_all', M.cacAll == null ? '' : M.cacAll.toFixed(4));
+    row('cac_genuine', M.cacGenuine == null ? '' : M.cacGenuine.toFixed(4));
+    row('cost_share', M.costShare == null ? '' : M.costShare.toFixed(4));
+    row('saving_vs_paid', M.savingVsPaid.toFixed(2));
+    row('saving_year', M.savingYear.toFixed(2));
+    row('wasted_reward', M.wastedReward.toFixed(2));
+    row('break_even_reward_pct', M.breakEvenRewardPct == null ? '' : M.breakEvenRewardPct.toFixed(4));
+    row('break_even_organic_pct', M.breakEvenOrganic == null ? '' : M.breakEvenOrganic.toFixed(4));
+    row('max_tool_fee_25', M.maxTool25 == null ? '' : M.maxTool25.toFixed(2));
+    row('break_even_tool_fee', M.breakEvenTool == null ? '' : M.breakEvenTool.toFixed(2));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('reward_pct,reward_per,program_cost,cac,saving_vs_paid,read');
+    M.ladder.forEach(function(r){
+      L.push([r.r.toFixed(1), r.rewardPer.toFixed(2), r.programCost.toFixed(2), r.cac == null ? '' : r.cac.toFixed(2),
+        r.saving.toFixed(2), r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER')].join(','));
+    });
+    L.push('');
+    L.push('line,per_month,per_referred_customer,pct_of_referred_orders,sign');
+    M.ledger.forEach(function(r){
+      function numf(s){ return s.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }).replace(/,/g, '') || '0'; }
+      L.push(['"' + r[0] + '"', numf(r[1]), numf(r[2]), r[3].replace('%', ''), r[4]].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) return '**Referral program — inputs incomplete**';
+    L.push('**Referrals: ' + grp(I.customers) + ' new customers · ' + usd(I.aov) + ' order · ' + grp(I.marginPct) + '% margin · ' + p1(I.refShare, 1) + ' referred · ' + p1(I.friendPct, 1) + ' friend + ' + p1(I.advocatePct, 1) + ' advocate (' + p1(I.redeemPct, 1) + ' redeemed) · ' + num(I.repeatOrders, 1) + ' orders · ' + p1(I.organicShare, 1) + ' organic · ' + usd(I.paidCac) + ' paid CAC · ' + usd(I.toolCost) + ' app**');
+    L.push('');
+    L.push('- Referred customers **' + ints(M.refCustomers) + '** · referred first orders **' + usd(M.refRevenue) + '** · program cost **' + usd(M.programCost) + '** (rewards ' + usd(M.rewardSpend) + ' + app ' + usd(M.toolSpend) + ')');
+    L.push('- Referral CAC **' + (M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—') + '** on genuine customers (' + (M.cacAll != null ? usd(M.cacAll, 2) : '—') + ' on every referred) vs ' + usd(I.paidCac) + ' paid · saving **' + usd(M.savingVsPaid) + '** a month (' + usd(M.savingYear) + ' a year)');
+    L.push('- Break-even reward **' + (M.breakEvenRewardPct != null ? p1(M.breakEvenRewardPct, 2) : '—') + '** of the order · break-even organic share **' + (M.breakEvenOrganic != null ? p1(M.breakEvenOrganic, 2) : '—') + '** · cost share **' + csTxt(M) + '** of referred lifetime margin');
+    L.push('- Lifetime margin **' + usd(M.ltvMargin) + '** a month · net kept **' + usd(M.netKept) + '** · organic overlap **' + ints(M.organicRef) + '** customers and **' + usd(M.wastedReward) + '** of reward a month');
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('**Reward ladder**');
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      L.push('- ' + p1(r.r, 0) + ' reward: ' + usd(r.rewardPer, 2) + ' a referral · program cost ' + usd(r.programCost) + ' · CAC ' + (r.cac != null ? usd(r.cac, 2) : '—') + ' · vs paid ' + usdSign(r.saving) + ' · ' + read);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Referral Program, Reward Cost & Referred-Customer CAC Calculator — https://hmadae.github.io/tools/referral-program-cac-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  var STAT_IDS = ['st-ref', 'st-ref-s', 'st-cost', 'st-cost-s', 'st-cac', 'st-cac-s', 'st-save', 'st-save-s',
+    'st-margin', 'st-margin-s', 'st-net', 'st-net-s', 'st-be', 'st-be-s', 'st-org', 'st-org-s'];
+
+  function renderAllEmpty(){
+    STAT_IDS.forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('cac-chart', cacSvg(M, {compact: false})); setText('cac-note', cacNote(M));
+      setHtml('split-chart', splitSvg(M, {compact: false})); setText('split-note', splitNote(M));
+      setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+      setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+      setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+      setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, cacSvg(M, {compact: false}), splitSvg(M, {compact: false}));
+      return;
+    }
+    var I = M.inp;
+
+    setText('st-ref', grp(M.refCustomers));
+    setText('st-ref-s', p1(I.refShare, 1) + ' of ' + grp(I.customers) + ' new customers · ' + usd(M.refRevenue) + ' of first orders a month');
+    setCls('stat-ref', 'stat ' + (M.g5 ? 'is-pos' : 'is-neg'));
+
+    setText('st-cost', usd(M.programCost));
+    setText('st-cost-s', 'rewards ' + usd(M.rewardSpend) + ' (' + p1(M.rewardPct, 1) + ' of the order) + app ' + usd(M.toolSpend) + ' · ' + csTxt(M) + ' of lifetime margin');
+    setCls('stat-cost', 'stat ' + (M.g4 ? '' : 'is-neg'));
+
+    setText('st-cac', M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—');
+    setText('st-cac-s', (M.cacAll != null ? usd(M.cacAll, 2) : '—') + ' on every referred · ' + (M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—') + ' on ' + grp(M.genuine) + ' genuine · vs ' + usd(I.paidCac) + ' paid');
+    setCls('stat-cac', 'stat ' + (M.g3 ? 'is-pos' : 'is-neg'));
+
+    setText('st-save', usd(M.savingVsPaid));
+    setText('st-save-s', grp(M.genuine) + ' genuine × ' + usd(I.paidCac) + ' = ' + usd(M.paidSpend) + ' − ' + usd(M.programCost) + ' · ' + usd(M.savingYear) + ' a year');
+    setCls('stat-save', 'stat ' + (M.savingVsPaid > 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-margin', usd(M.ltvMargin));
+    setText('st-margin-s', grp(M.refCustomers) + ' × ' + usd(M.ltvMarginPer, 2) + ' (' + num(I.repeatOrders, 1) + ' orders) · ' + usd(M.firstMargin) + ' on the first order');
+    setCls('stat-margin', 'stat');
+
+    setText('st-net', usd(M.netKept));
+    setText('st-net-s', usd(M.ltvMargin) + ' referred lifetime margin − ' + usd(M.programCost) + ' program cost · ' + usd(M.netKeptYear) + ' a year');
+    setCls('stat-net', 'stat ' + (M.netKept > 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-be', M.breakEvenRewardPct != null ? p1(M.breakEvenRewardPct, 2) : '—');
+    setText('st-be-s', M.breakEvenRewardPct != null ? ('you pay ' + p1(M.rewardPct, 1) + ' of the first order · ' + num(M.breakEvenRewardPct - M.rewardPct, 1) + ' points of headroom · CAC ' + (M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—') + ' vs ' + usd(I.paidCac)) : 'no genuine referred customers');
+    setCls('stat-be', 'stat ' + ((M.breakEvenRewardPct != null && M.breakEvenRewardPct >= M.rewardPct) ? 'is-pos' : 'is-neg'));
+
+    setText('st-org', M.breakEvenOrganic != null ? p1(M.breakEvenOrganic, 2) : '—');
+    setText('st-org-s', M.breakEvenOrganic != null ? ('you are at ' + p1(I.organicShare, 1) + ' organic · ' + grp(M.organicRef) + ' of ' + grp(M.refCustomers) + ' referred · ' + usd(M.wastedReward) + ' a month to them') : 'paid CAC is 0 — no organic break-even');
+    setCls('stat-org', 'stat ' + ((M.breakEvenOrganic != null && I.organicShare <= M.breakEvenOrganic) ? 'is-pos' : 'is-neg'));
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('cac-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var nHtml = cacSvg(M, {compact: compact});
+    var sHtml = splitSvg(M, {compact: compact});
+    setHtml('cac-chart', nHtml); setText('cac-note', cacNote(M));
+    setHtml('split-chart', sHtml); setText('split-note', splitNote(M));
+
+    setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+    setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+    setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+    setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, cacSvg(M, {compact: false}), splitSvg(M, {compact: false}));
+  }
+
+  function renderPrint(M, cacHtml, splitHtml){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setText('pr-verdict', '—');
+      setHtml('pr-cac', ''); setHtml('pr-split', ''); setHtml('pr-ladder', '');
+      setHtml('pr-ledger', ''); setHtml('pr-unit', ''); setHtml('pr-lever', '');
+      setText('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['Customers / order value', grp(I.customers) + ' / ' + usd(I.aov)],
+      ['Margin / referral share', p1(I.marginPct, 1) + ' / ' + p1(I.refShare, 1)],
+      ['Friend / advocate / redeemed', p1(I.friendPct, 1) + ' / ' + p1(I.advocatePct, 1) + ' / ' + p1(I.redeemPct, 1)],
+      ['Orders / organic share', num(I.repeatOrders, 1) + ' / ' + p1(I.organicShare, 1)],
+      ['Paid CAC / app fee', usd(I.paidCac) + ' / ' + usd(I.toolCost)]
+    ];
+    var outRows = [
+      ['Referred customers / first orders', grp(M.refCustomers) + ' / ' + usd(M.refRevenue)],
+      ['Reward per referred / program cost', usd(M.rewardPerReferred, 2) + ' / ' + usd(M.programCost)],
+      ['Referral CAC genuine / paid', (M.cacGenuine != null ? usd(M.cacGenuine, 2) : '—') + ' / ' + usd(I.paidCac)],
+      ['Saving vs paid a month', usd(M.savingVsPaid) + ' (' + usd(M.savingYear) + ' a year)'],
+      ['Referred lifetime margin / net kept', usd(M.ltvMargin) + ' / ' + usd(M.netKept)],
+      ['Break-even reward / organic share', (M.breakEvenRewardPct != null ? p1(M.breakEvenRewardPct, 2) : '—') + ' / ' + (M.breakEvenOrganic != null ? p1(M.breakEvenOrganic, 2) : '—')],
+      ['Gates passed', M.gates + ' of 5']
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-cac', cacHtml);
+    setHtml('pr-split', splitHtml);
+    var lh = '';
+    M.ledger.forEach(function(r){
+      lh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[3]) + '</td></tr>';
+    });
+    setHtml('pr-ledger', lh);
+    var rdh = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      rdh += '<tr><td>' + esc(p1(r.r, 0)) + '</td><td class="num">' + esc(usd(r.rewardPer, 2)) + '</td><td class="num">' + esc(usd(r.programCost)) + '</td><td>' + esc(read) + '</td></tr>';
+    });
+    setHtml('pr-ladder', rdh);
+    var uh = '';
+    M.units.forEach(function(r){
+      uh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>';
+    });
+    setHtml('pr-unit', uh);
+    var vh = '';
+    M.levers.forEach(function(r){
+      vh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td></tr>';
+    });
+    setHtml('pr-lever', vh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the ladder and the unit economics.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__referral = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
