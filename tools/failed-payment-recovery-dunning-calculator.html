@@ -1,0 +1,1690 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failed payment recovery, dunning &amp; involuntary churn calculator — what failed payments cost a month</title>
+<meta name="description" content="Free failed-payment recovery and dunning calculator: enter subscribers, monthly price, gross margin, failure rate, recovery rate, grace days, message and tool cost, incentive, lifetime and winback. Get the failed MRR, the dunning cost, the net kept a month, the break-even recovery, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/failed-payment-recovery-dunning-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Failed payment recovery, dunning &amp; involuntary churn calculator">
+<meta property="og:description" content="2,400 subscribers at $39 with a 4.0% failed-payment rate is $3,744 of MRR a month. Dunning recovers $2,321 for $244 and keeps $1,335; the break-even recovery is 5.42%. Five gates and Fix #1.">
+<meta property="og:url" content="https://hmadae.github.io/tools/failed-payment-recovery-dunning-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-failed-payment-recovery-dunning-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Failed payment recovery, dunning &amp; involuntary churn calculator">
+<meta name="twitter:description" content="Free, no login: subscribers, price, margin, failure rate, recovery, grace days, message and tool cost, incentive, lifetime and winback become the failed MRR, the dunning cost, the net kept a month, the break-even recovery, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-failed-payment-recovery-dunning-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- failed payment recovery, dunning & involuntary churn calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:17px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.7px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.1px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:86px}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Failed Payment Recovery, Dunning & Involuntary Churn Calculator","url":"https://hmadae.github.io/tools/failed-payment-recovery-dunning-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for failed payments, dunning and involuntary churn: enter subscribers billed a month, average monthly plan price, gross margin, the share of charges that fail, the share recovered, the grace period, message cost per failed charge, monthly dunning tool fee, recovery incentive, expected subscriber lifetime and winback share. Get the failed MRR, the recovered MRR, involuntary churn, the dunning cost, the net kept a month, the break-even recovery, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-25","availability":"https://schema.org/InStock"},"featureList":["Inputs: subscribers billed a month, average monthly plan price, gross margin, share of charges that fail, share of failed charges recovered, grace period before cancel, message cost per failed charge, monthly dunning tool fee, recovery incentive %, expected remaining months per subscriber and winback share","Failed charges = subscribers x failure rate; failed MRR = failed charges x price; recovered = failed charges x recovery %; involuntary churn = failed charges - recovered","Recovered margin = recovered MRR x margin; dunning cost = failed charges x message cost + tool fee + recovered charges x price x incentive; net value = recovered margin - dunning cost","Break-even recovery = (failed charges x message cost + tool fee) / (failed charges x price x (margin - incentive)) x 100; recovery for a 25% cost share = the same numerator / (0.75 x denominator) x 100","Five gates: failed charges <= 5% of charges, dunning cost <= 25% of recovered margin, recovery >= 40% of failed charges, grace period >= 7 days, >= 500 subscribers","Seven verdicts (incentive eats the margin, high failed-payment rate, dunning costs more than it saves, dunning cost share over 25%, recovery under 40%, grace period too short, thin data, inside the line), Fix #1 and three checks","Two SVG charts: net value a month by recovery rate against the break-even, and where the recovered margin goes against the 25% cost line","Recovery ladder, failed-MRR ledger, unit cost of a recovered subscriber and break-even lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (11 inputs in the URL) and a printable one-page summary","Six presets: dunning pays for itself, 9% failed payments, a $449 tool over the break-even, a $599 tool at 95% cost share, a 2-day grace, thin data","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Failed payment recovery, dunning & involuntary churn calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What counts as a failed payment here?","acceptedAnswer":{"@type":"Answer","text":"Any recurring charge the processor declines — an expired card, insufficient funds, a closed card or a bank block. The calculator takes the share of monthly charges that fail: on 2,400 subscribers at 4.0% that is 96 failed charges and $3,744 of MRR at $39 a month."}},{"@type":"Question","name":"How is the failure rate different from involuntary churn?","acceptedAnswer":{"@type":"Answer","text":"The failure rate is the share of charges that fail before any recovery. Involuntary churn is what is left after retries and dunning: 96 failed charges at a 62.0% recovery leaves 36.48 churning — $1,423 of MRR a month. A high failure rate is a billing-hygiene problem; a low recovery is a dunning problem."}},{"@type":"Question","name":"How is the dunning cost calculated?","acceptedAnswer":{"@type":"Answer","text":"Three parts: the cost to contact every failed charge (96 × $0.30 = $28.80), the fixed monthly tool fee ($99) and the recovery incentive on the recovered invoices (59.52 × $39 × 5% = $116.06). On the default that is $243.86 a month — 15.4% of the $1,578.47 of recovered margin, leaving $1,334.61 kept."}},{"@type":"Question","name":"How is the break-even recovery rate found?","acceptedAnswer":{"@type":"Answer","text":"It is the recovery at which recovered margin equals the dunning cost: (failed charges × message cost + tool fee) ÷ (failed charges × price × (margin − incentive)) × 100. On the default — (96 × 0.30 + 99) ÷ (96 × 39 × 63%) × 100 — that is 5.42%. Recover more than that and the sequence pays for itself; recover less and it costs more than it brings back."}},{"@type":"Question","name":"Why is the break-even recovery so low — 5.42%?","acceptedAnswer":{"@type":"Answer","text":"Because the recovered margin is large next to the cost of a message and a $99 tool. 96 failed charges at $39 with a 63% margin after the incentive is worth $2,358.72 at 100% recovery; the fixed part of the cost is $127.80. That is why the break-even is 5.42% — and why the 25% cost-share line, 7.22% recovery, is the stricter test."}},{"@type":"Question","name":"What is the 25% cost-share line?","acceptedAnswer":{"@type":"Answer","text":"Dunning cost as a share of the recovered margin it saves. The gate is 25%: on $1,578.47 of recovered margin the line is $394.62 a month, against $243.86 spent — 15.4%. Above 25% the sequence still pays but eats the margin; above 100% it costs more than it saves."}},{"@type":"Question","name":"Why 5% as the failure-rate line?","acceptedAnswer":{"@type":"Answer","text":"Card failures cluster around expired cards and insufficient funds, and a store with a card updater and a pre-dunning expiry reminder usually runs well under 5%. The Supplements preset at 9.0% is 162 failed charges and $7,938 of MRR a month; cutting it to 5.0% churns 37.8 subscribers a month instead of 68.04."}},{"@type":"Question","name":"Why a 7-day grace period line?","acceptedAnswer":{"@type":"Answer","text":"A retry on day 3 and day 7 plus one card-update email needs time to land. A 2-day grace cancels the subscriber before the second retry: the Fitness app preset loses 67.2 charges a month — $1,948.80 of MRR — at a 50.0% recovery. Each 10 points of recovery there is worth $272.83 of margin a month."}},{"@type":"Question","name":"Why 500 subscribers as the data line?","acceptedAnswer":{"@type":"Answer","text":"Below 500 subscribers one expired card moves the failure rate too far to read: at 180 subscribers one charge is 0.56% of the month. Pool the last 90 days — about 540 billed charges at that pace — or wait for 500 subscribers, which is $22,500 of MRR at $45."}},{"@type":"Question","name":"Does the calculator connect to Stripe, Recharge or my billing system?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 11 inputs in the URL, Copy CSV hands the ledger and the recovery ladder to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Failed payment recovery, dunning &amp; involuntary churn calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · failed-payment recovery, dunning &amp; involuntary churn · no login · runs in your browser</p>
+    <h1>Failed payments on 2,400 subscribers at $39 are $3,744 of MRR a month — dunning keeps $1,335 and the break-even recovery is 5.42%</h1>
+    <p class="lede"><strong>2,400 subscribers at $39 bill $93,600 a month; a 4.0% failed-payment rate is 96 failed charges and $3,744 of MRR.</strong> The retry and email/SMS sequence recovers <strong>62.0%</strong> — <strong>$2,321</strong> — for <strong>$244</strong> a month in messages, tool fee and a 5% recovery incentive, and <strong>keeps $1,335</strong> after cost. The break-even recovery is <strong>5.42%</strong>; involuntary churn still costs <strong>$1,423</strong> of MRR a month and <strong>$6,579</strong> of lifetime margin after a 15% winback. This calculator puts the failed MRR, the dunning cost, the break-even, five gates and Fix #1 on your own numbers.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">Skincare subscription · dunning pays for itself</button>
+      <button class="preset" type="button" data-preset="highFail">Supplements · 9% of charges fail</button>
+      <button class="preset" type="button" data-preset="belowBreakEven">Meal-kit box · $449 dunning app</button>
+      <button class="preset" type="button" data-preset="costHigh">Gym app · $599 app on 600 subscribers</button>
+      <button class="preset" type="button" data-preset="shortGrace">Fitness app · 2-day grace</button>
+      <button class="preset" type="button" data-preset="thinData">New subscription · 180 subscribers</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The subscription and the failed charge</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="subs">Subscribers billed <span>subs / mo</span></label>
+            <input id="subs" type="number" min="50" max="1000000" step="50" value="2400" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="price">Monthly plan price <span>$</span></label>
+            <input id="price" type="number" min="1" max="10000" step="1" value="39" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="marginPct">Gross margin per charge <span>%</span></label>
+            <input id="marginPct" type="number" min="1" max="99" step="1" value="68" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="failRate">Charges that fail <span>% / mo</span></label>
+            <input id="failRate" type="number" min="0" max="30" step="0.5" value="4" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">Recovery and the dunning sequence</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="recoveryPct">Failed charges recovered <span>%</span></label>
+            <input id="recoveryPct" type="number" min="0" max="100" step="1" value="62" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="graceDays">Grace before cancel <span>days</span></label>
+            <input id="graceDays" type="number" min="0" max="60" step="1" value="7" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="msgCost">Message cost per failed charge <span>$</span></label>
+            <input id="msgCost" type="number" min="0" max="20" step="0.05" value="0.30" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="toolCost">Dunning tool fee <span>$/mo</span></label>
+            <input id="toolCost" type="number" min="0" max="100000" step="5" value="99" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">Incentive, lifetime and winback</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="incentivePct">Recovery incentive <span>% off next invoice</span></label>
+            <input id="incentivePct" type="number" min="0" max="50" step="1" value="5" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="lifetimeMonths">Remaining months per subscriber <span>months</span></label>
+            <input id="lifetimeMonths" type="number" min="1" max="120" step="1" value="8" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="winbackPct">Churned won back in 90 days <span>%</span></label>
+            <input id="winbackPct" type="number" min="0" max="100" step="1" value="15" inputmode="decimal">
+          </div>
+          <div class="field"></div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Failed charges</b> = subscribers × failure rate; <b>failed MRR</b> = failed charges × price. <b>Recovered</b> = failed charges × recovery; the rest is <b>involuntary churn</b>. <b>Recovered margin</b> = recovered MRR × margin. <b>Dunning cost</b> = failed charges × message cost + tool fee + recovered charges × price × incentive. <b>Net kept</b> = recovered margin − dunning cost. <b>Break-even recovery</b> = (failed charges × message cost + tool fee) ÷ (failed charges × price × (margin − incentive)) × 100. <b>Cost share</b> = dunning cost ÷ recovered margin.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-failed"><div class="k">Failed MRR a month</div><div class="v" id="st-failed">—</div><div class="s" id="st-failed-s">—</div></div>
+          <div class="stat" id="stat-rec"><div class="k">Recovered by dunning</div><div class="v" id="st-rec">—</div><div class="s" id="st-rec-s">—</div></div>
+          <div class="stat" id="stat-churn"><div class="k">Involuntary churn a month</div><div class="v" id="st-churn">—</div><div class="s" id="st-churn-s">—</div></div>
+          <div class="stat" id="stat-lost"><div class="k">Lifetime margin lost a month</div><div class="v" id="st-lost">—</div><div class="s" id="st-lost-s">—</div></div>
+          <div class="stat" id="stat-cost"><div class="k">Dunning cost a month</div><div class="v" id="st-cost">—</div><div class="s" id="st-cost-s">—</div></div>
+          <div class="stat" id="stat-net"><div class="k">Net kept a month</div><div class="v" id="st-net">—</div><div class="s" id="st-net-s">—</div></div>
+          <div class="stat" id="stat-be"><div class="k">Break-even recovery</div><div class="v" id="st-be">—</div><div class="s" id="st-be-s">—</div></div>
+          <div class="stat" id="stat-cpr"><div class="k">Cost per recovered subscriber</div><div class="v" id="st-cpr">—</div><div class="s" id="st-cpr-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Net value a month by recovery rate, against the break-even</h2>
+        <div class="chart" id="net-chart">—</div>
+        <p class="calc-note" id="net-note">—</p>
+
+        <h2 style="margin-top:20px">Where the recovered margin goes, against the 25% cost line</h2>
+        <div class="chart" id="share-chart">—</div>
+        <p class="calc-note" id="share-note">—</p>
+
+        <h2 style="margin-top:20px">The failed-MRR ledger</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Per month</th><th class="hide-sm">Per failed charge</th><th class="hide-sm">% of failed MRR</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The recovery ladder</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Recovery</th><th class="hide-sm">Recovered margin</th><th>Cost a month</th><th>Net a month</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The unit cost of a recovered subscriber</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="unit-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="unit-body"><tr><td colspan="2">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="unit-note">—</p>
+
+        <h2 style="margin-top:20px">What would move this inside the line</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Retention &amp; LTV Email/SMS Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">Failed payments are the half of churn you can get back — but the subscribers who stay still have to be worth keeping. <b>Retention &amp; LTV Email/SMS Profit OS</b> is the 12-tab workbook that runs the programme: nine flows judged <b>SCALE / OPTIMIZE / REBUILD / BUILD</b> against your revenue-per-send lines, a 54-campaign log, 13-week list growth and deliverability health, eight RFM segments with the monthly revenue at risk, 12 monthly cohorts, a CAC payback calculator, a three-period P&amp;L and 114 validation checks — with a Code.gs Apps Script that imports your flow, campaign and list-growth CSVs, drafts the Monday 8:00 digest and writes a 9-section review Doc. Put this calculator’s recovered subscribers and their $212.16 lifetime margin into the cohort tab and judge the recovery flow beside your winback and browse-abandon flows. <b>$29 Solo / $49 Agency</b>, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/retention-ltv-os" rel="noopener">See the Retention OS — $29 Solo →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/retention-ltv-os.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter. Failed charges are subscribers × failure rate; failed MRR is failed charges × price; recovered margin is recovered MRR × margin; the dunning cost is messages + tool fee + incentive; the break-even recovery is where recovered margin equals the cost. It does not read a Stripe, Recharge or billing system. Press a preset to see a worked month, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A failed payment is involuntary churn: the subscriber did not decide to leave, the card did. On 2,400 subscribers at $39 a month, a 4.0% failed-payment rate is <b>96 failed charges</b> and <b>$3,744</b> of MRR every month. A retry and email/SMS sequence recovers <b>62.0%</b> of it — <b>$2,321</b> — for <b>$244</b> a month in messages, a tool fee and a 5% recovery incentive, and <b>keeps $1,335</b>. The break-even recovery is <b>5.42%</b>. This is the arithmetic on the free Failed Payment Recovery, Dunning &amp; Involuntary Churn Calculator: take one month of billing — subscribers, price, margin, failure rate, recovery, grace days, message cost, tool fee, incentive, lifetime and winback — and get the failed MRR, the dunning cost, the net kept, the break-even recovery, five gates and Fix #1.</p>
+
+    <p>The numbers below come from one fictional Skincare subscription — the calculator’s default — and the five presets beside it, each built around a different way dunning goes wrong. Every figure is printed on the page so you can argue with it.</p>
+
+    <h2>What failed payments cost: $3,744 of MRR a month</h2>
+    <p>Start with the bill. 2,400 subscribers at $39 is <b>$93,600</b> of monthly recurring revenue. At a 4.0% failure rate, <b>96</b> charges fail: <b>$3,744</b> of MRR a month, <b>$44,928</b> a year. Recovery at 62.0% brings back <b>$2,321</b>; the other 36.48 charges churn — <b>$1,423</b> of MRR a month, <b>$17,073</b> a year.</p>
+    <p>Churn gets worse when you price the lifetime behind it. Each subscriber is worth <b>$26.52</b> of margin a month (39 × 68%) and <b>$212.16</b> over the 8 months they are expected to stay. After a 15% winback, 31.01 subscribers a month are lost for good — <b>$6,579</b> of lifetime margin a month, <b>$78,944</b> a year. A recovered subscriber is worth <b>$212.16</b> for the rest of their life; recovering one costs <b>$4.10</b>.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">failed charges = subscribers × failure rate<br>failed MRR = failed charges × price</p>
+
+    <h2>The dunning sequence: $244 to recover $2,321</h2>
+    <p>The dunning cost has three parts. Messages: 96 failed charges × $0.30 = <b>$28.80</b>. Tool fee: <b>$99</b> a month. Incentive: 59.52 recovered charges × $39 × 5% = <b>$116.06</b>. Total <b>$243.86</b> — call it <b>$244</b> — against <b>$1,578.47</b> of recovered margin (68% of $2,321.28), which is <b>15.4%</b> and leaves <b>$1,334.61</b> kept, <b>$16,015</b> a year. The return on the dunning spend is <b>6.47×</b>.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">dunning cost = failed charges × message cost + tool fee + recovered charges × price × incentive</p>
+    <p>Read it per recovered subscriber: <b>$4.10</b> to bring one back, against <b>$26.52</b> of first-month margin and <b>$212.16</b> over the subscriber’s life. That is <b>15.4%</b> of the first month and <b>1.9%</b> of the lifetime margin. On a $599 app and 600 subscribers (the Gym app preset) the same arithmetic gives $606 against $637 of recovered margin — the tool fee is almost all of it.</p>
+
+    <h2>The break-even recovery is 5.42% — the break-even tool fee is $1,434</h2>
+    <p>The break-even recovery is where the recovered margin equals the dunning cost. Solve for the recovery rate: <b>(failed charges × message cost + tool fee) ÷ (failed charges × price × (margin − incentive)) × 100</b> — (96 × 0.30 + 99) ÷ (96 × 39 × 63%) × 100 = <b>5.42%</b>. You recover 62.0%, so the sequence clears its cost many times over. To keep the cost at 25% of the recovered margin you need <b>7.22%</b> recovery; at today’s recovery the tool fee can rise from $99 to <b>$250</b> and the incentive from 5.00% to <b>60.66%</b> before that line breaks. The fee at which the sequence only just pays for itself is <b>$1,434</b>.</p>
+    <p>A <b>$449</b> app on 500 subscribers and a 45.0% recovery costs <b>$455</b> against <b>$318.60</b> of recovered margin — break-even recovery is <b>64.27%</b>, and the fee has to come down to <b>$313</b> or less. A <b>$599</b> app on 600 subscribers is inside break-even (62.0% vs 58.99%) but at <b>95.1%</b> cost share: it pays, barely.</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails the recovery program on five checks: <b>failed charges ≤ 5% of monthly charges · dunning cost ≤ 25% of the recovered margin · recovery ≥ 40% of failed charges · grace period ≥ 7 days before cancel · at least 500 subscribers billed a month</b>. On the default all five pass — 4.0% ≤ 5%; 15.4% ≤ 25%; 62.0% ≥ 40%; 7 days ≥ 7; 2,400 ≥ 500 — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. An incentive at or above the margin is <b>incentive eats the margin</b> — the recovered invoice pays for the reward and nothing else. A failure rate above 5% is <b>high failed-payment rate</b> — the billing hygiene is the problem before dunning is. A dunning cost above the recovered margin is <b>dunning costs more than it saves</b>. A cost share over 25% is <b>dunning eats the margin it saves</b> — it pays, but too little. Recovery under 40% is <b>recovery under 40%</b>. A grace period under 7 days is <b>grace period too short</b> — the subscriber is canceled before the retry. And under 500 subscribers is <b>thin data</b> — one expired card moves the rate too far to read.</p>
+
+    <h2>Six subscription profiles, six verdicts</h2>
+    <ul>
+      <li><b>Skincare subscription — dunning pays for itself (default).</b> 2,400 · $39 · 68% margin · 4.0% fail · 62% recovered · 7-day grace · $0.30 message · $99 tool · 5% incentive · 8 months · 15% winback. Failed <b>$3,744</b>, recovered <b>$2,321</b>, recovered margin <b>$1,578</b>, dunning cost <b>$244</b> (15.4%), net kept <b>$1,335</b> a month · break-even recovery <b>5.42%</b> · <b>5 of 5 gates</b>.</li>
+      <li><b>Supplements — 9% of charges fail.</b> 1,800 · $49 · 62% · <b>9.0% fail</b> · 58% recovered · 7-day grace · $0.30 · $99 · 5% · 7 months · 12% winback. <b>162</b> failed charges and <b>$7,938</b> of MRR a month against the 5% line (90 charges, $4,410). At 5.0% the store churns 37.8 subscribers a month against 68.04 now and loses <b>$7,074</b> of lifetime margin instead of <b>$12,733</b>. <b>4 of 5 gates</b> — the failure rate fails.</li>
+      <li><b>Meal-kit box — $449 dunning app.</b> 500 · $59 · 60% · 4.0% fail · <b>45% recovered</b> · 7-day grace · $0.30 · <b>$449 tool</b> · 0% incentive · 6 months · 15% winback. 20 failed charges, $1,180 of MRR; recovered margin <b>$318.60</b> against a <b>$455</b> cost — <b>$136</b> more than it brings back. Break-even recovery <b>64.27%</b>; cut the fee to <b>$313</b> or less. <b>4 of 5 gates</b> — cost share fails.</li>
+      <li><b>Gym app — $599 app on 600 subscribers.</b> 600 · $89 · 55% · 3.5% fail · 62% recovered · 10-day grace · $0.35 · <b>$599 tool</b> · 0% · 5 months · 10% winback. 21 failed charges, $1,869 of MRR; recovered margin <b>$637</b> against <b>$606</b> — <b>95.1%</b> of the margin it saves, against the <b>$159</b> 25% line. The tool fee can be at most <b>$152</b>. <b>4 of 5 gates</b> — cost share fails.</li>
+      <li><b>Fitness app — 2-day grace.</b> 3,200 · $29 · 75% · 4.2% fail · 50% recovered · <b>2-day grace</b> · $0.25 · $79 · 5% · 6 months · 20% winback. 134.4 failed charges, $3,897.60 of MRR; recovered $1,948.80 for $210.04 — every rate passes, but the subscriber is canceled after <b>2 days</b>. Each 10 points of recovery is worth <b>$273</b> of margin a month. <b>4 of 5 gates</b> — grace fails.</li>
+      <li><b>New subscription — 180 subscribers.</b> 180 · $45 · 65% · 4.2% fail · 60% recovered · 7-day grace · $0.30 · $19 · 5% · 6 months · 15% winback. Every rate passes — 23.7% cost share, 10.42% break-even, $101 kept a month — but only <b>180 subscribers</b> against the 500-subscriber line. One charge is <b>0.56%</b> of the month. <b>4 of 5 gates</b> — thin data.</li>
+    </ul>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>Net value a month by recovery rate</b> plots net = failed charges × recovery × price × (margin − incentive) − messages − tool fee at every recovery rate from 0% to 100%. The amber dashed line is $0. The red dashed vertical and the shaded block end at the <b>5.42%</b> break-even recovery — below it the sequence costs more than it brings back. The dot is your recovery: 62.0% keeps <b>$1,335</b> a month.</li>
+      <li><b>Where the recovered margin goes</b> splits the <b>$1,578</b> of recovered margin into four bars: messages $28.80, tool fee $99, incentive $116.06 and net kept $1,335, against the amber dashed <b>25% cost line</b> ($395 a month). Bars under the line are green, bars over it red; the cost share is 15.4% against the 25% line.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read a Stripe, Recharge, Braintree, ERP or billing system. Every number is one you type from your own records.</li>
+      <li>It treats one month as one billing cycle and assumes every failed charge is recovered at the rate you enter — retries and dunning on day 1, 3 and 7 are averaged into one recovery number, not modeled step by step.</li>
+      <li>It prices the incentive on every recovered invoice. In practice some subscribers would have updated the card without the 5% and some only respond to a larger offer; the take-up of the incentive is not modeled.</li>
+      <li>It assumes the winback share is the only second chance: a subscriber lost at day 7 may come back in 90 days and is counted as won back, not as dunning value.</li>
+      <li>It does not value the cash timing of a recovered invoice (a retry on day 3 vs day 7), failed-payment fees charged by the processor, or the support cost of a dispute.</li>
+      <li>It treats a subscriber as recurring monthly at one price. Annual plans, pause/skip and plan changes move the denominator.</li>
+      <li>The 5% failure line, the 25% cost line, the 40% recovery line, the 7-day grace line and the 500-subscriber line are planning thresholds, not laws. They are printed on the page so you can argue with them.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    <h2>Run it on your own numbers</h2>
+    <p>The calculator is free and runs in the browser: type subscribers, monthly price, margin, failure rate, recovery, grace days, message cost, tool fee, incentive, lifetime and winback — and read the failed MRR, the recovered MRR, involuntary churn, the lifetime margin lost, the dunning cost, the net kept, the break-even recovery, five gates and Fix #1. Copy share link puts all 11 inputs in the URL; Copy CSV, Copy JSON and Copy Markdown hand the result to a sheet or a client note; Print summary opens a one-page view with both charts and the checklist. Press a preset to see a worked month, then replace every number with your own.</p>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — twenty-eight free calculators, builders and checkers plus five Apify actors</a>
+    <a href="retention-ltv-payback-calculator.html"><span>Free calculator</span>Email/SMS retention &amp; LTV payback calculator — what a retained subscriber is worth after the first order</a>
+    <a href="subscription-runway-calculator.html"><span>Free calculator</span>Subscription spend &amp; runway calculator — the other side of a monthly bill</a>
+    <a href="roas-breakeven-calculator.html"><span>Free calculator</span>ROAS &amp; break-even calculator — the margin a recovered subscriber still has to clear</a>
+    <a href="payment-fee-chargeback-calculator.html"><span>Free calculator</span>Payment fee, chargeback &amp; payment-rail calculator — the other cost that leaves before the margin</a>
+    <a href="discount-bundle-ltv-calculator.html"><span>Free calculator</span>Discount, bundle &amp; LTV:CAC calculator — what a retention offer actually leaves</a>
+    <a href="inventory-cash-cycle-calculator.html"><span>Free calculator</span>Inventory reorder point, cash cycle &amp; ad budget cap calculator — the cash side of the stock</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Retention &amp; LTV Email/SMS Profit OS · $29 Solo / $49 Agency · Excel + Google Sheets</p>
+    <h2>A recovered subscriber is $212.16 of lifetime margin. The workbook is what keeps the next one.</h2>
+    <p><strong>Retention &amp; LTV Email/SMS Profit OS</strong> is the 12-tab Google Sheets and Excel workbook that runs the retention programme: nine flows judged SCALE / OPTIMIZE / REBUILD / BUILD against your revenue-per-send lines, a 54-campaign log, 13-week list growth and deliverability health, eight RFM segments with the monthly revenue at risk, 12 monthly cohorts, a CAC payback calculator, a three-period P&amp;L and 114 validation checks — with a Code.gs Apps Script that imports your flow, campaign and list-growth CSVs, drafts the Monday 8:00 digest and writes a 9-section review Doc. Put this calculator’s recovered subscribers and their lifetime margin into the cohort tab, and judge the failed-payment recovery flow beside your winback and browse-abandon flows. Nothing logs in to your store or ESP — you paste your own CSV export.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/retention-ltv-os" rel="noopener">See the Retention OS — $29 Solo →</a>
+      <a class="btn btn--ghost" href="../products/retention-ltv-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (1 brand) or $49 Agency (unlimited client campaigns) · instant download · 30-day refund. The checkout always shows the current price.</p>
+  </div>
+</div>
+<h2>Questions</h2>
+    <div class="faq">
+      <details><summary>What counts as a failed payment here?</summary><div class="a"><p>Any recurring charge the processor declines — an expired card, insufficient funds, a closed card or a bank block. The calculator takes the share of monthly charges that fail: on 2,400 subscribers at 4.0% that is 96 failed charges and $3,744 of MRR at $39 a month.</p></div></details>
+      <details><summary>How is the failure rate different from involuntary churn?</summary><div class="a"><p>The failure rate is the share of charges that fail before any recovery. Involuntary churn is what is left after retries and dunning: 96 failed charges at a 62.0% recovery leaves 36.48 churning — $1,423 of MRR a month. A high failure rate is a billing-hygiene problem; a low recovery is a dunning problem.</p></div></details>
+      <details><summary>How is the dunning cost calculated?</summary><div class="a"><p>Three parts: the cost to contact every failed charge (96 × $0.30 = $28.80), the fixed monthly tool fee ($99) and the recovery incentive on the recovered invoices (59.52 × $39 × 5% = $116.06). On the default that is $243.86 a month — 15.4% of the $1,578.47 of recovered margin, leaving $1,334.61 kept.</p></div></details>
+      <details><summary>How is the break-even recovery rate found?</summary><div class="a"><p>It is the recovery at which recovered margin equals the dunning cost: (failed charges × message cost + tool fee) ÷ (failed charges × price × (margin − incentive)) × 100. On the default — (96 × 0.30 + 99) ÷ (96 × 39 × 63%) × 100 — that is 5.42%. Recover more than that and the sequence pays for itself; recover less and it costs more than it brings back.</p></div></details>
+      <details><summary>Why is the break-even recovery so low — 5.42%?</summary><div class="a"><p>Because the recovered margin is large next to the cost of a message and a $99 tool. 96 failed charges at $39 with a 63% margin after the incentive is worth $2,358.72 at 100% recovery; the fixed part of the cost is $127.80. That is why the break-even is 5.42% — and why the 25% cost-share line, 7.22% recovery, is the stricter test.</p></div></details>
+      <details><summary>What is the 25% cost-share line?</summary><div class="a"><p>Dunning cost as a share of the recovered margin it saves. The gate is 25%: on $1,578.47 of recovered margin the line is $394.62 a month, against $243.86 spent — 15.4%. Above 25% the sequence still pays but eats the margin; above 100% it costs more than it saves.</p></div></details>
+      <details><summary>Why 5% as the failure-rate line?</summary><div class="a"><p>Card failures cluster around expired cards and insufficient funds, and a store with a card updater and a pre-dunning expiry reminder usually runs well under 5%. The Supplements preset at 9.0% is 162 failed charges and $7,938 of MRR a month; cutting it to 5.0% churns 37.8 subscribers a month instead of 68.04.</p></div></details>
+      <details><summary>Why a 7-day grace period line?</summary><div class="a"><p>A retry on day 3 and day 7 plus one card-update email needs time to land. A 2-day grace cancels the subscriber before the second retry: the Fitness app preset loses 67.2 charges a month — $1,948.80 of MRR — at a 50.0% recovery. Each 10 points of recovery there is worth $272.83 of margin a month.</p></div></details>
+      <details><summary>Why 500 subscribers as the data line?</summary><div class="a"><p>Below 500 subscribers one expired card moves the failure rate too far to read: at 180 subscribers one charge is 0.56% of the month. Pool the last 90 days — about 540 billed charges at that pace — or wait for 500 subscribers, which is $22,500 of MRR at $45.</p></div></details>
+      <details><summary>Does the calculator connect to Stripe, Recharge or my billing system?</summary><div class="a"><p>No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 11 inputs in the URL, Copy CSV hands the ledger and the recovery ladder to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the subscribers, price, margin, failure rate, recovery, grace days, message cost, tool fee, incentive, lifetime and winback you enter. A month is one billing cycle; retries and dunning are averaged into the recovery rate you enter.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 28 free tools + 5 actors</a></li>
+          <li><a href="failed-payment-recovery-dunning-calculator.html">Failed payment recovery, dunning &amp; involuntary churn calculator (free)</a></li>
+          <li><a href="wholesale-net-terms-factoring-calculator.html">Wholesale net-terms, early-pay discount &amp; factoring calculator (free)</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · FAILED PAYMENT RECOVERY, DUNNING &amp; INVOLUNTARY CHURN CALCULATOR</p>
+  <p class="pr-title">The failed MRR, the dunning cost, the net kept, the break-even recovery and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The subscription, the failure and the sequence</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-net"></div>
+    <div class="chart" id="pr-share"></div>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Line</th><th>Per month</th><th>Per failed charge</th><th>% of failed MRR</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+    <table><thead><tr><th>Recovery</th><th>Recovered margin</th><th>Cost / mo</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="pr-unit"></tbody></table>
+    <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. A month is one billing cycle; retries and dunning are averaged into the recovery rate you enter. hmadae.github.io/tools/failed-payment-recovery-dunning-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function usdSign(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (x > 0) return '+$' + usd(x, d).slice(1);
+    return usd(x, d);
+  }
+  function pct(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return (x * 100).toFixed(d).replace('-', '−') + '%';
+  }
+  function p1(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return x.toFixed(d).replace('-', '−') + '%';
+  }
+  function num(x, d){ if (d == null) d = 0; return (x == null || !isFinite(x)) ? '—' : x.toFixed(d).replace('-', '−'); }
+  function ints(x){ return grp(Math.round(x)); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+  function axisUsd(x){
+    if (x == null || !isFinite(x)) return '—';
+    var ax = Math.abs(x), sign = x < 0 ? '−' : '';
+    if (ax >= 1e9) return sign + '$' + (ax / 1e9).toFixed(1) + 'B';
+    if (ax >= 1e6) return sign + '$' + (ax / 1e6).toFixed(1) + 'M';
+    if (ax >= 1e5) return sign + '$' + Math.round(ax / 1e3) + 'k';
+    return usd(x);
+  }
+
+  var FIELD_IDS = ['subs', 'price', 'marginPct', 'failRate', 'recoveryPct', 'graceDays',
+    'msgCost', 'toolCost', 'incentivePct', 'lifetimeMonths', 'winbackPct'];
+  var MAXV = {subs: 1000000, price: 10000, marginPct: 99, failRate: 30, recoveryPct: 100,
+    graceDays: 60, msgCost: 20, toolCost: 100000, incentivePct: 50, lifetimeMonths: 120, winbackPct: 100};
+  var MINV = {subs: 50, price: 1, marginPct: 1, failRate: 0, recoveryPct: 0,
+    graceDays: 0, msgCost: 0, toolCost: 0, incentivePct: 0, lifetimeMonths: 1, winbackPct: 0};
+
+  var FAIL_LINE = 5.0;
+  var COST_LINE = 25.0;
+  var RECOVERY_LINE = 40.0;
+  var GRACE_LINE = 7.0;
+  var MIN_SUBS = 500.0;
+  var EPS = 1e-9;
+
+  var PRESETS = {
+    healthy: {subs: 2400, price: 39, marginPct: 68, failRate: 4.0, recoveryPct: 62, graceDays: 7, msgCost: 0.30, toolCost: 99, incentivePct: 5, lifetimeMonths: 8, winbackPct: 15},
+    highFail: {subs: 1800, price: 49, marginPct: 62, failRate: 9.0, recoveryPct: 58, graceDays: 7, msgCost: 0.30, toolCost: 99, incentivePct: 5, lifetimeMonths: 7, winbackPct: 12},
+    belowBreakEven: {subs: 500, price: 59, marginPct: 60, failRate: 4.0, recoveryPct: 45, graceDays: 7, msgCost: 0.30, toolCost: 449, incentivePct: 0, lifetimeMonths: 6, winbackPct: 15},
+    costHigh: {subs: 600, price: 89, marginPct: 55, failRate: 3.5, recoveryPct: 62, graceDays: 10, msgCost: 0.35, toolCost: 599, incentivePct: 0, lifetimeMonths: 5, winbackPct: 10},
+    shortGrace: {subs: 3200, price: 29, marginPct: 75, failRate: 4.2, recoveryPct: 50, graceDays: 2, msgCost: 0.25, toolCost: 79, incentivePct: 5, lifetimeMonths: 6, winbackPct: 20},
+    thinData: {subs: 180, price: 45, marginPct: 65, failRate: 4.2, recoveryPct: 60, graceDays: 7, msgCost: 0.30, toolCost: 19, incentivePct: 5, lifetimeMonths: 6, winbackPct: 15}
+  };
+
+  var WATCH = 'failed charges ≤ 5% of monthly charges · dunning cost ≤ 25% of the recovered margin · recovery ≥ 40% of failed charges · grace period ≥ 7 days before cancel · ≥ 500 subscribers billed a month';
+  var BASE_LADDER_RECOVERY = [0, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    return o;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M);
+      M.ladder = []; M.ledger = []; M.levers = []; M.units = [];
+      return M;
+    }
+    var i, k;
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (typeof inp[k] !== 'number' || !isFinite(inp[k])) return bad();
+    }
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (inp[k] > MAXV[k] || inp[k] < MINV[k]) return bad();
+    }
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id] + 0; });
+    M.inp = I;
+
+    var mrrBilled = I.subs * I.price;
+    var failShare = I.failRate / 100;
+    var recShare = I.recoveryPct / 100;
+    var m = I.marginPct / 100;
+    var inc = I.incentivePct / 100;
+    var wb = I.winbackPct / 100;
+
+    var failedCharges = I.subs * failShare;
+    var failedMrr = failedCharges * I.price;
+    var recoveredCharges = failedCharges * recShare;
+    var recoveredMrr = recoveredCharges * I.price;
+    var churnedCharges = failedCharges - recoveredCharges;
+    var churnedMrr = churnedCharges * I.price;
+    var winbackCharges = churnedCharges * wb;
+    var winbackMrr = winbackCharges * I.price;
+    var lostGoodCharges = churnedCharges - winbackCharges;
+    var lostGoodMrr = lostGoodCharges * I.price;
+    var recoveredSaved = recoveredCharges * (1 - wb);
+
+    var recoveredMargin = recoveredMrr * m;
+    var msgSpend = failedCharges * I.msgCost;
+    var incentiveSpend = recoveredCharges * I.price * inc;
+    var toolSpend = I.toolCost;
+    var dunningCost = msgSpend + toolSpend + incentiveSpend;
+    var netValue = recoveredMargin - dunningCost;
+    var netYear = netValue * 12;
+
+    var costShare = recoveredMargin > 1e-9 ? (dunningCost / recoveredMargin) : null;
+    var costPerRecovered = recoveredCharges > 1e-9 ? (dunningCost / recoveredCharges) : null;
+    var firstMonthMargin = I.price * m;
+    var ltvPerSub = firstMonthMargin * I.lifetimeMonths;
+    var costPctFirstMonth = (costPerRecovered != null && firstMonthMargin > 1e-9) ? (costPerRecovered / firstMonthMargin) : null;
+    var costPctLifetime = (costPerRecovered != null && ltvPerSub > 1e-9) ? (costPerRecovered / ltvPerSub) : null;
+    var roiMultiple = dunningCost > 1e-9 ? (recoveredMargin / dunningCost) : null;
+
+    var recoveredLtv = recoveredCharges * ltvPerSub;
+    var lostLtv = lostGoodCharges * ltvPerSub;
+    var lostLtvYear = lostLtv * 12;
+    var winbackLtv = winbackCharges * ltvPerSub;
+    var churnedMrrYear = churnedMrr * 12;
+    var failedMrrYear = failedMrr * 12;
+    var recoveredMrrYear = recoveredMrr * 12;
+    var costYear = dunningCost * 12;
+
+    var denom = failedCharges * I.price * (m - inc);
+    var beNum = failedCharges * I.msgCost + I.toolCost;
+    var breakEvenRec = denom > 1e-9 ? (beNum / denom * 100) : null;
+    var headroomPts = breakEvenRec != null ? (I.recoveryPct - breakEvenRec) : null;
+    var recovery25 = denom > 1e-9 ? (beNum / (0.75 * denom) * 100) : null;
+    var maxTool25 = 0.25 * recoveredMargin - msgSpend - incentiveSpend;
+    var breakEvenTool = recoveredMargin - msgSpend - incentiveSpend;
+    var maxMsg25 = failedCharges > 1e-9 ? ((0.25 * recoveredMargin - toolSpend - incentiveSpend) / failedCharges) : null;
+    var maxIncentive25 = (recoveredCharges > 1e-9 && I.price > 0) ? (I.marginPct - beNum / (0.75 * recoveredCharges * I.price) * 100) : null;
+    var breakEvenIncentive = (recoveredCharges > 1e-9 && I.price > 0) ? (I.marginPct - beNum / (recoveredCharges * I.price) * 100) : null;
+    var cost25 = 0.25 * recoveredMargin;
+    var costOver25 = dunningCost - cost25;
+
+    var tenPtsMargin = 0.10 * failedCharges * I.price * (m - inc);
+    var netAt40 = denom > 1e-9 ? (failedCharges * RECOVERY_LINE / 100 * I.price * (m - inc) - beNum) : null;
+    var tenPtsRecoveredMrr = 0.10 * failedMrr;
+
+    var fail5 = FAIL_LINE / 100;
+    var failChargesAtLine = I.subs * fail5;
+    var failMrrAtLine = failChargesAtLine * I.price;
+    var churnAtLine = failChargesAtLine * (1 - recShare);
+    var lostGoodAtLine = churnAtLine * (1 - wb);
+    var lostLtvAtLine = lostGoodAtLine * ltvPerSub;
+
+    var per100 = {
+      recovered: failedMrr > 1e-9 ? 100 * recoveredMrr / failedMrr : 0,
+      churned: failedMrr > 1e-9 ? 100 * churnedMrr / failedMrr : 0,
+      margin: failedMrr > 1e-9 ? 100 * recoveredMargin / failedMrr : 0,
+      cost: failedMrr > 1e-9 ? 100 * dunningCost / failedMrr : 0,
+      net: failedMrr > 1e-9 ? 100 * netValue / failedMrr : 0
+    };
+
+    M.mrrBilled = mrrBilled; M.failShare = failShare; M.recShare = recShare; M.m = m; M.inc = inc; M.wb = wb;
+    M.failedCharges = failedCharges; M.failedMrr = failedMrr; M.recoveredCharges = recoveredCharges;
+    M.recoveredMrr = recoveredMrr; M.churnedCharges = churnedCharges; M.churnedMrr = churnedMrr;
+    M.winbackCharges = winbackCharges; M.winbackMrr = winbackMrr; M.lostGoodCharges = lostGoodCharges;
+    M.lostGoodMrr = lostGoodMrr; M.recoveredSaved = recoveredSaved;
+    M.recoveredMargin = recoveredMargin; M.msgSpend = msgSpend; M.incentiveSpend = incentiveSpend;
+    M.toolSpend = toolSpend; M.dunningCost = dunningCost; M.netValue = netValue; M.netYear = netYear;
+    M.costShare = costShare; M.costPerRecovered = costPerRecovered; M.firstMonthMargin = firstMonthMargin;
+    M.ltvPerSub = ltvPerSub; M.costPctFirstMonth = costPctFirstMonth; M.costPctLifetime = costPctLifetime;
+    M.roiMultiple = roiMultiple; M.recoveredLtv = recoveredLtv; M.lostLtv = lostLtv; M.lostLtvYear = lostLtvYear;
+    M.winbackLtv = winbackLtv; M.churnedMrrYear = churnedMrrYear; M.failedMrrYear = failedMrrYear;
+    M.recoveredMrrYear = recoveredMrrYear; M.costYear = costYear;
+    M.denom = denom; M.beNum = beNum; M.breakEvenRec = breakEvenRec; M.headroomPts = headroomPts;
+    M.recovery25 = recovery25; M.maxTool25 = maxTool25; M.breakEvenTool = breakEvenTool;
+    M.maxMsg25 = maxMsg25; M.maxIncentive25 = maxIncentive25; M.breakEvenIncentive = breakEvenIncentive;
+    M.cost25 = cost25; M.costOver25 = costOver25; M.tenPtsMargin = tenPtsMargin; M.netAt40 = netAt40;
+    M.tenPtsRecoveredMrr = tenPtsRecoveredMrr;
+    M.failChargesAtLine = failChargesAtLine; M.failMrrAtLine = failMrrAtLine; M.churnAtLine = churnAtLine;
+    M.lostGoodAtLine = lostGoodAtLine; M.lostLtvAtLine = lostLtvAtLine; M.per100 = per100;
+
+    M.g1 = I.failRate <= FAIL_LINE + EPS;
+    M.g2 = ((costShare != null) && (costShare * 100 <= COST_LINE + 1e-7)) || (dunningCost <= EPS && recoveredMargin <= EPS);
+    M.g3 = I.recoveryPct >= RECOVERY_LINE - EPS;
+    M.g4 = I.graceDays >= GRACE_LINE - EPS;
+    M.g5 = I.subs >= MIN_SUBS - EPS;
+    M.gates = (M.g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+
+    M.ladder = ladderRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    M.ledger = ledgerRows(M);
+    M.levers = leverRows(M);
+    M.units = unitRows(M);
+    return M;
+  }
+
+  function ladderRow(M, r, yours){
+    var I = M.inp;
+    var rc = M.failedCharges * r / 100;
+    var rmr = rc * I.price;
+    var margin = rmr * M.m;
+    var cost = M.failedCharges * I.msgCost + I.toolCost + rc * I.price * M.inc;
+    var net = margin - cost;
+    var clear = net > 1e-9;
+    return {r: r, recovered: rc, recoveredMrr: rmr, margin: margin, cost: cost, net: net, yours: !!yours, clear: !!clear};
+  }
+
+  function ladderRows(M){
+    var mine = M.inp.recoveryPct;
+    var vals = BASE_LADDER_RECOVERY.concat([mine]);
+    vals.sort(function(a, b){ return a - b; });
+    var out = [], i;
+    for (i = 0; i < vals.length; i++){
+      var v = vals[i];
+      if (out.length && Math.abs(v - out[out.length - 1].r) <= 1e-9){
+        out[out.length - 1].yours = out[out.length - 1].yours || Math.abs(v - mine) < 1e-9;
+        continue;
+      }
+      out.push(ladderRow(M, v, Math.abs(v - mine) < 1e-9));
+    }
+    return out;
+  }
+
+  function ledgerRows(M){
+    if (!M.ok) return [];
+    var I = M.inp, fm = M.failedMrr;
+    function share(x){ return fm > 1e-9 ? pct(x / fm, 1) : '—'; }
+    function per(x){ return M.failedCharges > 1e-9 ? usd(x / M.failedCharges, 2) : '—'; }
+    return [
+      ['Failed MRR (' + p1(I.failRate, 1) + ' of ' + usd(M.mrrBilled) + ' billed)', usd(fm), per(fm), share(fm), 'base'],
+      ['Recovered by retries & dunning (' + p1(I.recoveryPct, 1) + ')', usd(M.recoveredMrr), per(M.recoveredMrr), share(M.recoveredMrr), 'plus'],
+      ['Involuntary churn (' + p1(100 - I.recoveryPct, 1) + ' of failed charges)', usd(M.churnedMrr), per(M.churnedMrr), share(M.churnedMrr), 'cut'],
+      ['Recovered margin (' + p1(I.marginPct, 1) + ' of recovered MRR)', usd(M.recoveredMargin), per(M.recoveredMargin), share(M.recoveredMargin), 'base'],
+      ['Dunning cost (messages + tool + incentive)', usd(M.dunningCost), per(M.dunningCost), share(M.dunningCost), 'cut'],
+      ['Net kept after dunning', usdSign(M.netValue), per(M.netValue), share(M.netValue), 'total']
+    ];
+  }
+
+  function leverRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    return [
+      ['Break-even recovery — cost = recovered margin', M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—', p1(I.recoveryPct, 1)],
+      ['Recovery for a 25% cost share', M.recovery25 != null ? p1(M.recovery25, 2) : '—', p1(I.recoveryPct, 1)],
+      ['Max dunning tool fee at your recovery and 25% share', M.maxTool25 != null ? usd(M.maxTool25) : '—', usd(I.toolCost)],
+      ['Max recovery incentive at your recovery and 25% share', M.maxIncentive25 != null ? p1(M.maxIncentive25, 2) : '—', p1(I.incentivePct, 2)],
+      ['Break-even tool fee — cost = recovered margin', M.breakEvenTool != null ? usd(M.breakEvenTool) : '—', usd(I.toolCost)]
+    ];
+  }
+
+  function unitRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    return [
+      ['Dunning cost per recovered subscriber', M.costPerRecovered != null ? usd(M.costPerRecovered, 2) : '—'],
+      ['First-month margin per subscriber', usd(M.firstMonthMargin, 2)],
+      ['Lifetime margin per subscriber (' + num(I.lifetimeMonths, 0) + ' months)', usd(M.ltvPerSub, 2)],
+      ['Cost as % of first-month margin', M.costPctFirstMonth != null ? pct(M.costPctFirstMonth, 1) : '—'],
+      ['Cost as % of lifetime margin', M.costPctLifetime != null ? pct(M.costPctLifetime, 1) : '—'],
+      ['Return on the dunning spend', M.roiMultiple != null ? (num(M.roiMultiple, 2) + '×') : '—']
+    ];
+  }
+
+  function csTxt(M){ return M.costShare != null ? pct(M.costShare, 1) : '—'; }
+
+  function classify(M){
+    if (!M.ok){
+      M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var I = M.inp, v;
+    if (I.incentivePct >= I.marginPct - EPS){
+      v = {pill: 'INCENTIVE EATS THE MARGIN — ' + p1(I.incentivePct, 1) + ' OFF THE NEXT INVOICE AGAINST A ' + p1(I.marginPct, 1) + ' MARGIN', cls: 'pill--bad', key: 'noMargin'};
+    } else if (!M.g1){
+      v = {pill: 'HIGH FAILED-PAYMENT RATE — ' + p1(I.failRate, 1) + ' OF CHARGES vs THE 5% LINE · ' + usd(M.failedMrr) + ' OF MRR FAILING A MONTH', cls: 'pill--bad', key: 'highFail'};
+    } else if (M.netValue < -EPS){
+      v = {pill: 'DUNNING COSTS MORE THAN IT SAVES — ' + usd(M.dunningCost) + ' A MONTH vs ' + usd(M.recoveredMargin) + ' OF RECOVERED MARGIN', cls: 'pill--bad', key: 'belowBreakEven'};
+    } else if (!M.g2){
+      v = {pill: 'DUNNING EATS ' + csTxt(M) + ' OF THE MARGIN IT SAVES — ' + usd(M.dunningCost) + ' AGAINST THE ' + usd(M.cost25) + ' 25% LINE', cls: 'pill--warn', key: 'costHigh'};
+    } else if (!M.g3){
+      v = {pill: 'RECOVERY UNDER 40% — ' + p1(I.recoveryPct, 1) + ' OF FAILED CHARGES · ' + usd(M.churnedMrr) + ' OF MRR CHURNING A MONTH', cls: 'pill--warn', key: 'lowRecovery'};
+    } else if (!M.g4){
+      v = {pill: 'GRACE PERIOD TOO SHORT — ' + num(I.graceDays, 0) + ' DAYS vs THE 7-DAY LINE · CANCELED BEFORE THE RETRY', cls: 'pill--warn', key: 'shortGrace'};
+    } else if (!M.g5){
+      v = {pill: 'THIN DATA — ONLY ' + ints(I.subs) + ' SUBSCRIBERS (LINE 500)', cls: 'pill--warn', key: 'thinData'};
+    } else {
+      v = {pill: 'FAILED PAYMENTS INSIDE THE LINE — RECOVERED ' + usd(M.recoveredMrr) + ' · NET ' + usd(M.netValue) + ' A MONTH · BREAK-EVEN RECOVERY ' + (M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—') + ' · 5 OF 5 GATES', cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the eleven inputs — subscribers, price, margin, failure rate, recovery, grace days, message cost, tool fee, incentive, lifetime and winback',
+        text: 'Enter the active subscribers billed each month and their average monthly plan price, the gross margin on a charge, the share of monthly charges that fail, the share of failed charges recovered by retries and the dunning sequence, the grace period before a subscriber is canceled, the cost to contact one failed charge (email plus SMS), the fixed monthly dunning tool fee, the recovery incentive as a % off the next invoice, the expected remaining months of a subscriber and the share of churned subscribers won back within 90 days.',
+        watch: WATCH};
+    }
+    if (k === 'noMargin'){
+      return {tag: 'FIX #1 · CUT THE INCENTIVE BELOW THE MARGIN', pillCls: 'pill--bad',
+        title: 'Recovery incentive ' + p1(I.incentivePct, 1) + ' off the next invoice against a ' + p1(I.marginPct, 1) + ' margin — the recovered invoice leaves nothing',
+        text: 'A ' + p1(I.incentivePct, 1) + ' incentive on a recovered invoice against a ' + p1(I.marginPct, 1) + ' gross margin leaves ' + num(I.marginPct - I.incentivePct, 1) + ' points of margin. On ' + usd(M.recoveredMrr) + ' of recovered MRR the margin is ' + usd(M.recoveredMargin) + ' before the incentive and the incentive is ' + usd(M.incentiveSpend) + ' at ' + p1(I.recoveryPct, 1) + ' recovery. Keep the incentive under the margin (' + p1(I.marginPct, 1) + ') or recover with retries alone: the break-even incentive at this recovery and cost is ' + (M.breakEvenIncentive != null ? p1(M.breakEvenIncentive, 2) : '—') + '. The whole dunning cost is ' + usd(M.dunningCost) + ' a month against ' + usd(M.recoveredMargin) + ' of recovered margin.',
+        watch: WATCH};
+    }
+    if (k === 'highFail'){
+      return {tag: 'FIX #1 · TURN ON CARD UPDATES AND PRE-DUNNING EXPIRY REMINDERS', pillCls: 'pill--bad',
+        title: p1(I.failRate, 1) + ' of charges fail each month against the 5% line — ' + ints(M.failedCharges) + ' failed charges and ' + usd(M.failedMrr) + ' of MRR',
+        text: 'At ' + p1(I.failRate, 1) + ' of ' + ints(I.subs) + ' charges, ' + ints(M.failedCharges) + ' charges fail each month — ' + usd(M.failedMrr) + ' of MRR at ' + usd(I.price) + ' a month (' + usd(M.failedMrrYear) + ' a year). The 5% line is ' + ints(M.failChargesAtLine) + ' charges and ' + usd(M.failMrrAtLine) + '. Failed payments come mostly from expired cards and insufficient funds: turn on the card updater and send a pre-dunning expiry reminder before the charge is attempted. At 5.0% this store churns ' + ints(M.churnAtLine) + ' subscribers a month against ' + ints(M.churnedCharges) + ' now — ' + ints(M.churnedCharges - M.churnAtLine) + ' fewer — and the lifetime margin lost falls from ' + usd(M.lostLtv) + ' to ' + usd(M.lostLtvAtLine) + ' a month (' + usd((M.lostLtv - M.lostLtvAtLine) * 12) + ' a year).',
+        watch: WATCH};
+    }
+    if (k === 'belowBreakEven'){
+      return {tag: 'FIX #1 · CUT THE TOOL FEE OR RAISE RECOVERY ABOVE THE BREAK-EVEN', pillCls: 'pill--bad',
+        title: 'Dunning costs ' + usd(M.dunningCost) + ' a month against ' + usd(M.recoveredMargin) + ' of recovered margin',
+        text: 'At ' + p1(I.recoveryPct, 1) + ' recovery on ' + ints(M.failedCharges) + ' failed charges (' + usd(M.failedMrr) + '), recovered margin is ' + usd(M.recoveredMargin) + ' a month. The sequence costs ' + usd(M.dunningCost) + ' — ' + usd(M.msgSpend) + ' of messages, ' + usd(M.toolSpend) + ' of tool fee and ' + usd(M.incentiveSpend) + ' of incentive — ' + usd(-M.netValue) + ' more than it brings back. Two ways out: cut the tool fee to ' + usd(M.breakEvenTool) + ' or less (you pay ' + usd(I.toolCost) + '), or recover ' + (M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—') + ' (you recover ' + p1(I.recoveryPct, 1) + ') — retries at day 1, 3 and 7 plus a card-update link in the message. ' + ((M.maxTool25 != null && M.maxTool25 >= 0) ? ('At a 25% cost share the tool fee can be at most ' + usd(M.maxTool25) + '.') : ''),
+        watch: WATCH};
+    }
+    if (k === 'costHigh'){
+      return {tag: 'FIX #1 · BRING THE DUNNING COST UNDER 25% OF WHAT IT RECOVERS', pillCls: 'pill--warn',
+        title: 'Dunning eats ' + csTxt(M) + ' of the margin it saves — ' + usd(M.dunningCost) + ' a month against the ' + usd(M.cost25) + ' 25% line',
+        text: 'Recovered margin is ' + usd(M.recoveredMargin) + ' a month on ' + p1(I.recoveryPct, 1) + ' recovery of ' + usd(M.failedMrr) + ' of failed MRR. The dunning cost is ' + usd(M.dunningCost) + ' (' + csTxt(M) + ' of it): ' + usd(M.msgSpend) + ' of messages, ' + usd(M.toolSpend) + ' of tool fee and ' + usd(M.incentiveSpend) + ' of incentive. The 25% line is ' + usd(M.cost25) + ' a month, so you are ' + usd(M.costOver25) + ' over. At this recovery the tool fee can be at most ' + (M.maxTool25 != null ? usd(M.maxTool25) : '—') + ' (you pay ' + usd(I.toolCost) + '), the incentive ' + ((M.maxIncentive25 != null && M.maxIncentive25 >= 0) ? (p1(M.maxIncentive25, 2) + ' (you offer ' + p1(I.incentivePct, 2) + ')') : ('none at this recovery (you offer ' + p1(I.incentivePct, 2) + ')')) + ', or the message ' + ((M.maxMsg25 != null && M.maxMsg25 >= 0) ? (usd(M.maxMsg25, 2) + ' (you pay ' + usd(I.msgCost, 2) + ')') : ('none at this recovery (you pay ' + usd(I.msgCost, 2) + ')')) + '. The cheapest lever is the one furthest over its limit.',
+        watch: WATCH};
+    }
+    if (k === 'lowRecovery'){
+      return {tag: 'FIX #1 · ADD RETRIES AND A CARD-UPDATE LINK TO THE SEQUENCE', pillCls: 'pill--warn',
+        title: 'Recovery ' + p1(I.recoveryPct, 1) + ' against the 40% recovery line — ' + usd(M.churnedMrr) + ' of MRR churns a month',
+        text: 'Only ' + p1(I.recoveryPct, 1) + ' of failed charges come back, under the 40% line where a retry and dunning sequence usually lands. ' + ints(M.churnedCharges) + ' of ' + ints(M.failedCharges) + ' failed charges churn a month — ' + usd(M.churnedMrr) + ' of MRR (' + usd(M.churnedMrrYear) + ' a year) and ' + usd(M.lostLtv) + ' of lifetime margin after a ' + p1(I.winbackPct, 1) + ' winback. The cost is small — ' + usd(M.dunningCost) + ' against ' + usd(M.recoveredMargin) + ' recovered — so the gate is recovery, not cost. Every 10 points of recovery is worth ' + usd(M.tenPtsMargin) + ' of margin a month. Schedule retries at day 1, 3 and 7, add a card-update link in the message and send one SMS before the grace period ends. At 40% recovery the net is ' + (M.netAt40 != null ? usd(M.netAt40) : '—') + ' a month.',
+        watch: WATCH};
+    }
+    if (k === 'shortGrace'){
+      return {tag: 'FIX #1 · EXTEND THE GRACE PERIOD TO AT LEAST 7 DAYS', pillCls: 'pill--warn',
+        title: 'Grace period ' + num(I.graceDays, 0) + ' days against the 7-day line — ' + usd(M.churnedMrr) + ' of MRR canceled before the retry',
+        text: 'A failed charge is canceled after ' + num(I.graceDays, 0) + ' days; retries, a card update and one SMS need at least 7. At ' + p1(I.recoveryPct, 1) + ' recovery ' + ints(M.churnedCharges) + ' charges (' + usd(M.churnedMrr) + ' of MRR) still churn a month. Each 10 points of recovery is worth ' + usd(M.tenPtsMargin) + ' of margin a month — ' + usd(M.tenPtsRecoveredMrr) + ' of failed MRR. A retry on day 3 and day 7 plus one card-update email inside a 7-day grace period is the minimum; if the grace period is a billing setting you do not control, put this line in front of the billing team.',
+        watch: WATCH};
+    }
+    if (k === 'thinData'){
+      return {tag: 'FIX #1 · POOL 90 DAYS OF FAILED CHARGES', pillCls: 'pill--warn',
+        title: 'Only ' + ints(I.subs) + ' subscribers — under the 500-subscriber line',
+        text: 'Only ' + ints(I.subs) + ' subscribers bill each month — under the 500-subscriber line where the failure rate is a measurement. One charge is ' + p1(100 / I.subs, 2) + ' of the month; at this size one expired card moves the failure rate by ' + num(100 / I.subs, 2) + ' points. The failed MRR (' + usd(M.failedMrr) + '), the recovered margin (' + usd(M.recoveredMargin) + ') and the cost (' + usd(M.dunningCost) + ') hold as arithmetic, but 500 subscribers — ' + usd(500 * I.price) + ' of MRR at this price — is the first volume at which the rate means something. Pool the last 90 days (about ' + ints(I.subs * 3) + ' billed charges at this pace) or wait for 500 subscribers.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP IT AND WATCH THE TWO LINES', pillCls: 'pill--good',
+      title: 'Failed payments inside the line — dunning keeps ' + usd(M.netValue) + ' a month on ' + p1(I.recoveryPct, 1) + ' recovery',
+      text: ints(I.subs) + ' subscribers at ' + usd(I.price) + ' bill ' + usd(M.mrrBilled) + ' a month; ' + p1(I.failRate, 1) + ' fail — ' + ints(M.failedCharges) + ' charges and ' + usd(M.failedMrr) + ' of MRR. Dunning recovers ' + p1(I.recoveryPct, 1) + ' (' + usd(M.recoveredMrr) + ') for ' + usd(M.dunningCost) + ' — ' + csTxt(M) + ' of the ' + usd(M.recoveredMargin) + ' of recovered margin — and keeps ' + usd(M.netValue) + ' a month (' + usd(M.netYear) + ' a year). The break-even recovery is ' + (M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—') + ' and a 25% cost share needs ' + (M.recovery25 != null ? p1(M.recovery25, 2) : '—') + '. Involuntary churn still costs ' + usd(M.churnedMrr) + ' of MRR a month and ' + usd(M.lostLtv) + ' of lifetime margin after a ' + p1(I.winbackPct, 1) + ' winback; the tool fee can rise to ' + (M.maxTool25 != null ? usd(M.maxTool25) : '—') + ' and the incentive to ' + (M.maxIncentive25 != null ? p1(M.maxIncentive25, 2) : '—') + ' before the 25% line breaks. Re-run when the failure rate, the recovery or the tool fee changes.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return [
+        {tag: 'BILLING', text: 'Active subscribers billed a month, average monthly plan price ($), gross margin per charge (%) and the share of charges that fail (%).'},
+        {tag: 'RECOVERY', text: 'Share of failed charges recovered (%), the grace period in days, message cost per failed charge ($), fixed dunning tool fee ($ a month) and the recovery incentive (% off the next invoice).'},
+        {tag: 'LIFETIME', text: 'Expected remaining months of a subscriber and the share of churned subscribers won back within 90 days (%).'}
+      ];
+    }
+    if (k === 'noMargin'){
+      return [
+        {tag: 'INCENTIVE', text: 'Incentive ' + p1(I.incentivePct, 1) + ' vs margin ' + p1(I.marginPct, 1) + ' — break-even incentive ' + (M.breakEvenIncentive != null ? p1(M.breakEvenIncentive, 2) : '—') + '.'},
+        {tag: 'COST', text: 'Recovered MRR ' + usd(M.recoveredMrr) + ' · margin ' + usd(M.recoveredMargin) + ' · incentive ' + usd(M.incentiveSpend) + ' · total dunning cost ' + usd(M.dunningCost) + '.'},
+        {tag: 'FIX', text: 'Cap the incentive under the margin, or recover with retries alone (no incentive) and compare the two net values.'}
+      ];
+    }
+    if (k === 'highFail'){
+      return [
+        {tag: 'RATE', text: 'Failed charges ' + p1(I.failRate, 1) + ' of ' + ints(I.subs) + ' = ' + ints(M.failedCharges) + ' charges, ' + usd(M.failedMrr) + ' of MRR a month (line 5.0%).'},
+        {tag: 'AT 5%', text: 'At 5.0%: ' + ints(M.failChargesAtLine) + ' failed charges, ' + usd(M.failMrrAtLine) + ' of MRR, ' + ints(M.churnAtLine) + ' churned a month vs ' + ints(M.churnedCharges) + ' now.'},
+        {tag: 'LTM', text: 'Lifetime margin lost ' + usd(M.lostLtv) + ' → ' + usd(M.lostLtvAtLine) + ' a month at 5.0%, ' + usd((M.lostLtv - M.lostLtvAtLine) * 12) + ' a year.'}
+      ];
+    }
+    if (k === 'belowBreakEven'){
+      return [
+        {tag: 'COST', text: 'Dunning cost ' + usd(M.dunningCost) + ' (messages ' + usd(M.msgSpend) + ' + tool ' + usd(M.toolSpend) + ' + incentive ' + usd(M.incentiveSpend) + ') vs recovered margin ' + usd(M.recoveredMargin) + '.'},
+        {tag: 'BREAK-EVEN', text: 'Break-even recovery ' + (M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—') + ' (you recover ' + p1(I.recoveryPct, 1) + '); break-even tool fee ' + usd(M.breakEvenTool) + ' (you pay ' + usd(I.toolCost) + ').'},
+        {tag: 'MOVE', text: 'Negotiate the tool fee to ' + usd(M.breakEvenTool) + ' or less, or add retries at day 1, 3 and 7 and a card-update link to clear ' + (M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—') + '.'}
+      ];
+    }
+    if (k === 'costHigh'){
+      return [
+        {tag: 'SHARE', text: 'Dunning cost ' + usd(M.dunningCost) + ' is ' + csTxt(M) + ' of the ' + usd(M.recoveredMargin) + ' recovered margin; the 25% line is ' + usd(M.cost25) + ' (' + usd(M.costOver25) + ' over).'},
+        {tag: 'LEVERS', text: 'At this recovery: tool fee ≤ ' + (M.maxTool25 != null ? usd(M.maxTool25) : '—') + ', incentive ' + ((M.maxIncentive25 != null && M.maxIncentive25 >= 0) ? ('≤ ' + p1(M.maxIncentive25, 2)) : 'cannot help') + ', message ' + ((M.maxMsg25 != null && M.maxMsg25 >= 0) ? ('≤ ' + usd(M.maxMsg25, 2)) : 'cannot help') + '.'},
+        {tag: 'FIRST', text: 'Move the lever furthest over its limit first — a fixed tool fee is the usual one on a small subscriber base.'}
+      ];
+    }
+    if (k === 'lowRecovery'){
+      return [
+        {tag: 'RECOVERY', text: 'Recovery ' + p1(I.recoveryPct, 1) + ' vs the 40% line: ' + ints(M.churnedCharges) + ' charges churn a month, ' + usd(M.churnedMrr) + ' of MRR.'},
+        {tag: 'VALUE', text: 'Each 10 points of recovery = ' + usd(M.tenPtsMargin) + ' of margin a month; at 40% the net is ' + (M.netAt40 != null ? usd(M.netAt40) : '—') + ' a month.'},
+        {tag: 'SEQUENCE', text: 'Retries at day 1, 3 and 7, a card-update link in the email and one SMS before the grace period ends.'}
+      ];
+    }
+    if (k === 'shortGrace'){
+      return [
+        {tag: 'GRACE', text: 'Grace ' + num(I.graceDays, 0) + ' days vs the 7-day line — ' + ints(M.churnedCharges) + ' charges and ' + usd(M.churnedMrr) + ' of MRR churn a month at ' + p1(I.recoveryPct, 1) + ' recovery.'},
+        {tag: 'VALUE', text: 'Each 10 points of recovery is worth ' + usd(M.tenPtsMargin) + ' of margin a month (' + usd(M.tenPtsRecoveredMrr) + ' of failed MRR).'},
+        {tag: 'SETTING', text: 'Ask for a 7-day grace period with retries at day 3 and day 7 and a card-update email — it is a billing setting, not a discount.'}
+      ];
+    }
+    if (k === 'thinData'){
+      return [
+        {tag: 'POOL', text: 'Use the last 90 days — ' + ints(I.subs) + ' subscribers a month is under the 500-subscriber line (about ' + ints(I.subs * 3) + ' billed charges pooled).'},
+        {tag: 'WAIT', text: 'One charge is ' + p1(100 / I.subs, 2) + ' of the month; 500 subscribers is ' + usd(500 * I.price) + ' of MRR at this ' + usd(I.price) + ' price.'},
+        {tag: 'TRUST', text: 'Trust the cost share (' + csTxt(M) + ') and the break-even recovery (' + (M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—') + ') — the failure rate is noise at this volume.'}
+      ];
+    }
+    return [
+      {tag: 'LINE', text: 'Break-even recovery ' + (M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—') + ', 25% cost share ' + (M.recovery25 != null ? p1(M.recovery25, 2) : '—') + ' — you recover ' + p1(I.recoveryPct, 1) + '.'},
+      {tag: 'ROOM', text: 'Tool fee can rise from ' + usd(I.toolCost) + ' to ' + (M.maxTool25 != null ? usd(M.maxTool25) : '—') + '; the incentive from ' + p1(I.incentivePct, 2) + ' to ' + (M.maxIncentive25 != null ? p1(M.maxIncentive25, 2) : '—') + '.'},
+      {tag: 'LOST', text: 'Involuntary churn ' + usd(M.churnedMrr) + ' of MRR a month · ' + usd(M.lostLtv) + ' of lifetime margin after winback (' + usd(M.winbackLtv) + ' comes back later).'}
+    ];
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      return 'A value is out of range. Check that every input sits inside the range the form shows: subscribers 50–1,000,000, price $1–$10,000, margin 1–99%, failure rate 0–30%, recovery 0–100%, grace 0–60 days, message cost $0–$20, tool fee $0–$100,000, incentive 0–50%, lifetime 1–120 months, winback 0–100%.';
+    }
+    var I = M.inp;
+    if (M.classKey === 'noMargin'){
+      return 'A <b>' + p1(I.incentivePct, 1) + '</b> incentive on a recovered invoice against a <b>' + p1(I.marginPct, 1) + '</b> gross margin leaves ' + num(I.marginPct - I.incentivePct, 1) + ' points of margin — the recovered invoice pays for the reward and nothing else.';
+    }
+    if (M.classKey === 'highFail'){
+      return 'At <b>' + p1(I.failRate, 1) + '</b> of ' + grp(I.subs) + ' monthly charges, <b>' + ints(M.failedCharges) + '</b> charges fail each month — <b>' + usd(M.failedMrr) + '</b> of MRR at ' + usd(I.price) + ' (' + usd(M.failedMrrYear) + ' a year) against the 5% line.';
+    }
+    if (M.classKey === 'belowBreakEven'){
+      return 'Dunning recovers <b>' + usd(M.recoveredMrr) + '</b> of MRR and <b>' + usd(M.recoveredMargin) + '</b> of margin for <b>' + usd(M.dunningCost) + '</b> a month — ' + usd(-M.netValue) + ' more than it brings back. Break-even recovery is <b>' + (M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—') + '</b> against your ' + p1(I.recoveryPct, 1) + '.';
+    }
+    if (M.classKey === 'costHigh'){
+      return 'Dunning costs <b>' + usd(M.dunningCost) + '</b> a month against <b>' + usd(M.recoveredMargin) + '</b> of recovered margin — <b>' + csTxt(M) + '</b> of it, against the 25% line (' + usd(M.cost25) + ').';
+    }
+    if (M.classKey === 'lowRecovery'){
+      return 'Only <b>' + p1(I.recoveryPct, 1) + '</b> of failed charges are recovered — under the 40% line. <b>' + ints(M.churnedCharges) + '</b> charges and <b>' + usd(M.churnedMrr) + '</b> of MRR churn every month.';
+    }
+    if (M.classKey === 'shortGrace'){
+      return 'A failed charge is canceled after <b>' + num(I.graceDays, 0) + '</b> days — under the 7-day line where retries and a card update have time to work. <b>' + ints(M.churnedCharges) + '</b> charges and ' + usd(M.churnedMrr) + ' of MRR still churn a month.';
+    }
+    if (M.classKey === 'thinData'){
+      return 'Only <b>' + grp(I.subs) + '</b> subscribers bill each month — under the 500-subscriber line where the failure rate is a measurement. One charge is ' + p1(100 / I.subs, 2) + ' of the month.';
+    }
+    return grp(I.subs) + ' subscribers at ' + usd(I.price) + ' bill <b>' + usd(M.mrrBilled) + '</b> a month; <b>' + p1(I.failRate, 1) + '</b> fail — ' + ints(M.failedCharges) + ' charges and <b>' + usd(M.failedMrr) + '</b> of MRR. Dunning recovers <b>' + usd(M.recoveredMrr) + '</b> (' + p1(I.recoveryPct, 1) + ') for <b>' + usd(M.dunningCost) + '</b> and keeps <b>' + usd(M.netValue) + '</b> a month.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Failure rate</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var I = M.inp;
+    var cs = M.costShare;
+    var csBar = cs == null ? 0 : (cs <= 1e-9 ? 1 : clamp(0.25 / cs, 0, 1));
+    var rows = [
+      ['Failure rate', M.g1, I.failRate > 0 ? clamp(FAIL_LINE / I.failRate, 0, 1) : 1, p1(I.failRate, 1) + ' vs 5%'],
+      ['Cost share', M.g2, csBar, (cs != null ? pct(cs, 1) : '—') + ' vs 25%'],
+      ['Recovery', M.g3, clamp(I.recoveryPct / RECOVERY_LINE, 0, 1), p1(I.recoveryPct, 0) + ' vs 40%'],
+      ['Grace', M.g4, clamp(I.graceDays / GRACE_LINE, 0, 1), num(I.graceDays, 0) + 'd vs 7d'],
+      ['Data', M.g5, clamp(I.subs / MIN_SUBS, 0, 1), grp(I.subs) + ' subs vs 500']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: failed charges ≤ 5% of monthly charges · dunning cost ≤ 25% of the recovered margin · recovery ≥ 40% of failed charges · grace period ≥ 7 days before cancel · ≥ 500 subscribers billed a month.';
+    var I = M.inp, fails = [];
+    if (!M.g1) fails.push('failure rate (' + p1(I.failRate, 1) + ' of charges vs the 5% line)');
+    if (!M.g2) fails.push('cost share (' + (M.costShare != null ? pct(M.costShare, 1) : '—') + ' of recovered margin vs the 25% line)');
+    if (!M.g3) fails.push('recovery (' + p1(I.recoveryPct, 1) + ' vs the 40% line)');
+    if (!M.g4) fails.push('grace (' + num(I.graceDays, 0) + ' days vs the 7-day line)');
+    if (!M.g5) fails.push('data (' + grp(I.subs) + ' subscribers vs 500)');
+    if (!fails.length) return 'All five gates pass: failed charges are ' + p1(I.failRate, 1) + ' (line 5%), dunning costs ' + pct(M.costShare, 1) + ' of the recovered margin (line 25%), recovery is ' + p1(I.recoveryPct, 1) + ' (line 40%), the grace period is ' + num(I.graceDays, 0) + ' days (line 7), and ' + grp(I.subs) + ' subscribers clear the 500-subscriber line.';
+    return 'Fails: ' + fails.join('; ') + '. Gates: failed charges ≤ 5% · cost share ≤ 25% · recovery ≥ 40% · grace ≥ 7 days · ≥ 500 subscribers.';
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    var f = fitFs(msg, fs || 11, W - 16);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + f.toFixed(1) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(5.5, fs * maxW / w);
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73';
+
+  // ---- chart 1: net value a month by recovery rate, against the break-even ----
+  function netSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 172 : 210;
+    if (!M.ok) return msgSvg(W, H, 'Enter the eleven inputs to see the recovery curve.', compact ? 10 : 11);
+    if (!(M.denom > 1e-9)) return msgSvg(W, H, 'The recovery incentive is at or above the margin — recovery cannot return a positive net.', compact ? 8.5 : 11);
+    var I = M.inp;
+    var x0 = compact ? 46 : 58, x1 = W - (compact ? 8 : 10);
+    var yTop = compact ? 34 : 42, yBase = H - (compact ? 28 : 30);
+    var netAt = function(r){ return M.failedCharges * r / 100 * I.price * (M.m - M.inc) - M.beNum; };
+    var v0 = netAt(0);
+    var v100 = netAt(100);
+    var yMin = Math.min(0, v0, M.netValue);
+    var yMax = Math.max(v100, M.netValue, 1);
+    var span = (yMax - yMin) || 1;
+    function xp(v){ return x0 + clamp(v / 100, 0, 1) * (x1 - x0); }
+    function yp(v){ return yBase - clamp((v - yMin) / span, 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsA = compact ? 6.2 : 8.4, fsL = compact ? 6.6 : 9;
+    var be = M.breakEvenRec;
+    var title = 'NET VALUE A MONTH BY RECOVERY RATE';
+    var s = svgOpen(W, H, 'Net value a month at every recovery rate from 0% to 100%: your ' + p1(I.recoveryPct, 1) + ' recovery keeps ' + usd(M.netValue) + ' a month; the break-even recovery is ' + (be != null ? p1(be, 2) : 'above 100%') + '.');
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+    var xbe = be != null ? xp(clamp(be, 0, 100)) : x0;
+    if (be != null && be > 0 && be < 100){
+      s += '<rect x="' + x0 + '" y="' + yTop + '" width="' + Math.max(0, xbe - x0).toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#fbeee9"></rect>';
+    }
+    var yZero = yp(0);
+    s += '<line x1="' + x0 + '" y1="' + yZero.toFixed(1) + '" x2="' + x1 + '" y2="' + yZero.toFixed(1) + '" stroke="#b07a2a" stroke-width="1" stroke-dasharray="3 3"></line>';
+    s += '<line x1="' + x0 + '" y1="' + yBase + '" x2="' + x1 + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    if (be != null && be > 0 && be < 100 && xbe > x0 && xbe < x1){
+      s += '<line x1="' + xbe.toFixed(1) + '" y1="' + yTop + '" x2="' + xbe.toFixed(1) + '" y2="' + yBase + '" stroke="#a8432a" stroke-width="1" stroke-dasharray="2 3"></line>';
+    }
+    s += '<polyline points="' + xp(0).toFixed(1) + ',' + yp(v0).toFixed(1) + ' ' + xp(100).toFixed(1) + ',' + yp(v100).toFixed(1) + '" fill="none" stroke="#2d2d33" stroke-width="' + (compact ? 1.6 : 2) + '"></polyline>';
+    var xt = xp(clamp(I.recoveryPct, 0, 100)), yt = yp(M.netValue);
+    s += '<circle cx="' + xt.toFixed(1) + '" cy="' + yt.toFixed(1) + '" r="' + (compact ? 3 : 4) + '" fill="' + (M.netValue >= -EPS ? '#2f6b4a' : '#a8432a') + '" stroke="#ffffff" stroke-width="1"></circle>';
+    var lab = p1(I.recoveryPct, 1) + ' → ' + usd(M.netValue);
+    var fl = fitFs(lab, fsL, (x1 - x0) * 0.5);
+    var rightSide = xt > x0 + (x1 - x0) * 0.6;
+    var ly = yt - (compact ? 9 : 13);
+    if (ly < yTop + fsL + 8) ly = Math.min(yBase - 3, yt + fsL + 4);
+    ly = clamp(ly, yTop + fsL + 2, yBase - 3);
+    s += txt(rightSide ? xt - 5 : xt + 5, ly, lab, fl, M.netValue >= -EPS ? '#204d33' : '#8a3520', rightSide ? 'end' : 'start', '600');
+    var ylab = axisUsd(yMax);
+    if ((yZero - yTop) > fsA * 2.6 && Math.abs(yTop + fsA - (yZero + 3)) > (compact ? 12 : 14)) s += txt(x0 - 3, yTop + fsA, ylab, fitFs(ylab, fsA, x0 - 6), '#8e8981', 'end');
+    if (yZero - yTop > (compact ? 14 : 16)) s += txt(x0 - 3, yZero - 3, '$0', fsA, '#b07a2a', 'end');
+    else s += txt(x0 - 3, yZero + (compact ? 10 : 11), '$0', fsA, '#b07a2a', 'end');
+    var ticks = [0, 100];
+    if (be != null && be > 0 && be < 100) ticks.push(be);
+    ticks.push(I.recoveryPct);
+    ticks.sort(function(a, b){ return a - b; });
+    var lastX = -999, lastW = 0;
+    var ty = yBase + (compact ? 10 : 12);
+    ticks.forEach(function(tv){
+      var label = p1(tv, tv === 0 || tv === 100 ? 0 : 2);
+      var lw = tw(label, fsA) + 3;
+      var px = clamp(xp(tv), x0 + lw / 2, x1 - lw / 2);
+      if (px - lw / 2 < lastX + lastW + 2) return;
+      s += txt(px, ty, label, fsA, tv === I.recoveryPct ? '#204d33' : (tv === be ? '#a8432a' : '#8e8981'), 'middle');
+      lastX = px - lw / 2; lastW = lw;
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function netNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see the recovery curve.';
+    if (!(M.denom > 1e-9)) return 'The recovery incentive is at or above the margin — no recovery rate returns a positive net. Cut the incentive below the margin.';
+    var I = M.inp;
+    var head = 'Net value a month at every recovery rate from 0% to 100%: net = failed charges × recovery × price × (margin − incentive) − messages − tool fee. The amber dashed line is $0. The red dashed vertical and the shaded block end at the ' + (M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—') + ' break-even recovery — below it the dunning sequence costs more than it brings back. ';
+    head += 'The dot is your recovery: ' + p1(I.recoveryPct, 1) + ' keeps ' + usd(M.netValue) + ' a month (' + (M.netValue >= 0 ? 'above' : 'below') + ' break-even).';
+    return head;
+  }
+
+  // ---- chart 2: where the recovered margin goes, against the 25% cost line ----
+  function shareSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 176 : 214;
+    if (!M.ok) return msgSvg(W, H, 'Enter the eleven inputs to see the cost split.', compact ? 10 : 11);
+    if (M.netValue < -EPS) return msgSvg(W, H, 'Dunning costs more than it recovers — cut the tool fee or raise recovery before splitting the margin.', compact ? 8.5 : 11);
+    var bars = [
+      {name: 'Messages', v: M.msgSpend, ok: M.g2},
+      {name: 'Tool fee', v: M.toolSpend, ok: M.g2},
+      {name: 'Incentive', v: M.incentiveSpend, ok: M.g2},
+      {name: 'Net kept', v: M.netValue, ok: M.netValue >= 0}
+    ];
+    var n = bars.length;
+    var x0 = compact ? 8 : 12, x1 = W - (compact ? 8 : 12);
+    var yTop = compact ? 30 : 36, yBase = H - (compact ? 32 : 34);
+    var vMax = Math.max(M.cost25, 0.001) * 1.2;
+    for (var i = 0; i < n; i++) if (bars[i].v > vMax / 1.2) vMax = bars[i].v * 1.2;
+    function yp(v){ return yBase - clamp(v / vMax, 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 7.2 : 9.4, fsN = compact ? 5.9 : 8.8;
+    var title = 'WHERE THE RECOVERED MARGIN GOES vs THE 25% COST LINE';
+    var s = svgOpen(W, H, 'Where the ' + usd(M.recoveredMargin) + ' of recovered margin goes: messages ' + usd(M.msgSpend) + ', tool fee ' + usd(M.toolSpend) + ', incentive ' + usd(M.incentiveSpend) + ', net kept ' + usd(M.netValue) + ', against a 25% cost line of ' + usd(M.cost25) + '.');
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+    var y0 = yp(0);
+    s += '<line x1="' + x0 + '" y1="' + y0.toFixed(1) + '" x2="' + x1 + '" y2="' + y0.toFixed(1) + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var yf = yp(M.cost25);
+    s += '<line x1="' + x0 + '" y1="' + yf.toFixed(1) + '" x2="' + x1 + '" y2="' + yf.toFixed(1) + '" stroke="#b07a2a" stroke-width="1" stroke-dasharray="3 3"></line>';
+    var slot = (x1 - x0) / n;
+    var bw = Math.min(slot * 0.52, compact ? 62 : 128);
+    for (var j = 0; j < n; j++){
+      var b = bars[j];
+      var cx = x0 + slot * (j + 0.5);
+      var yv = yp(b.v);
+      var top = Math.min(yv, y0), h = Math.max(1, Math.abs(yv - y0));
+      var col = b.name === 'Net kept' ? (b.ok ? C_DARK : C_RED) : (b.ok ? C_GREEN : C_RED);
+      s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + col + '"></rect>';
+      s += txt(cx, Math.max(yTop + fsV, top - (compact ? 4 : 5)), axisUsd(b.v), fitFs(axisUsd(b.v), fsV, slot - 4), '#16161a', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 12 : 14), b.name, fitFs(b.name, fsN, slot - 4), '#16161a', 'middle', '600');
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function shareNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see the cost split.';
+    if (M.netValue < -EPS) return 'Dunning costs ' + usd(M.dunningCost) + ' a month against ' + usd(M.recoveredMargin) + ' of recovered margin — there is no net to split. Cut the tool fee to ' + usd(M.breakEvenTool) + ' or less, or raise recovery to ' + (M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—') + '.';
+    var I = M.inp;
+    return 'The ' + usd(M.recoveredMargin) + ' of recovered margin splits into ' + usd(M.msgSpend) + ' of messages (' + p1(I.msgCost, 2) + ' × ' + ints(M.failedCharges) + ' failed charges), ' + usd(M.toolSpend) + ' of tool fee, ' + usd(M.incentiveSpend) + ' of incentive (' + p1(I.incentivePct, 2) + ' off the next invoice on ' + ints(M.recoveredCharges) + ' recovered charges) and ' + usd(M.netValue) + ' kept. The amber dashed line is the 25% cost line — ' + usd(M.cost25) + ' a month. Bars under it are green, bars over it red; the cost share is ' + csTxt(M) + ' against the 25% line.';
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + esc(p1(r.r, 0)) + '</td><td class="hide-sm">' + esc(usd(r.margin)) + '</td><td>' + esc(usd(r.cost)) + '</td><td>' + esc(usdSign(r.net)) + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see the recovery ladder.';
+    var I = M.inp;
+    return 'What the same ' + usd(M.failedMrr) + ' of failed MRR, ' + p1(I.marginPct, 1) + ' margin and ' + usd(I.toolCost) + ' tool fee look like at a different recovery rate. “Cost a month” is ' + usd(I.msgCost, 2) + ' × ' + ints(M.failedCharges) + ' failed charges + ' + usd(I.toolCost) + ' tool fee + the ' + p1(I.incentivePct, 2) + ' incentive on the recovered invoices; “Net a month” is the recovered margin less that cost. A row is CLEAR when the net is positive — at or above the ' + (M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—') + ' break-even recovery — and OVER below it.';
+  }
+
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ledger.forEach(function(r){
+      var sign = r[4] === 'total' ? 'net' : (r[4] === 'plus' ? '+' : (r[4] === 'base' ? 'base' : '−'));
+      var isNeg = r[4] === 'total' && M.netValue < 0;
+      out += '<tr class="' + (r[4] === 'total' ? (isNeg ? 'is-now neg' : 'is-now') : '') + '"><td class="wrap">' + esc(r[0]) + '</td><td class="' + (isNeg ? 'neg' : '') + '">' + esc(r[1]) + '</td><td class="hide-sm">' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see the failed-MRR ledger.';
+    var I = M.inp;
+    return 'Where the ' + usd(M.failedMrr) + ' of failed MRR goes. ' + grp(I.subs) + ' subscribers at ' + usd(I.price) + ' bill ' + usd(M.mrrBilled) + ' a month; at ' + p1(I.failRate, 1) + ' failed that is ' + ints(M.failedCharges) + ' failed charges. ' + p1(I.recoveryPct, 1) + ' comes back (' + usd(M.recoveredMrr) + '), ' + usd(M.churnedMrr) + ' churns. Percentages are of the failed MRR. Per $100 of failed MRR the path is ' + usd(M.per100.recovered, 2) + ' recovered, ' + usd(M.per100.churned, 2) + ' churned, ' + usd(M.per100.margin, 2) + ' of recovered margin, ' + usd(M.per100.cost, 2) + ' of dunning cost and ' + usd(M.per100.net, 2) + ' kept.';
+  }
+
+  function unitHtml(M){
+    if (!M.ok) return '<tr><td colspan="2">—</td></tr>';
+    var out = '';
+    M.units.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function unitNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see the unit cost of a recovered subscriber.';
+    var I = M.inp;
+    return 'What one recovered subscriber costs against what they are worth. A subscriber is ' + usd(M.firstMonthMargin, 2) + ' of margin a month (' + usd(I.price) + ' × ' + p1(I.marginPct, 1) + '), ' + usd(M.ltvPerSub, 2) + ' over ' + num(I.lifetimeMonths, 0) + ' months. Recovering one costs ' + (M.costPerRecovered != null ? usd(M.costPerRecovered, 2) : '—') + ' — ' + (M.costPctFirstMonth != null ? pct(M.costPctFirstMonth, 1) : '—') + ' of the first month and ' + (M.costPctLifetime != null ? pct(M.costPctLifetime, 1) : '—') + ' of the lifetime margin.';
+  }
+
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    M.levers.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function leverNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see the break-even levers.';
+    var I = M.inp;
+    return 'The limit on each lever at your ' + usd(I.toolCost) + ' tool fee. Break-even recovery is ' + (M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—') + ' against the ' + p1(I.recoveryPct, 1) + ' you recover; a 25% cost share needs ' + (M.recovery25 != null ? p1(M.recovery25, 2) : '—') + '. The tool fee can be at most ' + (M.maxTool25 != null ? usd(M.maxTool25) : '—') + ' (you pay ' + usd(I.toolCost) + ') and the incentive at most ' + (M.maxIncentive25 != null ? p1(M.maxIncentive25, 2) : '—') + ' (you offer ' + p1(I.incentivePct, 2) + ') before the 25% line breaks. The last row reads the other way: the tool fee at which the sequence only just pays for itself.';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'failed-payment-recovery-dunning-calculator', version: '2026-12-25',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {failLinePct: FAIL_LINE, costLinePct: COST_LINE, recoveryLinePct: RECOVERY_LINE, graceLineDays: GRACE_LINE, minSubscribers: MIN_SUBS};
+    o.outputs = {
+      mrrBilled: r2(M.mrrBilled), failedCharges: r2(M.failedCharges), failedMrr: r2(M.failedMrr),
+      recoveredCharges: r2(M.recoveredCharges), recoveredMrr: r2(M.recoveredMrr),
+      churnedCharges: r2(M.churnedCharges), churnedMrr: r2(M.churnedMrr),
+      winbackCharges: r2(M.winbackCharges), lostForGoodCharges: r2(M.lostGoodCharges),
+      recoveredMargin: r2(M.recoveredMargin), msgSpend: r2(M.msgSpend), toolSpend: r2(M.toolSpend),
+      incentiveSpend: r2(M.incentiveSpend), dunningCost: r2(M.dunningCost), netValue: r2(M.netValue),
+      netYear: r2(M.netYear), costShare: r4(M.costShare), costPerRecovered: r4(M.costPerRecovered),
+      firstMonthMargin: r2(M.firstMonthMargin), ltvPerSub: r2(M.ltvPerSub), costPctFirstMonth: r4(M.costPctFirstMonth),
+      costPctLifetime: r4(M.costPctLifetime), roiMultiple: r4(M.roiMultiple), recoveredLtv: r2(M.recoveredLtv),
+      lostLtv: r2(M.lostLtv), lostLtvYear: r2(M.lostLtvYear), winbackLtv: r2(M.winbackLtv),
+      breakEvenRecoveryPct: r4(M.breakEvenRec), headroomPts: r4(M.headroomPts), recoveryFor25Pct: r4(M.recovery25),
+      maxToolFee25: r2(M.maxTool25), breakEvenToolFee: r2(M.breakEvenTool), maxMsgCost25: r4(M.maxMsg25),
+      maxIncentive25Pct: r4(M.maxIncentive25), cost25: r2(M.cost25), tenPtsMargin: r2(M.tenPtsMargin),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.per100 = {recovered: r2(M.per100.recovered), churned: r2(M.per100.churned), margin: r2(M.per100.margin),
+      cost: r2(M.per100.cost), net: r2(M.per100.net)};
+    o.gates = {failureRate: M.g1, costShare: M.g2, recovery: M.g3, grace: M.g4, data: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {recoveryPct: r4(r.r), recoveredCharges: r2(r.recovered), recoveredMrr: r2(r.recoveredMrr),
+        recoveredMargin: r2(r.margin), dunningCost: r2(r.cost), net: r2(r.net), clear: r.clear, yours: r.yours};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Failed payment recovery, dunning & involuntary churn calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    var I = M.inp;
+    FIELD_IDS.forEach(function(id){ row(id, I[id]); });
+    row('mrr_billed', M.mrrBilled.toFixed(2));
+    row('failed_charges', M.failedCharges.toFixed(2));
+    row('failed_mrr', M.failedMrr.toFixed(2));
+    row('recovered_charges', M.recoveredCharges.toFixed(2));
+    row('recovered_mrr', M.recoveredMrr.toFixed(2));
+    row('churned_charges', M.churnedCharges.toFixed(2));
+    row('churned_mrr', M.churnedMrr.toFixed(2));
+    row('winback_charges', M.winbackCharges.toFixed(2));
+    row('lost_for_good_charges', M.lostGoodCharges.toFixed(2));
+    row('recovered_margin', M.recoveredMargin.toFixed(2));
+    row('msg_spend', M.msgSpend.toFixed(2));
+    row('tool_spend', M.toolSpend.toFixed(2));
+    row('incentive_spend', M.incentiveSpend.toFixed(2));
+    row('dunning_cost', M.dunningCost.toFixed(2));
+    row('net_value', M.netValue.toFixed(2));
+    row('net_year', M.netYear.toFixed(2));
+    row('cost_share', M.costShare == null ? '' : M.costShare.toFixed(4));
+    row('cost_per_recovered', M.costPerRecovered == null ? '' : M.costPerRecovered.toFixed(4));
+    row('ltv_per_sub', M.ltvPerSub.toFixed(2));
+    row('lost_ltv', M.lostLtv.toFixed(2));
+    row('break_even_recovery_pct', M.breakEvenRec == null ? '' : M.breakEvenRec.toFixed(4));
+    row('recovery_for_25pct', M.recovery25 == null ? '' : M.recovery25.toFixed(4));
+    row('max_tool_fee_25', M.maxTool25 == null ? '' : M.maxTool25.toFixed(2));
+    row('break_even_tool_fee', M.breakEvenTool == null ? '' : M.breakEvenTool.toFixed(2));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('recovery_pct,recovered_charges,recovered_mrr,recovered_margin,dunning_cost,net,read');
+    M.ladder.forEach(function(r){
+      L.push([r.r.toFixed(1), r.recovered.toFixed(2), r.recoveredMrr.toFixed(2), r.margin.toFixed(2),
+        r.cost.toFixed(2), r.net.toFixed(2), r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER')].join(','));
+    });
+    L.push('');
+    L.push('line,per_month,per_failed_charge,pct_of_failed_mrr,sign');
+    M.ledger.forEach(function(r){
+      function numf(s){ return s.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }).replace(/,/g, '') || '0'; }
+      L.push(['"' + r[0] + '"', numf(r[1]), numf(r[2]), r[3].replace('%', ''), r[4]].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) return '**Failed payment recovery — inputs incomplete**';
+    L.push('**Failed payments: ' + grp(I.subs) + ' subscribers · ' + usd(I.price) + ' a month · ' + grp(I.marginPct) + '% margin · ' + p1(I.failRate, 1) + ' failed · ' + p1(I.recoveryPct, 1) + ' recovered · ' + num(I.graceDays, 0) + '-day grace · ' + usd(I.msgCost, 2) + ' per message · ' + usd(I.toolCost) + ' tool · ' + p1(I.incentivePct, 2) + ' incentive · ' + num(I.lifetimeMonths, 0) + ' months · ' + p1(I.winbackPct, 1) + ' winback**');
+    L.push('');
+    L.push('- Failed MRR **' + usd(M.failedMrr) + '** (' + ints(M.failedCharges) + ' charges) · recovered **' + usd(M.recoveredMrr) + '** · involuntary churn **' + usd(M.churnedMrr) + '**');
+    L.push('- Recovered margin **' + usd(M.recoveredMargin) + '** · dunning cost **' + usd(M.dunningCost) + '** (' + csTxt(M) + ' of it) · net kept **' + usd(M.netValue) + '** a month (' + usd(M.netYear) + ' a year)');
+    L.push('- Break-even recovery **' + (M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—') + '** · 25% cost share at **' + (M.recovery25 != null ? p1(M.recovery25, 2) : '—') + '** · cost per recovered subscriber **' + (M.costPerRecovered != null ? usd(M.costPerRecovered, 2) : '—') + '**');
+    L.push('- Lifetime margin lost **' + usd(M.lostLtv) + '** a month after winback (' + usd(M.winbackLtv) + ' comes back later)');
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('**Recovery ladder**');
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      L.push('- ' + p1(r.r, 0) + ' recovery: margin ' + usd(r.margin) + ' · cost ' + usd(r.cost) + ' · net ' + usdSign(r.net) + ' · ' + read);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Failed Payment Recovery, Dunning & Involuntary Churn Calculator — https://hmadae.github.io/tools/failed-payment-recovery-dunning-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  var STAT_IDS = ['st-failed', 'st-failed-s', 'st-rec', 'st-rec-s', 'st-churn', 'st-churn-s', 'st-lost', 'st-lost-s',
+    'st-cost', 'st-cost-s', 'st-net', 'st-net-s', 'st-be', 'st-be-s', 'st-cpr', 'st-cpr-s'];
+
+  function renderAllEmpty(){
+    STAT_IDS.forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('net-chart', netSvg(M, {compact: false})); setText('net-note', netNote(M));
+      setHtml('share-chart', shareSvg(M, {compact: false})); setText('share-note', shareNote(M));
+      setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+      setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+      setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+      setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, netSvg(M, {compact: false}), shareSvg(M, {compact: false}));
+      return;
+    }
+    var I = M.inp;
+
+    setText('st-failed', usd(M.failedMrr));
+    setText('st-failed-s', ints(M.failedCharges) + ' of ' + ints(I.subs) + ' charges fail · ' + p1(I.failRate, 1) + ' of ' + usd(M.mrrBilled) + ' billed');
+    setCls('stat-failed', 'stat ' + (M.g1 ? '' : 'is-neg'));
+
+    setText('st-rec', usd(M.recoveredMrr));
+    setText('st-rec-s', ints(M.recoveredCharges) + ' charges · ' + p1(I.recoveryPct, 1) + ' recovery · ' + usd(M.recoveredMrrYear) + ' a year');
+    setCls('stat-rec', 'stat ' + (M.g3 ? 'is-pos' : ''));
+
+    setText('st-churn', usd(M.churnedMrr));
+    setText('st-churn-s', ints(M.churnedCharges) + ' subscribers churn a month · ' + usd(M.churnedMrrYear) + ' a year');
+    setCls('stat-churn', 'stat ' + (M.churnedMrr > 0 ? 'is-neg' : ''));
+
+    setText('st-lost', usd(M.lostLtv));
+    setText('st-lost-s', ints(M.lostGoodCharges) + ' lost for good after ' + p1(I.winbackPct, 1) + ' winback · ' + usd(M.lostLtvYear) + ' a year · ' + usd(M.ltvPerSub, 2) + ' each');
+    setCls('stat-lost', 'stat ' + (M.lostLtv > 0 ? 'is-neg' : ''));
+
+    setText('st-cost', usd(M.dunningCost));
+    setText('st-cost-s', 'messages ' + usd(M.msgSpend) + ' + tool ' + usd(M.toolSpend) + ' + incentive ' + usd(M.incentiveSpend) + ' · ' + csTxt(M) + ' of recovered margin');
+    setCls('stat-cost', 'stat ' + (M.g2 ? '' : 'is-neg'));
+
+    setText('st-net', usd(M.netValue));
+    setText('st-net-s', usd(M.recoveredMargin) + ' recovered margin − ' + usd(M.dunningCost) + ' cost · ' + usd(M.netYear) + ' a year');
+    setCls('stat-net', 'stat ' + (M.netValue > 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-be', M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—');
+    setText('st-be-s', M.breakEvenRec != null ? ('you recover ' + p1(I.recoveryPct, 1) + ' · 25% cost share at ' + (M.recovery25 != null ? p1(M.recovery25, 2) : '—') + ' · ' + num(M.headroomPts, 1) + ' points of headroom') : 'the incentive is at or above the margin');
+    setCls('stat-be', 'stat ' + ((M.breakEvenRec != null && M.headroomPts >= 0) ? 'is-pos' : 'is-neg'));
+
+    setText('st-cpr', M.costPerRecovered != null ? usd(M.costPerRecovered, 2) : '—');
+    setText('st-cpr-s', M.costPerRecovered != null ? (pct(M.costPctFirstMonth, 1) + ' of the ' + usd(M.firstMonthMargin, 2) + ' first-month margin · ' + pct(M.costPctLifetime, 1) + ' of lifetime') : 'no failed charges recovered');
+    setCls('stat-cpr', 'stat');
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('net-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var nHtml = netSvg(M, {compact: compact});
+    var sHtml = shareSvg(M, {compact: compact});
+    setHtml('net-chart', nHtml); setText('net-note', netNote(M));
+    setHtml('share-chart', sHtml); setText('share-note', shareNote(M));
+
+    setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+    setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+    setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+    setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, netSvg(M, {compact: false}), shareSvg(M, {compact: false}));
+  }
+
+  function renderPrint(M, netHtml, shareHtml){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setText('pr-verdict', '—');
+      setHtml('pr-net', ''); setHtml('pr-share', ''); setHtml('pr-ladder', '');
+      setHtml('pr-ledger', ''); setHtml('pr-unit', ''); setHtml('pr-lever', '');
+      setText('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['Subscribers / price', grp(I.subs) + ' / ' + usd(I.price)],
+      ['Margin / failure rate', p1(I.marginPct, 1) + ' / ' + p1(I.failRate, 1)],
+      ['Recovery / grace', p1(I.recoveryPct, 1) + ' / ' + num(I.graceDays, 0) + 'd'],
+      ['Message / tool / incentive', usd(I.msgCost, 2) + ' / ' + usd(I.toolCost) + ' / ' + p1(I.incentivePct, 2)],
+      ['Lifetime / winback', num(I.lifetimeMonths, 0) + ' mo / ' + p1(I.winbackPct, 1)]
+    ];
+    var outRows = [
+      ['MRR billed / failed MRR', usd(M.mrrBilled) + ' / ' + usd(M.failedMrr)],
+      ['Recovered / involuntary churn MRR', usd(M.recoveredMrr) + ' / ' + usd(M.churnedMrr)],
+      ['Recovered margin / dunning cost', usd(M.recoveredMargin) + ' / ' + usd(M.dunningCost) + ' (' + csTxt(M) + ')'],
+      ['Net kept a month', usd(M.netValue) + ' (' + usd(M.netYear) + ' a year)'],
+      ['Break-even recovery / 25% share', (M.breakEvenRec != null ? p1(M.breakEvenRec, 2) : '—') + ' / ' + (M.recovery25 != null ? p1(M.recovery25, 2) : '—')],
+      ['Lifetime margin lost a month', usd(M.lostLtv) + ' after winback'],
+      ['Gates passed', M.gates + ' of 5']
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-net', netHtml);
+    setHtml('pr-share', shareHtml);
+    var lh = '';
+    M.ledger.forEach(function(r){
+      lh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[3]) + '</td></tr>';
+    });
+    setHtml('pr-ledger', lh);
+    var rdh = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      rdh += '<tr><td>' + esc(p1(r.r, 0)) + '</td><td class="num">' + esc(usd(r.margin)) + '</td><td class="num">' + esc(usd(r.cost)) + '</td><td>' + esc(read) + '</td></tr>';
+    });
+    setHtml('pr-ladder', rdh);
+    var uh = '';
+    M.units.forEach(function(r){
+      uh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>';
+    });
+    setHtml('pr-unit', uh);
+    var vh = '';
+    M.levers.forEach(function(r){
+      vh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td></tr>';
+    });
+    setHtml('pr-lever', vh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the ladder and the unit cost.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__dunning = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
