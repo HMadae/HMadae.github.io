@@ -108,6 +108,57 @@
   .field input,.field select,.field textarea{min-width:0;max-width:100%}
   .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
+
+/* — 2026-12-25 P1 quality layer: five gates, Fix #1, chart, print summary — */
+.qstage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.qpill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.qpill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.qpill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.qpill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.qpill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.qstage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.qstage p b{color:var(--ink)}
+.qgate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.qgate-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.qgate-row .qgate-name{font-weight:600;color:var(--ink);font-size:12px}
+.qgate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.qgate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.qgate-row.is-fail .qgate-bar i{background:#a8432a}
+.qgate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.qfix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.qstage .qfix-title{color:var(--ink)}
+.qchecklist{margin:12px 0 0;padding-left:20px}
+.qchecklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.qchecklist li b{color:var(--ink)}
+.qchk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.qchart{margin:12px 0 0;border:1px solid var(--rule);background:#fff;padding:10px 12px 8px}
+.qchart svg{display:block;width:100%;height:auto}
+.qtoast{font-size:12px;color:var(--green, #2c6b45);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .qgate-row{grid-template-columns:112px minmax(0,1fr) auto;gap:7px}
+  .qgate-row .qgate-name{font-size:11px}
+  .qgate-val{font-size:10.5px}
+  .qfix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:17px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.7px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.qnum{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.1px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .qchart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .qchart svg{display:block;width:100%;height:auto}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Discount, Bundle & LTV:CAC Calculator","url":"https://hmadae.github.io/tools/discount-bundle-ltv-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free calculator that turns list price, product cost, shipping, payment fees and returns into contribution margin and break-even ROAS at any discount, then models a 2- or 3-unit bundle to show what one shipment per order changes, and turns repeat orders and CAC into LTV, LTV:CAC and payback in months.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-11","availability":"https://schema.org/InStock"},"featureList":["Contribution margin and break-even ROAS at a 0%, 10%, 20%, 30% or custom discount","Promotion P&L: contribution after the discount against the full-price contribution given up by buyers who would have paid it (cannibalisation rate), with the break-even cannibalisation rate","Return uplift on discounted orders, in percentage points","Per-unit and per-order contribution for 2- and 3-unit bundles, with an extra bundle discount, extra bundle shipping and a bundle attach rate","The deepest bundle discount a 2- or 3-unit bundle can carry before it earns less than separate orders","Cohort LTV: retention per repurchase cycle, horizon, and a discount rate for the time value of money","LTV on contribution and on revenue, LTV:CAC, the CAC at 3:1 and payback in months","A discount x bundle matrix of break-even ROAS, as a table and an SVG heat map"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/index.html#tools"},{"@type":"ListItem","position":3,"name":"Discount, bundle & LTV:CAC calculator"}]}</script>
@@ -219,6 +270,10 @@
           <label for="bdisc">Extra bundle discount <span>% off, on top</span></label>
           <input id="bdisc" type="number" min="0" max="60" step="0.5" value="5" inputmode="decimal">
         </div>
+        <div class="field">
+          <label for="roasnow">ROAS you see now <span>Ads Manager blended · ×</span></label>
+          <input id="roasnow" type="number" min="0" max="50" step="0.05" value="2.5" inputmode="decimal">
+        </div>
         <div class="field-duo">
           <div class="field">
             <label for="bextra">Bundle extra shipping <span>USD per bundle</span></label>
@@ -303,6 +358,14 @@
         </div>
         <div class="plan-line" id="ltv-line">—</div>
 
+
+        <h2 style="margin-top:20px">The five gates</h2>
+        <div class="qstage" id="gates">
+          <span class="qpill qpill--neutral" id="gate-pill">THE FIVE GATES</span>
+          <div class="qgate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
         <h2 style="margin-top:20px">Every discount, every bundle</h2>
         <div class="table-wrap">
           <table class="table-mini" id="matrix">
@@ -318,17 +381,34 @@
           <figcaption id="matrix-caption">—</figcaption>
         </figure>
 
+        <h2 style="margin-top:20px">Promotion P&amp;L against cannibalisation</h2>
+        <div class="qchart" id="promo-chart">—</div>
+        <p class="calc-note" id="promo-chart-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="qstage" id="fixcard">
+          <span class="qpill qpill--bad" id="fix-pill">FIX #1</span>
+          <div class="qfix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="qchecklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
         <div class="btn-row btn-row--tight">
           <button class="btn btn--accent btn--sm" id="dl-csv" type="button">Download numbers (CSV)</button>
           <button class="btn btn--ghost btn--sm" id="copy-link" type="button">Copy link</button>
+          <button class="btn btn--ghost btn--sm" id="copy-json" type="button">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" id="copy-summary" type="button">Copy Markdown</button>
+          <button class="btn btn--accent btn--sm" id="print-btn" type="button">Print summary</button>
         </div>
+        <p class="qtoast" id="qtoast" role="status" aria-live="polite"></p>
         <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out under “How the maths works” below and can be run by hand.</p></noscript>
         <div class="res-next">
           <p class="res-next__k">Next step · Ad Profit OS · $29 Solo</p>
           <p class="res-next__t">A promotion changes the floor for every order after it. <b>Ad Profit OS</b> keeps the new floor in a 12-tab workbook and reads your Meta, Google Ads or TikTok export against it every day — contribution per campaign, SCALE / KEEP / CUT and an 8:00 digest. <b>$29</b> Solo, <b>$49</b> Agency.</p>
           <div class="btn-row btn-row--tight">
-            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
-            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
           </div>
         </div>
       </div>
@@ -442,8 +522,8 @@
       <h2>Keep the new floor — automatically, every day.</h2>
       <p>You just priced the promotion. <strong>Ad Profit OS</strong> keeps the new floor in a 12-tab workbook: contribution margin, break-even and target ROAS from six numbers on Setup, then every campaign and creative in your Meta, Google Ads or TikTok export judged SCALE, KEEP or CUT on 7, 14 and 30 days — with an 8:00 digest in your inbox.</p>
       <div class="btn-row" style="margin-top:22px">
-        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
-        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
       </div>
       <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (one store) or $49 Agency (up to 5 client accounts, white-label Looker Studio setup guide). The checkout always shows the current price; 30-day refund.</p>
     </div>
@@ -553,6 +633,25 @@
     </div>
   </div>
 </footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · DISCOUNT, BUNDLE &amp; LTV:CAC CALCULATOR</p>
+  <p class="pr-title">What the discount leaves, the five gates and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The inputs</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="qchart" id="pr-chart"></div>
+    <table><thead><tr><th>Break-even ROAS</th><th>1 unit</th><th>2 units</th><th>3 units</th></tr></thead><tbody id="pr-matrix"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. Contribution = order value × (1 − return rate − fee) − units × product cost − shipping; break-even ROAS = order value ÷ contribution; LTV is a cohort sum discounted at the rate entered. hmadae.github.io/tools/discount-bundle-ltv-calculator.html</p>
+</section>
+
 <script>
 (function(){
   "use strict";
@@ -695,7 +794,8 @@
       horizon: val('horizon', 60, 1, 360),
       dr: val('dr', 0, 0, 100) / 100,
       cac: val('cac', 32, 0, 100000),
-      target: val('target', 15, 0, 80) / 100
+      target: val('target', 15, 0, 80) / 100,
+      roasnow: val('roasnow', 2.5, 0, 50)
     };
   }
 
@@ -733,6 +833,324 @@
     });
     svg += '</svg>';
     return svg;
+  }
+
+
+  // ==== 2026-12-25 P1 quality layer: five gates, Fix #1, promo chart, print summary, JSON / Markdown ====
+  var Q4_MARGIN = 0.30, Q4_LTV = 3.0, Q4_PAYBACK = 6;
+  var q4Last = null;
+
+  function q4Clamp(x){ return Math.max(0, Math.min(1, x)); }
+  function q4r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function q4r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+  function q4esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function q4Strip(h){ return String(h == null ? '' : h).replace(/<[^>]+>/g, ''); }
+  function q4num(x){ if (!isFinite(x)) return '—'; return Math.abs(x - Math.round(x)) < 1e-9 ? Math.round(x).toLocaleString('en-US') : x.toFixed(1); }
+
+  function q4GateModel(p, u, c, bl, pr){
+    var g1 = bl.margin >= Q4_MARGIN - 1e-9;
+    var carry = p.units > 1 ? u.carry : unitQ(p, {units: 2}).carry;
+    var applied = p.units > 1 ? p.bdisc : 0;
+    var g2 = isFinite(carry) && applied <= carry + 1e-9;
+    var g3 = isFinite(u.be) && u.be > 0 && p.roasnow >= u.be - 1e-9;
+    var ratioShown = Math.round(c.ratio * 100) / 100;   // gate reads the ratio at the 2-decimal precision the page shows
+    var g4 = isFinite(c.ratio) && ratioShown >= Q4_LTV - 1e-9;
+    var g5 = isFinite(c.paybackMonths) && c.paybackMonths <= Q4_PAYBACK + 1e-9;
+
+    var rows = [
+      {name: 'Margin after discount', pass: g1, bar: q4Clamp(bl.margin / Q4_MARGIN), val: pct(bl.margin, 1) + ' vs 30%'},
+      {name: 'Bundle discount', pass: g2, bar: applied > 0 && isFinite(carry) ? (carry <= 0 ? 0 : q4Clamp(carry / applied)) : (g2 ? 1 : 0), val: pct(applied, 1) + ' vs ' + (isFinite(carry) ? pct(carry, 1) : '0%') + ' it can carry'},
+      {name: 'ROAS now', pass: g3, bar: isFinite(u.be) && u.be > 0 ? q4Clamp(p.roasnow / u.be) : 0, val: mult(p.roasnow) + ' vs ' + (isFinite(u.be) ? mult(u.be) : '—') + ' break-even'},
+      {name: 'LTV : CAC', pass: g4, bar: isFinite(c.ratio) ? q4Clamp(ratioShown / Q4_LTV) : 0, val: (isFinite(c.ratio) ? c.ratio.toFixed(2) + '×' : '—') + ' vs 3.0×'},
+      {name: 'Payback', pass: g5, bar: isFinite(c.paybackMonths) ? (c.paybackMonths > 0 ? q4Clamp(Q4_PAYBACK / c.paybackMonths) : 1) : 0, val: (isFinite(c.paybackMonths) ? c.paybackMonths.toFixed(1) + ' mo' : '—') + ' vs 6 mo'}
+    ];
+    var passed = 0;
+    rows.forEach(function(r){ if (r.pass) passed++; });
+    return {rows: rows, passed: passed, g1: g1, g2: g2, g3: g3, g4: g4, g5: g5, carry: carry, applied: applied};
+  }
+
+  function q4GateRowsHtml(gm){
+    var out = '';
+    gm.rows.forEach(function(r){
+      out += '<div class="qgate-row' + (r.pass ? '' : ' is-fail') + '"><span class="qgate-name">' + q4esc(r.name) + '</span>' +
+        '<span class="qgate-bar"><i style="width:' + Math.round(q4Clamp(r.bar) * 100) + '%"></i></span>' +
+        '<span class="qgate-val">' + q4esc(r.val) + '</span></div>';
+    });
+    return out;
+  }
+
+  function q4GateText(p, u, c, bl, pr, gm){
+    var fails = [];
+    if (!gm.g1) fails.push('margin after discount (' + pct(bl.margin, 1) + ' against the 30% floor)');
+    if (!gm.g2) fails.push('bundle discount (' + pct(gm.applied, 1) + ' extra against the ' + (isFinite(gm.carry) ? pct(gm.carry, 1) : '0%') + ' the shipping saves)');
+    if (!gm.g3) fails.push('ROAS now (' + mult(p.roasnow) + ' against the ' + (isFinite(u.be) ? mult(u.be) : 'no reachable') + ' break-even at this discount)');
+    if (!gm.g4) fails.push('LTV:CAC (' + (isFinite(c.ratio) ? c.ratio.toFixed(2) + '×' : '—') + ' against 3.0×)');
+    if (!gm.g5) fails.push('payback (' + (isFinite(c.paybackMonths) ? c.paybackMonths.toFixed(1) + ' months' : 'never') + ' against the 6-month line)');
+    if (!fails.length) {
+      return 'All five gates pass: the blended order leaves a ' + pct(bl.margin, 1) + ' contribution margin (floor 30%), the ' + pct(p.bdisc, 1) + ' bundle discount is inside the ' + pct(gm.carry, 1) + ' the shipping saves, the ' + mult(p.roasnow) + ' ROAS you see now clears the ' + mult(u.be) + ' break-even, LTV:CAC is ' + c.ratio.toFixed(2) + '× (line 3.0×) and CAC pays back in ' + c.paybackMonths.toFixed(1) + ' months (line 6).';
+    }
+    return 'Fails: ' + fails.join('; ') + '. Gates: contribution margin after discount ≥ 30% · extra bundle discount ≤ the shipping headroom · ROAS now ≥ break-even ROAS · LTV:CAC ≥ 3.0× · CAC payback ≤ 6 months.';
+  }
+
+  function q4FixModel(p, u, c, full, bl, pr, gm){
+    var fix = {pill: 'FIX #1', pillCls: 'qpill--bad', title: '', text: '', checks: [], note: ''};
+    var marginGap = Math.max(0, Q4_MARGIN - bl.margin) * bl.aov;
+    var cmAtCarry = (p.units > 1 && isFinite(gm.carry)) ? unitQ(p, {bdisc: gm.carry}).cm : NaN;
+    var bundleGap = (p.units > 1 && isFinite(cmAtCarry)) ? Math.max(0, cmAtCarry - u.cm) : 0;
+    var roasGap = (p.roasnow > 0) ? Math.max(0, bl.aov * (1 / p.roasnow - bl.margin)) : bl.aov;
+    var ltvGap = Math.max(0, Q4_LTV * p.cac - c.ltvC);
+    var cacAt6 = bl.cm > 0 ? (Q4_PAYBACK / p.months) * bl.cm : 0;
+    var paybackGap = Math.max(0, p.cac - cacAt6);
+    var less5 = unitQ(p, {disc: Math.max(0, p.disc - 0.05)});
+
+    if (gm.passed === 5) {
+      fix.pill = 'NO GATE FAILS';
+      fix.pillCls = 'qpill--good';
+      fix.title = 'All five gates pass at ' + pct(bl.margin, 1) + ' margin, ' + mult(p.roasnow) + ' ROAS against ' + mult(u.be) + ' break-even';
+      fix.text = 'The blended order leaves <b>' + usd(bl.cm) + '</b> (' + pct(bl.margin, 1) + ' of ' + usd(bl.aov) + '), break-even ROAS is <b>' + mult(u.be) + '</b>, and the ROAS you see now (' + mult(p.roasnow) + ') clears it. LTV on contribution is ' + usd(c.ltvC) + ' against ' + usd(p.cac) + ' CAC — ' + c.ratio.toFixed(2) + '×, paying back in ' + c.paybackMonths.toFixed(1) + ' months. The bundle carries ' + pct(p.bdisc, 1) + ' extra against the ' + pct(gm.carry, 1) + ' the shipping saves.';
+      fix.checks = [
+        {tag: 'Protect', text: 'Keep the extra bundle discount at or under ' + pct(gm.carry, 1) + ': past that point the bundle buys order value and not margin.'},
+        {tag: 'Repeat', text: 'Re-check the cohort inputs — retention ' + pct(p.keepc, 1) + ' per ' + q4num(p.months) + '-month cycle over ' + q4num(p.horizon) + ' months — when you have one more quarter of repurchase data.'},
+        {tag: 'Test', text: 'Before going deeper on the discount, price the test: the free Ad test budget calculator says how much traffic the read needs.'}
+      ];
+      fix.note = 'All five gates pass on the numbers entered. Re-run them when the discount, the bundle, the CAC or the repeat rate changes.';
+      return fix;
+    }
+
+    var cands = [];
+    if (!gm.g1) cands.push({k: 'margin', v: marginGap});
+    if (!gm.g2) cands.push({k: 'bundle', v: bundleGap});
+    if (!gm.g3) cands.push({k: 'roas', v: roasGap});
+    if (!gm.g4) cands.push({k: 'ltv', v: ltvGap});
+    if (!gm.g5) cands.push({k: 'payback', v: paybackGap});
+    cands.sort(function(a, b){ return b.v - a.v; });
+    var pick = cands[0].k;
+
+    if (pick === 'margin') {
+      var cm30 = bl.aov * Q4_MARGIN;
+      var pts = (Q4_MARGIN - bl.margin) * 100;
+      var more5 = unitQ(p, {disc: Math.min(0.95, p.disc + 0.05)});
+      fix.title = 'Raise the margin after discount ' + pts.toFixed(1) + ' points to the 30% floor — ' + usd(marginGap) + ' a blended order';
+      fix.text = 'The blended order is worth <b>' + usd(bl.aov) + '</b> and leaves <b>' + usd(bl.cm) + '</b> — a <b>' + pct(bl.margin, 1) + '</b> contribution margin against the 30% floor, a gap of <b>' + usd(marginGap) + ' an order</b>. At 30% it would leave ' + usd(cm30) + ' and break-even ROAS would fall from ' + mult(u.be) + ' to 3.33×. ' +
+        (p.disc > 0 ? 'The ' + pct(p.disc, 1) + ' discount is taking ' + usd(full.cm - u.cm) + ' an order (' + pct(full.cm > 0 ? (full.cm - u.cm) / full.cm : 0, 1) + ' of the contribution) and contribution reaches zero at ' + pct(u.ceiling, 1) + ' off. ' : '') +
+        'The floor exists because CAC and fixed costs come out of this margin.';
+      fix.checks = [
+        {tag: 'Discount', text: 'Five points less discount (to ' + pct(Math.max(0, p.disc - 0.05), 0) + ') adds about ' + usd(Math.max(0, less5.cm - u.cm)) + ' a blended order; five more takes ' + usd(Math.max(0, u.cm - more5.cm)) + ' out. Check what the promotion actually buys before the next one.'},
+        {tag: 'Cost', text: 'Product cost is ' + usd(p.cogs) + ' a unit (× ' + p.units + ') and shipping ' + usd(u.shipCost) + ' an order. Each $1 off the unit cost adds ' + usd(p.units) + ' an order; each $1 off shipping adds $1.'},
+        {tag: 'Bundle', text: p.units > 1 ? 'The ' + p.units + '-unit bundle pays shipping once (' + usd(u.shipUnit) + ' a unit). The extra bundle discount is at ' + pct(p.bdisc, 1) + ' against the ' + pct(isFinite(u.carry) ? u.carry : 0, 1) + ' it can carry.' : 'A two-pack at the same discount earns ' + usd(unitQ(p, {units: 2}).cm) + ' against ' + usd(2 * u.cm) + ' for two single units — bundling is the lever that raises margin without a price rise.'}
+      ];
+      fix.note = 'Margin is the first gate because the other four are measured against it: break-even ROAS is 1 ÷ contribution margin.';
+      return fix;
+    }
+
+    if (pick === 'bundle') {
+      var cmCarry = isFinite(cmAtCarry) ? cmAtCarry : NaN;
+      var sep = p.units * unitQ(p, {units: 1, bdisc: 0, bextra: 0}).cm;
+      fix.title = 'The ' + pct(p.bdisc, 1) + ' bundle discount is ' + ((p.bdisc - gm.carry) * 100).toFixed(1) + ' points past the ' + pct(gm.carry, 1) + ' the shipping saves — ' + usd(bundleGap) + ' an order';
+      fix.text = 'In one parcel the ' + p.units + ' units pay shipping once (' + usd(u.shipUnit) + ' a unit), which is worth about ' + pct(gm.carry, 1) + ' of extra discount at this price. You are giving <b>' + pct(p.bdisc, 1) + '</b>, so the bundle earns <b>' + usd(u.cm) + '</b> against ' + usd(sep) + ' as separate orders — <b>' + usd(Math.abs(u.cm - sep)) + ' ' + (u.cm >= sep ? 'ahead' : 'behind') + '</b>. At ' + pct(gm.carry, 1) + ' it would earn ' + usd(cmCarry) + ' (+' + usd(bundleGap) + ' an order). Past the headroom the bundle is buying average order value, not margin.';
+      fix.checks = [
+        {tag: 'Discount', text: 'Bring the extra bundle discount to ' + pct(gm.carry, 1) + ' or under: ' + usd(bundleGap) + ' an order comes back at the same price per unit, and the bundle still beats two separate orders.'},
+        {tag: 'Shipping', text: 'Bundle extra shipping is ' + usd(p.bextra) + '. It comes straight out of the headroom: every $1 off it buys about ' + pct(1 / (bl.keep * p.units * p.price * (1 - p.disc)), 1) + ' more discount the bundle can carry.'},
+        {tag: 'Mix', text: p.attach < 1 ? 'At ' + pct(p.attach, 0) + ' attach, the blended order is ' + usd(bl.aov) + ' with ' + usd(bl.cm) + ' contribution — the order book earns what the mix earns, not the bundle alone.' : 'Add an attach rate below 100% to see what the order book earns when only some buyers take the bundle.'}
+      ];
+      fix.note = 'A bundle earns what it saves: one shipment is the headroom, and the extra discount is what you pay out of it.';
+      return fix;
+    }
+
+    if (pick === 'roas') {
+      var spendPerOrder = p.roasnow > 0 ? bl.aov / p.roasnow : Infinity;
+      var afterMedia = isFinite(spendPerOrder) ? bl.cm - spendPerOrder : -Infinity;
+      fix.title = 'ROAS of ' + mult(p.roasnow) + ' is under the ' + mult(u.be) + ' break-even the discount demands — ' + usd(roasGap) + ' a blended order';
+      fix.text = 'At <b>' + mult(p.roasnow) + '</b> ROAS, the media behind one ' + usd(bl.aov) + ' order costs <b>' + usd(spendPerOrder) + '</b>; the order leaves ' + usd(bl.cm) + ' before media, so after media it is <b>' + usd(afterMedia) + '</b>. The ' + pct(p.disc, 1) + ' discount moved break-even ROAS from <b>' + mult(full.be) + '</b> (full price) to <b>' + mult(u.be) + '</b>. ' +
+        (p.units > 1 ? 'The bundle already carries ' + pct(p.bdisc, 1) + ' extra discount against ' + pct(isFinite(gm.carry) ? gm.carry : 0, 1) + ' of shipping headroom. ' : '') +
+        'At the full-price floor the same ' + mult(p.roasnow) + ' would leave ' + usd(full.cm - (p.roasnow > 0 ? full.aov / p.roasnow : 0)) + ' an order.';
+      fix.checks = [
+        {tag: 'Discount back', text: 'Five points less discount lifts break-even ROAS from ' + mult(u.be) + ' to ' + mult(unitQ(p, {disc: Math.max(0, p.disc - 0.05)}).be) + ' and adds about ' + usd(Math.max(0, less5.cm - u.cm)) + ' a blended order — check the conversion lift the discount needs to pay for that.'},
+        {tag: 'Target', text: 'The ROAS that keeps the ' + pct(p.target, 0) + ' profit target at this discount is ' + mult(u.targetRoas) + '. If the account cannot reach it, the discount is deeper than the margin can carry.'},
+        {tag: 'Cannibalisation', text: 'At a ' + pct(p.cann, 0) + ' cannibalisation rate the promotion nets ' + (pr.net >= 0 ? '+' : '−') + money(Math.abs(pr.net)) + ' per 100 discounted orders; break-even cannibalisation is ' + pct(pr.beCann, 1) + '.'}
+      ];
+      fix.note = 'Break-even ROAS is the line the ad account has to clear after the discount; a ROAS under it loses money on every order, whatever the revenue line says.';
+      return fix;
+    }
+
+    if (pick === 'ltv') {
+      fix.title = 'LTV:CAC is ' + (isFinite(c.ratio) ? c.ratio.toFixed(2) + '×' : '—') + ' against 3.0× — CAC is ' + usd(p.cac) + ' on a ' + usd(c.ltvC) + ' lifetime';
+      fix.text = 'One customer is worth <b>' + usd(c.ltvC) + '</b> on contribution over ' + c.sum.toFixed(2) + ' orders (' + pct(p.keepc, 1) + ' retention per ' + q4num(p.months) + '-month cycle, ' + q4num(p.horizon) + '-month horizon' + (p.dr > 0 ? ', discounted at ' + pct(p.dr, 1) + '/yr' : '') + '). At a <b>' + usd(p.cac) + '</b> CAC the ratio is <b>' + c.ratio.toFixed(2) + '×</b>; 3.0× needs CAC at or under <b>' + usd(c.maxCac) + '</b> — a gap of <b>' + usd(ltvGap) + ' per customer</b>. LTV:CAC at 3.0× is the margin a repeat business needs to cover the customers who never come back.';
+      fix.checks = [
+        {tag: 'CAC', text: 'Bring CAC from ' + usd(p.cac) + ' to ' + usd(c.maxCac) + ' or under — one ad account, one channel or a lower bid. Every $1 over the line is $' + '1 of lifetime contribution.'},
+        {tag: 'Retention', text: 'One point more retention per cycle (' + pct(p.keepc + 0.01, 1) + ') lifts expected orders from ' + c.sum.toFixed(2) + ' to ' + customer(Object.assign({}, p, {keepc: Math.min(0.99, p.keepc + 0.01)})).sum.toFixed(2) + ' and LTV by about ' + usd(customer(Object.assign({}, p, {keepc: Math.min(0.99, p.keepc + 0.01)})).ltvC - c.ltvC) + '.'},
+        {tag: 'Bundle', text: p.units > 1 ? 'The bundle already doubles the contribution per acquisition (blended ' + usd(bl.cm) + ' an order). Keeping the extra bundle discount inside its headroom protects that lead.' : 'A two-pack at this discount would raise the contribution per acquisition from ' + usd(u.cm) + ' to ' + usd(unitQ(p, {units: 2}).cm) + ' at the same CAC — the cheapest way to lift the ratio.'}
+      ];
+      fix.note = 'LTV:CAC is read on contribution LTV, not revenue LTV: only contribution pays the CAC back.';
+      return fix;
+    }
+
+    // payback
+    var ordersToPay = bl.cm > 0 ? p.cac / bl.cm : Infinity;
+    fix.title = 'CAC pays back in ' + (isFinite(c.paybackMonths) ? c.paybackMonths.toFixed(1) : '—') + ' months against the 6-month line — ' + usd(paybackGap) + ' of CAC per customer is past it';
+    fix.text = 'A ' + usd(p.cac) + ' CAC against ' + usd(bl.cm) + ' of contribution an order needs <b>' + (isFinite(ordersToPay) ? ordersToPay.toFixed(2) : '—') + ' orders</b> to pay back — about ' + (isFinite(c.paybackMonths) ? c.paybackMonths.toFixed(1) : '—') + ' months at a ' + q4num(p.months) + '-month repurchase cycle. Six months of payback allows CAC up to <b>' + usd(cacAt6) + '</b> on this contribution — <b>' + usd(paybackGap) + ' less</b> than you are paying. A 5:1 ratio with a long payback is a store that runs out of cash while being technically profitable.';
+    fix.checks = [
+      {tag: 'CAC', text: 'Hold CAC at or under ' + usd(cacAt6) + ' to pay back inside six months; the LTV:CAC at 3.0× allows ' + usd(c.maxCac) + '.'},
+      {tag: 'Order value', text: 'One more unit per order (bundle or attach at ' + pct(p.attach, 0) + ') raises contribution per order and shortens the payback: at a 2-unit bundle it is ' + usd(unitQ(p, {units: 2}).cm) + ' against ' + usd(u.cm) + '.'},
+      {tag: 'Cash', text: 'At ' + (isFinite(c.paybackMonths) ? c.paybackMonths.toFixed(1) : '—') + ' months the cash is tied up ' + (isFinite(c.paybackMonths) && c.paybackMonths > 6 ? ((c.paybackMonths / 6 - 1) * 100).toFixed(0) + '% longer' : 'inside the line') + ' than the 6-month line — plan the stock order around it.'}
+    ];
+    fix.note = 'Payback answers whether the cash comes back before the next stock order; the ratio answers whether the customer is worth acquiring at all.';
+    return fix;
+  }
+
+  function q4PromoChart(p, pr){
+    var W = 560, H = 236, L = 58, R = 16, T = 34, B = 40;
+    var after = pr.after100, slope = 100 * pr.full.cm;
+    var yA = after, yB = after - slope;
+    var yMin = Math.min(0, yA, yB), yMax = Math.max(0, yA, yB);
+    if (yMax - yMin < 1){ yMax = 1; yMin = -1; }
+    var pad = (yMax - yMin) * 0.12; yMax += pad; yMin -= pad;
+    var plotW = W - L - R, plotH = H - T - B;
+    function X(c){ return L + plotW * c; }
+    function Y(v){ return T + plotH * (yMax - v) / (yMax - yMin); }
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Promotion profit and loss per 100 discounted orders against cannibalisation rate">';
+    svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    svg += '<text x="4" y="14" font-size="10.5" fill="#8e8981">Promotion P&amp;L per 100 discounted orders by cannibalisation rate</text>';
+    // zero line
+    var y0 = Y(0);
+    svg += '<line x1="' + L + '" y1="' + y0.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y0.toFixed(1) + '" stroke="#b9b4aa" stroke-width="1"></line>';
+    svg += '<text x="' + (L - 6) + '" y="' + (y0 + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="#8e8981">$0</text>';
+    // top and bottom gridlines
+    svg += '<text x="' + (L - 6) + '" y="' + (Y(yMax - pad) + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="#8e8981">' + money(yMax - pad) + '</text>';
+    svg += '<text x="' + (L - 6) + '" y="' + (Y(yMin + pad) + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="#8e8981">' + money(yMin + pad) + '</text>';
+    // x ticks
+    [0, 25, 50, 75, 100].forEach(function(v){
+      var x = X(v / 100);
+      svg += '<text x="' + x.toFixed(1) + '" y="' + (H - B + 14) + '" text-anchor="middle" font-size="9.5" fill="#8e8981">' + v + '%</text>';
+    });
+    svg += '<text x="' + ((L + W - R) / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9.5" fill="#8e8981">cannibalisation — share of discounted buyers who would have paid full price</text>';
+    // line
+    svg += '<line x1="' + X(0).toFixed(1) + '" y1="' + Y(yA).toFixed(1) + '" x2="' + X(1).toFixed(1) + '" y2="' + Y(yB).toFixed(1) + '" stroke="#1c1b1a" stroke-width="2"></line>';
+    // break-even cannibalisation
+    if (isFinite(pr.beCann) && pr.beCann > 0 && pr.beCann < 1){
+      var xb = X(pr.beCann);
+      svg += '<line x1="' + xb.toFixed(1) + '" y1="' + (T - 4) + '" x2="' + xb.toFixed(1) + '" y2="' + (H - B) + '" stroke="#2c6b45" stroke-width="1.1" stroke-dasharray="4 3"></line>';
+      var bAnchor = xb > W - 110 ? 'end' : 'start';
+      var bAdjust = bAnchor === 'end' ? -4 : 4;
+      svg += '<text x="' + (xb + bAdjust).toFixed(1) + '" y="' + (T - 6) + '" text-anchor="' + bAnchor + '" font-size="9.5" fill="#2c6b45">break-even ' + pct(pr.beCann, 1) + '</text>';
+    }
+    // current point
+    var xc = X(p.cann), yc = Y(after - p.cann * slope);
+    svg += '<circle cx="' + xc.toFixed(1) + '" cy="' + yc.toFixed(1) + '" r="4.5" fill="#a8432a"></circle>';
+    var lbl = 'you ' + pct(p.cann, 0) + ' → ' + (pr.net >= 0 ? '+' : '−') + money(Math.abs(pr.net));
+    var pAnchor = xc > W * 0.62 ? 'end' : 'start';
+    var pdx = pAnchor === 'end' ? -8 : 8;
+    var pdy = pr.net >= 0 ? -10 : 14;
+    svg += '<text x="' + (xc + pdx).toFixed(1) + '" y="' + (yc + pdy).toFixed(1) + '" text-anchor="' + pAnchor + '" font-size="10.5" font-weight="600" fill="#843420">' + q4esc(lbl) + '</text>';
+    svg += '</svg>';
+    return svg;
+  }
+
+  function q4PromoNote(p, pr){
+    if (pr.bl.cm <= 0 || !(pr.full.cm > 0)) return 'Contribution per promo order is not positive, so the promotion P&L line has no positive intercept: fix the discount before reading the curve.';
+    return 'The line is 100 discounted orders × the blended contribution (' + money(pr.after100) + ' at 0% cannibalisation), less the full-price contribution given up by every cannibalised buyer (' + pct(p.cann, 0) + ' now → ' + (pr.net >= 0 ? '+' : '−') + money(Math.abs(pr.net)) + '). It crosses zero at <b>' + pct(pr.beCann, 1) + '</b> cannibalisation: above that share the promotion is a transfer to people who would have bought anyway.';
+  }
+
+  function q4Toast(msg){
+    var el = $('qtoast');
+    if (!el) return;
+    el.textContent = msg || '';
+    if (msg) setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2600);
+  }
+  function q4Copy(text, okMsg){
+    function done(){ q4Toast(okMsg); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ window.prompt('Copy this text', text); });
+    else window.prompt('Copy this text', text);
+  }
+
+  function q4Json(){
+    if (!q4Last) return '{}';
+    var q = q4Last, p = q.p, u = q.u, c = q.c, bl = q.bl, pr = q.pr, gm = q.gm, fx = q.fx;
+    return JSON.stringify({
+      tool: 'discount-bundle-ltv-calculator', currency: 'USD', per: 'blended order and customer',
+      inputs: {listPrice: p.price, productCost: p.cogs, shipping: p.ship, feePct: q4r2(p.fee * 100), returnPct: q4r2(p.ret * 100), discountPct: q4r2(p.disc * 100), units: p.units, extraBundleDiscountPct: q4r2(p.bdisc * 100), bundleExtraShipping: p.bextra, attachPct: q4r2(p.attach * 100), returnUpliftPp: q4r2(p.retup * 100), cannibalisationPct: q4r2(p.cann * 100), roasNow: p.roasnow, repeats: p.repeats, months: p.months, retentionPct: q4r2(p.keepc * 100), horizonMonths: p.horizon, discountRatePct: q4r2(p.dr * 100), cac: p.cac, profitTargetPct: q4r2(p.target * 100)},
+      outputs: {orderValue: q4r2(u.aov), contribution: q4r2(u.cm), contributionMarginPct: q4r2(u.margin * 100), blendedOrderValue: q4r2(bl.aov), blendedContribution: q4r2(bl.cm), blendedMarginPct: q4r2(bl.margin * 100), breakEvenRoas: q4r4(u.be), targetRoas: q4r4(u.targetRoas), breakEvenRoasFullPrice: q4r4(q.full.be), discountCeilingPct: q4r2(u.ceiling * 100), bundleCarryPct: isFinite(u.carry) ? q4r2(u.carry * 100) : null, promoNetPer100: q4r2(pr.net), breakEvenCannibalisationPct: isFinite(pr.beCann) ? q4r2(pr.beCann * 100) : null, ltvContribution: q4r2(c.ltvC), ltvRevenue: q4r2(c.ltvR), ltvCac: q4r2(c.ratio), cacAt3to1: q4r2(c.maxCac), paybackOrders: q4r2(c.paybackOrders), paybackMonths: q4r2(c.paybackMonths)},
+      gates: gm.rows.map(function(r){ return {gate: r.name, pass: r.pass, value: r.val}; }),
+      gatesPassed: gm.passed,
+      fixOne: {pill: fx.pill, title: fx.title, text: q4Strip(fx.text), checks: fx.checks.map(function(ch){ return {tag: ch.tag, text: q4Strip(ch.text)}; })},
+      url: location.href
+    }, null, 2);
+  }
+
+  function q4Markdown(){
+    if (!q4Last) return '';
+    var q = q4Last, p = q.p, u = q.u, c = q.c, bl = q.bl, pr = q.pr, gm = q.gm, fx = q.fx, L = [];
+    L.push('**Discount, bundle & LTV:CAC — ' + pct(p.disc, 1) + ' off · ' + p.units + '-unit bundle · ' + usd(bl.cm) + ' contribution (' + pct(bl.margin, 1) + ') · break-even ROAS ' + mult(u.be) + ' · LTV:CAC ' + c.ratio.toFixed(2) + '× · ' + gm.passed + ' of 5 gates pass**');
+    L.push('');
+    L.push('- Order value ' + usd(bl.aov) + ' · contribution ' + usd(bl.cm) + ' a blended order · break-even ROAS ' + mult(u.be) + ' (full price ' + mult(q.full.be) + ') · target ROAS ' + mult(u.targetRoas) + ' at ' + pct(p.target, 0));
+    L.push('- Promotion P&L ' + (pr.net >= 0 ? '+' : '−') + money(Math.abs(pr.net)) + ' per 100 discounted orders at ' + pct(p.cann, 0) + ' cannibalisation · break-even cannibalisation ' + pct(pr.beCann, 1));
+    L.push('- LTV on contribution ' + usd(c.ltvC) + ' · CAC ' + usd(p.cac) + ' · LTV:CAC ' + c.ratio.toFixed(2) + '× · payback ' + (isFinite(c.paybackMonths) ? c.paybackMonths.toFixed(1) + ' mo' : '—') + ' · ROAS now ' + mult(p.roasnow));
+    L.push('- **Gates: ' + gm.passed + ' of 5 pass** — ' + gm.rows.map(function(r){ return r.name + ' ' + (r.pass ? 'pass' : 'FAIL') + ' (' + r.val + ')'; }).join(' · '));
+    L.push('');
+    L.push('**Fix #1 — ' + fx.title + '**');
+    L.push(q4Strip(fx.text));
+    fx.checks.forEach(function(ch, i){ L.push((i + 1) + '. ' + ch.tag + ' — ' + q4Strip(ch.text)); });
+    L.push('Note: ' + q4Strip(fx.note));
+    L.push('');
+    L.push('Share link: ' + location.href);
+    return L.join('\n');
+  }
+
+  function q4Render(p, u, c, full, bl, pr){
+    var gm = q4GateModel(p, u, c, bl, pr);
+    var fx = q4FixModel(p, u, c, full, bl, pr, gm);
+
+    var gp = $('gate-pill');
+    if (gp) {
+      if (gm.passed === 5){ gp.textContent = '5 OF 5 GATES PASS'; gp.className = 'qpill qpill--good'; }
+      else if (gm.passed >= 3){ gp.textContent = gm.passed + ' OF 5 GATES PASS'; gp.className = 'qpill qpill--warn'; }
+      else { gp.textContent = gm.passed + ' OF 5 GATES PASS'; gp.className = 'qpill qpill--bad'; }
+    }
+    if ($('gate-rows')) $('gate-rows').innerHTML = q4GateRowsHtml(gm);
+    if ($('gate-text')) $('gate-text').innerHTML = q4GateText(p, u, c, bl, pr, gm);
+
+    if ($('promo-chart')) $('promo-chart').innerHTML = q4PromoChart(p, pr);
+    if ($('promo-chart-note')) $('promo-chart-note').innerHTML = q4PromoNote(p, pr);
+
+    if ($('fix-pill')){ $('fix-pill').textContent = fx.pill; $('fix-pill').className = 'qpill ' + fx.pillCls; }
+    if ($('fix-title')) $('fix-title').textContent = fx.title;
+    if ($('fix-text')) $('fix-text').innerHTML = fx.text;
+    if ($('checklist')) $('checklist').innerHTML = fx.checks.map(function(ch){ return '<li><span class="qchk-tag">' + q4esc(ch.tag) + '</span>' + ch.text + '</li>'; }).join('');
+    if ($('fix-note')) $('fix-note').innerHTML = fx.note;
+
+    q4Last = {p: p, u: u, c: c, full: full, bl: bl, pr: pr, gm: gm, fx: fx};
+
+    function rows(arr){ return arr.map(function(r){ return '<tr><td>' + r[0] + '</td><td class="qnum">' + r[1] + '</td></tr>'; }).join(''); }
+    if ($('pr-meta')) $('pr-meta').textContent = 'Prepared ' + todayISO() + ' · USD, per blended order and per customer';
+    if ($('pr-in')) $('pr-in').innerHTML = rows([
+      ['List price · product cost', usd(p.price) + ' · ' + usd(p.cogs)],
+      ['Shipping · payment fee · returns', usd(p.ship) + ' · ' + pct(p.fee, 1) + ' · ' + pct(p.ret, 1)],
+      ['Discount · units · extra bundle discount', pct(p.disc, 1) + ' · ' + p.units + ' · ' + pct(p.bdisc, 1)],
+      ['Attach · cannibalisation · return uplift', pct(p.attach, 0) + ' · ' + pct(p.cann, 0) + ' · +' + pct(p.retup, 1)],
+      ['ROAS now · profit target', mult(p.roasnow) + ' · ' + pct(p.target, 0)],
+      ['CAC · retention · cycle · horizon', usd(p.cac) + ' · ' + pct(p.keepc, 1) + ' · ' + q4num(p.months) + ' mo · ' + q4num(p.horizon) + ' mo']
+    ]);
+    if ($('pr-out')) $('pr-out').innerHTML = rows([
+      ['Blended order value', usd(bl.aov)],
+      ['Contribution / blended order · margin', usd(bl.cm) + ' · ' + pct(bl.margin, 1)],
+      ['Break-even ROAS · target ROAS', mult(u.be) + ' · ' + mult(u.targetRoas)],
+      ['Promo P&L / 100 orders · break-even cann.', (pr.net >= 0 ? '+' : '−') + money(Math.abs(pr.net)) + ' · ' + pct(pr.beCann, 1)],
+      ['LTV (contribution) · LTV:CAC', usd(c.ltvC) + ' · ' + c.ratio.toFixed(2) + '×'],
+      ['Payback', (isFinite(c.paybackMonths) ? c.paybackMonths.toFixed(1) + ' mo' : '—') + ' · ' + (isFinite(c.paybackOrders) ? c.paybackOrders.toFixed(2) + ' orders' : '—')]
+    ]);
+    if ($('pr-verdict')) $('pr-verdict').innerHTML = '<b>' + gm.passed + ' of 5 gates pass.</b> ' + q4GateText(p, u, c, bl, pr, gm);
+    if ($('pr-chart')) $('pr-chart').innerHTML = q4PromoChart(p, pr);
+    if ($('pr-matrix')) {
+      var discs = [0, 10, 20, 30], mh = '';
+      discs.forEach(function(dd){
+        var cells = '';
+        [1, 2, 3].forEach(function(uu){ cells += '<td class="qnum">' + mult(unitQ(p, {disc: dd / 100, units: uu}).be) + '</td>'; });
+        mh += '<tr><td>' + dd + '% off</td>' + cells + '</tr>';
+      });
+      $('pr-matrix').innerHTML = mh;
+    }
+    if ($('pr-fix')) $('pr-fix').innerHTML = '<b>Fix #1 — ' + q4esc(fx.title) + '.</b> ' + q4Strip(fx.text);
+    if ($('pr-check')) $('pr-check').innerHTML = fx.checks.map(function(ch, i){ return '<tr><td>' + (i + 1) + '</td><td><b>' + q4esc(ch.tag) + '</b> — ' + q4Strip(ch.text) + '</td></tr>'; }).join('');
   }
 
   var last = null;
@@ -903,6 +1321,7 @@
       q.set('f', +(p.fee * 100).toFixed(2)); q.set('r', +(p.ret * 100).toFixed(2));
       q.set('d', +(p.disc * 100).toFixed(2)); q.set('u', p.units); q.set('bd', +(p.bdisc * 100).toFixed(2));
       q.set('rep', p.repeats); q.set('mo', p.months); q.set('cac', p.cac); q.set('t', +(p.target * 100).toFixed(0));
+      if (Math.abs(p.roasnow - 2.5) > 1e-9) q.set('rn', p.roasnow);
       if (p.bextra > 0) q.set('bx', p.bextra);
       if (p.attach < 1) q.set('at', +(p.attach * 100).toFixed(0));
       if (p.retup > 0) q.set('ru', +(p.retup * 100).toFixed(1));
@@ -914,6 +1333,7 @@
     } catch (e) {}
 
     last = {p: p, u: u, c: c, full: full, bl: bl, pr: pr};
+    q4Render(p, u, c, full, bl, pr);
   }
 
   function csvText(){
@@ -1006,7 +1426,7 @@
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
   }
 
-  var FIELDS = ['price','cogs','ship','fee','ret','disc','units','bdisc','bextra','attach','retup','cann','repeats','months','keepc','horizon','dr','cac','target'];
+  var FIELDS = ['price','cogs','ship','fee','ret','disc','units','bdisc','roasnow','bextra','attach','retup','cann','repeats','months','keepc','horizon','dr','cac','target'];
   FIELDS.forEach(function(id){
     if (!$(id)) return;
     $(id).addEventListener('input', function(){ if (id === 'repeats' && $('keepc')) onRepeats(); render(); });
@@ -1062,7 +1482,7 @@
   try {
     var q = new URLSearchParams(location.search);
     var map = {p: 'price', c: 'cogs', s: 'ship', f: 'fee', r: 'ret', d: 'disc', u: 'units', bd: 'bdisc', bx: 'bextra', at: 'attach',
-               ru: 'retup', cn: 'cann', rep: 'repeats', mo: 'months', kc: 'keepc', hz: 'horizon', dr: 'dr', cac: 'cac', t: 'target'};
+               ru: 'retup', cn: 'cann', rep: 'repeats', mo: 'months', kc: 'keepc', hz: 'horizon', dr: 'dr', cac: 'cac', t: 'target', rn: 'roasnow'};
     var any = false;
     Object.keys(map).forEach(function(k){
       if (q.has(k) && $(map[k])) { $(map[k]).value = q.get(k); any = true; }
@@ -1071,6 +1491,11 @@
       Array.prototype.forEach.call(presetButtons, function(b){ b.classList.remove('is-on'); });
     }
   } catch (e) {}
+
+
+  if ($('copy-json')) $('copy-json').addEventListener('click', function(){ q4Copy(q4Json(), 'JSON copied — inputs, outputs, gates and Fix #1 together.'); });
+  if ($('copy-summary')) $('copy-summary').addEventListener('click', function(){ q4Copy(q4Markdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+  if ($('print-btn')) $('print-btn').addEventListener('click', function(){ if (window.print) window.print(); });
 
   render();
 })();

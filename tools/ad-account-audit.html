@@ -108,6 +108,59 @@ table.audit-table tr.rowscale td:first-child{box-shadow:inset 3px 0 0 #2c6b45}
   .audit-top{grid-template-columns:minmax(0,1fr)}
   .map-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* — 2026-12-25 P1 quality layer: five gates, Fix #1, charts, print summary — */
+.qstage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.qpill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.qpill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.qpill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.qpill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.qpill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.qstage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.qstage p b{color:var(--ink)}
+.qgate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.qgate-row{display:grid;grid-template-columns:136px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.qgate-row .qgate-name{font-weight:600;color:var(--ink);font-size:12px}
+.qgate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.qgate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.qgate-row.is-fail .qgate-bar i{background:#a8432a}
+.qgate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.qfix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.qstage .qfix-title{color:var(--ink)}
+.qchecklist{margin:12px 0 0;padding-left:20px}
+.qchecklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.qchecklist li b{color:var(--ink)}
+.qchk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.qchart{margin:12px 0 0;border:1px solid var(--rule);background:#fff;padding:10px 12px 8px}
+.qchart svg{display:block;width:100%;height:auto}
+.qlegend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--ink-soft)}
+.qlegend span i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.qtoast{font-size:12px;color:var(--green, #2c6b45);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .qgate-row{grid-template-columns:108px minmax(0,1fr) auto;gap:7px}
+  .qgate-row .qgate-name{font-size:11px}
+  .qgate-val{font-size:10.5px}
+  .qfix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:17px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.7px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.qnum{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.1px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .qchart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .qchart svg{display:block;width:100%;height:auto}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ad Account Audit","url":"https://hmadae.github.io/tools/ad-account-audit.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; the pasted data never leaves the page.","description":"A free browser tool that audits an ad account from a pasted Ads Manager or Google Ads export: break-even cost per order from your margin and return rate, a minimum sample gate, a 95% confidence interval and the probability each ad is under break-even, attribution-lag flags, a campaign roll-up, a cut / keep / scale call with its reason, and a budget-move estimate. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-11","availability":"https://schema.org/InStock"},"featureList":["Paste a CSV or tab-separated Ads Manager or Google Ads export; daily rows for one ad are summed when a Date column is present","Column names matched automatically, with a warning when a ratio column such as Purchase ROAS or Cost per purchase is present","Return rate converts gross purchases and revenue to kept orders and net revenue","Minimum sample gate: 5 kept orders and 100 clicks before a Keep or Scale call; otherwise Not enough data","Cost per order with its exact Poisson 95% confidence interval and the probability that true CPA is below break-even (Gamma-Poisson posterior)","Attribution-lag flag on rows dated within 3 days of the newest date in the table","Campaign roll-up with its own verdict","Cut budget moved to the ads already under break-even: expected additional orders and contribution","Wasted spend, blended ROAS and CSV and Markdown export"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/index.html#tools"},{"@type":"ListItem","position":3,"name":"Ad account audit"}]}</script>
@@ -226,16 +279,45 @@ table.audit-table tr.rowscale td:first-child{box-shadow:inset 3px 0 0 #2c6b45}
         <div class="btn-row btn-row--tight">
           <button class="btn btn--accent btn--sm" id="dl-csv" type="button">Download audit (CSV)</button>
           <button class="btn btn--ghost btn--sm" id="dl-md" type="button">Markdown report</button>
+          <button class="btn btn--ghost btn--sm" id="copy-json" type="button">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" id="copy-summary" type="button">Copy Markdown</button>
+          <button class="btn btn--accent btn--sm" id="print-btn" type="button">Print summary</button>
         </div>
+        <p class="qtoast" id="qtoast" role="status" aria-live="polite"></p>
         <div class="rules">
           <b>The rules, in the open.</b> Break-even cost per order = order value × contribution margin. When a return rate is entered, purchases and revenue in the export — which are gross — are converted to kept orders and net revenue (× (1 − return rate)) before anything is compared; the break-even line itself does not move, because one kept order is still worth the same. <b>Minimum sample:</b> an ad needs at least <b>5 kept orders and 100 clicks</b> before it can be called Keep or Scale — below that it is <b>Not enough data</b>, whatever the ratio says; the one exception is zero kept orders after two break-even orders of spend, which is a Cut. With enough data: CPA ≤ 70% of break-even is <b>Scale</b>; ≤ 100% is <b>Keep</b>; ≤ 130% is <b>Watch</b> when the chance the true CPA is under break-even, P(CPA &lt; BE), is at least 25%, otherwise <b>Cut</b>; above 130% is <b>Cut</b>. P(CPA &lt; BE) is read from a Gamma–Poisson posterior on the orders you observed, and the 95% interval is the exact Poisson interval for the order count. Rows dated within 3 days of the newest date in the table carry an <b>attribution lag</b> flag: conversions for those days are still arriving. Revenue comes from the export's value column, or from kept orders × order value when you choose to estimate it.
         </div>
+
+        <h2 style="margin-top:24px">5 · The five gates</h2>
+        <div class="qstage" id="gates">
+          <span class="qpill qpill--neutral" id="gate-pill">THE FIVE GATES</span>
+          <div class="qgate-rows" id="gate-rows">—</div>
+          <p id="gate-text">Paste an export and press <b>Audit this table</b>, or load the sample, to score the account on the five gates.</p>
+        </div>
+
+        <h2 style="margin-top:24px">Cost per kept order against break-even — by ad</h2>
+        <div class="qchart" id="cpa-chart"><p class="calc-note" style="margin:0">—</p></div>
+        <p class="calc-note" id="cpa-note">—</p>
+
+        <h2 style="margin-top:24px">Contribution after media — by ad</h2>
+        <div class="qchart" id="contrib-chart"><p class="calc-note" style="margin:0">—</p></div>
+        <p class="calc-note" id="contrib-note">—</p>
+
+        <h2 style="margin-top:24px">Fix #1 and this period’s three checks</h2>
+        <div class="qstage" id="fixcard">
+          <span class="qpill qpill--bad" id="fix-pill">FIX #1</span>
+          <div class="qfix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="qchecklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
         <div class="res-next">
           <p class="res-next__k">Next step · Ad Account Audit Report Kit · $39 Solo</p>
           <p class="res-next__t">This page audits the rows you pasted today. <b>Ad Account Audit Report Kit</b> is the workbook version: paste 90 days of Meta and Google exports and get a 36-check scorecard out of 100, the monthly wasted budget by driver, a 90-day roadmap and a formatted Google Doc report plus Gmail draft. <b>$39</b> Solo, <b>$69</b> Agency.</p>
           <div class="btn-row btn-row--tight">
-            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-account-audit-report-kit" rel="noopener">See the Audit Report Kit — $39 →</a>
-            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-account-audit-report-kit?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-account-audit-report-kit" rel="noopener">See the Audit Report Kit — $39 →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
           </div>
         </div>
       </div>
@@ -294,8 +376,8 @@ table.audit-table tr.rowscale td:first-child{box-shadow:inset 3px 0 0 #2c6b45}
       <h2>Turn this audit into a scored report the client signs off on.</h2>
       <p>You just sorted the account into cut, keep and scale. <strong>Ad Account Audit Report Kit</strong> takes the same rules into a 12-tab workbook: a 36-check scorecard out of 100 across six areas, the monthly wasted budget by driver and by campaign, an 18-action 90-day roadmap with a dollar value next to each action — and, from the same cells, a formatted Google Doc report and a Gmail summary draft written by Code.gs inside your own Google account.</p>
       <div class="btn-row" style="margin-top:22px">
-        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-account-audit-report-kit" rel="noopener">See the Audit Report Kit — $39 →</a>
-        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
+        <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-account-audit-report-kit?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-account-audit-report-kit" rel="noopener">See the Audit Report Kit — $39 →</a>
+        <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Get the $0 cheatsheet ↗</a>
       </div>
       <p class="cta-fine">One-time purchase on Gumroad: $39 Solo (your own accounts, unlimited audits) or $69 Agency (unlimited client audits, white-label report mode, the sample completed report as a proposal template). Running the account day to day as well? <a href="../products/ad-profit-os.html" style="color:#f3c6b7">Ad Profit OS</a> ($29 Solo / $49 Agency) makes the same cut / keep / scale call every day from your export, with an 8:00 digest. The checkout always shows the current price; 30-day refund.</p>
     </div>
@@ -406,6 +488,26 @@ table.audit-table tr.rowscale td:first-child{box-shadow:inset 3px 0 0 #2c6b45}
     </div>
   </div>
 </footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · AD ACCOUNT AUDIT</p>
+  <p class="pr-title">Break-even cost per order, the five gates and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The audit inputs</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="qchart" id="pr-cpa"></div>
+    <div class="qchart" id="pr-contrib"></div>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This period’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <table style="margin-top:3px"><thead><tr><th>Ad</th><th>Spend</th><th>Kept orders</th><th>CPA</th><th>P(CPA&lt;BE)</th><th>Call</th></tr></thead><tbody id="pr-ads"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs and export pasted on this page — not a promise of a result. Break-even cost per order = order value × contribution margin; kept orders and net revenue are the export’s gross figures × (1 − return rate). hmadae.github.io/tools/ad-account-audit.html</p>
+</section>
+
 <script>
 (function(){
   "use strict";
@@ -771,6 +873,433 @@ table.audit-table tr.rowscale td:first-child{box-shadow:inset 3px 0 0 #2c6b45}
     return money(a.cpa) + '<br><span style="color:#9c9ca4;font-size:10.5px">' + lo + '–' + hi + '</span>';
   }
 
+
+  // ==== 2026-12-25 P1 quality layer: five gates, Fix #1, charts, print summary, JSON / Markdown ====
+  var Q3_WASTE = 0.15, Q3_CAMP = 0.20, Q3_CONC = 0.50, Q3_SAMPLE = 0.60, Q3_CVR = 0.01;
+  var q3Last = null;
+
+  function q3Clamp(x){ return Math.max(0, Math.min(1, x)); }
+  function q3r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function q3r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+  function q3Short(s, n){ s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  function q3Strip(h){ return String(h == null ? '' : h).replace(/<[^>]+>/g, ''); }
+
+  function q3CampVerdicts(audit, ctx){
+    var by = {}, list = [];
+    audit.forEach(function(a){
+      var k = a.campaign || 'All rows';
+      var g = by[k];
+      if (!g){ g = by[k] = {name: k, spend: 0, orders: 0, revenue: 0, hasRev: false, rows: 0, clicks: 0, bad: false}; list.push(g); }
+      g.spend += a.spend; g.orders += a.orders; g.rows++;
+      if (isFinite(a.clicks)) g.clicks += a.clicks;
+      if (isFinite(a.revenue)){ g.revenue += a.revenue; g.hasRev = true; }
+    });
+    list.forEach(function(g){
+      var rec = {name: g.name, campaign: '', spend: g.spend, impressions: NaN, clicks: g.clicks,
+                 orders: ctx.ret > 0 ? g.orders / (1 - ctx.ret) : g.orders,
+                 revenue: g.hasRev ? (ctx.ret > 0 ? g.revenue / (1 - ctx.ret) : g.revenue) : NaN, hasRev: g.hasRev};
+      g.v = verdictFor(rec, ctx);
+      g.bad = g.spend > 0 && (!isFinite(g.v.cpa) || g.v.cpa >= ctx.beCPA - 1e-9);
+    });
+    return list;
+  }
+
+  function q3GateModel(audit, ctx, camps, totalOrders){
+    var totalSpend = ctx.totalSpend || 0;
+    var cutShare = totalSpend > 0 ? ctx.cutSpend / totalSpend : 0;
+    var g1 = cutShare <= Q3_WASTE + 1e-9;
+
+    var active = camps.filter(function(g){ return g.spend > 0; });
+    var bad = active.filter(function(g){ return g.bad; });
+    var campShare = active.length ? bad.length / active.length : 0;
+    var g2 = campShare <= Q3_CAMP + 1e-9;
+
+    var top = audit.slice().sort(function(a, b){ return b.spend - a.spend; })[0];
+    var conc = (top && totalSpend > 0) ? top.spend / totalSpend : 0;
+    var g3 = conc <= Q3_CONC + 1e-9;
+
+    var sampled = audit.filter(function(a){ return isFinite(a.orders) && a.orders >= ctx.minOrders - 1e-9 && isFinite(a.clicks) && a.clicks >= 100; });
+    var cov = audit.length ? sampled.length / audit.length : 0;
+    var g4 = cov >= Q3_SAMPLE - 1e-9;
+
+    var totalClicks = 0;
+    audit.forEach(function(a){ if (isFinite(a.clicks)) totalClicks += a.clicks; });
+    var cvr = totalClicks > 0 ? totalOrders / totalClicks : NaN;
+    var g5 = isFinite(cvr) && cvr >= Q3_CVR - 1e-9;
+
+    var rows = [
+      {name: 'Wasted spend', pass: g1, bar: cutShare > 0 ? q3Clamp(Q3_WASTE / cutShare) : 1, val: pct(cutShare, 1) + ' vs 15%'},
+      {name: 'Campaigns over BE', pass: g2, bar: bad.length === 0 ? 1 : q3Clamp(Q3_CAMP / campShare), val: bad.length + ' of ' + active.length + ' (' + pct(campShare, 0) + ') vs 20%'},
+      {name: 'Top-ad share', pass: g3, bar: conc > 0 ? q3Clamp(Q3_CONC / conc) : 1, val: pct(conc, 1) + ' vs 50%'},
+      {name: 'Sample coverage', pass: g4, bar: q3Clamp(cov / Q3_SAMPLE), val: sampled.length + ' of ' + audit.length + ' (' + pct(cov, 0) + ') vs 60%'},
+      {name: 'Click → order', pass: g5, bar: isFinite(cvr) ? q3Clamp(cvr / Q3_CVR) : 0, val: (isFinite(cvr) ? pct(cvr, 2) : '—') + ' vs 1%'}
+    ];
+    var passed = 0;
+    rows.forEach(function(r){ if (r.pass) passed++; });
+    return {rows: rows, passed: passed, cutShare: cutShare, campShare: campShare, conc: conc, cov: cov, cvr: cvr,
+            totalClicks: totalClicks, sampled: sampled, badCamps: bad, top: top, activeN: active.length,
+            g1: g1, g2: g2, g3: g3, g4: g4, g5: g5};
+  }
+
+  function q3GateRowsHtml(gm){
+    var out = '';
+    gm.rows.forEach(function(r){
+      out += '<div class="qgate-row' + (r.pass ? '' : ' is-fail') + '"><span class="qgate-name">' + esc(r.name) + '</span>' +
+        '<span class="qgate-bar"><i style="width:' + Math.round(q3Clamp(r.bar) * 100) + '%"></i></span>' +
+        '<span class="qgate-val">' + esc(r.val) + '</span></div>';
+    });
+    return out;
+  }
+
+  function q3GateText(audit, ctx, gm, totalOrders){
+    var fails = [];
+    if (!gm.g1) fails.push('wasted spend (' + pct(gm.cutShare, 1) + ' of spend in Cut ads against the 15% line)');
+    if (!gm.g2) fails.push('campaigns over break-even (' + gm.badCamps.length + ' of ' + gm.activeN + ' active campaigns at or above ' + money(ctx.beCPA) + ', against a 20% limit)');
+    if (!gm.g3) fails.push('top-ad concentration (' + (gm.top ? esc(gm.top.name) : 'one ad') + ' carries ' + pct(gm.conc, 1) + ' of spend against the 50% line)');
+    if (!gm.g4) fails.push('sample coverage (' + gm.sampled.length + ' of ' + audit.length + ' ads clear ' + ctx.minOrders + ' kept orders and 100 clicks against the 60% line)');
+    if (!gm.g5) fails.push(isFinite(gm.cvr) ? 'click-to-order rate (' + pct(gm.cvr, 2) + ' against the 1% line)' : 'click-to-order rate (no clicks in the export)');
+    if (!fails.length) {
+      return 'All five gates pass: ' + pct(gm.cutShare, 1) + ' of spend is in Cut ads (line 15%), ' + gm.badCamps.length + ' campaigns sit at or above the ' + money(ctx.beCPA) + ' break-even (line 20%), the biggest ad carries ' + pct(gm.conc, 1) + ' of spend (line 50%), ' + gm.sampled.length + ' of ' + audit.length + ' ads clear the sample gate (line 60%), and the account turns ' + pct(gm.cvr, 2) + ' of clicks into kept orders (line 1%).';
+    }
+    return 'Fails: ' + fails.join('; ') + '. Gates: wasted spend ≤ 15% · campaigns at or above break-even ≤ 20% · top-ad share ≤ 50% · ads clearing the sample gate ≥ 60% · click → kept order ≥ 1%.';
+  }
+
+  function q3FixModel(audit, ctx, camps, gm, totalOrders){
+    var totalSpend = ctx.totalSpend || 0, cutSpend = ctx.cutSpend || 0, be = ctx.beCPA;
+    var totalClicks = gm.totalClicks;
+    var fix = {pill: 'FIX #1', pillCls: 'qpill--bad', title: '', text: '', checks: [], note: ''};
+
+    var cutAds = audit.filter(function(a){ return a.call === 'cut'; }).sort(function(a, b){ return b.spend - a.spend; });
+    var worst = cutAds[0];
+    var eligible = audit.filter(function(a){ return (a.call === 'scale' || a.call === 'keep') && isFinite(a.cpa) && a.orders > 0; });
+    var eligSpend = 0, eligOrders = 0;
+    eligible.forEach(function(a){ eligSpend += a.spend; eligOrders += a.orders; });
+    var eligCpa = eligOrders > 0 ? eligSpend / eligOrders : NaN;
+    var unsampled = audit.filter(function(a){ return gm.sampled.indexOf(a) < 0; });
+
+    var eff = {waste: Math.max(0, cutSpend - Q3_WASTE * totalSpend), camp: 0,
+               conc: Math.max(0, (gm.top ? gm.top.spend : 0) - Q3_CONC * totalSpend), sample: 0,
+               cvr: Math.max(0, Q3_CVR * totalClicks - totalOrders) * be};
+    gm.badCamps.forEach(function(g){ eff.camp += (isFinite(g.v.cpa) && g.v.cpa > 0) ? g.spend * Math.max(0, 1 - be / g.v.cpa) : g.spend; });
+    unsampled.forEach(function(a){ eff.sample += a.spend; });
+
+    if (gm.passed === 5) {
+      fix.pill = 'NO GATE FAILS';
+      fix.pillCls = 'qpill--good';
+      fix.title = 'All five gates pass on ' + money(totalSpend) + ' of spend — the line to hold is ' + money(be) + ' a kept order';
+      fix.text = 'Blended cost per kept order is <b>' + money(ctx.blendedCpa) + '</b> against a break-even of <b>' + money(be) + '</b> (' + pct(ctx.margin, 0) + ' of a ' + money(ctx.aov) + ' order). Blended ROAS ' + (isFinite(ctx.blendedRoas) ? ctx.blendedRoas.toFixed(2) + '×' : '—') + ' on net revenue, ' + Math.round(totalOrders) + ' kept orders, ' + pct(gm.cutShare, 1) + ' of spend in Cut ads, and the biggest ad carries ' + pct(gm.conc, 1) + '. There is no gate to fix this period — the work is to keep it that way as spend rises.';
+      fix.checks = [
+        {tag: 'Scale', text: 'Raise the budget on the ' + eligible.length + ' Scale or Keep ad' + (eligible.length === 1 ? '' : 's') + ' in steps of 20% or less, and re-read cost per kept order against ' + money(be) + ' after each step.'},
+        {tag: 'Watch', text: 'Re-run this audit on the next export: ' + (isFinite(eligCpa) ? 'the blended cost per kept order across the ads under break-even is ' + money(eligCpa) + '. ' : '') + 'A rise of 15 points in wasted spend is the next warning.'},
+        {tag: 'Protect', text: 'Rows dated within 3 days of the export end carry the lag flag — give them two days before cutting, and judge every new ad on the ' + ctx.minOrders + '-order sample gate.'}
+      ];
+      fix.note = 'All five gates pass on the rows as pasted. Re-check them after any change in order value, margin, return rate or spend.';
+      return fix;
+    }
+
+    var cands = [];
+    if (!gm.g1) cands.push({k: 'waste', v: eff.waste});
+    if (!gm.g2) cands.push({k: 'camp', v: eff.camp});
+    if (!gm.g3) cands.push({k: 'conc', v: eff.conc});
+    if (!gm.g4) cands.push({k: 'sample', v: eff.sample});
+    if (!gm.g5) cands.push({k: 'cvr', v: eff.cvr});
+    cands.sort(function(a, b){ return b.v - a.v; });
+    var pick = cands[0].k;
+
+    if (pick === 'camp') {
+      var wc = gm.badCamps.slice().sort(function(a, b){ return b.spend - a.spend; })[0];
+      var cutIn = audit.filter(function(a){ return (a.campaign || 'All rows') === wc.name && a.call === 'cut'; });
+      var cs = 0, co = 0;
+      cutIn.forEach(function(a){ cs += a.spend; co += a.orders; });
+      var sp2 = wc.spend - cs, od2 = wc.orders - co;
+      var cpa2 = od2 > 0 ? sp2 / od2 : NaN;
+      var overPct = isFinite(wc.v.cpa) && be > 0 ? Math.round((wc.v.cpa / be - 1) * 100) : NaN;
+      fix.title = gm.badCamps.length + ' of ' + camps.length + ' campaign' + (camps.length === 1 ? '' : 's') + ' sit at or above break-even — ' + money(wc.spend) + ' of spend is behind ' + wc.name;
+      fix.text = '<b>' + esc(wc.name) + '</b> spends ' + money(wc.spend) + ' at a cost per kept order of <b>' + (isFinite(wc.v.cpa) ? money(wc.v.cpa) : 'no kept order yet') + '</b> against a break-even of ' + money(be) + (isFinite(overPct) ? ' (' + overPct + '% over)' : '') + '. ' +
+        (cutIn.length
+          ? 'Most of it is inside: ' + cutIn.length + ' Cut ad' + (cutIn.length === 1 ? ' carries ' : 's carry ') + cutIn.map(function(a){ return esc(a.name) + ' at ' + (isFinite(a.cpa) ? money(a.cpa) : 'no kept order'); }).join('; ') + ' (' + money(cs) + ' of that spend). ' + (cutIn.length === 1 ? 'Stop it' : 'Stop them') + ' and the campaign lands at <b>' + (isFinite(cpa2) ? money(cpa2) : 'no kept order') + '</b> on ' + money(sp2) + ' — ' + (isFinite(cpa2) && cpa2 <= be ? 'under the break-even line.' : 'still over the line, so the next cut is the weakest ad left.') + ' '
+          : 'No single ad inside it is called Cut, so the campaign is over the line as a whole: judge its ads on the sample gate and cut the one furthest over break-even. ') +
+        'Across the account, ' + money(eff.camp) + ' of campaign spend sits above the line.';
+      fix.checks = [
+        {tag: 'Cut inside', text: cutIn.length ? 'Stop ' + cutIn.map(function(a){ return esc(a.name); }).join(', ') + ' inside ' + esc(wc.name) + ' — ' + money(cs) + ' a period at ' + cutIn.map(function(a){ return isFinite(a.cpa) ? money(a.cpa) : 'no order'; }).join(' / ') + ' against ' + money(be) + '.' : 'There is no Cut ad inside ' + esc(wc.name) + ' yet — sort its ads by cost per kept order and look at the lowest P(CPA<BE) first.'},
+        {tag: 'Move', text: isFinite(eligCpa) ? 'Move the freed ' + money(cs || wc.spend) + ' to the ' + eligible.length + ' ad' + (eligible.length === 1 ? '' : 's') + ' already at or under break-even (blended ' + money(eligCpa) + ' a kept order): about +' + ((cs || wc.spend) / eligCpa).toFixed(1) + ' kept orders.' : 'No ad is under break-even yet, so put the freed spend behind the next test instead of handing it to another losing ad.'},
+        {tag: 'Re-read', text: 'Re-run the audit on the next export: a campaign is judged on the same sample gate (' + ctx.minOrders + ' kept orders and 100 clicks) and P(CPA<BE) as each ad.'}
+      ];
+      fix.note = 'A campaign total hides the ads inside it: the roll-up is judged like one ad, so the way to fix a campaign is to fix or remove the ad that pulls it over the line.';
+      return fix;
+    }
+
+    if (pick === 'waste') {
+      var shareTxt = pct(gm.cutShare, 1);
+      fix.title = 'Stop the ' + cutAds.length + ' cut ad' + (cutAds.length === 1 ? '' : 's') + ' — ' + money(cutSpend) + ' of spend is ' + shareTxt + ' of the account, against the 15% waste line';
+      fix.text = 'Cut ads carry <b>' + money(cutSpend) + '</b> of the <b>' + money(totalSpend) + '</b> spent (' + shareTxt + '), which is <b>' + money(eff.waste) + '</b> above the 15% line. ' +
+        (worst ? 'The biggest is <b>' + esc(worst.name) + '</b> — ' + money(worst.spend) + ', ' + q3Strip(worst.reason) + '. ' : '') +
+        'Held at the line, the account would carry no more than ' + money(Q3_WASTE * totalSpend) + ' in Cut ads.' +
+        (isFinite(eligCpa) ? ' Moved to the ads already under break-even (blended ' + money(eligCpa) + '), the freed budget buys about +' + (cutSpend / eligCpa).toFixed(1) + ' kept orders, worth about ' + money((cutSpend / eligCpa) * be - cutSpend) + ' of contribution after media.' : '');
+      fix.checks = [
+        {tag: 'Stop', text: worst ? 'Pause ' + esc(worst.name) + ' first — ' + money(worst.spend) + ', cost per kept order ' + (isFinite(worst.cpa) ? money(worst.cpa) : 'none') + ' against ' + money(be) + '. ' + (worst.recent ? 'It carries the lag flag, so give it two more days if its P(CPA<BE) is still above 10%.' : 'It has no lag flag, so the number is settled.') : 'Sort the ad table by the Call column and pause the Cut ads from the top.'},
+        {tag: 'Move', text: isFinite(eligCpa) ? 'Move the freed ' + money(cutSpend) + ' to the ' + eligible.length + ' ad' + (eligible.length === 1 ? '' : 's') + ' at or under break-even (blended ' + money(eligCpa) + '): about +' + (cutSpend / eligCpa).toFixed(1) + ' kept orders. Do not hand it back to another losing ad.' : 'No ad is under break-even yet — put the freed spend behind the next test, not another losing ad.'},
+        {tag: 'Re-read', text: 'Re-run on the next export and keep the line at 15%: a Cut call is over 130% of break-even, or above it with P(CPA<BE) under 25%.'}
+      ];
+      fix.note = 'Wasted spend is the share of the export that sits in ads the rules already call Cut. The line is 15%; above it, cutting is the first move, not the last.';
+      return fix;
+    }
+
+    if (pick === 'conc') {
+      fix.title = 'One ad carries ' + pct(gm.conc, 1) + ' of spend — ' + (gm.top ? gm.top.name : 'the top ad') + ' at ' + (gm.top ? money(gm.top.spend) : '—') + ', against the 50% line';
+      var rest = audit.filter(function(a){ return a !== gm.top; });
+      var restSpend = totalSpend - (gm.top ? gm.top.spend : 0);
+      var restOrders = totalOrders - (gm.top ? gm.top.orders : 0);
+      fix.text = (gm.top ? '<b>' + esc(gm.top.name) + '</b> takes <b>' + money(gm.top.spend) + '</b> of the ' + money(totalSpend) + ' spent (' + pct(gm.conc, 1) + ')' + (isFinite(gm.top.cpa) ? ' at ' + money(gm.top.cpa) + ' a kept order' : '') + '. ' : '') +
+        'If it fatigues or the auction moves, ' + pct(gm.conc, 1) + ' of the account moves with it. The other ' + rest.length + ' ad' + (rest.length === 1 ? '' : 's') + ' carry ' + money(restSpend) + ' and ' + Math.round(restOrders) + ' kept orders' + (restOrders > 0 ? ' — a blended ' + money(restSpend / restOrders) + ' against ' + money(be) + '.' : '.') + ' The concentration line is 50%.';
+      fix.checks = [
+        {tag: 'Test', text: 'Brief the next creative now rather than after the winner fades: the free Ad test budget calculator sizes the test, and the Creative Hook & Thumbstop analyzer says whether the leak is the first three seconds, the body or the page.'},
+        {tag: 'Budget', text: 'Keep the top ad funded, but hold ' + money(Math.max(0, gm.top ? gm.top.spend - Q3_CONC * totalSpend : 0)) + ' of its budget for the next candidate so the share moves toward 50% as it scales.'},
+        {tag: 'Watch', text: 'Check its frequency and CTR decay weekly with the Creative fatigue calculator: a 50%-of-spend ad that burns out takes the month with it.'}
+      ];
+      fix.note = 'Concentration is a risk gate, not a performance gate: a profitable ad can still be the account’s single point of failure.';
+      return fix;
+    }
+
+    if (pick === 'sample') {
+      fix.title = gm.sampled.length + ' of ' + audit.length + ' ads clear the sample gate — ' + money(eff.sample) + ' of spend has too little evidence for a call';
+      var lack = unsampled.slice(0, 4).map(function(a){ return esc(a.name) + ' (' + Math.round(a.orders * 10) / 10 + ' kept orders' + (isFinite(a.clicks) ? ', ' + Math.round(a.clicks) + ' clicks' : '') + ')'; }).join('; ');
+      fix.text = 'A Keep or Scale call needs <b>' + ctx.minOrders + ' kept orders and 100 clicks</b>. ' + gm.sampled.length + ' of ' + audit.length + ' ads clear that bar (' + pct(gm.cov, 0) + ' against 60%). The ones below it carry <b>' + money(eff.sample) + '</b> of spend: ' + lack + (unsampled.length > 4 ? '; and ' + (unsampled.length - 4) + ' more' : '') + '. Their ratios are not a verdict yet.';
+      fix.checks = [
+        {tag: 'Hold', text: 'Do not cut or scale the ads below the gate on their ratio alone — the one exception is zero kept orders after two break-even orders of spend (' + money(be * 2) + '), which is a Cut.'},
+        {tag: 'Volume', text: 'Raise the order count on the ones worth keeping: move spend from Cut ads to them, or give them another week at the current budget before reading the cost per kept order.'},
+        {tag: 'Re-read', text: 'Re-run the audit when the export adds at least ' + ctx.minOrders + ' kept orders per ad; the P(CPA<BE) column shows how far each one is from a real signal.'}
+      ];
+      fix.note = 'The sample gate is what keeps a two-order weekend from being called a winner. A thin sample is a data problem, not a performance verdict.';
+      return fix;
+    }
+
+    // click-to-order gate
+    var need = Math.max(0, Q3_CVR * totalClicks - totalOrders);
+    fix.title = 'Click → kept order is ' + (isFinite(gm.cvr) ? pct(gm.cvr, 2) : '—') + ' against the 1% line — about ' + Math.ceil(need) + ' more kept orders (' + money(eff.cvr) + ' of media) short';
+    fix.text = (isFinite(gm.cvr)
+      ? '<b>' + Math.round(totalClicks) + '</b> clicks produced <b>' + Math.round(totalOrders) + '</b> kept orders after ' + pct(ctx.ret, 1) + ' returns — ' + pct(gm.cvr, 2) + '. At the 1% line the same clicks would deliver ' + Math.ceil(Q3_CVR * totalClicks) + ' kept orders, <b>' + Math.ceil(need) + ' more</b>; each kept order carries about ' + money(be) + ' of media at break-even, so the gap is worth about <b>' + money(eff.cvr) + '</b>.'
+      : 'The export has no clicks column, so the click-to-order rate cannot be read. Add Link clicks (Meta) or Clicks (Google) to the export.') +
+      (isFinite(ctx.cutSpend) && ctx.cutSpend > 0 ? ' Cutting the ' + money(ctx.cutSpend) + ' of Cut spend is the quickest source of the orders.' : '');
+    fix.checks = [
+      {tag: 'Page', text: 'Score the landing page with the free Landing page CRO checker (18 checks) — when clicks are cheap and orders are rare, the page is usually the bottleneck, not the ad.'},
+      {tag: 'Offer', text: 'Check the price and the promotion with the Discount, bundle & LTV:CAC calculator: a 10% discount that lifts CVR also moves the break-even line.'},
+      {tag: 'Trace', text: 'Before rebuilding ads, confirm the count: rows dated within 3 days of the export end still carry attribution lag, and returns are removed at ' + pct(ctx.ret, 1) + ' on this page.'}
+    ];
+    fix.note = 'Click-to-order is the last step of the funnel; a low rate reads the same on every ad, so it is a page-and-offer problem rather than an ad problem.';
+    return fix;
+  }
+
+  function q3CpaChart(audit, ctx){
+    var rows = audit.slice().sort(function(a, b){
+      var av = isFinite(a.cpa) ? a.cpa : 1e9, bv = isFinite(b.cpa) ? b.cpa : 1e9;
+      return av - bv || b.spend - a.spend;
+    });
+    var n = rows.length, W = 640, rowH = 26, T = 42, B = 28, L = 168, R = 86;
+    var H = Math.max(150, T + n * rowH + B);
+    var be = ctx.beCPA > 0 ? ctx.beCPA : 1;
+    var maxV = be * 2.5;
+    rows.forEach(function(a){ if (isFinite(a.cpa) && a.cpa > maxV) maxV = Math.min(a.cpa * 1.05, be * 5); });
+    var plotW = W - L - R;
+    function X(v){ return L + plotW * Math.max(0, Math.min(1, v / maxV)); }
+    var colors = {scale: '#2c6b45', keep: '#6b9e7f', watch: '#c9952c', cut: '#a8432a', na: '#b9b4aa'};
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cost per kept order against the break-even cost per order, by ad">';
+    svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    svg += '<text x="4" y="14" font-size="10.5" fill="#8e8981">Cost per kept order against break-even — colour = call (green Scale · amber Watch · red Cut · grey Not enough data)</text>';
+    var bx = X(be);
+    svg += '<line x1="' + bx.toFixed(1) + '" y1="' + (T - 8) + '" x2="' + bx.toFixed(1) + '" y2="' + (H - B) + '" stroke="#1c1b1a" stroke-width="1.2" stroke-dasharray="5 3"></line>';
+    var blAnchor = bx < 70 ? 'start' : (bx > W - 70 ? 'end' : 'middle');
+    svg += '<text x="' + bx.toFixed(1) + '" y="' + (T - 13) + '" text-anchor="' + blAnchor + '" font-size="10" font-weight="600" fill="#1c1b1a">break-even ' + money(be) + '</text>';
+    rows.forEach(function(a, i){
+      var y = T + i * rowH;
+      svg += '<text x="' + (L - 8) + '" y="' + (y + rowH / 2 + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#3a3a40">' + esc(q3Short(a.name, 26)) + '</text>';
+      if (!isFinite(a.cpa)){
+        svg += '<text x="' + (L + 6) + '" y="' + (y + rowH / 2 + 3.5).toFixed(1) + '" font-size="10" fill="#8e8981">no kept order · ' + money(a.spend) + ' spent</text>';
+        return;
+      }
+      var w = Math.max(2, X(a.cpa) - L);
+      svg += '<rect x="' + L + '" y="' + (y + rowH / 2 - 6).toFixed(1) + '" width="' + w.toFixed(1) + '" height="12" fill="' + (colors[a.call] || '#b9b4aa') + '"></rect>';
+      var lx = Math.min(L + w + 5, W - 4);
+      svg += '<text x="' + lx.toFixed(1) + '" y="' + (y + rowH / 2 + 3.5).toFixed(1) + '" font-size="10.5" font-weight="600" fill="#3a3a40">' + money(a.cpa) + '</text>';
+    });
+    svg += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R) + '" y2="' + (H - B) + '" stroke="#b9b4aa" stroke-width="1"></line>';
+    svg += '<text x="' + L + '" y="' + (H - B + 15) + '" font-size="9.5" fill="#8e8981">$0</text>';
+    svg += '<text x="' + (W - R) + '" y="' + (H - B + 15) + '" text-anchor="end" font-size="9.5" fill="#8e8981">' + money(maxV) + '</text>';
+    svg += '<text x="' + ((L + W - R) / 2).toFixed(1) + '" y="' + (H - B + 15) + '" text-anchor="middle" font-size="9.5" fill="#8e8981">cost per kept order · break-even ' + money(be) + '</text>';
+    svg += '</svg>';
+    return svg;
+  }
+
+  function q3CpaNote(audit, ctx, gm){
+    if (!audit.length) return '';
+    var under = audit.filter(function(a){ return isFinite(a.cpa) && a.cpa <= ctx.beCPA; }).length;
+    var noOrd = audit.filter(function(a){ return !isFinite(a.cpa); }).length;
+    return 'Each bar is one ad’s cost per kept order, sorted from cheapest to dearest; the dashed line is break-even at <b>' + money(ctx.beCPA) + '</b> (' + money(ctx.aov) + ' order value × ' + pct(ctx.margin, 0) + ' margin). <b>' + under + ' of ' + audit.length + '</b> ads are at or under it' + (noOrd ? ', and ' + noOrd + (noOrd === 1 ? ' has' : ' have') + ' no kept order yet' : '') + '. The bar colour is the call the audit gives the row.';
+  }
+
+  function q3ContribChart(audit, ctx){
+    var be = ctx.beCPA;
+    var vals = audit.map(function(a){ return {a: a, v: (a.orders || 0) * be - a.spend}; });
+    vals.sort(function(x, y){ return y.v - x.v; });
+    var n = vals.length, W = 640, rowH = 26, T = 42, B = 26, L = 168, R = 86;
+    var H = Math.max(150, T + n * rowH + B);
+    var maxPos = 0, maxNeg = 0;
+    vals.forEach(function(o){ if (o.v > maxPos) maxPos = o.v; if (-o.v > maxNeg) maxNeg = -o.v; });
+    if (maxPos + maxNeg <= 0){ maxPos = 1; maxNeg = 1; }
+    var plotW = W - L - R;
+    var x0 = L + plotW * (maxNeg / (maxPos + maxNeg));
+    function X(v){ return v >= 0 ? x0 + (plotW - (x0 - L)) * (v / maxPos) : x0 - (x0 - L) * (-v / maxNeg); }
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Contribution after media by ad: kept orders times break-even cost per order minus spend">';
+    svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    svg += '<text x="4" y="14" font-size="10.5" fill="#8e8981">Contribution after media by ad = kept orders × break-even ' + money(be) + ' − spend — green earns its media, red does not</text>';
+    svg += '<line x1="' + x0.toFixed(1) + '" y1="' + (T - 6) + '" x2="' + x0.toFixed(1) + '" y2="' + (H - B) + '" stroke="#1c1b1a" stroke-width="1"></line>';
+    svg += '<text x="' + x0.toFixed(1) + '" y="' + (T - 10) + '" text-anchor="middle" font-size="9.5" fill="#8e8981">$0</text>';
+    vals.forEach(function(o, i){
+      var y = T + i * rowH;
+      svg += '<text x="' + (L - 8) + '" y="' + (y + rowH / 2 + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#3a3a40">' + esc(q3Short(o.a.name, 26)) + '</text>';
+      var xe = X(o.v);
+      var x = Math.min(x0, xe), w = Math.max(2, Math.abs(xe - x0));
+      svg += '<rect x="' + x.toFixed(1) + '" y="' + (y + rowH / 2 - 6).toFixed(1) + '" width="' + w.toFixed(1) + '" height="12" fill="' + (o.v >= 0 ? '#2c6b45' : '#a8432a') + '"></rect>';
+      var lbl = (o.v >= 0 ? '+' : '−') + money(Math.abs(o.v));
+      if (o.v >= 0) svg += '<text x="' + Math.min(xe + 5, W - 4).toFixed(1) + '" y="' + (y + rowH / 2 + 3.5).toFixed(1) + '" font-size="10.5" font-weight="600" fill="#3a3a40">' + lbl + '</text>';
+      else svg += '<text x="' + (x0 + 5).toFixed(1) + '" y="' + (y + rowH / 2 + 3.5).toFixed(1) + '" font-size="10.5" font-weight="600" fill="#3a3a40">' + lbl + '</text>';
+    });
+    svg += '</svg>';
+    return svg;
+  }
+
+  function q3ContribNote(audit, ctx, totalOrders){
+    if (!audit.length) return '';
+    var net = totalOrders * ctx.beCPA - (ctx.totalSpend || 0);
+    var pos = audit.filter(function(a){ return (a.orders || 0) * ctx.beCPA - a.spend > 0; });
+    var neg = audit.filter(function(a){ return (a.orders || 0) * ctx.beCPA - a.spend <= 0; });
+    return 'What each ad leaves after paying for its own media: kept orders × ' + money(ctx.beCPA) + ' of contribution minus spend. ' + pos.length + ' ads earn their media and ' + neg.length + ' do not; the account nets <b>' + (net >= 0 ? '+' : '−') + money(Math.abs(net)) + '</b> before fixed costs. A zero-order ad counts its whole spend as lost.';
+  }
+
+  function q3Toast(msg){
+    var el = $('qtoast');
+    if (!el) return;
+    el.textContent = msg || '';
+    if (msg) setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2600);
+  }
+  function q3Copy(text, okMsg){
+    function done(){ q3Toast(okMsg); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ window.prompt('Copy this text', text); });
+    else window.prompt('Copy this text', text);
+  }
+
+  function q3Json(){
+    if (!q3Last) return JSON.stringify({tool: 'ad-account-audit', note: 'No audit yet — paste an export or load the sample.'}, null, 2);
+    var q = q3Last;
+    return JSON.stringify({
+      tool: 'ad-account-audit', currency: 'USD', per: 'audit period as pasted',
+      inputs: {orderValue: q.ctx.aov, contributionMarginPct: q3r2(q.ctx.margin * 100), returnPct: q3r2(q.ctx.ret * 100), minOrders: q.ctx.minOrders, revenue: q.ctx.hasRevenue ? 'export column' : 'estimated'},
+      outputs: {spend: q3r2(q.ctx.totalSpend), netRevenue: q3r2(q.ctx.totalRevenue), keptOrders: q3r2(q.totalOrders), blendedRoas: q3r4(q.ctx.blendedRoas), blendedCpa: q3r2(q.ctx.blendedCpa), breakEvenCpa: q3r2(q.ctx.beCPA), breakEvenRoas: q3r4(1 / q.ctx.margin), cutSpend: q3r2(q.ctx.cutSpend), cutSharePct: q3r2(q.gm.cutShare * 100), counts: q.ctx.counts},
+      gates: q.gm.rows.map(function(r){ return {gate: r.name, pass: r.pass, value: r.val}; }),
+      gatesPassed: q.gm.passed,
+      fixOne: {pill: q.fx.pill, title: q.fx.title, text: q3Strip(q.fx.text), checks: q.fx.checks.map(function(c){ return {tag: c.tag, text: q3Strip(c.text)}; })},
+      ads: q.audit.map(function(a){ return {ad: a.name, campaign: a.campaign, spend: q3r2(a.spend), keptOrders: q3r2(a.orders), cpa: q3r2(a.cpa), probBelowBreakEvenPct: q3r2(a.pUnder * 100), roas: q3r4(a.roas), call: a.call}; }),
+      url: location.href
+    }, null, 2);
+  }
+
+  function q3Markdown(){
+    if (!q3Last) return 'Ad account audit — no audit yet.';
+    var q = q3Last, c = q.ctx, gm = q.gm, fx = q.fx, L = [];
+    L.push('**Ad account audit — ' + q.audit.length + ' ads · ' + money(c.totalSpend) + ' spend · blended cost per kept order ' + money(c.blendedCpa) + ' against ' + money(c.beCPA) + ' break-even · ' + gm.passed + ' of 5 gates pass**');
+    L.push('');
+    L.push('- ' + Math.round(q.totalOrders) + ' kept orders · net revenue ' + money(c.totalRevenue) + ' · blended ROAS ' + (isFinite(c.blendedRoas) ? c.blendedRoas.toFixed(2) + '×' : '—') + ' · break-even ROAS ' + (1 / c.margin).toFixed(2) + '× · break-even CPA ' + money(c.beCPA) + ' (' + money(c.aov) + ' × ' + pct(c.margin, 0) + ')');
+    L.push('- Spend in Cut ads ' + money(c.cutSpend) + ' (' + pct(gm.cutShare, 1) + ') · calls: ' + ['scale', 'keep', 'watch', 'cut', 'na'].map(function(k){ return k.toUpperCase() + ' ' + (c.counts[k] || 0); }).join(' · '));
+    L.push('- **Gates: ' + gm.passed + ' of 5 pass** — ' + gm.rows.map(function(r){ return r.name + ' ' + (r.pass ? 'pass' : 'FAIL') + ' (' + r.val + ')'; }).join(' · '));
+    L.push('');
+    L.push('**Fix #1 — ' + fx.title + '**');
+    L.push(q3Strip(fx.text));
+    fx.checks.forEach(function(ch, i){ L.push((i + 1) + '. ' + ch.tag + ' — ' + q3Strip(ch.text)); });
+    L.push('Note: ' + q3Strip(fx.note));
+    L.push('');
+    L.push('| Ad | Spend | Kept orders | CPA | P(CPA<BE) | ROAS | Call |');
+    L.push('| --- | --- | --- | --- | --- | --- | --- |');
+    q.audit.forEach(function(a){
+      L.push('| ' + String(a.name).replace(/\|/g, '/') + ' | ' + money(a.spend) + ' | ' + Math.round(a.orders) + ' | ' + (isFinite(a.cpa) ? money(a.cpa) : '—') + ' | ' + pctProb(a.pUnder) + ' | ' + (isFinite(a.roas) ? a.roas.toFixed(2) + '×' : '—') + ' | ' + a.call + ' |');
+    });
+    L.push('');
+    L.push('Share link: ' + location.href);
+    return L.join('\n');
+  }
+
+  function q3Reset(){
+    q3Last = null;
+    if ($('gate-pill')){ $('gate-pill').textContent = 'THE FIVE GATES'; $('gate-pill').className = 'qpill qpill--neutral'; }
+    if ($('gate-rows')) $('gate-rows').innerHTML = '—';
+    if ($('gate-text')) $('gate-text').innerHTML = 'Paste an export and press <b>Audit this table</b>, or load the sample, to score the account on the five gates.';
+    if ($('cpa-chart')) $('cpa-chart').innerHTML = '<p class="calc-note" style="margin:0">—</p>';
+    if ($('cpa-note')) $('cpa-note').textContent = '—';
+    if ($('contrib-chart')) $('contrib-chart').innerHTML = '<p class="calc-note" style="margin:0">—</p>';
+    if ($('contrib-note')) $('contrib-note').textContent = '—';
+    if ($('fix-pill')){ $('fix-pill').textContent = 'FIX #1'; $('fix-pill').className = 'qpill qpill--bad'; }
+    if ($('fix-title')) $('fix-title').textContent = '—';
+    if ($('fix-text')) $('fix-text').textContent = '—';
+    if ($('checklist')) $('checklist').innerHTML = '';
+    if ($('fix-note')) $('fix-note').textContent = '—';
+  }
+
+  function q3Render(audit, ctx, clist, col){
+    if (!audit || !audit.length){ q3Reset(); return; }
+    var totalOrders = 0;
+    audit.forEach(function(a){ if (isFinite(a.orders)) totalOrders += a.orders; });
+    var camps = q3CampVerdicts(audit, ctx);
+    var gm = q3GateModel(audit, ctx, camps, totalOrders);
+    var fx = q3FixModel(audit, ctx, camps, gm, totalOrders);
+
+    var gp = $('gate-pill');
+    if (gp) {
+      if (gm.passed === 5){ gp.textContent = '5 OF 5 GATES PASS'; gp.className = 'qpill qpill--good'; }
+      else if (gm.passed >= 3){ gp.textContent = gm.passed + ' OF 5 GATES PASS'; gp.className = 'qpill qpill--warn'; }
+      else { gp.textContent = gm.passed + ' OF 5 GATES PASS'; gp.className = 'qpill qpill--bad'; }
+    }
+    if ($('gate-rows')) $('gate-rows').innerHTML = q3GateRowsHtml(gm);
+    if ($('gate-text')) $('gate-text').innerHTML = q3GateText(audit, ctx, gm, totalOrders);
+
+    if ($('cpa-chart')) $('cpa-chart').innerHTML = q3CpaChart(audit, ctx);
+    if ($('cpa-note')) $('cpa-note').innerHTML = q3CpaNote(audit, ctx, gm);
+    if ($('contrib-chart')) $('contrib-chart').innerHTML = q3ContribChart(audit, ctx);
+    if ($('contrib-note')) $('contrib-note').innerHTML = q3ContribNote(audit, ctx, totalOrders);
+
+    if ($('fix-pill')){ $('fix-pill').textContent = fx.pill; $('fix-pill').className = 'qpill ' + fx.pillCls; }
+    if ($('fix-title')) $('fix-title').textContent = fx.title;
+    if ($('fix-text')) $('fix-text').innerHTML = fx.text;
+    if ($('checklist')) $('checklist').innerHTML = fx.checks.map(function(ch){ return '<li><span class="qchk-tag">' + esc(ch.tag) + '</span>' + ch.text + '</li>'; }).join('');
+    if ($('fix-note')) $('fix-note').innerHTML = fx.note;
+
+    q3Last = {audit: audit, ctx: ctx, camps: camps, gm: gm, fx: fx, totalOrders: totalOrders};
+
+    // one-page print summary
+    function rows(arr){ return arr.map(function(r){ return '<tr><td>' + r[0] + '</td><td class="qnum">' + r[1] + '</td></tr>'; }).join(''); }
+    if ($('pr-meta')) $('pr-meta').textContent = 'Prepared ' + todayISO() + ' · USD, per audit period' + (col && col.useDates && col.asOf !== null ? ' · export ends ' + isoDate(col.asOf) : '');
+    if ($('pr-in')) $('pr-in').innerHTML = rows([
+      ['Order value · contribution margin', money(ctx.aov) + ' · ' + pct(ctx.margin, 0)],
+      ['Return rate · minimum orders', pct(ctx.ret, 1) + ' · ' + ctx.minOrders],
+      ['Ads audited', String(audit.length)],
+      ['Revenue', ctx.hasRevenue ? 'export column' : 'estimated (kept orders × order value)'],
+      ['Break-even cost per order', money(ctx.beCPA)],
+      ['Break-even ROAS (net)', (1 / ctx.margin).toFixed(2) + '×']
+    ]);
+    if ($('pr-out')) $('pr-out').innerHTML = rows([
+      ['Spend', money(ctx.totalSpend)],
+      ['Kept orders · net revenue', Math.round(totalOrders) + ' · ' + money(ctx.totalRevenue)],
+      ['Blended cost per kept order', money(ctx.blendedCpa)],
+      ['Blended ROAS (net)', isFinite(ctx.blendedRoas) ? ctx.blendedRoas.toFixed(2) + '×' : '—'],
+      ['Spend in Cut ads', money(ctx.cutSpend) + ' (' + pct(gm.cutShare, 1) + ')'],
+      ['Calls — Scale / Keep / Watch / Cut / N/A', ['scale', 'keep', 'watch', 'cut', 'na'].map(function(k){ return (ctx.counts[k] || 0); }).join(' / ')]
+    ]);
+    if ($('pr-verdict')) $('pr-verdict').innerHTML = '<b>' + gm.passed + ' of 5 gates pass.</b> ' + q3GateText(audit, ctx, gm, totalOrders);
+    if ($('pr-cpa')) $('pr-cpa').innerHTML = q3CpaChart(audit, ctx);
+    if ($('pr-contrib')) $('pr-contrib').innerHTML = q3ContribChart(audit, ctx);
+    if ($('pr-fix')) $('pr-fix').innerHTML = '<b>Fix #1 — ' + esc(fx.title) + '.</b> ' + q3Strip(fx.text);
+    if ($('pr-check')) $('pr-check').innerHTML = fx.checks.map(function(ch, i){ return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(ch.tag) + '</b> — ' + q3Strip(ch.text) + '</td></tr>'; }).join('');
+    if ($('pr-ads')) $('pr-ads').innerHTML = audit.map(function(a){ return '<tr><td>' + esc(a.name) + '</td><td class="qnum">' + money(a.spend) + '</td><td class="qnum">' + Math.round(a.orders) + '</td><td class="qnum">' + (isFinite(a.cpa) ? money(a.cpa) : '—') + '</td><td class="qnum">' + pctProb(a.pUnder) + '</td><td>' + a.call + '</td></tr>'; }).join('');
+  }
+
   function run(){
     var aov = parseFloat($('aov').value), margin = parseFloat($('margin').value);
     if (!isFinite(aov) || aov <= 0) aov = 68;
@@ -927,6 +1456,7 @@ table.audit-table tr.rowscale td:first-child{box-shadow:inset 3px 0 0 #2c6b45}
     state.ctx = {aov: aov, margin: m, beCPA: beCPA, ret: ret, minOrders: minOrders, totalSpend: totalSpend, totalRevenue: totalRevenue,
                  blendedRoas: blendedRoas, blendedCpa: blendedCpa, cutSpend: cutSpend, counts: counts, hasRevenue: hasRevenue,
                  useDates: col.useDates, asOf: col.asOf};
+    q3Render(audit, state.ctx, clist, col);
   }
 
   function ingest(text){
@@ -1002,6 +1532,7 @@ table.audit-table tr.rowscale td:first-child{box-shadow:inset 3px 0 0 #2c6b45}
     $('camp-note').textContent = '—';
     $('realloc').style.display = 'none';
     $('err').style.display = 'none';
+    q3Reset();
   });
   $('aov').addEventListener('input', function(){ if (state.rows.length) run(); });
   $('margin').addEventListener('input', function(){ if (state.rows.length) run(); });
@@ -1061,6 +1592,12 @@ table.audit-table tr.rowscale td:first-child{box-shadow:inset 3px 0 0 #2c6b45}
 
   // first paint of the economics line
   run();
+
+  if ($('copy-json')) $('copy-json').addEventListener('click', function(){ q3Copy(q3Json(), 'JSON copied — inputs, outputs, gates and Fix #1 together.'); });
+  if ($('copy-summary')) $('copy-summary').addEventListener('click', function(){ q3Copy(q3Markdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+  if ($('print-btn')) $('print-btn').addEventListener('click', function(){ if (window.print) window.print(); });
+  q3Reset();
+
 })();
 </script>
 </body>
