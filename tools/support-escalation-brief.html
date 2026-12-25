@@ -111,6 +111,62 @@
   .field input,.field select,.field textarea{min-width:0;max-width:100%}
   .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
+
+/* — 2026-12-25 P2 quality layer: five gates, Fix #1, two charts, print summary, CTA — */
+.qstage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.qpill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.qpill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.qpill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.qpill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.qpill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.qstage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.qstage p b{color:var(--ink)}
+.qgate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.qgate-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.qgate-row .qgate-name{font-weight:600;color:var(--ink);font-size:12px}
+.qgate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.qgate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.qgate-row.is-fail .qgate-bar i{background:#a8432a}
+.qgate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.qfix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.qstage .qfix-title{color:var(--ink)}
+.qchecklist{margin:12px 0 0;padding-left:20px}
+.qchecklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft);list-style:decimal}
+.qchecklist li b{color:var(--ink)}
+.qchk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.qchart{margin:12px 0 0;border:1px solid var(--rule);background:#fff;padding:10px 12px 8px}
+.qchart svg{display:block;width:100%;height:auto}
+.qtoast{font-size:12px;color:var(--green, #2c6b45);min-height:1.2em;margin:6px 0 0}
+.qhead{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px;font-weight:600}
+.print-only{display:none}
+@media (max-width:860px){
+  .qgate-row{grid-template-columns:minmax(0,1fr) minmax(0,auto);grid-template-areas:"n v" "b b";gap:3px 8px}
+  .qgate-name{grid-area:n}
+  .qgate-val{grid-area:v;white-space:normal;text-align:right;max-width:200px;overflow-wrap:anywhere}
+  .qgate-bar{grid-area:b}
+  .qgate-row .qgate-name{font-size:11px}
+  .qgate-val{font-size:10.5px}
+  .qfix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:16px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.2px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9px;color:#6e6a63;margin:0 0 5px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.6px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:7.9px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.qnum{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:7.9px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .qchart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .qchart svg{display:block;width:100%;height:auto}
+  #print-summary .pr-script{font-size:7.9px;line-height:1.4;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-fine{font-size:7.8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Support Escalation Brief Builder","url":"https://hmadae.github.io/tools/support-escalation-brief.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser tool for advertisers and e-commerce sellers who contact Meta, Google, TikTok, Amazon or Shopify support by live chat or email, or who re-open a chat that closed without a fix. Enter the platform, the account, the issue, the error text and what you have already tried; get a situation summary, an evidence checklist, account-ID format validation and missing-evidence warnings, an escalation request in English and Korean, a 3–5 sentence short script for live chat, the platform's escalation route and expected response time, and saved cases in your browser. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-19","availability":"https://schema.org/InStock"},"featureList":["A situation summary built from the platform, account, issue, timeline and exact error text","An evidence checklist generated for Meta, Google, TikTok, Amazon or Shopify and the issue type, with tick boxes","Live account-ID format validation: Meta act_…, Google 10-digit customer ID, TikTok numeric ad account ID, Amazon seller ID and ASIN, Shopify …myshopify.com domain","Missing-evidence warnings: no error text, no ticket on a re-open, nothing tried, thin evidence","An English escalation request and a Korean escalation request written from the same fields","A 3–5 sentence short script for the live-chat box, in English and Korean","The platform escalation route and expected response time, from the platform's own help pages, checked December 2026","Four message modes: first contact, re-open after a chat closed without a fix, escalation of an open ticket, and a written appeal","One-click copy for the summary, the checklist, each message, the short script and everything as Markdown","Saved cases in the browser localStorage: save, load and delete; nothing is uploaded","Four one-click presets: Meta account restriction, Google Ads payment decline, TikTok ad disapproval, Shopify payout hold","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Support escalation brief builder"}]}</script>
@@ -268,6 +324,22 @@
         <h2>Your escalation brief</h2>
         <div class="sb-gaps" id="sb-gaps">—</div>
 
+        <p class="qhead">The five gates</p>
+        <div class="qstage" id="gates">
+          <span class="qpill qpill--neutral" id="gate-pill">THE FIVE GATES</span>
+          <div class="qgate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <p class="qhead">Fix #1 and this period’s three checks</p>
+        <div class="qstage" id="fixcard">
+          <span class="qpill qpill--bad" id="fix-pill">FIX #1</span>
+          <div class="qfix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="qchecklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
         <div class="sb-block">
           <div class="sb-block__head">
             <span class="sb-block__k">01 · Situation summary</span>
@@ -313,13 +385,34 @@
           <div class="sb-block__body sb-block__body--ko" id="sb-short-ko">—</div>
         </div>
 
+
+        <p class="qhead">Evidence checklist — what you can attach now</p>
+        <div class="qchart" id="ev-chart"><p class="calc-note" style="margin:0">—</p></div>
+        <p class="calc-note" id="ev-chart-note">—</p>
+
+        <p class="qhead">Typical first response by platform route</p>
+        <div class="qchart" id="resp-chart"><p class="calc-note" style="margin:0">—</p></div>
+        <p class="calc-note" id="resp-chart-note">—</p>
+
         <div class="sb-path" id="sb-path">—</div>
 
         <div class="sb-tools">
           <button class="btn btn--accent btn--sm" type="button" id="sb-copy-all">Copy everything (Markdown)</button>
           <button class="btn btn--ghost btn--sm" type="button" id="sb-dl-md">Download re-entry brief (.md)</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-btn">Print summary</button>
         </div>
+        <p class="qtoast" id="qtoast" role="status" aria-live="polite"></p>
         <p class="sb-toast" id="sb-toast" role="status" aria-live="polite"></p>
+
+        <div class="res-next" style="margin-top:16px">
+          <p class="res-next__k">Next step · Ad Account Audit Report Kit · $39 Solo</p>
+          <p class="res-next__t">Once the account is back, <b>Ad Account Audit Report Kit</b> turns 90 days of Meta and Google exports into a 36-check scorecard out of 100, a wasted-budget number by driver and campaign, and an 18-action 90-day roadmap with a dollar value per action. <b>$39</b> Solo, <b>$69</b> Agency.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-account-audit-report-kit?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-account-audit-report-kit" rel="noopener">See the Audit Kit — $39 →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
         <p class="sb-note">Everything above is written in this page from what you typed. Nothing is sent anywhere, there is no account and no cookie. Read it once and edit it — you are the one pressing send.</p>
         <noscript><p class="calc-note" style="color:#8f3823">The builder needs JavaScript. With it off, the page still explains what to send below.</p></noscript>
       </div>
@@ -519,6 +612,26 @@
     </div>
   </div>
 </footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · SUPPORT ESCALATION BRIEF</p>
+  <p class="pr-title" id="pr-title">Support escalation brief — the five gates and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The brief</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">Readiness</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="qchart" id="pr-ev"></div>
+    <div class="qchart" id="pr-resp"></div>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This period’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <div class="pr-script" id="pr-script">—</div>
+  <p class="pr-fine">Message templates only — not legal or account advice, and no tool can promise that a platform reverses a decision. Routes and response times are typical, from the platforms’ published help pages checked December 2026. hmadae.github.io/tools/support-escalation-brief.html</p>
+</section>
+
 <script>
 (function(){
   var PL = {
@@ -830,6 +943,326 @@
     }
   }
 
+
+  // ==== 2026-12-25 P2 quality layer: five gates, Fix #1, evidence + response charts, print summary, JSON ====
+  var Q6_EV_MIN = 3, Q6_TRIED_MIN = 2;
+  var Q6_RESP = [
+    {id: 'shopify', name: 'Shopify', short: 'Shopify', h: 5 / 60, w: '~5 min', c: '5 min', route: 'Help Center chat, 24/7'},
+    {id: 'tiktok', name: 'TikTok Ads', short: 'TikTok', h: 36, w: '~1–2 days', c: '1–2 d', route: 'Ad review appeal'},
+    {id: 'amazon', name: 'Amazon', short: 'Amazon', h: 36, w: '24–48 h', c: '24–48 h', route: 'Seller Support email'},
+    {id: 'meta', name: 'Meta Ads', short: 'Meta', h: 48, w: '48 h', c: '48 h', route: 'Review request (typical)'},
+    {id: 'google', name: 'Google Ads', short: 'Google', h: 144, w: '5–7 business days', c: '5–7 d', route: 'Verification appeal'}
+  ];
+  var q6State = null, q6MdAdd = '';
+
+  function q6Clamp(x){ return Math.max(0, Math.min(1, x)); }
+  function q6Short(s, n){ s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  function q6Strip(h){ return String(h == null ? '' : h).replace(/<[^>]+>/g, ''); }
+  function q6Today(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+  function q6ReadState(){
+    var platform = value('sb-platform') || 'meta';
+    var issue = value('sb-issue') || 'restricted';
+    var purpose = value('sb-purpose') || 'first';
+    var account = oneLine(value('sb-account'));
+    var ticket = oneLine(value('sb-ticket'));
+    var started = oneLine(value('sb-started'));
+    var what = oneLine(value('sb-what'));
+    var error = oneLine(value('sb-error'));
+    var name = oneLine(value('sb-name'));
+    var items = evItems(platform, issue);
+    var ticks = [];
+    for (var i = 0; i < items.length; i++) ticks.push(evInputs[i] ? !!evInputs[i].checked : false);
+    var tried = [];
+    for (var t = 0; t < TRIED.length; t++){ var cb = $('t-' + TRIED[t].id); if (cb && cb.checked) tried.push(TRIED[t].id); }
+    var baseN = BASE_EV.length, platN = (PEV[platform] || []).length, issN = (ISS[issue] || ISS.other).ev.length;
+    var groups = [
+      {key: 'base', name: 'Account & basics', short: 'Basics', from: 0, n: baseN},
+      {key: 'plat', name: 'Platform items', short: 'Platform', from: baseN, n: platN},
+      {key: 'iss', name: 'Issue items', short: 'Issue', from: baseN + platN, n: issN}
+    ];
+    groups.forEach(function(g){
+      var c = 0;
+      for (var j = g.from; j < g.from + g.n; j++) if (ticks[j]) c++;
+      g.ticked = c;
+    });
+    var ticked = 0;
+    for (var k = 0; k < ticks.length; k++) if (ticks[k]) ticked++;
+    var val = validateAccount(platform, account);
+    return {platform: platform, issue: issue, purpose: purpose, account: account, ticket: ticket, started: started,
+      what: what, error: error, name: name, items: items, ticks: ticks, ticked: ticked, tried: tried, groups: groups, val: val};
+  }
+
+  function q6GateModel(st){
+    var g1 = st.ticked >= Q6_EV_MIN;
+    var g2 = st.error.length > 0;
+    var g3 = st.tried.length >= Q6_TRIED_MIN;
+    var needTicket = st.purpose !== 'first';
+    var g4 = st.started.length > 0 && (!needTicket || st.ticket.length > 0);
+    var fields = [st.val.ok, st.what.length > 0, st.error.length > 0, st.started.length > 0];
+    var filled = 0; fields.forEach(function(f){ if (f) filled++; });
+    var g5 = filled === 4;
+    var rows = [
+      {name: 'Evidence ≥ 3 ticked', pass: g1, bar: q6Clamp(st.ticked / Q6_EV_MIN), val: st.ticked + ' of ' + st.items.length + ' ticked'},
+      {name: 'Error text quoted', pass: g2, bar: g2 ? 1 : 0, val: g2 ? (st.error.length + ' chars') : 'empty'},
+      {name: 'Tried ≥ 2 steps', pass: g3, bar: q6Clamp(st.tried.length / Q6_TRIED_MIN), val: st.tried.length + ' ticked'},
+      {name: needTicket ? 'Timeline & ticket' : 'Timeline given', pass: g4, bar: (st.started.length > 0 ? 0.5 : 0) + ((!needTicket || st.ticket.length > 0) ? 0.5 : 0), val: (st.started ? 'started' : 'no date') + (needTicket ? ' · ' + (st.ticket ? 'ticket ' + q6Short(st.ticket, 16) : 'no ticket') : '')},
+      {name: 'Required fields', pass: g5, bar: filled / 4, val: filled + ' of 4'}
+    ];
+    var passed = 0; rows.forEach(function(r){ if (r.pass) passed++; });
+    return {rows: rows, passed: passed, filled: filled, fields: fields, g1: g1, g2: g2, g3: g3, g4: g4, g5: g5, needTicket: needTicket};
+  }
+
+  function q6GateRowsHtml(gm){
+    var out = '';
+    gm.rows.forEach(function(r){
+      out += '<div class="qgate-row' + (r.pass ? '' : ' is-fail') + '"><span class="qgate-name">' + esc(r.name) + '</span>' +
+        '<span class="qgate-bar"><i style="width:' + Math.round(q6Clamp(r.bar) * 100) + '%"></i></span>' +
+        '<span class="qgate-val">' + esc(r.val) + '</span></div>';
+    });
+    return out;
+  }
+
+  function q6GateText(st, gm){
+    var fails = [];
+    if (!gm.g1) fails.push('evidence ticked (' + st.ticked + ' of ' + st.items.length + ' against the 3-item minimum)');
+    if (!gm.g2) fails.push('the exact error text is not quoted');
+    if (!gm.g3) fails.push('tried steps (' + st.tried.length + ' against the 2-step minimum)');
+    if (!gm.g4) fails.push(gm.needTicket ? 'timeline and ticket (' + (st.started ? '' : 'no start date') + (st.started && !st.ticket ? ' ' : '') + (gm.needTicket && !st.ticket ? 'no ticket number for a re-open' : '') + ')' : 'timeline (no start date)');
+    if (!gm.g5) {
+      var miss = [];
+      if (!st.val.ok) miss.push('a valid account ID');
+      if (!st.what) miss.push('what happens');
+      if (!st.error) miss.push('the error text');
+      if (!st.started) miss.push('when it started');
+      fails.push('required fields (' + gm.filled + ' of 4 — missing ' + miss.join(', ') + ')');
+    }
+    if (!fails.length) {
+      return 'All five gates pass: ' + st.ticked + ' evidence items ticked, the error text is quoted (' + st.error.length + ' chars), ' + st.tried.length + ' tried steps listed, the timeline is anchored' + (gm.needTicket ? ' with ticket ' + esc(st.ticket) : '') + ', and the four required fields are filled. Gates: evidence ≥ 3 ticked · exact error text quoted · tried ≥ 2 steps · timeline' + (gm.needTicket ? ' and ticket' : '') + ' given · four required fields.';
+    }
+    return 'Fails: ' + fails.join('; ') + '. Gates: evidence ≥ 3 ticked · exact error text quoted · tried ≥ 2 steps · timeline' + (gm.needTicket ? ' and ticket' : '') + ' given · four required fields (valid account ID, what happens, error, started).';
+  }
+
+  function q6EvChart(st, compact){
+    var W = compact ? 340 : 560;
+    var x0 = compact ? 92 : 150, x1 = compact ? 262 : 448;
+    var top = compact ? 28 : 30, rowH = compact ? 30 : 32;
+    var H = top + rowH * 3 + 4;
+    var aria = 'Evidence checklist ticked by group: ' + st.groups.map(function(g){ return g.name + ' ' + g.ticked + ' of ' + g.n; }).join(', ') + '.';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    s += '<text x="0" y="12" font-size="' + (compact ? 9.5 : 10) + '" fill="#8e8981" letter-spacing="' + (compact ? 0.6 : 1.2) + '">' + (compact ? 'EVIDENCE TICKED BY GROUP' : 'EVIDENCE TICKED BY GROUP · GREEN = READY TO ATTACH') + '</text>';
+    st.groups.forEach(function(g, i){
+      var y = top + rowH * i;
+      var n = Math.max(1, g.n);
+      var wAll = x1 - x0;
+      s += '<text x="0" y="' + (y + 13) + '" font-size="' + (compact ? 11 : 12) + '" fill="#3a3a40" font-weight="600">' + esc(compact ? g.short : g.name) + '</text>';
+      s += '<rect x="' + x0 + '" y="' + (y + 2) + '" width="' + wAll + '" height="14" fill="#f4f1ec"></rect>';
+      var w = wAll * q6Clamp(g.ticked / n);
+      if (w > 0) s += '<rect x="' + x0 + '" y="' + (y + 2) + '" width="' + w.toFixed(1) + '" height="14" fill="#204d33"></rect>';
+      s += '<text x="' + (x1 + 6) + '" y="' + (y + 14) + '" font-size="' + (compact ? 9.5 : 10.5) + '" font-weight="600" fill="#16161a">' + g.ticked + ' / ' + g.n + '</text>';
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function q6RespChart(st, compact){
+    var W = compact ? 340 : 560;
+    var x0 = compact ? 62 : 98, x1 = compact ? 246 : 380;
+    var top = compact ? 28 : 30, rowH = compact ? 28 : 29;
+    var H = top + rowH * Q6_RESP.length + 4;
+    var LO = 0.03, HI = 168;
+    function frac(h){ return q6Clamp(Math.log(Math.max(LO, h) / LO) / Math.log(HI / LO)); }
+    var aria = 'Typical first response by platform route, hours log scale: ' + Q6_RESP.map(function(r){ return r.name + ' ' + r.w; }).join(', ') + '.';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    s += '<text x="0" y="12" font-size="' + (compact ? 9.5 : 10) + '" fill="#8e8981" letter-spacing="' + (compact ? 0.6 : 1.2) + '">' + (compact ? 'TYPICAL FIRST RESPONSE · LOG SCALE' : 'TYPICAL FIRST RESPONSE · LOG SCALE · ACCENT = PLATFORM YOU ARE WRITING TO') + '</text>';
+    Q6_RESP.forEach(function(r, i){
+      var y = top + rowH * i, on = r.id === st.platform;
+      var w = (x1 - x0) * frac(r.h);
+      s += '<text x="0" y="' + (y + 13) + '" font-size="' + (compact ? 11 : 12) + '" fill="' + (on ? '#a8432a' : '#3a3a40') + '"' + (on ? ' font-weight="600"' : '') + '>' + esc(compact ? r.short : r.name) + '</text>';
+      s += '<rect x="' + x0 + '" y="' + (y + 2) + '" width="' + (x1 - x0) + '" height="14" fill="#f4f1ec"></rect>';
+      s += '<rect x="' + x0 + '" y="' + (y + 2) + '" width="' + Math.max(2, w).toFixed(1) + '" height="14" fill="' + (on ? '#a8432a' : '#8c8880') + '"></rect>';
+      s += '<text x="' + (x1 + 6) + '" y="' + (y + 14) + '" font-size="' + (compact ? 9.5 : 10.5) + '" font-weight="' + (on ? '600' : '400') + '" fill="' + (on ? '#8f3823' : '#6e6a63') + '">' + esc(compact ? r.c : r.w) + '</text>';
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function q6FixModel(st, gm){
+    var fx = {pill: 'FIX #1', pillCls: 'qpill--bad', title: '', text: '', checks: [], note: '', key: '', passed: gm.passed};
+    var order = ['g2', 'g1', 'g3', 'g4', 'g5'], best = '';
+    order.forEach(function(k){ if (!best && !gm[k]) best = k; });
+    var pl = PL[st.platform] || PL.meta;
+    var unticked = [];
+    for (var i = 0; i < st.items.length; i++) if (!st.ticks[i]) unticked.push(st.items[i].en);
+
+    if (!best) {
+      fx.pill = 'NO FAILING GATE'; fx.pillCls = 'qpill--good';
+      fx.title = 'All five gates pass — send it in the language the chat opened in';
+      fx.text = 'The brief has ' + st.ticked + ' evidence items ticked, the exact error quoted, ' + st.tried.length + ' steps you already tried, the timeline' + (gm.needTicket ? ' and ticket ' + esc(st.ticket) : '') + ', and the four fields a first reply asks for. Send the version that matches the chat: ' + (st.purpose === 'reopen' ? 'open with the previous ticket number and one line that the issue is unchanged.' : 'lead with the account, the error and one clear request.') + ' Keep the ticket number that comes back — it is the next re-entry anchor.';
+      fx.checks = [
+        {tag: 'SEND · NOW', text: '<b>Paste the ' + (pl.en) + ' version that matches your chat language</b> — the English and Korean requests carry the same account, dates and error text.'},
+        {tag: 'SAVE · NOW', text: '<b>Press “Save this case” before you send</b> — the next chat can start from this brief instead of the transcript.'},
+        {tag: 'FOLLOW-UP · 48 H', text: '<b>If the reply is a macro or a help link</b>, re-open in Re-open mode with the ticket number this chat returns; the brief stays unchanged.'}
+      ];
+      fx.note = 'No gate is failing on these fields, so there is no missing piece to fix first.';
+      fx.key = '';
+      return fx;
+    }
+    fx.key = best;
+    if (best === 'g2') {
+      fx.title = 'Quote the exact error banner — support searches by its wording';
+      fx.text = 'No error text is in the brief yet. The exact banner wording (with any code) is the first thing an agent pastes into the support tool — it finds the help article, the known issue or the escalation path. Copy it word for word into <b>“Error message or banner”</b>, including punctuation; do not paraphrase and do not translate it.';
+      fx.checks = [
+        {tag: 'PASTE · NOW', text: '<b>Copy the banner exactly as it appears</b> — on the account status page, billing page or ad review screen, including any code after the sentence.'},
+        {tag: 'SCREENSHOT · NOW', text: '<b>Take the screenshot that shows the same banner</b> so the quoted text and the attached image match.'},
+        {tag: 'RE-RUN · BEFORE SEND', text: '<b>The gate passes when the error text is in the brief</b> — the English and Korean requests quote it in both versions.'}
+      ];
+      fx.note = 'Priority order of the gates: exact error text first — it is the one field every support agent searches by.';
+    } else if (best === 'g1') {
+      fx.title = 'Tick at least three evidence items — you have ' + st.ticked + ' of ' + st.items.length;
+      fx.text = 'The message names only the items you tick, and with <b>' + st.ticked + '</b> ticked it reads thin. The items you can attach in under a minute are the account-status screenshot (Account Quality, billing summary, ad review or payout page), the account ID and the last change made before it started. You still have ' + unticked.length + ' unticked.';
+      fx.checks = [];
+      unticked.slice(0, 2).forEach(function(t, i){
+        fx.checks.push({tag: 'TICK ' + (i + 1) + ' · NOW', text: '<b>' + esc(t) + '</b> — tick it if you can attach it right now; leave the rest out rather than promising a file you do not have.'});
+      });
+      fx.checks.push({tag: 'RE-RUN · BEFORE SEND', text: '<b>The gate passes at 3 ticked items</b> — you have ' + st.ticked + ', so ' + Math.max(0, Q6_EV_MIN - st.ticked) + ' more clears it.'});
+      fx.note = 'Only ticked items are named in the message; an unticked item is not mentioned, so there is no downside to leaving one out.';
+    } else if (best === 'g3') {
+      fx.title = 'List at least two things you already tried — you have ' + st.tried.length;
+      fx.text = 'The first reply usually asks you to do exactly what you have already done. Tick the steps under <b>“What you have already tried”</b> so the agent can see them in the message and skip the repeat macro. Even “nothing — the error appeared with no change on my side” counts as one step.';
+      fx.checks = [
+        {tag: 'TICK · NOW', text: '<b>Add the last two steps you actually did</b> — checked the payment method, waited 24 hours, resubmitted the ad, submitted an appeal, spoke to an agent.'},
+        {tag: 'QUOTE · NOW', text: '<b>If a chat closed without a fix, tick “spoke with an agent”</b> — Re-open mode then leads with the previous ticket and the unchanged result.'},
+        {tag: 'RE-RUN · BEFORE SEND', text: '<b>The gate passes at 2 tried steps</b> — you have ' + st.tried.length + '.'}
+      ];
+      fx.note = 'Priority order of the gates: the error text first, then the evidence count, then what you already tried.';
+    } else if (best === 'g4') {
+      fx.title = gm.needTicket && !st.ticket ? 'Add the ticket number — a re-open without it starts the new agent from zero' : 'Add when it started — “when did this begin” is the second question every agent asks';
+      fx.text = (gm.needTicket && !st.ticket ? 'This message is a <b>' + esc((PU[st.purpose] || PU.first).short) + '</b> with no ticket number. The agent cannot find the earlier case without it, so the reply starts from the beginning. ' : '') + (st.started ? '' : 'There is no start date in the brief. ') + 'Give the date and time (with the time zone) and, for a re-open, the previous ticket or case number from the last chat or email.';
+      fx.checks = [
+        {tag: 'DATE · NOW', text: '<b>Put the date and time the problem started</b> — from the account status page, the first failed charge or the first rejection notice' + (st.started ? '.' : ' (the field is empty today).')},
+        {tag: 'TICKET · NOW', text: '<b>Copy the previous ticket or case number</b> from the last chat transcript or confirmation email — Re-open mode prints it as “Previous ticket:”.'},
+        {tag: 'RE-RUN · BEFORE SEND', text: '<b>The gate passes when the start date is given' + (gm.needTicket ? ' and the ticket number is filled' : '') + '.</b>'}
+      ];
+      fx.note = 'A timeline is what lets the agent match this case to a known incident; a ticket number is what lets them reopen the earlier one.';
+    } else {
+      var miss = [];
+      if (!st.val.ok) miss.push('a valid account ID (' + st.val.msg + ')');
+      if (!st.what) miss.push('what happens (one or two lines)');
+      if (!st.error) miss.push('the error text');
+      if (!st.started) miss.push('when it started');
+      fx.title = 'Complete the four fields a first reply needs — ' + gm.filled + ' of 4';
+      fx.text = 'A first reply can only act on four fields: a valid account ID for the platform, what happens, the error text and when it started. Missing: <b>' + esc(miss.join('; ')) + '</b>.';
+      fx.checks = [
+        {tag: 'ACCOUNT · NOW', text: '<b>' + esc((PL[st.platform] || PL.meta).en) + ' account ID</b> — ' + esc(st.val.msg)},
+        {tag: 'WHAT · NOW', text: '<b>One or two lines of what happens</b> — the account state, what stopped working and what you expected.'},
+        {tag: 'RE-RUN · BEFORE SEND', text: '<b>The gate passes at 4 of 4 fields</b> — you have ' + gm.filled + '.'}
+      ];
+      fx.note = 'The four required fields: valid account ID, what happens, the error text, when it started.';
+    }
+    return fx;
+  }
+
+  function q6Json(){
+    if (!q6State) return '{}';
+    var st = q6State.st, gm = q6State.gm, fx = q6State.fx;
+    return JSON.stringify({
+      tool: 'support-escalation-brief', generated: q6Today(),
+      brief: {platform: st.platform, purpose: st.purpose, issue: st.issue, account: st.account, ticket: st.ticket, started: st.started, what: st.what, error: st.error, name: st.name},
+      accountCheck: {ok: st.val.ok, message: st.val.msg},
+      evidence: {ticked: st.ticked, total: st.items.length, groups: st.groups.map(function(g){ return {group: g.name, ticked: g.ticked, total: g.n}; }),
+        items: st.items.map(function(it, i){ return {item: it.en, ticked: !!st.ticks[i]}; })},
+      tried: st.tried,
+      gates: gm.rows.map(function(r){ return {name: r.name, pass: r.pass, value: r.val}; }),
+      gatesPassed: gm.passed,
+      fix: {key: fx.key, title: fx.title, text: q6Strip(fx.text), checks: fx.checks.map(function(ch){ return {tag: ch.tag, text: q6Strip(ch.text)}; })},
+      shortScriptEn: q6State.shortEn
+    }, null, 2);
+  }
+
+  function q6Copy(text, msg){
+    function done(){ var t = $('qtoast'); if (t) { t.textContent = msg; later(function(){ if (t.textContent === msg) t.textContent = ''; }, 2600); } }
+    function fb(){
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fb); else fb();
+  }
+
+  function q6Render(shortEnArg){
+    var shortEnNow = shortEnArg || '';
+    var st = q6ReadState();
+    var gm = q6GateModel(st);
+    var fx = q6FixModel(st, gm);
+    var pl = PL[st.platform] || PL.meta;
+    var it = ISS[st.issue] || ISS.other;
+
+    var gp = $('gate-pill');
+    if (gp) {
+      if (gm.passed === 5) { gp.textContent = '5 OF 5 GATES PASS'; gp.className = 'qpill qpill--good'; }
+      else if (gm.passed >= 3) { gp.textContent = gm.passed + ' OF 5 GATES PASS'; gp.className = 'qpill qpill--warn'; }
+      else { gp.textContent = gm.passed + ' OF 5 GATES PASS'; gp.className = 'qpill qpill--bad'; }
+    }
+    if ($('gate-rows')) $('gate-rows').innerHTML = q6GateRowsHtml(gm);
+    if ($('gate-text')) $('gate-text').innerHTML = q6GateText(st, gm);
+
+    if ($('fix-pill')) { $('fix-pill').textContent = fx.pill; $('fix-pill').className = 'qpill ' + fx.pillCls; }
+    if ($('fix-title')) $('fix-title').textContent = fx.title;
+    if ($('fix-text')) $('fix-text').innerHTML = fx.text;
+    if ($('checklist')) $('checklist').innerHTML = fx.checks.map(function(ch){ return '<li><span class="qchk-tag">' + esc(ch.tag) + '</span>' + ch.text + '</li>'; }).join('');
+    if ($('fix-note')) $('fix-note').innerHTML = fx.note;
+
+    var evHost = $('ev-chart');
+    if (evHost) evHost.innerHTML = ((evHost.clientWidth || 560) < 400) ? q6EvChart(st, true) : q6EvChart(st, false);
+    if ($('ev-chart-note')) $('ev-chart-note').innerHTML = st.groups.map(function(g){ return g.name + ' ' + g.ticked + '/' + g.n; }).join(' · ') + '. Only ticked items are named in the message — an unticked item is left out, not listed as missing.';
+    var rHost = $('resp-chart');
+    if (rHost) rHost.innerHTML = ((rHost.clientWidth || 560) < 400) ? q6RespChart(st, true) : q6RespChart(st, false);
+    if ($('resp-chart-note')) $('resp-chart-note').innerHTML = 'You are writing to <b>' + esc(pl.en) + '</b> — ' + (function(){ for (var i = 0; i < Q6_RESP.length; i++) if (Q6_RESP[i].id === st.platform) return esc(Q6_RESP[i].route) + ', ' + esc(Q6_RESP[i].w); return '—'; })() + '. Bars are a log scale of typical hours; typical times from the platforms’ published help pages, checked December 2026 — not guarantees.';
+
+    q6State = {st: st, gm: gm, fx: fx, shortEn: shortEnNow};
+
+    // Markdown add-on for "Copy everything"
+    var M = [];
+    M.push('- **Gates: ' + gm.passed + ' of 5 pass** — ' + gm.rows.map(function(r){ return r.name + ' ' + (r.pass ? 'pass' : 'FAIL') + ' (' + r.val + ')'; }).join(' · '));
+    M.push('');
+    M.push('**Fix #1 — ' + fx.title + '**');
+    M.push(q6Strip(fx.text));
+    fx.checks.forEach(function(ch, i){ M.push((i + 1) + '. ' + ch.tag + ' — ' + q6Strip(ch.text)); });
+    M.push('Note: ' + q6Strip(fx.note));
+    M.push('');
+    q6MdAdd = M.join('\n');
+
+    // one-page print summary
+    function rows(arr){ return arr.map(function(r){ return '<tr><td>' + r[0] + '</td><td class="qnum">' + r[1] + '</td></tr>'; }).join(''); }
+    if ($('pr-title')) $('pr-title').textContent = 'Support escalation brief — ' + pl.en + ' · ' + it.en;
+    if ($('pr-meta')) $('pr-meta').textContent = 'Prepared ' + q6Today() + ' · ' + (PU[st.purpose] || PU.first).short + ' · gates ' + gm.passed + ' of 5 · evidence ' + st.ticked + ' of ' + st.items.length;
+    if ($('pr-in')) $('pr-in').innerHTML = rows([
+      ['Account', esc(st.account || '—')],
+      ['Issue', esc(it.en)],
+      ['Started', esc(st.started || '—')],
+      ['Ticket / previous ticket', esc(st.ticket || '—')],
+      ['Error shown', esc(q6Short(st.error, 120) || '—')],
+      ['What happens', esc(q6Short(st.what, 160) || '—')],
+      ['Tried', String(st.tried.length) + ' steps']
+    ]);
+    if ($('pr-out')) $('pr-out').innerHTML = rows([
+      ['Gates passed', gm.passed + ' of 5'],
+      ['Evidence ticked', st.ticked + ' of ' + st.items.length],
+      ['Tried steps', String(st.tried.length)],
+      ['Account ID check', st.val.ok ? 'format OK' : 'check the format'],
+      ['Required fields', gm.filled + ' of 4'],
+      ['Tickets / date', (st.ticket ? 'ticket given' : 'no ticket') + ' · ' + (st.started ? 'date given' : 'no date')]
+    ]);
+    if ($('pr-verdict')) $('pr-verdict').innerHTML = '<b>' + gm.passed + ' of 5 gates pass.</b> ' + q6GateText(st, gm);
+    if ($('pr-ev')) $('pr-ev').innerHTML = q6EvChart(st, false);
+    if ($('pr-resp')) $('pr-resp').innerHTML = q6RespChart(st, false);
+    if ($('pr-fix')) $('pr-fix').innerHTML = '<b>Fix #1 — ' + esc(fx.title) + '.</b> ' + fx.text;
+    if ($('pr-check')) $('pr-check').innerHTML = fx.checks.map(function(ch, i){ return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(ch.tag) + '</b> — ' + q6Strip(ch.text) + '</td></tr>'; }).join('');
+    if ($('pr-script')) $('pr-script').innerHTML = shortEnNow ? '<b>Short script (live chat):</b> ' + esc(shortEnNow) : '—';
+  }
+
   function render(){
     var platform = value("sb-platform") || "meta";
     var issue = value("sb-issue") || "restricted";
@@ -1045,7 +1478,9 @@
         '<p class="sb-path__src">Routes and response times from the platform\'s published help pages, checked December 2026. Typical times, not guarantees — platforms change queues and hours without notice.</p>';
     }
 
+    q6Render(shortEn);
     cur = {summary: summary, ev: evText, en: en, ko: ko, shortEn: shortEn, shortKo: shortKo, md: md};
+    if (q6MdAdd) cur.md = cur.md.replace('\n---\nWritten in the browser', '\n' + q6MdAdd + '\n---\nWritten in the browser');
   }
 
   var FIELDS = ["sb-platform","sb-purpose","sb-account","sb-issue","sb-ticket","sb-started","sb-what","sb-error","sb-name"];
@@ -1139,6 +1574,10 @@
       });
     })(copyBtns[q]);
   }
+
+
+  if ($('copy-json')) $('copy-json').addEventListener('click', function(){ q6Copy(q6Json(), 'JSON copied — brief, evidence, gates and Fix #1 together.'); });
+  if ($('print-btn')) $('print-btn').addEventListener('click', function(){ if (window.print) window.print(); });
 
   var copyAll = $("sb-copy-all");
   if (copyAll){

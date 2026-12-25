@@ -118,6 +118,60 @@
   .table-mini .c-conv,.table-mini .c-cpa{display:none}
   .cause-amt{font-size:18px}
 }
+
+/* — 2026-12-25 P2 quality layer: five gates, Fix #1, gate-dollar chart, print summary — */
+.qstage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.qpill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.qpill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.qpill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.qpill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.qpill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.qstage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.qstage p b{color:var(--ink)}
+.qgate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.qgate-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.qgate-row .qgate-name{font-weight:600;color:var(--ink);font-size:12px}
+.qgate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.qgate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.qgate-row.is-fail .qgate-bar i{background:#a8432a}
+.qgate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.qfix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.qstage .qfix-title{color:var(--ink)}
+.qchecklist{margin:12px 0 0;padding-left:20px}
+.qchecklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.qchecklist li b{color:var(--ink)}
+.qchk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.qchart{margin:12px 0 0;border:1px solid var(--rule);background:#fff;padding:10px 12px 8px}
+.qchart svg{display:block;width:100%;height:auto}
+.qtoast{font-size:12px;color:var(--green, #2c6b45);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .qgate-row{grid-template-columns:minmax(0,1fr) minmax(0,auto);grid-template-areas:"n v" "b b";gap:3px 8px}
+  .qgate-name{grid-area:n}
+  .qgate-val{grid-area:v;white-space:normal;text-align:right;max-width:200px;overflow-wrap:anywhere}
+  .qgate-bar{grid-area:b}
+  .qgate-row .qgate-name{font-size:11px}
+  .qgate-val{font-size:10.5px}
+  .qfix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:16px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.2px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9px;color:#6e6a63;margin:0 0 5px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.6px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:7.9px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.qnum{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:7.9px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .qchart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .qchart svg{display:block;width:100%;height:auto}
+  #print-summary .pr-fine{font-size:7.8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Meta vs GA4 Attribution Discrepancy Checker","url":"https://hmadae.github.io/tools/attribution-discrepancy-checker.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser checker for the gap between Meta or TikTok Ads Manager, GA4 and the Shopify or backend truth. Enter the ad spend, the platform conversions, revenue and ROAS, the GA4 conversions and revenue, and the actual orders and net revenue; then the retargeting share, the 1-day view share, the cookie and iOS consent rate, the return rate and whether the platform or GA4 deduct returns and discount codes. Get the platform overstatement split into view-through, cross-device and cookie loss, UTM and Direct misattribution and cancelled or returned orders in dollars, a waterfall chart, the true blended MER, the safe ROAS line from your contribution margin, a verdict on which number to budget on, and one-click Markdown for Slack or Notion. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-21","availability":"https://schema.org/InStock"},"featureList":["Three receipts: Meta or TikTok Ads Manager conversions and revenue with ROAS, GA4 conversions and revenue with ROAS, and actual Shopify or backend orders and net revenue with blended MER","Overstatement split into four causes in dollars: view-through overstatement, cross-device and cookie loss, UTM or Direct misattribution and cancelled or returned orders not deducted","An SVG waterfall chart from the platform-reported revenue down the four causes to the actual backend revenue, with GA4 reported as a reference line","True blended MER (actual net revenue divided by ad spend), platform overstatement in dollars and percent of platform revenue, and GA4 coverage of actual revenue, before and after refunds","Safe ROAS line from the contribution margin and a net profit target (1 / (margin - target)), with the break-even ROAS (1 / margin) beside it","An SVG ROAS ladder that plots GA4, the blended MER and the platform against the safe and break-even lines","Verdict on which number to run the budget decision on, based on where the safe ROAS line sits inside the GA4 to platform band","Selector inputs for retargeting share, 1-day view share, cookie and iOS consent rate, return rate, discount depth, and whether the platform deducts returns, reports pre-discount values or GA4 deducts refunds","A three-source comparison table with conversions, revenue, ROAS, CPA and distance to the safe line, plus GA4 net of refunds","One-click Markdown summary for Slack or Notion","Three one-click presets: skincare on Meta and GA4, an impulse buy on TikTok with heavy view-through, and clean reconciled books","Runs entirely in the browser - no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Meta vs GA4 attribution discrepancy checker"}]}</script>
@@ -276,6 +330,18 @@
           <p id="verdict-text">—</p>
         </div>
 
+
+        <h2 style="margin-top:20px">The five gates</h2>
+        <div class="qstage" id="gates">
+          <span class="qpill qpill--neutral" id="gate-pill">THE FIVE GATES</span>
+          <div class="qgate-rows" id="gate-rows">—</div>
+          <p id="gate-text">Enter the three receipts on the left to score the five gates: platform–GA4 gap ≤ 15%, actual MER ≥ break-even, view-through ≤ 20%, cookie / iOS loss ≤ 10%, and returns and discount codes reflected.</p>
+        </div>
+
+        <h2 style="margin-top:20px">What each failing gate puts back a month</h2>
+        <div class="qchart" id="gate-chart"><p class="calc-note" style="margin:0">—</p></div>
+        <p class="calc-note" id="gate-chart-note">—</p>
+
         <h2 style="margin-top:20px">Where the platform's number goes</h2>
         <div class="chart" id="wf-chart">—</div>
         <p class="calc-note" id="wf-note">—</p>
@@ -297,9 +363,22 @@
         </div>
         <p class="calc-note" id="src-note">—</p>
 
-        <div class="btn-row btn-row--tight">
-          <button class="btn btn--accent btn--sm" type="button" id="copy-summary">Copy Markdown summary</button>
+
+        <h2 style="margin-top:20px">Fix #1 and this period’s three checks</h2>
+        <div class="qstage" id="fixcard">
+          <span class="qpill qpill--bad" id="fix-pill">FIX #1</span>
+          <div class="qfix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="qchecklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
         </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-btn">Print summary</button>
+        </div>
+        <p class="qtoast" id="qtoast" role="status" aria-live="polite"></p>
         <p class="toast" id="toast" role="status" aria-live="polite"></p>
         <noscript><p class="calc-note" style="color:#8f3823">The checker needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
 
@@ -534,6 +613,26 @@
     </div>
   </div>
 </footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · META vs GA4 ATTRIBUTION DISCREPANCY CHECKER</p>
+  <p class="pr-title">The three receipts, the five gates and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The receipts and the mix</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The verdict</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="qchart" id="pr-wf"></div>
+    <div class="qchart" id="pr-band"></div>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This period’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <table style="margin-top:3px"><thead><tr><th>Gap cause</th><th>Dollars</th><th>Share</th><th>Weight</th></tr></thead><tbody id="pr-cause"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the numbers entered on this page — not a promise of a result. The four causes allocate the measured platform − backend gap by weights printed on the cause cards. hmadae.github.io/tools/attribution-discrepancy-checker.html</p>
+</section>
+
 <script>
 (function(){
   'use strict';
@@ -982,6 +1081,304 @@
     $('src-note').innerHTML = '*GA4 net of refunds removes the ' + Math.round(m.rho * 100) + '% return rate from the GA4 purchase count and revenue — GA4 does not deduct refunds itself. “vs safe line” is ROAS ÷ ' + (m.safeROAS != null ? mult(m.safeROAS) : '—') + ' − 1. CPA = spend ÷ conversions. Blended MER = actual net revenue ÷ total ad spend (' + usd(m.spend) + ').';
 
     LAST = m;
+    q10Render(m);
+  }
+
+
+  // ==== 2026-12-25 P2 quality layer: five gates, Fix #1, gate-dollar chart, print summary, JSON / Markdown ====
+  var Q10_GAP = 0.15, Q10_VT = 0.20, Q10_COOKIE = 0.10;
+  var q10Last = null;
+
+  function q10Clamp(x){ return Math.max(0, Math.min(1, x)); }
+  function q10r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function q10Short(s, n){ s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  function q10Strip(h){ return String(h == null ? '' : h).replace(/<[^>]+>/g, ''); }
+  function q10Today(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function q10Pct(x, d){ return (x == null || !isFinite(x)) ? '—' : (x * 100).toFixed(d == null ? 1 : d) + '%'; }
+  function q10CauseName(id){ for (var i = 0; i < CAUSES.length; i++) if (CAUSES[i].id === id) return CAUSES[i].name; return id; }
+
+  function q10GateModel(m){
+    var gapShare = (m.pROAS != null && m.pROAS > 0 && m.gROAS != null) ? Math.max(0, (m.pROAS - m.gROAS) / m.pROAS) : null;
+    var g1 = gapShare != null && gapShare <= Q10_GAP + 1e-9;
+    var g2 = (m.mROAS != null && m.beROAS != null) ? m.mROAS >= m.beROAS - 1e-9 : false;
+    var g3 = m.v <= Q10_VT + 1e-9;
+    var loss = 1 - m.c;
+    var g4 = loss <= Q10_COOKIE + 1e-9;
+    var retOk = m.pdeduct || m.rho <= 1e-9;
+    var discOk = (!m.grossdisc) || m.delta <= 1e-9;
+    var g5 = retOk && discOk;
+    var rows = [
+      {name: 'Platform–GA4 gap', pass: g1, bar: (gapShare == null) ? 0 : (gapShare > 0 ? q10Clamp(Q10_GAP / gapShare) : 1), val: (gapShare == null ? '—' : (gapShare * 100).toFixed(1) + '%') + ' vs 15%'},
+      {name: 'Actual MER ≥ break-even', pass: g2, bar: (m.mROAS != null && m.beROAS != null && m.beROAS > 0) ? q10Clamp(m.mROAS / m.beROAS) : 0, val: mult(m.mROAS) + ' vs ' + mult(m.beROAS)},
+      {name: 'View-through share', pass: g3, bar: m.v > 0 ? q10Clamp(Q10_VT / m.v) : 1, val: (m.v * 100).toFixed(1) + '% vs 20%'},
+      {name: 'Cookie / iOS loss', pass: g4, bar: loss > 0 ? q10Clamp(Q10_COOKIE / loss) : 1, val: (loss * 100).toFixed(1) + '% vs 10% (consent ' + Math.round(m.c * 100) + '%)'},
+      {name: 'Returns / discount', pass: g5, bar: (retOk ? 0.5 : 0) + (discOk ? 0.5 : 0), val: (retOk ? 'returns OK' : 'returns kept') + ' · ' + (discOk ? 'post-discount' : 'pre-discount')}
+    ];
+    var passed = 0;
+    rows.forEach(function(r){ if (r.pass) passed++; });
+    // dollars each failing gate is worth a month
+    var revGap = Math.max(0, (m.prev || 0) - (m.grev || 0));
+    var eff = {g1: 0, g2: 0, g3: 0, g4: 0, g5: 0};
+    if (!g1) eff.g1 = (m.amt.cd || 0) + (m.amt.ud || 0);
+    if (!g2) eff.g2 = Math.max(0, m.spend - m.arev * m.margin);
+    if (!g3) eff.g3 = Math.max(0, (m.v - Q10_VT) * m.prev);
+    if (!g4) eff.g4 = (loss > 0) ? (m.amt.cd || 0) * (loss - Q10_COOKIE) / loss : 0;
+    if (!g5) eff.g5 = Math.max(0, m.amt.cr || 0);
+    return {rows: rows, passed: passed, gapShare: gapShare, loss: loss, retOk: retOk, discOk: discOk, eff: eff,
+            g1: g1, g2: g2, g3: g3, g4: g4, g5: g5, revGap: revGap};
+  }
+
+  function q10GateRowsHtml(gm){
+    var out = '';
+    gm.rows.forEach(function(r){
+      out += '<div class="qgate-row' + (r.pass ? '' : ' is-fail') + '"><span class="qgate-name">' + esc(r.name) + '</span>' +
+        '<span class="qgate-bar"><i style="width:' + Math.round(q10Clamp(r.bar) * 100) + '%"></i></span>' +
+        '<span class="qgate-val">' + esc(r.val) + '</span></div>';
+    });
+    return out;
+  }
+
+  function q10GateText(m, gm){
+    if (!(m.spend > 0) || !(m.prev > 0) || !(m.arev > 0)) {
+      return 'Enter the ad spend, the platform revenue and the actual net revenue on the left — the five gates need the three receipts before they can score anything.';
+    }
+    var fails = [];
+    if (!gm.g1) fails.push('platform–GA4 gap (' + (gm.gapShare == null ? '—' : (gm.gapShare * 100).toFixed(1) + '%') + ' of platform revenue against the 15% line)');
+    if (!gm.g2) fails.push('actual MER (' + mult(m.mROAS) + ' against the ' + mult(m.beROAS) + ' break-even)');
+    if (!gm.g3) fails.push('view-through share (' + (m.v * 100).toFixed(1) + '% against the 20% line)');
+    if (!gm.g4) fails.push('cookie / iOS loss (' + (gm.loss * 100).toFixed(1) + '% against the 10% line, consent ' + Math.round(m.c * 100) + '%)');
+    if (!gm.g5) fails.push('returns / discount (' + (gm.retOk ? '' : 'the platform still counts returns') + (gm.retOk ? '' : (gm.discOk ? '' : ' and ')) + (gm.discOk ? '' : 'reports pre-discount value') + ')');
+    if (!fails.length) {
+      return 'All five gates pass: GA4 sees ' + mult(m.gROAS) + ' against the platform’s ' + mult(m.pROAS) + ' (' + (gm.gapShare * 100).toFixed(1) + '% gap, line 15%), the blended MER of ' + mult(m.mROAS) + ' clears the ' + mult(m.beROAS) + ' break-even, view-through is ' + (m.v * 100).toFixed(1) + '% (line 20%), cookie / iOS loss is ' + (gm.loss * 100).toFixed(1) + '% (line 10%), and the platform already reflects returns and discount codes.';
+    }
+    return 'Fails: ' + fails.join('; ') + '. Gates: platform–GA4 gap ≤ 15% · actual MER ≥ break-even · view-through ≤ 20% · cookie / iOS loss ≤ 10% · returns and discount reflected.';
+  }
+
+  function q10GateChartSvg(gm, compact){
+    var W = compact ? 340 : 560;
+    var names = compact
+      ? ['GA4 gap', 'Backend MER', 'View-through', 'Cookie loss', 'Returns / disc.']
+      : ['Platform–GA4 gap', 'Backend MER ≥ break-even', 'View-through share', 'Cookie / iOS loss', 'Returns / discount'];
+    var keys = ['g1', 'g2', 'g3', 'g4', 'g5'];
+    var x0 = compact ? 96 : 152, x1 = compact ? 268 : 468;
+    var top = compact ? 28 : 30, rowH = compact ? 28 : 30;
+    var H = top + rowH * 5 + 4;
+    var maxE = 1;
+    keys.forEach(function(k){ if (gm.eff[k] > maxE) maxE = gm.eff[k]; });
+    function w(v){ return Math.max(0, Math.min(1, v / maxE)) * (x1 - x0); }
+    var aria = 'Dollar effect a month of each gate: ' + keys.map(function(k, i){ return names[i] + ' ' + (gm[k] ? 'pass' : 'fail') + ' $' + grp(gm.eff[k]); }).join(', ') + '.';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    s += '<text x="0" y="12" font-size="' + (compact ? 9.5 : 10) + '" fill="#8e8981" letter-spacing="' + (compact ? 0.6 : 1.2) + '">' + (compact ? '$ A MONTH · FAILING GATE = ACCENT' : 'DOLLARS A MONTH · ACCENT = FAILING GATE') + '</text>';
+    keys.forEach(function(k, i){
+      var y = top + rowH * i, pass = gm[k], v = gm.eff[k];
+      var bw = pass ? 0 : w(v);
+      s += '<text x="0" y="' + (y + 13) + '" font-size="' + (compact ? 11 : 12) + '" fill="' + (pass ? '#6e6a63' : '#3a3a40') + '"' + (pass ? '' : ' font-weight="600"') + '>' + esc(names[i]) + '</text>';
+      s += '<rect x="' + x0 + '" y="' + (y + 2) + '" width="' + (x1 - x0) + '" height="14" fill="#f4f1ec"></rect>';
+      if (bw > 0) s += '<rect x="' + x0 + '" y="' + (y + 2) + '" width="' + bw.toFixed(1) + '" height="14" fill="#a8432a"></rect>';
+      var lab = pass ? 'pass' : (v > 0 ? '$' + grp(v) : '$0');
+      s += '<text x="' + (x1 + 6) + '" y="' + (y + 14) + '" font-size="' + (compact ? 9.5 : 10.5) + '" font-weight="600" fill="' + (pass ? '#6e6a63' : '#8f3823') + '">' + lab + '</text>';
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function q10FixModel(m, gm){
+    var fx = {pill: 'FIX #1', pillCls: 'qpill--bad', title: '', text: '', checks: [], note: '', effect: 0, key: '', eff: gm.eff};
+    var keys = ['g1', 'g2', 'g3', 'g4', 'g5'], best = '', bv = -1;
+    keys.forEach(function(k){ if (!gm[k] && gm.eff[k] > bv + 1e-9) { bv = gm.eff[k]; best = k; } });
+    var tc = topCause(m);
+    var tcName = tc ? tc.name : '—';
+    var tcAmt = tc ? (m.amt[tc.id] || 0) : 0;
+    var tcShare = tc ? (m.shares[tc.id] || 0) : 0;
+
+    if (!best) {
+      fx.pill = 'NO FAILING GATE'; fx.pillCls = 'qpill--good';
+      fx.title = 'All five gates pass — run the budget on the blended MER and keep the gap on a watch list';
+      fx.text = 'GA4 sees ' + mult(m.gROAS) + ' against the platform’s ' + mult(m.pROAS) + ' (' + (gm.gapShare == null ? '—' : (gm.gapShare * 100).toFixed(1) + '%') + ' gap), the blended MER of ' + mult(m.mROAS) + ' clears the ' + mult(m.beROAS) + ' break-even, view-through is ' + (m.v * 100).toFixed(1) + '% and cookie / iOS loss is ' + (gm.loss * 100).toFixed(1) + '%. The largest cause of the remaining gap is ' + tcName.toLowerCase() + ' (' + usd(tcAmt) + ', ' + fmtPct(tcShare) + ') — watch it, do not rebuild tracking for it.';
+      fx.checks = [
+        {tag: 'BUDGET · NOW', text: '<b>Run the budget decision on the blended MER</b> — ' + mult(m.mROAS) + ' against the ' + mult(m.safeROAS) + ' safe line; platform ROAS ranks creatives, GA4 reads on-site behaviour.'},
+        {tag: 'WATCH · WEEKLY', text: '<b>Log the spread every Monday</b> — platform ' + mult(m.pROAS) + ' − GA4 ' + mult(m.gROAS) + ' = ' + mult(m.spread) + '; a move of more than 3 points means the mix changed, not the truth.'},
+        {tag: 'NEXT · MONTHLY', text: '<b>Re-run after the next campaign launch</b> — new audiences and new UTM links are where a clean tracking setup usually breaks.'}
+      ];
+      fx.note = 'No gate is failing on these inputs, so there is no dollar effect to rank.';
+      fx.effect = 0;
+      return fx;
+    }
+    fx.key = best;
+    fx.effect = gm.eff[best];
+    if (best === 'g1') {
+      var fixable = (m.amt.cd || 0) + (m.amt.ud || 0);
+      fx.title = 'Close the platform–GA4 gap: ' + (gm.gapShare * 100).toFixed(1) + '% of platform revenue GA4 cannot see (line 15%)';
+      fx.text = 'Platform ROAS <b>' + mult(m.pROAS) + '</b> against GA4 <b>' + mult(m.gROAS) + '</b> — ' + usd(gm.revGap) + ' a month the platform claims and GA4 cannot attribute. Of the ' + usd(m.gap) + ' overstatement, <b>' + usd(fixable) + '</b> sits in tracking that can be repaired: cookie / cross-device ' + usd(m.amt.cd) + ' and UTM / Direct ' + usd(m.amt.ud) + '. The largest single cause is <b>' + esc(tcName) + '</b> at ' + usd(tcAmt) + ' (' + fmtPct(tcShare) + ' of the gap). Run the budget on the blended MER ' + mult(m.mROAS) + ' until GA4 ROAS lands within 15% of the platform’s.';
+      fx.checks = [
+        {tag: 'TRACKING · THIS WEEK', text: '<b>Consent Mode v2 and server-side events</b> — Meta Conversions API / TikTok Events API, so the ' + usd(m.amt.cd) + ' cookie and cross-device gap has a second path back to the platform.'},
+        {tag: 'TAGS · THIS WEEK', text: '<b>UTM on every paid link, bio link and email</b> — utm_source, utm_medium and utm_campaign; the ' + usd(m.amt.ud) + ' that lands in Direct is the other half of the repairable gap.'},
+        {tag: 'RE-RUN · DAY 14', text: '<b>Re-run this checker after 14 days</b> — the gate passes when GA4 ROAS is within 15% of the platform’s (' + mult(m.pROAS * 0.85) + ' or better on these numbers).'}
+      ];
+      fx.note = 'Dollar effect = the cookie / cross-device and UTM / Direct dollars in the gap split — the part a tracking fix can actually recover.';
+    } else if (best === 'g2') {
+      var spendNeed = m.arev * m.margin;
+      var marginNeed = m.mROAS != null && m.mROAS > 0 ? 1 / m.mROAS * 100 : null;
+      fx.title = 'The backend does not clear break-even — MER ' + mult(m.mROAS) + ' against ' + mult(m.beROAS) + ' (margin ' + Math.round(m.margin * 100) + '%)';
+      fx.text = 'At a ' + Math.round(m.margin * 100) + '% contribution margin, break-even MER is 1 ÷ margin = <b>' + mult(m.beROAS) + '</b>. Actual net revenue ' + usd(m.arev) + ' leaves ' + usd(spendNeed) + ' of contribution against ' + usd(m.spend) + ' of ad spend — <b>' + signedUsd(m.arev * m.margin - m.spend) + ' a month</b>. Attribution repair does not fix this; spend or margin does.';
+      fx.checks = [
+        {tag: 'SPEND · THIS WEEK', text: '<b>Cut to the backend-confirmed spend</b> — ' + usd(spendNeed) + ' is what this revenue can pay for; the other ' + usd(Math.max(0, m.spend - spendNeed)) + ' is the loss on these numbers.'},
+        {tag: 'MARGIN · THIS WEEK', text: '<b>Or lift contribution</b> — at MER ' + mult(m.mROAS) + ' the break-even margin is ' + (marginNeed != null ? marginNeed.toFixed(1) + '%' : '—') + ' against the ' + Math.round(m.margin * 100) + '% you run today (AOV ' + usd(m.aord > 0 ? m.arev / m.aord : 0, 2) + ' × margin, or a lower refund rate).'},
+        {tag: 'RE-RUN · WEEK 2', text: '<b>Re-run after the cut lands</b> — the gate passes when actual net revenue ÷ spend is at or above ' + mult(m.beROAS) + '.'}
+      ];
+      fx.note = 'Dollar effect = ad spend minus the contribution the backend revenue actually leaves — the loss the gate is pointing at.';
+    } else if (best === 'g3') {
+      var vtOver = (m.v - Q10_VT) * m.prev;
+      fx.title = 'Switch the budget view to 7-day click — view-through is ' + (m.v * 100).toFixed(1) + '% of platform revenue (line 20%)';
+      fx.text = 'On ' + usd(m.prev) + ' of platform-reported revenue, ' + (m.v * 100).toFixed(1) + '% is 1-day-view credit — <b>' + usd(vtOver) + '</b> above the 20% line. View-through credit is largest on retargeting audiences (retargeting share ' + Math.round(m.r * 100) + '%), who were already in the funnel: the gap split puts ' + usd(m.amt.vt) + ' in view-through.';
+      fx.checks = [
+        {tag: 'REPORT · THIS WEEK', text: '<b>Report on 7-day click (click-only) in Ads Manager</b> and treat 1-day view as an upper-bound planning number only.'},
+        {tag: 'RETARGETING · THIS WEEK', text: '<b>Check the retargeting share</b> — ' + Math.round(m.r * 100) + '% of platform revenue is warm audience; at the safe line those orders are credited twice, once to retargeting and once to the first touch.'},
+        {tag: 'RE-RUN · DAY 14', text: '<b>Re-run with the view-through share under 20%</b> — the gate clears when the 1-day-view slice of platform revenue is 20% or less.'}
+      ];
+      fx.note = 'Dollar effect = the view-through dollars above the 20% line on the platform’s reported revenue.';
+    } else if (best === 'g4') {
+      var cookieOver = (gm.loss - Q10_COOKIE);
+      fx.title = 'Cookie / iOS consent is ' + Math.round(m.c * 100) + '% — the loss line is 10% (you lose ' + (gm.loss * 100).toFixed(1) + '%)';
+      fx.text = 'GA4 can tie <b>' + Math.round(m.c * 100) + '%</b> of sessions to the ad click; the other ' + (gm.loss * 100).toFixed(1) + '% are lost to declined consent, iOS ATT or a cross-device checkout — <b>' + usd(m.amt.cd) + '</b> of the gap, and ' + usd(gm.eff.g4) + ' above the 10% line. The platform fills the same hole with modelled or cross-device credit, so one missing cookie widens the gap from both sides.';
+      fx.checks = [
+        {tag: 'TRACKING · THIS WEEK', text: '<b>Turn on Consent Mode v2 and server-side events</b> — Meta Conversions API / TikTok Events API give the ' + (gm.loss * 100).toFixed(1) + '% without a cookie a second way to report the order.'},
+        {tag: 'MEASURE · THIS WEEK', text: '<b>Read GA4 modelled conversions as a range</b>, never as a channel revenue line, until the consent rate clears ' + (100 - Q10_COOKIE * 100) + '%.'},
+        {tag: 'RE-RUN · DAY 14', text: '<b>Re-run this checker after 14 days</b> — the gate passes when cookie / iOS loss is 10% or less (' + (cookieOver * 100).toFixed(1) + ' points to close on these numbers).'}
+      ];
+      fx.note = 'Dollar effect = the cookie / cross-device dollars above the 10% loss line in the gap split.';
+    } else {
+      fx.title = 'The platform still counts returns or pre-discount values — ' + usd(m.amt.cr) + ' of the gap';
+      fx.text = 'The backend books ' + usd(m.arev) + ' after refunds; the platform keeps what was cancelled' + (gm.retOk ? ' (returns already deducted)' : ' (returns ' + (m.rho * 100).toFixed(1) + '% of revenue)') + (gm.discOk ? ', and the purchase value is post-discount.' : ' and reports the value before the ' + Math.round(m.delta * 100) + '% discount code.') + ' The gap split puts <b>' + usd(m.amt.cr) + '</b> in cancelled orders and discount value that never became revenue.';
+      fx.checks = [
+        {tag: 'EVENTS · THIS WEEK', text: '<b>Send refund and cancellation events back to the platform</b> — Meta Conversions API, TikTok events or a Shopify order webhook with the refunded amount.'},
+        {tag: 'VALUE · THIS WEEK', text: '<b>Set the purchase value to the amount paid after the code</b> — a pixel that fires before the discount sits in the claim too.'},
+        {tag: 'RE-RUN · DAY 14', text: '<b>Re-run this checker after 14 days</b> — the gate passes when the platform deducts returns and reports post-discount value.'}
+      ];
+      fx.note = 'Dollar effect = the cancelled / returns and discount dollars in the gap split.';
+    }
+    return fx;
+  }
+
+  function q10Json(){
+    if (!q10Last) return '{}';
+    var m = q10Last.m, gm = q10Last.gm, fx = q10Last.fx;
+    var amt = {};
+    CIDS.forEach(function(k){ amt[k] = {cause: q10CauseName(k), dollars: Math.round(m.amt[k]), sharePct: q9num(m.shares[k])}; });
+    return JSON.stringify({
+      tool: 'attribution-discrepancy-checker', generated: q10Today(), currency: 'USD',
+      inputs: {spend: m.spend, platformConversions: m.pconv, platformRevenue: m.prev, ga4Conversions: m.gconv, ga4Revenue: m.grev, actualOrders: m.aord, actualNetRevenue: m.arev,
+        retargetingSharePct: Math.round(m.r * 100), viewThroughSharePct: Math.round(m.v * 100), consentPct: Math.round(m.c * 100), returnRatePct: q9num(m.rho * 100), discountPct: Math.round(m.delta * 100), marginPct: Math.round(m.margin * 100), netTargetPct: Math.round(m.target * 100), platformDeductsReturns: m.pdeduct, platformPreDiscount: m.grossdisc},
+      outputs: {platformRoas: q10r2(m.pROAS), ga4Roas: q10r2(m.gROAS), blendedMer: q10r2(m.mROAS), overstatement: Math.round(m.over), overstatementPct: q10r2(m.overPct), ga4CoveragePct: q10r2(m.cov), safeRoas: q10r2(m.safeROAS), breakEvenRoas: q10r2(m.beROAS), spread: q10r2(m.spread), trueCpa: q10r2(m.aCPA)},
+      gapSplit: amt,
+      gates: gm.rows.map(function(r){ return {name: r.name, pass: r.pass, value: r.val}; }),
+      gatesPassed: gm.passed,
+      fix: {key: fx.key, title: fx.title, text: q10Strip(fx.text), dollarEffect: Math.round(fx.effect), checks: fx.checks.map(function(ch){ return {tag: ch.tag, text: q10Strip(ch.text)}; })},
+      verdict: m.verdict.pill
+    }, null, 2);
+  }
+  function q9num(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10) / 10; }
+
+  function q10Markdown(m, gm, fx){
+    var L = [];
+    L.push('**Attribution Discrepancy Checkup — Meta vs GA4 vs backend**');
+    L.push('');
+    L.push('ROAS: platform **' + mult(m.pROAS) + '** · GA4 ' + mult(m.gROAS) + ' · blended MER (actual) **' + mult(m.mROAS) + '** (' + usd(m.arev) + ' ÷ ' + usd(m.spend) + ' spend)');
+    if (m.over > 0) {
+      L.push('Platform overstatement: **' + usd(m.over) + '** (' + fmtPct(m.overPct) + ' of platform revenue) · GA4 coverage: ' + fmtPct(m.cov) + (m.gdeduct ? '' : ' (' + fmtPct(m.covNet) + ' net of refunds)'));
+    } else {
+      L.push('Platform overstatement: none — the platform reports ' + usd(m.prev) + ' against ' + usd(m.arev) + ' booked by the backend · GA4 coverage: ' + fmtPct(m.cov) + (m.gdeduct ? '' : ' (' + fmtPct(m.covNet) + ' net of refunds)'));
+    }
+    L.push('Safe ROAS line: **' + mult(m.safeROAS) + '** (break-even ' + mult(m.beROAS) + ' · ' + Math.round(m.margin * 100) + '% margin, ' + Math.round(m.target * 100) + '% net profit target)');
+    L.push('Verdict: **' + m.verdict.pill + '** — ' + m.verdict.text.replace(/\*\*/g, ''));
+    L.push('');
+    if (m.gap > 0) {
+      L.push('**Gap split — ' + usd(m.gap) + '**');
+      CAUSES.forEach(function(c){ L.push('- ' + c.name + ': ' + usd(m.amt[c.id]) + ' (' + fmtPct(m.shares[c.id]) + ')'); });
+      L.push('');
+    }
+    L.push('- **Gates: ' + gm.passed + ' of 5 pass** — ' + gm.rows.map(function(r){ return r.name + ' ' + (r.pass ? 'pass' : 'FAIL') + ' (' + r.val + ')'; }).join(' · '));
+    L.push('');
+    L.push('**Fix #1 — ' + fx.title + '**');
+    L.push(q10Strip(fx.text));
+    fx.checks.forEach(function(ch, i){ L.push((i + 1) + '. ' + ch.tag + ' — ' + q10Strip(ch.text)); });
+    L.push('Note: ' + q10Strip(fx.note));
+    L.push('');
+    L.push('Sources: platform ' + grp(m.pconv) + ' conv / ' + usd(m.prev) + ' · GA4 ' + grp(m.gconv) + ' / ' + usd(m.grev) + ' · actual ' + grp(m.aord) + ' orders / ' + usd(m.arev) + ' net');
+    L.push('Mix: retargeting ' + Math.round(m.r * 100) + '% · view-through ' + Math.round(m.v * 100) + '% · cookie/iOS consent ' + Math.round(m.c * 100) + '% · returns ' + (m.rho * 100).toFixed(1).replace(/\.0$/, '') + '% · discount ' + Math.round(m.delta * 100) + '%' + (m.pdeduct ? ' · platform deducts returns' : ' · platform keeps returns') + (m.grossdisc ? ' · platform reports pre-discount' : '') + (m.gdeduct ? ' · GA4 deducts refunds' : ''));
+    L.push('Share link: ' + location.href);
+    L.push('Free Meta vs GA4 Attribution Discrepancy Checker — https://hmadae.github.io/tools/attribution-discrepancy-checker.html');
+    return L.join('\n');
+  }
+
+  function later10(fn, ms){ if (typeof setTimeout === 'function') setTimeout(fn, ms); }
+  function q10Copy(text, msg){
+    function done(){ toast(msg); var t = $('qtoast'); if (t) { t.textContent = msg; later10(function(){ if (t.textContent === msg) t.textContent = ''; }, 2600); } }
+    function fb(){
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fb); else fb();
+  }
+
+  function q10Render(m){
+    var gm = q10GateModel(m);
+    var fx = q10FixModel(m, gm);
+
+    var gp = $('gate-pill');
+    if (gp) {
+      if (gm.passed === 5) { gp.textContent = '5 OF 5 GATES PASS'; gp.className = 'qpill qpill--good'; }
+      else if (gm.passed >= 3) { gp.textContent = gm.passed + ' OF 5 GATES PASS'; gp.className = 'qpill qpill--warn'; }
+      else { gp.textContent = gm.passed + ' OF 5 GATES PASS'; gp.className = 'qpill qpill--bad'; }
+    }
+    if ($('gate-rows')) $('gate-rows').innerHTML = q10GateRowsHtml(gm);
+    if ($('gate-text')) $('gate-text').innerHTML = q10GateText(m, gm);
+
+    var gcHost = $('gate-chart');
+    if (gcHost) gcHost.innerHTML = ((gcHost.clientWidth || 560) < 400) ? q10GateChartSvg(gm, true) : q10GateChartSvg(gm, false);
+    if ($('gate-chart-note')) {
+      var bestKey = fx.key, bestEff = fx.effect;
+      $('gate-chart-note').innerHTML = bestKey
+        ? 'Accent bars are the failing gates, in the dollars each puts back a month; the largest is <b>' + esc(gm.rows[['g1', 'g2', 'g3', 'g4', 'g5'].indexOf(bestKey)].name) + '</b> at ' + usd(bestEff) + ' — that is Fix #1. Grey gates pass. Cookie / UTM dollars are the part a tracking fix can recover; the returns bar is the cancelled and discounted value the platform still counts.'
+        : 'Every gate passes, so there is no failing gate to price. The largest cause of the remaining gap still carries a dollar value — keep it on a watch list rather than rebuilding tracking.';
+    }
+
+    if ($('fix-pill')) { $('fix-pill').textContent = fx.pill; $('fix-pill').className = 'qpill ' + fx.pillCls; }
+    if ($('fix-title')) $('fix-title').textContent = fx.title;
+    if ($('fix-text')) $('fix-text').innerHTML = fx.text;
+    if ($('checklist')) $('checklist').innerHTML = fx.checks.map(function(ch){ return '<li><span class="qchk-tag">' + esc(ch.tag) + '</span>' + ch.text + '</li>'; }).join('');
+    if ($('fix-note')) $('fix-note').innerHTML = fx.note;
+
+    q10Last = {m: m, gm: gm, fx: fx};
+
+    // one-page print summary
+    function rows(arr){ return arr.map(function(r){ return '<tr><td>' + r[0] + '</td><td class="qnum">' + r[1] + '</td></tr>'; }).join(''); }
+    if ($('pr-meta')) $('pr-meta').textContent = 'Prepared ' + q10Today() + ' · USD, one month · platform ' + usd(m.prev) + ' / GA4 ' + usd(m.grev) + ' / actual ' + usd(m.arev) + ' net';
+    if ($('pr-in')) $('pr-in').innerHTML = rows([
+      ['Ad spend', usd(m.spend)],
+      ['Platform conversions · revenue', grp(m.pconv) + ' · ' + usd(m.prev)],
+      ['GA4 conversions · revenue', grp(m.gconv) + ' · ' + usd(m.grev)],
+      ['Actual orders · net revenue', grp(m.aord) + ' · ' + usd(m.arev)],
+      ['Retargeting · view-through share', Math.round(m.r * 100) + '% · ' + Math.round(m.v * 100) + '%'],
+      ['Cookie / iOS consent · returns', Math.round(m.c * 100) + '% · ' + (m.rho * 100).toFixed(1) + '%'],
+      ['Discount depth · margin · net target', Math.round(m.delta * 100) + '% · ' + Math.round(m.margin * 100) + '% · ' + Math.round(m.target * 100) + '%']
+    ]);
+    if ($('pr-out')) $('pr-out').innerHTML = rows([
+      ['ROAS — platform · GA4 · MER', mult(m.pROAS) + ' · ' + mult(m.gROAS) + ' · ' + mult(m.mROAS)],
+      ['Platform overstatement', usd(m.over) + ' (' + fmtPct(m.overPct) + ')'],
+      ['GA4 coverage of actual', fmtPct(m.cov) + (m.gdeduct ? '' : ' · ' + fmtPct(m.covNet) + ' net of refunds')],
+      ['Safe ROAS · break-even ROAS', mult(m.safeROAS) + ' · ' + mult(m.beROAS)],
+      ['True CPA · platform CPA', (m.aCPA != null ? usd(m.aCPA, 2) : '—') + ' · ' + (m.pCPA != null ? usd(m.pCPA, 2) : '—')],
+      ['ROAS spread (platform − GA4)', mult(m.spread)],
+      ['Gap split — largest cause', (function(){ var t = topCause(m); return t ? t.name + ' ' + usd(m.amt[t.id]) : '—'; })()]
+    ]);
+    if ($('pr-verdict')) $('pr-verdict').innerHTML = '<b>' + gm.passed + ' of 5 gates pass.</b> ' + q10GateText(m, gm);
+    if ($('pr-wf')) $('pr-wf').innerHTML = wfSvgWide(m);
+    if ($('pr-band')) $('pr-band').innerHTML = bandSvgCore(m, false);
+    if ($('pr-fix')) $('pr-fix').innerHTML = '<b>Fix #1 — ' + esc(fx.title) + '.</b> ' + fx.text;
+    if ($('pr-check')) $('pr-check').innerHTML = fx.checks.map(function(ch, i){ return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(ch.tag) + '</b> — ' + q10Strip(ch.text) + '</td></tr>'; }).join('');
+    if ($('pr-cause')) $('pr-cause').innerHTML = CAUSES.map(function(c){ return '<tr><td>' + esc(c.name) + '</td><td class="qnum">' + usd(m.amt[c.id]) + '</td><td class="qnum">' + fmtPct(m.shares[c.id]) + '</td><td class="qnum">' + m.w[c.id].toFixed(3) + ' ÷ ' + m.sumW.toFixed(3) + '</td></tr>'; }).join('');
   }
 
   function summaryMarkdown(){
@@ -1067,7 +1464,10 @@
     ['pdeduct', 'grossdisc', 'gdeduct'].forEach(function(id){
       $(id).addEventListener('change', function(){ render(); });
     });
-    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown()); });
+
+  if ($('copy-json')) $('copy-json').addEventListener('click', function(){ q10Copy(q10Json(), 'JSON copied — inputs, outputs, gates and Fix #1 together.'); });
+  if ($('copy-summary')) $('copy-summary').addEventListener('click', function(){ if (q10Last) q10Copy(q10Markdown(q10Last.m, q10Last.gm, q10Last.fx), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+  if ($('print-btn')) $('print-btn').addEventListener('click', function(){ if (window.print) window.print(); });
     if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
     var p = null;
     try { p = new URLSearchParams(location.search).get('p'); } catch (e) {}
