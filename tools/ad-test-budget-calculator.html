@@ -101,6 +101,58 @@
   .field input,.field select,.field textarea{min-width:0;max-width:100%}
   .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
+
+/* — 2026-12-25 quality layer: presets, gates, Fix #1, cost chart, print summary — */
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:17px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.7px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.1px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:86px}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ad Test Budget & Break-even ROAS Calculator","url":"https://hmadae.github.io/tools/ad-test-budget-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free calculator that turns average order value, contribution margin, CPM, click-through and conversion rate into break-even ROAS and break-even CPA — then computes the impressions, clicks and dollars each ad test needs at 95% confidence and 80% power, Sidak-adjusts for 3 or more variants, adds creative production cost to the cost of one learning, and charts the smallest lift a monthly budget can detect.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-11","availability":"https://schema.org/InStock"},"featureList":["Break-even ROAS from contribution margin","Break-even CPA and break-even CPC","Sample size per ad variant at 95% confidence and 80% power","Sidák multiple-comparison correction when a test has 3 or more variants (Bonferroni alpha shown alongside)","Creative production cost per variant, showing the all-in cost of one learning","An SVG chart of the smallest detectable lift against the monthly testing budget, per metric","Cost and calendar days each test needs at your budget","The smallest lift your budget can detect, per metric","CSV and Markdown export of the plan"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/index.html#tools"},{"@type":"ListItem","position":3,"name":"Ad test budget calculator"}]}</script>
@@ -205,6 +257,17 @@
       <span class="badge">Nothing you type is sent anywhere</span>
     </div>
 
+
+    <div class="presets" role="group" aria-label="Presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="skincare-1200">Skincare · $1,200 lane</button>
+      <button class="preset" type="button" data-preset="two-variants">Two variants · $1,200</button>
+      <button class="preset" type="button" data-preset="lane-600">$3,000 spend · $600 lane</button>
+      <button class="preset" type="button" data-preset="tight-60">Tight $60 lane</button>
+      <button class="preset" type="button" data-preset="apparel-40">Apparel · 40% margin, $35 production</button>
+      <button class="preset" type="button" data-preset="supplement-cvr">Supplement · CVR test</button>
+    </div>
+
     <figure class="demo">
       <video src="../assets/demo/tool-02-ad-test-budget-demo.mp4" width="1080" height="676" autoplay loop muted playsinline preload="metadata" aria-label="Eight-second silent preview: the ad test budget calculator returning sample size, cost and minimum detectable effect"></video>
       <figcaption><b>Eight seconds, no audio.</b> The calculator on this page filling in a store's numbers and returning the sample a test needs — the same fields are live just below.</figcaption>
@@ -307,11 +370,35 @@
           <figcaption id="mde-caption">—</figcaption>
         </figure>
 
+        <h2 style="margin-top:20px">The five gates</h2>
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">The cost of one test at this lift, by metric, against the lane</h2>
+        <div class="chart" id="cost-chart">—</div>
+        <p class="calc-note" id="cost-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
         <div class="btn-row btn-row--tight">
           <button class="btn btn--accent btn--sm" id="dl-csv" type="button">Download plan (CSV)</button>
           <button class="btn btn--ghost btn--sm" id="dl-md" type="button">Markdown report</button>
           <button class="btn btn--ghost btn--sm" id="copy-link" type="button">Copy link</button>
+          <button class="btn btn--ghost btn--sm" id="copy-json" type="button">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" id="copy-summary" type="button">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" id="print-btn" type="button">Print summary</button>
         </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
         <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, the formulas are written out in "How the maths works" below and can be run by hand.</p></noscript>
         <div class="res-next">
           <p class="res-next__k">Next step · Creative Test Autopilot · $29</p>
@@ -506,6 +593,26 @@
     </div>
   </div>
 </footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · AD TEST BUDGET CALCULATOR</p>
+  <p class="pr-title">The sample a test needs, the five gates and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">Your numbers</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-cost"></div>
+    <div class="chart" id="pr-mde"></div>
+  </div>
+  <table><thead><tr><th>Metric</th><th>Per variant</th><th>Cost / variant</th><th>All variants</th><th>In lane</th><th>Smallest lift</th></tr></thead><tbody id="pr-table"></tbody></table>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — two-proportion test at 95% confidence and 80% power, Šidák-adjusted for 3+ variants; not a forecast. hmadae.github.io/tools/ad-test-budget-calculator.html</p>
+</section>
+
 <script>
 (function(){
   "use strict";
@@ -832,10 +939,294 @@
       history.replaceState(null, '', '?' + p.toString());
     } catch (e) {}
     last = {v: v, r: r};
+    renderQuality(v, r);
   }
   function xLabel(x){ return x >= 1000 ? '$' + (x / 1000).toFixed(x % 1000 ? 1 : 0) + 'k' : '$' + Math.round(x); }
 
   var last = null;
+
+  // ==== 2026-12-25 quality layer: presets, five gates, Fix #1, cost chart, print summary ====
+  var PRESETS = {
+    'skincare-1200': {spend: 1200, lane: 20, variants: 3, aov: 68, margin: 55, prod: 0, mode: 'cpm', cpm: 3, ctr: 1.0, cvr: 2.0, hook: 25, lift: 25},
+    'two-variants':  {spend: 1200, lane: 20, variants: 2, aov: 68, margin: 55, prod: 0, mode: 'cpm', cpm: 3, ctr: 1.0, cvr: 2.0, hook: 25, lift: 25},
+    'lane-600':      {spend: 3000, lane: 20, variants: 2, aov: 68, margin: 55, prod: 0, mode: 'cpm', cpm: 3, ctr: 1.0, cvr: 2.0, hook: 25, lift: 25},
+    'tight-60':      {spend: 600, lane: 10, variants: 2, aov: 68, margin: 55, prod: 0, mode: 'cpm', cpm: 3, ctr: 1.0, cvr: 2.0, hook: 25, lift: 25},
+    'apparel-40':    {spend: 1500, lane: 20, variants: 2, aov: 92, margin: 40, prod: 35, mode: 'cpm', cpm: 6, ctr: 0.9, cvr: 1.6, hook: 22, lift: 25},
+    'supplement-cvr':{spend: 2400, lane: 25, variants: 2, aov: 64, margin: 60, prod: 0, mode: 'cpm', cpm: 5, ctr: 1.2, cvr: 2.5, hook: 28, lift: 20}
+  };
+
+  function applyPreset(name){
+    var pr = PRESETS[name];
+    if (!pr) return;
+    $('spend').value = pr.spend; $('lane').value = pr.lane; $('variants').value = pr.variants;
+    $('aov').value = pr.aov; $('margin').value = pr.margin; $('prod').value = pr.prod;
+    $('mode').value = pr.mode; $('cpm').value = pr.cpm; $('ctr').value = pr.ctr;
+    $('cvr').value = pr.cvr; $('hook').value = pr.hook; $('lift').value = pr.lift;
+    var cpmMode = pr.mode === 'cpm';
+    $('wrap-cpm').style.display = cpmMode ? '' : 'none';
+    $('wrap-cpc').style.display = cpmMode ? 'none' : '';
+    var btns = document.querySelectorAll('.preset');
+    Array.prototype.forEach.call(btns, function(b){ b.classList.toggle('is-on', b.getAttribute('data-preset') === name); });
+    render();
+  }
+
+  function qesc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function qClamp(x){ return Math.max(0, Math.min(1, x)); }
+
+  function gatesOf(r, v){
+    var rows = r.rows;
+    var hook = rows[0], ctr = rows[1], cvr = rows[2], cpa = rows[3];
+    function bar(row){ if (!isFinite(row.total)) return 0; if (row.total <= 0) return 1; return qClamp(r.laneBudget / row.total); }
+    var g5 = r.adj.factor <= 1.25 + 1e-9;
+    var gs = [
+      {name: 'Hook rate', pass: hook.fits, bar: bar(hook), val: usd(hook.total) + ' vs ' + usd(r.laneBudget)},
+      {name: 'Click-through', pass: ctr.fits, bar: bar(ctr), val: usd(ctr.total) + ' vs ' + usd(r.laneBudget)},
+      {name: 'Conversion', pass: cvr.fits, bar: bar(cvr), val: usd(cvr.total) + ' vs ' + usd(r.laneBudget)},
+      {name: 'Cost / purchase', pass: cpa.fits, bar: bar(cpa), val: usd(cpa.total) + ' vs ' + usd(r.laneBudget)},
+      {name: 'Variants', pass: g5, bar: qClamp(1.25 / r.adj.factor), val: v.variants + ' variants · ×' + r.adj.factor.toFixed(2)}
+    ];
+    var passed = 0; gs.forEach(function(g){ if (g.pass) passed++; });
+    return {rows: gs, passed: passed};
+  }
+
+  function gateRowsHtml(gm){
+    var out = '';
+    gm.rows.forEach(function(r){
+      out += '<div class="gate-row' + (r.pass ? '' : ' is-fail') + '"><span class="gate-name">' + qesc(r.name) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(qClamp(r.bar) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + qesc(r.val) + '</span></div>';
+    });
+    return out;
+  }
+
+  function gateText(v, r, gm, gm2){
+    var fails = [];
+    if (!gm.rows[0].pass) fails.push('hook rate (' + usd(r.rows[0].total) + ' needed against a ' + usd(r.laneBudget) + ' lane)');
+    if (!gm.rows[1].pass) fails.push('click-through (' + usd(r.rows[1].total) + ' against ' + usd(r.laneBudget) + ')');
+    if (!gm.rows[2].pass) fails.push('conversion (' + usd(r.rows[2].total) + ' against ' + usd(r.laneBudget) + ')');
+    if (!gm.rows[3].pass) fails.push('cost per purchase (' + usd(r.rows[3].total) + ' against ' + usd(r.laneBudget) + ')');
+    if (!gm.rows[4].pass) fails.push('variants (' + v.variants + ' variants · sample sizes ×' + r.adj.factor.toFixed(2) + ' against the ×1.25 line)');
+    if (!fails.length) {
+      return 'All five gates pass: at a ' + pct(v.lift, 0) + ' lift the ' + usd(r.laneBudget) + ' lane can read the hook (' + usd(r.rows[0].total) + '), click-through (' + usd(r.rows[1].total) + '), conversion (' + usd(r.rows[2].total) + ') and cost per purchase (' + usd(r.rows[3].total) + '), and ' + v.variants + ' variants carry a sample multiplier of ×' + r.adj.factor.toFixed(2) + ' (line ×1.25).';
+    }
+    var s = 'Fails: ' + fails.join('; ') + '. Gates: hook, click-through, conversion and cost per purchase each cost no more than the lane at a ' + pct(v.lift, 0) + ' lift · the variants multiplier is ≤ ×1.25 (two variants).';
+    if (gm2 && gm2.passed > gm.passed) s += ' At 2 variants ' + gm2.passed + ' of 5 would pass instead of ' + gm.passed + '.';
+    return s;
+  }
+
+  function fixModel(v, r, gm){
+    var v2 = {}; for (var k in v) v2[k] = v[k];
+    v2.variants = 2;
+    var r2 = compute(v2);
+    var gm2 = gatesOf(r2, v2);
+    var hook = r.rows[0], ctr = r.rows[1], cvr = r.rows[2], cpa = r.rows[3];
+    var fix = {pill: 'FIX #1', pillCls: 'pill--bad', title: '', text: '', checks: [], note: ''};
+
+    if (gm.passed === 5) {
+      fix.pill = 'NO GATE FAILS'; fix.pillCls = 'pill--good';
+      fix.title = 'All five gates pass — the lane reads every metric at a ' + pct(v.lift, 0) + ' lift, one test at a time';
+      fix.text = 'Your lane is <b>' + usd(r.laneBudget) + '</b> a month (' + usd(r.daily) + ' a day). At a <b>' + pct(v.lift, 0) + '</b> lift the hook costs <b>' + usd(hook.total) + '</b>, click-through <b>' + usd(ctr.total) + '</b>, conversion <b>' + usd(cvr.total) + '</b> and cost per purchase <b>' + usd(cpa.total) + '</b> for ' + v.variants + ' variants. One learning costs <b>' + usd(r.learning) + '</b>, so the lane funds ' + (r.learning > 0 ? (r.laneBudget / r.learning).toFixed(1) : '—') + ' learning' + (Math.abs(r.laneBudget / r.learning - 1) < 0.05 ? '' : 's') + ' a month.';
+      fix.checks = [
+        {tag: 'One at a time', text: 'Run one test a month: the limit is now how many decisions a month can hold, not the budget.'},
+        {tag: 'Read order', text: 'Read the hook first (' + compact(hook.n) + ' impressions per variant), then click-through, then conversion. Do not judge cost per purchase per variant until cost per purchase fits the lane.'},
+        {tag: 'Keep two', text: 'Keep 2 variants per test: a third variant raises every sample by ×' + r.adj.factor.toFixed(2) + ' for the same lift.'}
+      ];
+      fix.note = 'All five gates pass on the inputs entered. Re-run when spend, CPM or the lift you want to detect changes.';
+      return fix;
+    }
+
+    if (v.variants >= 3 && gm2.passed > gm.passed) {
+      fix.title = 'Run 2 variants at a time — ' + (gm2.passed - gm.passed) + ' more gate' + ((gm2.passed - gm.passed) === 1 ? '' : 's') + ' fit the same ' + usd(r.laneBudget) + ' lane';
+      fix.text = 'With <b>' + v.variants + ' variants</b> there are ' + r.adj.m + ' pairwise comparisons, so every sample size is <b>×' + r.adj.factor.toFixed(2) + '</b> the plain 95% test: click-through at a ' + pct(v.lift, 0) + ' lift needs ' + compact(ctr.n) + ' impressions a variant and <b>' + usd(ctr.total) + '</b> for the test, against a <b>' + usd(r.laneBudget) + '</b> lane. At <b>2 variants</b> the same test needs ' + compact(r2.rows[1].n) + ' impressions a variant and <b>' + usd(r2.rows[1].total) + '</b>' + (r2.rows[1].fits ? ' — inside the lane' : '') + ', and <b>' + gm2.passed + ' of 5 gates</b> pass instead of ' + gm.passed + '.';
+      fix.checks = [
+        {tag: 'Test two', text: 'Run two variants a week instead of ' + v.variants + ' at once: one comparison, the plain 95% test, no Šidák correction — hook ' + compact(hook.n) + ' → ' + compact(r2.rows[0].n) + ' impressions, click-through ' + compact(ctr.n) + ' → ' + compact(r2.rows[1].n) + '.'},
+        {tag: 'Challenger', text: 'Next week\'s winner meets this week\'s winner: a champion–challenger test is still two variants and keeps every read inside the ' + usd(r.laneBudget) + ' lane.'},
+        {tag: 'Or raise', text: 'If you want ' + v.variants + ' at once anyway, the lane has to carry ' + usd(ctr.total) + ' a month (' + usd(ctr.days) + ' of testing at ' + usd(r.daily) + ' a day) — ' + usd(Math.max(0, ctr.total - r.laneBudget)) + ' more than today.'}
+      ];
+      fix.note = 'Every extra variant is another pairwise comparison against the same 95% confidence. Cutting to two at a time is usually the cheapest way to read a result.';
+      return fix;
+    }
+
+    var target = null;
+    if (!hook.fits) target = {row: hook, name: 'hook rate'};
+    else if (!ctr.fits) target = {row: ctr, name: 'click-through'};
+    else if (!cvr.fits) target = {row: cvr, name: 'conversion'};
+    else if (!cpa.fits) target = {row: cpa, name: 'cost per purchase'};
+    else target = {row: hook, name: 'hook rate'};
+
+    var row = target.row;
+    var fitLift = null;
+    if (row.smallest !== null) fitLift = row.smallest;      // the smallest lift the whole lane can detect per variant
+    var daysTxt = timeText(row.days);
+
+    fix.title = 'The ' + usd(r.laneBudget) + ' lane cannot read ' + target.name + ' at a ' + pct(v.lift, 0) + ' lift — it costs ' + usd(row.total);
+    fix.text = 'At a <b>' + pct(v.lift, 0) + ' lift</b> a ' + target.name + ' read needs <b>' + compact(row.n) + ' ' + row.unitLabel + ' per variant</b> — ' + usd(row.costVariant) + ' a variant, <b>' + usd(row.total) + '</b> for ' + v.variants + ' variants — against a testing lane of <b>' + usd(r.laneBudget) + '</b> a month (' + usd(r.daily) + ' a day). It would take ' + daysTxt + ' of the whole lane. ' + (fitLift !== null && fitLift < 1 ? 'The largest lift this lane can read for it is <b>' + pct(fitLift, fitLift < 0.1 ? 1 : 0) + '</b>.' : 'It is out of reach at this lane for any lift under 300%.');
+    fix.checks = [
+      {tag: 'Lift', text: fitLift !== null && fitLift < 1 ? 'Test for a bigger effect: at a ' + pct(fitLift, fitLift < 0.1 ? 1 : 0) + ' lift the same ' + v.variants + ' variants fit inside ' + usd(r.laneBudget) + '. A small-lift answer costs ' + usd(row.total) + '.' : 'Raise the lane or drop this metric from the monthly test: at ' + usd(r.laneBudget) + ' a month no lift under 300% is readable.'},
+      {tag: 'Lane', text: 'To read a ' + pct(v.lift, 0) + ' lift you need ' + usd(row.total) + ' for this test: ' + usd(Math.max(0, row.total - r.laneBudget)) + ' more than the ' + usd(r.laneBudget) + ' lane, or ' + Math.ceil(row.days / 30) + ' months of it.'},
+      {tag: 'Order', text: hook.fits ? 'The hook fits today (' + usd(hook.total) + '). Read it first, then read ' + target.name + ' on the scale campaign rather than per variant.' : 'Start with the hook: it is the cheapest gate (' + usd(hook.total) + '). If the hook itself is over the lane, raise the lane before adding variants.'}
+    ];
+    fix.note = 'At ' + usd(r.laneBudget) + ' a month the lane funds ' + (r.learning > 0 ? (r.laneBudget / r.learning).toFixed(1) : '—') + ' learning' + (Math.abs(r.laneBudget / r.learning - 1) < 0.05 ? '' : 's') + ' a month at a ' + pct(v.lift, 0) + ' lift; one learning costs ' + usd(r.learning) + ' (' + usd(r.learningMedia) + ' media' + (v.prod > 0 ? ' + ' + usd(r.prodTotal) + ' production' : '') + ').';
+    return fix;
+  }
+
+  function costChart(r, v){
+    var W = 640, H = 246, L = 116, R = 16, T = 26, B = 30;
+    var plotW = W - L - R;
+    var xMax = Math.max(r.laneBudget * 2.5, 1);
+    function X(x){ return L + plotW * Math.min(x, xMax) / xMax; }
+    var cols = {hook: '#2c6b45', ctr: '#1f6b5f', cvr: '#a8432a', cpa: '#8a5a10'};
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cost of one test at the selected lift by metric, against the monthly testing lane">';
+    svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+    svg += '<text x="' + L + '" y="15" font-size="10.5" fill="#8e8981">Cost of one test at a ' + pct(v.lift, 0) + ' lift, per metric (USD), against the ' + usd(r.laneBudget) + ' lane</text>';
+    var rh = 40, y0 = T + 8;
+    r.rows.forEach(function(row, i){
+      var y = y0 + i * rh;
+      svg += '<text x="' + (L - 8) + '" y="' + (y + 17) + '" text-anchor="end" font-size="11.5" fill="#1c1b1a">' + qesc(row.name) + '</text>';
+      var over = row.total > xMax;
+      var x1 = X(row.total);
+      var w = Math.max(1.5, x1 - L);
+      svg += '<rect x="' + L + '" y="' + y + '" width="' + w.toFixed(1) + '" height="22" fill="' + cols[row.key] + '"' + (row.fits ? '' : ' fill-opacity="0.55"') + '></rect>';
+      var lbl = (over ? '→ ' : '') + usd(row.total) + (row.fits ? '' : ' · over');
+      var tw = lbl.length * 6.0;
+      if (L + w + 6 + tw <= W - 4) {
+        svg += '<text x="' + (L + w + 6).toFixed(1) + '" y="' + (y + 15) + '" font-size="10.5" fill="#3a3a40">' + lbl + '</text>';
+      } else {
+        svg += '<text x="' + (L + w - 6).toFixed(1) + '" y="' + (y + 15) + '" text-anchor="end" font-size="10.5" fill="#ffffff">' + lbl + '</text>';
+      }
+    });
+    var xl = X(r.laneBudget);
+    svg += '<line x1="' + xl.toFixed(1) + '" y1="' + T + '" x2="' + xl.toFixed(1) + '" y2="' + (H - B + 2) + '" stroke="#1c1b1a" stroke-width="1.2" stroke-dasharray="4 3"></line>';
+    svg += '<text x="' + xl.toFixed(1) + '" y="' + (H - B + 16) + '" text-anchor="middle" font-size="10" fill="#1c1b1a">lane ' + usd(r.laneBudget) + '</text>';
+    svg += '<line x1="' + L + '" y1="' + (H - B + 2) + '" x2="' + (W - R) + '" y2="' + (H - B + 2) + '" stroke="#dcd9d3"></line>';
+    svg += '</svg>';
+    return svg;
+  }
+
+  function costNote(v, r){
+    var fits = r.rows.filter(function(x){ return x.fits; }).map(function(x){ return x.name.toLowerCase(); });
+    var miss = r.rows.filter(function(x){ return !x.fits; }).map(function(x){ return x.name.toLowerCase(); });
+    if (!fits.length) return 'None of the four metrics fits the ' + usd(r.laneBudget) + ' lane at a ' + pct(v.lift, 0) + ' lift. A bar past the lane line is a question this budget cannot answer yet — shorten the lift, raise the lane, or read it on the scale campaign.';
+    return 'Inside the ' + usd(r.laneBudget) + ' lane at a ' + pct(v.lift, 0) + ' lift: <b>' + fits.join(', ') + '</b>' + (miss.length ? '. Over the line: ' + miss.join(', ') + ' — the bars run past the dashed lane line and are marked over.' : '.') + ' Bars past the right edge are clamped; the label shows the true cost.';
+  }
+
+  function renderQuality(v, r){
+    var gm = gatesOf(r, v);
+    var v2 = {}; for (var k in v) v2[k] = v[k];
+    v2.variants = 2;
+    var r2 = compute(v2);
+    var gm2 = gatesOf(r2, v2);
+    var fx = fixModel(v, r, gm);
+
+    var gp = $('gate-pill');
+    if (gp) {
+      if (gm.passed === 5) { gp.textContent = '5 OF 5 GATES PASS'; gp.className = 'pill pill--good'; }
+      else if (gm.passed >= 3) { gp.textContent = gm.passed + ' OF 5 GATES PASS'; gp.className = 'pill pill--warn'; }
+      else { gp.textContent = gm.passed + ' OF 5 GATES PASS'; gp.className = 'pill pill--bad'; }
+    }
+    var gr = $('gate-rows'); if (gr) gr.innerHTML = gateRowsHtml(gm);
+    var gt = $('gate-text'); if (gt) gt.innerHTML = gateText(v, r, gm, gm2);
+
+    var cc = $('cost-chart'); if (cc) cc.innerHTML = costChart(r, v);
+    var cn = $('cost-note'); if (cn) cn.innerHTML = costNote(v, r);
+
+    var fp = $('fix-pill'); if (fp) { fp.textContent = fx.pill; fp.className = 'pill ' + fx.pillCls; }
+    var ft = $('fix-title'); if (ft) ft.textContent = fx.title;
+    var fb = $('fix-text'); if (fb) fb.innerHTML = fx.text;
+    var cl = $('checklist');
+    if (cl) {
+      var ch = '';
+      fx.checks.forEach(function(c){ ch += '<li><span class="chk-tag">' + qesc(c.tag) + '</span>' + c.text + '</li>'; });
+      cl.innerHTML = ch;
+    }
+    var fn = $('fix-note'); if (fn) fn.innerHTML = fx.note;
+
+    if (last) { last.gm = gm; last.fx = fx; }
+
+    // ---- print summary ----
+    function rows(arr){ return arr.map(function(rr){ return '<tr><td>' + rr[0] + '</td><td class="num">' + rr[1] + '</td></tr>'; }).join(''); }
+    var pm = $('pr-meta');
+    if (pm) pm.textContent = 'Prepared ' + todayISO() + ' · USD · ' + v.variants + ' variants, ' + pct(v.lift, 0) + ' lift, 95% confidence, 80% power';
+    var pi = $('pr-in');
+    if (pi) pi.innerHTML = rows([
+      ['Monthly ad spend · testing lane', usd(v.spend) + ' · ' + usd(r.laneBudget) + ' (' + v.lane + '%, ' + usd(r.daily) + '/day)'],
+      ['Variants · correction', v.variants + ' · ×' + r.adj.factor.toFixed(2) + (v.variants >= 3 ? ' (Šidák, α ' + r.adj.alpha.toFixed(5) + ')' : ' (plain 95%)')],
+      ['AOV · contribution margin', usd(v.aov) + ' · ' + pct(v.margin, 0)],
+      ['CPM · CTR · CPC', usd(v.cpm, 2) + ' · ' + pct(v.ctr, 2) + ' · ' + usd(v.cpc, 2)],
+      ['Hook rate · CVR', pct(v.hook, 1) + ' · ' + pct(v.cvr, 2)],
+      ['Production per variant', usd(v.prod) + ' (' + usd(r.prodTotal) + ' for ' + v.variants + ')']
+    ]);
+    var po = $('pr-out');
+    if (po) po.innerHTML = rows([
+      ['Break-even ROAS', r.beROAS.toFixed(2) + '×'],
+      ['Break-even CPA', usd(r.beCPA)],
+      ['Break-even CPC', usd(r.beCPC, 2) + ' · you pay ' + usd(v.cpc, 2)],
+      ['Modelled ROAS', (isFinite(r.modelledROAS) ? r.modelledROAS.toFixed(2) + '×' : '—')],
+      ['Cost of one learning', usd(r.learning) + ' (' + usd(r.learningMedia) + ' media' + (v.prod > 0 ? ' + ' + usd(r.prodTotal) + ' prod' : '') + ')'],
+      ['Learnings a month at most', r.learning > 0 ? (r.laneBudget / r.learning).toFixed(1) : '—'],
+      ['Gates passed', gm.passed + ' of 5']
+    ]);
+    var pv = $('pr-verdict');
+    if (pv) pv.innerHTML = '<b>' + gm.passed + ' of 5 gates pass at a ' + pct(v.lift, 0) + ' lift.</b> ' + gateText(v, r, gm, gm2);
+    var pcos = $('pr-cost'); if (pcos) pcos.innerHTML = costChart(r, v);
+    var pmde = $('pr-mde'); if (pmde) pmde.innerHTML = mdeChart(r);
+    var ptb = $('pr-table');
+    if (ptb) ptb.innerHTML = r.rows.map(function(row){
+      var smallest = (row.smallest === null || row.smallest >= 1) ? 'out of reach' : (row.smallest <= 0.002 ? 'any lift' : pct(row.smallest, row.smallest < 0.1 ? 1 : 0));
+      return '<tr><td>' + qesc(row.name) + '</td><td class="num">' + compact(row.n) + ' ' + row.unitLabel + '</td><td class="num">' + usd(row.costVariant) + '</td><td class="num">' + usd(row.total) + '</td><td class="num">' + (row.fits ? 'yes' : 'no') + '</td><td class="num">' + smallest + '</td></tr>';
+    }).join('');
+    var pf = $('pr-fix');
+    if (pf) pf.innerHTML = '<b>Fix #1 — ' + qesc(fx.title) + '.</b> ' + fx.text.replace(/<[^>]+>/g, '');
+    var pc = $('pr-check');
+    if (pc) pc.innerHTML = fx.checks.map(function(c, i){ return '<tr><td>' + (i + 1) + '</td><td><b>' + qesc(c.tag) + '</b> — ' + c.text.replace(/<[^>]+>/g, '') + '</td></tr>'; }).join('');
+  }
+
+  function qToast(msg){
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg || '';
+    if (msg) setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2600);
+  }
+  function qCopy(t, okMsg){
+    function done(){ qToast(okMsg); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function(){ window.prompt('Copy this text', t); });
+    else window.prompt('Copy this text', t);
+  }
+  function r2f(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+
+  function jsonExport(){
+    if (!last) return '{}';
+    var v = last.v, r = last.r, gm = last.gm, fx = last.fx;
+    return JSON.stringify({
+      tool: 'ad-test-budget-calculator', currency: 'USD', model: 'two-proportion z-test, 95% confidence, 80% power' + (v.variants >= 3 ? ', Šidák-adjusted' : ''),
+      inputs: {spend: v.spend, lanePct: v.lane, variants: v.variants, aov: v.aov, marginPct: r2f(v.margin * 100), prodPerVariant: v.prod, rateMode: v.mode, cpm: r2f(v.cpm), ctrPct: r2f(v.ctr * 100), cpc: r2f(v.cpc * 1000) === null ? null : Math.round(v.cpc * 10000) / 10000, cvrPct: r2f(v.cvr * 100), hookPct: r2f(v.hook * 100), liftPct: r2f(v.lift * 100)},
+      outputs: {laneBudget: r2f(r.laneBudget), laneDaily: r2f(r.daily), breakEvenRoas: Math.round(r.beROAS * 100) / 100, breakEvenCpa: r2f(r.beCPA), breakEvenCpc: Math.round(r.beCPC * 10000) / 10000, modelledRoas: r2f(r.modelledROAS), variantsFactor: Math.round(r.adj.factor * 1000) / 1000, costOfOneLearning: r2f(r.learning),
+        metrics: r.rows.map(function(row){ return {metric: row.name, perVariant: row.n, unit: row.unitLabel, costPerVariant: r2f(row.costVariant), total: r2f(row.total), fitsLane: row.fits, days: isFinite(row.days) ? Math.round(row.days * 10) / 10 : null, smallestLiftPct: row.smallest === null ? null : r2f(row.smallest * 100)}; })},
+      gates: gm.rows.map(function(g){ return {gate: g.name, pass: g.pass, value: g.val}; }),
+      gatesPassed: gm.passed,
+      fixOne: {pill: fx.pill, title: fx.title, text: fx.text.replace(/<[^>]+>/g, ''), checks: fx.checks.map(function(c){ return {tag: c.tag, text: c.text.replace(/<[^>]+>/g, '')}; })},
+      url: location.href
+    }, null, 2);
+  }
+
+  function summaryMarkdown(){
+    if (!last) return '';
+    var v = last.v, r = last.r, gm = last.gm, fx = last.fx, L = [];
+    L.push('**Ad test budget — ' + usd(r.laneBudget) + ' lane · ' + v.variants + ' variants · ' + pct(v.lift, 0) + ' lift · break-even CPA ' + usd(r.beCPA) + ' · break-even ROAS ' + r.beROAS.toFixed(2) + '×**');
+    L.push('');
+    L.push('- Lane **' + usd(r.laneBudget) + '/mo** (' + usd(r.daily) + '/day) · cost of one learning **' + usd(r.learning) + '** · variants multiplier ×' + r.adj.factor.toFixed(2));
+    r.rows.forEach(function(row){ L.push('- ' + row.name + ': **' + compact(row.n) + ' ' + row.unitLabel + '/variant** · ' + usd(row.costVariant) + '/variant · ' + usd(row.total) + ' total · ' + (row.fits ? 'inside the lane' : 'over the lane') + (row.smallest !== null && row.smallest < 1 ? ' · smallest lift ' + pct(row.smallest, 1) : '')); });
+    L.push('- **Gates: ' + gm.passed + ' of 5 pass** — ' + gm.rows.map(function(g){ return g.name + ' ' + (g.pass ? 'pass' : 'FAIL') + ' (' + g.val + ')'; }).join(' · '));
+    L.push('');
+    L.push('**Fix #1 — ' + fx.title + '**');
+    L.push(fx.text.replace(/<[^>]+>/g, ''));
+    fx.checks.forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text.replace(/<[^>]+>/g, '')); });
+    L.push('Note: ' + fx.note);
+    L.push('');
+    L.push('Share link: ' + location.href);
+    return L.join('\n');
+  }
+
 
   function planText(){
     var v = last.v, r = last.r;
@@ -965,6 +1356,15 @@
 
   $('dl-csv').addEventListener('click', function(){ download('ad-test-plan.csv', planText(), 'text/csv;charset=utf-8'); });
   $('dl-md').addEventListener('click', function(){ download('ad-test-plan.md', planMarkdown(), 'text/markdown;charset=utf-8'); });
+
+  if ($('copy-json')) $('copy-json').addEventListener('click', function(){ qCopy(jsonExport(), 'JSON copied — inputs, outputs, gates and Fix #1 together.'); });
+  if ($('copy-summary')) $('copy-summary').addEventListener('click', function(){ qCopy(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+  if ($('print-btn')) $('print-btn').addEventListener('click', function(){ if (window.print) window.print(); });
+  var presetBtns = document.querySelectorAll('.preset');
+  Array.prototype.forEach.call(presetBtns, function(b){
+    b.addEventListener('click', function(){ applyPreset(b.getAttribute('data-preset')); });
+  });
+
   $('copy-link').addEventListener('click', function(){
     var btn = this, url = location.href;
     function done(){ btn.textContent = 'Link copied'; setTimeout(function(){ btn.textContent = 'Copy link'; }, 1800); }
