@@ -1,0 +1,2039 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print-on-demand size-curve, return &amp; overstock liquidation margin calculator — what a 600-shirt drop keeps</title>
+<meta name="description" content="Free print-on-demand apparel size-curve calculator: enter the batch units, the blank and print cost, the retail price, the core-size share (S–XL), the core and tail sell-through, the return rate, the restock rate, the return processing cost, the liquidation recovery per dead unit, the drop and ad spend and the drops a year. Get net units sold, net sell-through, net revenue, dead stock, liquidation recovery, contribution margin, the size-curve ladder, ten levers, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/pod-apparel-size-curve-returns-liquidation-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Print-on-demand size-curve, return &amp; overstock liquidation margin calculator">
+<meta property="og:description" content="600 shirts at an 84% core-size curve, 88% core sell-through and 12% returns: 451.2 net units, $20,304 net revenue, $9,091.20 kept — 44.8%. A 75% curve, a 22% return rate or a $26 blank each break one gate.">
+<meta property="og:url" content="https://hmadae.github.io/tools/pod-apparel-size-curve-returns-liquidation-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-pod-apparel-size-curve-returns-liquidation-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Print-on-demand size-curve, return &amp; overstock liquidation margin calculator">
+<meta name="twitter:description" content="Free, no login: batch units, blank &amp; print cost, retail price, core-size share, core and tail sell-through, return rate, restock rate, return cost, liquidation recovery, drop spend and drops a year become net units sold, net sell-through, net revenue, dead stock, contribution margin, the size-curve ladder, ten levers, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-pod-apparel-size-curve-returns-liquidation-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- pod apparel size-curve, return & overstock liquidation margin calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:15.5px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9px;color:#6e6a63;margin:0 0 4px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.3px;margin:0 0 2px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.55px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:7.8px;line-height:1.32;border:1px solid #dcd9d3;padding:2px 6px;margin:0 0 3px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:80px}
+  #print-summary .pr-fine{font-size:7.4px;color:#6e6a63;line-height:1.4;margin:3px 0 0}
+  @page{margin:10mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Print-on-Demand Apparel Size-Curve, Return & Overstock Liquidation Margin Calculator","url":"https://hmadae.github.io/tools/pod-apparel-size-curve-returns-liquidation-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for a print-on-demand apparel drop: enter the batch units, the blank and print cost a unit, the retail price, the share of the batch in core sizes S–XL, the core and tail sell-through, the return rate, the restock rate, the return processing cost, the liquidation recovery per dead unit, the drop and ad spend and the drops a year. Get net units sold, net sell-through, net revenue, dead stock, liquidation recovery, contribution margin, the size-curve ladder, ten break-even levers, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-26","availability":"https://schema.org/InStock"},"featureList":["Inputs: batch units, blank & print cost a unit, retail price, core-size share (S–XL), core sell-through, tail sell-through (XS, 2XL), return rate, restock rate, return processing cost a return, liquidation recovery a dead unit, drop & ad spend, drops a year","Core units = batch units x core-size share; tail units = batch units - core units; gross sold = core units x core sell-through + tail units x tail sell-through","Returns = gross sold x return rate; restocked = returns x restock rate; net units sold = gross sold - returns x (1 - restock rate); net revenue = net units sold x retail price","Dead units = batch units - net units sold; liquidation recovery = dead units x liquidation recovery a unit; batch value realized = net revenue + liquidation recovery","Contribution = batch value realized - blank & print cost - drop & ad spend - return processing; contribution margin = contribution / net revenue x 100","Ten break-even levers at the 35% contribution line: min retail price, max blank & print cost, min net sell-through, min core-size share, min core sell-through, max return rate, max return processing a return, max drop & ad spend, min liquidation recovery and break-even net units","Five gates: core-size share >= 80% of the batch, net sell-through >= 70% of the batch, return rate <= 15% of gross sales, restock rate >= 40% of returns, contribution >= 35% of net revenue","Eight verdicts (core-size share, net sell-through, return rate, restock rate, contribution, thin data, clears the line, check the inputs), Fix #1 and three checks","Two SVG charts: where the batch value goes per drop, and units printed, sold and dead by size XS to 2XL","Ledger, size-curve ladder, unit economics and break-even lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (12 inputs in the URL) and a printable one-page summary","Six presets: a drop that clears all five gates, a 75% flat curve, a 74% core sell-through, a 22% return rate, a 15% restock rate and a $26 blank","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Print-on-demand size-curve, return & liquidation margin calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you calculate the contribution of a print-on-demand apparel drop?","acceptedAnswer":{"@type":"Answer","text":"Turn the batch and its size curve into net units, the net units into revenue, add what the dead stock recovers at liquidation, and subtract what the batch cost. Core units = batch units × core-size share; tail units = batch units − core units; gross sold = core units × core sell-through + tail units × tail sell-through; returns = gross sold × return rate; net units = gross sold − returns × (1 − restock rate); net revenue = net units × retail price; liquidation recovery = (batch units − net units) × recovery a dead unit; contribution = net revenue + liquidation − blank + print cost − drop and ad spend − return processing. On the default: 600 units → 480 gross → 451.2 net × $45.00 = $20,304.00, plus $1,190.40 liquidation, minus $12,403.20 of cost = $9,091.20, 44.8% of net revenue."}},{"@type":"Question","name":"What is a size curve, and why does the core-size share matter?","acceptedAnswer":{"@type":"Answer","text":"A size curve is how a print run is split across XS, S, M, L, XL and 2XL. The page splits it into the core sizes (S–XL, split 20 / 30 / 30 / 20) and the tail (XS and 2XL, split evenly), and asks for at least 80% of the batch in the core. On the default 84.0% core = 504 units in S–XL at 88.0% sell-through and 96 in the tail at 38.0%. On the flat-curve preset 75.0% core = 450 core and 150 tail: 425.8 net units and $8,174.82 (42.7%) — the 80% line is 480 core units, and moving 30 units from the tail adds 14.1 net units and $509.10 a drop."}},{"@type":"Question","name":"What is a good net sell-through for a print-on-demand drop?","acceptedAnswer":{"@type":"Answer","text":"The page draws the line at 70% of the batch sold net of returns. On the default 80.0% gross sell-through → 57.6 returns → 451.2 net units = 75.2%. On the 74% core sell-through preset 409.4 gross units → 384.9 net units = 64.1%: $17,319.31 net revenue and $6,696.39 contribution (38.7%). The 70% line is 420 net units — 446.8 gross units, core sell-through of 81.4% — and getting there adds 37.4 gross units, 35.1 net units and $1,268.29 a drop."}},{"@type":"Question","name":"How do you account for returns and restocking?","acceptedAnswer":{"@type":"Answer","text":"Returns are a share of units sold, refunded at the retail price and processed at a cost per return. A share of returns — the restock rate — is inspected and put back on sale at full price; the rest become dead stock that goes to liquidation. On the default 12.0% of 480 gross units = 57.6 returns at $45.00 = $2,592.00 refunded and $403.20 of processing; 50.0% restocked = 28.8 units back on sale, so net units = 480 − 57.6 + 28.8 = 451.2. On the 15% restock preset only 8.6 of 57.6 returns come back (431.0 net units, $8,345.28 contribution); the 40% line — 23.0 restocked units — adds 14.4 units × ($45.00 − $8.00) = $532.80 a drop."}},{"@type":"Question","name":"What does liquidation recovery on dead stock mean?","acceptedAnswer":{"@type":"Answer","text":"Every unit printed that does not sell net of returns is dead stock; the liquidation recovery is what one dead unit brings back when it is cleared. The page enters it as $ a dead unit and also shows the write-down — blank cost less recovery. On the default 148.8 dead units (24.8% of the batch) × $8.00 = $1,190.40 recovered against $2,380.80 of blank cost (50.0% of cost), a $1,190.40 write-down. Setting the recovery to $0.00 costs the drop $1,190.40 and still clears the 35% line; the 35% line holds with any recovery at or above $0.00 because contribution is $1,984.80 above it."}},{"@type":"Question","name":"What does the 35% contribution line mean here?","acceptedAnswer":{"@type":"Answer","text":"Contribution is net revenue + liquidation recovery − blank and print cost − drop and ad spend − return processing, and the page asks it to be at least 35% of net revenue. On the default $20,304.00 + $1,190.40 − $9,600.00 − $2,400.00 − $403.20 = $9,091.20 = 44.8%, $1,984.80 above the line ($7,106.40), with a total-cost ceiling of $14,388.00. The lever table solves each input at that line with the rest fixed: a $38.23 retail price (you charge $45.00), a $19.31 blank and print cost, a 58.9% net sell-through, a 49.4% core-size share, a 67.4% core sell-through, a 35.5% return rate, $41.46 a return of processing, $4,384.80 of drop spend and $0.00 of liquidation recovery."}},{"@type":"Question","name":"What is a good return rate for print-on-demand apparel?","acceptedAnswer":{"@type":"Answer","text":"The page draws the line at 15% of gross sales. On the default 12.0% of 480 gross units = 57.6 returns. On the 22% preset 105.6 returns at $45.00 = $4,752.00 refunded, $739.20 of return processing, 427.2 net units and $7,867.20 of contribution (40.9%); the 15% line allows 72 returns — keeping 33.6 fewer returns adds 16.8 net units and saves $235.20 of processing = $856.80 a drop ($3,427 a year)."}},{"@type":"Question","name":"Why is restock rate a gate of its own?","acceptedAnswer":{"@type":"Answer","text":"Because a returned shirt is either a second sale or a write-off, and the difference is an inspection at a 3PL, not the curve. On the default 57.6 returns at 50.0% restocked = 28.8 units back on sale. On the 15% preset only 8.6 come back and 49.0 are written off ($783.36 of blank cost): contribution is still 43.0% and four gates pass, but the 40% line (23.0 restocked units) would add $532.80 a drop with the same batch."}},{"@type":"Question","name":"How does the size-curve ladder work?","acceptedAnswer":{"@type":"Answer","text":"It holds everything else fixed and changes only the core-size share, from 50% to 100% of the batch in S–XL, adding your own share. At 50% the drop sells 355.3 net units for $15,989.40 and keeps $5,629.32 (35.2%) — SHORT; at 70% 411.7 net units and $7,665.72 (41.4%) — still SHORT on the 80% curve line and the 70% net sell-through line; at 80% 439.9 net units and $8,683.92 (43.9%) — CLEAR; your 84% is YOURS at $9,091.20 (44.8%); at 100% 496.3 net units and $10,720.32 (48.0%)."}},{"@type":"Question","name":"Does the calculator connect to my POD dashboard, store or ad account?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 12 inputs in the URL; Copy CSV hands the inputs, the size curve, the ledger and the ladder to a sheet; Copy JSON and Copy Markdown hand the result to a client note; Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Print-on-demand size-curve &amp; liquidation margin calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · Print-on-demand size curve, returns &amp; overstock liquidation · no login · runs in your browser</p>
+    <h1>600 shirts, an 84% core-size curve and 12% returns: 451.2 net units, $20,304 net revenue, $9,091.20 kept — 44.8%</h1>
+    <p class="lede">A <strong>600</strong>-unit print-on-demand drop split <strong>84.0%</strong> into core sizes S–XL — <strong>504</strong> in the core, <strong>96</strong> in XS and 2XL — sells through at <strong>88.0%</strong> in the core and <strong>38.0%</strong> in the tail: <strong>480</strong> gross units, <strong>80.0%</strong> of the batch. <strong>12.0%</strong> come back — <strong>57.6</strong> returns at <strong>$45.00</strong> = <strong>$2,592.00</strong> refunded — and <strong>50.0%</strong> of those are restocked, leaving <strong>451.2 net units</strong> (<strong>75.2%</strong>) and <strong>$20,304.00</strong> of net revenue. The <strong>148.8</strong> dead units recover <strong>$8.00</strong> each at liquidation — <strong>$1,190.40</strong>. Against <strong>$9,600.00</strong> of blank and print cost ($16.00 a unit), <strong>$2,400.00</strong> of drop and ad spend and <strong>$403.20</strong> of return processing — <strong>$12,403.20</strong> of batch cost — contribution is <strong>$9,091.20</strong>, <strong>44.8%</strong> of net revenue, <strong>$20.15</strong> a net unit. Across <strong>4 drops</strong> a year that is <strong>2,400 units</strong>, <strong>$81,216</strong> of net revenue and <strong>$36,364.80</strong> of contribution. This calculator turns twelve inputs — batch units, blank &amp; print cost, retail price, core-size share, core and tail sell-through, return rate, restock rate, return cost, liquidation recovery, drop &amp; ad spend and drops a year — into net units sold, net sell-through, net revenue, dead stock, contribution margin, ten levers, five gates and Fix #1.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">600-shirt drop · 84% curve, 12% returns — clears all five gates</button>
+      <button class="preset" type="button" data-preset="curveFlat">Flat curve · 75% of the batch in core sizes</button>
+      <button class="preset" type="button" data-preset="sellSlow">Slow core · 74% core sell-through</button>
+      <button class="preset" type="button" data-preset="returnsHigh">Sizing problem · 22% of units sold come back</button>
+      <button class="preset" type="button" data-preset="restockLow">No restock · 15% of returns back on sale</button>
+      <button class="preset" type="button" data-preset="marginThin">Thin margin · $26 blank + print a unit</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The batch and its size curve</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="batchUnits">Units in the batch <span>units</span></label>
+            <input id="batchUnits" type="number" min="20" max="1000000" step="10" value="600" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="drops">Drops like this a year <span>drops</span></label>
+            <input id="drops" type="number" min="1" max="1000" step="1" value="4" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="unitCost">Blank + print cost <span>$ a unit</span></label>
+            <input id="unitCost" type="number" min="0" max="100000" step="0.5" value="16" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="retailPrice">Retail price <span>$</span></label>
+            <input id="retailPrice" type="number" min="1" max="100000" step="1" value="45" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="coreShare">Core-size share (S–XL) <span>% of the batch</span></label>
+            <input id="coreShare" type="number" min="1" max="100" step="1" value="84" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="dropSpend">Drop &amp; ad spend <span>$ a drop</span></label>
+            <input id="dropSpend" type="number" min="0" max="10000000" step="50" value="2400" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">Sell-through by size</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="coreSell">Core sell-through (S–XL) <span>% of core units</span></label>
+            <input id="coreSell" type="number" min="0.1" max="100" step="1" value="88" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="tailSell">Tail sell-through (XS, 2XL) <span>% of tail units</span></label>
+            <input id="tailSell" type="number" min="0" max="100" step="1" value="38" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">Returns, restock and liquidation</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="returnRate">Return rate <span>% of units sold</span></label>
+            <input id="returnRate" type="number" min="0" max="100" step="1" value="12" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="restockRate">Restock rate <span>% of returns</span></label>
+            <input id="restockRate" type="number" min="0" max="100" step="1" value="50" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="returnCost">Return processing <span>$ a return</span></label>
+            <input id="returnCost" type="number" min="0" max="10000" step="0.5" value="7" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="liqRecovery">Liquidation recovery <span>$ a dead unit</span></label>
+            <input id="liqRecovery" type="number" min="0" max="100000" step="0.5" value="8" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Core units</b> = batch units × core-size share; <b>tail units</b> = batch units − core units. <b>Gross sold</b> = core units × core sell-through + tail units × tail sell-through; <b>returns</b> = gross sold × return rate; <b>net units sold</b> = gross sold − returns × (1 − restock rate). <b>Net revenue</b> = net units sold × retail price; <b>dead units</b> = batch units − net units sold; <b>liquidation recovery</b> = dead units × liquidation recovery a unit. <b>Batch value</b> = net revenue + liquidation recovery; <b>contribution</b> = batch value − blank + print cost − drop &amp; ad spend − return processing. <b>Contribution margin</b> = contribution ÷ net revenue. A gate passes while core sizes S–XL hold 80% of the batch or more, net sell-through is 70% of the batch or more, the return rate 15% of gross sales or less, the restock rate 40% of returns or more, and contribution 35% of net revenue or more.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-contrib"><div class="k">Contribution margin</div><div class="v" id="st-contrib">—</div><div class="s" id="st-contrib-s">—</div></div>
+          <div class="stat" id="stat-event"><div class="k">Contribution a drop</div><div class="v" id="st-event">—</div><div class="s" id="st-event-s">—</div></div>
+          <div class="stat" id="stat-orders"><div class="k">Net units sold</div><div class="v" id="st-orders">—</div><div class="s" id="st-orders-s">—</div></div>
+          <div class="stat" id="stat-cpv"><div class="k">Net sell-through</div><div class="v" id="st-cpv">—</div><div class="s" id="st-cpv-s">—</div></div>
+          <div class="stat" id="stat-stop"><div class="k">Core-size share</div><div class="v" id="st-stop">—</div><div class="s" id="st-stop-s">—</div></div>
+          <div class="stat" id="stat-close"><div class="k">Return rate</div><div class="v" id="st-close">—</div><div class="s" id="st-close-s">—</div></div>
+          <div class="stat" id="stat-lead"><div class="k">Restock rate</div><div class="v" id="st-lead">—</div><div class="s" id="st-lead-s">—</div></div>
+          <div class="stat" id="stat-year"><div class="k">Annual contribution</div><div class="v" id="st-year">—</div><div class="s" id="st-year-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Where the batch value goes — contribution, blank + print cost, drop &amp; ad spend and return processing</h2>
+        <div class="chart" id="money-chart">—</div>
+        <p class="calc-note" id="money-note">—</p>
+
+        <h2 style="margin-top:20px">Units printed, sold and dead by size — XS to 2XL</h2>
+        <div class="chart" id="size-chart">—</div>
+        <p class="calc-note" id="size-note">—</p>
+
+        <h2 style="margin-top:20px">The batch ledger — per drop and per year</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Per drop</th><th class="hide-sm">Per year</th><th class="hide-sm">% of batch value</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The size-curve ladder — 50% to 100% of the batch in core sizes, one step at a time</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Core-size share</th><th class="hide-sm">Net units</th><th class="hide-sm">Net revenue</th><th class="hide-sm">Contribution</th><th>Margin</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The unit economics of one drop and one year</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="unit-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="unit-body"><tr><td colspan="2">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="unit-note">—</p>
+
+        <h2 style="margin-top:20px">What would clear the 35% contribution line</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this drop’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">A <b>$45.00</b> shirt that leaves <b>$20.15</b> a net unit still has to carry the paid ads that fill the next drop. <b>Ad Profit OS</b> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row and judges every campaign and creative <b>SCALE / KEEP / CUT</b>, with an 8:00 digest in your inbox. Put this drop’s retail price (<b>$45.00</b>), blank + print cost (<b>$16.00</b> a unit, 35.6% of retail), return rate (<b>12.0%</b>) and the margin you want to keep (<b>35%</b>) into the Setup tab and your break-even CPA is the number the drop’s <b>$2,400.00</b> ad spend has to beat. <b>$29 Solo / $49 Agency</b>, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter, in US dollars. The batch units, blank and print cost, retail price, core-size share, core and tail sell-through, return rate, restock rate, return processing, liquidation recovery, drop spend and drops a year are your own read of the print run and your storefront. The calculator does not read your POD dashboard, your store, your refunds or your ad account; it runs one drop and one six-size curve (S–XL split 20 / 30 / 30 / 20, XS and 2XL split evenly). Press a preset to see a worked drop, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A print-on-demand drop is printed before a single shirt sells: the blank and the print are paid for the whole batch whether the size curve matches demand or not, the sizes in the middle sell out, XS and 2XL sit, and a slice of what does sell comes back. On the calculator’s default, <b>600</b> shirts split <b>84.0%</b> into core sizes S–XL — <b>504</b> in the core, <b>96</b> in XS and 2XL — sell <b>480</b> gross units (<b>80.0%</b>) at <b>88.0%</b> core and <b>38.0%</b> tail sell-through. <b>12.0%</b> come back — <b>57.6</b> returns at <b>$45.00</b> — and half are restocked and resold (<b>28.8</b> units, <b>$1,296.00</b>), leaving <b>451.2 net units</b> and <b>$20,304.00</b> of net revenue. The <b>148.8</b> dead units recover <b>$1,190.40</b> at liquidation; against <b>$9,600.00</b> of blank and print cost, <b>$2,400.00</b> of drop and ad spend and <b>$403.20</b> of return processing, contribution is <b>$9,091.20</b> — <b>44.8%</b> of net revenue.</p>
+
+    <p>The numbers below come from one fictional POD drop — the calculator’s default — and the five presets beside it, each built around a different way a drop stops paying for itself. Every figure is printed on the page, so you can argue with it.</p>
+
+    <h2>What the 600-unit drop pays: 451.2 net units, $20,304.00 net revenue, $9,091.20 kept</h2>
+    <p>Start with the curve. <b>600</b> units, <b>84.0%</b> of them in core sizes S–XL: <b>504</b> core units and <b>96</b> tail units in XS and 2XL. Core sell-through of <b>88.0%</b> is <b>443.5</b> gross units; tail sell-through of <b>38.0%</b> is <b>36.5</b> — <b>480</b> gross units, <b>80.0%</b> of the batch. <b>12.0%</b> come back: <b>57.6</b> returns at <b>$45.00</b> = <b>$2,592.00</b> refunded, and <b>50.0%</b> of the returns are restocked and resold at <b>$45.00</b> — <b>28.8</b> units back on sale, <b>$1,296.00</b>. That leaves <b>451.2 net units</b>, <b>75.2%</b> of the batch, and <b>$20,304.00</b> of net revenue.</p>
+    <p>Then the dead stock. <b>148.8</b> units (<b>24.8%</b> of the batch) never sell net — <b>$2,380.80</b> of blank cost — and recover <b>$8.00</b> each at liquidation: <b>$1,190.40</b>, half the cost. Net revenue plus liquidation is <b>$21,494.40</b> of batch value. The <b>600</b> units cost <b>$16.00</b> each — <b>$9,600.00</b> — return processing at <b>$7.00</b> a return is <b>$403.20</b>, and drop and ad spend is <b>$2,400.00</b>: <b>$12,403.20</b> of batch cost. $21,494.40 − $12,403.20 = <b>$9,091.20</b> of contribution, <b>44.8%</b> of net revenue — <b>$20.15</b> a net unit, <b>$15.15</b> a printed unit, <b>$33.84</b> of net revenue a printed unit and <b>0.73×</b> on the batch spend.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">core units = batch units × core-size share · gross sold = core units × core sell-through + tail units × tail sell-through<br>returns = gross sold × return rate · net units = gross sold − returns × (1 − restock rate) · net revenue = net units × retail price<br>liquidation = (batch units − net units) × liquidation recovery · contribution = net revenue + liquidation − blank + print − drop spend − return processing</p>
+
+    <h2>The batch-value stack: contribution $9,091.20, blank + print cost $9,600.00, drop &amp; ad spend $2,400.00, return processing $403.20</h2>
+    <p><b>Adding it back up:</b> $9,091.20 contribution + $9,600.00 blank and print cost + $2,400.00 drop and ad spend + $403.20 return processing = the <b>$21,494.40</b> of batch value ($20,304.00 net revenue + $1,190.40 liquidation recovery). Nothing is missing and nothing is counted twice.</p>
+    <p>Across <b>4 drops a year</b> — <b>2,400</b> units, <b>1,804.8</b> net units — that is <b>$86,400</b> of gross sales, <b>$10,368</b> of refunds, <b>$81,216</b> of net revenue, <b>$4,762</b> of liquidation recovery, <b>$85,978</b> of batch value, <b>$38,400</b> of blank and print cost, <b>$9,600</b> of drop and ad spend, <b>$1,613</b> of return processing, <b>$49,613</b> of batch cost and <b>$36,365</b> of contribution. Blank and print cost takes <b>47.3%</b> of net revenue, drop and ad spend <b>11.8%</b> and return processing <b>2.0%</b>; the drop keeps <b>44.8%</b> of net revenue.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">batch value = net revenue + liquidation recovery · contribution = batch value − blank + print cost − drop &amp; ad spend − return processing<br>contribution margin = contribution ÷ net revenue · contribution a net unit = contribution ÷ net units<br>contribution at the 35% line = 0.35 × net revenue · total-cost ceiling = 0.65 × net revenue + liquidation recovery</p>
+
+    <h2>The levers: a $38.23 retail price, a $19.31 blank + print cost, a 58.9% net sell-through, a 35.5% return rate, $4,384.80 drop spend, 199.4 break-even net units</h2>
+    <p>Each lever is the same arithmetic solved for one number at the 35% contribution line. The retail price can fall to <b>$38.23</b> (you charge $45.00) and the blank and print cost can rise to <b>$19.31</b> (you pay $16.00). Net sell-through can fall to <b>58.9%</b> (you are at 75.2%), the core-size share to <b>49.4%</b> (you are at 84.0%) and core sell-through to <b>67.4%</b> (you are at 88.0%). The return rate can rise to <b>35.5%</b> (you are at 12.0%), return processing to <b>$41.46</b> a return (you pay $7.00), drop and ad spend to <b>$4,384.80</b> (you spend $2,400.00), and liquidation recovery can fall to <b>$0.00</b> a dead unit (you recover $8.00). Contribution reaches zero at <b>199.4 net units</b> a drop against the 451.2 you sell.</p>
+    <p>The size-curve ladder shows the same thing from the other side. Hold the core and tail sell-through, the return rate, the price and the costs, and change only the core-size share. At 50% in S–XL the drop sells <b>355.3</b> net units for <b>$15,989.40</b> and keeps <b>$5,629.32</b> (35.2%) — SHORT. At 60% (383.5 net units) it is $17,258.40 and <b>$6,647.52</b> (38.5%) — SHORT, on the 70% net sell-through line. At 70% (411.7 net units) $18,527.40 and <b>$7,665.72</b> (41.4%) — SHORT. At 80% (439.9 net units) $19,796.40 and <b>$8,683.92</b> (43.9%) — CLEAR, the first share that passes both the 80% curve line and the 70% net sell-through line. Your 84% is <b>$20,304.00</b> and <b>$9,091.20</b> (44.8%) — YOURS. At 90% (468.1 net units) $21,065.40 and <b>$9,702.12</b> (46.1%); at 100% (496.3 net units) $22,334.40 and <b>$10,720.32</b> (48.0%). The 35% contribution line is not what trips the ladder: the gate is the 80% core-size share — a 70% curve still keeps 41.4% but fails the curve gate and the 70% net sell-through line.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">min retail for 35% = (blank + print + drop spend + return processing − batch units × liquidation recovery + net units × liquidation recovery) ÷ (0.65 × net units)<br>max blank + print cost for 35% = (0.65 × net revenue + liquidation recovery − return processing − drop spend) ÷ batch units<br>break-even net units = (batch units × (blank + print − liquidation recovery) + drop spend) ÷ (net units per gross unit × retail price − net units per gross unit × liquidation recovery − return rate × return processing)</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails the drop on five checks: <b>core-size share ≥ 80% of the batch · net sell-through ≥ 70% of the batch · return rate ≤ 15% of gross sales · restock rate ≥ 40% of returns · contribution ≥ 35% of net revenue</b>. On the default all five pass — 84.0% ≥ 80%; 75.2% ≥ 70%; 12.0% ≤ 15%; 50.0% ≥ 40%; 44.8% ≥ 35% — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. Core-size share comes first: a curve with a quarter of the batch in XS and 2XL wastes the blank cost before a single shirt sells, and no restock policy rescues a curve that was printed wrong. Then net sell-through — whether the core sizes actually clear. Then the return rate, what the size chart does to the fit. Then restock rate, the share of returns that come back on sale instead of being written off. Only then a contribution under 35% on a drop whose other rails are in line. And under <b>100 units</b> a drop is <b>thin data</b>: the arithmetic holds, but one returned shirt moves the numbers.</p>
+    <p>Why those lines: 80% is the share of an apparel batch that has to sit in S–XL for a six-size curve to clear without dumping the tail; 70% is the net sell-through an 88% core at a 12% return rate and half restocked reaches; 15% is the return rate a drop with a true-to-fit size chart holds; 40% is the share of returns a 3PL inspection and repack can put back on sale; and 35% is what the drop has to keep for the ads that fill the next one. Change any one input and the verdict moves in that fixed order, and the page names the first failing gate in the pill and writes the fix into Fix #1.</p>
+    <p>The core-size gate is the one that bites a flat curve. On the 75% preset 450 of 600 units are in S–XL and 150 sit in XS and 2XL, where sell-through is 38.0% against 88.0% in the core: 453 gross units (75.5%), 425.8 net, $19,161.90 of net revenue and $8,174.82 of contribution (42.7%). The 80% line is <b>480 core units</b> — moving 30 units from the tail to core adds 30 × 50.0% = 15 gross units, 14.1 net units and <b>$509.10</b> of contribution a drop ($2,036 a year).</p>
+
+    <h2>Six drops, six verdicts</h2>
+    <ul>
+      <li><b>600-shirt drop — 84% core curve, 12% returns, clears all five gates (default).</b> 600 units · 84.0% core = 504 core at 88.0% (443.5) + 96 tail at 38.0% (36.5) = <b>480 gross units</b> (80.0%) · 57.6 returns (12.0%, 50.0% restocked → 28.8 back) = <b>451.2 net units</b> (75.2%) · net revenue <b>$20,304.00</b> · dead stock 148.8 units, liquidation <b>$1,190.40</b> · batch value <b>$21,494.40</b> · batch cost <b>$12,403.20</b> ($9,600.00 blank + print, $2,400.00 drop &amp; ad, $403.20 returns) · contribution <b>$9,091.20</b> (<b>44.8%</b>) · <b>$20.15</b> a net unit · annual <b>4</b> drops / <b>2,400</b> units / <b>$81,216</b> net revenue / <b>$36,365</b> contribution. <b>5 of 5 gates</b>.</li>
+      <li><b>Flat curve — 75% of the batch in core sizes.</b> 450 core · 150 tail → 453 gross units → <b>425.8 net units</b> (71.0%) → <b>$19,161.90</b> net revenue · dead stock 174.2 units, liquidation $1,393.44 · batch cost $12,380.52 · contribution <b>$8,174.82</b> (<b>42.7%</b>) · $19.20 a net unit · <b>0.66×</b> on batch spend. The 80% line is <b>480 core units</b> — 30 more from the tail adds 15 gross units, 14.1 net units and <b>$509.10</b> a drop. <b>4 of 5 gates</b> — core-size share.</li>
+      <li><b>Slow core — 74% core sell-through.</b> 504 core at 74.0% (373.0) + 36.5 tail = <b>409.4 gross units</b> (68.2%) · 49.1 returns → <b>384.9 net units</b> (64.1%) · <b>$17,319.31</b> net revenue · dead stock 215.1 units · liquidation $1,721.01 · contribution <b>$6,696.39</b> (<b>38.7%</b>) · $17.40 a net unit. The 70% line is <b>420 net units</b> — 446.8 gross units, core sell-through of <b>81.4%</b>: 37.4 more gross units → 35.1 more net → <b>$1,268.29</b> a drop. <b>4 of 5 gates</b> — net sell-through.</li>
+      <li><b>Sizing problem — 22% of units sold come back.</b> 480 gross units → <b>105.6 returns</b> at $45.00 = $4,752.00 refunded · $739.20 of return processing · 52.8 restocked → <b>427.2 net units</b> (71.2%) · <b>$19,224.00</b> net revenue · liquidation $1,382.40 · contribution <b>$7,867.20</b> (<b>40.9%</b>) · $18.42 a net unit. The 15% line allows <b>72 returns</b> — 33.6 fewer returns adds 16.8 net units and saves $235.20 of processing = <b>$856.80</b> a drop ($3,427 a year). <b>4 of 5 gates</b> — return rate.</li>
+      <li><b>No restock — 15% of returns back on sale.</b> 57.6 returns · 8.6 restocked (15.0%) · 49.0 written off — $783.36 of blank cost · <b>431.0 net units</b> (71.8%) · <b>$19,396.80</b> net revenue · liquidation $1,351.68 · contribution <b>$8,345.28</b> (<b>43.0%</b>) · $19.36 a net unit. The 40% line is <b>23.0 restocked units</b> — 14.4 more × ($45.00 − $8.00) = <b>$532.80</b> a drop ($2,131 a year). <b>4 of 5 gates</b> — restock rate.</li>
+      <li><b>Thin margin — a $26 blank + print cost.</b> Blank and print <b>$15,600.00</b> (76.8% of the $20,304.00 net revenue) · batch cost $18,403.20 · contribution <b>$3,091.20</b> = <b>15.2%</b> against the 35% line ($7,106.40) — <b>$4,015.20</b> short a drop. The 35% line holds at a <b>$58.69</b> retail price or a <b>$19.31</b> blank + print cost. <b>4 of 5 gates</b> — contribution.</li>
+    </ul>
+
+    <h2>Where the $21,494.40 of batch value goes</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Line</th><th>Per drop</th><th class="hide-sm">Per year</th><th class="hide-sm">% of batch value</th><th>Sign</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">Gross sales before returns (480 units × $45.00)</td><td>$21,600.00</td><td class="hide-sm">$86,400</td><td class="hide-sm">100.5%</td><td>base</td></tr>
+          <tr><td class="wrap">Refunds on 57.6 returns at $45.00</td><td>$2,592.00</td><td class="hide-sm">$10,368</td><td class="hide-sm">12.1%</td><td>−</td></tr>
+          <tr><td class="wrap">Resale of 28.8 restocked units at $45.00</td><td>$1,296.00</td><td class="hide-sm">$5,184</td><td class="hide-sm">6.0%</td><td>+</td></tr>
+          <tr><td class="wrap">Net revenue after returns (451.2 net units)</td><td>$20,304.00</td><td class="hide-sm">$81,216</td><td class="hide-sm">94.5%</td><td>net</td></tr>
+          <tr><td class="wrap">Liquidation recovery (148.8 dead units × $8.00)</td><td>$1,190.40</td><td class="hide-sm">$4,762</td><td class="hide-sm">5.5%</td><td>+</td></tr>
+          <tr><td class="wrap">Batch value realized — net revenue + liquidation</td><td>$21,494.40</td><td class="hide-sm">$85,978</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Blank + print cost (600 × $16.00)</td><td>$9,600.00</td><td class="hide-sm">$38,400</td><td class="hide-sm">44.7%</td><td>−</td></tr>
+          <tr><td class="wrap">Drop &amp; ad spend</td><td>$2,400.00</td><td class="hide-sm">$9,600</td><td class="hide-sm">11.2%</td><td>−</td></tr>
+          <tr><td class="wrap">Return processing (57.6 × $7.00)</td><td>$403.20</td><td class="hide-sm">$1,613</td><td class="hide-sm">1.9%</td><td>−</td></tr>
+          <tr><td class="wrap">Total batch cost — blank + print + drop + returns</td><td>$12,403.20</td><td class="hide-sm">$49,613</td><td class="hide-sm">57.7%</td><td>−</td></tr>
+          <tr class="is-now"><td class="wrap">Contribution after batch cost</td><td>$9,091.20</td><td class="hide-sm">$36,365</td><td class="hide-sm">42.3%</td><td>net</td></tr>
+          <tr><td class="wrap">Contribution at the 35% gate line (0.35 × net revenue)</td><td>$7,106.40</td><td class="hide-sm">$28,426</td><td class="hide-sm">33.1%</td><td>base</td></tr>
+          <tr><td class="wrap">Room above the 35% line</td><td>$1,984.80</td><td class="hide-sm">$7,939</td><td class="hide-sm">9.2%</td><td>net</td></tr>
+          <tr><td class="wrap">Total-cost ceiling at the 35% line (0.65 × net revenue + liquidation)</td><td>$14,388.00</td><td class="hide-sm">$57,552</td><td class="hide-sm">66.9%</td><td>base</td></tr>
+          <tr><td class="wrap">Write-down on dead stock (148.8 dead units × $16.00 cost less $8.00 recovery)</td><td>$1,190.40</td><td class="hide-sm">$4,762</td><td class="hide-sm">5.5%</td><td>−</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read it in two blocks. The drop: 480 units at $45.00 is $21,600.00 of gross sales; 57.6 returns refunds $2,592.00 and the 28.8 restocked units resell for $1,296.00, leaving $20,304.00 of net revenue on 451.2 net units; 148.8 dead units add $1,190.40 of liquidation recovery, so batch value is $21,494.40. Blank and print cost takes $9,600.00, drop and ad spend $2,400.00 and return processing $403.20 — $9,091.20 left, 42.3% of batch value and 44.8% of net revenue. Then the year: 4 drops is $81,216 of net revenue, $49,613 of batch cost and $36,365 of contribution. The 35% line is $7,106.40 a drop and the drop sits $1,984.80 above it; the total-cost ceiling — the most blank + print + drop + returns the drop can spend and still keep 35% — is $14,388.00.</p>
+
+    <h2>The size curve, XS to 2XL</h2>
+    <ul>
+      <li><b>XS — 48.0 printed · 17.1 sold net · 30.9 dead (64% dead).</b> Tail size at 38.0% sell-through: the smallest bar and the largest dead share.</li>
+      <li><b>S — 100.8 printed · 83.4 sold net · 17.4 dead (17% dead).</b> Core size at 88.0% sell-through — the 20% step of the core curve.</li>
+      <li><b>M — 151.2 printed · 125.1 sold net · 26.1 dead (17% dead).</b> Core, 30% step.</li>
+      <li><b>L — 151.2 printed · 125.1 sold net · 26.1 dead (17% dead).</b> Core, 30% step.</li>
+      <li><b>XL — 100.8 printed · 83.4 sold net · 17.4 dead (17% dead).</b> Core, 20% step.</li>
+      <li><b>2XL — 48.0 printed · 17.1 sold net · 30.9 dead (64% dead).</b> The other tail size.</li>
+    </ul>
+    <p>The curve is split across the six sizes the way the calculator draws the batch: core sizes S–XL take <b>20 / 30 / 30 / 20</b> of the core share, and XS and 2XL split the tail evenly. On the default the two tail sizes are <b>96</b> units between them and leave <b>61.7</b> dead — 41% of all dead stock comes from 16% of the batch. On the 75% curve preset each tail size holds 75 units and 48.2 are dead (64%); on the 74% core sell-through preset every core size's dead share doubles to 30%.</p>
+
+    <h2>The size-curve ladder</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Core-size share</th><th class="hide-sm">Net units</th><th class="hide-sm">Net revenue</th><th class="hide-sm">Contribution</th><th>Margin</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>50.0%</td><td class="hide-sm">355.3</td><td class="hide-sm">$15,989.40</td><td class="hide-sm">$5,629.32</td><td>35.2%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>60.0%</td><td class="hide-sm">383.5</td><td class="hide-sm">$17,258.40</td><td class="hide-sm">$6,647.52</td><td>38.5%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>70.0%</td><td class="hide-sm">411.7</td><td class="hide-sm">$18,527.40</td><td class="hide-sm">$7,665.72</td><td>41.4%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>80.0%</td><td class="hide-sm">439.9</td><td class="hide-sm">$19,796.40</td><td class="hide-sm">$8,683.92</td><td>43.9%</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr class="is-now"><td><b>84.0%</b></td><td class="hide-sm">451.2</td><td class="hide-sm">$20,304.00</td><td class="hide-sm">$9,091.20</td><td>44.8%</td><td><span class="read read--mid">YOURS</span></td></tr>
+          <tr><td>90.0%</td><td class="hide-sm">468.1</td><td class="hide-sm">$21,065.40</td><td class="hide-sm">$9,702.12</td><td>46.1%</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>100.0%</td><td class="hide-sm">496.3</td><td class="hide-sm">$22,334.40</td><td class="hide-sm">$10,720.32</td><td>48.0%</td><td><span class="read read--open">CLEAR</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The same drop at a different core-size share — 88.0% core and 38.0% tail sell-through, 12.0% returns, 50.0% restocked, $45.00 retail, $16.00 blank, $8.00 liquidation, $2,400.00 drop spend stay as entered. Gross sold = 600 × (share × 0.88 + (1 − share) × 0.38); net units = gross × 0.94; net revenue = net units × $45.00; contribution = net revenue + (600 − net units) × $8.00 − $9,600.00 − $2,400.00 − gross × 0.12 × $7.00. A row is CLEAR while all five gates pass at that share: the 80% core-size line is the one the ladder trips — at 70% (411.7 net units, $7,665.72, 41.4%) the row is still SHORT because the curve gate and the 70% net sell-through line both fail. YOURS is the 84.0% share you entered: 451.2 net units, $20,304.00 net revenue, $9,091.20 contribution, 44.8% margin.</p>
+
+    <h2>Six drops, six verdicts — side by side</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Preset</th><th>Curve · sell-through · returns · price</th><th>Net units</th><th>Net revenue</th><th>Contribution</th><th>Gates</th><th>Fix #1</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">600-shirt drop (default)</td><td class="wrap">600 · 84% core · 88%/38% sell-through · 12% returns · $16 blank · $45 retail</td><td>451.2</td><td>$20,304.00</td><td>44.8%</td><td>5/5</td><td class="wrap">Keep it: $9,091.20 contribution, 451.2 net units at $45.00</td></tr>
+          <tr><td class="wrap">Flat curve · 75% core</td><td class="wrap">600 · 75% core · 88%/38% sell-through · 12% returns · $16 blank · $45 retail</td><td>425.8</td><td>$19,161.90</td><td>42.7%</td><td>4/5</td><td class="wrap">Core-size share 75.0% vs 80%: 450 of 600 units in S–XL, the line needs 480</td></tr>
+          <tr><td class="wrap">Slow core · 74% core sell-through</td><td class="wrap">600 · 84% core · 74%/38% sell-through · 12% returns · $16 blank · $45 retail</td><td>384.9</td><td>$17,319.31</td><td>38.7%</td><td>4/5</td><td class="wrap">Net sell-through 64.1% vs 70%: 384.9 net units, the line needs 420</td></tr>
+          <tr><td class="wrap">Sizing problem · 22% returns</td><td class="wrap">600 · 84% core · 88%/38% sell-through · 22% returns · $16 blank · $45 retail</td><td>427.2</td><td>$19,224.00</td><td>40.9%</td><td>4/5</td><td class="wrap">Return rate 22.0% vs 15%: 105.6 returns from 480 sold, the line allows 72</td></tr>
+          <tr><td class="wrap">No restock · 15% restocked</td><td class="wrap">600 · 84% core · 88%/38% sell-through · 12% returns · 15% restock · $16 blank</td><td>431.0</td><td>$19,396.80</td><td>43.0%</td><td>4/5</td><td class="wrap">Restock rate 15.0% vs 40%: 8.6 of 57.6 returns back on sale, the line needs 23.0</td></tr>
+          <tr><td class="wrap">Thin margin · $26 blank</td><td class="wrap">600 · 84% core · 88%/38% sell-through · 12% returns · $26 blank · $45 retail</td><td>451.2</td><td>$20,304.00</td><td>15.2%</td><td>4/5</td><td class="wrap">Contribution 15.2% vs 35%: $4,015.20 a drop short</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>Where the $21,494.40 of batch value goes — per drop</b> draws the four parts as bars: contribution $9,091.20 (42.3%), blank and print cost $9,600.00 (44.7%), drop and ad spend $2,400.00 (11.2%) and return processing $403.20 (1.9%). On the $26-blank preset the blank and print bar grows to $15,600.00 and contribution shrinks to $3,091.20; on the 75% curve preset contribution shrinks to $8,174.82 and blank cost stays $9,600.00.</li>
+      <li><b>Units printed, sold and dead by size — XS to 2XL</b> draws six bars, one per size, sized by units printed: XS 48.0 (17.1 sold net, 30.9 dead — 64% dead), S 100.8 (83.4 net, 17.4 dead — 17% dead), M 151.2 (125.1 net, 26.1 dead — 17% dead), L 151.2 (125.1 net, 26.1 dead — 17% dead), XL 100.8 (83.4 net, 17.4 dead — 17% dead) and 2XL 48.0 (17.1 net, 30.9 dead — 64% dead). The green part of each bar is units sold net of returns; the grey is dead stock that goes to liquidation at $8.00 a unit. On the 75% curve preset XS and 2XL each print 75.0 and 48.2 die (64%); on the 22% return preset every dead share rises (XS 66% dead).</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read your POD dashboard, your store, your refunds or your ad account. Every number is one you type: the batch units, blank and print cost, retail price, core-size share, core and tail sell-through, return rate, restock rate, return processing, liquidation recovery, drop and ad spend and drops a year are your own read of the print run and your storefront.</li>
+      <li>It runs one drop and one six-size curve. Core sizes S–XL always split 20 / 30 / 30 / 20 and XS and 2XL split the tail evenly; a curve that is heavy in L and light in S is averaged into the core rate.</li>
+      <li>Sell-through is two rates — core and tail — not a size-by-size forecast, and the retail price is one price for all six sizes (no 2XL upcharge).</li>
+      <li>Returns are a single rate on units sold; every return is processed at the same cost, and every returned unit is either restocked and resold at full price or dead. No exchange, no store credit, no damaged-in-transit split.</li>
+      <li>Liquidation recovery is one $ a dead unit. Bundles, clearance timing, the cost of running the clearance and any sell-through after liquidation are not modelled unless you fold them into the recovery or the drop spend.</li>
+      <li>Payment processing, shipping to the customer, sales tax and the platform's per-order fee are not separate lines — fold them into the blank and print cost or the drop and ad spend. The ad account, the creative cost and the email flow cost are other calculators on this site.</li>
+      <li>The 80% core-size share, the 70% net sell-through, the 15% return rate, the 40% restock rate, the 35% contribution line and the 100-unit floor are planning thresholds, not laws. They are printed on the page so you can argue with them with your own numbers.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    <h2>Run it on your own numbers</h2>
+    <p>The calculator is free and runs in the browser: type the batch units, the blank and print cost, the retail price, the core-size share (S–XL), the core and tail sell-through, the return rate, the restock rate, the return processing cost, the liquidation recovery a dead unit, the drop and ad spend and the drops a year — and read net units sold, net sell-through, net revenue, dead stock, liquidation recovery, contribution margin, the size-curve ladder, ten levers, five gates and Fix #1. Copy share link puts all 12 inputs in the URL; Copy CSV, Copy JSON and Copy Markdown hand the result to a spreadsheet, a script or a partner; Print summary opens a one-page A4 view with both charts, the ledger, the ladder, the levers and the three checks.</p>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — thirty-nine free calculators, builders and checkers plus five Apify actors</a>
+    <a href="pop-up-shop-trade-show-booth-roi-calculator.html"><span>Free calculator</span>Pop-up shop &amp; trade-show booth ROI calculator — what an $8,000 booth returns after the stop rate and the close rate</a>
+    <a href="return-rate-refund-calculator.html"><span>Free calculator</span>Return rate, refund cost &amp; exchange recovery calculator — what returns really cost a store</a>
+    <a href="inventory-cash-cycle-calculator.html"><span>Free calculator</span>Inventory reorder point, cash cycle &amp; ad budget cap calculator — days of cover and working capital</a>
+    <a href="wholesale-linesheet-distributor-margin-msrp-calculator.html"><span>Free calculator</span>Wholesale line-sheet, distributor margin &amp; MSRP stack calculator — landed cost to MSRP</a>
+    <a href="amazon-fba-fee-tacos-margin-calculator.html"><span>Free calculator</span>Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator — what a listing keeps</a>
+    <a href="payment-fee-chargeback-calculator.html"><span>Free calculator</span>Payment fee, chargeback &amp; payment-rail cost calculator — the drag on margin</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel</p>
+    <h2>A $45.00 shirt that keeps $20.15 a net unit. The workbook is the check when the drop meets paid ads.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row: SCALE, KEEP or CUT on 7, 14 and 30 days per campaign and creative, a fatigue date, a test planner, and an HTML digest in your inbox at 8:00 every morning. Put this drop’s retail price ($45.00), blank and print cost ($16.00), return rate (12.0%) and the 35% margin you want to keep into the Setup tab: your break-even CPA is the number the drop’s $2,400.00 of drop and ad spend has to beat. <strong>$29 Solo / $49 Agency</strong>, instant download, 30-day refund. <a href="../products/ad-profit-suite.html">The Ad Profit Suite</a> bundles it with the Creative Test Autopilot, Competitor Ad Teardown Kit and Retention &amp; LTV OS for $89 Solo / $109 Agency.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (one store) or $49 Agency (up to 5 client accounts, white-label Looker Studio setup guide). The checkout always shows the current price; 30-day refund.</p>
+  </div>
+</div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How do you calculate the contribution of a print-on-demand apparel drop?</summary><div class="a"><p>Turn the batch and its size curve into net units, the net units into revenue, add what the dead stock recovers at liquidation, and subtract what the batch cost. Core units = batch units × core-size share; tail units = batch units − core units; gross sold = core units × core sell-through + tail units × tail sell-through; returns = gross sold × return rate; net units = gross sold − returns × (1 − restock rate); net revenue = net units × retail price; liquidation recovery = (batch units − net units) × recovery a dead unit; contribution = net revenue + liquidation − blank + print cost − drop and ad spend − return processing. On the default: 600 units → 480 gross → 451.2 net × $45.00 = $20,304.00, plus $1,190.40 liquidation, minus $12,403.20 of cost = $9,091.20, 44.8% of net revenue.</p></div></details>
+      <details><summary>What is a size curve, and why does the core-size share matter?</summary><div class="a"><p>A size curve is how a print run is split across XS, S, M, L, XL and 2XL. The page splits it into the core sizes (S–XL, split 20 / 30 / 30 / 20) and the tail (XS and 2XL, split evenly), and asks for at least 80% of the batch in the core. On the default 84.0% core = 504 units in S–XL at 88.0% sell-through and 96 in the tail at 38.0%. On the flat-curve preset 75.0% core = 450 core and 150 tail: 425.8 net units and $8,174.82 (42.7%) — the 80% line is 480 core units, and moving 30 units from the tail adds 14.1 net units and $509.10 a drop.</p></div></details>
+      <details><summary>What is a good net sell-through for a print-on-demand drop?</summary><div class="a"><p>The page draws the line at 70% of the batch sold net of returns. On the default 80.0% gross sell-through → 57.6 returns → 451.2 net units = 75.2%. On the 74% core sell-through preset 409.4 gross units → 384.9 net units = 64.1%: $17,319.31 net revenue and $6,696.39 contribution (38.7%). The 70% line is 420 net units — 446.8 gross units, core sell-through of 81.4% — and getting there adds 37.4 gross units, 35.1 net units and $1,268.29 a drop.</p></div></details>
+      <details><summary>How do you account for returns and restocking?</summary><div class="a"><p>Returns are a share of units sold, refunded at the retail price and processed at a cost per return. A share of returns — the restock rate — is inspected and put back on sale at full price; the rest become dead stock that goes to liquidation. On the default 12.0% of 480 gross units = 57.6 returns at $45.00 = $2,592.00 refunded and $403.20 of processing; 50.0% restocked = 28.8 units back on sale, so net units = 480 − 57.6 + 28.8 = 451.2. On the 15% restock preset only 8.6 of 57.6 returns come back (431.0 net units, $8,345.28 contribution); the 40% line — 23.0 restocked units — adds 14.4 units × ($45.00 − $8.00) = $532.80 a drop.</p></div></details>
+      <details><summary>What does liquidation recovery on dead stock mean?</summary><div class="a"><p>Every unit printed that does not sell net of returns is dead stock; the liquidation recovery is what one dead unit brings back when it is cleared. The page enters it as $ a dead unit and also shows the write-down — blank cost less recovery. On the default 148.8 dead units (24.8% of the batch) × $8.00 = $1,190.40 recovered against $2,380.80 of blank cost (50.0% of cost), a $1,190.40 write-down. Setting the recovery to $0.00 costs the drop $1,190.40 and still clears the 35% line; the 35% line holds with any recovery at or above $0.00 because contribution is $1,984.80 above it.</p></div></details>
+      <details><summary>What does the 35% contribution line mean here?</summary><div class="a"><p>Contribution is net revenue + liquidation recovery − blank and print cost − drop and ad spend − return processing, and the page asks it to be at least 35% of net revenue. On the default $20,304.00 + $1,190.40 − $9,600.00 − $2,400.00 − $403.20 = $9,091.20 = 44.8%, $1,984.80 above the line ($7,106.40), with a total-cost ceiling of $14,388.00. The lever table solves each input at that line with the rest fixed: a $38.23 retail price (you charge $45.00), a $19.31 blank and print cost, a 58.9% net sell-through, a 49.4% core-size share, a 67.4% core sell-through, a 35.5% return rate, $41.46 a return of processing, $4,384.80 of drop spend and $0.00 of liquidation recovery.</p></div></details>
+      <details><summary>What is a good return rate for print-on-demand apparel?</summary><div class="a"><p>The page draws the line at 15% of gross sales. On the default 12.0% of 480 gross units = 57.6 returns. On the 22% preset 105.6 returns at $45.00 = $4,752.00 refunded, $739.20 of return processing, 427.2 net units and $7,867.20 of contribution (40.9%); the 15% line allows 72 returns — keeping 33.6 fewer returns adds 16.8 net units and saves $235.20 of processing = $856.80 a drop ($3,427 a year).</p></div></details>
+      <details><summary>Why is restock rate a gate of its own?</summary><div class="a"><p>Because a returned shirt is either a second sale or a write-off, and the difference is an inspection at a 3PL, not the curve. On the default 57.6 returns at 50.0% restocked = 28.8 units back on sale. On the 15% preset only 8.6 come back and 49.0 are written off ($783.36 of blank cost): contribution is still 43.0% and four gates pass, but the 40% line (23.0 restocked units) would add $532.80 a drop with the same batch.</p></div></details>
+      <details><summary>How does the size-curve ladder work?</summary><div class="a"><p>It holds everything else fixed and changes only the core-size share, from 50% to 100% of the batch in S–XL, adding your own share. At 50% the drop sells 355.3 net units for $15,989.40 and keeps $5,629.32 (35.2%) — SHORT; at 70% 411.7 net units and $7,665.72 (41.4%) — still SHORT on the 80% curve line and the 70% net sell-through line; at 80% 439.9 net units and $8,683.92 (43.9%) — CLEAR; your 84% is YOURS at $9,091.20 (44.8%); at 100% 496.3 net units and $10,720.32 (48.0%).</p></div></details>
+      <details><summary>Does the calculator connect to my POD dashboard, store or ad account?</summary><div class="a"><p>No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 12 inputs in the URL; Copy CSV hands the inputs, the size curve, the ledger and the ladder to a sheet; Copy JSON and Copy Markdown hand the result to a client note; Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the batch units, blank and print cost, retail price, curve, sell-through, return and restock rates you enter. One drop, one six-size curve.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 39 free tools + 5 actors</a></li>
+          <li><a href="pod-apparel-size-curve-returns-liquidation-calculator.html">Print-on-demand size-curve, return &amp; liquidation margin calculator (free)</a></li>
+          <li><a href="pop-up-shop-trade-show-booth-roi-calculator.html">Pop-up shop &amp; trade-show booth ROI calculator (free)</a></li>
+          <li><a href="podcast-youtube-sponsorship-cpm-brand-deal-calculator.html">Podcast &amp; YouTube sponsorship CPM &amp; brand-deal calculator (free)</a></li>
+          <li><a href="webinar-live-shopping-product-drop-funnel-calculator.html">Webinar, live-shopping &amp; product-drop funnel economics calculator (free)</a></li>
+          <li><a href="packaging-dim-weight-freight-cube-calculator.html">Packaging, DIM weight &amp; freight cube utilization calculator (free)</a></li>
+          <li><a href="wholesale-linesheet-distributor-margin-msrp-calculator.html">Wholesale line-sheet, distributor margin &amp; MSRP stack calculator (free)</a></li>
+          <li><a href="crowdfunding-preorder-fulfilment-cash-flow-calculator.html">Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator (free)</a></li>
+          <li><a href="email-sms-send-cadence-fatigue-calculator.html">Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator (free)</a></li>
+          <li><a href="google-ads-search-waste-negative-keyword-calculator.html">Google Ads search waste, negative-keyword savings &amp; blended CPA calculator (free)</a></li>
+          <li><a href="amazon-fba-fee-tacos-margin-calculator.html">Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator (free)</a></li>
+          <li><a href="referral-program-cac-calculator.html">Referral program, reward cost &amp; referred-customer CAC calculator (free)</a></li>
+          <li><a href="failed-payment-recovery-dunning-calculator.html">Failed payment recovery, dunning &amp; involuntary churn calculator (free)</a></li>
+          <li><a href="wholesale-net-terms-factoring-calculator.html">Wholesale net-terms, early-pay discount &amp; factoring calculator (free)</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail cost calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · PRINT-ON-DEMAND SIZE-CURVE, RETURN &amp; OVERSTOCK LIQUIDATION MARGIN CALCULATOR</p>
+  <p class="pr-title">The batch ledger, the size curve and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The drop</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-money"></div>
+    <div class="chart" id="pr-size"></div>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Line</th><th>Per drop</th><th>Per year</th><th>% of net revenue</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+    <table><thead><tr><th>Core-size share</th><th>Net units</th><th>Net revenue</th><th>Contribution</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="pr-unit"></tbody></table>
+    <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This drop’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. One drop, one six-size curve. hmadae.github.io/tools/pod-apparel-size-curve-returns-liquidation-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function p1(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−') + '%';
+  }
+  function num(x, d){
+    if (d == null) d = 0;
+    if (x == null || !isFinite(x)) return '—';
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−');
+  }
+  function ints(x){ return grp(Math.round(x)); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+  function people(x){
+    if (x == null || !isFinite(x)) return '—';
+    if (Math.abs(x - Math.round(x)) < 1e-9) return ints(x);
+    var t = Math.abs(x).toFixed(1);
+    var neg = x < 0 && t !== '0.0';
+    var s = t.split('.');
+    s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s.join('.');
+  }
+
+  var FIELD_IDS = ['batchUnits', 'unitCost', 'retailPrice', 'coreShare', 'coreSell', 'tailSell',
+    'returnRate', 'restockRate', 'returnCost', 'liqRecovery', 'dropSpend', 'drops'];
+  var INT_FIELDS = ['batchUnits', 'drops'];
+  var MAXV = {batchUnits: 1000000, unitCost: 100000, retailPrice: 100000, coreShare: 100,
+    coreSell: 100, tailSell: 100, returnRate: 100, restockRate: 100,
+    returnCost: 10000, liqRecovery: 100000, dropSpend: 10000000, drops: 1000};
+  var MINV = {batchUnits: 20, unitCost: 0, retailPrice: 1, coreShare: 1,
+    coreSell: 0.1, tailSell: 0, returnRate: 0, restockRate: 0,
+    returnCost: 0, liqRecovery: 0, dropSpend: 0, drops: 1};
+
+  var CORE_LINE = 80.0;
+  var ST_LINE = 70.0;
+  var RETURN_LINE = 15.0;
+  var RESTOCK_LINE = 40.0;
+  var CONTRIB_LINE = 35.0;
+  var MIN_UNITS = 100.0;
+  var EPS = 1e-9;
+
+  var SIZE_WEIGHTS = [['XS', 'tail', 0.50], ['S', 'core', 0.20], ['M', 'core', 0.30],
+    ['L', 'core', 0.30], ['XL', 'core', 0.20], ['2XL', 'tail', 0.50]];
+
+  var LADDER_CORE = [50, 60, 70, 80, 90, 100];
+
+  var PRESETS = {
+    healthy: {batchUnits: 600, unitCost: 16, retailPrice: 45, coreShare: 84, coreSell: 88, tailSell: 38,
+      returnRate: 12, restockRate: 50, returnCost: 7, liqRecovery: 8, dropSpend: 2400, drops: 4},
+    curveFlat: {batchUnits: 600, unitCost: 16, retailPrice: 45, coreShare: 75, coreSell: 88, tailSell: 38,
+      returnRate: 12, restockRate: 50, returnCost: 7, liqRecovery: 8, dropSpend: 2400, drops: 4},
+    sellSlow: {batchUnits: 600, unitCost: 16, retailPrice: 45, coreShare: 84, coreSell: 74, tailSell: 38,
+      returnRate: 12, restockRate: 50, returnCost: 7, liqRecovery: 8, dropSpend: 2400, drops: 4},
+    returnsHigh: {batchUnits: 600, unitCost: 16, retailPrice: 45, coreShare: 84, coreSell: 88, tailSell: 38,
+      returnRate: 22, restockRate: 50, returnCost: 7, liqRecovery: 8, dropSpend: 2400, drops: 4},
+    restockLow: {batchUnits: 600, unitCost: 16, retailPrice: 45, coreShare: 84, coreSell: 88, tailSell: 38,
+      returnRate: 12, restockRate: 15, returnCost: 7, liqRecovery: 8, dropSpend: 2400, drops: 4},
+    marginThin: {batchUnits: 600, unitCost: 26, retailPrice: 45, coreShare: 84, coreSell: 88, tailSell: 38,
+      returnRate: 12, restockRate: 50, returnCost: 7, liqRecovery: 8, dropSpend: 2400, drops: 4}
+  };
+
+  var WATCH = 'core-size share ≥ 80% of the batch · net sell-through ≥ 70% of the batch · return rate ≤ 15% of gross sales · restock rate ≥ 40% of returns · contribution ≥ 35% of net revenue';
+  var GATE_ALL = WATCH;
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    return o;
+  }
+
+  function coreAt(M, cs){
+    var x = cs / 100;
+    var B = M.B;
+    var coreUnits = B * x;
+    var tailUnits = B * (1 - x);
+    var gross = coreUnits * M.sc + tailUnits * M.st;
+    var net = gross * M.kk;
+    var revenue = net * M.P;
+    var dead = B - net;
+    var liq = dead * M.L;
+    var retCost = gross * M.r * M.rc;
+    var contrib = revenue + liq - M.cogs - retCost - M.A;
+    var margin = revenue > 1e-12 ? contrib / revenue * 100 : null;
+    var g1 = cs >= CORE_LINE - EPS;
+    var g2 = B > 1e-12 ? (net / B * 100) >= ST_LINE - EPS : false;
+    var g3 = M.g3, g4 = M.g4;
+    var g5 = margin != null && margin >= CONTRIB_LINE - EPS;
+    var clear = !!(g1 && g2 && g3 && g4 && g5);
+    var yours = Math.abs(cs - M.inp.coreShare) < 1e-9;
+    return {d: cs, netUnits: net, revenue: revenue, contrib: contrib, margin: margin,
+      yours: yours, clear: clear,
+      gates: (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0)};
+  }
+
+  function ladderRows(M){
+    if (!M.ok) return [];
+    var d = M.inp.coreShare;
+    var vals = LADDER_CORE.slice();
+    vals.push(d);
+    vals = vals.filter(function(v){ return v >= 0 && v <= 100; });
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    vals.forEach(function(v){
+      if (out.length && Math.abs(v - out[out.length - 1].d) < 1e-9) return;
+      out.push(coreAt(M, v));
+    });
+    return out;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M);
+      M.ladder = []; M.ledger = []; M.levers = []; M.unitRows = []; M.sizes = [];
+      return M;
+    }
+    var i, kk;
+    for (i = 0; i < FIELD_IDS.length; i++){
+      kk = FIELD_IDS[i];
+      if (typeof inp[kk] !== 'number' || !isFinite(inp[kk])) return bad();
+    }
+    for (i = 0; i < FIELD_IDS.length; i++){
+      kk = FIELD_IDS[i];
+      if (inp[kk] > MAXV[kk] || inp[kk] < MINV[kk]) return bad();
+    }
+    for (i = 0; i < INT_FIELDS.length; i++){
+      kk = INT_FIELDS[i];
+      if (Math.abs(inp[kk] - Math.round(inp[kk])) > 1e-9) return bad();
+    }
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id] + 0; });
+    M.inp = I;
+
+    var B = Math.round(I.batchUnits);
+    var N = Math.round(I.drops);
+    var c = I.unitCost;
+    var P = I.retailPrice;
+    var cs = I.coreShare / 100;
+    var sc = I.coreSell / 100;
+    var st = I.tailSell / 100;
+    var r = I.returnRate / 100;
+    var q = I.restockRate / 100;
+    var rc = I.returnCost;
+    var L = I.liqRecovery;
+    var A = I.dropSpend;
+
+    var kf = 1 - r * (1 - q);
+    var coreUnits = B * cs;
+    var tailUnits = B - coreUnits;
+    var coreGross = coreUnits * sc;
+    var tailGross = tailUnits * st;
+    var grossSold = coreGross + tailGross;
+    var grossSellThroughPct = grossSold / B * 100;
+    var returns = grossSold * r;
+    var restocked = returns * q;
+    var returnedDead = returns - restocked;
+    var netUnits = grossSold - returnedDead;
+    var netSellThroughPct = netUnits / B * 100;
+    var grossRevenue = grossSold * P;
+    var refunds = returns * P;
+    var resale = restocked * P;
+    var netRevenue = netUnits * P;
+    var deadUnits = B - netUnits;
+    var deadPct = deadUnits / B * 100;
+    var liquidation = deadUnits * L;
+    var batchValue = netRevenue + liquidation;
+    var cogs = B * c;
+    var returnCostTotal = returns * rc;
+    var totalCost = cogs + returnCostTotal + A;
+    var contribution = batchValue - totalCost;
+    var contributionPct = netRevenue > 1e-12 ? contribution / netRevenue * 100 : null;
+    var contributionPerNetUnit = netUnits > 1e-12 ? contribution / netUnits : null;
+    var contributionPerPrintedUnit = contribution / B;
+    var netRevPerPrintedUnit = netRevenue / B;
+    var costPerNetUnit = netUnits > 1e-12 ? totalCost / netUnits : null;
+    var returnOnSpend = totalCost > 1e-12 ? contribution / totalCost : null;
+    var deadCost = deadUnits * c;
+    var deadRecoveryPct = deadCost > 1e-12 ? liquidation / deadCost * 100 : null;
+    var writeDown = deadCost - liquidation;
+    var cogsSharePct = netRevenue > 1e-12 ? cogs / netRevenue * 100 : null;
+    var returnCostSharePct = netRevenue > 1e-12 ? returnCostTotal / netRevenue * 100 : null;
+    var dropSharePct = netRevenue > 1e-12 ? A / netRevenue * 100 : null;
+    var refundSharePct = batchValue > 1e-12 ? refunds / batchValue * 100 : null;
+    var liquidationSharePct = batchValue > 1e-12 ? liquidation / batchValue * 100 : null;
+    var netRevenueSharePct = batchValue > 1e-12 ? netRevenue / batchValue * 100 : null;
+    var contributionAtLine = CONTRIB_LINE / 100 * netRevenue;
+    var marginRoom = contribution - contributionAtLine;
+    var costCeiling = batchValue - contributionAtLine;
+    var costOverLine = totalCost - costCeiling;
+    var m = kf * P - kf * L - r * rc;
+    var baseFixed = B * L - B * c - A;
+
+    var coreUnitsAtLine = B * CORE_LINE / 100;
+    var coreUnitsShort = coreUnitsAtLine - coreUnits;
+    var extraGrossAtCoreLine = coreUnitsShort * (sc - st);
+    var netUnitsAtStLine = B * ST_LINE / 100;
+    var netUnitsShort = netUnitsAtStLine - netUnits;
+    var grossNeededStLine = kf > 1e-12 ? netUnitsAtStLine / kf : null;
+    var grossShortStLine = grossNeededStLine != null ? grossNeededStLine - grossSold : null;
+    var coreSellNeededStLine = (grossNeededStLine != null && coreUnits > 1e-12) ? (grossNeededStLine - tailGross) / coreUnits * 100 : null;
+    var returnsAtLine = grossSold * RETURN_LINE / 100;
+    var returnsOver = returns - returnsAtLine;
+    var restockedAtLine = returns * RESTOCK_LINE / 100;
+    var restockedShort = restockedAtLine - restocked;
+    var coreShareAtLine = B > 1e-12 ? coreUnitsAtLine / B * 100 : null;
+    var netUnitsPerCorePct = B * (sc - st) * kf / 100;
+
+    var g1 = I.coreShare >= CORE_LINE - EPS;
+    var g2 = netSellThroughPct >= ST_LINE - EPS;
+    var g3 = I.returnRate <= RETURN_LINE + EPS;
+    var g4 = I.restockRate >= RESTOCK_LINE - EPS;
+    var g5 = contributionPct != null && contributionPct >= CONTRIB_LINE - EPS;
+
+    var retailMin = null;
+    if (grossSold * kf > 1e-12){
+      retailMin = (cogs + A + returnCostTotal - B * L + netUnits * L) / (0.65 * grossSold * kf);
+      if (retailMin < 0) retailMin = 0;
+    }
+    var unitCostMax = B > 1e-12 ? (0.65 * netRevenue + liquidation - returnCostTotal - A) / B : null;
+    if (unitCostMax != null && unitCostMax < 0) unitCostMax = null;
+    var stDen = kf * (0.65 * P - L) - r * rc;
+    var grossMin35 = null;
+    var stMin = null;
+    if (stDen > 1e-12){
+      grossMin35 = (B * (c - L) + A) / stDen;
+      if (grossMin35 < 0) grossMin35 = 0;
+      stMin = grossMin35 * kf / B * 100;
+      if (stMin > 100) stMin = null;
+    }
+    var coreShareMin = null;
+    if (grossMin35 != null && Math.abs(sc - st) > 1e-12){
+      coreShareMin = ((grossMin35 / B - st) / (sc - st)) * 100;
+      if (coreShareMin < 0) coreShareMin = 0;
+      else if (coreShareMin > 100) coreShareMin = null;
+    }
+    var coreSellMin = null;
+    if (grossMin35 != null && cs > 1e-12){
+      coreSellMin = ((grossMin35 / B - (1 - cs) * st) / cs) * 100;
+      if (coreSellMin < 0) coreSellMin = 0;
+      else if (coreSellMin > 100) coreSellMin = null;
+    }
+    var returnMax = null;
+    var rDen = grossSold * ((1 - q) * (0.65 * P - L) + rc);
+    if (rDen > 1e-12){
+      returnMax = (grossSold * (0.65 * P - L) - B * (c - L) - A) / rDen * 100;
+      if (returnMax < 0) returnMax = null;
+      else if (returnMax > 100) returnMax = 100;
+    }
+    var returnCostMax = null;
+    if (returns > 1e-12){
+      returnCostMax = (0.65 * netRevenue + liquidation - cogs - A) / returns;
+      if (returnCostMax < 0) returnCostMax = null;
+    }
+    var dropSpendMax = 0.65 * netRevenue + liquidation - cogs - returnCostTotal;
+    if (dropSpendMax < 0) dropSpendMax = null;
+    var liqMin = null;
+    if (deadUnits > 1e-12){
+      liqMin = (cogs + returnCostTotal + A - 0.65 * netRevenue) / deadUnits;
+      if (liqMin < 0) liqMin = 0;
+    }
+    var netUnitsBE = null;
+    if (m > 1e-12){
+      netUnitsBE = Math.max(0, (B * (c - L) + A) / m) * kf;
+    }
+
+    var yearDrops = N;
+    var yearUnits = B * N;
+    var yearNetUnits = netUnits * N;
+    var yearGrossRevenue = grossRevenue * N;
+    var yearRefunds = refunds * N;
+    var yearNetRevenue = netRevenue * N;
+    var yearLiquidation = liquidation * N;
+    var yearBatchValue = batchValue * N;
+    var yearCogs = cogs * N;
+    var yearReturnCost = returnCostTotal * N;
+    var yearDropSpend = A * N;
+    var yearTotalCost = totalCost * N;
+    var yearContribution = contribution * N;
+    var yearContribAtLine = contributionAtLine * N;
+    var yearMarginRoom = marginRoom * N;
+    var yearCostCeiling = costCeiling * N;
+    var yearDeadUnits = deadUnits * N;
+    var yearDeadCost = deadCost * N;
+
+    var sizes = [];
+    SIZE_WEIGHTS.forEach(function(w){
+      var u, rate;
+      if (w[1] === 'core'){ u = coreUnits * w[2]; rate = sc; }
+      else { u = tailUnits * w[2]; rate = st; }
+      var gg = u * rate;
+      var nn = gg * kf;
+      sizes.push({name: w[0], seg: w[1], units: u, rate: rate, gross: gg, net: nn,
+        dead: u - nn, deadPct: u > 1e-12 ? (u - nn) / u * 100 : 0});
+    });
+
+    M.B = B; M.N = N; M.unitCost = c; M.retailPrice = P; M.coreShare = I.coreShare;
+    M.coreSell = I.coreSell; M.tailSell = I.tailSell; M.returnRate = I.returnRate;
+    M.restockRate = I.restockRate; M.returnCost = rc; M.liqRecovery = L; M.dropSpend = A; M.drops = N;
+    M.cs = cs; M.sc = sc; M.st = st; M.r = r; M.q = q; M.kk = kf; M.m = m; M.baseFixed = baseFixed;
+    M.P = P; M.c = c; M.rc = rc; M.L = L; M.A = A;
+    M.coreUnits = coreUnits; M.tailUnits = tailUnits; M.coreGross = coreGross; M.tailGross = tailGross;
+    M.grossSold = grossSold; M.grossSellThroughPct = grossSellThroughPct; M.returns = returns;
+    M.restocked = restocked; M.returnedDead = returnedDead; M.netUnits = netUnits;
+    M.netSellThroughPct = netSellThroughPct; M.grossRevenue = grossRevenue; M.refunds = refunds; M.resale = resale;
+    M.netRevenue = netRevenue; M.deadUnits = deadUnits; M.deadPct = deadPct; M.liquidation = liquidation;
+    M.batchValue = batchValue; M.cogs = cogs; M.returnCostTotal = returnCostTotal; M.totalCost = totalCost;
+    M.contribution = contribution; M.contributionPct = contributionPct;
+    M.contributionPerNetUnit = contributionPerNetUnit; M.contributionPerPrintedUnit = contributionPerPrintedUnit;
+    M.netRevPerPrintedUnit = netRevPerPrintedUnit; M.costPerNetUnit = costPerNetUnit;
+    M.returnOnSpend = returnOnSpend; M.deadCost = deadCost; M.deadRecoveryPct = deadRecoveryPct;
+    M.writeDown = writeDown; M.cogsSharePct = cogsSharePct; M.returnCostSharePct = returnCostSharePct;
+    M.dropSharePct = dropSharePct; M.refundSharePct = refundSharePct;
+    M.liquidationSharePct = liquidationSharePct; M.netRevenueSharePct = netRevenueSharePct;
+    M.contributionAtLine = contributionAtLine; M.marginRoom = marginRoom; M.costCeiling = costCeiling;
+    M.costOverLine = costOverLine;
+    M.coreUnitsAtLine = coreUnitsAtLine; M.coreUnitsShort = coreUnitsShort;
+    M.extraGrossAtCoreLine = extraGrossAtCoreLine; M.netUnitsAtStLine = netUnitsAtStLine;
+    M.netUnitsShort = netUnitsShort; M.grossNeededStLine = grossNeededStLine;
+    M.grossShortStLine = grossShortStLine; M.coreSellNeededStLine = coreSellNeededStLine;
+    M.returnsAtLine = returnsAtLine; M.returnsOver = returnsOver; M.restockedAtLine = restockedAtLine;
+    M.restockedShort = restockedShort; M.coreShareAtLine = coreShareAtLine;
+    M.netUnitsPerCorePct = netUnitsPerCorePct;
+    M.retailMin = retailMin; M.unitCostMax = unitCostMax; M.stMin = stMin; M.coreShareMin = coreShareMin;
+    M.coreSellMin = coreSellMin; M.returnMax = returnMax; M.returnCostMax = returnCostMax;
+    M.dropSpendMax = dropSpendMax; M.liqMin = liqMin; M.netUnitsBE = netUnitsBE; M.grossMin35 = grossMin35;
+    M.yearDrops = yearDrops; M.yearUnits = yearUnits; M.yearNetUnits = yearNetUnits;
+    M.yearGrossRevenue = yearGrossRevenue; M.yearRefunds = yearRefunds; M.yearNetRevenue = yearNetRevenue;
+    M.yearLiquidation = yearLiquidation; M.yearBatchValue = yearBatchValue; M.yearCogs = yearCogs;
+    M.yearReturnCost = yearReturnCost; M.yearDropSpend = yearDropSpend; M.yearTotalCost = yearTotalCost;
+    M.yearContribution = yearContribution; M.yearContribAtLine = yearContribAtLine;
+    M.yearMarginRoom = yearMarginRoom; M.yearCostCeiling = yearCostCeiling;
+    M.yearDeadUnits = yearDeadUnits; M.yearDeadCost = yearDeadCost;
+    M.g1 = g1; M.g2 = g2; M.g3 = g3; M.g4 = g4; M.g5 = g5;
+    M.gates = (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0);
+    M.sizes = sizes;
+
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    M.ladder = ladderRows(M);
+    M.ledger = ledgerRows(M);
+    M.levers = leverRows(M);
+    M.unitRows = unitRows(M);
+    return M;
+  }
+
+  function ledgerRows(M){
+    if (!M.ok) return [];
+    var base = M.batchValue;
+    function share(x){ return base > 1e-9 ? p1(x / base * 100, 1) : '—'; }
+    return [
+      ['Gross sales before returns (' + people(M.grossSold) + ' units × ' + usd(M.retailPrice, 2) + ')',
+        usd(M.grossRevenue, 2), usd(M.yearGrossRevenue), share(M.grossRevenue), 'base'],
+      ['Refunds on ' + people(M.returns) + ' returns at ' + usd(M.retailPrice, 2),
+        usd(M.refunds, 2), usd(M.yearRefunds), share(M.refunds), 'cut'],
+      ['Resale of ' + people(M.restocked) + ' restocked units at ' + usd(M.retailPrice, 2),
+        usd(M.resale, 2), usd(M.resale * M.yearDrops), share(M.resale), 'plus'],
+      ['Net revenue after returns (' + people(M.netUnits) + ' net units)',
+        usd(M.netRevenue, 2), usd(M.yearNetRevenue), share(M.netRevenue), 'net'],
+      ['Liquidation recovery (' + people(M.deadUnits) + ' dead units × ' + usd(M.liqRecovery, 2) + ')',
+        usd(M.liquidation, 2), usd(M.yearLiquidation), share(M.liquidation), 'plus'],
+      ['Batch value realized — net revenue + liquidation',
+        usd(M.batchValue, 2), usd(M.yearBatchValue), share(M.batchValue), 'base'],
+      ['Blank + print cost (' + ints(M.B) + ' × ' + usd(M.unitCost, 2) + ')',
+        usd(M.cogs, 2), usd(M.yearCogs), share(M.cogs), 'cut'],
+      ['Drop & ad spend', usd(M.dropSpend, 2), usd(M.yearDropSpend), share(M.dropSpend), 'cut'],
+      ['Return processing (' + people(M.returns) + ' × ' + usd(M.returnCost, 2) + ')',
+        usd(M.returnCostTotal, 2), usd(M.yearReturnCost), share(M.returnCostTotal), 'cut'],
+      ['Total batch cost — blank + print + drop + returns',
+        usd(M.totalCost, 2), usd(M.yearTotalCost), share(M.totalCost), 'cut'],
+      ['Contribution after batch cost', usd(M.contribution, 2), usd(M.yearContribution),
+        share(M.contribution), 'net'],
+      ['Contribution at the 35% gate line (0.35 × net revenue)', usd(M.contributionAtLine, 2),
+        usd(M.yearContribAtLine), share(M.contributionAtLine), 'base'],
+      ['Room above the 35% line', usd(M.marginRoom, 2), usd(M.yearMarginRoom),
+        share(M.marginRoom), 'net'],
+      ['Total-cost ceiling at the 35% line (0.65 × net revenue + liquidation)', usd(M.costCeiling, 2),
+        usd(M.yearCostCeiling), share(M.costCeiling), 'base'],
+      ['Write-down on dead stock (' + people(M.deadUnits) + ' dead units × ' + usd(M.unitCost, 2) +
+        ' cost less ' + usd(M.liqRecovery, 2) + ' recovery)',
+        usd(M.writeDown, 2), usd(M.yearDeadCost - M.yearLiquidation),
+        share(M.writeDown), 'cut']
+    ];
+  }
+
+  function leverRows(M){
+    if (!M.ok) return [];
+    var nv = 'none';
+    return [
+      ['Min retail price at the 35% contribution line', M.retailMin != null ? usd(M.retailMin, 2) : nv, usd(M.retailPrice, 2)],
+      ['Max blank & print cost at the 35% contribution line', M.unitCostMax != null ? usd(M.unitCostMax, 2) : nv, usd(M.unitCost, 2)],
+      ['Min net sell-through at the 35% contribution line', M.stMin != null ? p1(M.stMin, 1) : nv, p1(M.netSellThroughPct, 1)],
+      ['Min core-size share at the 35% contribution line', M.coreShareMin != null ? p1(M.coreShareMin, 1) : nv, p1(M.coreShare, 1)],
+      ['Min core sell-through at the 35% contribution line', M.coreSellMin != null ? p1(M.coreSellMin, 1) : nv, p1(M.coreSell, 1)],
+      ['Max return rate at the 35% contribution line', M.returnMax != null ? p1(M.returnMax, 1) : nv, p1(M.returnRate, 1)],
+      ['Max return processing per return at the 35% line', M.returnCostMax != null ? usd(M.returnCostMax, 2) : nv, usd(M.returnCost, 2)],
+      ['Max drop & ad spend at the 35% contribution line', M.dropSpendMax != null ? usd(M.dropSpendMax, 2) : nv, usd(M.dropSpend, 2)],
+      ['Min liquidation recovery at the 35% contribution line', M.liqMin != null ? usd(M.liqMin, 2) : nv, usd(M.liqRecovery, 2)],
+      ['Break-even net units (contribution = 0)', M.netUnitsBE != null ? num(M.netUnitsBE, 1) : nv, people(M.netUnits)]
+    ];
+  }
+
+  function unitRows(M){
+    if (!M.ok) return [];
+    return [
+      ['Batch / core-size share', ints(M.B) + ' units / ' + p1(M.coreShare, 1) + ' core sizes S–XL (' +
+        people(M.coreUnits) + ' core · ' + people(M.tailUnits) + ' tail)'],
+      ['Gross sell-through', p1(M.grossSellThroughPct, 1) + ' — ' + people(M.grossSold) + ' units (' +
+        people(M.coreGross) + ' core at ' + p1(M.coreSell, 1) + ' + ' + people(M.tailGross) +
+        ' tail at ' + p1(M.tailSell, 1) + ')'],
+      ['Returns & restock', people(M.returns) + ' returns (' + p1(M.returnRate, 1) + ' of gross sales) × ' +
+        usd(M.retailPrice, 2) + ' = ' + usd(M.refunds, 2) + ' refunded · ' + p1(M.restockRate, 1) +
+        ' restocked → ' + people(M.restocked) + ' units back on sale'],
+      ['Net units sold', people(M.netUnits) + ' units (' + p1(M.netSellThroughPct, 1) + ' of the batch) — ' +
+        usd(M.netRevenue, 2) + ' net revenue, ' + usd(M.netRevPerPrintedUnit, 2) + ' a printed unit'],
+      ['Blank + print cost', usd(M.cogs, 2) + ' (' + usd(M.unitCost, 2) + ' × ' + ints(M.B) +
+        ') = ' + p1(M.cogsSharePct, 1) + ' of net revenue'],
+      ['Dead stock', people(M.deadUnits) + ' units (' + p1(M.deadPct, 1) + ' of the batch) — ' +
+        usd(M.deadCost, 2) + ' of blank cost, ' + usd(M.liquidation, 2) + ' recovered at ' +
+        usd(M.liqRecovery, 2) + ' (' + p1(M.deadRecoveryPct, 1) + ' of cost)'],
+      ['Return processing', people(M.returns) + ' returns × ' + usd(M.returnCost, 2) + ' = ' +
+        usd(M.returnCostTotal, 2) + ' (' + p1(M.returnCostSharePct, 1) + ' of net revenue)'],
+      ['Contribution', usd(M.contribution, 2) + ' = ' + p1(M.contributionPct, 1) +
+        ' of net revenue · ' + (M.contributionPerNetUnit != null ? usd(M.contributionPerNetUnit, 2) + ' a net unit' : 'no net units') +
+        ' · ' + usd(M.contributionPerPrintedUnit, 2) + ' a printed unit · ' +
+        (M.returnOnSpend != null ? num(M.returnOnSpend, 2) + '× on the ' + usd(M.totalCost, 2) + ' of batch spend' : 'no batch spend')],
+      ['Annual (' + ints(M.drops) + ' drops)', ints(M.yearUnits) + ' units · ' +
+        people(M.yearNetUnits) + ' net units · ' + usd(M.yearNetRevenue) + ' net revenue · ' +
+        usd(M.yearContribution) + ' contribution']
+    ];
+  }
+
+  function classify(M){
+    if (!M.ok){
+      M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var v;
+    if (!M.g1){
+      v = {pill: 'CORE-SIZE SHARE ' + p1(M.coreShare, 1) + ' vs THE 80% LINE · ' + people(M.coreUnits) +
+        ' OF ' + ints(M.B) + ' UNITS IN S–XL, THE LINE NEEDS ' + people(M.coreUnitsAtLine), cls: 'pill--bad', key: 'curveFlat'};
+    } else if (!M.g2){
+      v = {pill: 'NET SELL-THROUGH ' + p1(M.netSellThroughPct, 1) + ' vs THE 70% LINE · ' +
+        people(M.netUnits) + ' NET UNITS FROM ' + ints(M.B) + ', THE LINE NEEDS ' +
+        people(M.netUnitsAtStLine), cls: 'pill--bad', key: 'sellSlow'};
+    } else if (!M.g3){
+      v = {pill: 'RETURN RATE ' + p1(M.returnRate, 1) + ' vs THE 15% LINE · ' + people(M.returns) +
+        ' RETURNS FROM ' + people(M.grossSold) + ' SOLD, THE LINE ALLOWS ' + people(M.returnsAtLine), cls: 'pill--warn', key: 'returnsHigh'};
+    } else if (!M.g4){
+      v = {pill: 'RESTOCK RATE ' + p1(M.restockRate, 1) + ' vs THE 40% LINE · ' + people(M.restocked) +
+        ' OF ' + people(M.returns) + ' RETURNS BACK ON SALE, THE LINE NEEDS ' + people(M.restockedAtLine), cls: 'pill--warn', key: 'restockLow'};
+    } else if (!M.g5){
+      v = {pill: 'CONTRIBUTION ' + p1(M.contributionPct, 1) + ' OF NET REVENUE vs THE 35% LINE · ' +
+        usd(-M.marginRoom, 2) + ' A DROP SHORT', cls: 'pill--warn', key: 'marginThin'};
+    } else if (M.B < MIN_UNITS - EPS){
+      v = {pill: 'THIN DATA — ONLY ' + ints(M.B) + ' UNITS IN THE BATCH (LINE 100) · 5 OF 5 GATES PASS', cls: 'pill--warn', key: 'thinData'};
+    } else {
+      v = {pill: 'CLEARS THE LINE — ' + usd(M.contribution, 2) + ' CONTRIBUTION, ' +
+        p1(M.contributionPct, 1) + ' · ' + people(M.netUnits) + ' NET UNITS A DROP · 5 OF 5 GATES', cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function roomList(M){
+    var bits = [];
+    if (M.retailMin != null) bits.push(usd(M.retailMin, 2) + ' retail');
+    if (M.unitCostMax != null) bits.push(usd(M.unitCostMax, 2) + ' blank + print cost');
+    if (M.stMin != null) bits.push(p1(M.stMin, 1) + ' net sell-through');
+    if (M.coreShareMin != null) bits.push(p1(M.coreShareMin, 1) + ' core-size share');
+    if (M.dropSpendMax != null) bits.push(usd(M.dropSpendMax, 2) + ' drop spend');
+    if (!bits.length) return 'no single lever at these inputs';
+    if (bits.length === 1) return bits[0];
+    return bits.slice(0, -1).join(', ') + ' or ' + bits[bits.length - 1];
+  }
+
+  function fixFor(M){
+    var k = M.classKey;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the twelve inputs — batch units, blank & print cost, retail price, core-size share, core sell-through, tail sell-through, return rate, restock rate, return cost, liquidation recovery, drop & ad spend and drops a year',
+        text: 'Enter the units in the batch (whole units), the blank and print cost per unit ($), the retail price ($), the share of the batch in core sizes S–XL (%), the sell-through of those core sizes (% of core units sold), the sell-through of the tail sizes XS and 2XL (% of tail units sold), the return rate (% of units sold that come back), the share of returned units that can be restocked and resold (%), the return processing cost per returned unit ($), the liquidation recovery per dead unit ($), the drop and ad spend ($) and the drops like this a year (whole).',
+        watch: WATCH};
+    }
+    if (k === 'curveFlat'){
+      return {tag: 'FIX #1 · RE-CUT THE SIZE CURVE — 80% OF THE BATCH IN CORE SIZES S–XL', pillCls: 'pill--bad',
+        title: 'Core sizes S–XL hold ' + p1(M.coreShare, 1) + ' of the batch — ' + people(M.coreUnits) + ' of ' + ints(M.B) + ' units; the 80% line needs ' + people(M.coreUnitsAtLine),
+        text: 'At a ' + p1(M.coreShare, 1) + ' core-size share, ' + people(M.coreUnits) + ' of the ' + ints(M.B) + ' units are in S–XL and ' + people(M.tailUnits) + ' sit in XS and 2XL, where sell-through is ' + p1(M.tailSell, 1) + ' against ' + p1(M.coreSell, 1) + ' in the core. Gross sales are ' + people(M.grossSold) + ' units (' + p1(M.grossSellThroughPct, 1) + '), ' + people(M.netUnits) + ' net, with a contribution of ' + usd(M.contribution, 2) + ' (' + p1(M.contributionPct, 1) + ' of net revenue). The 80% line is ' + people(M.coreUnitsAtLine) + ' core units — moving ' + people(M.coreUnitsShort) + ' units from the tail to core sizes adds ' + people(M.coreUnitsShort) + ' × ' + p1((M.sc - M.st) * 100, 1) + ' = ' + people(M.extraGrossAtCoreLine) + ' gross units, ' + people(M.extraGrossAtCoreLine * M.kk) + ' net units and ' + usd(M.extraGrossAtCoreLine * M.m, 2) + ' of contribution a drop (' + usd(M.extraGrossAtCoreLine * M.m * M.yearDrops) + ' a year): the drop spend is already ' + usd(M.dropSpend, 2) + ', the return rate ' + p1(M.returnRate, 1) + ' and the restock rate ' + p1(M.restockRate, 1) + '. Split the print run 20 / 30 / 30 / 20 across S–XL, cap XS and 2XL at 10% each, and re-cut the curve on the last four drops.',
+        watch: WATCH};
+    }
+    if (k === 'sellSlow'){
+      var extra = M.grossShortStLine;
+      var net = M.netUnitsShort;
+      if (extra == null){
+        return {tag: 'FIX #1 · LIFT NET SELL-THROUGH TO 70% — SELL THE CORE SIZES THROUGH', pillCls: 'pill--bad',
+          title: 'Net sell-through is ' + p1(M.netSellThroughPct, 1) + ' — ' + people(M.netUnits) + ' net units from ' + ints(M.B) + '; the 70% line needs ' + people(M.netUnitsAtStLine),
+          text: 'Core sell-through of ' + p1(M.coreSell, 1) + ' on ' + people(M.coreUnits) + ' core units plus ' + p1(M.tailSell, 1) + ' on ' + people(M.tailUnits) + ' tail units is ' + people(M.grossSold) + ' gross units (' + p1(M.grossSellThroughPct, 1) + '); at a ' + p1(M.returnRate, 1) + ' return rate with ' + p1(M.restockRate, 1) + ' restocked every returned unit stays dead, so net units are ' + people(M.netUnits) + ' and ' + usd(M.netRevenue, 2) + ' of net revenue. The 70% line is ' + people(M.netUnitsAtStLine) + ' net units — no sell-through reaches it while every return stays dead. The curve (' + p1(M.coreShare, 1) + ' core) already passes; restocking returns is the first lever before the sell-through rate can do its work.',
+          watch: WATCH};
+      }
+      return {tag: 'FIX #1 · LIFT NET SELL-THROUGH TO 70% — SELL THE CORE SIZES THROUGH', pillCls: 'pill--bad',
+        title: 'Net sell-through is ' + p1(M.netSellThroughPct, 1) + ' — ' + people(M.netUnits) + ' net units from ' + ints(M.B) + '; the 70% line needs ' + people(M.netUnitsAtStLine),
+        text: 'Core sell-through of ' + p1(M.coreSell, 1) + ' on ' + people(M.coreUnits) + ' core units plus ' + p1(M.tailSell, 1) + ' on ' + people(M.tailUnits) + ' tail units is ' + people(M.grossSold) + ' gross units (' + p1(M.grossSellThroughPct, 1) + '); ' + p1(M.returnRate, 1) + ' come back and ' + p1(M.restockRate, 1) + ' of those are restocked, leaving ' + people(M.netUnits) + ' net units (' + p1(M.netSellThroughPct, 1) + ') and ' + usd(M.netRevenue, 2) + ' of net revenue. The 70% line is ' + people(M.netUnitsAtStLine) + ' net units — ' + people(M.grossNeededStLine) + ' gross units, which at this curve is core sell-through of ' + p1(M.coreSellNeededStLine, 1) + '. Getting there adds ' + people(extra) + ' gross units → ' + people(net) + ' net units → ' + usd(extra * M.m, 2) + ' of contribution a drop (' + usd(extra * M.m * M.yearDrops) + ' a year) with the same batch. The curve (' + p1(M.coreShare, 1) + ' core), the return rate (' + p1(M.returnRate, 1) + ') and the restock rate (' + p1(M.restockRate, 1) + ') already pass. Put the core sizes where the drop lands — a size chart on the product page, a restock alert, and the size order L, M, XL, S in the drop email.',
+        watch: WATCH};
+    }
+    if (k === 'returnsHigh'){
+      var dv = M.returnsOver;
+      return {tag: 'FIX #1 · BRING THE RETURN RATE UNDER 15% — FIX THE SIZE CHART AND THE FIT', pillCls: 'pill--warn',
+        title: 'The return rate is ' + p1(M.returnRate, 1) + ' — ' + people(M.returns) + ' returns from ' + people(M.grossSold) + ' units sold; the 15% line allows ' + people(M.returnsAtLine) + ' returns',
+        text: p1(M.returnRate, 1) + ' of ' + people(M.grossSold) + ' gross units come back — ' + people(M.returns) + ' returns at ' + usd(M.retailPrice, 2) + ' = ' + usd(M.refunds, 2) + ' refunded and ' + usd(M.returnCostTotal, 2) + ' of return processing. The 15% line is ' + people(M.returnsAtLine) + ' returns (' + usd(M.returnsOver, 2) + ' fewer at ' + usd(M.retailPrice, 2) + '). Returning ' + people(dv) + ' fewer units would add ' + people(dv * (1 - M.q)) + ' net units and save ' + usd(dv * M.returnCost, 2) + ' of processing — ' + usd(dv * ((1 - M.q) * (M.retailPrice - M.liqRecovery) + M.returnCost), 2) + ' of contribution a drop (' + usd(dv * ((1 - M.q) * (M.retailPrice - M.liqRecovery) + M.returnCost) * M.yearDrops) + ' a year). Core-size share (' + p1(M.coreShare, 1) + '), net sell-through (' + p1(M.netSellThroughPct, 1) + '), restock rate (' + p1(M.restockRate, 1) + ') and contribution (' + p1(M.contributionPct, 1) + ') all pass. Publish a true-to-fit size chart with garment measurements, ask for height and weight on the size quiz, and show model fit per size.',
+        watch: WATCH};
+    }
+    if (k === 'restockLow'){
+      var dv2 = M.restockedShort;
+      return {tag: 'FIX #1 · RESTOCK MORE RETURNS — INSPECT, REPACK AND PUT THEM BACK ON SALE', pillCls: 'pill--warn',
+        title: 'Restock rate is ' + p1(M.restockRate, 1) + ' — ' + people(M.restocked) + ' of ' + people(M.returns) + ' returns go back on sale; the 40% line needs ' + people(M.restockedAtLine),
+        text: 'Of ' + people(M.returns) + ' returns, ' + people(M.restocked) + ' are restocked (' + p1(M.restockRate, 1) + ') and ' + people(M.returnedDead) + ' are written off — ' + usd(M.returnedDead * M.unitCost, 2) + ' of blank cost. The 40% line is ' + people(M.restockedAtLine) + ' restocked units. Getting there puts ' + people(dv2) + ' more units back on sale — ' + people(dv2) + ' × (' + usd(M.retailPrice, 2) + ' − ' + usd(M.liqRecovery, 2) + ') = ' + usd(dv2 * (M.retailPrice - M.liqRecovery), 2) + ' of contribution a drop (' + usd(dv2 * (M.retailPrice - M.liqRecovery) * M.yearDrops) + ' a year). Core-size share (' + p1(M.coreShare, 1) + '), net sell-through (' + p1(M.netSellThroughPct, 1) + '), return rate (' + p1(M.returnRate, 1) + ') and contribution (' + p1(M.contributionPct, 1) + ') all pass. Have returns sent to a 3PL that inspects and repacks, list restocked units as \'re-washed, like new\' in the next drop, and never let a returned shirt become a write-off by default.',
+        watch: WATCH};
+    }
+    if (k === 'marginThin'){
+      return {tag: 'FIX #1 · LIFT CONTRIBUTION ABOVE 35% OF NET REVENUE — PRICE, BLANK COST OR DEAD STOCK', pillCls: 'pill--warn',
+        title: 'Contribution is ' + p1(M.contributionPct, 1) + ' of net revenue — ' + usd(M.contribution, 2) + ' a drop against the 35% line (' + usd(M.contributionAtLine, 2) + ')',
+        text: 'On ' + people(M.netUnits) + ' net units at ' + usd(M.retailPrice, 2) + ', net revenue is ' + usd(M.netRevenue, 2) + '; the ' + ints(M.B) + ' units cost ' + usd(M.cogs, 2) + ' (' + usd(M.unitCost, 2) + ' a unit, ' + p1(M.cogsSharePct, 1) + ' of net revenue), return processing is ' + usd(M.returnCostTotal, 2) + ', drop and ad spend ' + usd(M.dropSpend, 2) + ' and liquidation recovery adds ' + usd(M.liquidation, 2) + ' — ' + usd(M.contribution, 2) + ' left, ' + p1(M.contributionPct, 1) + ' of net revenue, ' + usd(-M.marginRoom, 2) + ' short of the 35% line (' + usd(M.contributionAtLine, 2) + '). Core-size share, net sell-through, return rate and restock rate all pass. The 35% line holds at ' + roomList(M) + '.',
+        watch: WATCH};
+    }
+    if (k === 'thinData'){
+      return {tag: 'FIX #1 · TREAT A SUB-100-UNIT DROP AS A TEST PRINT', pillCls: 'pill--warn',
+        title: 'Only ' + ints(M.B) + ' units in the batch — under the 100-unit line where one returned shirt moves the numbers',
+        text: 'At ' + ints(M.B) + ' units a drop, one unit is ' + p1(100 / Math.max(M.B, 1e-9), 1) + ' of the batch and the year is ' + ints(M.yearDrops) + ' drops (' + ints(M.yearUnits) + ' units). The five gates pass as arithmetic (core-size share ' + p1(M.coreShare, 1) + ', net sell-through ' + p1(M.netSellThroughPct, 1) + ', return rate ' + p1(M.returnRate, 1) + ', restock rate ' + p1(M.restockRate, 1) + ', contribution ' + p1(M.contributionPct, 1) + '), but treat the drop as a test print and re-run once the batch passes 100 units.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP THE CURVE, THE SELL-THROUGH AND THE RETURN RATE WHERE THEY ARE', pillCls: 'pill--good',
+      title: 'Clears all five gates — ' + usd(M.contribution, 2) + ' contribution a drop, ' + p1(M.contributionPct, 1) + ' of net revenue, ' + people(M.netUnits) + ' net units',
+      text: ints(M.yearDrops) + ' drops a year is ' + ints(M.yearUnits) + ' units: ' + usd(M.yearNetRevenue) + ' of net revenue and ' + usd(M.yearContribution) + ' of contribution. Each drop: ' + ints(M.B) + ' units × ' + p1(M.coreShare, 1) + ' core = ' + people(M.coreUnits) + ' in S–XL at ' + p1(M.coreSell, 1) + ' + ' + people(M.tailUnits) + ' in XS and 2XL at ' + p1(M.tailSell, 1) + ' = ' + people(M.grossSold) + ' gross units; ' + people(M.returns) + ' returns (' + p1(M.returnRate, 1) + ', ' + p1(M.restockRate, 1) + ' restocked) leave ' + people(M.netUnits) + ' net units at ' + usd(M.retailPrice, 2) + ' = ' + usd(M.netRevenue, 2) + ', plus ' + usd(M.liquidation, 2) + ' of liquidation recovery on ' + people(M.deadUnits) + ' dead units. ' + usd(M.totalCost, 2) + ' of batch cost leaves ' + usd(M.contribution, 2) + '. Re-run when the blank cost, the curve or the return rate moves.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey;
+    if (k === 'invalid'){
+      return [
+        {tag: 'BATCH', text: 'Batch units 20–1,000,000 (whole); blank & print cost $0–$100,000; retail price $1–$100,000; liquidation recovery $0–$100,000.'},
+        {tag: 'RATES', text: 'Core-size share 1–100%; core and tail sell-through 0.1–100% (tail 0–100%); return rate 0–100%; restock rate 0–100%.'},
+        {tag: 'COST', text: 'Return cost $0–$10,000 a return; drop & ad spend $0–$10,000,000; drops a year 1–1,000 (whole).'}
+      ];
+    }
+    if (k === 'curveFlat'){
+      return [
+        {tag: 'CURVE', text: p1(M.coreShare, 1) + ' of ' + ints(M.B) + ' units sit in core sizes S–XL (' + people(M.coreUnits) + ') — the 80% line is ' + people(M.coreUnitsAtLine) + ' units.'},
+        {tag: 'ROOM', text: 'Moving ' + people(M.coreUnitsShort) + ' units from the tail to core adds ' + people(M.extraGrossAtCoreLine) + ' gross units → ' + people(M.extraGrossAtCoreLine * M.kk) + ' net units → ' + usd(M.extraGrossAtCoreLine * M.m, 2) + ' a drop (' + usd(M.extraGrossAtCoreLine * M.m * M.yearDrops) + ' a year).'},
+        {tag: 'FIX', text: 'Print the curve 20 / 30 / 30 / 20 across S–XL, cap XS and 2XL at 10% each, and re-cut on the last four drops.'}
+      ];
+    }
+    if (k === 'sellSlow'){
+      var extra = M.grossShortStLine;
+      if (extra == null){
+        return [
+          {tag: 'SELL-THROUGH', text: p1(M.coreSell, 1) + ' core and ' + p1(M.tailSell, 1) + ' tail is ' + people(M.grossSold) + ' gross units, ' + people(M.netUnits) + ' net (' + p1(M.netSellThroughPct, 1) + ') — the 70% line is ' + people(M.netUnitsAtStLine) + ' net units.'},
+          {tag: 'ROOM', text: 'At a ' + p1(M.returnRate, 1) + ' return rate with ' + p1(M.restockRate, 1) + ' restocked every returned unit stays dead — no sell-through reaches the 70% line until returns are restocked.'},
+          {tag: 'FIX', text: 'Have returns inspected and repacked, then put a size chart on the product page and the order L, M, XL, S in the drop email.'}
+        ];
+      }
+      return [
+        {tag: 'SELL-THROUGH', text: p1(M.coreSell, 1) + ' core and ' + p1(M.tailSell, 1) + ' tail is ' + people(M.grossSold) + ' gross units, ' + people(M.netUnits) + ' net (' + p1(M.netSellThroughPct, 1) + ') — the 70% line is ' + people(M.netUnitsAtStLine) + ' net units.'},
+        {tag: 'ROOM', text: 'The 70% line is ' + people(M.grossNeededStLine) + ' gross units — core sell-through of ' + p1(M.coreSellNeededStLine, 1) + '; ' + people(extra) + ' more gross → ' + people(M.netUnitsShort) + ' more net → ' + usd(extra * M.m, 2) + ' a drop.'},
+        {tag: 'FIX', text: 'Put a size chart on the product page, a restock alert for core sizes, and the order L, M, XL, S in the drop email.'}
+      ];
+    }
+    if (k === 'returnsHigh'){
+      var dv = M.returnsOver;
+      return [
+        {tag: 'RETURNS', text: p1(M.returnRate, 1) + ' of ' + people(M.grossSold) + ' units sold come back (' + people(M.returns) + ') — the 15% line allows ' + people(M.returnsAtLine) + ' returns.'},
+        {tag: 'ROOM', text: 'Keeping ' + people(dv) + ' fewer returns adds ' + people(dv * (1 - M.q)) + ' net units and saves ' + usd(dv * M.returnCost, 2) + ' of processing = ' + usd(dv * ((1 - M.q) * (M.retailPrice - M.liqRecovery) + M.returnCost), 2) + ' a drop.'},
+        {tag: 'FIX', text: 'Publish a true-to-fit size chart with garment measurements, ask height and weight on the size quiz, and show model fit per size.'}
+      ];
+    }
+    if (k === 'restockLow'){
+      var dv2 = M.restockedShort;
+      return [
+        {tag: 'RESTOCK', text: p1(M.restockRate, 1) + ' of ' + people(M.returns) + ' returns go back on sale (' + people(M.restocked) + ') — the 40% line is ' + people(M.restockedAtLine) + ' units.'},
+        {tag: 'ROOM', text: 'The 40% line adds ' + people(dv2) + ' restocked units × (' + usd(M.retailPrice, 2) + ' − ' + usd(M.liqRecovery, 2) + ') = ' + usd(dv2 * (M.retailPrice - M.liqRecovery), 2) + ' a drop (' + usd(dv2 * (M.retailPrice - M.liqRecovery) * M.yearDrops) + ' a year).'},
+        {tag: 'FIX', text: 'Have returns inspected and repacked at a 3PL, list restocked units as like-new in the next drop, and check the restock report weekly.'}
+      ];
+    }
+    if (k === 'marginThin'){
+      return [
+        {tag: 'MARGIN', text: usd(M.netRevenue, 2) + ' net revenue + ' + usd(M.liquidation, 2) + ' liquidation − ' + usd(M.cogs, 2) + ' blank + print − ' + usd(M.dropSpend, 2) + ' drop spend − ' + usd(M.returnCostTotal, 2) + ' returns = ' + usd(M.contribution, 2) + ' = ' + p1(M.contributionPct, 1) + ' vs 35%.'},
+        {tag: 'ROOM', text: 'The 35% line holds at ' + roomList(M) + '.'},
+        {tag: 'FIX', text: 'Lift the retail price, re-quote the blank and print cost, or trim the drop spend until the drop keeps ' + usd(M.contributionAtLine, 2) + '.'}
+      ];
+    }
+    if (k === 'thinData'){
+      return [
+        {tag: 'SIZE', text: ints(M.B) + ' units a drop — one unit is ' + p1(100 / Math.max(M.B, 1e-9), 1) + ' of the batch, under the 100-unit line.'},
+        {tag: 'READ', text: 'Core-size share ' + p1(M.coreShare, 1) + ' · net sell-through ' + p1(M.netSellThroughPct, 1) + ' · return rate ' + p1(M.returnRate, 1) + ' · restock rate ' + p1(M.restockRate, 1) + ' · contribution ' + p1(M.contributionPct, 1) + ' — all five gates pass as arithmetic.'},
+        {tag: 'POOL', text: 'Treat a sub-100-unit drop as a test print and re-run it once the batch passes 100 units.'}
+      ];
+    }
+    return [
+      {tag: 'CEILING', text: 'Core-size share ' + p1(M.coreShare, 1) + ' vs 80% · net sell-through ' + p1(M.netSellThroughPct, 1) + ' vs 70% · return rate ' + p1(M.returnRate, 1) + ' vs 15% · restock rate ' + p1(M.restockRate, 1) + ' vs 40% · contribution ' + p1(M.contributionPct, 1) + ' vs 35% (' + usd(M.marginRoom, 2) + ' of room).'},
+      {tag: 'LEVERS', text: 'Min retail ' + (M.retailMin != null ? usd(M.retailMin, 2) : 'none') + ' · max blank + print ' + (M.unitCostMax != null ? usd(M.unitCostMax, 2) : 'none') + ' · max drop spend ' + (M.dropSpendMax != null ? usd(M.dropSpendMax, 2) : 'none') + ' · min net sell-through ' + (M.stMin != null ? p1(M.stMin, 1) : 'none') + ' · break-even ' + (M.netUnitsBE != null ? num(M.netUnitsBE, 1) : 'none') + ' net units.'},
+      {tag: 'WATCH', text: 'Contribution ' + usd(M.contribution, 2) + ' a drop (' + p1(M.contributionPct, 1) + ' of net revenue) · ' + (M.contributionPerNetUnit != null ? usd(M.contributionPerNetUnit, 2) : '—') + ' a net unit · annual contribution ' + usd(M.yearContribution) + '. Re-run when the blank cost, the curve or the return rate moves.'}
+    ];
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: ' + GATE_ALL + '.';
+    var fails = [];
+    if (!M.g1) fails.push('core-size share (' + p1(M.coreShare, 1) + ' of the batch vs the 80% line)');
+    if (!M.g2) fails.push('net sell-through (' + p1(M.netSellThroughPct, 1) + ' of the batch vs the 70% line)');
+    if (!M.g3) fails.push('return rate (' + p1(M.returnRate, 1) + ' of gross sales vs the 15% line)');
+    if (!M.g4) fails.push('restock rate (' + p1(M.restockRate, 1) + ' of returns vs the 40% line)');
+    if (!M.g5) fails.push('contribution (' + p1(M.contributionPct, 1) + ' of net revenue vs the 35% line)');
+    if (!fails.length){
+      return 'All five gates pass: core-size share is ' + p1(M.coreShare, 1) + ' of the batch (line 80%), net sell-through ' + p1(M.netSellThroughPct, 1) + ' of the batch (line 70%), return rate ' + p1(M.returnRate, 1) + ' of gross sales (line 15%), restock rate ' + p1(M.restockRate, 1) + ' of returns (line 40%), and contribution ' + p1(M.contributionPct, 1) + ' of net revenue (line 35%).';
+    }
+    return 'Fails: ' + fails.join('; ') + '. Gates: ' + GATE_ALL + '.';
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      return 'A value is out of range. Check that every input sits inside the range the form shows: batch units 20–1,000,000 (whole), blank &amp; print cost $0–$100,000, retail price $1–$100,000, core-size share 1–100%, core sell-through 0.1–100%, tail sell-through 0–100%, return rate 0–100%, restock rate 0–100%, return processing $0–$10,000, liquidation recovery $0–$100,000, drop &amp; ad spend $0–$10,000,000 and drops a year 1–1,000 (whole).';
+    }
+    if (M.classKey === 'curveFlat'){
+      return 'Core sizes S–XL hold <b>' + p1(M.coreShare, 1) + '</b> of the batch — <b>' + people(M.coreUnits) + '</b> of <b>' + ints(M.B) + '</b> units. The 80% line is <b>' + people(M.coreUnitsAtLine) + '</b> core units.';
+    }
+    if (M.classKey === 'sellSlow'){
+      return 'Net sell-through is <b>' + p1(M.netSellThroughPct, 1) + '</b> — <b>' + people(M.netUnits) + '</b> net units from <b>' + ints(M.B) + '</b>. The 70% line is <b>' + people(M.netUnitsAtStLine) + '</b> net units.';
+    }
+    if (M.classKey === 'returnsHigh'){
+      return 'The return rate is <b>' + p1(M.returnRate, 1) + '</b> — <b>' + people(M.returns) + '</b> returns from <b>' + people(M.grossSold) + '</b> units sold. The 15% line allows <b>' + people(M.returnsAtLine) + '</b> returns.';
+    }
+    if (M.classKey === 'restockLow'){
+      return 'Restock rate is <b>' + p1(M.restockRate, 1) + '</b> — <b>' + people(M.restocked) + '</b> of <b>' + people(M.returns) + '</b> returns go back on sale. The 40% line needs <b>' + people(M.restockedAtLine) + '</b> units.';
+    }
+    if (M.classKey === 'marginThin'){
+      return 'Contribution is <b>' + p1(M.contributionPct, 1) + '</b> of net revenue — <b>' + usd(M.contribution, 2) + '</b> a drop against the 35% line (<b>' + usd(M.contributionAtLine, 2) + '</b>).';
+    }
+    if (M.classKey === 'thinData'){
+      return 'Only <b>' + ints(M.B) + '</b> units in the batch — under the 100-unit line where one unit is <b>' + p1(100 / Math.max(M.B, 1e-9), 1) + '</b> of the batch. The five gates pass as arithmetic.';
+    }
+    return '<b>' + ints(M.drops) + '</b> drops a year is <b>' + ints(M.yearUnits) + '</b> units: <b>' + usd(M.yearNetRevenue) + '</b> of net revenue and <b>' + usd(M.yearContribution) + '</b> of contribution. Each drop: <b>' + ints(M.B) + '</b> units × ' + p1(M.coreShare, 1) + ' core = <b>' + people(M.coreUnits) + '</b> in S–XL at ' + p1(M.coreSell, 1) + ' + <b>' + people(M.tailUnits) + '</b> in XS and 2XL at ' + p1(M.tailSell, 1) + ' = <b>' + people(M.grossSold) + '</b> gross units; <b>' + people(M.returns) + '</b> returns leave <b>' + people(M.netUnits) + '</b> net units at <b>' + usd(M.retailPrice, 2) + '</b> = <b>' + usd(M.netRevenue, 2) + '</b>. Batch cost <b>' + usd(M.totalCost, 2) + '</b>, contribution <b>' + usd(M.contribution, 2) + '</b> (<b>' + p1(M.contributionPct, 1) + '</b> of net revenue), <b>' + (M.contributionPerNetUnit != null ? usd(M.contributionPerNetUnit, 2) : '—') + '</b> a net unit.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5 && M.classKey === 'thinData') return {txt: '5 OF 5 GATES PASS · THIN DATA', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Core-size share</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var rCore = clamp(M.coreShare / CORE_LINE, 0, 1);
+    var rSt = clamp(M.netSellThroughPct / ST_LINE, 0, 1);
+    var rRet = M.returnRate <= 1e-9 ? 1 : clamp(RETURN_LINE / M.returnRate, 0, 1);
+    var rRes = clamp(M.restockRate / RESTOCK_LINE, 0, 1);
+    var rCon = (M.contributionPct == null || M.contributionPct <= 0) ? 0 : clamp(M.contributionPct / CONTRIB_LINE, 0, 1);
+    var rows = [
+      ['Core-size share', M.g1, rCore, p1(M.coreShare, 1) + ' vs 80%'],
+      ['Net sell-through', M.g2, rSt, p1(M.netSellThroughPct, 1) + ' vs 70%'],
+      ['Return rate', M.g3, rRet, p1(M.returnRate, 1) + ' vs 15%'],
+      ['Restock rate', M.g4, rRes, p1(M.restockRate, 1) + ' vs 40%'],
+      ['Contribution', M.g5, rCon, p1(M.contributionPct, 1) + ' vs 35%']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    var f = fitFs(msg, fs || 11, W - 16);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + f.toFixed(1) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(5.5, fs * maxW / w);
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73', C_BLUE = '#4a6b8a';
+
+  function textBox(s, x, y, fs, anchor){
+    var w = tw(s, fs);
+    var l = anchor === 'middle' ? x - w / 2 : (anchor === 'end' ? x - w : x);
+    return {l: l, r: l + w, t: y - fs, b: y};
+  }
+  function boxOverlap(a, b, pad){
+    pad = pad || 0;
+    return !(a.r + pad < b.l || b.r + pad < a.l || a.b + pad < b.t || b.b + pad < a.t);
+  }
+
+  // ---- chart 1: where the batch value goes (per drop) ----
+  function moneyBars(M){
+    var base = M.batchValue;
+    function sh(v){ return base > 1e-9 ? v / base * 100 : 0; }
+    return [
+      {label: 'Contribution', note: 'contribution', v: M.contribution, share: sh(M.contribution), col: C_GREEN},
+      {label: 'Blank + print cost', note: 'blank and print cost', v: M.cogs, share: sh(M.cogs), col: C_DARK},
+      {label: 'Drop & ad spend', note: 'drop and ad spend', v: M.dropSpend, share: sh(M.dropSpend), col: C_BLUE},
+      {label: 'Return processing', note: 'return processing', v: M.returnCostTotal, share: sh(M.returnCostTotal), col: C_AMBER}
+    ];
+  }
+
+  function moneySvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 176 : 214;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see where the batch value goes.', compact ? 10 : 11);
+    var bars = moneyBars(M);
+    var fsT = compact ? 6.8 : 9.6, fsL = compact ? 7.6 : 9.6, fsV = compact ? 6.4 : 8.8;
+    var title = 'WHERE THE ' + usd(M.batchValue, 2) + ' OF BATCH VALUE GOES — PER DROP';
+    var y0 = compact ? 24 : 30, y1 = H - (compact ? 4 : 6);
+    var rowH = (y1 - y0) / bars.length;
+    var labelX = compact ? 5 : 6;
+    var barL = compact ? 108 : 168;
+    var barR = compact ? 252 : 470;
+    var valR = W - (compact ? 5 : 6);
+    var bh = Math.min(compact ? 12 : 16, rowH - (compact ? 12 : 14));
+    var s = svgOpen(W, H, 'Where the batch value goes per drop: contribution ' + usd(M.contribution, 2) + ', blank and print cost ' + usd(M.cogs, 2) + ', drop and ad spend ' + usd(M.dropSpend, 2) + ', return processing ' + usd(M.returnCostTotal, 2) + '.');
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+    bars.forEach(function(b, i){
+      var yc = y0 + rowH * (i + 0.5);
+      var yTop = yc - bh / 2;
+      var lab = b.label;
+      s += txt(labelX, yc + fsL * 0.35, lab, fitFs(lab, fsL, barL - labelX - 2), '#2d2d33');
+      s += '<rect x="' + barL + '" y="' + yTop.toFixed(1) + '" width="' + (barR - barL) + '" height="' + bh + '" fill="#f3f1ec" stroke="#dcd9d3" stroke-width="0.6"></rect>';
+      var len = clamp(b.share / 100, 0, 1) * (barR - barL);
+      if (len > 0.2){
+        s += '<rect x="' + barL + '" y="' + yTop.toFixed(1) + '" width="' + len.toFixed(1) + '" height="' + bh + '" fill="' + b.col + '"></rect>';
+      }
+      var vlab = usd(b.v, 2) + ' · ' + p1(b.share, 1);
+      var fv = fitFs(vlab, fsV, valR - barR - 2);
+      s += txt(valR, yc + fsV * 0.35, vlab, fv, '#2d2d33', 'end');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function moneyNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see where the batch value goes.';
+    var b = moneyBars(M);
+    function part(x){ return usd(x.v, 2) + ' of ' + x.note + ' (' + p1(x.share, 1) + ')'; }
+    return 'Per drop, the ' + usd(M.batchValue, 2) + ' of batch value splits into ' + part(b[0]) + ', ' + part(b[1]) + ', ' + part(b[2]) + ' and ' + part(b[3]) + '.';
+  }
+
+  // ---- chart 2: units printed, sold and dead by size — XS to 2XL ----
+  function sizeSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 176 : 214;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see the size curve, XS to 2XL.', compact ? 10 : 11);
+    var sizes = M.sizes;
+    var maxU = 0;
+    sizes.forEach(function(z){ if (z.units > maxU) maxU = z.units; });
+    if (maxU < 1e-12) maxU = 1;
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 6.0 : 8.4, fsN = compact ? 6.6 : 9, fsD = compact ? 5.8 : 7.8;
+    var pad = compact ? 4 : 8;
+    var colW = (W - pad * 2) / sizes.length;
+    var bw = Math.min(colW * 0.56, compact ? 26 : 54);
+    var yTop = compact ? 26 : 32;
+    var yBase = H - (compact ? 30 : 34);
+    var title = 'UNITS PRINTED, SOLD AND DEAD BY SIZE — XS TO 2XL (' + ints(M.B) + ' UNITS)';
+    var aria = 'Units printed, sold and dead by size XS to 2XL: ';
+    sizes.forEach(function(z, i){
+      aria += z.name + ' ' + people(z.units) + ' printed, ' + people(z.net) + ' sold net, ' + people(z.dead) + ' dead; ';
+    });
+    var s = svgOpen(W, H, aria);
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+    s += '<line x1="' + pad + '" y1="' + yBase + '" x2="' + (W - pad) + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var placed = [];
+    sizes.forEach(function(z, i){
+      var cx = pad + colW * (i + 0.5);
+      var bx = cx - bw / 2;
+      var hAll = clamp(z.units / maxU, 0, 1) * (yBase - yTop);
+      var hNet = clamp(z.net / maxU, 0, 1) * (yBase - yTop);
+      s += '<rect x="' + bx.toFixed(1) + '" y="' + (yBase - hAll).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hAll.toFixed(1) + '" fill="#e3ded5" stroke="#d0cbc1" stroke-width="0.5"></rect>';
+      if (hNet > 0.1){
+        s += '<rect x="' + bx.toFixed(1) + '" y="' + (yBase - hNet).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hNet.toFixed(1) + '" fill="' + C_GREEN + '"></rect>';
+      }
+      var netLab = people(z.net);
+      var fn = fitFs(netLab, fsV, colW - 4);
+      var ny = Math.max(yTop - 2, yBase - hAll - (compact ? 3 : 4));
+      s += txt(cx, ny, netLab, fn, '#2d2d33', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 10 : 12), z.name, fsN, '#2d2d33', 'middle');
+      var dlab = num(z.deadPct, 0) + '% dead';
+      var fd = fitFs(dlab, fsD, colW - 3);
+      s += txt(cx, yBase + (compact ? 19 : 22), dlab, fd, '#8e8981', 'middle');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function sizeNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the size curve, XS to 2XL.';
+    var bits = [];
+    M.sizes.forEach(function(z){
+      bits.push(z.name + ' ' + people(z.units) + ' printed → ' + people(z.net) + ' sold net, ' + people(z.dead) + ' dead (' + num(z.deadPct, 0) + '%)');
+    });
+    return 'The batch by size — core sizes S–XL split 20 / 30 / 30 / 20, tail sizes XS and 2XL split evenly: ' + bits.join('; ') + '. The bars are units printed; the green is units sold net of returns, the grey is dead stock that goes to liquidation at ' + usd(M.liqRecovery, 2) + ' a unit.';
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + esc(p1(r.d, 1)) + '</td><td class="hide-sm">' + esc(people(r.netUnits)) + '</td><td class="hide-sm">' + esc(usd(r.revenue, 2)) + '</td><td class="hide-sm">' + esc(usd(r.contrib, 2)) + '</td><td>' + esc(r.margin == null ? '—' : p1(r.margin, 1)) + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the size-curve ladder.';
+    return 'The same drop at every core-size share from 50% to 100% of the batch in S–XL, plus the ' + p1(M.coreShare, 1) + ' you entered. Gross sold = batch units × (core share × core sell-through + tail share × tail sell-through); net units = gross × (1 − return rate × (1 − restock rate)); net revenue = net units × retail price; contribution = net revenue + liquidation recovery − blank + print cost − return processing − drop spend; margin = contribution ÷ net revenue. A row is CLEAR while all five gates pass at that share: the 80% core-size line and the 70% net sell-through line. YOURS is the ' + p1(M.coreShare, 1) + ' share you entered: ' + people(M.netUnits) + ' net units, ' + usd(M.netRevenue, 2) + ' net revenue, ' + usd(M.contribution, 2) + ' contribution, ' + p1(M.contributionPct, 1) + ' margin.';
+  }
+
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ledger.forEach(function(r){
+      var sign = (r[4] === 'total' || r[4] === 'net') ? 'net' : (r[4] === 'plus' ? '+' : (r[4] === 'base' ? 'base' : '−'));
+      out += '<tr class=""><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td class="hide-sm">' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the ledger.';
+    return 'The drop at ' + ints(M.drops) + ' drops a year: ' + usd(M.grossRevenue, 2) + ' of gross sales less ' + usd(M.refunds, 2) + ' of refunds plus ' + usd(M.resale, 2) + ' from ' + people(M.restocked) + ' restocked units resold leaves ' + usd(M.netRevenue, 2) + ' of net revenue; ' + usd(M.liquidation, 2) + ' of liquidation recovery on ' + people(M.deadUnits) + ' dead units makes ' + usd(M.batchValue, 2) + ' of batch value (' + usd(M.yearBatchValue) + ' a year). Blank and print cost ' + usd(M.cogs, 2) + ', drop and ad spend ' + usd(M.dropSpend, 2) + ' and return processing ' + usd(M.returnCostTotal, 2) + ' take ' + usd(M.totalCost, 2) + ' (' + p1(M.totalCost / M.batchValue * 100, 1) + ' of batch value) and leave ' + usd(M.contribution, 2) + ' of contribution (' + p1(M.contributionPct, 1) + ' of net revenue). The room above the 35% line is ' + usd(M.marginRoom, 2) + ' a drop.';
+  }
+
+  function unitHtml(M){
+    if (!M.ok) return '<tr><td colspan="2">—</td></tr>';
+    var out = '';
+    M.unitRows.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function unitNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the unit economics.';
+    return 'One drop, one unit, one year. ' + ints(M.B) + ' units × ' + p1(M.coreShare, 1) + ' core = ' + people(M.coreUnits) + ' in S–XL at ' + p1(M.coreSell, 1) + ' plus ' + people(M.tailUnits) + ' in XS and 2XL at ' + p1(M.tailSell, 1) + ' = ' + people(M.grossSold) + ' gross units; ' + people(M.returns) + ' returns (' + p1(M.returnRate, 1) + ', ' + p1(M.restockRate, 1) + ' restocked) leave ' + people(M.netUnits) + ' net units at ' + usd(M.retailPrice, 2) + ' — ' + usd(M.netRevenue, 2) + ' of net revenue, ' + usd(M.netRevPerPrintedUnit, 2) + ' a printed unit. ' + people(M.deadUnits) + ' dead units recover ' + usd(M.liquidation, 2) + '. The ' + usd(M.totalCost, 2) + ' of batch cost is ' + usd(M.unitCost, 2) + ' a printed unit and ' + (M.costPerNetUnit != null ? usd(M.costPerNetUnit, 2) + ' a net unit' : 'no net units') + ': contribution ' + usd(M.contribution, 2) + ' (' + p1(M.contributionPct, 1) + ' of net revenue), ' + (M.contributionPerNetUnit != null ? usd(M.contributionPerNetUnit, 2) + ' a net unit' : 'no net units') + '. ' + ints(M.drops) + ' drops a year is ' + people(M.yearNetUnits) + ' net units and ' + usd(M.yearContribution) + ' of contribution.';
+  }
+
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    M.levers.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function leverNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the break-even levers.';
+    return 'Each lever is solved at the 35% contribution line with everything else as entered. The retail price can fall to ' + (M.retailMin != null ? usd(M.retailMin, 2) : 'none') + ' (you charge ' + usd(M.retailPrice, 2) + ') and the blank + print cost can rise to ' + (M.unitCostMax != null ? usd(M.unitCostMax, 2) : 'none') + ' (you pay ' + usd(M.unitCost, 2) + '). Net sell-through can fall to ' + (M.stMin != null ? p1(M.stMin, 1) : 'none') + ' (you are at ' + p1(M.netSellThroughPct, 1) + '), the core-size share to ' + (M.coreShareMin != null ? p1(M.coreShareMin, 1) : 'none') + ' (you are at ' + p1(M.coreShare, 1) + ') and core sell-through to ' + (M.coreSellMin != null ? p1(M.coreSellMin, 1) : 'none') + ' (you are at ' + p1(M.coreSell, 1) + '). The return rate can rise to ' + (M.returnMax != null ? p1(M.returnMax, 1) : 'none') + ' (you are at ' + p1(M.returnRate, 1) + '), return processing to ' + (M.returnCostMax != null ? usd(M.returnCostMax, 2) : 'none') + ' a return (you pay ' + usd(M.returnCost, 2) + '), drop and ad spend to ' + (M.dropSpendMax != null ? usd(M.dropSpendMax, 2) : 'none') + ' (you spend ' + usd(M.dropSpend, 2) + ') and liquidation recovery can fall to ' + (M.liqMin != null ? usd(M.liqMin, 2) : 'none') + ' a dead unit (you recover ' + usd(M.liqRecovery, 2) + '). Contribution is zero at ' + (M.netUnitsBE != null ? num(M.netUnitsBE, 1) : 'none') + ' net units against ' + people(M.netUnits) + '.';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'pod-apparel-size-curve-returns-liquidation-calculator', version: '2026-12-26',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {coreLinePct: CORE_LINE, netSellThroughLinePct: ST_LINE, returnLinePct: RETURN_LINE,
+      restockLinePct: RESTOCK_LINE, contributionLinePct: CONTRIB_LINE, minUnits: MIN_UNITS};
+    o.outputs = {
+      coreUnits: r4(M.coreUnits), tailUnits: r4(M.tailUnits), coreGross: r4(M.coreGross), tailGross: r4(M.tailGross),
+      grossSold: r4(M.grossSold), grossSellThroughPct: r4(M.grossSellThroughPct), returns: r4(M.returns),
+      restocked: r4(M.restocked), returnedDead: r4(M.returnedDead), netUnits: r4(M.netUnits),
+      netSellThroughPct: r4(M.netSellThroughPct), grossRevenue: r2(M.grossRevenue), refunds: r2(M.refunds),
+      netRevenue: r2(M.netRevenue), deadUnits: r4(M.deadUnits), deadPct: r4(M.deadPct),
+      liquidation: r2(M.liquidation), batchValue: r2(M.batchValue), cogs: r2(M.cogs),
+      returnCostTotal: r2(M.returnCostTotal), totalCost: r2(M.totalCost), contribution: r2(M.contribution),
+      contributionPct: r4(M.contributionPct), contributionPerNetUnit: r2(M.contributionPerNetUnit),
+      contributionPerPrintedUnit: r2(M.contributionPerPrintedUnit), netRevPerPrintedUnit: r2(M.netRevPerPrintedUnit),
+      costPerNetUnit: r2(M.costPerNetUnit), returnOnSpend: r4(M.returnOnSpend), deadCost: r2(M.deadCost),
+      deadRecoveryPct: r4(M.deadRecoveryPct), writeDown: r2(M.writeDown), cogsSharePct: r4(M.cogsSharePct),
+      returnCostSharePct: r4(M.returnCostSharePct), dropSharePct: r4(M.dropSharePct),
+      contributionAtLine: r2(M.contributionAtLine), marginRoom: r2(M.marginRoom),
+      costCeiling: r2(M.costCeiling), costOverLine: r2(M.costOverLine),
+      coreUnitsAtLine: r4(M.coreUnitsAtLine), coreUnitsShort: r4(M.coreUnitsShort),
+      extraGrossAtCoreLine: r4(M.extraGrossAtCoreLine), netUnitsAtStLine: r4(M.netUnitsAtStLine),
+      netUnitsShort: r4(M.netUnitsShort), grossNeededStLine: r4(M.grossNeededStLine),
+      grossShortStLine: r4(M.grossShortStLine), coreSellNeededStLine: r4(M.coreSellNeededStLine),
+      returnsAtLine: r4(M.returnsAtLine), returnsOver: r4(M.returnsOver), restockedAtLine: r4(M.restockedAtLine),
+      restockedShort: r4(M.restockedShort), minRetail: r2(M.retailMin), maxUnitCost: r2(M.unitCostMax),
+      minNetSellThroughPct: r4(M.stMin), minCoreSharePct: r4(M.coreShareMin), minCoreSellPct: r4(M.coreSellMin),
+      maxReturnRatePct: r4(M.returnMax), maxReturnCost: r2(M.returnCostMax), maxDropSpend: r2(M.dropSpendMax),
+      minLiquidationRecovery: r2(M.liqMin), breakEvenNetUnits: r4(M.netUnitsBE),
+      yearDrops: r2(M.yearDrops), yearUnits: r2(M.yearUnits), yearNetUnits: r2(M.yearNetUnits),
+      yearGrossRevenue: r2(M.yearGrossRevenue), yearRefunds: r2(M.yearRefunds), yearNetRevenue: r2(M.yearNetRevenue),
+      yearLiquidation: r2(M.yearLiquidation), yearBatchValue: r2(M.yearBatchValue), yearCogs: r2(M.yearCogs),
+      yearReturnCost: r2(M.yearReturnCost), yearDropSpend: r2(M.yearDropSpend), yearTotalCost: r2(M.yearTotalCost),
+      yearContribution: r2(M.yearContribution), yearContribAtLine: r2(M.yearContribAtLine),
+      yearMarginRoom: r2(M.yearMarginRoom), yearCostCeiling: r2(M.yearCostCeiling),
+      yearDeadUnits: r2(M.yearDeadUnits), yearDeadCost: r2(M.yearDeadCost),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {coreSizeShare: M.g1, netSellThrough: M.g2, returnRate: M.g3, restockRate: M.g4, contribution: M.g5};
+    o.sizes = M.sizes.map(function(z){
+      return {size: z.name, segment: z.seg, units: r4(z.units), sellThroughPct: r4(z.rate * 100),
+        soldNet: r4(z.net), dead: r4(z.dead), deadPct: r4(z.deadPct)};
+    });
+    o.ladder = M.ladder.map(function(r){
+      return {coreSharePct: r4(r.d), netUnits: r4(r.netUnits), revenue: r2(r.revenue),
+        contribution: r2(r.contrib), marginPct: r4(r.margin), clear: r.clear, yours: r.yours, gates: r.gates};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Print-on-demand size-curve, return & overstock liquidation margin calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    FIELD_IDS.forEach(function(id){ row(id, M.inp[id]); });
+    row('core_units', M.coreUnits.toFixed(4));
+    row('tail_units', M.tailUnits.toFixed(4));
+    row('gross_sold', M.grossSold.toFixed(4));
+    row('gross_sell_through_pct', M.grossSellThroughPct.toFixed(4));
+    row('returns', M.returns.toFixed(4));
+    row('restocked', M.restocked.toFixed(4));
+    row('returned_dead', M.returnedDead.toFixed(4));
+    row('net_units', M.netUnits.toFixed(4));
+    row('net_sell_through_pct', M.netSellThroughPct.toFixed(4));
+    row('gross_revenue', M.grossRevenue.toFixed(2));
+    row('refunds', M.refunds.toFixed(2));
+    row('net_revenue', M.netRevenue.toFixed(2));
+    row('dead_units', M.deadUnits.toFixed(4));
+    row('dead_pct', M.deadPct.toFixed(4));
+    row('liquidation', M.liquidation.toFixed(2));
+    row('batch_value', M.batchValue.toFixed(2));
+    row('cogs', M.cogs.toFixed(2));
+    row('return_cost_total', M.returnCostTotal.toFixed(2));
+    row('total_cost', M.totalCost.toFixed(2));
+    row('contribution', M.contribution.toFixed(2));
+    row('contribution_pct', M.contributionPct == null ? '' : M.contributionPct.toFixed(4));
+    row('contribution_per_net_unit', M.contributionPerNetUnit == null ? '' : M.contributionPerNetUnit.toFixed(2));
+    row('contribution_per_printed_unit', M.contributionPerPrintedUnit.toFixed(2));
+    row('net_rev_per_printed_unit', M.netRevPerPrintedUnit.toFixed(2));
+    row('cost_per_net_unit', M.costPerNetUnit == null ? '' : M.costPerNetUnit.toFixed(2));
+    row('return_on_spend', M.returnOnSpend == null ? '' : M.returnOnSpend.toFixed(4));
+    row('dead_cost', M.deadCost.toFixed(2));
+    row('dead_recovery_pct', M.deadRecoveryPct == null ? '' : M.deadRecoveryPct.toFixed(4));
+    row('write_down', M.writeDown.toFixed(2));
+    row('cogs_share_pct', M.cogsSharePct == null ? '' : M.cogsSharePct.toFixed(4));
+    row('return_cost_share_pct', M.returnCostSharePct == null ? '' : M.returnCostSharePct.toFixed(4));
+    row('contribution_at_line', M.contributionAtLine.toFixed(2));
+    row('margin_room', M.marginRoom.toFixed(2));
+    row('cost_ceiling', M.costCeiling.toFixed(2));
+    row('min_retail', M.retailMin == null ? '' : M.retailMin.toFixed(2));
+    row('max_unit_cost', M.unitCostMax == null ? '' : M.unitCostMax.toFixed(2));
+    row('min_net_sell_through_pct', M.stMin == null ? '' : M.stMin.toFixed(4));
+    row('min_core_share_pct', M.coreShareMin == null ? '' : M.coreShareMin.toFixed(4));
+    row('min_core_sell_pct', M.coreSellMin == null ? '' : M.coreSellMin.toFixed(4));
+    row('max_return_rate_pct', M.returnMax == null ? '' : M.returnMax.toFixed(4));
+    row('max_return_cost', M.returnCostMax == null ? '' : M.returnCostMax.toFixed(2));
+    row('max_drop_spend', M.dropSpendMax == null ? '' : M.dropSpendMax.toFixed(2));
+    row('min_liquidation_recovery', M.liqMin == null ? '' : M.liqMin.toFixed(2));
+    row('break_even_net_units', M.netUnitsBE == null ? '' : M.netUnitsBE.toFixed(4));
+    row('year_drops', M.yearDrops.toFixed(0));
+    row('year_units', M.yearUnits.toFixed(0));
+    row('year_net_units', M.yearNetUnits.toFixed(4));
+    row('year_net_revenue', M.yearNetRevenue.toFixed(2));
+    row('year_contribution', M.yearContribution.toFixed(2));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('size,segment,units_printed,sell_through_pct,sold_net,dead,dead_pct');
+    M.sizes.forEach(function(z){
+      L.push([z.name, z.seg, z.units.toFixed(4), (z.rate * 100).toFixed(2), z.net.toFixed(4),
+        z.dead.toFixed(4), z.deadPct.toFixed(1)].join(','));
+    });
+    L.push('');
+    L.push('core_share_pct,net_units,net_revenue,contribution,margin_pct,read');
+    M.ladder.forEach(function(r){
+      L.push([r.d.toFixed(2), r.netUnits.toFixed(4), r.revenue.toFixed(2), r.contrib.toFixed(2),
+        r.margin == null ? '' : r.margin.toFixed(1),
+        r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')].join(','));
+    });
+    L.push('');
+    L.push('line,per_drop,per_year,pct_of_batch_value,sign');
+    M.ledger.forEach(function(r){
+      function numf(s){ return s.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }).replace(/,/g, '') || '0'; }
+      L.push(['"' + r[0].replace(/"/g, '""') + '"', numf(r[1]), numf(r[2]), r[3].replace('%', ''), r[4]].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) return '**Print-on-demand size-curve &amp; liquidation margin calculator — inputs incomplete**';
+    L.push('**Drop: ' + ints(M.B) + ' units × ' + p1(I.coreShare, 1) + ' core = ' + people(M.coreUnits) + ' in S–XL at ' + p1(I.coreSell, 1) + ' + ' + people(M.tailUnits) + ' in XS/2XL at ' + p1(I.tailSell, 1) + ' = ' + people(M.grossSold) + ' gross units · ' + p1(I.returnRate, 1) + ' returns (' + p1(I.restockRate, 1) + ' restocked) = ' + people(M.netUnits) + ' net units · ' + usd(I.retailPrice, 2) + ' retail · ' + usd(I.unitCost, 2) + ' blank + print · ' + usd(M.liquidation, 2) + ' liquidation · ' + usd(I.dropSpend, 2) + ' drop spend · ' + ints(I.drops) + ' drops a year**');
+    L.push('');
+    L.push('- Curve: ' + ints(M.B) + ' units → ' + people(M.coreUnits) + ' core (' + p1(I.coreSell, 1) + ' sold) + ' + people(M.tailUnits) + ' tail (' + p1(I.tailSell, 1) + ' sold) = ' + people(M.grossSold) + ' gross units (' + p1(M.grossSellThroughPct, 1) + ')');
+    L.push('- Returns: ' + people(M.returns) + ' returns × ' + usd(I.retailPrice, 2) + ' = ' + usd(M.refunds, 2) + ' refunded · ' + p1(I.restockRate, 1) + ' restocked = ' + people(M.restocked) + ' back on sale → **' + people(M.netUnits) + ' net units** (' + p1(M.netSellThroughPct, 1) + ') = **' + usd(M.netRevenue, 2) + '** net revenue');
+    L.push('- Dead stock: ' + people(M.deadUnits) + ' units (' + p1(M.deadPct, 1) + ') — ' + usd(M.deadCost, 2) + ' of blank cost, ' + usd(M.liquidation, 2) + ' recovered at ' + usd(I.liqRecovery, 2) + ' a unit');
+    L.push('- Batch cost: **' + usd(M.totalCost, 2) + '** (' + usd(M.cogs, 2) + ' blank + print · ' + usd(M.dropSpend, 2) + ' drop & ad · ' + usd(M.returnCostTotal, 2) + ' return processing) · batch value ' + usd(M.batchValue, 2));
+    L.push('- Contribution **' + usd(M.contribution, 2) + '** (' + p1(M.contributionPct, 1) + ' of net revenue) · ' + (M.contributionPerNetUnit != null ? usd(M.contributionPerNetUnit, 2) + ' a net unit' : '—') + ' · ' + usd(M.contributionPerPrintedUnit, 2) + ' a printed unit');
+    L.push('- Annual: **' + ints(M.drops) + '** drops · ' + ints(M.yearUnits) + ' units · ' + people(M.yearNetUnits) + ' net units · ' + usd(M.yearNetRevenue) + ' net revenue · **' + usd(M.yearContribution) + '** contribution');
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('**Size-curve ladder**');
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      L.push('- ' + p1(r.d, 1) + ' core: ' + people(r.netUnits) + ' net units · ' + usd(r.revenue, 2) + ' net revenue · contribution ' + usd(r.contrib, 2) + ' · ' + (r.margin == null ? '—' : p1(r.margin, 1)) + ' · ' + read);
+    });
+    L.push('');
+    L.push('**By size**');
+    M.sizes.forEach(function(z){
+      L.push('- ' + z.name + ': ' + people(z.units) + ' printed · ' + people(z.net) + ' sold net · ' + people(z.dead) + ' dead (' + num(z.deadPct, 0) + '%)');
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Print-on-Demand Size-Curve, Return & Overstock Liquidation Margin Calculator — https://hmadae.github.io/tools/pod-apparel-size-curve-returns-liquidation-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  var STAT_IDS = ['st-contrib', 'st-contrib-s', 'st-event', 'st-event-s', 'st-orders', 'st-orders-s',
+    'st-cpv', 'st-cpv-s', 'st-stop', 'st-stop-s', 'st-close', 'st-close-s', 'st-lead', 'st-lead-s',
+    'st-year', 'st-year-s'];
+
+  function renderAllEmpty(){
+    STAT_IDS.forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('money-chart', moneySvg(M, {compact: false})); setText('money-note', moneyNote(M));
+      setHtml('size-chart', sizeSvg(M, {compact: false})); setText('size-note', sizeNote(M));
+      setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+      setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+      setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+      setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, moneySvg(M, {compact: false}), sizeSvg(M, {compact: false}));
+      return;
+    }
+
+    setText('st-contrib', p1(M.contributionPct, 1));
+    setText('st-contrib-s', usd(M.contribution, 2) + ' a drop · line 35% · ' + usd(Math.abs(M.marginRoom), 2) + (M.marginRoom >= 0 ? ' of room' : ' short'));
+    setCls('stat-contrib', 'stat ' + (M.g5 ? 'is-pos' : 'is-neg'));
+
+    setText('st-event', usd(M.contribution, 2));
+    setText('st-event-s', usd(M.yearContribution) + ' a year at ' + ints(M.drops) + ' drops · ' + (M.contributionPerNetUnit != null ? usd(M.contributionPerNetUnit, 2) + ' a net unit' : '—'));
+    setCls('stat-event', 'stat');
+
+    setText('st-orders', people(M.netUnits));
+    setText('st-orders-s', ints(M.B) + ' printed → ' + people(M.grossSold) + ' gross → ' + people(M.netUnits) + ' net · ' + usd(M.netRevenue, 2) + ' net revenue');
+    setCls('stat-orders', 'stat');
+
+    setText('st-cpv', p1(M.netSellThroughPct, 1));
+    setText('st-cpv-s', people(M.netUnits) + ' net units of ' + ints(M.B) + ' · line 70%');
+    setCls('stat-cpv', 'stat ' + (M.g2 ? 'is-pos' : 'is-neg'));
+
+    setText('st-stop', p1(M.coreShare, 1));
+    setText('st-stop-s', people(M.coreUnits) + ' of ' + ints(M.B) + ' units in S–XL · line 80%');
+    setCls('stat-stop', 'stat ' + (M.g1 ? 'is-pos' : 'is-neg'));
+
+    setText('st-close', p1(M.returnRate, 1));
+    setText('st-close-s', people(M.returns) + ' returns · ' + p1(M.restockRate, 1) + ' restocked · line 15%');
+    setCls('stat-close', 'stat ' + (M.g3 ? 'is-pos' : 'is-neg'));
+
+    setText('st-lead', p1(M.restockRate, 1));
+    setText('st-lead-s', people(M.restocked) + ' back on sale of ' + people(M.returns) + ' · line 40%');
+    setCls('stat-lead', 'stat ' + (M.g4 ? 'is-pos' : 'is-neg'));
+
+    setText('st-year', usd(M.yearContribution));
+    setText('st-year-s', ints(M.drops) + ' drops · ' + usd(M.yearNetRevenue) + ' net revenue · ' + usd(M.contribution, 2) + ' a drop');
+    setCls('stat-year', 'stat');
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('money-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var sHtml = moneySvg(M, {compact: compact});
+    var zHtml = sizeSvg(M, {compact: compact});
+    setHtml('money-chart', sHtml); setText('money-note', moneyNote(M));
+    setHtml('size-chart', zHtml); setText('size-note', sizeNote(M));
+
+    setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+    setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+    setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+    setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, moneySvg(M, {compact: false}), sizeSvg(M, {compact: false}));
+  }
+
+  function printLedgerRows(M){
+    return [
+      ['Net revenue (' + people(M.netUnits) + ' net units)', usd(M.netRevenue, 2), usd(M.yearNetRevenue), p1(100, 1)],
+      ['Blank + print cost (' + usd(M.unitCost, 2) + ' × ' + ints(M.B) + ')', usd(M.cogs, 2), usd(M.yearCogs), p1(M.cogs / M.netRevenue * 100, 1)],
+      ['Return processing (' + people(M.returns) + ' returns)', usd(M.returnCostTotal, 2), usd(M.yearReturnCost), p1(M.returnCostTotal / M.netRevenue * 100, 1)],
+      ['Drop & ad spend', usd(M.dropSpend, 2), usd(M.yearDropSpend), p1(M.dropSpend / M.netRevenue * 100, 1)],
+      ['Liquidation recovery', usd(M.liquidation, 2), usd(M.yearLiquidation), p1(M.liquidation / M.netRevenue * 100, 1)],
+      ['Contribution', usd(M.contribution, 2), usd(M.yearContribution), p1(M.contributionPct, 1)],
+      ['Contribution at the 35% line', usd(M.contributionAtLine, 2), usd(M.yearContribAtLine), p1(35, 1)],
+      ['Total-cost ceiling at the 35% line', usd(M.costCeiling, 2), usd(M.yearCostCeiling), p1(M.costCeiling / M.netRevenue * 100, 1)]
+    ];
+  }
+
+  function renderPrint(M, moneyHtml, sizeHtml){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setHtml('pr-verdict', '—');
+      setHtml('pr-money', ''); setHtml('pr-size', '');
+      setHtml('pr-ledger', ''); setHtml('pr-ladder', ''); setHtml('pr-unit', ''); setHtml('pr-lever', '');
+      setHtml('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['Batch / blank + print / retail', ints(I.batchUnits) + ' units / ' + usd(I.unitCost, 2) + ' / ' + usd(I.retailPrice, 2) + ' = ' + usd(M.batchValue, 2) + ' batch value'],
+      ['Core-size share / core / tail sell-through', p1(I.coreShare, 1) + ' core (' + people(M.coreUnits) + ' units) / ' + p1(I.coreSell, 1) + ' / ' + p1(I.tailSell, 1) + ' (' + people(M.tailUnits) + ' tail)'],
+      ['Return rate / restock rate / return cost', p1(I.returnRate, 1) + ' (' + people(M.returns) + ' returns) / ' + p1(I.restockRate, 1) + ' / ' + usd(I.returnCost, 2)],
+      ['Liquidation / drop spend / drops a year', usd(I.liqRecovery, 2) + ' a dead unit / ' + usd(I.dropSpend, 2) + ' / ' + ints(I.drops)]
+    ];
+    var outRows = [
+      ['Net units sold / net sell-through', people(M.netUnits) + ' / ' + p1(M.netSellThroughPct, 1)],
+      ['Net revenue / dead units', usd(M.netRevenue, 2) + ' / ' + people(M.deadUnits)],
+      ['Liquidation recovery / batch value', usd(M.liquidation, 2) + ' / ' + usd(M.batchValue, 2)],
+      ['Batch cost / total-cost ceiling', usd(M.totalCost, 2) + ' / ' + usd(M.costCeiling, 2)],
+      ['Contribution / margin', usd(M.contribution, 2) + ' / ' + p1(M.contributionPct, 1)],
+      ['Room above the 35% line / per net unit', usd(M.marginRoom, 2) + ' / ' + (M.contributionPerNetUnit != null ? usd(M.contributionPerNetUnit, 2) : '—')],
+      ['Annual contribution', usd(M.yearContribution) + ' at ' + ints(M.drops) + ' drops']
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-money', moneyHtml);
+    setHtml('pr-size', sizeHtml);
+    var lh = '';
+    printLedgerRows(M).forEach(function(r){
+      lh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[3]) + '</td></tr>';
+    });
+    setHtml('pr-ledger', lh);
+    var rdh = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      rdh += '<tr><td>' + esc(p1(r.d, 1)) + '</td><td class="num">' + esc(people(r.netUnits)) + '</td><td class="num">' + esc(usd(r.revenue, 2)) + '</td><td class="num">' + esc(usd(r.contrib, 2)) + '</td><td>' + esc(read) + '</td></tr>';
+    });
+    setHtml('pr-ladder', rdh);
+    var uh = '';
+    M.unitRows.forEach(function(r){
+      uh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>';
+    });
+    setHtml('pr-unit', uh);
+    var vh = '';
+    var PR_LEVER = ['Min retail at 35%', 'Max blank + print at 35%', 'Min net sell-through at 35%', 'Min core-size share at 35%',
+      'Min core sell-through at 35%', 'Max return rate at 35%', 'Max return cost at 35%', 'Max drop spend at 35%',
+      'Min liquidation recovery at 35%', 'Break-even net units'];
+    M.levers.forEach(function(r, li){
+      vh += '<tr><td>' + esc(PR_LEVER[li] || r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td></tr>';
+    });
+    setHtml('pr-lever', vh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the size curve and the ladder.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, sizes, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__pod = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
