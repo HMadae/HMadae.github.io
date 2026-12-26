@@ -1,0 +1,2035 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packaging, DIM weight &amp; freight cube utilization calculator — what a 12 × 10 × 6 in carton costs to ship</title>
+<meta name="description" content="Free packaging and DIM weight calculator: enter product cost, selling price, packed product volume, carton length, width and height, actual weight, DIM divisor (139, 166, 5000), carton and dunnage cost, freight rate per billable pound, zone surcharge and orders a month. Get DIM weight, billable weight, cube fill, landed cost and contribution margin, the carton height ladder, pallet and container cube fill, nine levers, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/packaging-dim-weight-freight-cube-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Packaging, DIM weight &amp; freight cube utilization calculator">
+<meta property="og:description" content="A 12 × 10 × 6 in carton at 5.60 lb is 77.8% full and bills at its scale weight: $14.35 freight, $24.75 kept — 47.6% of the order. A 4.00 lb refill in the same 720 cu in box is billed 5.18 lb of DIM weight, and a 16 × 12 × 8 in carton is 36.5% full.">
+<meta property="og:url" content="https://hmadae.github.io/tools/packaging-dim-weight-freight-cube-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-packaging-dim-weight-freight-cube-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Packaging, DIM weight &amp; freight cube utilization calculator">
+<meta name="twitter:description" content="Free, no login: product cost, selling price, product volume, carton dimensions, actual weight, DIM divisor (139, 166 or 5000), carton cost, freight rate, zone surcharge and orders become DIM weight, cube fill, landed cost, contribution margin, the carton height ladder, nine levers, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-packaging-dim-weight-freight-cube-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- packaging, DIM weight & freight cube utilization calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:17px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.7px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.1px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:86px}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Packaging, DIM Weight & Freight Cube Utilization Calculator","url":"https://hmadae.github.io/tools/packaging-dim-weight-freight-cube-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for packaging and parcel freight: enter the product cost per unit, the selling price per order, the packed product volume, the carton length, width and height, the packed actual weight, the DIM divisor your carrier uses (139 or 166 in³/lb, or 5000 or 6000 cm³/kg in metric), the carton, dunnage and tape cost, the freight rate per billable pound or kilogram, the zone, residential and fuel surcharge, and the orders a month. Get the DIM weight, billable weight, DIM air billed, cube fill, carton share of price, freight all-in, landed cost, contribution margin, the carton height ladder, pallet and container cube fill, nine break-even levers, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-26","availability":"https://schema.org/InStock"},"featureList":["Inputs: product cost per unit, selling price per order, packed product volume, carton length, width and height, actual packed weight, DIM divisor, carton and dunnage cost, freight rate per billable lb or kg, zone and fuel surcharge %, orders a month","DIM weight = carton cube / DIM divisor (139 or 166 in³/lb, 5000 or 6000 cm³/kg); billable weight = max(actual weight, DIM weight); DIM penalty = max(0, DIM weight - actual weight)","Cube fill = packed product volume / carton cube; carton share = carton and dunnage / price; surcharge = base freight x zone %","Base freight = billable weight x rate; freight = base freight + surcharge; landed cost = product + carton + freight; contribution = price - landed cost","Pallet (48 x 40 x 72 in) and 40-ft high-cube container (474 x 92 x 106 in) carton grid fit and cube utilization","Nine break-even levers at the 40% contribution line: minimum price, maximum landed cost, product cost, freight, billable weight, zone surcharge, carton cost, carton volume at 65% fill and carton volume at the DIM line","Five gates: DIM weight <= actual weight, cube fill >= 65%, carton and dunnage <= 5% of price, zone surcharge <= 25% of base freight, contribution >= 40% of price","Eight verdicts (product does not fit, DIM weight over the scale, cube fill under the line, carton cost over the line, zone surcharge over the line, contribution thin, thin data, clears the line), Fix #1 and three checks","Two SVG charts: where the order goes per order, and billable weight at every carton height","Stack ledger, carton height ladder, unit economics and break-even lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (12 inputs in the URL) and a printable one-page summary","Six presets: a 12 x 10 x 6 in carton that clears all five gates, a 4.00 lb refill billed at 5.18 lb DIM weight, an oversized 16 x 12 x 8 in box at 36.5% fill, a $3.25 gift box, a 32% zone surcharge and a $40 low-margin price","Metric toggle: centimetres, kilograms, cm³ and a 5000 or 6000 cm³/kg DIM divisor","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Packaging, DIM weight & freight cube utilization calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you calculate dimensional weight (DIM weight) for a carton?","acceptedAnswer":{"@type":"Answer","text":"Multiply the carton’s length, width and height to get its volume in cubic inches, then divide by the carrier’s DIM divisor. On the default a 12 × 10 × 6 in carton is 720 cu in; at a divisor of 139 that is 5.18 lb of dimensional weight. Compare it with the actual weight on the scale — 5.60 lb here — and the carrier bills the greater of the two: 5.60 lb."}},{"@type":"Question","name":"What DIM divisor do carriers use — 139, 166 or 5000?","acceptedAnswer":{"@type":"Answer","text":"139 in³/lb is the US domestic parcel divisor (UPS and FedEx ground), 166 in³/lb is the international and air divisor some carriers use, and 5,000 cm³/kg is the metric form of the US divisor (5,000 ÷ 16.387 ÷ 2.2046 = 138.4 in³/lb — about one point tighter than 139). 6,000 cm³/kg is 166.1 in³/lb. The calculator takes whichever divisor you enter; switch the unit system to centimetres and kilograms and enter 5000 or 6000 directly. A higher divisor makes DIM weight smaller, so a lower divisor is the conservative read."}},{"@type":"Question","name":"When does a parcel bill at DIM weight instead of its scale weight?","acceptedAnswer":{"@type":"Answer","text":"Whenever the dimensional weight is larger than the actual weight. On the light-refill preset a 12 × 10 × 6 in carton holding 480 cu in of product weighs 4.00 lb on the scale, but its DIM weight is still 5.18 lb — 1.18 lb more, billed at $2.10 a lb as $2.48 a parcel and $11,893 a year at 4,800 orders. Trimming the carton to 556 cu in (a height of 4.6 in at this footprint) or packing the same cube denser brings DIM weight back to the scale weight."}},{"@type":"Question","name":"What is cube fill, and why is the line 65%?","acceptedAnswer":{"@type":"Answer","text":"Cube fill is the packed product volume divided by the carton volume. On the default it is 560 cu in of product in a 720 cu in carton — 77.8%. The page draws the line at 65%: below that a carton is mostly air and void fill, and the box you paid to ship buys nothing. On the oversized-box preset a 16 × 12 × 8 in carton (1,536 cu in) is 36.5% full; the 65% line allows a carton of 862 cu in or less, a height of 4.5 in at that footprint."}},{"@type":"Question","name":"How much of the selling price should a carton, dunnage and tape cost?","acceptedAnswer":{"@type":"Answer","text":"The page draws the line at 5% of the selling price. On the default $1.90 of carton, dunnage and tape is 3.7% of the $52.00 price, against a 5% line of $2.60. On the gift-box preset $3.25 is 6.3% — $0.65 a parcel over the line; bringing it back to $2.60 saves $3,120 a year at 4,800 orders."}},{"@type":"Question","name":"What is a zone, residential and fuel surcharge, and how much is normal?","acceptedAnswer":{"@type":"Answer","text":"Carriers add a zone surcharge for distance, a residential delivery fee and a fuel percentage on top of the base rate. The calculator takes them as one percentage of base freight and caps it at 25%. On the default 22.0% of the $11.76 base is $2.59. On the remote-zone preset 32.0% is $3.76 against a 25% line of $2.94 — $0.82 a parcel, $3,932 a year at 4,800 orders."}},{"@type":"Question","name":"How do I use the metric DIM divisor of 5000 cm³/kg?","acceptedAnswer":{"@type":"Answer","text":"Switch the unit system to centimetres and kilograms: enter the carton in cm, the weight in kg, the product volume in cm³, the rate per kilogram and the divisor 5000 (or 6000). The same default carton entered in metric — 30.48 × 25.4 × 15.24 cm, 11,799 cm³, 2.54 kg, divisor 5000, $4.63 a kg — gives 2.36 kg of DIM weight, still under the 2.54 kg scale weight, so the same $14.35 freight and the same $24.75 contribution."}},{"@type":"Question","name":"How many cartons fit on a pallet or in a 40-ft container?","acceptedAnswer":{"@type":"Answer","text":"The calculator grid-fits the carton into a 48 × 40 × 72 in pallet and a 474 × 92 × 106 in 40-ft high-cube container, best of the six orientations. On the default 12 × 10 × 6 in carton, 192 cartons fill a pallet to 100.0% of its cube and 5,967 cartons fill a container to 92.9%; 4,800 orders a year is 25.0 pallets and 0.80 containers."}},{"@type":"Question","name":"How does a smaller carton change the margin — what is the height ladder?","acceptedAnswer":{"@type":"Answer","text":"The height ladder prices the same footprint one step at a time from the height the product fills the box to two inches above yours. On the default, 4.7 in (564 cu in, 99.3% full), 5 in (600 cu in) and your 6 in are CLEAR; 6.4 in (768 cu in) still clears at 5.60 lb billable. At 7 in, 840 cu in, DIM weight is 6.04 lb — over the 5.60 lb scale weight — freight rises to $15.48 and the row turns SHORT; at 8 in it is 6.91 lb and $17.69. The DIM line is 6.49 in and the 65% fill line 7.18 in."}},{"@type":"Question","name":"Does the calculator connect to my store, carrier account or spreadsheet?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 12 inputs (and the unit system) in the URL, Copy CSV hands the ledger, the height ladder and the levers to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Packaging, DIM weight &amp; freight cube utilization calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · Packaging, DIM weight &amp; freight cube utilization · no login · runs in your browser</p>
+    <h1>A 12 × 10 × 6 in carton at 5.60 lb bills at scale — 77.8% full, $14.35 freight, $24.75 kept of a $52.00 order</h1>
+    <p class="lede"><strong>A 12 × 10 × 6 in carton is 720 cu in</strong> and holds <strong>560 cu in</strong> of product — <strong>77.8%</strong> full. At a DIM divisor of 139 the carton weighs 5.18 lb by dimension against <strong>5.60 lb</strong> on the scale, so the carrier bills the scale: $11.76 of base freight plus a 22.0% zone, residential and fuel surcharge of $2.59 is <strong>$14.35</strong>. With $11.00 of product and $1.90 of carton and dunnage the order lands at <strong>$27.25</strong> and keeps <strong>$24.75</strong> — <strong>47.6%</strong> of the price. At 400 orders a month that is <strong>4,800</strong> orders, <strong>$249,600</strong> of revenue, <strong>$68,867</strong> of freight and <strong>$118,813</strong> of contribution — 192 cartons to a 48 × 40 × 72 in pallet. This calculator turns twelve inputs — product cost, selling price, product volume, carton length, width and height, actual weight, DIM divisor, carton cost, freight rate, zone surcharge and orders — into the DIM weight, cube fill, landed cost, nine levers, five gates and Fix #1.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">Mug set · a 12 × 10 × 6 in carton clears all five gates</button>
+      <button class="preset" type="button" data-preset="dimHeavy">Light refill · 4.00 lb in a 720 cu in carton — DIM bills 5.18 lb</button>
+      <button class="preset" type="button" data-preset="fillLow">Oversized box · 16 × 12 × 8 in, 36.5% full</button>
+      <button class="preset" type="button" data-preset="cartonCostHigh">Gift box · $3.25 carton and dunnage — 6.3% of price</button>
+      <button class="preset" type="button" data-preset="zoneHigh">Remote zone · 32% zone, residential &amp; fuel surcharge</button>
+      <button class="preset" type="button" data-preset="marginThin">Low-margin bundle · $40 price on the same carton</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The order and the product</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="unitCost">Product cost per unit <span>$</span></label>
+            <input id="unitCost" type="number" min="0.5" max="5000" step="0.5" value="11" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="price">Selling price per order <span>$</span></label>
+            <input id="price" type="number" min="1" max="10000" step="1" value="52" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="prodVol">Product volume, packed <span>cu in · cm³</span></label>
+            <input id="prodVol" type="number" min="1" max="3000000" step="10" value="560" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="units">Unit system <span>inches · pounds / cm · kg</span></label>
+            <select id="units">
+              <option value="imperial" selected>Inches &amp; pounds — divisor 139 / 166</option>
+              <option value="metric">Centimetres &amp; kilograms — divisor 5000 / 6000</option>
+            </select>
+          </div>
+        </div>
+
+        <h2 class="grp">The carton and its weight</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cartonL">Carton length <span>in · cm</span></label>
+            <input id="cartonL" type="number" min="1" max="300" step="0.5" value="12" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="cartonW">Carton width <span>in · cm</span></label>
+            <input id="cartonW" type="number" min="1" max="300" step="0.5" value="10" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cartonH">Carton height <span>in · cm</span></label>
+            <input id="cartonH" type="number" min="1" max="300" step="0.5" value="6" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="actualWeight">Actual packed weight <span>lb · kg</span></label>
+            <input id="actualWeight" type="number" min="0.05" max="2000" step="0.1" value="5.6" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="dimDivisor">DIM divisor <span>139 · 166 · 5000 · 6000</span></label>
+            <input id="dimDivisor" type="number" min="50" max="15000" step="1" value="139" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="cartonCost">Carton, dunnage &amp; tape <span>$ a parcel</span></label>
+            <input id="cartonCost" type="number" min="0.1" max="200" step="0.05" value="1.9" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The rate card and the month</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="rate">Freight rate per billable lb · kg <span>$</span></label>
+            <input id="rate" type="number" min="0.05" max="250" step="0.05" value="2.1" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="zonePct">Zone, residential &amp; fuel surcharge <span>% of base</span></label>
+            <input id="zonePct" type="number" min="0" max="100" step="1" value="22" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="orders">Orders a month <span>shipments</span></label>
+            <input id="orders" type="number" min="1" max="1000000" step="1" value="400" inputmode="numeric">
+          </div>
+          <div class="field"></div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>DIM weight</b> = carton volume ÷ DIM divisor (139 or 166 in³/lb; 5000 or 6000 cm³/kg in metric). <b>Billable weight</b> = the greater of actual weight and DIM weight. <b>Cube fill</b> = packed product volume ÷ carton volume. <b>Freight</b> = billable weight × rate × (1 + surcharge). <b>Landed cost</b> = product + carton &amp; dunnage + freight; <b>contribution</b> = price − landed cost. A gate passes while DIM weight is at or under actual weight, cube fill is 65% or more, carton and dunnage is 5% of price or less, the zone surcharge is 25% of base freight or less, and contribution is 40% of price or more.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-contrib"><div class="k">Contribution margin</div><div class="v" id="st-contrib">—</div><div class="s" id="st-contrib-s">—</div></div>
+          <div class="stat" id="stat-landed"><div class="k">Landed cost per order</div><div class="v" id="st-landed">—</div><div class="s" id="st-landed-s">—</div></div>
+          <div class="stat" id="stat-billable"><div class="k">Billable weight</div><div class="v" id="st-billable">—</div><div class="s" id="st-billable-s">—</div></div>
+          <div class="stat" id="stat-dim"><div class="k">DIM air billed</div><div class="v" id="st-dim">—</div><div class="s" id="st-dim-s">—</div></div>
+          <div class="stat" id="stat-fill"><div class="k">Cube fill</div><div class="v" id="st-fill">—</div><div class="s" id="st-fill-s">—</div></div>
+          <div class="stat" id="stat-carton"><div class="k">Carton &amp; dunnage</div><div class="v" id="st-carton">—</div><div class="s" id="st-carton-s">—</div></div>
+          <div class="stat" id="stat-zone"><div class="k">Zone &amp; fuel surcharge</div><div class="v" id="st-zone">—</div><div class="s" id="st-zone-s">—</div></div>
+          <div class="stat" id="stat-year"><div class="k">Annual freight</div><div class="v" id="st-year">—</div><div class="s" id="st-year-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Where the $52.00 order goes — product, carton, freight and what is left</h2>
+        <div class="chart" id="stack-chart">—</div>
+        <p class="calc-note" id="stack-note">—</p>
+
+        <h2 style="margin-top:20px">Billable weight at every carton height</h2>
+        <div class="chart" id="height-chart">—</div>
+        <p class="calc-note" id="height-note">—</p>
+
+        <h2 style="margin-top:20px">The order ledger — per order and per year</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Per order</th><th class="hide-sm">Per year</th><th class="hide-sm">% of price</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The carton height ladder — one inch at a time up to the DIM line</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Height</th><th class="hide-sm">Cube</th><th class="hide-sm">Billable</th><th class="hide-sm">Freight</th><th>Margin</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The unit economics of one order, one pallet and one year</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="unit-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="unit-body"><tr><td colspan="2">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="unit-note">—</p>
+
+        <h2 style="margin-top:20px">What would clear the 40% contribution line</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this carton’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">Freight is the cost that decides whether a paid order makes money. <b>Ad Profit OS</b> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row and judges every campaign and creative <b>SCALE / KEEP / CUT</b>, with an 8:00 digest in your inbox. Put this order’s landed cost (<b>$27.25</b>) and freight (<b>$14.35</b>, or $2.56 a billable pound) into the Setup tab: the freight a carton pays per order sets the break-even ROAS the ad has to clear. <b>$29 Solo / $49 Agency</b>, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter, in US dollars. The product cost, the selling price, the product volume, the carton dimensions, the actual weight and the DIM divisor are your own read of the packing bench and the carrier’s rate card. The calculator does not read Shopify, your carrier portal or your bank; it runs one carton, one rate card and one month of orders. Press a preset to see a worked carton, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A parcel pays twice: once for what it weighs and once for the box it fills. On a <b>12 × 10 × 6 in carton</b> — <b>720 cu in</b> — holding <b>560 cu in</b> of product (<b>77.8%</b> full), a DIM divisor of 139 gives <b>5.18 lb</b> of dimensional weight against <b>5.60 lb</b> on the scale, so the carrier bills <b>5.60 lb</b>: <b>$11.76</b> of base freight plus <b>$2.59</b> of zone, residential and fuel surcharge is <b>$14.35</b> a parcel. With <b>$11.00</b> of product and <b>$1.90</b> of carton and dunnage the order lands at <b>$27.25</b> and keeps <b>$24.75</b> — <b>47.6%</b> of a <b>$52.00</b> price. This is the arithmetic behind the free <a href="https://hmadae.github.io/tools/packaging-dim-weight-freight-cube-calculator.html">Packaging, DIM Weight &amp; Freight Cube Utilization Calculator</a>: twelve inputs — product cost, selling price, packed product volume, carton length, width and height, actual weight, DIM divisor, carton cost, freight rate, zone surcharge and orders a month — and you get the DIM weight, cube fill, landed cost, nine levers, five gates and Fix #1.</p>
+
+    <p>The numbers below come from one fictional mug set — the calculator’s default — and the five presets beside it, each built around a different way a carton stops paying for itself. Every figure is printed on the page, so you can argue with it.</p>
+
+    <h2>What the 12 × 10 × 6 in carton pays: 77.8% full, billed at 5.60 lb, $14.35 freight, $24.75 kept</h2>
+    <p>Start with the box. 12 × 10 × 6 in is <b>720 cu in</b>, and the wrapped product packs <b>560 cu in</b> — <b>77.8%</b> of the carton, a height of <b>4.7 in</b> if the product filled the footprint edge to edge. At a DIM divisor of <b>139 in³/lb</b> the carton’s dimensional weight is 720 ÷ 139 = <b>5.18 lb</b>. On the scale the packed parcel weighs <b>5.60 lb</b>, which is more, so the carrier bills <b>5.60 lb</b> and the DIM penalty is <b>0.00 lb</b> — <b>$0.00</b>.</p>
+    <p>Freight starts there: 5.60 lb × <b>$2.10</b> a billable pound is <b>$11.76</b>. The zone, residential and fuel surcharge adds 22.0% — <b>$2.59</b> — for <b>$14.35</b> all-in, <b>$2.56</b> a billable pound and <b>27.6%</b> of the price. Add <b>$11.00</b> of product and <b>$1.90</b> of carton, dunnage and tape: landed cost <b>$27.25</b>, <b>52.4%</b> of the price. The order keeps <b>$24.75</b>, <b>47.6%</b> — <b>$3.95</b> above the 40% line and <b>$4.42</b> a billable pound. On $100 of price the stack is <b>$21.15</b> product, <b>$3.65</b> carton, <b>$22.62</b> scale-weight freight, <b>$4.98</b> surcharge, <b>$0.00</b> DIM air and <b>$47.60</b> kept.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">DIM weight = carton volume ÷ DIM divisor · billable weight = max(actual weight, DIM weight)<br>freight = billable weight × rate × (1 + zone surcharge) · contribution = price − product − carton − freight</p>
+
+    <h2>The order stack: product $11.00, carton $1.90, scale freight $11.76, surcharge $2.59, kept $24.75</h2>
+    <p><b>Adding it back up:</b> $11.00 product + $1.90 carton + $11.76 scale-weight freight + $0.00 DIM air + $2.59 surcharge + $24.75 kept = the $52.00 price. Nothing is missing and nothing is counted twice: the product, the box, the scale weight, the surcharge and what the order keeps.</p>
+    <p>Across <b>400 orders a month</b> — <b>4,800</b> a year — that is <b>$249,600</b> of revenue, <b>$52,800</b> of product, <b>$9,120</b> of carton and dunnage, <b>$56,448</b> of scale-weight freight, <b>$12,419</b> of surcharge, <b>$130,787</b> of landed cost and <b>$118,813</b> of contribution. Freight alone takes <b>$68,867</b> a year, <b>27.6%</b> of revenue.</p>
+    <p>The carton also packs. A grid fit in a <b>48 × 40 × 72 in</b> pallet is <b>192</b> cartons — <b>100.0%</b> of the pallet cube, four across and four deep in twelve layers — <b>25.0</b> pallets a year. A 40-ft high-cube container (<b>474 × 92 × 106 in</b>) floor-loaded takes <b>5,967</b> cartons, <b>92.9%</b> of its cube, or <b>0.80</b> containers a year. Change one side of the carton by an inch and both the pallet count and the DIM weight move.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">landed cost = product + carton &amp; dunnage + freight · freight = billable weight × rate × (1 + surcharge) · cube fill = product volume ÷ carton volume</p>
+
+    <h2>The levers: a $45.41 price, a $31.20 landed cost, 7.14 lb billable, a 862 cu in carton, a 778 cu in DIM line</h2>
+    <p>Each lever is the same arithmetic solved for one number at the 40% contribution line. The selling price can fall to <b>$45.41</b> (you charge $52.00) and the landed cost can rise to <b>$31.20</b> (you are at $27.25). Inside that, the product cost could run to <b>$14.95</b> (you pay $11.00), freight to <b>$18.30</b> (you pay $14.35) and the zone surcharge to <b>55.6%</b> (you pay 22.0%) — which is <b>7.14 lb</b> of billable weight against 5.60 lb. Carton and dunnage has to stay at <b>$2.60</b> or less (the 5% carton line; you pay $1.90). Two carton levers sit beside them: a 65% cube fill allows a box of <b>862 cu in</b> or less, and the 5.60 lb scale weight covers <b>778 cu in</b> — the DIM line at this weight. Your 720 cu in carton clears both.</p>
+    <p>The carton height ladder shows the same thing from the other side. Keep the 12 × 10 in footprint and change only the height. At 4.7 in — the height at which the product fills the box, 564 cu in — fill is 99.3% and the row is CLEAR. At 5 in (600 cu in, 93.3%) it is CLEAR. Your 6 in is 77.8% and CLEAR. At 6.4 in (768 cu in, 72.9%, DIM 5.53 lb) it still clears — that is the last tenth of an inch before the DIM line. At 7 in the carton is 840 cu in: fill is still 66.7% but DIM weight is <b>6.04 lb</b> against 5.60 lb on the scale, so the parcel is billed 6.04 lb, freight rises to <b>$15.48</b> and the row is SHORT. At 8 in (960 cu in, 58.3%, DIM 6.91 lb) freight is <b>$17.69</b> and contribution falls to 41.2%. The DIM line holds up to a height of <b>6.5 in</b> and the 65% fill line up to <b>7.2 in</b>.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">max carton volume at the DIM line = actual weight × DIM divisor · max carton volume at 65% fill = product volume ÷ 0.65<br>min price for 40% = landed ÷ 0.60 · max landed = 0.60 × price · max billable weight = max freight ÷ [rate × (1 + surcharge)]</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails the carton on five checks: <b>DIM weight ≤ actual weight · cube fill ≥ 65% · carton &amp; dunnage ≤ 5% of price · zone, residential &amp; fuel surcharge ≤ 25% of base freight · contribution ≥ 40% of price</b>. On the default all five pass — 5.18 lb ≤ 5.60 lb; 77.8% ≥ 65%; 3.7% ≤ 5%; 22.0% ≤ 25%; 47.6% ≥ 40% — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. DIM weight comes first: it is the line item that adds dollars to every parcel the moment the box is bigger than its contents weigh, and it moves with the carrier’s divisor, not yours. Then cube fill — the box that causes it, and the one thing you can change on the packing bench. Then carton and dunnage over 5% of price, the packaging bill itself. Then the zone surcharge, the rate-card cost that lands on every parcel shipped beyond the local zone. Only then a contribution under 40% on a carton whose other rails are in line. And a month under 50 orders is <b>thin data</b>: the arithmetic holds, but one order moves the month.</p>
+    <p>Why those lines: DIM weight at or under the scale weight means the carrier bills what the parcel actually weighs — no air; 65% is the fill at which a carton is no longer mostly void; 5% is the packaging a 40%-margin product can carry; 25% is the zone, residential and fuel add-on a national average rate card can absorb; and 40% is what a paid order has to keep for ads, payment fees and returns to fit under it. Change any one input and the verdict moves in that fixed order, and the page names the first failing gate in the pill and writes the fix into Fix #1.</p>
+    <p>DIM weight is the gate that bites light products. On the light-refill preset the same 12 × 10 × 6 in carton holds <b>480 cu in</b> (66.7% full) of a 4.00 lb item: DIM weight is still <b>5.18 lb</b>, so the carrier bills 5.18 lb — <b>1.18 lb</b> of air, <b>$2.48</b> a parcel and <b>$11,893</b> a year at 4,800 orders. Contribution still looks healthy at 49.7%, which is why the gate sits ahead of it: the carton has to come down to <b>556 cu in</b> (a height of <b>4.6 in</b> at this footprint) or the box packed denser before the scale wins again.</p>
+    <p>Cube fill is the gate that bites oversized boxes. On the oversized-box preset a $96 wooden lamp ships in a 16 × 12 × 8 in carton: 1,536 cu in holding the same 560 cu in of product, <b>36.5%</b> full. DIM weight (11.05 lb) is already under the 11.20 lb scale weight and the other gates pass, but the 65% line allows a carton of <b>862 cu in</b> — a height of <b>4.5 in</b> at this footprint — and the height ladder shows the 3 in and 4.4 in rows clearing.</p>
+
+    <h2>Six cartons, six verdicts</h2>
+    <ul>
+      <li><b>Mug set — a 12 × 10 × 6 in carton that clears all five gates (default).</b> $11.00 product · $52.00 price · 560 cu in in 720 cu in (77.8%) · 5.60 lb actual · divisor 139 · $1.90 carton · $2.10 a lb · 22% surcharge · 400 orders. DIM weight <b>5.18 lb</b>, billable <b>5.60 lb</b>, base freight <b>$11.76</b>, surcharge <b>$2.59</b>, freight <b>$14.35</b>, landed <b>$27.25</b>, contribution <b>$24.75</b> (<b>47.6%</b>), annual <b>4,800</b> orders / <b>$68,867</b> freight / <b>$118,813</b> contribution, <b>192</b> cartons a pallet. <b>5 of 5 gates</b>.</li>
+      <li><b>Light refill — 4.00 lb in a 720 cu in carton, DIM bills 5.18 lb.</b> Same carton, <b>480 cu in</b> product (66.7% full), <b>4.00 lb</b> on the scale. DIM weight <b>5.18 lb</b> beats the scale by <b>1.18 lb</b>; billable 5.18 lb, freight <b>$13.27</b>, landed <b>$26.17</b>, contribution <b>$25.83</b> (<b>49.7%</b>), DIM air <b>$2.48</b> a parcel / <b>$11,893</b> a year. Trim to <b>556 cu in</b> (a height of <b>4.6 in</b>) or pack denser. <b>4 of 5 gates</b> — DIM weight.</li>
+      <li><b>Oversized box — a 16 × 12 × 8 in carton, 36.5% full.</b> $22.00 product · $96.00 price · <b>1,536 cu in</b> carton · 11.20 lb actual · $2.90 carton. Fill <b>36.5%</b> against the 65% line; DIM weight 11.05 lb under the 11.20 lb scale weight; freight <b>$28.69</b>, landed <b>$53.59</b>, contribution <b>$42.41</b> (<b>44.2%</b>), 90 cartons a pallet. The 65% line is <b>862 cu in</b> — a height of <b>4.5 in</b> at this footprint. <b>4 of 5 gates</b> — cube fill.</li>
+      <li><b>Gift box — $3.25 of carton and dunnage, 6.3% of a $52.00 price.</b> Same carton and rate card, <b>$3.25</b> carton, dunnage and tape. Carton share <b>6.3%</b> against the 5% line (<b>$2.60</b>): <b>$0.65</b> a parcel over. Freight <b>$14.35</b>, landed <b>$28.60</b>, contribution <b>$23.40</b> (<b>45.0%</b>), annual contribution $112,333. Cutting back to $2.60 saves <b>$3,120</b> a year. <b>4 of 5 gates</b> — carton cost.</li>
+      <li><b>Remote zone — 32% zone, residential and fuel surcharge.</b> Same carton, <b>32%</b> surcharge on the $11.76 base: <b>$3.76</b> a parcel against the 25% line (<b>$2.94</b>). Freight <b>$15.52</b>, landed <b>$28.42</b>, contribution <b>$23.58</b> (<b>45.3%</b>), annual freight $74,511. Capping the surcharge at 25% keeps <b>$0.82</b> a parcel more — $3,932 a year. <b>4 of 5 gates</b> — zone surcharge.</li>
+      <li><b>Low-margin bundle — a $40.00 price on the same carton and rate card.</b> $11.00 product · <b>$40.00 price</b> · $1.90 carton · $14.35 freight. Landed <b>$27.25</b> leaves <b>$12.75</b> = <b>31.9%</b> against the 40% line ($16.00) — <b>$3.25</b> short. The line holds at a <b>$45.41</b> price or a <b>$24.00</b> landed cost: $7.75 product, $11.10 freight or 4.33 lb billable. <b>4 of 5 gates</b> — contribution.</li>
+    </ul>
+
+    <h2>Where the $52.00 order goes</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Line</th><th>Per order</th><th class="hide-sm">Per year</th><th class="hide-sm">% of price</th><th>Sign</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">Selling price — the order</td><td>$52.00</td><td class="hide-sm">$249,600</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Product cost ($11.00 a unit)</td><td>$11.00</td><td class="hide-sm">$52,800</td><td class="hide-sm">21.2%</td><td>−</td></tr>
+          <tr><td class="wrap">Carton, dunnage &amp; tape (3.7% of price)</td><td>$1.90</td><td class="hide-sm">$9,120</td><td class="hide-sm">3.7%</td><td>−</td></tr>
+          <tr><td class="wrap">Freight at scale weight (5.60 lb × $2.10 a lb)</td><td>$11.76</td><td class="hide-sm">$56,448</td><td class="hide-sm">22.6%</td><td>−</td></tr>
+          <tr><td class="wrap">DIM air billed as weight (0.00 lb × $2.10 a lb)</td><td>$0.00</td><td class="hide-sm">$0</td><td class="hide-sm">0.0%</td><td>−</td></tr>
+          <tr><td class="wrap">Zone, residential &amp; fuel surcharge (22.0% of the $11.76 base)</td><td>$2.59</td><td class="hide-sm">$12,419</td><td class="hide-sm">5.0%</td><td>−</td></tr>
+          <tr><td class="wrap">Landed cost — product + carton + freight</td><td>$27.25</td><td class="hide-sm">$130,787</td><td class="hide-sm">52.4%</td><td>−</td></tr>
+          <tr class="is-now"><td class="wrap">Contribution after landed cost</td><td>$24.75</td><td class="hide-sm">$118,813</td><td class="hide-sm">47.6%</td><td>net</td></tr>
+          <tr><td class="wrap">Freight all-in — scale + DIM + surcharge</td><td>$14.35</td><td class="hide-sm">$68,867</td><td class="hide-sm">27.6%</td><td>net</td></tr>
+          <tr><td class="wrap">Contribution before freight (price − product − carton)</td><td>$39.10</td><td class="hide-sm">$187,680</td><td class="hide-sm">75.2%</td><td>net</td></tr>
+          <tr><td class="wrap">Contribution at the 40% gate line (0.40 × price)</td><td>$20.80</td><td class="hide-sm">$99,840</td><td class="hide-sm">40.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Room above the 40% line</td><td>$3.95</td><td class="hide-sm">$18,973</td><td class="hide-sm">7.6%</td><td>net</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read it in two blocks. The parcel: $11.00 of product, $1.90 of carton, $11.76 of scale-weight freight and $2.59 of surcharge — $0.00 of DIM air — leave $24.75 of contribution. Then the year: 4,800 orders at $52.00 is $249,600, freight-all-in $68,867 (27.6%) and contribution $118,813 (47.6%). The 40% line is $20.80 an order and the carton sits $3.95 above it.</p>
+
+    <h2>The carton height ladder</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Height</th><th class="hide-sm">Cube</th><th class="hide-sm">Billable</th><th class="hide-sm">Freight</th><th>Margin</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>4.7 in</td><td class="hide-sm">564 cu in</td><td class="hide-sm">5.60 lb</td><td class="hide-sm">$14.35</td><td>47.6%</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>5 in</td><td class="hide-sm">600 cu in</td><td class="hide-sm">5.60 lb</td><td class="hide-sm">$14.35</td><td>47.6%</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr class="is-now"><td><b>6 in</b></td><td class="hide-sm">720 cu in</td><td class="hide-sm">5.60 lb</td><td class="hide-sm">$14.35</td><td>47.6%</td><td><span class="read read--mid">YOURS</span></td></tr>
+          <tr><td>6.4 in</td><td class="hide-sm">768 cu in</td><td class="hide-sm">5.60 lb</td><td class="hide-sm">$14.35</td><td>47.6%</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>7 in</td><td class="hide-sm">840 cu in</td><td class="hide-sm">6.04 lb</td><td class="hide-sm">$15.48</td><td>45.4%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>7.1 in</td><td class="hide-sm">852 cu in</td><td class="hide-sm">6.13 lb</td><td class="hide-sm">$15.70</td><td>45.0%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>8 in</td><td class="hide-sm">960 cu in</td><td class="hide-sm">6.91 lb</td><td class="hide-sm">$17.69</td><td>41.2%</td><td><span class="read read--bad">SHORT</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The same 12 × 10 in footprint at a different carton height — the actual weight, divisor, carton cost and surcharge stay as entered. Carton cube = 12 × 10 × height; billable weight = max(5.60 lb, cube ÷ 139); freight = billable × $2.10 × 1.22. A row is CLEAR while all five gates pass at that height: DIM weight holds up to <b>6.49 in</b> and the 65% fill line up to <b>7.18 in</b>. YOURS is the 6 in carton you entered: 720 cu in, 77.8% full, 5.60 lb billable, $14.35 freight, 47.6% contribution. Every inch above 6.49 in is billed as air; every inch below 4.67 in is a box the product cannot fit in.</p>
+
+    <h2>Six cartons, six verdicts — side by side</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Preset</th><th>Product · price · carton · weight · fill</th><th>DIM / billable</th><th>Freight</th><th>Contribution</th><th>Gates</th><th>Fix #1</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">Mug set (default)</td><td class="wrap">$11.00 · $52.00 · 12 × 10 × 6 in · 5.60 lb · 77.8%</td><td>5.18 / 5.60 lb</td><td>$14.35</td><td>47.6%</td><td>5/5</td><td class="wrap">Keep it: 47.6% contribution, 77.8% fill, 5.60 lb billed at scale</td></tr>
+          <tr><td class="wrap">Light refill</td><td class="wrap">$11.00 · $52.00 · 12 × 10 × 6 in · 4.00 lb · 66.7%</td><td>5.18 / 5.18 lb</td><td>$13.27</td><td>49.7%</td><td>4/5</td><td class="wrap">DIM 5.18 lb vs 4.00 lb: trim to 556 cu in or pack denser</td></tr>
+          <tr><td class="wrap">Oversized box</td><td class="wrap">$22.00 · $96.00 · 16 × 12 × 8 in · 11.20 lb · 36.5%</td><td>11.05 / 11.20 lb</td><td>$28.69</td><td>44.2%</td><td>4/5</td><td class="wrap">Cube fill 36.5% vs 65%: right-size to 862 cu in or less</td></tr>
+          <tr><td class="wrap">Gift box</td><td class="wrap">$11.00 · $52.00 · 12 × 10 × 6 in · 5.60 lb · 77.8%</td><td>5.18 / 5.60 lb</td><td>$14.35</td><td>45.0%</td><td>4/5</td><td class="wrap">Carton &amp; dunnage 6.3% vs 5%: $3.25 → $2.60 or less</td></tr>
+          <tr><td class="wrap">Remote zone</td><td class="wrap">$11.00 · $52.00 · 12 × 10 × 6 in · 5.60 lb · 77.8%</td><td>5.18 / 5.60 lb</td><td>$15.52</td><td>45.3%</td><td>4/5</td><td class="wrap">Surcharge 32.0% vs 25%: cap at 25% or re-price the far zones</td></tr>
+          <tr><td class="wrap">Low-margin bundle</td><td class="wrap">$11.00 · $40.00 · 12 × 10 × 6 in · 5.60 lb · 77.8%</td><td>5.18 / 5.60 lb</td><td>$14.35</td><td>31.9%</td><td>4/5</td><td class="wrap">Contribution 31.9% vs 40%: price $45.41 or landed $24.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>Where the $52.00 order goes — per order</b> draws the six parts of the price as bars: contribution $24.75 (47.6%), product cost $11.00 (21.2%), scale-weight freight $11.76 (22.6%), zone and fuel surcharge $2.59 (5.0%), carton and dunnage $1.90 (3.7%) and DIM air billed $0.00 (0.0%). On the light-refill preset the DIM air bar fills to $2.48 and contribution rises to $25.83; on the oversized box the product and scale-freight bars grow on a $96.00 price.</li>
+      <li><b>Billable weight at every carton height</b> plots the billable weight against the carton height at this footprint, actual weight and DIM divisor, from 0 to twice your carton height. The line stays flat at the 5.60 lb scale weight until the amber dashed DIM line at <b>6.5 in</b>, then rises with the cube: at 7 in it reads 6.04 lb, at 8 in 6.91 lb. The dot is your carton: 6 in → 5.60 lb. On the light refill the DIM line moves in to <b>4.6 in</b> and the dot sits on the rising leg at 5.18 lb.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read Shopify, your carrier portal, a rate card PDF or your bank. Every number is one you type: the carton dimensions, the actual weight, the divisor and the rate are your own read of the packing bench and the carrier’s card.</li>
+      <li>It runs one carton, one product and one rate card. A carton that ships several SKUs, a multi-box order or a spread of carriers is averaged into one line.</li>
+      <li>Carriers round billable weight up to the next whole pound or half-pound and price in zones; the calculator uses the billable weight and the zone surcharge you enter, without the rounding step.</li>
+      <li>The carton dimensions are outside dimensions in the model, with no allowance for board thickness; the product volume is one packed figure, not a shape, so the fill is volume fill rather than a 3-D packing fit.</li>
+      <li>Pallet and container counts are a single-orientation grid fit (48 × 40 × 72 in pallet; 474 × 92 × 106 in 40-ft high-cube internal cube) — no mixed orientations, no stacking pattern, no pallet overhang or weight limit.</li>
+      <li>It does not model payment fees, returns, duties, inbound freight or ad spend — other calculators on this site take those — and it does not model dimensional-weight divisors other than the one you enter.</li>
+      <li>The 65% cube-fill line, the 5% carton line, the 25% surcharge line, the 40% contribution line and the 50-order month are planning thresholds, not laws. They are printed on the page so you can argue with them with your own numbers.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    <h2>Run it on your own numbers</h2>
+    <p>The calculator is free and runs in the browser: type the product cost per unit, the selling price per order, the packed product volume, the carton length, width and height, the actual packed weight, the DIM divisor (139 or 166 in³/lb — or switch to centimetres and kilograms for 5000 or 6000 cm³/kg), the carton, dunnage and tape cost, the freight rate per billable pound or kilogram, the zone, residential and fuel surcharge, and the orders a month — and read the DIM weight, billable weight, DIM air billed, cube fill, landed cost, contribution margin, the carton height ladder, pallet and container cube fill, nine levers, five gates and Fix #1. Copy share link puts all 12 inputs in the URL; Copy CSV, Copy JSON and Copy Markdown hand the result to a sheet or a client note; Print summary opens a one-page view with both charts and the checklist. Press a preset to see a worked carton, then replace every number with your own.</p>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — thirty-five free calculators, builders and checkers plus five Apify actors</a>
+    <a href="amazon-fba-fee-tacos-margin-calculator.html"><span>Free calculator</span>Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator — what a marketplace takes from the price</a>
+    <a href="wholesale-linesheet-distributor-margin-msrp-calculator.html"><span>Free calculator</span>Wholesale line-sheet, distributor margin &amp; MSRP stack calculator — what a wholesale price leaves after the stack</a>
+    <a href="free-shipping-threshold-calculator.html"><span>Free calculator</span>Free shipping threshold &amp; AOV lift calculator — the offer that lifts the average order</a>
+    <a href="return-rate-refund-calculator.html"><span>Free calculator</span>Return rate, refund cost &amp; exchange recovery calculator — what returns take from a unit’s margin</a>
+    <a href="inventory-cash-cycle-calculator.html"><span>Free calculator</span>Inventory reorder point, cash cycle &amp; ad budget cap calculator — when to reorder and what cash it ties up</a>
+    <a href="crowdfunding-preorder-fulfilment-cash-flow-calculator.html"><span>Free calculator</span>Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator — what the campaign leaves after the delivery bill</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel</p>
+    <h2>A $27.25 landed order and a $14.35 freight bill. The workbook is the check when the carton meets paid media.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row: SCALE, KEEP or CUT on 7, 14 and 30 days per campaign and creative, a fatigue date, a test planner, and an HTML digest in your inbox at 8:00 every morning. Put this calculator’s landed cost ($27.25) and freight ($14.35 a parcel) into the Setup tab and the paid campaign that sells the carton is judged against the margin the parcel actually leaves. The <a href="../products/ad-profit-suite.html">Ad Profit Suite</a> ($89 Solo / $109 Agency, save $47) adds the Creative Test Autopilot, Competitor Ad Teardown Kit and White-Label Client Report Kit. CSV import runs from a Google Sheets menu; nothing logs in to your ad account.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (one store) or $49 Agency (up to 5 client accounts, white-label Looker Studio setup guide). The checkout always shows the current price; 30-day refund.</p>
+  </div>
+</div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How do you calculate dimensional weight (DIM weight) for a carton?</summary><div class="a"><p>Multiply the carton’s length, width and height to get its volume in cubic inches, then divide by the carrier’s DIM divisor. On the default a 12 × 10 × 6 in carton is 720 cu in; at a divisor of 139 that is 5.18 lb of dimensional weight. Compare it with the actual weight on the scale — 5.60 lb here — and the carrier bills the greater of the two: 5.60 lb.</p></div></details>
+      <details><summary>What DIM divisor do carriers use — 139, 166 or 5000?</summary><div class="a"><p>139 in³/lb is the US domestic parcel divisor (UPS and FedEx ground), 166 in³/lb is the international and air divisor some carriers use, and 5,000 cm³/kg is the metric form of the US divisor (5,000 ÷ 16.387 ÷ 2.2046 = 138.4 in³/lb — about one point tighter than 139). 6,000 cm³/kg is 166.1 in³/lb. The calculator takes whichever divisor you enter; switch the unit system to centimetres and kilograms and enter 5000 or 6000 directly. A higher divisor makes DIM weight smaller, so a lower divisor is the conservative read.</p></div></details>
+      <details><summary>When does a parcel bill at DIM weight instead of its scale weight?</summary><div class="a"><p>Whenever the dimensional weight is larger than the actual weight. On the light-refill preset a 12 × 10 × 6 in carton holding 480 cu in of product weighs 4.00 lb on the scale, but its DIM weight is still 5.18 lb — 1.18 lb more, billed at $2.10 a lb as $2.48 a parcel and $11,893 a year at 4,800 orders. Trimming the carton to 556 cu in (a height of 4.6 in at this footprint) or packing the same cube denser brings DIM weight back to the scale weight.</p></div></details>
+      <details><summary>What is cube fill, and why is the line 65%?</summary><div class="a"><p>Cube fill is the packed product volume divided by the carton volume. On the default it is 560 cu in of product in a 720 cu in carton — 77.8%. The page draws the line at 65%: below that a carton is mostly air and void fill, and the box you paid to ship buys nothing. On the oversized-box preset a 16 × 12 × 8 in carton (1,536 cu in) is 36.5% full; the 65% line allows a carton of 862 cu in or less, a height of 4.5 in at that footprint.</p></div></details>
+      <details><summary>How much of the selling price should a carton, dunnage and tape cost?</summary><div class="a"><p>The page draws the line at 5% of the selling price. On the default $1.90 of carton, dunnage and tape is 3.7% of the $52.00 price, against a 5% line of $2.60. On the gift-box preset $3.25 is 6.3% — $0.65 a parcel over the line; bringing it back to $2.60 saves $3,120 a year at 4,800 orders.</p></div></details>
+      <details><summary>What is a zone, residential and fuel surcharge, and how much is normal?</summary><div class="a"><p>Carriers add a zone surcharge for distance, a residential delivery fee and a fuel percentage on top of the base rate. The calculator takes them as one percentage of base freight and caps it at 25%. On the default 22.0% of the $11.76 base is $2.59. On the remote-zone preset 32.0% is $3.76 against a 25% line of $2.94 — $0.82 a parcel, $3,932 a year at 4,800 orders.</p></div></details>
+      <details><summary>How do I use the metric DIM divisor of 5000 cm³/kg?</summary><div class="a"><p>Switch the unit system to centimetres and kilograms: enter the carton in cm, the weight in kg, the product volume in cm³, the rate per kilogram and the divisor 5000 (or 6000). The same default carton entered in metric — 30.48 × 25.4 × 15.24 cm, 11,799 cm³, 2.54 kg, divisor 5000, $4.63 a kg — gives 2.36 kg of DIM weight, still under the 2.54 kg scale weight, so the same $14.35 freight and the same $24.75 contribution.</p></div></details>
+      <details><summary>How many cartons fit on a pallet or in a 40-ft container?</summary><div class="a"><p>The calculator grid-fits the carton into a 48 × 40 × 72 in pallet and a 474 × 92 × 106 in 40-ft high-cube container, best of the six orientations. On the default 12 × 10 × 6 in carton, 192 cartons fill a pallet to 100.0% of its cube and 5,967 cartons fill a container to 92.9%; 4,800 orders a year is 25.0 pallets and 0.80 containers.</p></div></details>
+      <details><summary>How does a smaller carton change the margin — what is the height ladder?</summary><div class="a"><p>The height ladder prices the same footprint one step at a time from the height the product fills the box to two inches above yours. On the default, 4.7 in (564 cu in, 99.3% full), 5 in (600 cu in) and your 6 in are CLEAR; 6.4 in (768 cu in) still clears at 5.60 lb billable. At 7 in, 840 cu in, DIM weight is 6.04 lb — over the 5.60 lb scale weight — freight rises to $15.48 and the row turns SHORT; at 8 in it is 6.91 lb and $17.69. The DIM line is 6.49 in and the 65% fill line 7.18 in.</p></div></details>
+      <details><summary>Does the calculator connect to my store, carrier account or spreadsheet?</summary><div class="a"><p>No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 12 inputs (and the unit system) in the URL, Copy CSV hands the ledger, the height ladder and the levers to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the product cost, selling price, product volume, carton dimensions, actual weight, DIM divisor, carton cost, freight rate, zone surcharge and orders you enter. One carton, one rate card, one month.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 35 free tools + 5 actors</a></li>
+          <li><a href="packaging-dim-weight-freight-cube-calculator.html">Packaging, DIM weight &amp; freight cube utilization calculator (free)</a></li>
+          <li><a href="wholesale-linesheet-distributor-margin-msrp-calculator.html">Wholesale line-sheet, distributor margin &amp; MSRP stack calculator (free)</a></li>
+          <li><a href="crowdfunding-preorder-fulfilment-cash-flow-calculator.html">Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator (free)</a></li>
+          <li><a href="email-sms-send-cadence-fatigue-calculator.html">Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator (free)</a></li>
+          <li><a href="google-ads-search-waste-negative-keyword-calculator.html">Google Ads search waste, negative-keyword savings &amp; blended CPA calculator (free)</a></li>
+          <li><a href="amazon-fba-fee-tacos-margin-calculator.html">Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator (free)</a></li>
+          <li><a href="referral-program-cac-calculator.html">Referral program, reward cost &amp; referred-customer CAC calculator (free)</a></li>
+          <li><a href="failed-payment-recovery-dunning-calculator.html">Failed payment recovery, dunning &amp; involuntary churn calculator (free)</a></li>
+          <li><a href="wholesale-net-terms-factoring-calculator.html">Wholesale net-terms, early-pay discount &amp; factoring calculator (free)</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail cost calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · PACKAGING, DIM WEIGHT &amp; FREIGHT CUBE UTILIZATION CALCULATOR</p>
+  <p class="pr-title">The carton stack, the DIM line and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The carton</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-stack"></div>
+    <div class="chart" id="pr-height"></div>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Line</th><th>Per order</th><th>Per year</th><th>% of price</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+    <table><thead><tr><th>Height</th><th>Billable</th><th>Freight</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="pr-unit"></tbody></table>
+    <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This carton’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. One carton, one rate card, one month; the pallet is 48 × 40 × 72 in and the container 474 × 92 × 106 in. hmadae.github.io/tools/packaging-dim-weight-freight-cube-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function p1(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return x.toFixed(d).replace('-', '−') + '%';
+  }
+  function num(x, d){ if (d == null) d = 0; return (x == null || !isFinite(x)) ? '—' : x.toFixed(d).replace('-', '−'); }
+  function ints(x){ return grp(Math.round(x)); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+
+  // ---- unit-aware display (canonical units are inches / pounds) ----
+  var CM_PER_IN = 2.54, LB_PER_KG = 2.20462, CM3_PER_IN3 = 16.387064;
+  function wt(x, u){
+    if (x == null || !isFinite(x)) return '—';
+    if (u === 'metric') return num(x / LB_PER_KG, 2) + ' kg';
+    return num(x, 2) + ' lb';
+  }
+  function len1(x, u){
+    if (x == null || !isFinite(x)) return '—';
+    if (u === 'metric') return num(x * CM_PER_IN, 1) + ' cm';
+    return num(x, 1) + ' in';
+  }
+  function lennum(x, u){ return u === 'metric' ? num(x * CM_PER_IN, 1) : num(x, 1); }
+  function strip0(s){ return s.slice(-2) === '.0' ? s.slice(0, -2) : s; }
+  function lenx(x, u){ return strip0(lennum(x, u)) + (u === 'metric' ? ' cm' : ' in'); }
+  function dims3(a, b, c, u){
+    return strip0(lennum(a, u)) + ' × ' + strip0(lennum(b, u)) + ' × ' + strip0(lennum(c, u)) + (u === 'metric' ? ' cm' : ' in');
+  }
+  function vol(x, u){
+    if (x == null || !isFinite(x)) return '—';
+    if (u === 'metric') return grp(Math.round(x * CM3_PER_IN3)) + ' cm³';
+    return grp(Math.round(x)) + ' cu in';
+  }
+  function wtunit(u){ return u === 'metric' ? 'kg' : 'lb'; }
+  function rateStr(x, u){
+    if (x == null || !isFinite(x)) return '—';
+    if (u === 'metric') return usd(x * LB_PER_KG, 2) + ' a kg';
+    return usd(x, 2) + ' a lb';
+  }
+  function divStr(x, u){ return ints(x) + (u === 'metric' ? ' cm³/kg' : ' in³/lb'); }
+
+  var FIELD_IDS = ['unitCost', 'price', 'prodVol', 'cartonL', 'cartonW', 'cartonH',
+    'actualWeight', 'dimDivisor', 'cartonCost', 'rate', 'zonePct', 'orders'];
+  var INT_FIELDS = ['orders'];
+  var MAXV = {unitCost: 5000, price: 10000, prodVol: 3000000, cartonL: 300, cartonW: 300,
+    cartonH: 300, actualWeight: 2000, dimDivisor: 15000, cartonCost: 200, rate: 250, zonePct: 100, orders: 1000000};
+  var MINV = {unitCost: 0.5, price: 1, prodVol: 1, cartonL: 1, cartonW: 1,
+    cartonH: 1, actualWeight: 0.05, dimDivisor: 50, cartonCost: 0.1, rate: 0.05, zonePct: 0, orders: 1};
+
+  var FILL_LINE = 65.0;
+  var CARTON_LINE = 5.0;
+  var ZONE_LINE = 25.0;
+  var CONTRIB_LINE = 40.0;
+  var MIN_ORDERS = 50.0;
+  var EPS = 1e-9;
+
+  var K_METRIC = CM3_PER_IN3 * LB_PER_KG;
+  var PALLET = [48.0, 40.0, 72.0];
+  var CONTAINER = [474.0, 92.0, 106.0];
+
+  var PRESETS = {
+    healthy: {units: 'imperial', unitCost: 11, price: 52, prodVol: 560, cartonL: 12, cartonW: 10,
+      cartonH: 6, actualWeight: 5.6, dimDivisor: 139, cartonCost: 1.9, rate: 2.1, zonePct: 22, orders: 400},
+    dimHeavy: {units: 'imperial', unitCost: 11, price: 52, prodVol: 480, cartonL: 12, cartonW: 10,
+      cartonH: 6, actualWeight: 4.0, dimDivisor: 139, cartonCost: 1.9, rate: 2.1, zonePct: 22, orders: 400},
+    fillLow: {units: 'imperial', unitCost: 22, price: 96, prodVol: 560, cartonL: 16, cartonW: 12,
+      cartonH: 8, actualWeight: 11.2, dimDivisor: 139, cartonCost: 2.9, rate: 2.1, zonePct: 22, orders: 400},
+    cartonCostHigh: {units: 'imperial', unitCost: 11, price: 52, prodVol: 560, cartonL: 12, cartonW: 10,
+      cartonH: 6, actualWeight: 5.6, dimDivisor: 139, cartonCost: 3.25, rate: 2.1, zonePct: 22, orders: 400},
+    zoneHigh: {units: 'imperial', unitCost: 11, price: 52, prodVol: 560, cartonL: 12, cartonW: 10,
+      cartonH: 6, actualWeight: 5.6, dimDivisor: 139, cartonCost: 1.9, rate: 2.1, zonePct: 32, orders: 400},
+    marginThin: {units: 'imperial', unitCost: 11, price: 40, prodVol: 560, cartonL: 12, cartonW: 10,
+      cartonH: 6, actualWeight: 5.6, dimDivisor: 139, cartonCost: 1.9, rate: 2.1, zonePct: 22, orders: 400}
+  };
+
+  var WATCH = 'DIM weight ≤ actual weight · cube fill ≥ 65% · carton & dunnage ≤ 5% of price · zone & fuel surcharge ≤ 25% of base freight · contribution ≥ 40% of price';
+  var GATE_ALL = WATCH;
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    var ue = $('units');
+    o.units = (ue && ue.value) ? ue.value : 'imperial';
+    return o;
+  }
+
+  function grid(dims, box){
+    var ps = [[dims[0], dims[1], dims[2]], [dims[0], dims[2], dims[1]], [dims[1], dims[0], dims[2]],
+      [dims[1], dims[2], dims[0]], [dims[2], dims[0], dims[1]], [dims[2], dims[1], dims[0]]];
+    var best = 0;
+    for (var i = 0; i < 6; i++){
+      var q = ps[i];
+      var n = Math.floor(box[0] / q[0]) * Math.floor(box[1] / q[1]) * Math.floor(box[2] / q[2]);
+      if (n > best) best = n;
+    }
+    return best;
+  }
+
+  function atHeight(M, h){
+    var volh = M.L * M.W * h;
+    var fill = volh > 0 ? M.PV / volh * 100 : null;
+    var dim = volh / M.DIV;
+    var bill = Math.max(M.AW, dim);
+    var fr = bill * M.RATE * (1 + M.zone);
+    var landed = M.unitCost + M.cartonCost + fr;
+    var contrib = M.price - landed;
+    var margin = M.price > 0 ? contrib / M.price * 100 : null;
+    var g1 = dim <= M.AW + EPS;
+    var g2 = fill != null && fill >= FILL_LINE - EPS && fill <= 100 + EPS;
+    var g5 = margin != null && margin >= CONTRIB_LINE - EPS;
+    var clear = !!(g1 && g2 && M.g3 && M.g4 && g5);
+    var yours = Math.abs(h - M.H) < 1e-9;
+    return {h: h, vol: volh, fill: fill, dim: dim, bill: bill, freight: fr, landed: landed,
+      contrib: contrib, margin: margin, yours: yours, clear: clear,
+      gates: (g1 ? 1 : 0) + (g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (g5 ? 1 : 0)};
+  }
+
+  function ladderRows(M){
+    if (!M.ok) return [];
+    var H = M.H;
+    var floorH = Math.ceil(M.fillHeight * 10 - 1e-9) / 10;
+    var vals = [H - 2, H - 1, H, H + 1, H + 2];
+    if (floorH > 0) vals.push(floorH);
+    [Math.floor(M.hDim * 10 + 1e-9) / 10, Math.floor(M.hMaxFill * 10 + 1e-9) / 10].forEach(function(b){
+      if (b > 0 && b >= floorH - 1e-9 && b <= H + 4 + 1e-9) vals.push(b);
+    });
+    vals = vals.filter(function(v){ return v > 0 && v >= floorH - 1e-9; });
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    vals.forEach(function(v){
+      if (out.length && Math.abs(v - out[out.length - 1].h) < 1e-9) return;
+      out.push(atHeight(M, v));
+    });
+    return out;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      M.units = (inp.units === 'metric') ? 'metric' : 'imperial';
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M);
+      M.ladder = []; M.ledger = []; M.levers = []; M.unitRows = [];
+      return M;
+    }
+    var units = (inp.units == null) ? 'imperial' : inp.units;
+    if (units !== 'imperial' && units !== 'metric') return bad();
+    var i, kk;
+    for (i = 0; i < FIELD_IDS.length; i++){
+      kk = FIELD_IDS[i];
+      if (typeof inp[kk] !== 'number' || !isFinite(inp[kk])) return bad();
+    }
+    for (i = 0; i < FIELD_IDS.length; i++){
+      kk = FIELD_IDS[i];
+      if (inp[kk] > MAXV[kk] || inp[kk] < MINV[kk]) return bad();
+    }
+    for (i = 0; i < INT_FIELDS.length; i++){
+      kk = INT_FIELDS[i];
+      if (Math.abs(inp[kk] - Math.round(inp[kk])) > 1e-9) return bad();
+    }
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id] + 0; });
+    M.inp = I;
+    M.inp.units = units;
+    M.units = units;
+
+    var L, W, H, PV, AW, DIV, RATE, RATE_ENTERED;
+    if (units === 'metric'){
+      L = I.cartonL / CM_PER_IN;
+      W = I.cartonW / CM_PER_IN;
+      H = I.cartonH / CM_PER_IN;
+      PV = I.prodVol / CM3_PER_IN3;
+      AW = I.actualWeight * LB_PER_KG;
+      DIV = I.dimDivisor / K_METRIC;
+      RATE = I.rate / LB_PER_KG;
+      RATE_ENTERED = I.rate;
+    } else {
+      L = I.cartonL; W = I.cartonW; H = I.cartonH; PV = I.prodVol;
+      AW = I.actualWeight; DIV = I.dimDivisor; RATE = I.rate; RATE_ENTERED = I.rate;
+    }
+
+    var unitCost = I.unitCost, price = I.price, cartonCost = I.cartonCost;
+    var zone = I.zonePct / 100;
+    var orders = Math.round(I.orders);
+    var yearOrders = orders * 12;
+
+    var cartonCuIn = L * W * H;
+    var cartonCuFt = cartonCuIn / 1728;
+    var fillPct = cartonCuIn > 0 ? PV / cartonCuIn * 100 : null;
+    var voidPct = fillPct != null ? 100 - fillPct : null;
+    var fillHeight = (L * W > 0) ? PV / (L * W) : null;
+    var dimWeight = DIV > 0 ? cartonCuIn / DIV : null;
+    var billable = dimWeight != null ? Math.max(AW, dimWeight) : AW;
+    var dimPenalty = dimWeight != null ? Math.max(0, dimWeight - AW) : 0;
+    var dimPenaltyPct = billable > 0 ? dimPenalty / billable * 100 : 0;
+    var scaleFreight = AW * RATE;
+    var dimFreight = dimPenalty * RATE;
+    var baseFreight = billable * RATE;
+    var surcharge = baseFreight * zone;
+    var freight = baseFreight + surcharge;
+    var freightSharePct = freight / price * 100;
+    var cartonSharePct = cartonCost / price * 100;
+    var landed = unitCost + cartonCost + freight;
+    var contribution = price - landed;
+    var contributionPct = contribution / price * 100;
+    var landedSharePct = landed / price * 100;
+    var contributionAtLine = CONTRIB_LINE / 100 * price;
+    var marginRoom = contribution - contributionAtLine;
+    var cartonAtLine = CARTON_LINE / 100 * price;
+    var zoneAtLine = ZONE_LINE / 100 * baseFreight;
+
+    var yearRevenue = price * yearOrders;
+    var yearProduct = unitCost * yearOrders;
+    var yearCarton = cartonCost * yearOrders;
+    var yearScale = scaleFreight * yearOrders;
+    var yearDim = dimFreight * yearOrders;
+    var yearSurcharge = surcharge * yearOrders;
+    var yearFreight = freight * yearOrders;
+    var yearLanded = landed * yearOrders;
+    var yearContribution = contribution * yearOrders;
+    var beforeFreight = price - unitCost - cartonCost;
+    var yearBeforeFreight = beforeFreight * yearOrders;
+
+    var cartonsPerPallet = grid([L, W, H], PALLET);
+    var palletCubePct = cartonsPerPallet * cartonCuIn / (PALLET[0] * PALLET[1] * PALLET[2]) * 100;
+    var cartonsPerContainer = grid([L, W, H], CONTAINER);
+    var containerCubePct = cartonsPerContainer * cartonCuIn / (CONTAINER[0] * CONTAINER[1] * CONTAINER[2]) * 100;
+    var palletsYear = cartonsPerPallet > 0 ? yearOrders / cartonsPerPallet : null;
+    var containersYear = cartonsPerContainer > 0 ? yearOrders / cartonsPerContainer : null;
+
+    var priceMin = landed / (1 - CONTRIB_LINE / 100);
+    var landedMax = price * (1 - CONTRIB_LINE / 100);
+    var unitCostMax = landedMax - cartonCost - freight;
+    var freightMax = landedMax - unitCost - cartonCost;
+    var billableMax = (freightMax > 0 && RATE * (1 + zone) > 0) ? freightMax / (RATE * (1 + zone)) : null;
+    var zoneMaxPct = null;
+    if (baseFreight > 1e-12 && freightMax > 0){
+      var zmax = (freightMax / baseFreight - 1) * 100;
+      if (zmax > 100) zmax = 100;
+      if (zmax >= 0) zoneMaxPct = zmax;
+    }
+    var cartonVolMaxFill = PV / (FILL_LINE / 100);
+    var cartonVolMaxDim = AW * DIV;
+    var hMaxFill = (L * W > 0) ? cartonVolMaxFill / (L * W) : null;
+    var hDim = (L * W > 0) ? cartonVolMaxDim / (L * W) : null;
+    var profitAtBillable = billable > 0 ? contribution / billable : null;
+
+    M.L = L; M.W = W; M.H = H; M.PV = PV; M.AW = AW; M.DIV = DIV; M.RATE = RATE; M.RATE_ENTERED = RATE_ENTERED;
+    M.unitCost = unitCost; M.price = price; M.cartonCost = cartonCost; M.zone = zone;
+    M.orders = orders; M.yearOrders = yearOrders;
+    M.cartonCuIn = cartonCuIn; M.cartonCuFt = cartonCuFt; M.fillPct = fillPct; M.voidPct = voidPct;
+    M.fillHeight = fillHeight; M.dimWeight = dimWeight; M.billable = billable; M.dimPenalty = dimPenalty;
+    M.dimPenaltyPct = dimPenaltyPct; M.scaleFreight = scaleFreight; M.dimFreight = dimFreight;
+    M.baseFreight = baseFreight; M.surcharge = surcharge; M.freight = freight;
+    M.freightSharePct = freightSharePct; M.cartonSharePct = cartonSharePct; M.landed = landed;
+    M.contribution = contribution; M.contributionPct = contributionPct; M.landedSharePct = landedSharePct;
+    M.contributionAtLine = contributionAtLine; M.marginRoom = marginRoom;
+    M.cartonAtLine = cartonAtLine; M.zoneAtLine = zoneAtLine; M.freightAllInPct = freightSharePct;
+    M.yearRevenue = yearRevenue; M.yearProduct = yearProduct; M.yearCarton = yearCarton;
+    M.yearScale = yearScale; M.yearDim = yearDim; M.yearSurcharge = yearSurcharge; M.yearFreight = yearFreight;
+    M.yearLanded = yearLanded; M.yearContribution = yearContribution; M.beforeFreight = beforeFreight;
+    M.yearBeforeFreight = yearBeforeFreight;
+    M.cartonsPerPallet = cartonsPerPallet; M.palletCubePct = palletCubePct;
+    M.cartonsPerContainer = cartonsPerContainer; M.containerCubePct = containerCubePct;
+    M.palletsYear = palletsYear; M.containersYear = containersYear;
+    M.priceMin = priceMin; M.landedMax = landedMax; M.unitCostMax = unitCostMax; M.freightMax = freightMax;
+    M.billableMax = billableMax; M.zoneMaxPct = zoneMaxPct; M.cartonVolMaxFill = cartonVolMaxFill;
+    M.cartonVolMaxDim = cartonVolMaxDim; M.hMaxFill = hMaxFill; M.hDim = hDim;
+    M.profitAtBillable = profitAtBillable;
+
+    M.g1 = dimWeight != null && dimWeight <= AW + EPS;
+    M.g2 = fillPct != null && fillPct >= FILL_LINE - EPS && fillPct <= 100 + EPS;
+    M.g3 = cartonSharePct <= CARTON_LINE + EPS;
+    M.g4 = I.zonePct <= ZONE_LINE + EPS;
+    M.g5 = contributionPct >= CONTRIB_LINE - EPS;
+    M.overstuffed = PV > cartonCuIn + EPS;
+    M.gates = (M.g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+
+    M.ladder = ladderRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    M.ledger = ledgerRows(M);
+    M.levers = leverRows(M);
+    M.unitRows = unitRows(M);
+    return M;
+  }
+
+  function ledgerRows(M){
+    if (!M.ok) return [];
+    var u = M.units;
+    var base = M.yearRevenue;
+    function share(x){ return base > 1e-9 ? p1(x / base * 100, 1) : '—'; }
+    return [
+      ['Selling price — the order', usd(M.price, 2), usd(base), share(base), 'base'],
+      ['Product cost (' + usd(M.unitCost, 2) + ' a unit)', usd(M.unitCost, 2), usd(M.yearProduct), share(M.yearProduct), 'cut'],
+      ['Carton, dunnage & tape (' + p1(M.cartonSharePct, 1) + ' of price)', usd(M.cartonCost, 2), usd(M.yearCarton), share(M.yearCarton), 'cut'],
+      ['Freight at scale weight (' + wt(M.AW, u) + ' × ' + rateStr(M.RATE, u) + ')', usd(M.scaleFreight, 2), usd(M.yearScale), share(M.yearScale), 'cut'],
+      ['DIM air billed as weight (' + wt(M.dimPenalty, u) + ' × ' + rateStr(M.RATE, u) + ')', usd(M.dimFreight, 2), usd(M.yearDim), share(M.yearDim), 'cut'],
+      ['Zone, residential & fuel surcharge (' + p1(M.inp.zonePct, 1) + ' of the ' + usd(M.baseFreight, 2) + ' base)', usd(M.surcharge, 2), usd(M.yearSurcharge), share(M.yearSurcharge), 'cut'],
+      ['Landed cost — product + carton + freight', usd(M.landed, 2), usd(M.yearLanded), share(M.yearLanded), 'cut'],
+      ['Contribution after landed cost', usd(M.contribution, 2), usd(M.yearContribution), share(M.yearContribution), 'net'],
+      ['Freight all-in — scale + DIM + surcharge', usd(M.freight, 2), usd(M.yearFreight), share(M.yearFreight), 'net'],
+      ['Contribution before freight (price − product − carton)', usd(M.beforeFreight, 2), usd(M.yearBeforeFreight), share(M.yearBeforeFreight), 'net'],
+      ['Contribution at the 40% gate line (0.40 × price)', usd(M.contributionAtLine, 2), usd(M.contributionAtLine * M.yearOrders), p1(CONTRIB_LINE, 1), 'base'],
+      ['Room above the 40% line', usd(M.marginRoom, 2), usd(M.marginRoom * M.yearOrders), share(M.marginRoom * M.yearOrders), 'net']
+    ];
+  }
+
+  function leverRows(M){
+    if (!M.ok) return [];
+    var u = M.units;
+    return [
+      ['Min selling price at the 40% contribution line', usd(M.priceMin, 2), usd(M.price, 2)],
+      ['Max landed cost at the 40% contribution line', usd(M.landedMax, 2), usd(M.landed, 2)],
+      ['Max product cost at the 40% contribution line', M.unitCostMax > 0 ? usd(M.unitCostMax, 2) : 'none', usd(M.unitCost, 2)],
+      ['Max freight per order at the 40% contribution line', M.freightMax > 0 ? usd(M.freightMax, 2) : 'none', usd(M.freight, 2)],
+      ['Max billable weight at the 40% contribution line', M.billableMax !== null ? wt(M.billableMax, u) : 'none', wt(M.billable, u)],
+      ['Max zone surcharge at the 40% contribution line', M.zoneMaxPct !== null ? p1(M.zoneMaxPct, 1) : 'none', p1(M.inp.zonePct, 1)],
+      ['Max carton & dunnage cost at the 5% carton line', usd(M.cartonAtLine, 2), usd(M.cartonCost, 2)],
+      ['Max carton volume at the 65% cube-fill line', vol(M.cartonVolMaxFill, u), vol(M.cartonCuIn, u)],
+      ['Max carton volume the scale weight covers (the DIM line)', vol(M.cartonVolMaxDim, u), vol(M.cartonCuIn, u)]
+    ];
+  }
+
+  function unitRows(M){
+    if (!M.ok) return [];
+    var u = M.units;
+    return [
+      ['Selling price / product cost / carton & dunnage', usd(M.price, 2) + ' / ' + usd(M.unitCost, 2) + ' / ' + usd(M.cartonCost, 2)],
+      ['Carton (' + dims3(M.L, M.W, M.H, u) + ')', vol(M.cartonCuIn, u) + ' · ' + p1(M.fillPct, 1) + ' filled · ' + len1(M.fillHeight, u) + ' at 100% fill'],
+      ['Weight: actual / DIM / billable', wt(M.AW, u) + ' / ' + wt(M.dimWeight, u) + ' / ' + wt(M.billable, u)],
+      ['Freight: scale / DIM / surcharge', usd(M.scaleFreight, 2) + ' / ' + usd(M.dimFreight, 2) + ' / ' + usd(M.surcharge, 2) + ' = ' + usd(M.freight, 2)],
+      ['Landed cost per order', usd(M.landed, 2) + ' (' + p1(M.landedSharePct, 1) + ' of price)'],
+      ['Contribution per order', usd(M.contribution, 2) + ' (' + p1(M.contributionPct, 1) + ' of price) · ' + usd(M.profitAtBillable, 2) + ' a billable ' + wtunit(u)],
+      ['Pallet (' + dims3(PALLET[0], PALLET[1], PALLET[2], u) + ')', ints(M.cartonsPerPallet) + ' cartons · ' + p1(M.palletCubePct, 1) + ' cube · ' + (M.palletsYear !== null ? num(M.palletsYear, 1) : '—') + ' pallets a year'],
+      ['40-ft high-cube container (' + dims3(CONTAINER[0], CONTAINER[1], CONTAINER[2], u) + ')', ints(M.cartonsPerContainer) + ' cartons · ' + p1(M.containerCubePct, 1) + ' cube · ' + (M.containersYear !== null ? num(M.containersYear, 2) : '—') + ' containers a year'],
+      ['Annual (' + ints(M.orders) + ' orders a month)', ints(M.yearOrders) + ' orders · ' + usd(M.yearRevenue) + ' revenue · ' + usd(M.yearContribution) + ' contribution']
+    ];
+  }
+
+  function classify(M){
+    if (!M.ok){
+      M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var u = M.units;
+    var v;
+    if (M.overstuffed){
+      v = {pill: 'PRODUCT DOES NOT FIT — ' + vol(M.PV, u) + ' OF PRODUCT IN A ' + vol(M.cartonCuIn, u) + ' CARTON · ' + p1(M.fillPct, 1) + ' FILL', cls: 'pill--bad', key: 'overstuffed'};
+    } else if (!M.g1){
+      v = {pill: 'DIM WEIGHT ' + wt(M.dimWeight, u) + ' BEATS THE ' + wt(M.AW, u) + ' SCALE · ' + wt(M.dimPenalty, u) + ' OF AIR BILLED', cls: 'pill--bad', key: 'dimHeavy'};
+    } else if (!M.g2){
+      v = {pill: 'CUBE FILL ' + p1(M.fillPct, 1) + ' vs THE 65% LINE · ' + p1(M.voidPct, 1) + ' OF THE CARTON IS AIR', cls: 'pill--warn', key: 'fillLow'};
+    } else if (!M.g3){
+      v = {pill: 'CARTON & DUNNAGE ' + p1(M.cartonSharePct, 1) + ' OF PRICE vs THE 5% LINE · ' + usd(M.cartonCost - M.cartonAtLine, 2) + ' A PARCEL OVER', cls: 'pill--warn', key: 'cartonCostHigh'};
+    } else if (!M.g4){
+      v = {pill: 'ZONE & FUEL SURCHARGE ' + p1(M.inp.zonePct, 1) + ' OF BASE FREIGHT vs THE 25% LINE', cls: 'pill--warn', key: 'zoneHigh'};
+    } else if (!M.g5){
+      v = {pill: 'CONTRIBUTION ' + p1(M.contributionPct, 1) + ' OF PRICE vs THE 40% LINE · ' + usd(-M.marginRoom, 2) + ' AN ORDER SHORT', cls: 'pill--warn', key: 'marginThin'};
+    } else if (M.orders < MIN_ORDERS - EPS){
+      v = {pill: 'THIN DATA — ONLY ' + ints(M.orders) + ' ORDERS A MONTH (LINE 50) · 5 OF 5 GATES PASS', cls: 'pill--warn', key: 'thinData'};
+    } else {
+      v = {pill: 'CLEARS THE LINE — ' + usd(M.contribution, 2) + ' CONTRIBUTION, ' + p1(M.contributionPct, 1) + ' · ' + wt(M.billable, u) + ' BILLED AT SCALE · 5 OF 5 GATES', cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function roomList(M){
+    var u = M.units;
+    var bits = [usd(M.priceMin, 2) + ' selling price',
+      (M.unitCostMax > 0 ? usd(M.unitCostMax, 2) : 'no') + ' product cost',
+      (M.freightMax > 0 ? usd(M.freightMax, 2) : 'no') + ' freight'];
+    if (M.billableMax !== null) bits.push(wt(M.billableMax, u) + ' billable weight');
+    if (M.zoneMaxPct !== null) bits.push(p1(M.zoneMaxPct, 1) + ' zone surcharge');
+    var s = bits[0];
+    if (bits.length > 1) s = bits.slice(0, -1).join(', ') + ' or ' + bits[bits.length - 1];
+    return s;
+  }
+
+  function fixFor(M){
+    var u = M.units, k = M.classKey;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the twelve inputs — product cost, selling price, product volume, carton length, width and height, actual weight, DIM divisor, carton cost, freight rate, zone surcharge and orders a month',
+        text: 'Enter the product cost per unit ($), the selling price per order ($), the packed product volume, the carton length, width and height, the packed actual weight, the DIM divisor your carrier uses (139 or 166 in³/lb, or 5000 or 6000 cm³/kg with Metric selected), the carton, dunnage and tape cost per parcel ($), the freight rate per billable pound or kilogram ($), the zone, residential and fuel surcharge (% of base freight) and the orders a month.',
+        watch: WATCH};
+    }
+    if (k === 'overstuffed'){
+      return {tag: 'FIX #1 · FIT THE PRODUCT INSIDE THE CARTON', pillCls: 'pill--bad',
+        title: 'The product packs ' + vol(M.PV, u) + ' into a ' + vol(M.cartonCuIn, u) + ' carton — ' + p1(M.fillPct, 1) + ' of the box',
+        text: 'The packed product is ' + vol(M.PV, u) + ' and the carton is ' + dims3(M.L, M.W, M.H, u) + ' = ' + vol(M.cartonCuIn, u) + ', so the product does not fit: the fill reads ' + p1(M.fillPct, 1) + '. Use a carton of at least ' + vol(M.PV, u) + ' — and no more than ' + vol(M.cartonVolMaxFill, u) + ' to clear the 65% cube-fill line — or reduce the packed product volume. The other gates are judged on the carton as entered.',
+        watch: WATCH};
+    }
+    if (k === 'dimHeavy'){
+      return {tag: 'FIX #1 · TRIM THE CARTON TO THE SCALE WEIGHT OR PACK THE CUBE DENSER', pillCls: 'pill--bad',
+        title: 'DIM weight is ' + wt(M.dimWeight, u) + ' against a ' + wt(M.AW, u) + ' scale weight — ' + wt(M.dimPenalty, u) + ' of air is billed on every parcel',
+        text: 'A ' + dims3(M.L, M.W, M.H, u) + ' carton is ' + vol(M.cartonCuIn, u) + '; at a DIM divisor of ' + divStr(M.inp.dimDivisor, u) + ' that is ' + wt(M.dimWeight, u) + ' of dimensional weight against ' + wt(M.AW, u) + ' on the scale, so the carrier bills ' + wt(M.billable, u) + ' — ' + wt(M.dimPenalty, u) + ' more, ' + rateStr(M.RATE, u) + ' (' + usd(M.dimFreight, 2) + ' a parcel, ' + usd(M.yearDim) + ' a year). Cube fill passes at ' + p1(M.fillPct, 1) + ' and the other gates pass. Bring the carton to ' + vol(M.cartonVolMaxDim, u) + ' or less — with this footprint, a height of ' + len1(M.hDim, u) + ' or less — so DIM weight falls to the ' + wt(M.AW, u) + ' scale weight, or pack the same cube denser until the scale catches the box.',
+        watch: WATCH};
+    }
+    if (k === 'fillLow'){
+      return {tag: 'FIX #1 · RIGHT-SIZE THE CARTON TO THE 65% CUBE-FILL LINE', pillCls: 'pill--warn',
+        title: 'Carton fill is ' + p1(M.fillPct, 1) + ' — ' + vol(M.PV, u) + ' of product in a ' + vol(M.cartonCuIn, u) + ' carton, ' + p1(M.voidPct, 1) + ' air and void fill',
+        text: 'The product packs ' + vol(M.PV, u) + ' and the carton is ' + dims3(M.L, M.W, M.H, u) + ' = ' + vol(M.cartonCuIn, u) + ': ' + p1(M.fillPct, 1) + ' full, against the 65% line (a box of ' + vol(M.cartonVolMaxFill, u) + ' or less). DIM weight (' + wt(M.dimWeight, u) + ') is already under the ' + wt(M.AW, u) + ' scale weight and the other gates pass. Cut the carton to ' + vol(M.cartonVolMaxFill, u) + ' or less — at this footprint, a height of ' + len1(M.hMaxFill, u) + ' or less — and it still bills at scale weight.',
+        watch: WATCH};
+    }
+    if (k === 'cartonCostHigh'){
+      return {tag: 'FIX #1 · BRING CARTON & DUNNAGE UNDER 5% OF THE SELLING PRICE', pillCls: 'pill--warn',
+        title: 'Carton, dunnage and tape cost ' + usd(M.cartonCost, 2) + ' — ' + p1(M.cartonSharePct, 1) + ' of the ' + usd(M.price, 2) + ' price against the 5% line (' + usd(M.cartonAtLine, 2) + ')',
+        text: 'Carton, dunnage and tape at ' + usd(M.cartonCost, 2) + ' a parcel is ' + p1(M.cartonSharePct, 1) + ' of the ' + usd(M.price, 2) + ' selling price — against the 5% line (' + usd(M.cartonAtLine, 2) + '). Cube fill is ' + p1(M.fillPct, 1) + ', DIM weight ' + wt(M.dimWeight, u) + ' is under the ' + wt(M.AW, u) + ' scale weight, and contribution is ' + p1(M.contributionPct, 1) + ' of price with the other gates passing. Bring the carton and dunnage to ' + usd(M.cartonAtLine, 2) + ' or less: a stock mailer, less void fill, or a carton bought deeper per box. Every ' + usd(0.25, 2) + ' off the carton is ' + usd(0.25 * M.yearOrders) + ' a year at ' + ints(M.yearOrders) + ' orders.',
+        watch: WATCH};
+    }
+    if (k === 'zoneHigh'){
+      return {tag: 'FIX #1 · CAP THE ZONE, RESIDENTIAL & FUEL SURCHARGE AT 25% OF BASE FREIGHT', pillCls: 'pill--warn',
+        title: 'Zone, residential and fuel surcharge is ' + p1(M.inp.zonePct, 1) + ' of base freight — ' + usd(M.surcharge, 2) + ' an order against the 25% line (' + usd(M.zoneAtLine, 2) + ')',
+        text: 'The zone, residential and fuel surcharge at ' + p1(M.inp.zonePct, 1) + ' of the ' + usd(M.baseFreight, 2) + ' base freight is ' + usd(M.surcharge, 2) + ' a parcel — against the 25% line (' + usd(M.zoneAtLine, 2) + '). DIM weight is under the scale weight, cube fill is ' + p1(M.fillPct, 1) + ', and contribution is ' + p1(M.contributionPct, 1) + ' of price with the other gates passing. Cap the surcharge at 25.0% or less — a zone-averaged rate card, a carrier with lower residential and fuel add-ons, or a zone table that prices the far zones at cost — and the parcel keeps ' + usd(M.surcharge - M.zoneAtLine, 2) + ' more.',
+        watch: WATCH};
+    }
+    if (k === 'marginThin'){
+      return {tag: 'FIX #1 · LIFT CONTRIBUTION ABOVE 40% OF THE SELLING PRICE', pillCls: 'pill--warn',
+        title: 'Contribution is ' + p1(M.contributionPct, 1) + ' of price — ' + usd(M.contribution, 2) + ' an order against the 40% line (' + usd(M.contributionAtLine, 2) + ')',
+        text: 'On a ' + usd(M.price, 2) + ' price the order costs ' + usd(M.unitCost, 2) + ' of product, ' + usd(M.cartonCost, 2) + ' of carton and ' + usd(M.freight, 2) + ' of freight (' + wt(M.billable, u) + ' billable at ' + rateStr(M.RATE, u) + ' plus ' + p1(M.inp.zonePct, 1) + '): ' + usd(M.landed, 2) + ' landed, ' + usd(M.contribution, 2) + ' left — ' + p1(M.contributionPct, 1) + ' of price, ' + usd(-M.marginRoom, 2) + ' short of the 40% line (' + usd(M.contributionAtLine, 2) + '). DIM weight, cube fill, carton cost and the surcharge all pass. The line holds at a ' + usd(M.priceMin, 2) + ' selling price, a ' + usd(M.landedMax, 2) + ' landed cost — ' + usd(M.unitCostMax, 2) + ' product, ' + usd(M.freightMax, 2) + ' freight or ' + (M.billableMax !== null ? wt(M.billableMax, u) : '—') + ' billable.',
+        watch: WATCH};
+    }
+    if (k === 'thinData'){
+      return {tag: 'FIX #1 · TREAT A SUB-50-ORDER MONTH AS A PILOT', pillCls: 'pill--warn',
+        title: 'Only ' + ints(M.orders) + ' orders a month — under the 50-order line where one order moves the annual numbers',
+        text: 'At ' + ints(M.orders) + ' orders a month one order is ' + p1(100.0 / M.orders, 1) + ' of the month and the year is ' + ints(M.yearOrders) + ' orders. The five gates pass as arithmetic (DIM ' + wt(M.dimWeight, u) + ' under the ' + wt(M.AW, u) + ' scale weight, cube fill ' + p1(M.fillPct, 1) + ', contribution ' + p1(M.contributionPct, 1) + '), but treat the carton as a pilot and re-run once the line passes 50 orders a month.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP IT AND HOLD THE CARTON UNDER THE DIM LINE', pillCls: 'pill--good',
+      title: 'Clears all five gates — ' + usd(M.contribution, 2) + ' contribution a parcel, ' + p1(M.contributionPct, 1) + ' of price, ' + wt(M.billable, u) + ' billed at scale weight',
+      text: ints(M.orders) + ' orders a month is ' + ints(M.yearOrders) + ' orders: ' + usd(M.yearRevenue) + ' of revenue, ' + usd(M.yearFreight) + ' of freight (' + p1(M.freightSharePct, 1) + ' of revenue) and ' + usd(M.yearContribution) + ' of contribution. Each parcel costs ' + usd(M.unitCost, 2) + ' of product, ' + usd(M.cartonCost, 2) + ' of carton and ' + usd(M.freight, 2) + ' of freight — ' + usd(M.landed, 2) + ' landed — and leaves ' + usd(M.contribution, 2) + '. The ' + dims3(M.L, M.W, M.H, u) + ' carton is ' + p1(M.fillPct, 1) + ' full, DIM weight (' + wt(M.dimWeight, u) + ') sits under the ' + wt(M.AW, u) + ' scale weight (' + vol(M.cartonVolMaxDim, u) + ' is the DIM line at this weight), and ' + ints(M.cartonsPerPallet) + ' cartons make a pallet. Re-run when the carton, the weight or the rate card moves.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var u = M.units, k = M.classKey;
+    if (k === 'invalid'){
+      return [
+        {tag: 'LINE', text: 'Product cost ($0.50–$5,000), selling price ($1–$10,000), carton & dunnage ($0.10–$200) and freight rate ($0.05–$250 a billable lb/kg).'},
+        {tag: 'PACK', text: 'Product volume (1–3,000,000 cu in or cm³), carton length, width and height (1–300 in or cm), actual weight (0.05–2,000 lb or kg) and DIM divisor (50–15,000).'},
+        {tag: 'ORDER', text: 'Zone surcharge 0–100% of base freight and orders a month (whole orders, 1–1,000,000).'}
+      ];
+    }
+    if (k === 'overstuffed'){
+      return [
+        {tag: 'VOLUME', text: 'Product packs ' + vol(M.PV, u) + '; the carton holds ' + vol(M.cartonCuIn, u) + ' — ' + p1(M.fillPct, 1) + ' of the box.'},
+        {tag: 'ROOM', text: 'A carton that holds it needs at least ' + vol(M.PV, u) + '; to clear the 65% cube-fill line, no more than ' + vol(M.cartonVolMaxFill, u) + '.'},
+        {tag: 'FIX', text: 'Check the product volume against the carton dimensions, or use a carton between ' + vol(M.PV, u) + ' and ' + vol(M.cartonVolMaxFill, u) + '.'}
+      ];
+    }
+    if (k === 'dimHeavy'){
+      return [
+        {tag: 'DIM', text: vol(M.cartonCuIn, u) + ' ÷ ' + divStr(M.inp.dimDivisor, u) + ' = ' + wt(M.dimWeight, u) + ' of DIM weight against ' + wt(M.AW, u) + ' on the scale; ' + wt(M.dimPenalty, u) + ' is billed as air.'},
+        {tag: 'ROOM', text: 'At this footprint the DIM line is ' + vol(M.cartonVolMaxDim, u) + ' — a height of ' + len1(M.hDim, u) + ' or less; the carton is ' + vol(M.cartonCuIn, u) + ' at ' + lenx(M.H, u) + '.'},
+        {tag: 'FIX', text: 'Trim the carton to ' + vol(M.cartonVolMaxDim, u) + ' or less, or pack the same cube denser until the scale weight reaches DIM weight.'}
+      ];
+    }
+    if (k === 'fillLow'){
+      return [
+        {tag: 'FILL', text: vol(M.PV, u) + ' of product in ' + vol(M.cartonCuIn, u) + ' = ' + p1(M.fillPct, 1) + ' full; the 65% line allows a carton of ' + vol(M.cartonVolMaxFill, u) + ' or less.'},
+        {tag: 'ROOM', text: 'At this footprint the 65% line is a height of ' + len1(M.hMaxFill, u) + ' or less (you ship ' + lenx(M.H, u) + '); DIM weight stays at scale weight.'},
+        {tag: 'FIX', text: 'Right-size the carton to ' + vol(M.cartonVolMaxFill, u) + ' or less, or add a product to the box that uses the void.'}
+      ];
+    }
+    if (k === 'cartonCostHigh'){
+      return [
+        {tag: 'CARTON', text: usd(M.cartonCost, 2) + ' is ' + p1(M.cartonSharePct, 1) + ' of the ' + usd(M.price, 2) + ' price; the 5% line is ' + usd(M.cartonAtLine, 2) + '.'},
+        {tag: 'ROOM', text: 'Cutting to ' + usd(M.cartonAtLine, 2) + ' saves ' + usd(M.cartonCost - M.cartonAtLine, 2) + ' a parcel — ' + usd((M.cartonCost - M.cartonAtLine) * M.yearOrders) + ' a year at ' + ints(M.yearOrders) + ' orders.'},
+        {tag: 'FIX', text: 'Move to a stock mailer, cut the void fill, or buy the carton deeper; keep carton and dunnage at 5% of price or less.'}
+      ];
+    }
+    if (k === 'zoneHigh'){
+      return [
+        {tag: 'ZONE', text: p1(M.inp.zonePct, 1) + ' of the ' + usd(M.baseFreight, 2) + ' base freight = ' + usd(M.surcharge, 2) + ' a parcel; the 25% line is ' + usd(M.zoneAtLine, 2) + '.'},
+        {tag: 'ROOM', text: 'At 25.0% the surcharge falls to ' + usd(M.zoneAtLine, 2) + ' and the parcel keeps ' + usd(M.surcharge - M.zoneAtLine, 2) + ' more (' + usd((M.surcharge - M.zoneAtLine) * M.yearOrders) + ' a year).'},
+        {tag: 'FIX', text: 'Cap the zone, residential and fuel surcharge at 25.0% or re-price the far zones so the surcharge sits inside the line.'}
+      ];
+    }
+    if (k === 'marginThin'){
+      return [
+        {tag: 'MARGIN', text: usd(M.price, 2) + ' price − ' + usd(M.landed, 2) + ' landed (product ' + usd(M.unitCost, 2) + ' + carton ' + usd(M.cartonCost, 2) + ' + freight ' + usd(M.freight, 2) + ') = ' + usd(M.contribution, 2) + ' = ' + p1(M.contributionPct, 1) + ' vs 40%.'},
+        {tag: 'ROOM', text: 'The 40% line holds at ' + roomList(M) + '.'},
+        {tag: 'FIX', text: 'Lift the price, re-quote the product cost, or trim the carton and freight until the order keeps ' + usd(M.contributionAtLine, 2) + '.'}
+      ];
+    }
+    if (k === 'thinData'){
+      return [
+        {tag: 'SIZE', text: ints(M.orders) + ' orders a month — one order is ' + p1(100.0 / M.orders, 1) + ' of the month, under the 50-order line.'},
+        {tag: 'READ', text: 'DIM ' + wt(M.dimWeight, u) + ' under ' + wt(M.AW, u) + ' actual · fill ' + p1(M.fillPct, 1) + ' · contribution ' + p1(M.contributionPct, 1) + ' — all five gates pass as arithmetic.'},
+        {tag: 'POOL', text: 'Treat a sub-50-order month as a pilot and re-run it once the line passes 50 orders a month.'}
+      ];
+    }
+    return [
+      {tag: 'CEILING', text: 'DIM weight ' + wt(M.dimWeight, u) + ' vs ' + wt(M.AW, u) + ' actual · cube fill ' + p1(M.fillPct, 1) + ' vs 65% · carton ' + p1(M.cartonSharePct, 1) + ' vs 5% of price · surcharge ' + p1(M.inp.zonePct, 1) + ' vs 25% · contribution ' + p1(M.contributionPct, 1) + ' vs 40% (' + usd(M.marginRoom, 2) + ' of room).'},
+      {tag: 'LEVERS', text: 'Min price ' + usd(M.priceMin, 2) + ' · max landed ' + usd(M.landedMax, 2) + ' · max product cost ' + (M.unitCostMax > 0 ? usd(M.unitCostMax, 2) : 'none') + ' · max freight ' + (M.freightMax > 0 ? usd(M.freightMax, 2) : 'none') + ' · DIM line ' + vol(M.cartonVolMaxDim, u) + ' · 65% line ' + vol(M.cartonVolMaxFill, u) + '.'},
+      {tag: 'WATCH', text: 'Freight ' + usd(M.freight, 2) + ' a parcel (' + p1(M.freightSharePct, 1) + ' of price) · ' + ints(M.cartonsPerPallet) + ' cartons a pallet · annual contribution ' + usd(M.yearContribution) + '. Re-run when the carton, the weight or the rate card moves.'}
+    ];
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: ' + GATE_ALL + '.';
+    var u = M.units;
+    var fails = [];
+    if (!M.g1) fails.push('DIM weight (' + wt(M.dimWeight, u) + ' vs ' + wt(M.AW, u) + ' actual weight)');
+    if (!M.g2) fails.push('cube fill (' + p1(M.fillPct, 1) + ' vs the 65% line)');
+    if (!M.g3) fails.push('carton cost (' + p1(M.cartonSharePct, 1) + ' of price vs the 5% line)');
+    if (!M.g4) fails.push('zone surcharge (' + p1(M.inp.zonePct, 1) + ' of base freight vs the 25% line)');
+    if (!M.g5) fails.push('contribution (' + p1(M.contributionPct, 1) + ' of price vs the 40% line)');
+    if (!fails.length){
+      return 'All five gates pass: DIM weight is ' + wt(M.dimWeight, u) + ' against a ' + wt(M.AW, u) + ' scale weight (the carrier bills ' + wt(M.billable, u) + '), cube fill is ' + p1(M.fillPct, 1) + ' (line 65%), carton and dunnage is ' + p1(M.cartonSharePct, 1) + ' of price (line 5%), the zone surcharge is ' + p1(M.inp.zonePct, 1) + ' of base freight (line 25%), and contribution is ' + p1(M.contributionPct, 1) + ' of price (line 40%).';
+    }
+    return 'Fails: ' + fails.join('; ') + '. Gates: ' + GATE_ALL + '.';
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      return 'A value is out of range. Check that every input sits inside the range the form shows: product cost $0.50–$5,000, selling price $1–$10,000, product volume 1–3,000,000 cu in or cm³, carton length, width and height 1–300 in or cm, actual weight 0.05–2,000 lb or kg, DIM divisor 50–15,000, carton & dunnage $0.10–$200, freight rate $0.05–$250 a billable lb/kg, zone surcharge 0–100% and orders a month 1–1,000,000 (whole orders).';
+    }
+    var u = M.units;
+    if (M.classKey === 'overstuffed'){
+      return 'The product packs <b>' + vol(M.PV, u) + '</b> into a <b>' + vol(M.cartonCuIn, u) + '</b> carton — <b>' + p1(M.fillPct, 1) + '</b> of the box. It does not fit.';
+    }
+    if (M.classKey === 'dimHeavy'){
+      return 'DIM weight is <b>' + wt(M.dimWeight, u) + '</b> against a <b>' + wt(M.AW, u) + '</b> scale weight — <b>' + wt(M.dimPenalty, u) + '</b> of air is billed on every parcel. Cube fill is still <b>' + p1(M.fillPct, 1) + '</b> and the other gates pass.';
+    }
+    if (M.classKey === 'fillLow'){
+      return 'Cube fill is <b>' + p1(M.fillPct, 1) + '</b> — <b>' + vol(M.PV, u) + '</b> of product in a <b>' + vol(M.cartonCuIn, u) + '</b> carton. DIM weight and the other gates pass.';
+    }
+    if (M.classKey === 'cartonCostHigh'){
+      return 'Carton, dunnage and tape is <b>' + p1(M.cartonSharePct, 1) + '</b> of the <b>' + usd(M.price, 2) + '</b> price — <b>' + usd(M.cartonCost, 2) + '</b> a parcel against the 5% line (<b>' + usd(M.cartonAtLine, 2) + '</b>).';
+    }
+    if (M.classKey === 'zoneHigh'){
+      return 'Zone, residential and fuel surcharge is <b>' + p1(M.inp.zonePct, 1) + '</b> of base freight — <b>' + usd(M.surcharge, 2) + '</b> a parcel against the 25% line (<b>' + usd(M.zoneAtLine, 2) + '</b>).';
+    }
+    if (M.classKey === 'marginThin'){
+      return 'Contribution is <b>' + p1(M.contributionPct, 1) + '</b> of price — <b>' + usd(M.contribution, 2) + '</b> an order against the 40% line (<b>' + usd(M.contributionAtLine, 2) + '</b>).';
+    }
+    if (M.classKey === 'thinData'){
+      return 'Only <b>' + ints(M.orders) + '</b> orders a month — under the 50-order line where one order is <b>' + p1(100.0 / M.orders, 1) + '</b> of the month. The five gates pass as arithmetic.';
+    }
+    return '<b>' + ints(M.orders) + '</b> orders a month is <b>' + ints(M.yearOrders) + '</b> orders: <b>' + usd(M.yearRevenue) + '</b> of revenue, <b>' + usd(M.yearFreight) + '</b> of freight (<b>' + p1(M.freightSharePct, 1) + '</b> of revenue) and <b>' + usd(M.yearContribution) + '</b> of contribution. Each parcel costs <b>' + usd(M.landed, 2) + '</b> landed — ' + usd(M.unitCost, 2) + ' product, ' + usd(M.cartonCost, 2) + ' carton, ' + usd(M.freight, 2) + ' freight — and leaves <b>' + usd(M.contribution, 2) + '</b> (<b>' + p1(M.contributionPct, 1) + '</b> of price). The ' + dims3(M.L, M.W, M.H, u) + ' carton is <b>' + p1(M.fillPct, 1) + '</b> full; DIM weight <b>' + wt(M.dimWeight, u) + '</b> sits under the <b>' + wt(M.AW, u) + '</b> scale weight, so the carrier bills <b>' + wt(M.billable, u) + '</b>.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5 && M.classKey === 'thinData') return {txt: '5 OF 5 GATES PASS · THIN DATA', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    var u = M.units;
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">DIM weight</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var rDim = M.dimWeight > 0 ? clamp(M.AW / M.dimWeight, 0, 1) : 1;
+    if (M.dimWeight != null && M.dimWeight <= M.AW) rDim = 1;
+    var rFill = M.fillPct == null || M.fillPct <= 0 ? 0 : clamp(M.fillPct / FILL_LINE, 0, 1);
+    if (M.fillPct != null && M.fillPct > 100) rFill = 1;
+    var rCarton = M.cartonSharePct <= 1e-9 ? 1 : clamp(CARTON_LINE / M.cartonSharePct, 0, 1);
+    var rZone = M.inp.zonePct <= 1e-9 ? 1 : clamp(ZONE_LINE / M.inp.zonePct, 0, 1);
+    var rContrib = M.contributionPct <= 0 ? 0 : clamp(M.contributionPct / CONTRIB_LINE, 0, 1);
+    var rows = [
+      ['DIM weight', M.g1, rDim, wt(M.dimWeight, u) + ' vs ' + wt(M.AW, u) + ' actual'],
+      ['Cube fill', M.g2, rFill, p1(M.fillPct, 1) + ' vs 65%'],
+      ['Carton cost', M.g3, rCarton, p1(M.cartonSharePct, 1) + ' vs 5%'],
+      ['Zone surcharge', M.g4, rZone, p1(M.inp.zonePct, 1) + ' vs 25%'],
+      ['Contribution', M.g5, rContrib, p1(M.contributionPct, 1) + ' vs 40%']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    var f = fitFs(msg, fs || 11, W - 16);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + f.toFixed(1) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(5.5, fs * maxW / w);
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73', C_BLUE = '#4a6b8a';
+
+  function textBox(s, x, y, fs, anchor){
+    var w = tw(s, fs);
+    var l = anchor === 'middle' ? x - w / 2 : (anchor === 'end' ? x - w : x);
+    return {l: l, r: l + w, t: y - fs, b: y};
+  }
+  function boxOverlap(a, b, pad){
+    pad = pad || 0;
+    return !(a.r + pad < b.l || b.r + pad < a.l || a.b + pad < b.t || b.b + pad < a.t);
+  }
+
+  // ---- chart 1: where the order goes (per order) ----
+  function stackBars(M){
+    var base = M.price;
+    function sh(v){ return base > 1e-9 ? v / base * 100 : 0; }
+    return [
+      {label: 'Contribution', v: M.contribution, share: sh(M.contribution), col: C_GREEN},
+      {label: 'Product cost', v: M.unitCost, share: sh(M.unitCost), col: C_DARK},
+      {label: 'Scale-weight freight', v: M.scaleFreight, share: sh(M.scaleFreight), col: C_GREY},
+      {label: 'Zone & fuel surcharge', v: M.surcharge, share: sh(M.surcharge), col: C_AMBER},
+      {label: 'Carton & dunnage', v: M.cartonCost, share: sh(M.cartonCost), col: C_BLUE},
+      {label: 'DIM air billed', v: M.dimFreight, share: sh(M.dimFreight), col: C_RED}
+    ];
+  }
+
+  function stackSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 176 : 214;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see where the order goes.', compact ? 10 : 11);
+    var bars = stackBars(M);
+    var fsT = compact ? 6.8 : 9.6, fsL = compact ? 6.6 : 9.2, fsV = compact ? 6.2 : 8.8;
+    var title = 'WHERE THE ' + usd(M.price, 2) + ' ORDER GOES — PER ORDER';
+    var y0 = compact ? 20 : 24, y1 = H - (compact ? 4 : 6);
+    var rowH = (y1 - y0) / bars.length;
+    var labelX = compact ? 5 : 6;
+    var barL = compact ? 84 : 118;
+    var barR = compact ? 252 : 480;
+    var valR = W - (compact ? 5 : 6);
+    var bh = Math.min(compact ? 9 : 12, rowH - (compact ? 8 : 9));
+    var s = svgOpen(W, H, 'Where the order goes per order: contribution ' + usd(M.contribution, 2) + ', product cost ' + usd(M.unitCost, 2) + ', scale-weight freight ' + usd(M.scaleFreight, 2) + ', zone and fuel surcharge ' + usd(M.surcharge, 2) + ', carton and dunnage ' + usd(M.cartonCost, 2) + ', DIM air billed ' + usd(M.dimFreight, 2) + '.');
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+    bars.forEach(function(b, i){
+      var yc = y0 + rowH * (i + 0.5);
+      var yTop = yc - bh / 2;
+      var lab = b.label;
+      s += txt(labelX, yc + fsL * 0.35, lab, fitFs(lab, fsL, barL - labelX - 2), '#2d2d33');
+      s += '<rect x="' + barL + '" y="' + yTop.toFixed(1) + '" width="' + (barR - barL) + '" height="' + bh + '" fill="#f3f1ec" stroke="#dcd9d3" stroke-width="0.6"></rect>';
+      var len = clamp(b.share / 100, 0, 1) * (barR - barL);
+      if (len > 0.2){
+        s += '<rect x="' + barL + '" y="' + yTop.toFixed(1) + '" width="' + len.toFixed(1) + '" height="' + bh + '" fill="' + b.col + '"></rect>';
+      }
+      var vlab = usd(b.v, 2) + ' · ' + p1(b.share, 1);
+      var fv = fitFs(vlab, fsV, valR - barR - 2);
+      s += txt(valR, yc + fsV * 0.35, vlab, fv, '#2d2d33', 'end');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function stackNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see where the order goes.';
+    var b = stackBars(M);
+    function part(x){ return usd(x.v, 2) + ' of ' + x.label.toLowerCase() + ' (' + p1(x.share, 1) + ')'; }
+    return 'Per order, the ' + usd(M.price, 2) + ' price splits into ' + part(b[0]) + ', ' + part(b[1]) + ', ' + part(b[2]) + ', ' + part(b[3]) + ', ' + part(b[4]) + ' and ' + part(b[5]) + '.';
+  }
+
+  // ---- chart 2: billable weight at every carton height ----
+  function billAtH(M, h){
+    var d = M.L * M.W * h / M.DIV;
+    return Math.max(M.AW, d);
+  }
+
+  function heightSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 176 : 214;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see the billable weight at every carton height.', compact ? 10 : 11);
+    var u = M.units;
+    var xmax = Math.max(2 * M.H, 1e-6);
+    var hiRaw = Math.max(billAtH(M, xmax), M.AW);
+    var hi = hiRaw * 1.10;
+    var lo = 0;
+    if (hi <= lo) hi = lo + 1;
+    var x0 = compact ? 46 : 58, x1 = W - (compact ? 8 : 12);
+    var yTop = compact ? 30 : 36, yBase = H - (compact ? 26 : 30);
+    function xp(h){ return x0 + clamp(h / xmax, 0, 1) * (x1 - x0); }
+    function yp(v){ return yBase - clamp((v - lo) / (hi - lo), 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsA = compact ? 6.2 : 8.4, fsL = compact ? 6.6 : 9;
+    var title = 'BILLABLE WEIGHT AT EVERY CARTON HEIGHT';
+    var s = svgOpen(W, H, 'Billable weight at every carton height: at ' + lenx(M.H, u) + ' the carrier bills ' + wt(M.billable, u) + '; the DIM line sits at ' + (M.hDim != null ? len1(M.hDim, u) : 'no height') + '.');
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+
+    s += '<line x1="' + x0 + '" y1="' + yBase + '" x2="' + x1 + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var yA = yp(M.AW);
+    s += '<line x1="' + x0 + '" y1="' + yA.toFixed(1) + '" x2="' + x1 + '" y2="' + yA.toFixed(1) + '" stroke="#b9b4ab" stroke-width="1" stroke-dasharray="2 3"></line>';
+
+    if (M.hDim != null && M.hDim > 0 && M.hDim < xmax){
+      var xb = xp(M.hDim);
+      s += '<line x1="' + xb.toFixed(1) + '" y1="' + yTop + '" x2="' + xb.toFixed(1) + '" y2="' + yBase + '" stroke="' + C_AMBER + '" stroke-width="1" stroke-dasharray="2 3"></line>';
+    }
+    var N = 48, pts = [];
+    for (var i = 0; i <= N; i++){
+      var hh = xmax * i / N;
+      pts.push(xp(hh).toFixed(1) + ',' + yp(billAtH(M, hh)).toFixed(1));
+    }
+    s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + C_DARK + '" stroke-width="' + (compact ? 1.6 : 2) + '"></polyline>';
+
+    var placed = [];
+    function ylab(v, str){
+      var yy = yp(v);
+      var fsy = fitFs(str, fsA, x0 - 8);
+      var box = textBox(str, x0 - 4, yy + fsA * 0.35, fsy, 'end');
+      if (box.t < yTop - fsA || box.b > yBase + fsA * 0.5 || box.l < 1) return;
+      for (var j = 0; j < placed.length; j++){ if (boxOverlap(box, placed[j], 1.5)) return; }
+      placed.push(box);
+      s += txt(x0 - 4, yy + fsA * 0.35, str, fsy, '#8e8981', 'end');
+    }
+    ylab(hi, wt(hi, u));
+    ylab(M.AW, wt(M.AW, u));
+    ylab(0, wt(0, u));
+
+    var ty = yBase + (compact ? 10 : 12);
+    [[0, '0'], [M.H, lenx(M.H, u)], [xmax, lenx(xmax, u)]].forEach(function(t){
+      var px = xp(t[0]);
+      var anchor = t[0] === 0 ? 'start' : (t[0] === xmax ? 'end' : 'middle');
+      var tx = t[0] === xmax ? Math.min(px, x1) : px;
+      var bx = textBox(t[1], tx, ty, fsA, anchor);
+      if (bx.l < 1 || bx.r > W - 1) return;
+      var hit = false;
+      for (var j = 0; j < placed.length; j++){ if (boxOverlap(bx, placed[j], 1)) hit = true; }
+      if (hit) return;
+      s += txt(tx, ty, t[1], fsA, '#8e8981', anchor);
+      placed.push(bx);
+    });
+
+    var xt = xp(M.H), yt = yp(M.billable);
+    var okDot = M.g1 && M.g2;
+    s += '<circle cx="' + xt.toFixed(1) + '" cy="' + yt.toFixed(1) + '" r="' + (compact ? 3 : 4) + '" fill="' + (okDot ? C_GREEN : C_RED) + '" stroke="#ffffff" stroke-width="1"></circle>';
+
+    var lab = lenx(M.H, u) + ' → ' + wt(M.billable, u);
+    var fl = fitFs(lab, fsL, (x1 - x0) * 0.48);
+    var gap = compact ? 5 : 6;
+    var cands = [
+      {x: xt + 6, y: yt - gap, anchor: 'start'},
+      {x: xt - 6, y: yt - gap, anchor: 'end'},
+      {x: xt + 6, y: yt + fsL + 4, anchor: 'start'},
+      {x: xt - 6, y: yt + fsL + 4, anchor: 'end'}
+    ];
+    function fits(c){
+      var b = textBox(lab, c.x, c.y, fl, c.anchor);
+      if (b.l < x0 - 4 || b.r > x1 + 2 || b.t < yTop - 2 || b.b > yBase - 1) return false;
+      if (xt >= b.l - 4 && xt <= b.r + 4 && yt >= b.t - 4 && yt <= b.b + 4) return false;
+      for (var j = 0; j < placed.length; j++){ if (boxOverlap(b, placed[j], 2)) return false; }
+      for (var q2 = 0; q2 <= 48; q2++){
+        var kk2 = xmax * q2 / 48;
+        var cx = xp(kk2), cy = yp(billAtH(M, kk2));
+        if (cx >= b.l - 3 && cx <= b.r + 3 && cy >= b.t - 3 && cy <= b.b + 3) return false;
+      }
+      return true;
+    }
+    var pick = null, pickBox = null;
+    for (var ci = 0; ci < cands.length; ci++){
+      if (fits(cands[ci])){ pick = cands[ci]; pickBox = textBox(lab, pick.x, pick.y, fl, pick.anchor); break; }
+    }
+    if (!pick){
+      pick = {x: xt + 6, y: yt - gap, anchor: 'start'};
+      if (pick.x + tw(lab, fl) > x1 - 1){ pick.x = xt - 6; pick.anchor = 'end'; }
+      pickBox = textBox(lab, pick.x, pick.y, fl, pick.anchor);
+    }
+    s += txt(pick.x, pick.y, lab, fl, okDot ? '#204d33' : '#8a3520', pick.anchor, '600');
+    placed.push(pickBox);
+
+    if (M.hDim != null && M.hDim > 0 && M.hDim < xmax){
+      var blab = 'DIM line ' + len1(M.hDim, u);
+      var fb = fitFs(blab, fsA, (x1 - x0) * 0.5);
+      var bx2 = xp(M.hDim), by = yTop + fsA - 1;
+      var banchor = 'middle';
+      if (bx2 - tw(blab, fb) / 2 < x0) banchor = 'start';
+      if (bx2 + tw(blab, fb) / 2 > x1) banchor = 'end';
+      var bbox = textBox(blab, bx2, by, fb, banchor);
+      var okb = !(bbox.l < 0 || bbox.r > W);
+      for (var pi = 0; pi < placed.length; pi++){ if (boxOverlap(bbox, placed[pi], 2)) okb = false; }
+      if (okb){
+        for (var q3 = 0; q3 <= 48; q3++){
+          var kk3 = xmax * q3 / 48;
+          var cxx = xp(kk3), cyy = yp(billAtH(M, kk3));
+          if (cxx >= bbox.l - 2 && cxx <= bbox.r + 2 && cyy >= bbox.t - 2 && cyy <= bbox.b + 2){ okb = false; break; }
+        }
+      }
+      if (okb){
+        var tx2 = bbox.l < x0 ? x0 + 2 : bx2;
+        var an2 = bbox.l < x0 ? 'start' : banchor;
+        var bx3 = textBox(blab, tx2, by, fb, an2);
+        s += '<rect x="' + (bx3.l - 1.5).toFixed(1) + '" y="' + (bx3.t - 1).toFixed(1) + '" width="' + (bx3.r - bx3.l + 3).toFixed(1) + '" height="' + (bx3.b - bx3.t + 2).toFixed(1) + '" fill="#ffffff"></rect>';
+        s += txt(tx2, by, blab, fb, C_AMBER, an2);
+        placed.push(bbox);
+      }
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function heightNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the billable weight at every carton height.';
+    var u = M.units;
+    return 'Billable weight per parcel against the carton height at this footprint, actual weight and DIM divisor: billable = max(actual weight, ' + lenx(M.L, u) + ' × ' + lenx(M.W, u) + ' × height ÷ ' + divStr(M.inp.dimDivisor, u) + '). The grey dashed line is the ' + wt(M.AW, u) + ' scale weight; the amber dashed line is the DIM line at ' + (M.hDim != null ? len1(M.hDim, u) : '—') + ' — above it the parcel bills at DIM weight. The dot is your carton: ' + lenx(M.H, u) + ' → ' + wt(M.billable, u) + '.';
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var u = M.units;
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + esc(lenx(r.h, u)) + '</td><td class="hide-sm">' + esc(vol(r.vol, u)) + '</td><td class="hide-sm">' + esc(wt(r.bill, u)) + '</td><td class="hide-sm">' + esc(usd(r.freight, 2)) + '</td><td>' + esc(r.margin == null ? '—' : p1(r.margin, 1)) + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the carton height ladder.';
+    var u = M.units;
+    return 'The same carton cut down or padded up one inch at a time from the ' + len1(M.fillHeight, u) + ' the product fills it to. Carton cube = ' + lenx(M.L, u) + ' × ' + lenx(M.W, u) + ' × height; cube fill = product volume ÷ carton cube; billable weight = max(' + wt(M.AW, u) + ' actual, carton cube ÷ ' + divStr(M.inp.dimDivisor, u) + '); freight = billable weight × ' + rateStr(M.RATE, u) + ' plus ' + p1(M.inp.zonePct, 1) + ' surcharge. A row is CLEAR while all five gates pass at that height. YOURS is the ' + lenx(M.H, u) + ' carton you entered: ' + wt(M.billable, u) + ' billable, ' + usd(M.freight, 2) + ' freight, ' + p1(M.contributionPct, 1) + ' contribution. The DIM line holds up to a height of ' + (M.hDim != null ? len1(M.hDim, u) : '—') + ' and the 65% fill line up to ' + (M.hMaxFill != null ? len1(M.hMaxFill, u) : '—') + '.';
+  }
+
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ledger.forEach(function(r){
+      var sign = (r[4] === 'total' || r[4] === 'net') ? 'net' : (r[4] === 'plus' ? '+' : (r[4] === 'base' ? 'base' : '−'));
+      out += '<tr class=""><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td class="hide-sm">' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the ledger.';
+    var u = M.units;
+    return 'The line at ' + ints(M.orders) + ' orders a month: ' + ints(M.yearOrders) + ' orders and ' + usd(M.yearRevenue) + ' of revenue. Product ' + usd(M.yearProduct) + ' (' + p1(M.yearProduct / M.yearRevenue * 100, 1) + '), carton ' + usd(M.yearCarton) + ' (' + p1(M.yearCarton / M.yearRevenue * 100, 1) + '), scale-weight freight ' + usd(M.yearScale) + ' (' + p1(M.yearScale / M.yearRevenue * 100, 1) + '), DIM air ' + usd(M.yearDim) + ' (' + p1(M.yearDim / M.yearRevenue * 100, 1) + ') and the surcharge ' + usd(M.yearSurcharge) + ' (' + p1(M.yearSurcharge / M.yearRevenue * 100, 1) + ') leave ' + usd(M.yearContribution) + ' of contribution (' + p1(M.contributionPct, 1) + ' of revenue). Landed cost is ' + usd(M.landed, 2) + ' an order (' + p1(M.landedSharePct, 1) + '), freight all-in ' + usd(M.freight, 2) + ' (' + p1(M.freightSharePct, 1) + ') and the room above the 40% line ' + usd(M.marginRoom, 2) + ' an order.';
+  }
+
+  function unitHtml(M){
+    if (!M.ok) return '<tr><td colspan="2">—</td></tr>';
+    var out = '';
+    M.unitRows.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function unitNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the unit economics.';
+    var u = M.units;
+    return 'One order, one carton, one year. A ' + dims3(M.L, M.W, M.H, u) + ' carton is ' + vol(M.cartonCuIn, u) + ' and ' + p1(M.fillPct, 1) + ' full; DIM weight at ' + divStr(M.inp.dimDivisor, u) + ' is ' + wt(M.dimWeight, u) + ' against ' + wt(M.AW, u) + ' actual, so the carrier bills ' + wt(M.billable, u) + ' — ' + usd(M.freight, 2) + ' of freight all-in. Landed cost ' + usd(M.landed, 2) + ' leaves ' + usd(M.contribution, 2) + ' (' + p1(M.contributionPct, 1) + '). The carton grid-fits ' + ints(M.cartonsPerPallet) + ' to a 48 × 40 × 72 in pallet (' + p1(M.palletCubePct, 1) + ' cube) and ' + ints(M.cartonsPerContainer) + ' to a 40-ft high-cube container (' + p1(M.containerCubePct, 1) + '); ' + ints(M.yearOrders) + ' orders a year is ' + (M.palletsYear != null ? num(M.palletsYear, 1) : '—') + ' pallets and ' + (M.containersYear != null ? num(M.containersYear, 2) : '—') + ' containers.';
+  }
+
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    M.levers.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function leverNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the break-even levers.';
+    var u = M.units;
+    return 'Each lever is solved at the 40% contribution line with everything else as entered. The selling price can fall to ' + usd(M.priceMin, 2) + ' (you charge ' + usd(M.price, 2) + ') and the landed cost can rise to ' + usd(M.landedMax, 2) + ' (you are at ' + usd(M.landed, 2) + '): product cost up to ' + (M.unitCostMax > 0 ? usd(M.unitCostMax, 2) : 'none') + ' (you pay ' + usd(M.unitCost, 2) + '), freight up to ' + (M.freightMax > 0 ? usd(M.freightMax, 2) : 'none') + ' (you pay ' + usd(M.freight, 2) + ') — ' + (M.billableMax !== null ? wt(M.billableMax, u) : 'none') + ' of billable weight against ' + wt(M.billable, u) + ' — and the zone surcharge up to ' + (M.zoneMaxPct !== null ? p1(M.zoneMaxPct, 1) : 'none') + ' (you pay ' + p1(M.inp.zonePct, 1) + '). Carton and dunnage has to stay at ' + usd(M.cartonAtLine, 2) + ' or less (you pay ' + usd(M.cartonCost, 2) + '). A 65% cube fill allows a carton of ' + vol(M.cartonVolMaxFill, u) + ' or less (your carton is ' + vol(M.cartonCuIn, u) + '), and the scale weight covers a carton of ' + vol(M.cartonVolMaxDim, u) + '.';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = ['units=' + M.units];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'packaging-dim-weight-freight-cube-calculator', version: '2026-12-26',
+      generated: (new Date()).toISOString().slice(0, 10), data: {units: M.units}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {fillLinePct: FILL_LINE, cartonLinePct: CARTON_LINE, zoneLinePct: ZONE_LINE, contributionLinePct: CONTRIB_LINE, minOrders: MIN_ORDERS, palletInches: PALLET, containerInches: CONTAINER};
+    o.outputs = {
+      cartonCuIn: r2(M.cartonCuIn), cartonCuFt: r4(M.cartonCuFt), fillPct: r4(M.fillPct), voidPct: r4(M.voidPct),
+      fillHeight: r4(M.fillHeight), dimWeight: r4(M.dimWeight), billable: r4(M.billable), dimPenalty: r4(M.dimPenalty),
+      dimPenaltyPct: r4(M.dimPenaltyPct), scaleFreight: r2(M.scaleFreight), dimFreight: r2(M.dimFreight),
+      baseFreight: r2(M.baseFreight), surcharge: r2(M.surcharge), freight: r2(M.freight),
+      freightSharePct: r4(M.freightSharePct), cartonSharePct: r4(M.cartonSharePct), landed: r2(M.landed),
+      contribution: r2(M.contribution), contributionPct: r4(M.contributionPct), landedSharePct: r4(M.landedSharePct),
+      contributionAtLine: r2(M.contributionAtLine), marginRoom: r2(M.marginRoom), cartonAtLine: r2(M.cartonAtLine),
+      zoneAtLine: r2(M.zoneAtLine),
+      yearOrders: r2(M.yearOrders), yearRevenue: r2(M.yearRevenue), yearProduct: r2(M.yearProduct),
+      yearCarton: r2(M.yearCarton), yearScale: r2(M.yearScale), yearDim: r2(M.yearDim),
+      yearSurcharge: r2(M.yearSurcharge), yearFreight: r2(M.yearFreight), yearLanded: r2(M.yearLanded),
+      yearContribution: r2(M.yearContribution), beforeFreight: r2(M.beforeFreight), yearBeforeFreight: r2(M.yearBeforeFreight),
+      cartonsPerPallet: M.cartonsPerPallet, palletCubePct: r4(M.palletCubePct),
+      cartonsPerContainer: M.cartonsPerContainer, containerCubePct: r4(M.containerCubePct),
+      palletsYear: r4(M.palletsYear), containersYear: r4(M.containersYear),
+      priceMin: r2(M.priceMin), landedMax: r2(M.landedMax), unitCostMax: r2(M.unitCostMax), freightMax: r2(M.freightMax),
+      billableMax: r4(M.billableMax), zoneMaxPct: r4(M.zoneMaxPct), cartonVolMaxFill: r2(M.cartonVolMaxFill),
+      cartonVolMaxDim: r2(M.cartonVolMaxDim), hMaxFill: r4(M.hMaxFill), hDim: r4(M.hDim),
+      profitAtBillable: r2(M.profitAtBillable),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {dimWeight: M.g1, cubeFill: M.g2, cartonCost: M.g3, zoneSurcharge: M.g4, contribution: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {heightIn: r4(r.h), volumeCuIn: r2(r.vol), fillPct: r4(r.fill), dimWeight: r4(r.dim),
+        billable: r4(r.bill), freight: r2(r.freight), landed: r2(r.landed), contribution: r2(r.contrib),
+        contributionPct: r4(r.margin), clear: r.clear, yours: r.yours, gates: r.gates};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Packaging, DIM weight & freight cube utilization calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    row('units', M.units);
+    FIELD_IDS.forEach(function(id){ row(id, M.inp[id]); });
+    row('carton_cu_in', M.cartonCuIn.toFixed(2));
+    row('cube_fill_pct', M.fillPct == null ? '' : M.fillPct.toFixed(4));
+    row('dim_weight_lb', M.dimWeight == null ? '' : M.dimWeight.toFixed(4));
+    row('billable_weight_lb', M.billable.toFixed(4));
+    row('dim_penalty_lb', M.dimPenalty.toFixed(4));
+    row('scale_freight', M.scaleFreight.toFixed(2));
+    row('dim_freight', M.dimFreight.toFixed(2));
+    row('base_freight', M.baseFreight.toFixed(2));
+    row('surcharge', M.surcharge.toFixed(2));
+    row('freight', M.freight.toFixed(2));
+    row('freight_share_pct', M.freightSharePct.toFixed(4));
+    row('carton_share_pct', M.cartonSharePct.toFixed(4));
+    row('landed_cost', M.landed.toFixed(2));
+    row('contribution', M.contribution.toFixed(2));
+    row('contribution_pct', M.contributionPct.toFixed(4));
+    row('margin_room', M.marginRoom.toFixed(2));
+    row('year_orders', M.yearOrders.toFixed(0));
+    row('year_revenue', M.yearRevenue.toFixed(2));
+    row('year_freight', M.yearFreight.toFixed(2));
+    row('year_contribution', M.yearContribution.toFixed(2));
+    row('cartons_per_pallet', M.cartonsPerPallet.toFixed(0));
+    row('pallet_cube_pct', M.palletCubePct.toFixed(4));
+    row('cartons_per_container', M.cartonsPerContainer.toFixed(0));
+    row('container_cube_pct', M.containerCubePct.toFixed(4));
+    row('min_price', M.priceMin.toFixed(2));
+    row('max_landed', M.landedMax.toFixed(2));
+    row('max_product_cost', M.unitCostMax.toFixed(2));
+    row('max_freight', M.freightMax.toFixed(2));
+    row('max_billable_weight', M.billableMax == null ? '' : M.billableMax.toFixed(4));
+    row('max_zone_pct', M.zoneMaxPct == null ? '' : M.zoneMaxPct.toFixed(4));
+    row('max_carton_volume_fill', M.cartonVolMaxFill.toFixed(2));
+    row('max_carton_volume_dim', M.cartonVolMaxDim.toFixed(2));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('height_in,volume_cu_in,fill_pct,dim_weight_lb,billable_lb,freight,contribution_pct,read');
+    M.ladder.forEach(function(r){
+      L.push([r.h.toFixed(4), r.vol.toFixed(2), r.fill == null ? '' : r.fill.toFixed(1), r.dim.toFixed(4),
+        r.bill.toFixed(4), r.freight.toFixed(2), r.margin == null ? '' : r.margin.toFixed(1),
+        r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')].join(','));
+    });
+    L.push('');
+    L.push('line,per_order,per_year,pct_of_price,sign');
+    M.ledger.forEach(function(r){
+      function numf(s){ return s.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }).replace(/,/g, '') || '0'; }
+      L.push(['"' + r[0] + '"', numf(r[1]), numf(r[2]), r[3].replace('%', ''), r[4]].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, u = M.units, L = [];
+    if (!M.ok) return '**Packaging, DIM weight & freight cube utilization calculator — inputs incomplete**';
+    L.push('**Packaging & DIM weight: ' + usd(I.price, 2) + ' order · ' + usd(I.unitCost, 2) + ' product · ' + dims3(M.L, M.W, M.H, u) + ' carton · ' + wt(M.AW, u) + ' actual · DIM divisor ' + divStr(I.dimDivisor, u) + ' · ' + usd(I.cartonCost, 2) + ' carton · ' + rateStr(M.RATE, u) + ' rate · ' + p1(I.zonePct, 1) + ' surcharge · ' + ints(I.orders) + ' orders a month**');
+    L.push('');
+    L.push('- DIM weight **' + wt(M.dimWeight, u) + '** vs ' + wt(M.AW, u) + ' actual → billable **' + wt(M.billable, u) + '** · ' + wt(M.dimPenalty, u) + ' air (' + usd(M.dimFreight, 2) + ')');
+    L.push('- Cube fill **' + p1(M.fillPct, 1) + '** (' + vol(M.PV, u) + ' of ' + vol(M.cartonCuIn, u) + ') · carton & dunnage **' + usd(M.cartonCost, 2) + '** (' + p1(M.cartonSharePct, 1) + ' of price) · surcharge **' + p1(I.zonePct, 1) + '** (' + usd(M.surcharge, 2) + ')');
+    L.push('- Landed **' + usd(M.landed, 2) + '** · contribution **' + usd(M.contribution, 2) + '** (' + p1(M.contributionPct, 1) + ' of price) · freight **' + usd(M.freight, 2) + '** a parcel (' + p1(M.freightSharePct, 1) + ')');
+    L.push('- Annual: **' + ints(M.yearOrders) + '** orders · ' + usd(M.yearRevenue) + ' revenue · ' + usd(M.yearFreight) + ' freight · **' + usd(M.yearContribution) + '** contribution · ' + ints(M.cartonsPerPallet) + ' cartons a pallet');
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('**Carton height ladder**');
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      L.push('- ' + lenx(r.h, u) + ' carton: ' + vol(r.vol, u) + ' · fill ' + (r.fill == null ? '—' : p1(r.fill, 1)) + ' · billable ' + wt(r.bill, u) + ' · freight ' + usd(r.freight, 2) + ' · contribution ' + (r.margin == null ? '—' : p1(r.margin, 1)) + ' · ' + read);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Packaging, DIM Weight & Freight Cube Utilization Calculator — https://hmadae.github.io/tools/packaging-dim-weight-freight-cube-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+    var ue = $('units');
+    if (ue && c.units){ ue.value = c.units; ue.setAttribute('data-prev', c.units); }
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  // unit toggle: convert the six dimensional inputs and the divisor/rate between in-lb and cm-kg
+  function convertUnits(from, to){
+    if (from === to) return;
+    var metric = to === 'metric';
+    function conv(id, fn, dp){
+      var el = $(id);
+      if (!el) return;
+      var v = parseFloat(el.value);
+      if (!isFinite(v)) return;
+      var w = fn(v);
+      el.value = dp === 0 ? Math.round(w) : Math.round(w * Math.pow(10, dp)) / Math.pow(10, dp);
+    }
+    if (metric){
+      conv('cartonL', function(v){ return v * CM_PER_IN; }, 2);
+      conv('cartonW', function(v){ return v * CM_PER_IN; }, 2);
+      conv('cartonH', function(v){ return v * CM_PER_IN; }, 2);
+      conv('prodVol', function(v){ return v * CM3_PER_IN3; }, 0);
+      conv('actualWeight', function(v){ return v / LB_PER_KG; }, 2);
+      conv('dimDivisor', function(v){ return v * K_METRIC; }, 0);
+      conv('rate', function(v){ return v * LB_PER_KG; }, 2);
+    } else {
+      conv('cartonL', function(v){ return v / CM_PER_IN; }, 2);
+      conv('cartonW', function(v){ return v / CM_PER_IN; }, 2);
+      conv('cartonH', function(v){ return v / CM_PER_IN; }, 2);
+      conv('prodVol', function(v){ return v / CM3_PER_IN3; }, 0);
+      conv('actualWeight', function(v){ return v * LB_PER_KG; }, 2);
+      conv('dimDivisor', function(v){ return v / K_METRIC; }, 0);
+      conv('rate', function(v){ return v / LB_PER_KG; }, 2);
+    }
+  }
+
+  var STAT_IDS = ['st-contrib', 'st-contrib-s', 'st-landed', 'st-landed-s', 'st-billable', 'st-billable-s',
+    'st-dim', 'st-dim-s', 'st-fill', 'st-fill-s', 'st-carton', 'st-carton-s', 'st-zone', 'st-zone-s',
+    'st-year', 'st-year-s'];
+
+  function renderAllEmpty(){
+    STAT_IDS.forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('stack-chart', stackSvg(M, {compact: false})); setText('stack-note', stackNote(M));
+      setHtml('height-chart', heightSvg(M, {compact: false})); setText('height-note', heightNote(M));
+      setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+      setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+      setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+      setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, stackSvg(M, {compact: false}), heightSvg(M, {compact: false}));
+      return;
+    }
+    var I = M.inp;
+    var u = M.units;
+
+    setText('st-contrib', p1(M.contributionPct, 1));
+    setText('st-contrib-s', usd(M.contribution, 2) + ' an order · line 40% · ' + usd(Math.abs(M.marginRoom), 2) + (M.marginRoom >= 0 ? ' of room' : ' short'));
+    setCls('stat-contrib', 'stat ' + (M.g5 ? 'is-pos' : 'is-neg'));
+
+    setText('st-landed', usd(M.landed, 2));
+    setText('st-landed-s', 'product ' + usd(M.unitCost, 2) + ' · carton ' + usd(M.cartonCost, 2) + ' · freight ' + usd(M.freight, 2) + ' · ' + p1(M.landedSharePct, 1) + ' of price');
+    setCls('stat-landed', 'stat');
+
+    setText('st-billable', wt(M.billable, u));
+    setText('st-billable-s', 'actual ' + wt(M.AW, u) + ' · DIM ' + wt(M.dimWeight, u) + ' at divisor ' + ints(I.dimDivisor));
+    setCls('stat-billable', 'stat ' + (M.g1 ? 'is-pos' : 'is-neg'));
+
+    setText('st-dim', usd(M.dimFreight, 2));
+    setText('st-dim-s', wt(M.dimPenalty, u) + ' of air billed · DIM ' + wt(M.dimWeight, u) + ' vs ' + wt(M.AW, u) + ' actual');
+    setCls('stat-dim', 'stat ' + (M.g1 ? 'is-pos' : 'is-neg'));
+
+    setText('st-fill', p1(M.fillPct, 1));
+    setText('st-fill-s', vol(M.PV, u) + ' of ' + vol(M.cartonCuIn, u) + ' · line 65% · ' + num(M.cartonCuFt, 2) + ' cu ft');
+    setCls('stat-fill', 'stat ' + (M.g2 ? 'is-pos' : 'is-neg'));
+
+    setText('st-carton', usd(M.cartonCost, 2));
+    setText('st-carton-s', p1(M.cartonSharePct, 1) + ' of price · line 5% (' + usd(M.cartonAtLine, 2) + ')');
+    setCls('stat-carton', 'stat ' + (M.g3 ? 'is-pos' : 'is-neg'));
+
+    setText('st-zone', p1(I.zonePct, 1));
+    setText('st-zone-s', usd(M.surcharge, 2) + ' an order · line 25% (' + usd(M.zoneAtLine, 2) + ')');
+    setCls('stat-zone', 'stat ' + (M.g4 ? 'is-pos' : 'is-neg'));
+
+    setText('st-year', usd(M.yearFreight));
+    setText('st-year-s', ints(M.yearOrders) + ' orders · ' + (M.palletsYear != null ? num(M.palletsYear, 1) + ' pallets' : '—') + ' · ' + p1(M.freightSharePct, 1) + ' of revenue');
+    setCls('stat-year', 'stat');
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('stack-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var sHtml = stackSvg(M, {compact: compact});
+    var hHtml = heightSvg(M, {compact: compact});
+    setHtml('stack-chart', sHtml); setText('stack-note', stackNote(M));
+    setHtml('height-chart', hHtml); setText('height-note', heightNote(M));
+
+    setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+    setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+    setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+    setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, stackSvg(M, {compact: false}), heightSvg(M, {compact: false}));
+  }
+
+  function printLedgerRows(M){
+    var u = M.units;
+    return [
+      ['Selling price — the order', usd(M.price, 2), usd(M.yearRevenue), p1(100, 1)],
+      ['Product cost', usd(M.unitCost, 2), usd(M.yearProduct), p1(M.yearProduct / M.yearRevenue * 100, 1)],
+      ['Carton, dunnage & tape', usd(M.cartonCost, 2), usd(M.yearCarton), p1(M.cartonSharePct, 1)],
+      ['Freight at scale weight', usd(M.scaleFreight, 2), usd(M.yearScale), p1(M.yearScale / M.yearRevenue * 100, 1)],
+      ['DIM air billed as weight', usd(M.dimFreight, 2), usd(M.yearDim), p1(M.yearDim / M.yearRevenue * 100, 1)],
+      ['Zone & fuel surcharge', usd(M.surcharge, 2), usd(M.yearSurcharge), p1(M.yearSurcharge / M.yearRevenue * 100, 1)],
+      ['Landed cost', usd(M.landed, 2), usd(M.yearLanded), p1(M.landedSharePct, 1)],
+      ['Contribution', usd(M.contribution, 2), usd(M.yearContribution), p1(M.contributionPct, 1)]
+    ];
+  }
+
+  function renderPrint(M, stackHtml, heightHtml){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setHtml('pr-verdict', '—');
+      setHtml('pr-stack', ''); setHtml('pr-height', '');
+      setHtml('pr-ledger', ''); setHtml('pr-ladder', ''); setHtml('pr-unit', ''); setHtml('pr-lever', '');
+      setHtml('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp, u = M.units;
+    var inRows = [
+      ['Product cost / selling price', usd(I.unitCost, 2) + ' / ' + usd(I.price, 2)],
+      ['Product volume / carton', vol(M.PV, u) + ' / ' + dims3(M.L, M.W, M.H, u)],
+      ['Carton cube / cube fill', vol(M.cartonCuIn, u) + ' / ' + p1(M.fillPct, 1)],
+      ['Actual weight / DIM divisor', wt(M.AW, u) + ' / ' + divStr(I.dimDivisor, u)],
+      ['Carton & dunnage / freight rate', usd(I.cartonCost, 2) + ' / ' + rateStr(M.RATE, u)],
+      ['Zone surcharge / orders a month', p1(I.zonePct, 1) + ' / ' + ints(I.orders)]
+    ];
+    var outRows = [
+      ['DIM weight / billable weight', wt(M.dimWeight, u) + ' / ' + wt(M.billable, u)],
+      ['DIM air billed / freight all-in', usd(M.dimFreight, 2) + ' / ' + usd(M.freight, 2)],
+      ['Cube fill / carton share of price', p1(M.fillPct, 1) + ' / ' + p1(M.cartonSharePct, 1)],
+      ['Landed cost / contribution', usd(M.landed, 2) + ' / ' + usd(M.contribution, 2)],
+      ['Contribution margin / room', p1(M.contributionPct, 1) + ' / ' + usd(M.marginRoom, 2)],
+      ['Annual orders / contribution', ints(M.yearOrders) + ' / ' + usd(M.yearContribution)],
+      ['Cartons per pallet / container', ints(M.cartonsPerPallet) + ' / ' + ints(M.cartonsPerContainer)]
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-stack', stackHtml);
+    setHtml('pr-height', heightHtml);
+    var lh = '';
+    printLedgerRows(M).forEach(function(r){
+      lh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[3]) + '</td></tr>';
+    });
+    setHtml('pr-ledger', lh);
+    var rdh = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      rdh += '<tr><td>' + esc(lenx(r.h, u)) + '</td><td class="num">' + esc(wt(r.bill, u)) + '</td><td class="num">' + esc(usd(r.freight, 2)) + '</td><td>' + esc(read) + '</td></tr>';
+    });
+    setHtml('pr-ladder', rdh);
+    var uh = '';
+    M.unitRows.forEach(function(r){
+      uh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>';
+    });
+    setHtml('pr-unit', uh);
+    var vh = '';
+    M.levers.forEach(function(r){
+      vh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td></tr>';
+    });
+    setHtml('pr-lever', vh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+      if (params.get('units') !== null){
+        var uu = params.get('units');
+        if (uu === 'imperial' || uu === 'metric'){ cfg.units = uu; changed = true; }
+      }
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    var ue = $('units');
+    if (ue){
+      ue.addEventListener('change', function(){
+        var to = ue.value;
+        var prev = ue.getAttribute('data-prev') || (to === 'metric' ? 'imperial' : 'metric');
+        convertUnits(prev, to);
+        ue.setAttribute('data-prev', to);
+        highlightPreset(null);
+        render();
+      });
+    }
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the ladder and the levers.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+    if (ue) ue.setAttribute('data-prev', ue.value || 'imperial');
+  }
+
+  window.__dimweight = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery,
+    convertUnits: convertUnits};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
