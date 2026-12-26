@@ -1,0 +1,1976 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wholesale line-sheet, distributor margin &amp; MSRP stack calculator — what a $24 wholesale price leaves after the distributor, promo funding and returns</title>
+<meta name="description" content="Free wholesale line-sheet calculator: enter landed cost, wholesale price, retailer margin, distributor margin, promo and markdown funding, returns allowance, opening-order discount, MOQ, opening order, stockists, reorders and reorder units. Get the MSRP, net realized wholesale, wholesale margin, MSRP multiple, opening order profit, annual program profit, eight levers, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/wholesale-linesheet-distributor-margin-msrp-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Wholesale line-sheet, distributor margin &amp; MSRP stack calculator">
+<meta property="og:description" content="A $24 wholesale price on a $48 MSRP leaves the retailer 50% and the brand $14.30 — 62.7% of net realized and 5.65× landed. A 25% distributor cut, 12% promo funding or an 18-unit opening order against a 24-unit MOQ each breaks one of five gates.">
+<meta property="og:url" content="https://hmadae.github.io/tools/wholesale-linesheet-distributor-margin-msrp-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-wholesale-linesheet-distributor-margin-msrp-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wholesale line-sheet, distributor margin &amp; MSRP stack calculator">
+<meta name="twitter:description" content="Free, no login: landed cost, wholesale price, retailer margin, distributor margin, promo funding, returns allowance, opening-order discount, MOQ, opening order, stockists, reorders and reorder units become the MSRP stack, wholesale margin, eight levers, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-wholesale-linesheet-distributor-margin-msrp-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- wholesale line-sheet, distributor margin & MSRP stack calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:17px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.7px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.1px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:86px}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Wholesale Line-Sheet, Distributor Margin & MSRP Stack Calculator","url":"https://hmadae.github.io/tools/wholesale-linesheet-distributor-margin-msrp-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for a wholesale line sheet: enter the landed cost per unit, the wholesale price, the retailer margin at MSRP, the distributor margin, promo and markdown funding, the returns and damages allowance, the opening-order discount, the minimum order quantity, the opening order per new stockist, the new stockists a year, the reorders per stockist a year and the units per reorder. Get the MSRP, the retailer's profit, the distributor cut, net realized wholesale, wholesale gross profit and margin, the wholesale and MSRP multiples of landed cost, the opening-order and annual program profit, eight break-even levers, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-26","availability":"https://schema.org/InStock"},"featureList":["Inputs: landed cost per unit, wholesale price, retailer margin at MSRP, distributor margin, promo and markdown funding, returns and damages allowance, opening-order discount, minimum order quantity, opening order per new stockist, new stockists a year, reorders per stockist a year, units per reorder","MSRP = wholesale / (1 - retailer margin); net realized = wholesale x (1 - distributor - promo - returns); wholesale gross profit = net realized - landed cost","Wholesale margin = gross profit / net realized; MSRP multiple = MSRP / landed cost; wholesale multiple = wholesale / landed cost","Opening order = opening units x wholesale x (1 - opening discount - distributor - promo - returns) - opening units x landed cost; annual program = stockists x (opening units + reorders x reorder units)","Break-even levers at the 45% margin line: minimum wholesale price, maximum landed cost, maximum distributor margin, maximum promo funding, maximum returns allowance, minimum MSRP, minimum wholesale for a 4x MSRP multiple, maximum MOQ","Five gates: wholesale margin >= 45% of net realized, retailer margin >= 45% of MSRP, distributor <= 20% of wholesale, promo funding <= 10% of wholesale, opening order >= MOQ","Eight verdicts (retailer margin thin, distributor over the line, promo over the line, opening order below the MOQ, wholesale margin thin, thin data, clears the line), Fix #1 and three checks","Two SVG charts: where the MSRP goes per unit, and wholesale gross profit at every wholesale price","MSRP stack ledger, wholesale multiple ladder, unit economics and break-even lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (12 inputs in the URL) and a printable one-page summary","Six presets: a $24 wholesale line that clears all five gates, a $60 shelf at a 40% retailer margin, a 25% distributor margin, 12% promo funding, an 18-unit opening order against a 24-unit MOQ, and a $17 landed cost on a $30 wholesale line","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Wholesale line-sheet, distributor margin & MSRP stack calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you set a wholesale price and an MSRP for a product?","acceptedAnswer":{"@type":"Answer","text":"Set the shelf price first from the retailer’s margin: MSRP = wholesale ÷ (1 − retailer margin). On the default a $24.00 wholesale price at a 50% retailer margin is a $48.00 MSRP, and the stockist keeps $24.00 a unit. Then work back: take the distributor cut, promo funding and returns allowance off the wholesale price and you have net realized — $22.80 here. Against $8.50 of landed cost that is $14.30 of wholesale gross profit, 62.7% of net realized."}},{"@type":"Question","name":"What is the MSRP stack, and how do the margins stack from landed cost to the shelf?","acceptedAnswer":{"@type":"Answer","text":"The MSRP stack is the walk from the shelf price back to landed cost: retailer margin $24.00 + distributor $0.00 + promo funding $0.72 + returns allowance $0.48 + net realized $22.80 = the $48.00 MSRP, and inside net realized are $14.30 of brand gross profit and $8.50 of landed cost. The page draws it as a per-unit bar chart and lists every line in the ledger, per unit and per year."}},{"@type":"Question","name":"What is a good wholesale margin for a DTC brand?","acceptedAnswer":{"@type":"Answer","text":"The page draws the line at 45% of net realized — the wholesale margin a brand should keep after the distributor, promo and returns allowances. On the default the line sheet keeps 62.7% ($14.30 of $22.80). At the same allowances the 45% line holds down to a $16.27 wholesale price and up to a $12.54 landed cost."}},{"@type":"Question","name":"What is keystone pricing, and what retailer margin do stockists expect?","acceptedAnswer":{"@type":"Answer","text":"Keystone pricing is a retail price at twice the wholesale price — a 50% retailer margin. The page uses 45% as the gate and prints the MSRP the shelf needs. On the default a $24.00 wholesale price at 50% is a $48.00 MSRP. On the gift-set preset a $36.00 wholesale price on a $60.00 shelf leaves the retailer only 40.0% ($24.00 against a $27.00 line): the 45% line needs a $65.45 MSRP, or the wholesale price must fall to $33.00."}},{"@type":"Question","name":"How does a distributor margin change the wholesale price?","acceptedAnswer":{"@type":"Answer","text":"A distributor takes a share of the wholesale price — the calculator charges it on the same line-sheet price the retailer pays. On the default it is 0% (direct to retailers). On the distributor-listed preset 25% is $6.00 a unit against the 20% line ($4.80): net realized falls to $16.80 and wholesale margin to 49.4%. At 20% realized rises to $18.00 and margin to 52.8%; at 25% the 45% line needs a $22.08 wholesale price."}},{"@type":"Question","name":"What is promo & markdown funding, and how much can a brand fund?","acceptedAnswer":{"@type":"Answer","text":"It is the co-op and markdown money a brand sets aside for retailer promotions, taken as a percentage of wholesale. The page caps it at 10% of wholesale — $2.40 on the default’s $24.00 line, where 3.0% costs $0.72 a unit. On the retail promo preset 12% is $2.88 a unit: net realized is still $20.64 (58.8%) but the gate fails; at 10% realized rises to $21.12 and margin to 59.8%."}},{"@type":"Question","name":"What is the MOQ and why must the opening order clear it?","acceptedAnswer":{"@type":"Answer","text":"The MOQ is the minimum order quantity the line sheet allows. A new stockist’s first order must be at least that. On the default the MOQ is 24 units and the opening order is 36 — it clears. On the small-batch preset the opening order is 18 units, 6 short: $432.00 at list, $388.80 after the 10% discount, $367.20 realized and $214.20 profit. At the 24-unit MOQ it is $576.00 list, $489.60 realized and $285.60 gross profit."}},{"@type":"Question","name":"How is the MSRP multiple calculated, and why is 4.0× the rule?","acceptedAnswer":{"@type":"Answer","text":"MSRP multiple = MSRP ÷ landed cost. On the default $48.00 ÷ $8.50 = 5.65×, above the 4.0× rule of thumb the page prints. It is a sanity check on the whole ladder: on the ceramic-diffuser preset a $60.00 MSRP on $17.00 landed cost is 3.53×, under the rule, and the wholesale margin is under 45% at the same time. A 4.0× multiple needs a wholesale price of at least $17.00 at a 50% retailer margin."}},{"@type":"Question","name":"How is the wholesale multiple ladder used?","acceptedAnswer":{"@type":"Answer","text":"The ladder prices the same line at 1.25× to 4.0× the landed cost and marks each row CLEAR or SHORT against the five gates. On the default 1.25× is $10.63 and a 15.8% margin (SHORT), 2.00× is $17.00 and 47.4% (CLEAR), 3.00× is $25.50 and 64.9%, and 4.00× is $34.00 and 73.7%. Your 2.82× is $24.00, $14.30 and 62.7% (YOURS). The 45% line holds from $16.27 (1.91× landed) up."}},{"@type":"Question","name":"Does the calculator connect to my store, line-sheet tool or spreadsheet?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 12 inputs in the URL, Copy CSV hands the ledger, the wholesale multiple ladder and the levers to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Wholesale line-sheet, distributor margin &amp; MSRP stack calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · Wholesale line-sheet, distributor margin &amp; MSRP stack · no login · runs in your browser</p>
+    <h1>A $24 wholesale unit on a $48 shelf leaves $14.30 — a 62.7% wholesale margin and 5.65× the landed cost</h1>
+    <p class="lede"><strong>A $24.00 wholesale price on a $48.00 MSRP</strong> leaves the retailer <strong>$24.00</strong> (50.0%), the distributor $0.00, $0.72 of promo funding and $0.48 of returns allowance — <strong>$22.80</strong> net realized a unit. Against $8.50 of landed cost that is <strong>$14.30</strong> of wholesale gross profit — <strong>62.7%</strong> of net realized and <strong>2.82×</strong> landed. The MSRP is <strong>5.65×</strong> landed, the 36-unit opening order clears the 24-unit MOQ, and 40 new stockists a year is <strong>4,320 units</strong>, <strong>$95,040</strong> realized and <strong>$58,320</strong> of gross profit. This calculator turns twelve inputs — landed cost, wholesale price, retailer margin, distributor margin, promo funding, returns allowance, opening-order discount, MOQ, opening order, stockists, reorders and reorder units — into the MSRP stack, eight levers, five gates and Fix #1.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">Candle studio · $24 wholesale on a $48 shelf clears all five gates</button>
+      <button class="preset" type="button" data-preset="retailerThin">Gift set · a $60 shelf leaves the retailer 40%</button>
+      <button class="preset" type="button" data-preset="distHigh">Distributor-listed · 25% off wholesale to the distributor</button>
+      <button class="preset" type="button" data-preset="promoHigh">Retail promo program · 12% of wholesale into markdowns</button>
+      <button class="preset" type="button" data-preset="moqShort">Small-batch opening order · 18 units against a 24-unit MOQ</button>
+      <button class="preset" type="button" data-preset="marginThin">Ceramic diffuser · $17 landed cost on a $30 wholesale line</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The unit and the line sheet</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cogs">Landed cost per unit <span>$</span></label>
+            <input id="cogs" type="number" min="0.5" max="1000" step="0.5" value="8.5" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="wholesale">Wholesale price on the line sheet <span>$</span></label>
+            <input id="wholesale" type="number" min="1" max="5000" step="1" value="24" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="retailerPct">Retailer margin at MSRP <span>% of shelf</span></label>
+            <input id="retailerPct" type="number" min="0" max="80" step="1" value="50" inputmode="decimal">
+          </div>
+          <div class="field"></div>
+        </div>
+
+        <h2 class="grp">Who takes a cut between you and the shelf</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="distPct">Distributor margin <span>% of wholesale · 0 = direct</span></label>
+            <input id="distPct" type="number" min="0" max="50" step="1" value="0" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="promoPct">Promo &amp; markdown funding <span>% of wholesale</span></label>
+            <input id="promoPct" type="number" min="0" max="30" step="0.5" value="3" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="returnPct">Returns &amp; damages allowance <span>% of wholesale</span></label>
+            <input id="returnPct" type="number" min="0" max="20" step="0.5" value="2" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="firstDiscPct">Opening-order discount <span>% off first order</span></label>
+            <input id="firstDiscPct" type="number" min="0" max="50" step="1" value="10" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The opening order and the program</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="moq">Minimum order quantity (MOQ) <span>units</span></label>
+            <input id="moq" type="number" min="1" max="100000" step="1" value="24" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="openUnits">Opening order per new stockist <span>units</span></label>
+            <input id="openUnits" type="number" min="1" max="100000" step="1" value="36" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="stores">New stockists a year <span>stores</span></label>
+            <input id="stores" type="number" min="1" max="10000" step="1" value="40" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="reorders">Reorders per stockist a year <span>reorders</span></label>
+            <input id="reorders" type="number" min="0" max="24" step="0.5" value="3" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="reorderUnits">Units per reorder <span>units</span></label>
+            <input id="reorderUnits" type="number" min="1" max="100000" step="1" value="24" inputmode="numeric">
+          </div>
+          <div class="field"></div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>MSRP</b> = wholesale ÷ (1 − retailer margin). <b>Net realized</b> = wholesale × (1 − distributor − promo − returns). <b>Wholesale gross profit</b> = net realized − landed cost. <b>Wholesale margin</b> = gross profit ÷ net realized. <b>Opening order</b> = opening units × wholesale × (1 − discount − distributor − promo − returns) − opening units × landed cost. <b>Annual units</b> = stockists × (opening units + reorders × reorder units). A gate passes while wholesale margin is at least 45% of net realized, the retailer margin is at least 45% of MSRP, the distributor takes 20% of wholesale or less, promo funding is 10% of wholesale or less and the opening order clears the MOQ.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-margin"><div class="k">Wholesale margin</div><div class="v" id="st-margin">—</div><div class="s" id="st-margin-s">—</div></div>
+          <div class="stat" id="stat-net"><div class="k">Net realized wholesale</div><div class="v" id="st-net">—</div><div class="s" id="st-net-s">—</div></div>
+          <div class="stat" id="stat-wholesale"><div class="k">Wholesale price</div><div class="v" id="st-wholesale">—</div><div class="s" id="st-wholesale-s">—</div></div>
+          <div class="stat" id="stat-msrp"><div class="k">MSRP</div><div class="v" id="st-msrp">—</div><div class="s" id="st-msrp-s">—</div></div>
+          <div class="stat" id="stat-multiple"><div class="k">MSRP multiple</div><div class="v" id="st-multiple">—</div><div class="s" id="st-multiple-s">—</div></div>
+          <div class="stat" id="stat-dist"><div class="k">Distributor cut</div><div class="v" id="st-dist">—</div><div class="s" id="st-dist-s">—</div></div>
+          <div class="stat" id="stat-opening"><div class="k">Opening order</div><div class="v" id="st-opening">—</div><div class="s" id="st-opening-s">—</div></div>
+          <div class="stat" id="stat-annual"><div class="k">Annual wholesale gross profit</div><div class="v" id="st-annual">—</div><div class="s" id="st-annual-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Where the MSRP goes — the stack from the shelf back to landed cost</h2>
+        <div class="chart" id="msrp-chart">—</div>
+        <p class="calc-note" id="msrp-note">—</p>
+
+        <h2 style="margin-top:20px">Wholesale gross profit at every wholesale price</h2>
+        <div class="chart" id="price-chart">—</div>
+        <p class="calc-note" id="price-note">—</p>
+
+        <h2 style="margin-top:20px">The MSRP stack ledger — per unit and per year</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Per unit</th><th class="hide-sm">Per year</th><th class="hide-sm">% of MSRP</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The wholesale multiple ladder — 1.25× to 4.0× landed</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Multiple</th><th>Wholesale</th><th class="hide-sm">Margin</th><th class="hide-sm">MSRP</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The unit economics of one unit, one opening order and one year</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="unit-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="unit-body"><tr><td colspan="2">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="unit-note">—</p>
+
+        <h2 style="margin-top:20px">What would clear the 45% margin line</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this line sheet’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">A wholesale line sheet is a margin stack: the same arithmetic an ad account has to clear. <b>Ad Profit OS</b> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row and judges every campaign and creative <b>SCALE / KEEP / CUT</b>, with an 8:00 digest in your inbox. Put this line sheet’s net realized wholesale (<b>$22.80</b> a unit) and wholesale margin (<b>62.7%</b>) into the Setup tab: whether you sell direct or wholesale, the same margin sets the bid. <b>$29 Solo / $49 Agency</b>, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter, in US dollars. The landed cost, the wholesale price, the retailer margin, the distributor margin, the promo and returns allowances, the opening-order discount, the MOQ and the stockist counts are your own read of the factory quote and the line sheet you send. The calculator does not read Shopify, Faire, QuickBooks or your bank; it runs one product line, one wholesale price and one program year. Press a preset to see a worked line sheet, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A wholesale line sheet is a price stack with three people on it: the brand, the distributor (if there is one) and the retailer. On a <b>$24.00</b> wholesale price and a <b>$48.00</b> MSRP, the retailer keeps <b>$24.00</b> — <b>50.0%</b> of the shelf. Take out <b>$0.72</b> of promo and markdown funding, <b>$0.48</b> of returns and damages allowance and a <b>$0.00</b> distributor cut, and the brand realizes <b>$22.80</b> a unit. Against <b>$8.50</b> of landed cost that leaves <b>$14.30</b> of wholesale gross profit — <b>62.7%</b> of net realized, <b>2.82×</b> landed, with an MSRP that is <b>5.65×</b> landed. This is the arithmetic behind the free <a href="https://hmadae.github.io/tools/wholesale-linesheet-distributor-margin-msrp-calculator.html">Wholesale Line-Sheet, Distributor Margin &amp; MSRP Stack Calculator</a>: twelve inputs — landed cost, wholesale price, retailer margin, distributor margin, promo funding, returns allowance, opening-order discount, MOQ, opening order, stockists, reorders and reorder units — and you get the MSRP stack, eight levers, five gates and Fix #1.</p>
+
+    <p>The numbers below come from one fictional candle-studio line — the calculator’s default — and the five presets beside it, each built around a different way a line sheet stops working. Every figure is printed on the page, so you can argue with it.</p>
+
+    <h2>What a $24 wholesale price leaves: $22.80 realized, $14.30 kept</h2>
+    <p>Start at the shelf. At a 50.0% retailer margin the $24.00 wholesale price sets a <b>$48.00</b> MSRP, and the stockist keeps <b>$24.00</b> a unit. Now work back from the brand’s side. The distributor takes 0.0% (<b>$0.00</b> — you sell direct), promo and markdown funding takes 3.0% (<b>$0.72</b>) and the returns and damages allowance takes 2.0% (<b>$0.48</b>). That leaves <b>$22.80</b> of net realized wholesale — 95.0% of the line sheet and 47.5% of the shelf price.</p>
+    <p>Against $8.50 of landed cost, a unit leaves <b>$14.30</b> of wholesale gross profit: <b>62.7%</b> of net realized. On $100 of wholesale the stack is <b>$0.00</b> distributor, <b>$3.00</b> promo, <b>$2.00</b> returns and <b>$95.00</b> realized; landed cost takes <b>$35.42</b> and the brand keeps <b>$59.58</b>. The MSRP is <b>5.65×</b> the $8.50 landed cost (the rule of thumb is 4.0×), the wholesale price is <b>2.82×</b> and the realized price <b>2.68×</b>.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">MSRP = wholesale ÷ (1 − retailer margin) · net realized = wholesale × (1 − distributor − promo − returns)<br>wholesale gross profit = net realized − landed cost · wholesale margin = gross profit ÷ net realized</p>
+
+    <h2>The MSRP stack: retailer $24.00, brand $14.30, landed $8.50, promo $0.72, returns $0.48</h2>
+    <p><b>Adding it back up:</b> $8.50 landed + $14.30 brand gross profit = $22.80 net realized. Add the $0.72 promo funding and the $0.48 returns allowance and you have the $24.00 wholesale price. Add the retailer’s $24.00 margin and you are at the $48.00 shelf price. Nothing is missing and nothing is counted twice: the stockist’s half of the shelf, the brand’s $14.30, the $0.72 and $0.48 the brand funds, and the $8.50 the product actually costs.</p>
+    <p>The one-off <b>opening-order discount</b> sits outside this unit stack: 10.0% off the first order of 36 units. The list value is <b>$864.00</b>, the stockist is invoiced <b>$777.60</b>, realized is <b>$734.40</b> and the gross profit on that first order is <b>$428.40</b> — <b>$11.90</b> a unit. After that, a 24-unit reorder realizes <b>$547.20</b> and leaves <b>$343.20</b>.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">landed cost + brand gross profit + distributor + promo + returns + retailer margin = MSRP<br>opening order = opening units × wholesale × (1 − discount − distributor − promo − returns) − opening units × landed cost</p>
+
+    <h2>The levers: a $16.27 wholesale price, a $12.54 landed cost, a 30.6% distributor, a $43.64 shelf</h2>
+    <p>Each lever is the same arithmetic solved for one number at the 45% wholesale-margin line. The wholesale price can fall to <b>$16.27</b> (you charge $24.00). The landed cost can rise to <b>$12.54</b> a unit (you pay $8.50). The distributor margin could run to <b>30.6%</b> before the line breaks (you pay 0.0%), promo funding to <b>33.6%</b> (you fund 3.0%) and the returns allowance to <b>32.6%</b> (you allow 2.0%). A 45% retailer margin needs an MSRP of at least <b>$43.64</b> (you list $48.00), and a 4.0× MSRP multiple needs a wholesale price of at least <b>$17.00</b> (you charge $24.00). The opening order clears an MOQ of up to <b>36</b> units (you set 24).</p>
+    <p>The wholesale multiple ladder shows the same thing from the other side. At 1.25× landed — a $10.63 wholesale price — the line earns $1.59 and a 15.8% margin, SHORT of the line. At 1.50× ($12.75) it is still short at 29.8%. From 2.00× ($17.00, $7.65, 47.4%) the line clears: 2.50× gives 57.9%, 3.00× 64.9% and 4.00× 73.7%. Your 2.82× sits at $24.00, $14.30 and 62.7%. The 45% line holds from <b>$16.27</b> a unit (1.91× landed) up.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">min wholesale for 45% = landed ÷ [0.55 × (1 − distributor − promo − returns)] · max landed cost = 0.55 × wholesale × (1 − distributor − promo − returns)<br>max distributor = 1 − promo − returns − landed ÷ (0.55 × wholesale) · min MSRP for 45% = wholesale ÷ 0.55</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails the line sheet on five checks: <b>wholesale margin ≥ 45% of net realized · retailer margin ≥ 45% of MSRP · distributor ≤ 20% of wholesale · promo &amp; markdown funding ≤ 10% of wholesale · opening order ≥ MOQ</b>. On the default all five pass — 62.7% ≥ 45%; 50.0% ≥ 45%; 0.0% ≤ 20%; 3.0% ≤ 10%; 36 ≥ 24 — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. Retailer margin comes first: a line sheet that leaves the stockist under 45% does not get stocked, whatever the brand’s margin says. Next is the distributor cut — the channel cost that quietly eats the line — then promo funding over 10%. Then the opening order against the MOQ, a line-sheet contradiction you can fix on paper. Only then a wholesale margin under 45% on a line whose other rails are in line. And a program under 10 stockists a year is <b>thin data</b>: the arithmetic holds, but one stockist moves the year.</p>
+
+    <h2>Six line sheets, six verdicts</h2>
+    <ul>
+      <li><b>Candle studio — $24 wholesale on a $48 shelf that clears all five gates (default).</b> $8.50 landed · $24.00 wholesale · 50% retailer · 0% distributor · 3% promo · 2% returns · 10% opening discount · MOQ 24 · opening order 36 · 40 stockists · 3 reorders of 24 units. MSRP <b>$48.00</b>, retailer margin <b>$24.00</b>, net realized <b>$22.80</b>, wholesale gross profit <b>$14.30</b> (<b>62.7%</b>), MSRP multiple <b>5.65×</b>, opening order <b>$864.00</b> list / <b>$428.40</b> profit, annual <b>4,320</b> units / <b>$95,040</b> realized / <b>$58,320</b> gross profit. <b>5 of 5 gates</b>.</li>
+      <li><b>Gift set — a $60 shelf leaves the retailer 40%.</b> $9.00 landed · <b>$36.00 wholesale</b> · <b>40% retailer</b> · 3% promo · 2% returns. MSRP <b>$60.00</b>, retailer margin <b>$24.00</b> (40.0% against the 45% line of $27.00), net realized $34.20, wholesale gross profit <b>$25.20</b> (<b>73.7%</b>), MSRP multiple 6.67×. At a $36 wholesale price the 45% line needs a <b>$65.45</b> MSRP, or the wholesale price must drop to <b>$33.00</b> on the $60 shelf. <b>4 of 5 gates</b> — retailer margin.</li>
+      <li><b>Distributor-listed — 25% off wholesale to the distributor.</b> $8.50 landed · $24.00 wholesale · 50% retailer · <b>25% distributor</b> · 3% promo · 2% returns. Distributor cut <b>$6.00</b> a unit (25.0% against the 20% line of $4.80), net realized <b>$16.80</b>, wholesale gross profit <b>$8.30</b> (<b>49.4%</b>), annual profit $32,400. At 20% realized rises to $18.00 and margin to 52.8%; at 25% the 45% line needs a <b>$22.08</b> wholesale price. <b>4 of 5 gates</b> — distributor.</li>
+      <li><b>Retail promo program — 12% of wholesale into markdowns.</b> $8.50 landed · $24.00 wholesale · 50% retailer · 0% distributor · <b>12% promo</b> · 2% returns. Promo funding <b>$2.88</b> a unit (12.0% against the 10% line of $2.40), net realized <b>$20.64</b>, wholesale gross profit <b>$12.14</b> (<b>58.8%</b>), annual profit $48,989. At 10% realized rises to $21.12 and margin to 59.8%. <b>4 of 5 gates</b> — promo funding.</li>
+      <li><b>Small-batch opening order — 18 units against a 24-unit MOQ.</b> $8.50 landed · $24.00 wholesale · 50% retailer · 3% promo · 2% returns · MOQ 24 · <b>opening order 18</b>. The first order is 6 units short: <b>$432.00</b> list, $388.80 after the 10% discount, $367.20 realized, <b>$214.20</b> profit. At the 24-unit MOQ: $576.00 list, $489.60 realized, <b>$285.60</b> gross profit. Annual units fall to 3,600 and profit to $49,752. <b>4 of 5 gates</b> — opening order.</li>
+      <li><b>Ceramic diffuser — $17 landed cost on a $30 wholesale line.</b> <b>$17.00 landed</b> · $30.00 wholesale · 50% retailer · 3% promo · 2% returns. MSRP $60.00, net realized <b>$28.50</b>, wholesale gross profit <b>$11.50</b> = <b>40.4%</b> against the 45% line ($12.83) — $1.33 short. MSRP multiple 3.53×. The line holds at a <b>$32.54</b> wholesale price or a <b>$15.67</b> landed cost. <b>4 of 5 gates</b> — wholesale margin.</li>
+    </ul>
+
+    <h2>Where the $48.00 shelf price goes</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Line</th><th>Per unit</th><th class="hide-sm">Per year</th><th class="hide-sm">% of MSRP</th><th>Sign</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">MSRP — shelf price (retailer margin 50.0% — $24.00 a unit)</td><td>$48.00</td><td class="hide-sm">$207,360</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Retailer margin (50.0% of MSRP)</td><td>$24.00</td><td class="hide-sm">$103,680</td><td class="hide-sm">50.0%</td><td>−</td></tr>
+          <tr><td class="wrap">Wholesale price on the line sheet (36 units opening · 24 a reorder)</td><td>$24.00</td><td class="hide-sm">$103,680</td><td class="hide-sm">50.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Distributor margin (0.0% of wholesale)</td><td>$0.00</td><td class="hide-sm">$0</td><td class="hide-sm">0.0%</td><td>−</td></tr>
+          <tr><td class="wrap">Promo &amp; markdown funding (3.0% of wholesale)</td><td>$0.72</td><td class="hide-sm">$3,110</td><td class="hide-sm">1.5%</td><td>−</td></tr>
+          <tr><td class="wrap">Returns &amp; damages allowance (2.0% of wholesale)</td><td>$0.48</td><td class="hide-sm">$2,074</td><td class="hide-sm">1.0%</td><td>−</td></tr>
+          <tr><td class="wrap">Opening-order discount (10.0% — 1,440 first-order units)</td><td>$0.80</td><td class="hide-sm">$3,456</td><td class="hide-sm">1.7%</td><td>−</td></tr>
+          <tr><td class="wrap">Net realized wholesale</td><td>$22.00</td><td class="hide-sm">$95,040</td><td class="hide-sm">45.8%</td><td>base</td></tr>
+          <tr><td class="wrap">Landed cost (4,320 units × $8.50)</td><td>$8.50</td><td class="hide-sm">$36,720</td><td class="hide-sm">17.7%</td><td>−</td></tr>
+          <tr class="is-now"><td class="wrap">Wholesale gross profit</td><td>$13.50</td><td class="hide-sm">$58,320</td><td class="hide-sm">28.1%</td><td>net</td></tr>
+          <tr><td class="wrap">Wholesale gross profit on a reorder unit (no opening discount)</td><td>$14.30</td><td class="hide-sm">$61,776</td><td class="hide-sm">29.8%</td><td>net</td></tr>
+          <tr><td class="wrap">Profit on the opening order (36 units after the 10.0% discount)</td><td>$11.90</td><td class="hide-sm">$17,136</td><td class="hide-sm">8.3%</td><td>net</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read it in two blocks. The shelf: $48.00 of MSRP splits into $24.00 of retailer margin and a $24.00 wholesale price. The line sheet: $0.72 of promo funding, $0.48 of returns allowance and the $0.80 average opening-order discount leave $22.00 realized on an average unit — $22.80 on a reorder unit with no opening discount. Landed cost $8.50 leaves $13.50 of gross profit on the average unit and $14.30 on a reorder. Across 40 stockists and 4,320 units a year, $95,040 of realized wholesale less $36,720 of landed cost is <b>$58,320</b> — 61.4% of realized wholesale and 28.1% of the $207,360 shelf value.</p>
+
+    <h2>The wholesale multiple ladder</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Multiple</th><th>Wholesale</th><th class="hide-sm">Margin</th><th class="hide-sm">MSRP</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>1.25×</td><td>$10.63</td><td class="hide-sm">15.8%</td><td class="hide-sm">$21.25</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>1.50×</td><td>$12.75</td><td class="hide-sm">29.8%</td><td class="hide-sm">$25.50</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>2.00×</td><td>$17.00</td><td class="hide-sm">47.4%</td><td class="hide-sm">$34.00</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>2.50×</td><td>$21.25</td><td class="hide-sm">57.9%</td><td class="hide-sm">$42.50</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr class="is-now"><td><b>2.82×</b></td><td>$24.00</td><td class="hide-sm">62.7%</td><td class="hide-sm">$48.00</td><td><span class="read read--mid">YOURS</span></td></tr>
+          <tr><td>3.00×</td><td>$25.50</td><td class="hide-sm">64.9%</td><td class="hide-sm">$51.00</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>3.50×</td><td>$29.75</td><td class="hide-sm">69.9%</td><td class="hide-sm">$59.50</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>4.00×</td><td>$34.00</td><td class="hide-sm">73.7%</td><td class="hide-sm">$68.00</td><td><span class="read read--open">CLEAR</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The same line sheet at a different multiple of the $8.50 landed cost — the retailer margin, distributor, promo and returns allowances stay as entered. Gross profit = wholesale × 0.95 − 8.50 and MSRP = wholesale ÷ 0.50. A row is CLEAR while all five gates pass at that price: the wholesale margin clears 45% from <b>$16.27</b> (1.91× landed) and the 1.25× and 1.50× rows are SHORT. YOURS is the 2.82× you entered: $24.00 wholesale, $14.30 gross profit, 62.7% margin, $48.00 MSRP.</p>
+
+    <h2>Six line sheets, six verdicts — side by side</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Preset</th><th>Wholesale · landed · retailer · distributor · promo · opening</th><th>MSRP</th><th>Wholesale margin</th><th>Net realized</th><th>MSRP multiple</th><th>Gates</th><th>Fix #1</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">Candle studio (default)</td><td class="wrap">$24.00 · $8.50 · 50% · 0% · 3% · 36 units</td><td>$48.00</td><td>62.7%</td><td>$22.80</td><td>5.65×</td><td>5/5</td><td class="wrap">Keep it: 62.7% margin, 50.0% retailer margin, 36-unit opening order clears the 24-unit MOQ</td></tr>
+          <tr><td class="wrap">Gift set</td><td class="wrap">$36.00 · $9.00 · 40% · 0% · 3% · 36 units</td><td>$60.00</td><td>73.7%</td><td>$34.20</td><td>6.67×</td><td>4/5</td><td class="wrap">Retailer margin 40.0% vs 45%: MSRP to $65.45 or wholesale to $33.00</td></tr>
+          <tr><td class="wrap">Distributor-listed</td><td class="wrap">$24.00 · $8.50 · 50% · 25% · 3% · 36 units</td><td>$48.00</td><td>49.4%</td><td>$16.80</td><td>5.65×</td><td>4/5</td><td class="wrap">Distributor 25.0% vs 20%: $6.00 a unit — cap at 20% or price at $22.08+</td></tr>
+          <tr><td class="wrap">Retail promo program</td><td class="wrap">$24.00 · $8.50 · 50% · 0% · 12% · 36 units</td><td>$48.00</td><td>58.8%</td><td>$20.64</td><td>5.65×</td><td>4/5</td><td class="wrap">Promo funding 12.0% vs 10%: $2.88 a unit — cap co-op at 10%</td></tr>
+          <tr><td class="wrap">Small-batch opening order</td><td class="wrap">$24.00 · $8.50 · 50% · 0% · 3% · 18 units, MOQ 24</td><td>$48.00</td><td>62.7%</td><td>$22.80</td><td>5.65×</td><td>4/5</td><td class="wrap">Opening order 18 vs 24-unit MOQ: raise to 24 units or cut the MOQ to 18</td></tr>
+          <tr><td class="wrap">Ceramic diffuser</td><td class="wrap">$30.00 · $17.00 · 50% · 0% · 3% · 36 units</td><td>$60.00</td><td>40.4%</td><td>$28.50</td><td>3.53×</td><td>4/5</td><td class="wrap">Wholesale margin 40.4% vs 45%: wholesale $32.54 or landed cost $15.67</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>Where the $48.00 MSRP goes — per unit</b> draws the six parts of the shelf price as bars: retailer margin $24.00 (50.0%), brand gross profit $14.30 (29.8%), landed cost $8.50 (17.7%), promo funding $0.72 (1.5%), returns allowance $0.48 (1.0%) and distributor cut $0.00 (0.0%). The opening-order discount is a first-order cut and is not in the unit stack. On the distributor-listed preset the distributor bar fills to $6.00 and the brand’s falls to $8.30; on the ceramic diffuser the landed bar grows to $17.00 and the brand’s shrinks to $11.50.</li>
+      <li><b>Wholesale gross profit at every wholesale price</b> plots the unit gross profit against the wholesale price at this landed cost and these allowances, from $0 to twice your wholesale price. On the default the line starts at −$8.50, crosses zero at <b>$8.95</b> and crosses the amber 45% margin line at <b>$16.27</b>; the dot is your line sheet, $24.00 → $14.30. On the ceramic diffuser the zero crossing moves out to $17.89 and the 45% line to $32.54 — above your $30.00 wholesale price.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read Shopify, Faire, QuickBooks, your line-sheet template or your bank. Every number is one you type: the landed cost, the wholesale price and the allowances are your own read of the factory quote and the line sheet.</li>
+      <li>It runs one product line at one wholesale price and one MSRP. Per-SKU pricing, tiered volume discounts and a spread of retail partners are averaged into one line.</li>
+      <li>It models one direct channel and one distributor cut as a percentage of the same wholesale price. A distributor who sets a different retail price or a marketplace commission is a different cut.</li>
+      <li>The distributor, promo and returns allowances are percentages of the wholesale list price, and the opening-order discount stacks on the same base for the first order only.</li>
+      <li>It does not model payment terms, early-pay discounts or factoring — that is another calculator’s job — and it does not model returns percentages on units, freight, duties or tax.</li>
+      <li>It does not model ad spend, traffic, conversion or the cost of signing a stockist: the opening order is a unit quantity you set, not a sales target.</li>
+      <li>The 45% wholesale margin line, the 45% retailer margin line, the 20% distributor line, the 10% promo line, the 10-stockist line and the 4.0× MSRP multiple are planning thresholds, not laws. They are printed on the page so you can argue with them with your own numbers.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    <h2>Run it on your own numbers</h2>
+    <p>The calculator is free and runs in the browser: type the landed cost per unit, the wholesale price on the line sheet, the retailer margin at MSRP, the distributor margin, the promo and markdown funding, the returns and damages allowance, the opening-order discount, the minimum order quantity, the opening order per new stockist, the new stockists a year, the reorders per stockist a year and the units per reorder — and read the MSRP, the MSRP stack, wholesale margin, net realized, the wholesale and MSRP multiples, the opening-order and annual program profit, eight levers, five gates and Fix #1. Copy share link puts all 12 inputs in the URL; Copy CSV, Copy JSON and Copy Markdown hand the result to a sheet or a client note; Print summary opens a one-page view with both charts and the checklist. Press a preset to see a worked line sheet, then replace every number with your own.</p>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — thirty-four free calculators, builders and checkers plus five Apify actors</a>
+    <a href="wholesale-net-terms-factoring-calculator.html"><span>Free calculator</span>Wholesale net-terms, early-pay discount &amp; factoring calculator — what waiting for the invoice costs a year</a>
+    <a href="amazon-fba-fee-tacos-margin-calculator.html"><span>Free calculator</span>Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator — what a marketplace takes from the price</a>
+    <a href="free-shipping-threshold-calculator.html"><span>Free calculator</span>Free shipping threshold &amp; AOV lift calculator — the offer that lifts the average order</a>
+    <a href="payment-fee-chargeback-calculator.html"><span>Free calculator</span>Payment fee, chargeback &amp; payment-rail cost calculator — what a processor takes and what a chargeback costs</a>
+    <a href="return-rate-refund-calculator.html"><span>Free calculator</span>Return rate, refund cost &amp; exchange recovery calculator — what returns take from a unit’s margin</a>
+    <a href="discount-bundle-ltv-calculator.html"><span>Free calculator</span>Discount, bundle &amp; LTV:CAC calculator — what a discount leaves after cost</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel</p>
+    <h2>A $22.80 net realized unit and a 62.7% wholesale margin. The workbook is the check when the line sheet meets paid media.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row: SCALE, KEEP or CUT on 7, 14 and 30 days per campaign and creative, a fatigue date, a test planner, and an HTML digest in your inbox at 8:00 every morning. Put this calculator’s net realized wholesale and wholesale margin into the Setup tab and the paid campaign that pushes traffic to the line is judged against the margin the product actually leaves. The <a href="../products/ad-profit-suite.html">Ad Profit Suite</a> ($89 Solo / $109 Agency, save $47) adds the Creative Test Autopilot, Competitor Ad Teardown Kit and White-Label Client Report Kit. CSV import runs from a Google Sheets menu; nothing logs in to your ad account.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (one store) or $49 Agency (up to 5 client accounts, white-label Looker Studio setup guide). The checkout always shows the current price; 30-day refund.</p>
+  </div>
+</div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How do you set a wholesale price and an MSRP for a product?</summary><div class="a"><p>Set the shelf price first from the retailer’s margin: MSRP = wholesale ÷ (1 − retailer margin). On the default a $24.00 wholesale price at a 50% retailer margin is a $48.00 MSRP, and the stockist keeps $24.00 a unit. Then work back: take the distributor cut, promo funding and returns allowance off the wholesale price and you have net realized — $22.80 here. Against $8.50 of landed cost that is $14.30 of wholesale gross profit, 62.7% of net realized.</p></div></details>
+      <details><summary>What is the MSRP stack, and how do the margins stack from landed cost to the shelf?</summary><div class="a"><p>The MSRP stack is the walk from the shelf price back to landed cost: retailer margin $24.00 + distributor $0.00 + promo funding $0.72 + returns allowance $0.48 + net realized $22.80 = the $48.00 MSRP, and inside net realized are $14.30 of brand gross profit and $8.50 of landed cost. The page draws it as a per-unit bar chart and lists every line in the ledger, per unit and per year.</p></div></details>
+      <details><summary>What is a good wholesale margin for a DTC brand?</summary><div class="a"><p>The page draws the line at 45% of net realized — the wholesale margin a brand should keep after the distributor, promo and returns allowances. On the default the line sheet keeps 62.7% ($14.30 of $22.80). At the same allowances the 45% line holds down to a $16.27 wholesale price and up to a $12.54 landed cost.</p></div></details>
+      <details><summary>What is keystone pricing, and what retailer margin do stockists expect?</summary><div class="a"><p>Keystone pricing is a retail price at twice the wholesale price — a 50% retailer margin. The page uses 45% as the gate and prints the MSRP the shelf needs. On the default a $24.00 wholesale price at 50% is a $48.00 MSRP. On the gift-set preset a $36.00 wholesale price on a $60.00 shelf leaves the retailer only 40.0% ($24.00 against a $27.00 line): the 45% line needs a $65.45 MSRP, or the wholesale price must fall to $33.00.</p></div></details>
+      <details><summary>How does a distributor margin change the wholesale price?</summary><div class="a"><p>A distributor takes a share of the wholesale price — the calculator charges it on the same line-sheet price the retailer pays. On the default it is 0% (direct to retailers). On the distributor-listed preset 25% is $6.00 a unit against the 20% line ($4.80): net realized falls to $16.80 and wholesale margin to 49.4%. At 20% realized rises to $18.00 and margin to 52.8%; at 25% the 45% line needs a $22.08 wholesale price.</p></div></details>
+      <details><summary>What is promo &amp; markdown funding, and how much can a brand fund?</summary><div class="a"><p>It is the co-op and markdown money a brand sets aside for retailer promotions, taken as a percentage of wholesale. The page caps it at 10% of wholesale — $2.40 on the default’s $24.00 line, where 3.0% costs $0.72 a unit. On the retail promo preset 12% is $2.88 a unit: net realized is still $20.64 (58.8%) but the gate fails; at 10% realized rises to $21.12 and margin to 59.8%.</p></div></details>
+      <details><summary>What is the MOQ and why must the opening order clear it?</summary><div class="a"><p>The MOQ is the minimum order quantity the line sheet allows. A new stockist’s first order must be at least that. On the default the MOQ is 24 units and the opening order is 36 — it clears. On the small-batch preset the opening order is 18 units, 6 short: $432.00 at list, $388.80 after the 10% discount, $367.20 realized and $214.20 profit. At the 24-unit MOQ it is $576.00 list, $489.60 realized and $285.60 gross profit.</p></div></details>
+      <details><summary>How is the MSRP multiple calculated, and why is 4.0× the rule?</summary><div class="a"><p>MSRP multiple = MSRP ÷ landed cost. On the default $48.00 ÷ $8.50 = 5.65×, above the 4.0× rule of thumb the page prints. It is a sanity check on the whole ladder: on the ceramic-diffuser preset a $60.00 MSRP on $17.00 landed cost is 3.53×, under the rule, and the wholesale margin is under 45% at the same time. A 4.0× multiple needs a wholesale price of at least $17.00 at a 50% retailer margin.</p></div></details>
+      <details><summary>How is the wholesale multiple ladder used?</summary><div class="a"><p>The ladder prices the same line at 1.25× to 4.0× the landed cost and marks each row CLEAR or SHORT against the five gates. On the default 1.25× is $10.63 and a 15.8% margin (SHORT), 2.00× is $17.00 and 47.4% (CLEAR), 3.00× is $25.50 and 64.9%, and 4.00× is $34.00 and 73.7%. Your 2.82× is $24.00, $14.30 and 62.7% (YOURS). The 45% line holds from $16.27 (1.91× landed) up.</p></div></details>
+      <details><summary>Does the calculator connect to my store, line-sheet tool or spreadsheet?</summary><div class="a"><p>No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 12 inputs in the URL, Copy CSV hands the ledger, the wholesale multiple ladder and the levers to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the landed cost, wholesale price, retailer margin, distributor margin, promo funding, returns allowance, opening-order discount, MOQ, opening order, stockists, reorders and reorder units you enter. One product line, one wholesale price, one program year.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 34 free tools + 5 actors</a></li>
+          <li><a href="wholesale-linesheet-distributor-margin-msrp-calculator.html">Wholesale line-sheet, distributor margin &amp; MSRP stack calculator (free)</a></li>
+          <li><a href="crowdfunding-preorder-fulfilment-cash-flow-calculator.html">Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator (free)</a></li>
+          <li><a href="email-sms-send-cadence-fatigue-calculator.html">Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator (free)</a></li>
+          <li><a href="google-ads-search-waste-negative-keyword-calculator.html">Google Ads search waste, negative-keyword savings &amp; blended CPA calculator (free)</a></li>
+          <li><a href="amazon-fba-fee-tacos-margin-calculator.html">Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator (free)</a></li>
+          <li><a href="referral-program-cac-calculator.html">Referral program, reward cost &amp; referred-customer CAC calculator (free)</a></li>
+          <li><a href="failed-payment-recovery-dunning-calculator.html">Failed payment recovery, dunning &amp; involuntary churn calculator (free)</a></li>
+          <li><a href="wholesale-net-terms-factoring-calculator.html">Wholesale net-terms, early-pay discount &amp; factoring calculator (free)</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail cost calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · WHOLESALE LINE-SHEET, DISTRIBUTOR MARGIN &amp; MSRP STACK CALCULATOR</p>
+  <p class="pr-title">The MSRP stack, the wholesale margin and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The line sheet</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-msrp"></div>
+    <div class="chart" id="pr-price"></div>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Line</th><th>Per unit</th><th>Per year</th><th>% of MSRP</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+    <table><thead><tr><th>Multiple</th><th>Wholesale</th><th>Margin</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="pr-unit"></tbody></table>
+    <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This line sheet’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. One product line, one wholesale price, one program year; the opening-order discount is a first-order cut. hmadae.github.io/tools/wholesale-linesheet-distributor-margin-msrp-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function usdSign(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (x > 0) return '+$' + usd(x, d).slice(1);
+    return usd(x, d);
+  }
+  function p1(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return x.toFixed(d).replace('-', '−') + '%';
+  }
+  function num(x, d){ if (d == null) d = 0; return (x == null || !isFinite(x)) ? '—' : x.toFixed(d).replace('-', '−'); }
+  function mult_(x){ if (x == null || !isFinite(x)) return '—'; return x.toFixed(2) + '×'; }
+  function ints(x){ return grp(Math.round(x)); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+  function axisCount(x){
+    if (x == null || !isFinite(x)) return '—';
+    var ax = Math.abs(x), sign = x < 0 ? '−' : '';
+    if (ax >= 1e6) return sign + (ax / 1e6).toFixed(1) + 'M';
+    if (ax >= 1e4) return sign + Math.round(ax / 1e3) + 'k';
+    return sign + grp(ax);
+  }
+  function axisUsd(v){
+    var ax = Math.abs(v), sign = v < 0 ? '−' : '';
+    if (ax >= 1e6) return sign + '$' + (ax / 1e6).toFixed(2) + 'M';
+    if (ax >= 1e5) return sign + '$' + Math.round(ax / 1e3) + 'k';
+    if (ax >= 1e4) return sign + '$' + (ax / 1e3).toFixed(1) + 'k';
+    return sign + '$' + grp(Math.round(ax));
+  }
+
+  var FIELD_IDS = ['cogs', 'wholesale', 'retailerPct', 'distPct', 'promoPct', 'returnPct',
+    'firstDiscPct', 'moq', 'openUnits', 'stores', 'reorders', 'reorderUnits'];
+  var INT_FIELDS = ['moq', 'openUnits', 'stores', 'reorderUnits'];
+  var MAXV = {cogs: 1000, wholesale: 5000, retailerPct: 80, distPct: 50, promoPct: 30,
+    returnPct: 20, firstDiscPct: 50, moq: 100000, openUnits: 100000, stores: 10000,
+    reorders: 24, reorderUnits: 100000};
+  var MINV = {cogs: 0.5, wholesale: 1, retailerPct: 0, distPct: 0, promoPct: 0,
+    returnPct: 0, firstDiscPct: 0, moq: 1, openUnits: 1, stores: 1,
+    reorders: 0, reorderUnits: 1};
+
+  var MARGIN_LINE = 45.0;
+  var RETAIL_LINE = 45.0;
+  var DIST_LINE = 20.0;
+  var PROMO_LINE = 10.0;
+  var MIN_STORES = 10.0;
+  var MULT_RULE = 4.0;
+  var EPS = 1e-9;
+
+  var PRESETS = {
+    healthy: {cogs: 8.5, wholesale: 24, retailerPct: 50, distPct: 0, promoPct: 3, returnPct: 2, firstDiscPct: 10, moq: 24, openUnits: 36, stores: 40, reorders: 3, reorderUnits: 24},
+    retailerThin: {cogs: 9, wholesale: 36, retailerPct: 40, distPct: 0, promoPct: 3, returnPct: 2, firstDiscPct: 10, moq: 24, openUnits: 36, stores: 40, reorders: 3, reorderUnits: 24},
+    distHigh: {cogs: 8.5, wholesale: 24, retailerPct: 50, distPct: 25, promoPct: 3, returnPct: 2, firstDiscPct: 10, moq: 24, openUnits: 36, stores: 40, reorders: 3, reorderUnits: 24},
+    promoHigh: {cogs: 8.5, wholesale: 24, retailerPct: 50, distPct: 0, promoPct: 12, returnPct: 2, firstDiscPct: 10, moq: 24, openUnits: 36, stores: 40, reorders: 3, reorderUnits: 24},
+    moqShort: {cogs: 8.5, wholesale: 24, retailerPct: 50, distPct: 0, promoPct: 3, returnPct: 2, firstDiscPct: 10, moq: 24, openUnits: 18, stores: 40, reorders: 3, reorderUnits: 24},
+    marginThin: {cogs: 17, wholesale: 30, retailerPct: 50, distPct: 0, promoPct: 3, returnPct: 2, firstDiscPct: 10, moq: 24, openUnits: 36, stores: 40, reorders: 3, reorderUnits: 24}
+  };
+
+  var WATCH = 'wholesale margin ≥ 45% of net realized · retailer margin ≥ 45% of MSRP · distributor ≤ 20% of wholesale · promo & markdown funding ≤ 10% of wholesale · opening order ≥ MOQ';
+  var GATE_ALL = WATCH;
+  var BASE_MULTS = [1.25, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0];
+
+  var LAST = null;
+
+  function round4(x){ return Math.floor(x * 10000 + 0.5) / 10000; }
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    return o;
+  }
+
+  function atMultiple(M, v){
+    var c = M.c, W = v * c, kk = M.k;
+    var realized = W * kk;
+    var gp = realized - c;
+    var margin = realized > 1e-9 ? gp / realized * 100 : null;
+    var msrp = M.m < 1 ? W / (1 - M.m) : null;
+    var g1 = margin != null && margin >= MARGIN_LINE - 1e-7;
+    var clear = !!(g1 && M.g2 && M.g3 && M.g4 && M.g5);
+    var mine = round4(M.wholesaleMultiple);
+    return {mult: v, wholesale: W, realized: realized, grossProfit: gp, margin: margin, msrp: msrp,
+      yours: Math.abs(v - mine) < 1e-9, clear: clear,
+      gates: (g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0)};
+  }
+
+  function ladderRows(M){
+    var mine = round4(M.wholesaleMultiple);
+    var vals = BASE_MULTS.slice();
+    if (vals.indexOf(mine) < 0) vals.push(mine);
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    vals.forEach(function(v){ out.push(atMultiple(M, v)); });
+    return out;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M);
+      M.ladder = []; M.ledger = []; M.levers = []; M.unitRows = [];
+      return M;
+    }
+    var i, kk;
+    for (i = 0; i < FIELD_IDS.length; i++){
+      kk = FIELD_IDS[i];
+      if (typeof inp[kk] !== 'number' || !isFinite(inp[kk])) return bad();
+    }
+    for (i = 0; i < FIELD_IDS.length; i++){
+      kk = FIELD_IDS[i];
+      if (inp[kk] > MAXV[kk] || inp[kk] < MINV[kk]) return bad();
+    }
+    for (i = 0; i < INT_FIELDS.length; i++){
+      kk = INT_FIELDS[i];
+      if (Math.abs(inp[kk] - Math.round(inp[kk])) > 1e-9) return bad();
+    }
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id] + 0; });
+    M.inp = I;
+
+    var c = I.cogs, W = I.wholesale;
+    var m = I.retailerPct / 100, d = I.distPct / 100, p = I.promoPct / 100, q = I.returnPct / 100, f = I.firstDiscPct / 100;
+    var MOQ = Math.round(I.moq), O = Math.round(I.openUnits), S = Math.round(I.stores), RO = I.reorders, RU = Math.round(I.reorderUnits);
+
+    var k = 1 - d - p - q;
+    var msrp = m < 1 ? W / (1 - m) : null;
+    var retailerProfit = msrp - W;
+    var distributorCut = W * d;
+    var promoFunding = W * p;
+    var returnsAllowance = W * q;
+    var realized = W * k;
+    var grossProfit = realized - c;
+    var marginPct = realized > 1e-9 ? grossProfit / realized * 100 : null;
+    var cutPct = (d + p + q) * 100;
+    var brandSharePct = msrp > 1e-9 ? realized / msrp * 100 : null;
+    var wholesaleMultiple = W / c;
+    var realizedMultiple = realized / c;
+    var msrpMultiple = msrp != null ? msrp / c : null;
+    var marginRoom = grossProfit - MARGIN_LINE / 100 * realized;
+    var retailRoom = retailerProfit - RETAIL_LINE / 100 * msrp;
+    var msrpRoom = msrp - W / (1 - RETAIL_LINE / 100);
+
+    var openList = O * W;
+    var openDiscount = openList * f;
+    var openInvoice = openList - openDiscount;
+    var openRealized = O * W * (k - f);
+    var openCogs = O * c;
+    var openProfit = openRealized - openCogs;
+    var openMarginPct = openRealized > 1e-9 ? openProfit / openRealized * 100 : null;
+    var openProfitPerUnit = openProfit / O;
+    var openRealizedPerUnit = W * (k - f);
+    var openUnitsShort = Math.max(0, MOQ - O);
+
+    var reorderList = RU * W;
+    var reorderRealized = RU * W * k;
+    var reorderProfit = reorderRealized - RU * c;
+    var yearUnits = O + RO * RU;
+    var yearList = yearUnits * W;
+    var yearRealized = O * W * (k - f) + RO * RU * W * k;
+    var yearCogs = yearUnits * c;
+    var yearProfit = yearRealized - yearCogs;
+    var yearMarginPct = yearRealized > 1e-9 ? yearProfit / yearRealized * 100 : null;
+
+    var programUnits = S * yearUnits;
+    var openUnitsTotal = S * O;
+    var reorderUnitsTotal = S * RO * RU;
+    var programList = programUnits * W;
+    var programMsrpValue = programUnits * msrp;
+    var programRetailerMargin = programUnits * retailerProfit;
+    var programDist = programUnits * distributorCut;
+    var programPromo = programUnits * promoFunding;
+    var programReturns = programUnits * returnsAllowance;
+    var programFirstDisc = openUnitsTotal * W * f;
+    var programCuts = programDist + programPromo + programReturns;
+    var programRealized = programList - programCuts - programFirstDisc;
+    var programCogs = programUnits * c;
+    var programProfit = programRealized - programCogs;
+    var programMarginPct = programRealized > 1e-9 ? programProfit / programRealized * 100 : null;
+    var avgRealizedPerUnit = programUnits > 1e-9 ? programRealized / programUnits : null;
+    var avgProfitPerUnit = programUnits > 1e-9 ? programProfit / programUnits : null;
+    var avgCutsPerUnit = programUnits > 1e-9 ? programCuts / programUnits : null;
+    var avgFirstDiscPerUnit = programUnits > 1e-9 ? programFirstDisc / programUnits : null;
+    var shareOfMsrpCuts = programMsrpValue > 1e-9 ? programCuts / programMsrpValue * 100 : null;
+    var shareOfMsrpFirstDisc = programMsrpValue > 1e-9 ? programFirstDisc / programMsrpValue * 100 : null;
+    var shareOfMsrpRealized = programMsrpValue > 1e-9 ? programRealized / programMsrpValue * 100 : null;
+    var shareOfMsrpCogs = programMsrpValue > 1e-9 ? programCogs / programMsrpValue * 100 : null;
+    var shareOfMsrpProfit = programMsrpValue > 1e-9 ? programProfit / programMsrpValue * 100 : null;
+    var shareOfMsrpRetailer = programMsrpValue > 1e-9 ? programRetailerMargin / programMsrpValue * 100 : null;
+    var shareOfMsrpPromo = programMsrpValue > 1e-9 ? programPromo / programMsrpValue * 100 : null;
+    var shareOfMsrpReturns = programMsrpValue > 1e-9 ? programReturns / programMsrpValue * 100 : null;
+    var shareOfMsrpDist = programMsrpValue > 1e-9 ? programDist / programMsrpValue * 100 : null;
+
+    var D = 1 - MARGIN_LINE / 100;
+    var wholesaleMin = k > 1e-12 ? c / (D * k) : null;
+    var cogsMax = D * W * k;
+    if (cogsMax <= 0) cogsMax = null;
+    var distMaxPct = null, promoMaxPct = null, returnMaxPct = null;
+    if (W > 1e-12){
+      var baseNeed = c / (D * W);
+      distMaxPct = (1 - p - q - baseNeed) * 100;
+      promoMaxPct = (1 - d - q - baseNeed) * 100;
+      returnMaxPct = (1 - d - p - baseNeed) * 100;
+      if (distMaxPct > 100) distMaxPct = 100;
+      if (promoMaxPct > 100) promoMaxPct = 100;
+      if (returnMaxPct > 100) returnMaxPct = 100;
+      if (distMaxPct < 0) distMaxPct = null;
+      if (promoMaxPct < 0) promoMaxPct = null;
+      if (returnMaxPct < 0) returnMaxPct = null;
+    }
+    var msrpMin = W / (1 - RETAIL_LINE / 100);
+    var wholesaleMinMultiple = MULT_RULE * c * (1 - m);
+    var cogsMaxMultiple = msrp != null ? msrp / MULT_RULE : null;
+    var moqMax = O;
+
+    var profitAtLine = MARGIN_LINE / 100 * realized;
+    var retailerAtLine = RETAIL_LINE / 100 * msrp;
+
+    M.c = c; M.W = W; M.m = m; M.d = d; M.p = p; M.q = q; M.f = f;
+    M.MOQ = MOQ; M.O = O; M.S = S; M.RO = RO; M.RU = RU;
+    M.k = k; M.msrp = msrp; M.retailerProfit = retailerProfit;
+    M.distributorCut = distributorCut; M.promoFunding = promoFunding;
+    M.returnsAllowance = returnsAllowance; M.realized = realized;
+    M.grossProfit = grossProfit; M.marginPct = marginPct; M.cutPct = cutPct;
+    M.brandSharePct = brandSharePct; M.wholesaleMultiple = wholesaleMultiple;
+    M.realizedMultiple = realizedMultiple; M.msrpMultiple = msrpMultiple;
+    M.marginRoom = marginRoom; M.retailRoom = retailRoom; M.msrpRoom = msrpRoom;
+    M.profitAtLine = profitAtLine; M.retailerAtLine = retailerAtLine;
+    M.openList = openList; M.openDiscount = openDiscount; M.openInvoice = openInvoice;
+    M.openRealized = openRealized; M.openCogs = openCogs; M.openProfit = openProfit;
+    M.openMarginPct = openMarginPct; M.openProfitPerUnit = openProfitPerUnit;
+    M.openRealizedPerUnit = openRealizedPerUnit; M.openUnitsShort = openUnitsShort;
+    M.reorderList = reorderList; M.reorderRealized = reorderRealized; M.reorderProfit = reorderProfit;
+    M.yearUnits = yearUnits; M.yearList = yearList; M.yearRealized = yearRealized;
+    M.yearCogs = yearCogs; M.yearProfit = yearProfit; M.yearMarginPct = yearMarginPct;
+    M.programUnits = programUnits; M.openUnitsTotal = openUnitsTotal;
+    M.reorderUnitsTotal = reorderUnitsTotal; M.programList = programList;
+    M.programMsrpValue = programMsrpValue; M.programRetailerMargin = programRetailerMargin;
+    M.programDist = programDist; M.programPromo = programPromo; M.programReturns = programReturns;
+    M.programFirstDisc = programFirstDisc; M.programCuts = programCuts;
+    M.programRealized = programRealized; M.programCogs = programCogs;
+    M.programProfit = programProfit; M.programMarginPct = programMarginPct;
+    M.avgRealizedPerUnit = avgRealizedPerUnit; M.avgProfitPerUnit = avgProfitPerUnit;
+    M.avgCutsPerUnit = avgCutsPerUnit; M.avgFirstDiscPerUnit = avgFirstDiscPerUnit;
+    M.shareOfMsrpCuts = shareOfMsrpCuts; M.shareOfMsrpFirstDisc = shareOfMsrpFirstDisc;
+    M.shareOfMsrpRealized = shareOfMsrpRealized; M.shareOfMsrpCogs = shareOfMsrpCogs;
+    M.shareOfMsrpProfit = shareOfMsrpProfit; M.shareOfMsrpRetailer = shareOfMsrpRetailer;
+    M.shareOfMsrpPromo = shareOfMsrpPromo; M.shareOfMsrpReturns = shareOfMsrpReturns;
+    M.shareOfMsrpDist = shareOfMsrpDist;
+    M.D = D; M.wholesaleMin = wholesaleMin; M.cogsMax = cogsMax;
+    M.distMaxPct = distMaxPct; M.promoMaxPct = promoMaxPct; M.returnMaxPct = returnMaxPct;
+    M.msrpMin = msrpMin; M.wholesaleMinMultiple = wholesaleMinMultiple;
+    M.cogsMaxMultiple = cogsMaxMultiple; M.moqMax = moqMax;
+
+    M.g1 = marginPct != null && marginPct >= MARGIN_LINE - EPS;
+    M.g2 = I.retailerPct >= RETAIL_LINE - EPS;
+    M.g3 = I.distPct <= DIST_LINE + EPS;
+    M.g4 = I.promoPct <= PROMO_LINE + EPS;
+    M.g5 = O >= MOQ;
+    M.gates = (M.g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+
+    M.ladder = ladderRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    M.ledger = ledgerRows(M);
+    M.levers = leverRows(M);
+    M.unitRows = unitRows(M);
+    return M;
+  }
+
+  function ledgerRows(M){
+    if (!M.ok) return [];
+    var base = M.programMsrpValue;
+    function share(x){ return base > 1e-9 ? p1(x / base * 100, 1) : '—'; }
+    function perUnit(x){ return M.programUnits > 1e-9 ? usd(x / M.programUnits, 2) : '—'; }
+    return [
+      ['MSRP — shelf price (retailer margin ' + p1(M.inp.retailerPct, 1) + ' — ' + usd(M.retailerProfit, 2) + ' a unit)',
+        usd(M.msrp, 2), usd(M.programMsrpValue), share(M.programMsrpValue), 'base'],
+      ['Retailer margin (' + p1(M.inp.retailerPct, 1) + ' of MSRP)',
+        usd(M.retailerProfit, 2), usd(M.programRetailerMargin), share(M.programRetailerMargin), 'cut'],
+      ['Wholesale price on the line sheet (' + ints(M.O) + ' units opening · ' + ints(M.RU) + ' a reorder)',
+        usd(M.W, 2), usd(M.programList), share(M.programList), 'base'],
+      ['Distributor margin (' + p1(M.inp.distPct, 1) + ' of wholesale)',
+        usd(M.distributorCut, 2), usd(M.programDist), share(M.programDist), 'cut'],
+      ['Promo & markdown funding (' + p1(M.inp.promoPct, 1) + ' of wholesale)',
+        usd(M.promoFunding, 2), usd(M.programPromo), share(M.programPromo), 'cut'],
+      ['Returns & damages allowance (' + p1(M.inp.returnPct, 1) + ' of wholesale)',
+        usd(M.returnsAllowance, 2), usd(M.programReturns), share(M.programReturns), 'cut'],
+      ['Opening-order discount (' + p1(M.inp.firstDiscPct, 1) + ' — ' + ints(M.openUnitsTotal) + ' first-order units)',
+        perUnit(M.programFirstDisc), usd(M.programFirstDisc), share(M.programFirstDisc), 'cut'],
+      ['Net realized wholesale', perUnit(M.programRealized), usd(M.programRealized), share(M.programRealized), 'base'],
+      ['Landed cost (' + ints(M.programUnits) + ' units × ' + usd(M.c, 2) + ')',
+        usd(M.c, 2), usd(M.programCogs), share(M.programCogs), 'cut'],
+      ['Wholesale gross profit', perUnit(M.programProfit), usd(M.programProfit), share(M.programProfit), 'net'],
+      ['Wholesale gross profit on a reorder unit (no opening discount)',
+        usd(M.grossProfit, 2), usd(M.grossProfit * M.programUnits), share(M.grossProfit * M.programUnits), 'net'],
+      ['Profit on the opening order (' + ints(M.O) + ' units after the ' + p1(M.inp.firstDiscPct, 1) + ' discount)',
+        usd(M.openProfitPerUnit, 2), usd(M.openProfit * M.S), share(M.openProfit * M.S), 'net']
+    ];
+  }
+
+  function leverRows(M){
+    if (!M.ok) return [];
+    return [
+      ['Min wholesale price at the 45% margin line', M.wholesaleMin != null ? usd(M.wholesaleMin, 2) : 'none', usd(M.W, 2)],
+      ['Max landed cost at the 45% margin line', M.cogsMax != null ? usd(M.cogsMax, 2) : 'none', usd(M.c, 2)],
+      ['Max distributor margin at the 45% margin line', M.distMaxPct != null ? p1(M.distMaxPct, 1) : 'none', p1(M.inp.distPct, 1)],
+      ['Max promo & markdown funding at the 45% margin line', M.promoMaxPct != null ? p1(M.promoMaxPct, 1) : 'none', p1(M.inp.promoPct, 1)],
+      ['Max returns & damages allowance at the 45% margin line', M.returnMaxPct != null ? p1(M.returnMaxPct, 1) : 'none', p1(M.inp.returnPct, 1)],
+      ['Min MSRP for a 45% retailer margin', M.msrpMin != null ? usd(M.msrpMin, 2) : '—', usd(M.msrp, 2)],
+      ['Min wholesale price for a 4.0× MSRP multiple', usd(M.wholesaleMinMultiple, 2), usd(M.W, 2)],
+      ['Max MOQ the opening order clears', ints(M.moqMax) + ' units', ints(M.MOQ) + ' units']
+    ];
+  }
+
+  function unitRows(M){
+    if (!M.ok) return [];
+    return [
+      ['Shelf price / wholesale / landed', usd(M.msrp, 2) + ' / ' + usd(M.W, 2) + ' / ' + usd(M.c, 2)],
+      ['Retailer margin / distributor cut', usd(M.retailerProfit, 2) + ' (' + p1(M.inp.retailerPct, 1) + ') / ' + usd(M.distributorCut, 2) + ' (' + p1(M.inp.distPct, 1) + ')'],
+      ['Promo funding / returns allowance', usd(M.promoFunding, 2) + ' / ' + usd(M.returnsAllowance, 2) + ' a unit'],
+      ['Net realized wholesale per unit', usd(M.realized, 2) + ' (' + p1(M.brandSharePct, 1) + ' of MSRP)'],
+      ['Wholesale gross profit per unit', usd(M.grossProfit, 2) + ' (' + p1(M.marginPct, 1) + ' of net realized)'],
+      ['Wholesale / realized / MSRP multiple of landed', mult_(M.wholesaleMultiple) + ' / ' + mult_(M.realizedMultiple) + ' / ' + mult_(M.msrpMultiple)],
+      ['Opening order per stockist', ints(M.O) + ' units · ' + usd(M.openRealized) + ' realized · ' + usd(M.openProfit) + ' profit'],
+      ['Annual program (' + ints(M.S) + ' stockists)', ints(M.programUnits) + ' units · ' + usd(M.programRealized) + ' realized · ' + usd(M.programProfit) + ' profit']
+    ];
+  }
+
+  function classify(M){
+    if (!M.ok){
+      M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var v;
+    if (!M.g2){
+      v = {pill: 'RETAILER MARGIN ' + p1(M.inp.retailerPct, 1) + ' OF MSRP vs THE 45% LINE · ' + usd(M.retailerProfit, 2) + ' OF A ' + usd(M.msrp, 2) + ' SHELF', cls: 'pill--bad', key: 'retailerThin'};
+    } else if (!M.g3){
+      v = {pill: 'DISTRIBUTOR TAKES ' + p1(M.inp.distPct, 1) + ' OF WHOLESALE vs THE 20% LINE · ' + usd(M.distributorCut, 2) + ' A UNIT', cls: 'pill--warn', key: 'distHigh'};
+    } else if (!M.g4){
+      v = {pill: 'PROMO FUNDING ' + p1(M.inp.promoPct, 1) + ' OF WHOLESALE vs THE 10% LINE · ' + usd(M.promoFunding, 2) + ' A UNIT', cls: 'pill--warn', key: 'promoHigh'};
+    } else if (!M.g5){
+      v = {pill: 'OPENING ORDER ' + ints(M.O) + ' UNITS vs A ' + ints(M.MOQ) + '-UNIT MOQ · ' + ints(M.openUnitsShort) + ' UNITS SHORT', cls: 'pill--warn', key: 'moqShort'};
+    } else if (!M.g1){
+      v = {pill: 'MARGIN THIN — ' + p1(M.marginPct, 1) + ' OF NET REALIZED vs THE 45% LINE · ' + usd(M.grossProfit, 2) + ' A UNIT', cls: 'pill--warn', key: 'marginThin'};
+    } else if (M.S < MIN_STORES - EPS){
+      v = {pill: 'THIN DATA — ONLY ' + ints(M.S) + ' STOCKISTS A YEAR (LINE 10) · 5 OF 5 GATES PASS', cls: 'pill--warn', key: 'thinData'};
+    } else {
+      v = {pill: 'CLEARS THE LINE — ' + usd(M.realized, 2) + ' NET REALIZED, ' + p1(M.marginPct, 1) + ' MARGIN · MSRP ' + usd(M.msrp, 2) + ' · 5 OF 5 GATES', cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function msrpNeededWholesale(M){ return M.msrp * (1 - RETAIL_LINE / 100); }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the twelve inputs — landed cost, wholesale price, retailer margin, distributor margin, promo funding, returns allowance, opening-order discount, MOQ, opening order, stockists, reorders and reorder units',
+        text: 'Enter the landed cost per unit ($), the wholesale price on the line sheet ($), the retailer margin at MSRP (%), the distributor margin (% of wholesale; 0 if you sell direct), the promo and markdown funding (% of wholesale), the returns and damages allowance (% of wholesale), the opening-order discount (% off the first order), the minimum order quantity (units), the opening order per new stockist (units), the new stockists a year, the reorders per stockist a year and the units per reorder.',
+        watch: WATCH};
+    }
+    var c = M.c, W = M.W;
+    if (k === 'retailerThin'){
+      var msrpNeed = W / (1 - RETAIL_LINE / 100);
+      var wMax = msrpNeededWholesale(M);
+      return {tag: 'FIX #1 · GIVE THE RETAILER 45% OF THE SHELF PRICE', pillCls: 'pill--bad',
+        title: 'Retailer margin is ' + p1(I.retailerPct, 1) + ' of the ' + usd(M.msrp, 2) + ' MSRP — ' + usd(M.retailerProfit, 2) + ' a unit against the 45% line (' + usd(M.retailerAtLine, 2) + ')',
+        text: 'At a ' + usd(W, 2) + ' wholesale price on a ' + usd(M.msrp, 2) + ' MSRP the stockist keeps ' + usd(M.retailerProfit, 2) + ' — ' + p1(I.retailerPct, 1) + ' of the shelf price, against the 45% line (' + usd(M.retailerAtLine, 2) + '). Wholesale margin is still ' + p1(M.marginPct, 1) + ' of net realized (' + usd(M.realized, 2) + ' after ' + p1(I.promoPct, 1) + ' promo funding and ' + p1(I.returnPct, 1) + ' returns allowance, less ' + usd(c, 2) + ' landed cost) and the other gates pass. At this wholesale price the 45% line needs an MSRP of ' + usd(msrpNeed, 2) + ' (' + usd(W, 2) + ' ÷ 0.55); or keep the ' + usd(M.msrp, 2) + ' shelf and drop the wholesale price to ' + usd(wMax, 2) + ' or less — the stockist then keeps ' + usd(M.msrp - wMax, 2) + ', 45.0%. Raise the shelf price or trim the line sheet before you send it out.',
+        watch: WATCH};
+    }
+    if (k === 'distHigh'){
+      var dk = 1 - I.distPct / 100 - M.p - M.q;
+      var wNeed = dk > 1e-12 ? c / (0.55 * dk) : null;
+      var d20 = 20.0 / 100.0;
+      var realized20 = W * (1 - d20 - M.p - M.q);
+      var margin20 = realized20 > 1e-9 ? (realized20 - c) / realized20 * 100 : null;
+      return {tag: 'FIX #1 · CAP THE DISTRIBUTOR CUT AT 20% OF WHOLESALE', pillCls: 'pill--warn',
+        title: 'The distributor takes ' + p1(I.distPct, 1) + ' of wholesale — ' + usd(M.distributorCut, 2) + ' a unit against the 20% line (' + usd(DIST_LINE / 100 * W, 2) + ')',
+        text: 'A ' + p1(I.distPct, 1) + ' distributor margin on a ' + usd(W, 2) + ' wholesale price is ' + usd(M.distributorCut, 2) + ' a unit — against the 20% line (' + usd(DIST_LINE / 100 * W, 2) + '). Wholesale margin is still ' + p1(M.marginPct, 1) + ' of net realized (' + usd(M.realized, 2) + ' after the ' + p1(I.distPct, 1) + ' distributor cut, ' + p1(I.promoPct, 1) + ' promo funding and ' + p1(I.returnPct, 1) + ' returns allowance, less ' + usd(c, 2) + ' landed cost) and the other gates pass. Bring the distributor margin to 20.0% or less: realized wholesale rises to ' + usd(realized20, 2) + ' and wholesale margin to ' + p1(margin20, 1) + '. Or hold the ' + p1(I.distPct, 1) + ' cut and raise the wholesale price — at this landed cost the 45% line needs ' + (wNeed != null ? usd(wNeed, 2) : '—') + ' on a ' + p1(I.distPct, 1) + ' distributor margin.',
+        watch: WATCH};
+    }
+    if (k === 'promoHigh'){
+      var p10 = PROMO_LINE / 100.0;
+      var realized10 = W * (1 - M.d - p10 - M.q);
+      var margin10 = realized10 > 1e-9 ? (realized10 - c) / realized10 * 100 : null;
+      return {tag: 'FIX #1 · CAP PROMO & MARKDOWN FUNDING AT 10% OF WHOLESALE', pillCls: 'pill--warn',
+        title: 'Promo funding is ' + p1(I.promoPct, 1) + ' of wholesale — ' + usd(M.promoFunding, 2) + ' a unit against the 10% line (' + usd(PROMO_LINE / 100 * W, 2) + ')',
+        text: 'Promo and markdown funding at ' + p1(I.promoPct, 1) + ' of a ' + usd(W, 2) + ' wholesale price is ' + usd(M.promoFunding, 2) + ' a unit — against the 10% line (' + usd(PROMO_LINE / 100 * W, 2) + '). Wholesale margin is still ' + p1(M.marginPct, 1) + ' of net realized (' + usd(M.realized, 2) + ' after ' + p1(I.promoPct, 1) + ' promo funding and ' + p1(I.returnPct, 1) + ' returns allowance, less ' + usd(c, 2) + ' landed cost) and the other gates pass. Bring the promo funding to 10.0% or less: realized wholesale rises to ' + usd(realized10, 2) + ' and wholesale margin to ' + p1(margin10, 1) + '. Fund promos from the retailer\'s own markdown, or cap the co-op allowance at 10.0% of wholesale.',
+        watch: WATCH};
+    }
+    if (k === 'moqShort'){
+      var cfgAt = {};
+      FIELD_IDS.forEach(function(id){ cfgAt[id] = I[id]; });
+      cfgAt.openUnits = M.MOQ;
+      var atmoq = M.MOQ <= MAXV.openUnits ? compute(cfgAt) : null;
+      return {tag: 'FIX #1 · SET THE OPENING ORDER AT OR ABOVE THE MOQ', pillCls: 'pill--warn',
+        title: 'The opening order is ' + ints(M.O) + ' units against a ' + ints(M.MOQ) + '-unit MOQ — ' + ints(M.openUnitsShort) + ' units short',
+        text: 'The line sheet sets a ' + ints(M.MOQ) + '-unit minimum order, but the opening order per new stockist is ' + ints(M.O) + ' units — ' + ints(M.openUnitsShort) + ' units short (list ' + usd(M.openList, 2) + ', ' + usd(M.openInvoice, 2) + ' after the ' + p1(I.firstDiscPct, 1) + ' opening-order discount). The stockist cannot place the first order as it stands. Raise the opening order to the ' + ints(M.MOQ) + '-unit MOQ — list ' + usd(atmoq.openList, 2) + ', realized ' + usd(atmoq.openRealized, 2) + ', gross profit ' + usd(atmoq.openProfit, 2) + ' — or cut the MOQ to ' + ints(M.O) + ' units. Wholesale margin is ' + p1(M.marginPct, 1) + ' of net realized and the other gates pass.',
+        watch: WATCH};
+    }
+    if (k === 'marginThin'){
+      return {tag: 'FIX #1 · LIFT WHOLESALE MARGIN ABOVE 45% OF NET REALIZED', pillCls: 'pill--warn',
+        title: 'Wholesale margin is ' + p1(M.marginPct, 1) + ' of net realized — ' + usd(M.grossProfit, 2) + ' a unit against the 45% line (' + usd(M.profitAtLine, 2) + ')',
+        text: 'On a ' + usd(W, 2) + ' wholesale price the line sheet keeps ' + usd(M.realized, 2) + ' after ' + p1(I.promoPct, 1) + ' promo funding and ' + p1(I.returnPct, 1) + ' returns allowance; ' + usd(c, 2) + ' of landed cost leaves ' + usd(M.grossProfit, 2) + ' — ' + p1(M.marginPct, 1) + ' of net realized, ' + usd(M.profitAtLine - M.grossProfit, 2) + ' short of the 45% line (' + usd(M.profitAtLine, 2) + '). The other gates pass. The line holds at a wholesale price of ' + (M.wholesaleMin != null ? usd(M.wholesaleMin, 2) : 'none') + ' (you charge ' + usd(W, 2) + ') or a landed cost of ' + (M.cogsMax != null ? usd(M.cogsMax, 2) : 'none') + ' (you pay ' + usd(c, 2) + '). The ' + usd(M.msrp, 2) + ' MSRP is a ' + mult_(M.msrpMultiple) + ' multiple of the ' + usd(c, 2) + ' landed cost, against the 4.0× rule.',
+        watch: WATCH};
+    }
+    if (k === 'thinData'){
+      return {tag: 'FIX #1 · TREAT A SUB-10-STOCKIST PROGRAM AS A PILOT', pillCls: 'pill--warn',
+        title: 'Only ' + ints(M.S) + ' stockists a year — under the 10-stockist line where one stockist moves the annual numbers',
+        text: 'A program of ' + ints(M.S) + ' new stockists a year is under the 10-stockist line: one stockist is ' + p1(100.0 / M.S, 1) + ' of the year, and one opening order of ' + usd(M.openList, 2) + ' is ' + p1(100.0 / M.S, 1) + ' of the opening-order revenue. The five gates pass as arithmetic (wholesale margin ' + p1(M.marginPct, 1) + ', net realized ' + usd(M.realized, 2) + ' a unit, MSRP ' + usd(M.msrp, 2) + '), but treat the program as a pilot and re-run once 10 stockists have ordered.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP IT AND WATCH THE DISTRIBUTOR AND THE OPENING DISCOUNT', pillCls: 'pill--good',
+      title: 'Clears all five gates — ' + usd(M.realized, 2) + ' net realized a unit, ' + p1(M.marginPct, 1) + ' wholesale margin, ' + usd(M.msrp, 2) + ' MSRP',
+      text: ints(M.S) + ' new stockists a year at a ' + ints(M.O) + '-unit opening order and ' + num(M.RO, 1) + ' reorders of ' + ints(M.RU) + ' units is ' + ints(M.programUnits) + ' units: ' + usd(M.programList) + ' of wholesale list value, ' + usd(M.programRealized) + ' realized after ' + p1(I.promoPct, 1) + ' promo funding, ' + p1(I.returnPct, 1) + ' returns allowance and the ' + p1(I.firstDiscPct, 1) + ' opening-order discount on first orders. Landed cost ' + usd(M.programCogs) + ' leaves ' + usd(M.programProfit) + ' — ' + p1(M.programMarginPct, 1) + ' of realized wholesale. Per unit the line sheet keeps ' + usd(M.realized, 2) + ' and ' + usd(M.grossProfit, 2) + ' of gross profit (' + p1(M.marginPct, 1) + ') on a ' + usd(W, 2) + ' wholesale price; the retailer has ' + p1(I.retailerPct, 1) + ' of the ' + usd(M.msrp, 2) + ' MSRP (' + usd(M.retailerProfit, 2) + ') and the opening order clears the ' + ints(M.MOQ) + '-unit MOQ at ' + ints(M.O) + ' units. Re-run when the wholesale price, landed cost or distributor margin moves.',
+      watch: WATCH};
+  }
+
+  function roomList(M){
+    var bits = [(M.wholesaleMin != null ? usd(M.wholesaleMin, 2) : 'none') + ' wholesale price',
+      (M.cogsMax != null ? usd(M.cogsMax, 2) : 'none') + ' landed cost'];
+    if (M.distMaxPct != null) bits.push(p1(M.distMaxPct, 1) + ' distributor margin');
+    if (M.promoMaxPct != null) bits.push(p1(M.promoMaxPct, 1) + ' promo funding');
+    if (M.returnMaxPct != null) bits.push(p1(M.returnMaxPct, 1) + ' returns allowance');
+    var s = bits.length === 1 ? bits[0] : (bits.slice(0, -1).join(', ') + ' or ' + bits[bits.length - 1]);
+    if (M.distMaxPct == null && M.promoMaxPct == null && M.returnMaxPct == null) s += '; no distributor, promo or returns allowance fits at this wholesale price';
+    return s;
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return [
+        {tag: 'LINE', text: 'Landed cost ($0.50–$1,000), wholesale price ($1–$5,000), retailer margin (0–80%) and distributor margin (0–50%).'},
+        {tag: 'CUTS', text: 'Promo funding (0–30%), returns allowance (0–20%) and the opening-order discount (0–50%).'},
+        {tag: 'ORDER', text: 'MOQ and opening order (whole units, 1–100,000), stockists a year (1–10,000), reorders a year (0–24) and units per reorder (whole units).'}
+      ];
+    }
+    var c = M.c, W = M.W;
+    if (k === 'retailerThin'){
+      var wMax = msrpNeededWholesale(M);
+      return [
+        {tag: 'RETAILER', text: 'Retailer margin ' + p1(I.retailerPct, 1) + ' of the ' + usd(M.msrp, 2) + ' MSRP = ' + usd(M.retailerProfit, 2) + ' a unit; the 45% line is ' + usd(M.retailerAtLine, 2) + '.'},
+        {tag: 'ROOM', text: 'At a ' + usd(W, 2) + ' wholesale price the 45% line needs a ' + usd(W / (1 - RETAIL_LINE / 100), 2) + ' MSRP; at a ' + usd(M.msrp, 2) + ' shelf the line sheet must be ' + usd(wMax, 2) + ' or less.'},
+        {tag: 'FIX', text: 'Raise the MSRP, trim the wholesale price, or take the promo funding out of your own margin instead of the retailer\'s.'}
+      ];
+    }
+    if (k === 'distHigh'){
+      var d20 = DIST_LINE / 100.0;
+      var realized20 = W * (1 - d20 - M.p - M.q);
+      var margin20 = realized20 > 1e-9 ? (realized20 - c) / realized20 * 100 : null;
+      var denom = 0.55 * (1 - I.distPct / 100 - M.p - M.q);
+      var wNeed = denom > 1e-12 ? c / denom : null;
+      return [
+        {tag: 'DISTRIBUTOR', text: p1(I.distPct, 1) + ' of the ' + usd(W, 2) + ' wholesale price = ' + usd(M.distributorCut, 2) + ' a unit; the 20% line is ' + usd(DIST_LINE / 100 * W, 2) + '.'},
+        {tag: 'ROOM', text: 'At 20.0% realized wholesale rises to ' + usd(realized20, 2) + ' and margin to ' + p1(margin20, 1) + '; at ' + p1(I.distPct, 1) + ' the 45% line needs a ' + (wNeed != null ? usd(wNeed, 2) : '—') + ' wholesale price.'},
+        {tag: 'FIX', text: 'Cap the distributor at 20.0% or less, or raise the wholesale price for distributor accounts until the cut is inside the line.'}
+      ];
+    }
+    if (k === 'promoHigh'){
+      var p10 = PROMO_LINE / 100.0;
+      var realized10 = W * (1 - M.d - p10 - M.q);
+      var margin10 = realized10 > 1e-9 ? (realized10 - c) / realized10 * 100 : null;
+      return [
+        {tag: 'PROMO', text: p1(I.promoPct, 1) + ' of the ' + usd(W, 2) + ' wholesale price = ' + usd(M.promoFunding, 2) + ' a unit; the 10% line is ' + usd(PROMO_LINE / 100 * W, 2) + '.'},
+        {tag: 'ROOM', text: 'At 10.0% realized wholesale rises to ' + usd(realized10, 2) + ' and margin to ' + p1(margin10, 1) + '.'},
+        {tag: 'FIX', text: 'Cap co-op and markdown funding at 10.0% of wholesale, or let the retailer fund the markdown from its own margin.'}
+      ];
+    }
+    if (k === 'moqShort'){
+      var cfgAt = {};
+      FIELD_IDS.forEach(function(id){ cfgAt[id] = I[id]; });
+      cfgAt.openUnits = M.MOQ;
+      var atmoq = M.MOQ <= MAXV.openUnits ? compute(cfgAt) : null;
+      return [
+        {tag: 'OPENING ORDER', text: ints(M.O) + ' units = ' + usd(M.openList, 2) + ' at list, ' + usd(M.openInvoice, 2) + ' after the ' + p1(I.firstDiscPct, 1) + ' opening-order discount; the MOQ is ' + ints(M.MOQ) + ' units.'},
+        {tag: 'AT THE MOQ', text: ints(M.MOQ) + ' units = ' + usd(atmoq.openList, 2) + ' list, ' + usd(atmoq.openRealized, 2) + ' realized, ' + usd(atmoq.openProfit, 2) + ' gross profit.'},
+        {tag: 'FIX', text: 'Raise the opening order to ' + ints(M.MOQ) + ' units or cut the MOQ to ' + ints(M.O) + ' units — the line sheet cannot ask for less than its own minimum.'}
+      ];
+    }
+    if (k === 'marginThin'){
+      return [
+        {tag: 'MARGIN', text: usd(W, 2) + ' wholesale − ' + p1(I.promoPct, 1) + ' promo − ' + p1(I.returnPct, 1) + ' returns = ' + usd(M.realized, 2) + ' realized; ' + usd(c, 2) + ' landed cost leaves ' + usd(M.grossProfit, 2) + ' = ' + p1(M.marginPct, 1) + ' vs 45%.'},
+        {tag: 'ROOM', text: 'The 45% line holds at ' + roomList(M) + '.'},
+        {tag: 'FIX', text: 'Lift the wholesale price, re-quote the landed cost, or trim the promo and returns allowances until gross profit clears ' + usd(M.profitAtLine, 2) + ' a unit.'}
+      ];
+    }
+    if (k === 'thinData'){
+      return [
+        {tag: 'SIZE', text: ints(M.S) + ' stockists a year — one stockist is ' + p1(100.0 / M.S, 1) + ' of the annual program, under the 10-stockist line.'},
+        {tag: 'READ', text: 'Wholesale margin ' + p1(M.marginPct, 1) + ' · net realized ' + usd(M.realized, 2) + ' a unit · MSRP ' + usd(M.msrp, 2) + ' — all five gates pass as arithmetic.'},
+        {tag: 'POOL', text: 'Treat a sub-10-stockist program as a pilot and re-run it once 10 stockists have ordered.'}
+      ];
+    }
+    return [
+      {tag: 'CEILING', text: 'Wholesale margin ' + p1(M.marginPct, 1) + ' vs the 45% line (' + usd(M.marginRoom, 2) + ' of room) · retailer ' + p1(I.retailerPct, 1) + ' vs 45% · distributor ' + p1(I.distPct, 1) + ' vs 20% · promo ' + p1(I.promoPct, 1) + ' vs 10% · opening order ' + ints(M.O) + ' vs MOQ ' + ints(M.MOQ) + '.'},
+      {tag: 'LEVERS', text: 'Min wholesale ' + (M.wholesaleMin != null ? usd(M.wholesaleMin, 2) : 'none') + ' · max landed cost ' + (M.cogsMax != null ? usd(M.cogsMax, 2) : 'none') + ' · max distributor ' + (M.distMaxPct != null ? p1(M.distMaxPct, 1) : 'none') + ' · max promo ' + (M.promoMaxPct != null ? p1(M.promoMaxPct, 1) : 'none') + ' · min MSRP ' + usd(M.msrpMin, 2) + '.'},
+      {tag: 'WATCH', text: 'MSRP multiple ' + mult_(M.msrpMultiple) + ' (line 4.0×) · annual gross profit ' + usd(M.programProfit) + ' on ' + ints(M.programUnits) + ' units · opening order profit ' + usd(M.openProfit) + ' a stockist. Re-run when the wholesale price, landed cost or distributor margin moves.'}
+    ];
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: ' + GATE_ALL + '.';
+    var fails = [];
+    if (!M.g1) fails.push('wholesale margin (' + p1(M.marginPct, 1) + ' of net realized vs the 45% line)');
+    if (!M.g2) fails.push('retailer margin (' + p1(M.inp.retailerPct, 1) + ' of MSRP vs the 45% line)');
+    if (!M.g3) fails.push('distributor cut (' + p1(M.inp.distPct, 1) + ' of wholesale vs the 20% line)');
+    if (!M.g4) fails.push('promo funding (' + p1(M.inp.promoPct, 1) + ' of wholesale vs the 10% line)');
+    if (!M.g5) fails.push('opening order (' + ints(M.O) + ' units vs a ' + ints(M.MOQ) + '-unit MOQ)');
+    if (!fails.length){
+      return 'All five gates pass: wholesale margin is ' + p1(M.marginPct, 1) + ' of net realized (line 45%), the retailer keeps ' + p1(M.inp.retailerPct, 1) + ' of the ' + usd(M.msrp, 2) + ' MSRP (line 45%), the distributor takes ' + p1(M.inp.distPct, 1) + ' of wholesale (line 20%), promo funding is ' + p1(M.inp.promoPct, 1) + ' of wholesale (line 10%), and the ' + ints(M.O) + '-unit opening order clears the ' + ints(M.MOQ) + '-unit MOQ.';
+    }
+    return 'Fails: ' + fails.join('; ') + '. Gates: ' + GATE_ALL + '.';
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      return 'A value is out of range. Check that every input sits inside the range the form shows: landed cost $0.50–$1,000, wholesale price $1–$5,000, retailer margin 0–80%, distributor margin 0–50%, promo funding 0–30%, returns allowance 0–20%, opening-order discount 0–50%, MOQ and opening order 1–100,000 units (whole units), stockists 1–10,000 a year, reorders 0–24 a year and units per reorder 1–100,000 (whole units).';
+    }
+    if (M.classKey === 'retailerThin'){
+      return 'Retailer margin is <b>' + p1(M.inp.retailerPct, 1) + '</b> of the <b>' + usd(M.msrp, 2) + '</b> MSRP — <b>' + usd(M.retailerProfit, 2) + '</b> a unit against the 45% line (<b>' + usd(M.retailerAtLine, 2) + '</b>). Wholesale margin is still <b>' + p1(M.marginPct, 1) + '</b> of net realized and the other gates pass.';
+    }
+    if (M.classKey === 'distHigh'){
+      return 'The distributor takes <b>' + p1(M.inp.distPct, 1) + '</b> of wholesale — <b>' + usd(M.distributorCut, 2) + '</b> a unit against the 20% line (<b>' + usd(DIST_LINE / 100 * M.W, 2) + '</b>). Wholesale margin is still <b>' + p1(M.marginPct, 1) + '</b> of net realized and the other gates pass.';
+    }
+    if (M.classKey === 'promoHigh'){
+      return 'Promo funding is <b>' + p1(M.inp.promoPct, 1) + '</b> of wholesale — <b>' + usd(M.promoFunding, 2) + '</b> a unit against the 10% line (<b>' + usd(PROMO_LINE / 100 * M.W, 2) + '</b>). Wholesale margin is still <b>' + p1(M.marginPct, 1) + '</b> of net realized and the other gates pass.';
+    }
+    if (M.classKey === 'moqShort'){
+      return 'The opening order is <b>' + ints(M.O) + '</b> units against a <b>' + ints(M.MOQ) + '</b>-unit MOQ — <b>' + ints(M.openUnitsShort) + '</b> units short. Wholesale margin is <b>' + p1(M.marginPct, 1) + '</b> of net realized and the other gates pass.';
+    }
+    if (M.classKey === 'marginThin'){
+      return 'Wholesale margin is <b>' + p1(M.marginPct, 1) + '</b> of net realized — <b>' + usd(M.grossProfit, 2) + '</b> a unit against the 45% line (<b>' + usd(M.profitAtLine, 2) + '</b>).';
+    }
+    if (M.classKey === 'thinData'){
+      return 'Only <b>' + ints(M.S) + '</b> stockists a year — under the 10-stockist line where one stockist is <b>' + p1(100.0 / M.S, 1) + '</b> of the annual program. The five gates pass as arithmetic.';
+    }
+    return '<b>' + ints(M.S) + '</b> new stockists a year at a ' + ints(M.O) + '-unit opening order and ' + num(M.RO, 1) + ' reorders of ' + ints(M.RU) + ' units is <b>' + ints(M.programUnits) + '</b> units: <b>' + usd(M.programList) + '</b> of wholesale list value and <b>' + usd(M.programRealized) + '</b> realized. Landed cost <b>' + usd(M.programCogs) + '</b> leaves <b>' + usd(M.programProfit) + '</b> — <b>' + p1(M.programMarginPct, 1) + '</b> of realized wholesale. Per unit the line sheet keeps <b>' + usd(M.realized, 2) + '</b> and <b>' + usd(M.grossProfit, 2) + '</b> of gross profit (<b>' + p1(M.marginPct, 1) + '</b>) on a <b>' + usd(M.W, 2) + '</b> wholesale price; the retailer has <b>' + p1(M.inp.retailerPct, 1) + '</b> of the <b>' + usd(M.msrp, 2) + '</b> MSRP (<b>' + usd(M.retailerProfit, 2) + '</b>) and the opening order clears the <b>' + ints(M.MOQ) + '</b>-unit MOQ at <b>' + ints(M.O) + '</b> units.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5 && M.classKey === 'thinData') return {txt: '5 OF 5 GATES PASS · THIN DATA', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Wholesale margin</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var rMargin = M.marginPct == null || M.marginPct <= 0 ? 0 : clamp(M.marginPct / MARGIN_LINE, 0, 1);
+    var rRetail = M.inp.retailerPct <= 0 ? 0 : clamp(M.inp.retailerPct / RETAIL_LINE, 0, 1);
+    var rDist = M.inp.distPct <= 1e-9 ? 1 : clamp(DIST_LINE / M.inp.distPct, 0, 1);
+    var rPromo = M.inp.promoPct <= 1e-9 ? 1 : clamp(PROMO_LINE / M.inp.promoPct, 0, 1);
+    var rOpen = clamp(M.O / M.MOQ, 0, 1);
+    var rows = [
+      ['Wholesale margin', M.g1, rMargin, p1(M.marginPct, 1) + ' vs 45%'],
+      ['Retailer margin', M.g2, rRetail, p1(M.inp.retailerPct, 1) + ' vs 45%'],
+      ['Distributor cut', M.g3, rDist, p1(M.inp.distPct, 1) + ' vs 20%'],
+      ['Promo funding', M.g4, rPromo, p1(M.inp.promoPct, 1) + ' vs 10%'],
+      ['Opening order', M.g5, rOpen, ints(M.O) + ' vs ' + ints(M.MOQ) + ' MOQ']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    var f = fitFs(msg, fs || 11, W - 16);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + f.toFixed(1) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(5.5, fs * maxW / w);
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73', C_BLUE = '#4a6b8a';
+
+  function textBox(s, x, y, fs, anchor){
+    var w = tw(s, fs);
+    var l = anchor === 'middle' ? x - w / 2 : (anchor === 'end' ? x - w : x);
+    return {l: l, r: l + w, t: y - fs, b: y};
+  }
+  function boxOverlap(a, b, pad){
+    pad = pad || 0;
+    return !(a.r + pad < b.l || b.r + pad < a.l || a.b + pad < b.t || b.b + pad < a.t);
+  }
+
+  // ---- chart 1: where the MSRP goes (per unit) ----
+  function msrpBars(M){
+    var base = M.msrp;
+    function sh(v){ return base > 1e-9 ? v / base * 100 : 0; }
+    return [
+      {label: 'Retailer margin', v: M.retailerProfit, share: sh(M.retailerProfit), col: C_GREEN},
+      {label: 'Brand gross profit', v: M.grossProfit, share: sh(M.grossProfit), col: C_DARK},
+      {label: 'Landed cost', v: M.c, share: sh(M.c), col: C_GREY},
+      {label: 'Promo funding', v: M.promoFunding, share: sh(M.promoFunding), col: C_AMBER},
+      {label: 'Returns allowance', v: M.returnsAllowance, share: sh(M.returnsAllowance), col: C_BLUE},
+      {label: 'Distributor cut', v: M.distributorCut, share: sh(M.distributorCut), col: C_RED}
+    ];
+  }
+
+  function msrpSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 176 : 214;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see where the MSRP goes.', compact ? 10 : 11);
+    var bars = msrpBars(M);
+    var fsT = compact ? 6.8 : 9.6, fsL = compact ? 6.6 : 9.2, fsV = compact ? 6.2 : 8.8, fsA = compact ? 6.0 : 8.0;
+    var title = 'WHERE THE ' + usd(M.msrp, 2) + ' MSRP GOES — PER UNIT';
+    var y0 = compact ? 20 : 24, y1 = H - (compact ? 4 : 6);
+    var rowH = (y1 - y0) / bars.length;
+    var labelX = compact ? 5 : 6;
+    var barL = compact ? 84 : 118;
+    var barR = compact ? 252 : 480;
+    var valR = W - (compact ? 5 : 6);
+    var bh = Math.min(compact ? 9 : 12, rowH - (compact ? 8 : 9));
+    var s = svgOpen(W, H, 'Where the MSRP goes per unit: retailer margin ' + usd(M.retailerProfit, 2) + ', brand gross profit ' + usd(M.grossProfit, 2) + ', landed cost ' + usd(M.c, 2) + ', promo funding ' + usd(M.promoFunding, 2) + ', returns allowance ' + usd(M.returnsAllowance, 2) + ', distributor cut ' + usd(M.distributorCut, 2) + '.');
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+    bars.forEach(function(b, i){
+      var yc = y0 + rowH * (i + 0.5);
+      var yTop = yc - bh / 2;
+      var lab = b.label;
+      s += txt(labelX, yc + fsL * 0.35, lab, fitFs(lab, fsL, barL - labelX - 2), '#2d2d33');
+      s += '<rect x="' + barL + '" y="' + yTop.toFixed(1) + '" width="' + (barR - barL) + '" height="' + bh + '" fill="#f3f1ec" stroke="#dcd9d3" stroke-width="0.6"></rect>';
+      var len = clamp(b.share / 100, 0, 1) * (barR - barL);
+      if (len > 0.2){
+        s += '<rect x="' + barL + '" y="' + yTop.toFixed(1) + '" width="' + len.toFixed(1) + '" height="' + bh + '" fill="' + b.col + '"></rect>';
+      }
+      var vlab = usd(b.v, 2) + ' · ' + p1(b.share, 1);
+      var fv = fitFs(vlab, fsV, valR - barR - 2);
+      s += txt(valR, yc + fsV * 0.35, vlab, fv, '#2d2d33', 'end');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function msrpNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see where the MSRP goes.';
+    var b = msrpBars(M);
+    function part(x){ return usd(x.v, 2) + ' of ' + x.label.toLowerCase() + ' (' + p1(x.share, 1) + ')'; }
+    return 'Per unit, the ' + usd(M.msrp, 2) + ' shelf price splits into ' + part(b[0]) + ', ' + part(b[1]) + ', ' + part(b[2]) + ', ' + part(b[3]) + ', ' + part(b[4]) + ' and ' + part(b[5]) + '. The opening-order discount is a one-time cut on the first order and is not in this unit stack.';
+  }
+
+  // ---- chart 2: wholesale gross profit at every wholesale price ----
+  function gpAt(M, w){
+    return w * M.k - M.c;
+  }
+
+  function priceSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 176 : 214;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see the wholesale gross profit at every wholesale price.', compact ? 10 : 11);
+    var xmax = Math.max(2 * M.W, 2);
+    var v0 = gpAt(M, 0), vX = gpAt(M, xmax);
+    var lo = Math.min(0, v0, vX), hi = Math.max(0, v0, vX);
+    if (Math.abs(hi - lo) < 1e-9) hi = lo + 1;
+    hi = hi + (hi - lo) * 0.10;
+    var x0 = compact ? 44 : 58, x1 = W - (compact ? 8 : 12);
+    var yTop = compact ? 30 : 36, yBase = H - (compact ? 26 : 30);
+    function xp(w){ return x0 + clamp(w / xmax, 0, 1) * (x1 - x0); }
+    function yp(v){ return yBase - clamp((v - lo) / (hi - lo), 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsA = compact ? 6.2 : 8.4, fsL = compact ? 6.6 : 9;
+    var title = 'WHOLESALE GROSS PROFIT AT EVERY WHOLESALE PRICE';
+    var s = svgOpen(W, H, 'Wholesale gross profit at every wholesale price: at ' + usd(M.W, 2) + ' wholesale the line earns ' + usd(M.grossProfit, 2) + ' a unit; the 45% margin line sits at ' + (M.wholesaleMin != null ? usd(M.wholesaleMin, 2) : 'no level') + '.');
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+
+    s += '<line x1="' + x0 + '" y1="' + yBase + '" x2="' + x1 + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var yz = yp(0);
+    s += '<line x1="' + x0 + '" y1="' + yz.toFixed(1) + '" x2="' + x1 + '" y2="' + yz.toFixed(1) + '" stroke="#b9b4ab" stroke-width="1" stroke-dasharray="2 3"></line>';
+
+    if (M.wholesaleMin != null && M.wholesaleMin > 0 && M.wholesaleMin < xmax){
+      var xb = xp(M.wholesaleMin);
+      s += '<line x1="' + xb.toFixed(1) + '" y1="' + yTop + '" x2="' + xb.toFixed(1) + '" y2="' + yBase + '" stroke="' + C_AMBER + '" stroke-width="1" stroke-dasharray="2 3"></line>';
+    }
+    var N = 48, pts = [];
+    for (var i = 0; i <= N; i++){
+      var ww = xmax * i / N;
+      pts.push(xp(ww).toFixed(1) + ',' + yp(gpAt(M, ww)).toFixed(1));
+    }
+    s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + C_DARK + '" stroke-width="' + (compact ? 1.6 : 2) + '"></polyline>';
+
+    var placed = [];
+    function ylab(v, str){
+      var yy = yp(v);
+      var box = textBox(str, x0 - 4, yy + fsA * 0.35, fsA, 'end');
+      if (box.t < yTop - fsA || box.b > yBase + fsA * 0.5 || box.l < 1) return;
+      for (var j = 0; j < placed.length; j++){ if (boxOverlap(box, placed[j], 1.5)) return; }
+      placed.push(box);
+      s += txt(x0 - 4, yy + fsA * 0.35, str, fsA, '#8e8981', 'end');
+    }
+    ylab(hi, axisUsd(hi));
+    ylab(0, '$0');
+    if (lo < 0) ylab(lo, axisUsd(lo));
+
+    var ty = yBase + (compact ? 10 : 12);
+    [[0, '$0'], [xmax / 2, axisUsd(xmax / 2)], [xmax, axisUsd(xmax)]].forEach(function(t){
+      var px = xp(t[0]);
+      var anchor = t[0] === 0 ? 'start' : (t[0] === xmax ? 'end' : 'middle');
+      var tx = t[0] === xmax ? Math.min(px, x1) : px;
+      var bx = textBox(t[1], tx, ty, fsA, anchor);
+      if (bx.l < 1 || bx.r > W - 1) return;
+      var hit = false;
+      for (var j = 0; j < placed.length; j++){ if (boxOverlap(bx, placed[j], 1)) hit = true; }
+      if (hit) return;
+      s += txt(tx, ty, t[1], fsA, '#8e8981', anchor);
+      placed.push(bx);
+    });
+
+    var xt = xp(M.W), yt = yp(M.grossProfit);
+    var okDot = M.g1 && M.g2;
+    s += '<circle cx="' + xt.toFixed(1) + '" cy="' + yt.toFixed(1) + '" r="' + (compact ? 3 : 4) + '" fill="' + (okDot ? C_GREEN : C_RED) + '" stroke="#ffffff" stroke-width="1"></circle>';
+
+    var lab = usd(M.W, 2) + ' → ' + usd(M.grossProfit, 2);
+    var fl = fitFs(lab, fsL, (x1 - x0) * 0.48);
+    var gap = compact ? 5 : 6;
+    var cands = [
+      {x: xt + 6, y: yt - gap, anchor: 'start'},
+      {x: xt - 6, y: yt - gap, anchor: 'end'},
+      {x: xt + 6, y: yt + fsL + 4, anchor: 'start'},
+      {x: xt - 6, y: yt + fsL + 4, anchor: 'end'}
+    ];
+    function fits(c){
+      var b = textBox(lab, c.x, c.y, fl, c.anchor);
+      if (b.l < x0 - 4 || b.r > x1 + 2 || b.t < yTop - 2 || b.b > yBase - 1) return false;
+      if (xt >= b.l - 4 && xt <= b.r + 4 && yt >= b.t - 4 && yt <= b.b + 4) return false;
+      for (var j = 0; j < placed.length; j++){ if (boxOverlap(b, placed[j], 2)) return false; }
+      for (var q2 = 0; q2 <= 48; q2++){
+        var kk2 = xmax * q2 / 48;
+        var cx = xp(kk2), cy = yp(gpAt(M, kk2));
+        if (cx >= b.l - 3 && cx <= b.r + 3 && cy >= b.t - 3 && cy <= b.b + 3) return false;
+      }
+      return true;
+    }
+    var pick = null, pickBox = null;
+    for (var ci = 0; ci < cands.length; ci++){
+      if (fits(cands[ci])){ pick = cands[ci]; pickBox = textBox(lab, pick.x, pick.y, fl, pick.anchor); break; }
+    }
+    if (!pick){
+      pick = {x: xt + 6, y: yt - gap, anchor: 'start'};
+      if (pick.x + tw(lab, fl) > x1 - 1){ pick.x = xt - 6; pick.anchor = 'end'; }
+      pickBox = textBox(lab, pick.x, pick.y, fl, pick.anchor);
+    }
+    s += txt(pick.x, pick.y, lab, fl, okDot ? '#204d33' : '#8a3520', pick.anchor, '600');
+    placed.push(pickBox);
+
+    if (M.wholesaleMin != null && M.wholesaleMin > 0 && M.wholesaleMin < xmax){
+      var blab = '45% line ' + usd(M.wholesaleMin, 2);
+      var fb = fitFs(blab, fsA, (x1 - x0) * 0.5);
+      var bx2 = xp(M.wholesaleMin), by = yTop + fsA - 1;
+      var banchor = 'middle';
+      if (bx2 - tw(blab, fb) / 2 < x0) banchor = 'start';
+      if (bx2 + tw(blab, fb) / 2 > x1) banchor = 'end';
+      var bbox = textBox(blab, bx2, by, fb, banchor);
+      var okb = !(bbox.l < 0 || bbox.r > W);
+      for (var pi = 0; pi < placed.length; pi++){ if (boxOverlap(bbox, placed[pi], 2)) okb = false; }
+      if (okb){
+        for (var q3 = 0; q3 <= 48; q3++){
+          var kk3 = xmax * q3 / 48;
+          var cxx = xp(kk3), cyy = yp(gpAt(M, kk3));
+          if (cxx >= bbox.l - 2 && cxx <= bbox.r + 2 && cyy >= bbox.t - 2 && cyy <= bbox.b + 2){ okb = false; break; }
+        }
+      }
+      if (okb){
+        var tx2 = bbox.l < x0 ? x0 + 2 : bx2;
+        var an2 = bbox.l < x0 ? 'start' : banchor;
+        var bx3 = textBox(blab, tx2, by, fb, an2);
+        s += '<rect x="' + (bx3.l - 1.5).toFixed(1) + '" y="' + (bx3.t - 1).toFixed(1) + '" width="' + (bx3.r - bx3.l + 3).toFixed(1) + '" height="' + (bx3.b - bx3.t + 2).toFixed(1) + '" fill="#ffffff"></rect>';
+        s += txt(tx2, by, blab, fb, C_AMBER, an2);
+        placed.push(bbox);
+      }
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function priceNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the wholesale gross profit at every wholesale price.';
+    var be = M.k > 1e-12 ? M.c / M.k : null;
+    return 'Wholesale gross profit per unit against the wholesale price, at this landed cost and these allowances: gross profit = wholesale × (1 − distributor − promo − returns) − landed cost. The line crosses zero at ' + (be != null ? usd(be, 2) : '—') + ' and the amber dashed line is the 45% margin line at ' + (M.wholesaleMin != null ? usd(M.wholesaleMin, 2) : '—') + '. The dot is your line sheet: ' + usd(M.W, 2) + ' → ' + usd(M.grossProfit, 2) + ' (' + p1(M.marginPct, 1) + ').';
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + esc(mult_(r.mult)) + '</td><td>' + esc(usd(r.wholesale, 2)) + '</td><td class="hide-sm">' + esc(r.margin == null ? '—' : p1(r.margin, 1)) + '</td><td class="hide-sm">' + esc(usd(r.msrp, 2)) + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the wholesale multiple ladder.';
+    return 'The same line sheet at 1.25× to 4.0× the ' + usd(M.c, 2) + ' landed cost (the ladder fixes the retailer margin, distributor, promo and returns allowances). Wholesale gross profit = wholesale × (1 − distributor − promo − returns) − landed cost; margin = gross profit ÷ net realized. A row is CLEAR while all five gates pass at that price — wholesale margin ≥ 45% of net realized, retailer margin ≥ 45% of MSRP, distributor ≤ 20%, promo ≤ 10% and the opening order ≥ MOQ. YOURS is the ' + mult_(M.wholesaleMultiple) + ' wholesale price you entered: ' + usd(M.W, 2) + ', ' + usd(M.grossProfit, 2) + ' gross profit, ' + p1(M.marginPct, 1) + ' margin. The 45% line holds from ' + (M.wholesaleMin != null ? usd(M.wholesaleMin, 2) : '—') + ' a unit (' + (M.wholesaleMin != null ? mult_(M.wholesaleMin / M.c) : '—') + ' landed) up.';
+  }
+
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ledger.forEach(function(r){
+      var sign = (r[4] === 'total' || r[4] === 'net') ? 'net' : (r[4] === 'plus' ? '+' : (r[4] === 'base' ? 'base' : '−'));
+      out += '<tr class=""><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td class="hide-sm">' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the ledger.';
+    var I = M.inp;
+    return 'The line sheet at ' + ints(M.S) + ' stockists a year: ' + ints(M.programUnits) + ' units and ' + usd(M.programList) + ' of wholesale list value. Distributor ' + usd(M.programDist) + ' (' + p1(M.shareOfMsrpDist, 1) + '), promo ' + usd(M.programPromo) + ' (' + p1(M.shareOfMsrpPromo, 1) + '), returns allowance ' + usd(M.programReturns) + ' (' + p1(M.shareOfMsrpReturns, 1) + ') and the opening-order discount ' + usd(M.programFirstDisc) + ' (' + p1(M.shareOfMsrpFirstDisc, 1) + ') → ' + usd(M.programRealized) + ' realized (' + p1(M.shareOfMsrpRealized, 1) + ' of the ' + usd(M.programMsrpValue) + ' shelf value). Landed cost ' + usd(M.programCogs) + ' leaves ' + usd(M.programProfit) + ' — ' + usd(M.avgProfitPerUnit, 2) + ' a unit, ' + p1(M.shareOfMsrpProfit, 1) + ' of the shelf price and ' + p1(M.programMarginPct, 1) + ' of realized wholesale. On a reorder unit (no opening discount) gross profit is ' + usd(M.grossProfit, 2) + ', ' + p1(M.marginPct, 1) + ' of ' + usd(M.realized, 2) + ' net realized. The last line is the opening order: ' + ints(M.O) + ' units after the ' + p1(I.firstDiscPct, 1) + ' first-order discount leave ' + usd(M.openProfitPerUnit, 2) + ' a unit and ' + usd(M.openProfit) + ' a stockist.';
+  }
+
+  function unitHtml(M){
+    if (!M.ok) return '<tr><td colspan="2">—</td></tr>';
+    var out = '';
+    M.unitRows.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function unitNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the unit economics.';
+    return 'One unit, one stockist, one year. A ' + usd(M.W, 2) + ' wholesale price on a ' + usd(M.msrp, 2) + ' MSRP: the retailer keeps ' + usd(M.retailerProfit, 2) + ' (' + p1(M.inp.retailerPct, 1) + '), the distributor ' + usd(M.distributorCut, 2) + ' (' + p1(M.inp.distPct, 1) + '), promo funding ' + usd(M.promoFunding, 2) + ', the returns allowance ' + usd(M.returnsAllowance, 2) + ' — net realized ' + usd(M.realized, 2) + ' a unit (' + p1(M.brandSharePct, 1) + ' of the shelf price), ' + usd(M.grossProfit, 2) + ' of gross profit (' + p1(M.marginPct, 1) + '). Landed cost is a ' + mult_(M.wholesaleMultiple) + ' wholesale multiple, a ' + mult_(M.realizedMultiple) + ' realized multiple and a ' + mult_(M.msrpMultiple) + ' MSRP multiple. A new stockist opens with ' + ints(M.O) + ' units — ' + usd(M.openRealized) + ' realized, ' + usd(M.openProfit) + ' gross profit — then reorders ' + ints(M.RU) + ' units ' + num(M.RO, 1) + ' times a year; ' + ints(M.S) + ' stockists a year is ' + ints(M.programUnits) + ' units, ' + usd(M.programRealized) + ' realized and ' + usd(M.programProfit) + ' of gross profit.';
+  }
+
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    M.levers.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function leverNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the break-even levers.';
+    return 'Each lever is solved at the 45% margin line with everything else as entered. The wholesale price can fall to ' + (M.wholesaleMin != null ? usd(M.wholesaleMin, 2) : 'none') + ' (you charge ' + usd(M.W, 2) + ') and the landed cost can rise to ' + (M.cogsMax != null ? usd(M.cogsMax, 2) : 'none') + ' (you pay ' + usd(M.c, 2) + '). The distributor margin could run to ' + (M.distMaxPct != null ? p1(M.distMaxPct, 1) : 'none') + ' (you pay ' + p1(M.inp.distPct, 1) + '), promo funding to ' + (M.promoMaxPct != null ? p1(M.promoMaxPct, 1) : 'none') + ' (you fund ' + p1(M.inp.promoPct, 1) + ') and the returns allowance to ' + (M.returnMaxPct != null ? p1(M.returnMaxPct, 1) : 'none') + ' (you allow ' + p1(M.inp.returnPct, 1) + '). A 45% retailer margin needs an MSRP of at least ' + usd(M.msrpMin, 2) + ' (you list ' + usd(M.msrp, 2) + '), and a 4.0× MSRP multiple needs a wholesale price of at least ' + usd(M.wholesaleMinMultiple, 2) + ' (you charge ' + usd(M.W, 2) + '). The opening order clears an MOQ of up to ' + ints(M.moqMax) + ' units (you set ' + ints(M.MOQ) + ').';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'wholesale-linesheet-distributor-margin-msrp-calculator', version: '2026-12-26',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {marginLinePct: MARGIN_LINE, retailerLinePct: RETAIL_LINE, distributorLinePct: DIST_LINE, promoLinePct: PROMO_LINE, minStores: MIN_STORES, msrpMultipleRule: MULT_RULE};
+    o.outputs = {
+      msrp: r2(M.msrp), retailerProfit: r2(M.retailerProfit), distributorCut: r2(M.distributorCut),
+      promoFunding: r2(M.promoFunding), returnsAllowance: r2(M.returnsAllowance), realized: r2(M.realized),
+      grossProfit: r2(M.grossProfit), marginPct: r4(M.marginPct), cutPct: r4(M.cutPct),
+      brandSharePct: r4(M.brandSharePct), wholesaleMultiple: r4(M.wholesaleMultiple),
+      realizedMultiple: r4(M.realizedMultiple), msrpMultiple: r4(M.msrpMultiple),
+      marginRoom: r2(M.marginRoom), retailRoom: r2(M.retailRoom), msrpRoom: r2(M.msrpRoom),
+      profitAtLine: r2(M.profitAtLine), retailerAtLine: r2(M.retailerAtLine),
+      openList: r2(M.openList), openDiscount: r2(M.openDiscount), openInvoice: r2(M.openInvoice),
+      openRealized: r2(M.openRealized), openCogs: r2(M.openCogs), openProfit: r2(M.openProfit),
+      openMarginPct: r4(M.openMarginPct), openProfitPerUnit: r2(M.openProfitPerUnit),
+      openRealizedPerUnit: r2(M.openRealizedPerUnit), openUnitsShort: r2(M.openUnitsShort),
+      reorderList: r2(M.reorderList), reorderRealized: r2(M.reorderRealized), reorderProfit: r2(M.reorderProfit),
+      yearUnits: r2(M.yearUnits), yearList: r2(M.yearList), yearRealized: r2(M.yearRealized),
+      yearCogs: r2(M.yearCogs), yearProfit: r2(M.yearProfit), yearMarginPct: r4(M.yearMarginPct),
+      programUnits: r2(M.programUnits), openUnitsTotal: r2(M.openUnitsTotal),
+      reorderUnitsTotal: r2(M.reorderUnitsTotal), programList: r2(M.programList),
+      programMsrpValue: r2(M.programMsrpValue), programRetailerMargin: r2(M.programRetailerMargin),
+      programDist: r2(M.programDist), programPromo: r2(M.programPromo), programReturns: r2(M.programReturns),
+      programFirstDisc: r2(M.programFirstDisc), programCuts: r2(M.programCuts),
+      programRealized: r2(M.programRealized), programCogs: r2(M.programCogs),
+      programProfit: r2(M.programProfit), programMarginPct: r4(M.programMarginPct),
+      avgRealizedPerUnit: r2(M.avgRealizedPerUnit), avgProfitPerUnit: r2(M.avgProfitPerUnit),
+      avgCutsPerUnit: r2(M.avgCutsPerUnit), avgFirstDiscPerUnit: r2(M.avgFirstDiscPerUnit),
+      shareOfMsrpCuts: r4(M.shareOfMsrpCuts), shareOfMsrpFirstDisc: r4(M.shareOfMsrpFirstDisc),
+      shareOfMsrpRealized: r4(M.shareOfMsrpRealized), shareOfMsrpCogs: r4(M.shareOfMsrpCogs),
+      shareOfMsrpProfit: r4(M.shareOfMsrpProfit), shareOfMsrpRetailer: r4(M.shareOfMsrpRetailer),
+      shareOfMsrpPromo: r4(M.shareOfMsrpPromo), shareOfMsrpReturns: r4(M.shareOfMsrpReturns), shareOfMsrpDist: r4(M.shareOfMsrpDist),
+      wholesaleMin: r4(M.wholesaleMin), cogsMax: r4(M.cogsMax), distMaxPct: r4(M.distMaxPct),
+      promoMaxPct: r4(M.promoMaxPct), returnMaxPct: r4(M.returnMaxPct), msrpMin: r4(M.msrpMin),
+      wholesaleMinMultiple: r4(M.wholesaleMinMultiple), cogsMaxMultiple: r4(M.cogsMaxMultiple),
+      moqMax: r2(M.moqMax), gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null,
+      primaryIssue: M.classKey
+    };
+    o.gates = {wholesaleMargin: M.g1, retailerMargin: M.g2, distributor: M.g3, promoFunding: M.g4, openingOrder: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {multiple: r4(r.mult), wholesale: r2(r.wholesale), realized: r2(r.realized), grossProfit: r2(r.grossProfit),
+        marginPct: r4(r.margin), msrp: r2(r.msrp), clear: r.clear, yours: r.yours, gates: r.gates};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvCells(M){
+    return [M.msrp, M.retailerProfit, M.distributorCut, M.promoFunding, M.returnsAllowance, M.realized,
+      M.grossProfit, M.marginPct, M.brandSharePct, M.wholesaleMultiple, M.realizedMultiple, M.msrpMultiple,
+      M.openList, M.openInvoice, M.openRealized, M.openProfit, M.openProfitPerUnit,
+      M.programUnits, M.programList, M.programRealized, M.programCogs, M.programProfit, M.programMarginPct,
+      M.wholesaleMin, M.cogsMax, M.distMaxPct, M.promoMaxPct, M.returnMaxPct, M.msrpMin,
+      M.wholesaleMinMultiple, M.moqMax];
+  }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Wholesale line-sheet, distributor margin & MSRP stack calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    FIELD_IDS.forEach(function(id){ row(id, M.inp[id]); });
+    row('msrp', M.msrp.toFixed(2));
+    row('retailer_profit', M.retailerProfit.toFixed(2));
+    row('distributor_cut', M.distributorCut.toFixed(2));
+    row('promo_funding', M.promoFunding.toFixed(2));
+    row('returns_allowance', M.returnsAllowance.toFixed(2));
+    row('net_realized', M.realized.toFixed(2));
+    row('gross_profit', M.grossProfit.toFixed(2));
+    row('wholesale_margin_pct', M.marginPct == null ? '' : M.marginPct.toFixed(4));
+    row('brand_share_of_msrp_pct', M.brandSharePct == null ? '' : M.brandSharePct.toFixed(4));
+    row('wholesale_multiple', M.wholesaleMultiple.toFixed(4));
+    row('realized_multiple', M.realizedMultiple.toFixed(4));
+    row('msrp_multiple', M.msrpMultiple == null ? '' : M.msrpMultiple.toFixed(4));
+    row('open_order_list', M.openList.toFixed(2));
+    row('open_order_invoice', M.openInvoice.toFixed(2));
+    row('open_order_realized', M.openRealized.toFixed(2));
+    row('open_order_profit', M.openProfit.toFixed(2));
+    row('open_order_profit_per_unit', M.openProfitPerUnit.toFixed(2));
+    row('program_units', M.programUnits.toFixed(1));
+    row('program_list_value', M.programList.toFixed(2));
+    row('program_realized', M.programRealized.toFixed(2));
+    row('program_cogs', M.programCogs.toFixed(2));
+    row('program_gross_profit', M.programProfit.toFixed(2));
+    row('program_margin_pct', M.programMarginPct == null ? '' : M.programMarginPct.toFixed(4));
+    row('min_wholesale', M.wholesaleMin == null ? '' : M.wholesaleMin.toFixed(4));
+    row('max_landed_cost', M.cogsMax == null ? '' : M.cogsMax.toFixed(4));
+    row('max_distributor_pct', M.distMaxPct == null ? '' : M.distMaxPct.toFixed(4));
+    row('max_promo_pct', M.promoMaxPct == null ? '' : M.promoMaxPct.toFixed(4));
+    row('max_returns_pct', M.returnMaxPct == null ? '' : M.returnMaxPct.toFixed(4));
+    row('min_msrp', M.msrpMin == null ? '' : M.msrpMin.toFixed(2));
+    row('min_wholesale_for_4x', M.wholesaleMinMultiple.toFixed(4));
+    row('max_moq', M.moqMax.toFixed(0));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('multiple,wholesale,gross_profit,margin_pct,msrp,read');
+    M.ladder.forEach(function(r){
+      L.push([r.mult.toFixed(4), r.wholesale.toFixed(2), r.grossProfit.toFixed(2),
+        r.margin == null ? '' : r.margin.toFixed(1), r.msrp == null ? '' : r.msrp.toFixed(2),
+        r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')].join(','));
+    });
+    L.push('');
+    L.push('line,per_unit,per_year,pct_of_msrp,sign');
+    M.ledger.forEach(function(r){
+      function numf(s){ return s.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }).replace(/,/g, '') || '0'; }
+      L.push(['"' + r[0] + '"', numf(r[1]), numf(r[2]), r[3].replace('%', ''), r[4]].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) return '**Wholesale line-sheet calculator — inputs incomplete**';
+    L.push('**Wholesale line sheet: ' + usd(I.wholesale, 2) + ' wholesale on a ' + usd(M.msrp, 2) + ' MSRP · ' + p1(I.retailerPct, 1) + ' retailer margin · ' + p1(I.distPct, 1) + ' distributor · ' + p1(I.promoPct, 1) + ' promo · ' + p1(I.returnPct, 1) + ' returns · ' + usd(I.cogs, 2) + ' landed cost · ' + p1(I.firstDiscPct, 1) + ' opening-order discount · MOQ ' + ints(I.moq) + ' · opening order ' + ints(I.openUnits) + ' · ' + ints(I.stores) + ' stockists**');
+    L.push('');
+    L.push('- MSRP **' + usd(M.msrp, 2) + '** · wholesale **' + usd(M.W, 2) + '** · landed **' + usd(M.c, 2) + '** · net realized **' + usd(M.realized, 2) + '** (' + p1(M.brandSharePct, 1) + ' of MSRP)');
+    L.push('- Wholesale gross profit **' + usd(M.grossProfit, 2) + '** a unit (' + p1(M.marginPct, 1) + ' of net realized) · retailer margin **' + p1(I.retailerPct, 1) + '** (' + usd(M.retailerProfit, 2) + ') · distributor **' + p1(I.distPct, 1) + '** (' + usd(M.distributorCut, 2) + ')');
+    L.push('- Multiples: **' + mult_(M.wholesaleMultiple) + '** wholesale · ' + mult_(M.realizedMultiple) + ' realized · **' + mult_(M.msrpMultiple) + '** MSRP on landed');
+    L.push('- Opening order **' + usd(M.openList, 2) + '** list (' + ints(M.O) + ' units vs ' + ints(M.MOQ) + ' MOQ) · annual program **' + ints(M.programUnits) + '** units · **' + usd(M.programProfit) + '** gross profit');
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('**Wholesale multiple ladder**');
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      L.push('- ' + mult_(r.mult) + ' landed: wholesale ' + usd(r.wholesale, 2) + ' · gross profit ' + usd(r.grossProfit, 2) + ' · margin ' + (r.margin == null ? '—' : p1(r.margin, 1)) + ' · MSRP ' + usd(r.msrp, 2) + ' · ' + read);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Wholesale Line-Sheet, Distributor Margin & MSRP Stack Calculator — https://hmadae.github.io/tools/wholesale-linesheet-distributor-margin-msrp-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  var STAT_IDS = ['st-margin', 'st-margin-s', 'st-net', 'st-net-s', 'st-wholesale', 'st-wholesale-s',
+    'st-msrp', 'st-msrp-s', 'st-multiple', 'st-multiple-s', 'st-dist', 'st-dist-s',
+    'st-opening', 'st-opening-s', 'st-annual', 'st-annual-s'];
+
+  function renderAllEmpty(){
+    STAT_IDS.forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('msrp-chart', msrpSvg(M, {compact: false})); setText('msrp-note', msrpNote(M));
+      setHtml('price-chart', priceSvg(M, {compact: false})); setText('price-note', priceNote(M));
+      setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+      setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+      setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+      setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, msrpSvg(M, {compact: false}), priceSvg(M, {compact: false}));
+      return;
+    }
+    var I = M.inp;
+
+    setText('st-margin', p1(M.marginPct, 1));
+    setText('st-margin-s', 'line 45% · ' + usd(Math.abs(M.marginRoom), 2) + (M.marginRoom >= 0 ? ' of room' : ' short') + ' · ' + usd(M.grossProfit, 2) + ' a unit');
+    setCls('stat-margin', 'stat ' + (M.g1 ? 'is-pos' : 'is-neg'));
+
+    setText('st-net', usd(M.realized, 2));
+    setText('st-net-s', 'after ' + p1(M.cutPct, 1) + ' of distributor, promo & returns · ' + p1(M.brandSharePct, 1) + ' of MSRP');
+    setCls('stat-net', 'stat');
+
+    setText('st-wholesale', usd(M.W, 2));
+    setText('st-wholesale-s', mult_(M.wholesaleMultiple) + ' landed · ' + usd(M.grossProfit, 2) + ' gross profit a unit');
+    setCls('stat-wholesale', 'stat');
+
+    setText('st-msrp', usd(M.msrp, 2));
+    setText('st-msrp-s', 'retailer margin ' + p1(I.retailerPct, 1) + ' = ' + usd(M.retailerProfit, 2) + ' a unit');
+    setCls('stat-msrp', 'stat ' + (M.g2 ? 'is-pos' : 'is-neg'));
+
+    setText('st-multiple', mult_(M.msrpMultiple));
+    setText('st-multiple-s', usd(M.msrp, 2) + ' ÷ ' + usd(M.c, 2) + ' landed · rule 4.0×');
+    setCls('stat-multiple', 'stat');
+
+    setText('st-dist', p1(I.distPct, 1));
+    setText('st-dist-s', usd(M.distributorCut, 2) + ' a unit · line 20% (' + usd(DIST_LINE / 100 * M.W, 2) + ')');
+    setCls('stat-dist', 'stat ' + (M.g3 ? 'is-pos' : 'is-neg'));
+
+    setText('st-opening', usd(M.openList, 2));
+    setText('st-opening-s', ints(M.O) + ' units vs ' + ints(M.MOQ) + ' MOQ · ' + p1(I.firstDiscPct, 1) + ' discount · ' + usd(M.openProfit) + ' profit');
+    setCls('stat-opening', 'stat ' + (M.g5 ? 'is-pos' : 'is-neg'));
+
+    setText('st-annual', usd(M.programProfit));
+    setText('st-annual-s', ints(M.programUnits) + ' units · ' + ints(M.S) + ' stockists · ' + p1(M.programMarginPct, 1) + ' of realized');
+    setCls('stat-annual', 'stat');
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('msrp-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var mHtml = msrpSvg(M, {compact: compact});
+    var pHtml = priceSvg(M, {compact: compact});
+    setHtml('msrp-chart', mHtml); setText('msrp-note', msrpNote(M));
+    setHtml('price-chart', pHtml); setText('price-note', priceNote(M));
+
+    setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+    setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+    setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+    setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, msrpSvg(M, {compact: false}), priceSvg(M, {compact: false}));
+  }
+
+  function printLedgerRows(M){
+    return [
+      ['MSRP — shelf price', usd(M.msrp, 2), usd(M.programMsrpValue), p1(100, 1)],
+      ['Retailer margin (' + p1(M.inp.retailerPct, 1) + ')', usd(M.retailerProfit, 2), usd(M.programRetailerMargin), p1(M.shareOfMsrpRetailer, 1)],
+      ['Wholesale list price', usd(M.W, 2), usd(M.programList), p1(M.programMsrpValue > 1e-9 ? M.programList / M.programMsrpValue * 100 : 0, 1)],
+      ['Distributor + promo + returns', usd(M.avgCutsPerUnit, 2), usd(M.programCuts), p1(M.shareOfMsrpCuts, 1)],
+      ['Opening-order discount (first order)', usd(M.avgFirstDiscPerUnit, 2), usd(M.programFirstDisc), p1(M.shareOfMsrpFirstDisc, 1)],
+      ['Net realized wholesale', usd(M.avgRealizedPerUnit, 2), usd(M.programRealized), p1(M.shareOfMsrpRealized, 1)],
+      ['Landed cost', usd(M.c, 2), usd(M.programCogs), p1(M.shareOfMsrpCogs, 1)],
+      ['Wholesale gross profit', usd(M.avgProfitPerUnit, 2), usd(M.programProfit), p1(M.shareOfMsrpProfit, 1)]
+    ];
+  }
+
+  function renderPrint(M, msrpHtml, priceHtml){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setHtml('pr-verdict', '—');
+      setHtml('pr-msrp', ''); setHtml('pr-price', '');
+      setHtml('pr-ledger', ''); setHtml('pr-ladder', ''); setHtml('pr-unit', ''); setHtml('pr-lever', '');
+      setHtml('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['Landed cost / wholesale price', usd(I.cogs, 2) + ' / ' + usd(I.wholesale, 2)],
+      ['Retailer margin / MSRP', p1(I.retailerPct, 1) + ' / ' + usd(M.msrp, 2)],
+      ['Distributor / promo / returns', p1(I.distPct, 1) + ' / ' + p1(I.promoPct, 1) + ' / ' + p1(I.returnPct, 1)],
+      ['Opening discount / MOQ', p1(I.firstDiscPct, 1) + ' / ' + ints(M.MOQ) + ' units'],
+      ['Opening order / stockists', ints(M.O) + ' units / ' + ints(M.S)],
+      ['Reorders / reorder units', num(I.reorders, 1) + ' / ' + ints(M.RU)]
+    ];
+    var outRows = [
+      ['Wholesale margin / net realized', p1(M.marginPct, 1) + ' / ' + usd(M.realized, 2)],
+      ['Wholesale price / MSRP', usd(M.W, 2) + ' / ' + usd(M.msrp, 2)],
+      ['Retailer margin / distributor cut', p1(I.retailerPct, 1) + ' / ' + p1(I.distPct, 1)],
+      ['MSRP multiple / wholesale multiple', mult_(M.msrpMultiple) + ' / ' + mult_(M.wholesaleMultiple)],
+      ['Promo funding / returns allowance', p1(I.promoPct, 1) + ' / ' + p1(I.returnPct, 1)],
+      ['Opening order / MOQ', ints(M.O) + ' / ' + ints(M.MOQ) + ' units'],
+      ['Annual gross profit / units', usd(M.programProfit) + ' / ' + ints(M.programUnits)]
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-msrp', msrpHtml);
+    setHtml('pr-price', priceHtml);
+    var lh = '';
+    printLedgerRows(M).forEach(function(r){
+      lh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[3]) + '</td></tr>';
+    });
+    setHtml('pr-ledger', lh);
+    var rdh = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      rdh += '<tr><td>' + esc(mult_(r.mult)) + '</td><td class="num">' + esc(usd(r.wholesale, 2)) + '</td><td class="num">' + esc(r.margin == null ? '—' : p1(r.margin, 1)) + '</td><td>' + esc(read) + '</td></tr>';
+    });
+    setHtml('pr-ladder', rdh);
+    var uh = '';
+    M.unitRows.forEach(function(r){
+      uh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>';
+    });
+    setHtml('pr-unit', uh);
+    var vh = '';
+    M.levers.forEach(function(r){
+      vh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td></tr>';
+    });
+    setHtml('pr-lever', vh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the ladder and the levers.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__linesheet = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
