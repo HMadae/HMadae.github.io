@@ -1,0 +1,1974 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator — what the campaign leaves after fees, tooling, the deposit and the delivery bill</title>
+<meta name="description" content="Free crowdfunding and pre-order margin calculator: enter backers at close, the average pledge, late pre-orders, the platform fee, payment processing, landed product cost, one-time tooling, wave-1 shipping, the split-shipment share, wave-2 shipping, refunds and the production deposit. Get contribution, margin, cash at close, the delivery bill, cash to delivery, landed cost a unit, refund, shipping and fee shares, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/crowdfunding-preorder-fulfilment-cash-flow-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator">
+<meta property="og:description" content="1,200 backers at $79 raise $109,020 and leave $46,266 — 42.4% of funds raised. Cash at close is $69,631 against a $35,850 delivery bill: $33,781 is self-funded before a late pre-order lands. Five gates, the cash timeline and Fix #1.">
+<meta property="og:url" content="https://hmadae.github.io/tools/crowdfunding-preorder-fulfilment-cash-flow-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-crowdfunding-preorder-fulfilment-cash-flow-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator">
+<meta name="twitter:description" content="Free, no login: backers, average pledge, late pre-orders, platform fee, payment fee, landed cost, tooling, wave-1 shipping, split share, wave-2 shipping, refunds and deposit become contribution, margin, the cash timeline, cash to delivery, eight levers, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-crowdfunding-preorder-fulfilment-cash-flow-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- crowdfunding & pre-order fulfilment, split-shipment & cash-flow margin calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:17px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.7px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.1px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:86px}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Crowdfunding & Pre-Order Fulfilment, Split-Shipment & Cash-Flow Margin Calculator","url":"https://hmadae.github.io/tools/crowdfunding-preorder-fulfilment-cash-flow-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for crowdfunding and pre-order campaigns: enter the backers at campaign close, the average pledge, the late pre-orders after the campaign, the platform fee, the payment processing fee, the landed product cost per unit, the one-time tooling and certification, the wave-1 fulfilment and shipping per unit, the share of backers whose add-on ships separately in a second wave, the second-wave shipping per add-on, the refund and chargeback rate and the production deposit paid at campaign close. Get contribution and margin, funds raised, fees, refunds, landed cost a unit, the cash timeline from the close payout to the delivery bill, cash to delivery, eight break-even levers, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-26","availability":"https://schema.org/InStock"},"featureList":["Inputs: backers at close, average pledge, late pre-orders after the campaign, platform fee, payment processing, landed product cost per unit, one-time tooling and certification, wave-1 fulfilment and shipping per unit, share of backers on the second-wave split shipment, second-wave shipping per add-on, refunds and chargebacks, production deposit paid at campaign close","Funds raised = backers x (1 + late share) x pledge; units = backers x (1 + late share) x (1 - refund rate); contribution = funds raised - platform and payment fees - refunds - product cost - tooling - wave-1 shipping - wave-2 split shipment","Margin = contribution / funds raised; shipping share = shipping / funds raised; fee take = (platform + payment) / funds raised; landed cost per unit = (product cost + shipping + tooling) / units","Cash at close = campaign pledge x (1 - fees) - refunds - tooling - deposit; cash to delivery = cash at close - production balance - shipping = contribution - late pre-order net","Break-even levers at the 25% margin line: minimum pledge, maximum landed cost, maximum tooling, maximum wave-1 and wave-2 shipping, maximum refund rate, minimum backers, maximum late pre-order share","Five gates: contribution >= 25% of funds raised, cash at close covers the production balance and shipping without the late pre-orders, refunds and chargebacks <= 8% of backers, shipping <= 20% of funds raised, platform + payment fees <= 10% of funds raised","Eight verdicts (refunds out, cash short at delivery, shipping over, fees high, margin thin, thin data, clears the line), Fix #1 and three checks","Two SVG charts: the cash timeline from the campaign close to delivery, and contribution at every campaign size","Campaign ledger, backer ladder, unit economics and break-even lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (12 inputs in the URL) and a printable one-page summary","Six presets: a 1,200-backer campaign that clears all five gates, a late-heavy gadget short at delivery, an apparel campaign with 14% refunds, a stretch-goal split shipment at 60%, an agency-run campaign at 12.5% fees, and a premium kit under the 25% margin line","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Crowdfunding & pre-order fulfilment, split-shipment & cash-flow margin calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate the margin on a crowdfunding or pre-order campaign?","acceptedAnswer":{"@type":"Answer","text":"Value each backer and each unit on its own: funds raised = backers × (1 + late share) × pledge, then take out platform and payment fees, refunds, landed product cost, one-time tooling, wave-1 shipping and any wave-2 split shipment. On the default 1,200 backers at $79 plus 180 late pre-orders raise $109,020 and leave $46,266 after $8,940 of fees, $4,361 of refunds, $29,146 of product, $6,000 of tooling and $14,308 of shipping — 42.4% of funds raised."}},{"@type":"Question","name":"What is “cash to delivery” and why does it matter more than profit?","acceptedAnswer":{"@type":"Answer","text":"Cash to delivery is the cash left at campaign close after refunds, tooling and the production deposit, minus the production balance and shipping still owed at delivery. On the default it is $69,631 − $35,850 = $33,781 — positive, so the close payout pays for the delivery before the late pre-orders arrive. When it turns negative the campaign is short at delivery even if the final margin is healthy: the late-heavy preset ends at $38,173 of contribution but is $3,444 short before the late pre-orders pay."}},{"@type":"Question","name":"Which platform and payment fees go in, and where?","acceptedAnswer":{"@type":"Answer","text":"The platform fee and payment processing are two separate inputs, both as a percentage of funds raised — enter what your platform actually charges (Kickstarter’s platform fee has historically been 5%, with payment processing on top). Fold any fixed per-pledge charge into the payment percentage. On the default the two take $8,940 — 8.2% of funds, inside the 10% line. An agency-run campaign on 9% + 3.5% pays $14,250 and 12.5%."}},{"@type":"Question","name":"What is a split shipment and how does it change the margin?","acceptedAnswer":{"@type":"Answer","text":"A split shipment is when part of the order — a stretch-goal add-on, a bonus item or a backordered unit — ships separately to a share of backers. The calculator charges wave-2 shipping per add-on to that share of units: on the stretch-goal preset, 60% of 1,584 units take a $14 second shipment, $13,306 on top of $15,840 of wave-1 shipping — 20.8% of funds raised against the 20% line. The line holds at a split share of 55% or less, or wave-1 shipping of $9.31 a unit."}},{"@type":"Question","name":"How is the break-even backer count calculated?","acceptedAnswer":{"@type":"Answer","text":"Solve the contribution equation for backers: contribution = backers × (1 + late share) × (pledge × (1 − fees − refunds) − (1 − refunds) × (unit cost + shipping)) − tooling. On the default each backer adds $37.87 of contribution before the $6,000 of tooling is subtracted, so the campaign breaks even at 138 backers and clears the 25% margin line at 288. You have 1,200."}},{"@type":"Question","name":"What is the production deposit and why is it not a cost?","acceptedAnswer":{"@type":"Answer","text":"The deposit is a timing item, not a cost. A factory typically asks for a share of the production order when you place it; the calculator takes that at campaign close and the rest at delivery. It moves cash at close but not contribution: a higher deposit lowers the close balance and raises the balance by exactly the same amount. On the default the 30% deposit is $7,603 and the close payout still covers the delivery bill."}},{"@type":"Question","name":"How do refunds and chargebacks change the numbers?","acceptedAnswer":{"@type":"Answer","text":"Refunds at 4% return 4% of funds raised ($4,361) to 55 of 1,380 backers, and the fees on those pledges are already spent. Refunded backers get no unit, so product cost and shipping fall with them. The 8% line is the gate. On the apparel preset 14% refunds 231 of 1,650 backers — $15,708 — and is the first thing to fix: a refund cut from 14% to 8% returns $6,732 to contribution."}},{"@type":"Question","name":"Why these lines — 25% margin, 8% refunds, 20% shipping, 10% fees, 100 backers?","acceptedAnswer":{"@type":"Answer","text":"They are planning heuristics, printed on the page so you can argue with them. 25% is the contribution a campaign should keep to absorb a cost overrun (the default survives a 20% overrun on product and shipping with $37,575). 8% refunds is where the pledge page and the product still agree; 20% is the point where shipping stops being a rounding error; 10% is the fee take a 5% platform and a 3% processor leave. Under 100 backers one refund is over 0.5 points of the backer count, so the rates are noise."}},{"@type":"Question","name":"Is this the same as a break-even ROAS or an ROI calculator?","acceptedAnswer":{"@type":"Answer","text":"No. A break-even ROAS calculator looks at how much an ad dollar returns; this one runs the campaign’s whole cash timeline from the close payout to the delivery bill, with tooling, the deposit, the split shipment and late pre-orders. It does not look at ad spend, traffic or conversion — put the landed cost and contribution margin it finds into your ad calculator when the pre-order becomes a paid campaign."}},{"@type":"Question","name":"Does the calculator connect to Kickstarter, BackerKit or my store?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 12 inputs in the URL, Copy CSV hands the ledger, the backer ladder and the levers to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · Crowdfunding &amp; pre-order fulfilment, split shipment &amp; cash-flow margin · no login · runs in your browser</p>
+    <h1>1,200 backers at $79 raise $109,020 and leave $46,266 — $33,781 of the delivery bill is paid before a late pre-order lands</h1>
+    <p class="lede"><strong>1,200 backers at $79, plus 180 late pre-orders at 15%, raise $109,020.</strong> After 8.2% of platform and payment fees, 4% refunds, $22 a unit landed cost, $6,000 of one-time tooling and $14,308 of shipping (13.1% of funds, including a 30% split shipment), the campaign leaves <strong>$46,266</strong> — <strong>42.4%</strong> of funds raised and $19,011 above the 25% line. Cash at close is <strong>$69,631</strong> against the <strong>$35,850</strong> production balance and shipping still owed at delivery: <strong>$33,781</strong> of the delivery is self-funded before a single late pre-order. This calculator turns twelve inputs — backers, average pledge, late pre-orders, platform fee, payment processing, landed cost, tooling, wave-1 shipping, split share, wave-2 shipping, refunds and deposit — into contribution, the cash timeline, eight levers, five gates and Fix #1.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">Ceramic mug · 1,200 backers at $79 that clears all five gates</button>
+      <button class="preset" type="button" data-preset="cashGap">Late-heavy gadget · half the orders arrive after the campaign</button>
+      <button class="preset" type="button" data-preset="refundHeavy">Apparel · 14% of backers refund for size</button>
+      <button class="preset" type="button" data-preset="shippingOver">Stretch-goal tote shipped separately to 60% of backers</button>
+      <button class="preset" type="button" data-preset="feesHigh">Agency-run campaign · 12.5% of funds go to fees</button>
+      <button class="preset" type="button" data-preset="marginThin">Premium travel kit · $32 landed cost, margin 23.1%</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The campaign</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="backers">Backers at close <span>people</span></label>
+            <input id="backers" type="number" min="20" max="200000" step="10" value="1200" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="pledge">Average pledge <span>$</span></label>
+            <input id="pledge" type="number" min="5" max="2000" step="1" value="79" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="latePct">Late pre-orders after the campaign <span>% of backers</span></label>
+            <input id="latePct" type="number" min="0" max="100" step="1" value="15" inputmode="decimal">
+          </div>
+          <div class="field"></div>
+        </div>
+
+        <h2 class="grp">What takes a cut</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="platformPct">Platform fee <span>% of funds</span></label>
+            <input id="platformPct" type="number" min="0" max="20" step="0.1" value="5" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="paymentPct">Payment processing <span>% of funds</span></label>
+            <input id="paymentPct" type="number" min="0" max="10" step="0.1" value="3.2" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="refundPct">Refunds &amp; chargebacks <span>% of backers</span></label>
+            <input id="refundPct" type="number" min="0" max="30" step="0.5" value="4" inputmode="decimal">
+          </div>
+          <div class="field"></div>
+        </div>
+
+        <h2 class="grp">What it costs to deliver</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cogs">Landed product cost per unit <span>$</span></label>
+            <input id="cogs" type="number" min="0.5" max="1000" step="0.5" value="22" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="tooling">One-time tooling, molds &amp; certification <span>$</span></label>
+            <input id="tooling" type="number" min="0" max="1000000" step="500" value="6000" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="ship1">Wave-1 fulfilment &amp; shipping per unit <span>$</span></label>
+            <input id="ship1" type="number" min="0" max="200" step="0.5" value="9" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="splitPct">Share of backers on the wave-2 split <span>%</span></label>
+            <input id="splitPct" type="number" min="0" max="100" step="5" value="30" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="ship2">Wave-2 shipping per add-on <span>$</span></label>
+            <input id="ship2" type="number" min="0" max="200" step="0.5" value="6" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="depositPct">Production deposit paid at close <span>% of product cost</span></label>
+            <input id="depositPct" type="number" min="0" max="100" step="5" value="30" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Total backers</b> = backers × (1 + late pre-orders); <b>units</b> = total backers × (1 − refund rate). <b>Funds raised</b> = total backers × pledge. <b>Fees</b> = funds × (platform fee + payment processing); <b>refunds</b> = funds × refund rate. <b>Contribution</b> = funds − fees − refunds − units × landed cost − tooling − units × wave-1 shipping − units × split share × wave-2 shipping. <b>Cash at close</b> = campaign pledge × (1 − fees) − refunds − tooling − deposit × campaign units × landed cost. <b>Cash to delivery</b> = cash at close − production balance − shipping. A gate passes while contribution is at least 25% of funds raised, cash to delivery is not negative, refunds are under 8% of backers, shipping is under 20% of funds and fees are under 10% of funds.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-contribution"><div class="k">Contribution</div><div class="v" id="st-contribution">—</div><div class="s" id="st-contribution-s">—</div></div>
+          <div class="stat" id="stat-margin"><div class="k">Contribution margin</div><div class="v" id="st-margin">—</div><div class="s" id="st-margin-s">—</div></div>
+          <div class="stat" id="stat-gross"><div class="k">Funds raised</div><div class="v" id="st-gross">—</div><div class="s" id="st-gross-s">—</div></div>
+          <div class="stat" id="stat-cashdel"><div class="k">Cash to delivery</div><div class="v" id="st-cashdel">—</div><div class="s" id="st-cashdel-s">—</div></div>
+          <div class="stat" id="stat-refund"><div class="k">Refund rate</div><div class="v" id="st-refund">—</div><div class="s" id="st-refund-s">—</div></div>
+          <div class="stat" id="stat-shipping"><div class="k">Shipping share</div><div class="v" id="st-shipping">—</div><div class="s" id="st-shipping-s">—</div></div>
+          <div class="stat" id="stat-fees"><div class="k">Fee take</div><div class="v" id="st-fees">—</div><div class="s" id="st-fees-s">—</div></div>
+          <div class="stat" id="stat-unit"><div class="k">Landed cost a unit</div><div class="v" id="st-unit">—</div><div class="s" id="st-unit-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">The cash timeline — from the campaign close to the delivery bill</h2>
+        <div class="chart" id="cash-chart">—</div>
+        <p class="calc-note" id="cash-note">—</p>
+
+        <h2 style="margin-top:20px">Contribution at every campaign size</h2>
+        <div class="chart" id="size-chart">—</div>
+        <p class="calc-note" id="size-note">—</p>
+
+        <h2 style="margin-top:20px">The campaign ledger</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Per campaign</th><th class="hide-sm">Per backer</th><th class="hide-sm">% of funds</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The backer ladder — 250 to 3,000 backers</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Backers</th><th>Contribution</th><th class="hide-sm">Margin</th><th class="hide-sm">Cash at close</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The unit economics of one backer, one unit and one refund</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="unit-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="unit-body"><tr><td colspan="2">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="unit-note">—</p>
+
+        <h2 style="margin-top:20px">What would clear the 25% margin line</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this campaign’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">A pre-order campaign is a P&amp;L with a deposit and a delivery bill attached. <b>Ad Profit OS</b> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row and judges every campaign and creative <b>SCALE / KEEP / CUT</b>, with an 8:00 digest in your inbox. Put this campaign’s landed cost a unit (<b>$37.33</b> on the default) and contribution margin (<b>42.4%</b>) into the Setup tab: when the pre-order turns into a paid campaign, the same arithmetic sets the bid. <b>$29 Solo / $49 Agency</b>, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter, in US dollars. Backers, the average pledge, late pre-orders, the fee rates, the landed cost, the tooling, the shipping and the deposit are your own read of the campaign page and the factory quote. The calculator does not read Kickstarter, Indiegogo, BackerKit, Shopify or your bank; it runs one campaign, one pledge and one delivery. Press a preset to see a worked campaign, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A crowdfunding or pre-order campaign has two P&amp;Ls: the one on the campaign page, and the one that arrives months later when the factory asks for the balance and the fulfilment house asks for the shipping. On <b>1,200</b> backers at <b>$79</b> plus <b>180</b> late pre-orders at <b>15%</b>, the first reads <b>$109,020</b> raised. After <b>$8,940</b> of platform and payment fees, <b>$4,361</b> of refunds, <b>$29,146</b> of product, <b>$6,000</b> of one-time tooling and <b>$14,308</b> of shipping — <b>13.1%</b> of funds, including a 30% split shipment — the campaign leaves <b>$46,266</b>, <b>42.4%</b> of funds raised. And the cash: <b>$69,631</b> at close against a <b>$35,850</b> delivery bill, so <b>$33,781</b> of the delivery is self-funded before a single late pre-order lands. This is the arithmetic behind the free <a href="https://hmadae.github.io/tools/crowdfunding-preorder-fulfilment-cash-flow-calculator.html">Crowdfunding &amp; Pre-Order Fulfilment, Split-Shipment &amp; Cash-Flow Margin Calculator</a>: twelve inputs — backers, average pledge, late pre-orders, platform fee, payment processing, landed cost, tooling, wave-1 shipping, split share, wave-2 shipping, refunds and deposit — and you get contribution, the cash timeline, eight levers, five gates and Fix #1.</p>
+
+    <p>The numbers below come from one fictional ceramic-mug campaign — the calculator’s default — and the five presets beside it, each built around a different way a campaign goes wrong. Every figure is printed on the page, so you can argue with it.</p>
+
+    <h2>What 1,200 backers at $79 leave: $109,020 raised, $46,266 kept</h2>
+    <p>Start with the money in. 1,200 backers at close at a $79 average pledge, plus late pre-orders at 15% (180 more), make <b>1,380</b> backers and <b>$109,020</b> of funds raised. The platform takes 5% (<b>$5,451</b>) and payment processing 3.2% (<b>$3,489</b>) — <b>$8,940</b>, <b>8.2%</b> of funds. Refunds and chargebacks at 4% return <b>$4,361</b> to 55 backers. What is left is <b>$95,720</b>.</p>
+    <p>Now the money out. 4% of the 1,380 backers refund, leaving <b>1,325</b> units to make and ship. At $22 landed cost the product is <b>$29,146</b>; one-time tooling, molds and certification add <b>$6,000</b> — $4.35 for every backer. Wave-1 fulfilment and shipping is $9 a unit (<b>$11,923</b>), and the 30% of units whose add-on ships separately take a second wave of $6 an order: 397 add-ons, <b>$2,385</b>. Shipping in total is <b>$14,308</b>, 13.1% of funds. Contribution: $95,720 − $29,146 − $6,000 − $11,923 − $2,385 = <b>$46,266</b> — <b>42.4%</b> of funds raised, $33.53 a backer and $34.92 a unit.</p>
+    <p>On $100 of funds raised the path is <b>$8.20</b> of fees, <b>$4.00</b> of refunds, <b>$26.73</b> of product, <b>$5.50</b> of tooling, <b>$13.12</b> of shipping and <b>$42.44</b> kept. Stress it with a 20% overrun on product and shipping and the campaign still keeps <b>$37,575</b> (34.5% of funds raised). A landed cost of $37.33 a unit — product, shipping and tooling together — is <b>47.3%</b> of the $79 pledge.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">total backers = backers × (1 + late share) · units = total backers × (1 − refund rate)<br>contribution = funds raised − fees − refunds − units × landed cost − tooling − units × wave-1 shipping − units × split share × wave-2 shipping</p>
+
+    <h2>The cash timeline: $69,631 at close, a $35,850 delivery bill, $33,781 self-funded</h2>
+    <p>At the close, the campaign’s own 1,200 backers have pledged <b>$94,800</b>. After $7,774 of fees the platform pays out <b>$87,026</b>. Four percent refunds ($3,792), $6,000 of tooling and the 30% production deposit ($7,603 on 1,152 units at $22) leave <b>$69,631</b> at close. The rest of the production order (<b>$21,542</b>) and all of the shipping (<b>$14,308</b>) are still owed at delivery — <b>$35,850</b>. So the close payout covers the delivery bill with <b>$33,781</b> to spare before the late pre-orders add their $12,485 net. Take <b>$12,485</b> of late pre-orders out and the campaign is still not short; it just lands at $33,781 instead of $46,266.</p>
+    <p>That last sentence is the gate most campaigns never check. A campaign can end profitable and still run out of cash before the factory ships: the late-heavy preset on the same $79 mug puts half the orders in late pre-orders and $30,000 into tooling. It ends at <b>$38,173</b> of contribution — <b>26.8%</b> of funds raised, inside the 25% line — but the close payout is <b>$45,631</b> against a <b>$49,075</b> delivery bill: <b>$3,444</b> short until the late pre-orders pay.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">cash at close = campaign pledge × (1 − fees) − refunds − tooling − deposit × campaign units × landed cost<br>cash to delivery = cash at close − production balance − shipping = contribution − late pre-order net</p>
+
+    <h2>The levers: a $57.06 pledge, a $36.35 landed unit, $25,011 of tooling, 288 backers</h2>
+    <p>Each lever is the same arithmetic solved for one number at the 25% margin line. The average pledge can fall to <b>$57.06</b> (you charge $79). The landed product cost can rise to <b>$36.35</b> a unit (you pay $22). One-time tooling could reach <b>$25,011</b> (you spend $6,000). Wave-1 shipping could rise to <b>$23.35</b> a unit (you pay $9) and wave-2 shipping to <b>$53.83</b> an add-on (you pay $6). Refunds could run to 76.6% before the margin line breaks — far above the 8% gate. The campaign needs at least <b>288</b> backers to clear 25% and breaks even at <b>138</b> (you have 1,200). And this campaign is not late-dependent at all: the close payout would still cover the delivery even if every backer came in as a late pre-order — on the late-heavy preset the ceiling is <b>41%</b> (it plans 50%).</p>
+    <p>The backer ladder shows the same thing from the other side. At 250 backers the tooling is spread over too few units: $4,889 of contribution and a 21.5% margin, SHORT of the line. At 500 backers it clears — $15,778 and 34.7% — and from there the fixed tooling fades: 41.3% at 1,000, 42.4% at 1,200, 45.7% at 3,000.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">contribution = backers × (1 + late share) × [pledge × (1 − fees − refunds) − (1 − refunds) × (unit cost + shipping)] − tooling<br>min backers for 25% = tooling ÷ [(1 + late share) × (0.75 − fees − refunds) × pledge − (1 − refunds) × (unit cost + shipping)]</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails the campaign on five checks: <b>contribution ≥ 25% of funds raised · cash at close covers the production balance and shipping without the late pre-orders · refunds and chargebacks ≤ 8% of backers · shipping ≤ 20% of funds raised · platform + payment fees ≤ 10% of funds raised</b>. On the default all five pass — 42.4% ≥ 25%; $33,781 ≥ $0; 4.0% ≤ 8%; 13.1% ≤ 20%; 8.2% ≤ 10% — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. Refunds come first: a campaign refunding more than a tenth of its backers is telling you the pledge page and the product disagree, and the fees on those pledges are already spent. Next is cash short at delivery — the wall, where a profitable campaign still cannot pay the factory. Then the cost lines that cause a thin margin: shipping over 20% of funds, then fees over 10%. Only then a margin under 25% on a campaign whose other rails are in line. And a campaign under 100 backers is <b>thin data</b>: the arithmetic holds, but one refund moves the rate.</p>
+
+    <h2>Six campaigns, six verdicts</h2>
+    <ul>
+      <li><b>Ceramic mug — 1,200 backers at $79 that clears all five gates (default).</b> 1,200 · $79 · 15% late · 5% + 3.2% fees · $22 landed cost · $6,000 tooling · $9 wave-1 shipping · 30% split at $6 · 4% refunds · 30% deposit. Funds <b>$109,020</b>, fees <b>$8,940</b>, refunds <b>$4,361</b>, contribution <b>+$46,266</b> (<b>42.4%</b>), landed cost <b>$37.33</b> a unit, shipping <b>13.1%</b>, cash at close <b>$69,631</b> against a <b>$35,850</b> delivery bill — <b>cash to delivery $33,781</b>. <b>5 of 5 gates</b>.</li>
+      <li><b>Late-heavy gadget — half the orders arrive after the campaign, $30,000 of tooling.</b> Same $79 pledge, late pre-orders <b>50%</b>, tooling <b>$30,000</b>. Funds <b>$142,200</b> on 1,800 backers, refunds 4%, contribution <b>+$38,173</b> (<b>26.8%</b>), landed cost $50.16. Cash at close <b>$45,631</b> against a <b>$49,075</b> delivery bill: <b>−$3,444</b> until the late pre-orders pay. <b>4 of 5 gates</b> — cash to delivery.</li>
+      <li><b>Apparel — 14% of backers refund for size.</b> 1,500 · $68 · 10% late · $19 landed cost · $5,000 tooling · $8 wave-1 shipping · 25% split at $5 · <b>14% refunds</b>. Funds <b>$112,200</b>, refunds <b>$15,708</b> to 231 backers, contribution <b>+$42,205</b> (<b>37.6%</b>), shipping 11.7%, cash to delivery $34,269. <b>4 of 5 gates</b> — refunds.</li>
+      <li><b>Stretch-goal tote — shipped separately to 60% of backers at $14.</b> 1,500 · $85 · 10% late · $22 landed cost · $7,000 tooling · $10 wave-1 shipping · <b>60% split at $14</b>. Funds <b>$140,250</b>, shipping <b>$29,146</b> = <b>20.8%</b> of funds (wave 1 $15,840 + wave 2 $13,306), contribution <b>+$52,146</b> (<b>37.2%</b>), cash to delivery $40,951. The 20% line holds at a split share of <b>55%</b> or less, or wave-1 shipping of $9.31 a unit. <b>4 of 5 gates</b> — shipping.</li>
+      <li><b>Agency-run campaign — 9% platform and 3.5% processing.</b> 1,000 · $95 · 20% late · $20 landed cost · $6,000 tooling · $10 wave-1 shipping · 20% split at $5 · 3% refunds. Funds <b>$114,000</b>, fees <b>$14,250</b> = <b>12.5%</b> of funds, contribution <b>+$54,246</b> (<b>47.6%</b>), cash to delivery $38,191. A 5% platform and a 3.2% processor would take $9,348 — <b>$4,902</b> less. <b>4 of 5 gates</b> — fees.</li>
+      <li><b>Premium travel kit — $32 landed cost a unit, margin 23.1%.</b> 900 · $79 · 10% late · <b>$32 landed cost</b> · $9,000 tooling · $10 wave-1 shipping · 30% split at $6. Funds <b>$78,210</b>, contribution <b>+$18,041</b> = <b>23.1%</b> against the 25% line ($19,553), landed cost $53.27 a unit (67.4% of pledge), cash to delivery $11,798. The line holds at an $81.43 pledge, a $30.41 landed cost or 1,082 backers. <b>4 of 5 gates</b> — margin.</li>
+    </ul>
+
+    <h2>Where the $109,020 goes</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Line</th><th>Per campaign</th><th class="hide-sm">Per backer</th><th class="hide-sm">% of funds</th><th>Sign</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">Funds raised (1,380 backers × $79)</td><td>$109,020</td><td class="hide-sm">$79.00</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Platform fee (5.0%)</td><td>$5,451</td><td class="hide-sm">$3.95</td><td class="hide-sm">5.0%</td><td>−</td></tr>
+          <tr><td class="wrap">Payment processing (3.2%)</td><td>$3,489</td><td class="hide-sm">$2.53</td><td class="hide-sm">3.2%</td><td>−</td></tr>
+          <tr><td class="wrap">Refunds &amp; chargebacks (4.0% — 55 backers)</td><td>$4,361</td><td class="hide-sm">$3.16</td><td class="hide-sm">4.0%</td><td>−</td></tr>
+          <tr><td class="wrap">Net funds kept</td><td>$95,720</td><td class="hide-sm">$69.36</td><td class="hide-sm">87.8%</td><td>base</td></tr>
+          <tr><td class="wrap">Landed product cost (1,325 units × $22.00)</td><td>$29,146</td><td class="hide-sm">$21.12</td><td class="hide-sm">26.7%</td><td>−</td></tr>
+          <tr><td class="wrap">Tooling, molds &amp; certification (one-time)</td><td>$6,000</td><td class="hide-sm">$4.35</td><td class="hide-sm">5.5%</td><td>−</td></tr>
+          <tr><td class="wrap">Wave-1 fulfilment &amp; shipping (1,325 × $9.00)</td><td>$11,923</td><td class="hide-sm">$8.64</td><td class="hide-sm">10.9%</td><td>−</td></tr>
+          <tr><td class="wrap">Wave-2 split shipment (397 × $6.00, 30%)</td><td>$2,385</td><td class="hide-sm">$1.73</td><td class="hide-sm">2.2%</td><td>−</td></tr>
+          <tr class="is-now"><td class="wrap">Contribution</td><td>+$46,266</td><td class="hide-sm">$33.53</td><td class="hide-sm">42.4%</td><td>net</td></tr>
+          <tr><td class="wrap">Contribution after a 20% overrun on product cost + shipping</td><td>+$37,575</td><td class="hide-sm">$27.23</td><td class="hide-sm">34.5%</td><td>net</td></tr>
+          <tr><td class="wrap">Cash at close — after refunds, tooling &amp; the 30% deposit</td><td>+$69,631</td><td class="hide-sm">$58.03</td><td class="hide-sm">73.5%</td><td>net</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read it in two blocks. The campaign: $109,020 raised, $8,940 of fees, $4,361 of refunds, $95,720 kept. From that, $29,146 of product, $6,000 of tooling, $11,923 of wave-1 shipping and $2,385 of split shipment leave <b>$46,266</b> — <b>42.4%</b> of funds raised. On $100 of funds the path is <b>$8.20</b> fees, <b>$4.00</b> refunds, <b>$26.73</b> product, <b>$5.50</b> tooling, <b>$13.12</b> shipping, <b>$42.44</b> kept. The last line is the cash side: $69,631 at close, which is the campaign backers only, after refunds, tooling and the 30% deposit, before any late pre-order.</p>
+
+    <h2>The backer ladder</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Backers</th><th>Contribution</th><th class="hide-sm">Margin</th><th class="hide-sm">Cash at close</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>250</td><td>+$4,889</td><td class="hide-sm">21.5%</td><td class="hide-sm">$9,756</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>500</td><td>+$15,778</td><td class="hide-sm">34.7%</td><td class="hide-sm">$25,513</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>750</td><td>+$26,666</td><td class="hide-sm">39.1%</td><td class="hide-sm">$41,270</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>1,000</td><td>+$37,555</td><td class="hide-sm">41.3%</td><td class="hide-sm">$57,026</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr class="is-now"><td><b>1,200</b></td><td>+$46,266</td><td class="hide-sm">42.4%</td><td class="hide-sm">$69,631</td><td><span class="read read--mid">YOURS</span></td></tr>
+          <tr><td>1,500</td><td>+$59,333</td><td class="hide-sm">43.5%</td><td class="hide-sm">$88,539</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>2,000</td><td>+$81,110</td><td class="hide-sm">44.6%</td><td class="hide-sm">$120,052</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>3,000</td><td>+$124,665</td><td class="hide-sm">45.7%</td><td class="hide-sm">$183,078</td><td><span class="read read--open">CLEAR</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The same campaign at a different number of backers — same pledge, late share, fees and unit costs. Contribution = backers × (1 + late share) × (pledge × (1 − fees − refunds) − (1 − refunds) × (unit cost + shipping)) − tooling. A row is CLEAR while all five gates pass at that size. The fixed tooling is what the ladder is for: at <b>250</b> backers, $6,000 spread over 288 units buries the 25% line (21.5% margin, SHORT); by <b>500</b> the campaign clears at 34.7%; by 3,000 the margin has climbed to 45.7%. The campaign breaks even at <b>138</b> backers and reaches the 25% line at <b>288</b>.</p>
+
+    <h2>Six campaigns, six verdicts — side by side</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Preset</th><th>Backers · pledge · late · landed · tooling</th><th>Funds raised</th><th>Contribution</th><th>Margin</th><th>Cash to delivery</th><th>Gates</th><th>Fix #1</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">Ceramic mug (default)</td><td class="wrap">1,200 · $79 · 15% · $22 · $6,000</td><td>$109,020</td><td>$46,266</td><td>42.4%</td><td>$33,781</td><td>5/5</td><td class="wrap">Keep it: 42.4% margin, 13.1% shipping, cash to delivery $33,781</td></tr>
+          <tr><td class="wrap">Late-heavy gadget</td><td class="wrap">1,200 · $79 · 50% · $22 · $30,000</td><td>$142,200</td><td>$38,173</td><td>26.8%</td><td>−$3,444</td><td>4/5</td><td class="wrap">Cash $45,631 vs a $49,075 delivery bill: tooling to $26,556 or late share to 41%</td></tr>
+          <tr><td class="wrap">Apparel</td><td class="wrap">1,500 · $68 · 10% · $19 · $5,000</td><td>$112,200</td><td>$42,205</td><td>37.6%</td><td>$34,269</td><td>4/5</td><td class="wrap">Refunds 14.0% vs 8%: 231 backers, $15,708 — size chart and a real sample photo</td></tr>
+          <tr><td class="wrap">Stretch-goal tote</td><td class="wrap">1,500 · $85 · 10% · $22 · $7,000</td><td>$140,250</td><td>$52,146</td><td>37.2%</td><td>$40,951</td><td>4/5</td><td class="wrap">Shipping 20.8% vs 20%: split share to 55% or less, or bundle the add-on</td></tr>
+          <tr><td class="wrap">Agency-run</td><td class="wrap">1,000 · $95 · 20% · $20 · $6,000</td><td>$114,000</td><td>$54,246</td><td>47.6%</td><td>$38,191</td><td>4/5</td><td class="wrap">Fees 12.5% vs 10%: $14,250 — check the platform tier and processor rate</td></tr>
+          <tr><td class="wrap">Premium travel kit</td><td class="wrap">900 · $79 · 10% · $32 · $9,000</td><td>$78,210</td><td>$18,041</td><td>23.1%</td><td>$11,798</td><td>4/5</td><td class="wrap">Margin 23.1% vs 25%: pledge $81.43, landed cost $30.41 or 1,082 backers</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>The cash timeline — from the campaign close to the delivery bill</b> plots the running balance: funds raised $94,800 → after $7,774 of fees $87,026 → after refunds, tooling and the deposit $69,631 at close → plus $12,485 of late pre-orders $82,116 → less the $21,542 production balance $60,574 → less $14,308 of shipping $46,266. On the default the line only falls, so the lowest point is the end. On the late-heavy preset the close sits at $45,631 against a $49,075 delivery bill and the late pre-orders are what lift it back over.</li>
+      <li><b>Contribution at every campaign size</b> plots contribution against backers at this pledge and cost structure, from 0 to twice your campaign. On the default the curve starts at −$6,000 (the tooling), crosses zero at <b>138</b> backers and crosses the amber 25% margin line at <b>288</b> before flattening toward 48.8% as the tooling amortises. The dot is your campaign: 1,200 backers, $46,266.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read Kickstarter, Indiegogo, BackerKit, Shopify or your bank. Every number is one you type: the pledge, the fee rates, the landed cost and the shipping are your own read of the campaign page and the factory quote.</li>
+      <li>It runs one campaign, one pledge and one delivery. Multiple reward tiers at different prices, add-on revenue and stretch-goal income are averaged into one pledge.</li>
+      <li>It assumes every refunded backer gets their pledge back after the fees were charged, and that no unit is made for them. Chargebacks after delivery, and returned units that cannot be resold, are not modeled.</li>
+      <li>It assumes late pre-orders pay the same pledge, fees and refund rate as the campaign. A discounted late price or a pledge-manager fee changes the late net.</li>
+      <li>The deposit is a timing item: it moves cash at close, not contribution. Tax, VAT and sales tax on pledges are not modeled.</li>
+      <li>It does not model ad spend on the campaign, traffic, conversion or pre-launch marketing — that is another calculator’s job.</li>
+      <li>The 25% margin line, the 8% refund line, the 20% shipping line, the 10% fee line and the 100-backer line are planning thresholds, not laws. They are printed on the page so you can argue with them with your own numbers.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    <h2>Run it on your own numbers</h2>
+    <p>The calculator is free and runs in the browser: type the backers at close, the average pledge, the late pre-orders after the campaign, the platform fee, payment processing, the landed product cost per unit, the one-time tooling and certification, the wave-1 fulfilment and shipping per unit, the share of backers whose add-on ships separately, the second-wave shipping per add-on, the refund and chargeback rate and the production deposit — and read contribution, margin, funds raised, cash at close, the delivery bill, cash to delivery, eight levers, five gates and Fix #1. Copy share link puts all 12 inputs in the URL; Copy CSV, Copy JSON and Copy Markdown hand the result to a sheet or a client note; Print summary opens a one-page view with both charts and the checklist. Press a preset to see a worked campaign, then replace every number with your own.</p>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — thirty-three free calculators, builders and checkers plus five Apify actors</a>
+    <a href="inventory-cash-cycle-calculator.html"><span>Free calculator</span>Inventory reorder point, cash conversion cycle &amp; ad budget cap calculator — days of cover and the working capital a campaign ties up</a>
+    <a href="payment-fee-chargeback-calculator.html"><span>Free calculator</span>Payment fee, chargeback &amp; payment-rail cost calculator — what a processor takes and what a chargeback costs</a>
+    <a href="return-rate-refund-calculator.html"><span>Free calculator</span>Return rate, refund cost &amp; exchange recovery calculator — what returns take from a unit’s margin</a>
+    <a href="wholesale-net-terms-factoring-calculator.html"><span>Free calculator</span>Wholesale net-terms, early-pay discount &amp; factoring calculator</a>
+    <a href="discount-bundle-ltv-calculator.html"><span>Free calculator</span>Discount, bundle &amp; LTV:CAC calculator — what a discount leaves after cost</a>
+    <a href="amazon-fba-fee-tacos-margin-calculator.html"><span>Free calculator</span>Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel</p>
+    <h2>A $37.33 landed unit and a 42.4% contribution margin. The workbook is the check when the pre-order becomes a paid campaign.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row: SCALE, KEEP or CUT on 7, 14 and 30 days per campaign and creative, a fatigue date, a test planner, and an HTML digest in your inbox at 8:00 every morning. Put this calculator’s landed cost a unit and contribution margin into the Setup tab and the paid campaign that follows the launch is judged against the margin the product actually leaves. The <a href="../products/ad-profit-suite.html">Ad Profit Suite</a> ($89 Solo / $109 Agency, save $47) adds the Creative Test Autopilot, Competitor Ad Teardown Kit and White-Label Client Report Kit. CSV import runs from a Google Sheets menu; nothing logs in to your ad account.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (one store) or $49 Agency (up to 5 client accounts, white-label Looker Studio setup guide). The checkout always shows the current price; 30-day refund.</p>
+  </div>
+</div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How do I calculate the margin on a crowdfunding or pre-order campaign?</summary><div class="a"><p>Value each backer and each unit on its own: funds raised = backers × (1 + late share) × pledge, then take out platform and payment fees, refunds, landed product cost, one-time tooling, wave-1 shipping and any wave-2 split shipment. On the default 1,200 backers at $79 plus 180 late pre-orders raise $109,020 and leave $46,266 after $8,940 of fees, $4,361 of refunds, $29,146 of product, $6,000 of tooling and $14,308 of shipping — 42.4% of funds raised.</p></div></details>
+      <details><summary>What is “cash to delivery” and why does it matter more than profit?</summary><div class="a"><p>Cash to delivery is the cash left at campaign close after refunds, tooling and the production deposit, minus the production balance and shipping still owed at delivery. On the default it is $69,631 − $35,850 = $33,781 — positive, so the close payout pays for the delivery before the late pre-orders arrive. When it turns negative the campaign is short at delivery even if the final margin is healthy: the late-heavy preset ends at $38,173 of contribution but is $3,444 short before the late pre-orders pay.</p></div></details>
+      <details><summary>Which platform and payment fees go in, and where?</summary><div class="a"><p>The platform fee and payment processing are two separate inputs, both as a percentage of funds raised — enter what your platform actually charges (Kickstarter’s platform fee has historically been 5%, with payment processing on top). Fold any fixed per-pledge charge into the payment percentage. On the default the two take $8,940 — 8.2% of funds, inside the 10% line. An agency-run campaign on 9% + 3.5% pays $14,250 and 12.5%.</p></div></details>
+      <details><summary>What is a split shipment and how does it change the margin?</summary><div class="a"><p>A split shipment is when part of the order — a stretch-goal add-on, a bonus item or a backordered unit — ships separately to a share of backers. The calculator charges wave-2 shipping per add-on to that share of units: on the stretch-goal preset, 60% of 1,584 units take a $14 second shipment, $13,306 on top of $15,840 of wave-1 shipping — 20.8% of funds raised against the 20% line. The line holds at a split share of 55% or less, or wave-1 shipping of $9.31 a unit.</p></div></details>
+      <details><summary>How is the break-even backer count calculated?</summary><div class="a"><p>Solve the contribution equation for backers: contribution = backers × (1 + late share) × (pledge × (1 − fees − refunds) − (1 − refunds) × (unit cost + shipping)) − tooling. On the default each backer adds $37.87 of contribution before the $6,000 of tooling is subtracted, so the campaign breaks even at 138 backers and clears the 25% margin line at 288. You have 1,200.</p></div></details>
+      <details><summary>What is the production deposit and why is it not a cost?</summary><div class="a"><p>The deposit is a timing item, not a cost. A factory typically asks for a share of the production order when you place it; the calculator takes that at campaign close and the rest at delivery. It moves cash at close but not contribution: a higher deposit lowers the close balance and raises the balance by exactly the same amount. On the default the 30% deposit is $7,603 and the close payout still covers the delivery bill.</p></div></details>
+      <details><summary>How do refunds and chargebacks change the numbers?</summary><div class="a"><p>Refunds at 4% return 4% of funds raised ($4,361) to 55 of 1,380 backers, and the fees on those pledges are already spent. Refunded backers get no unit, so product cost and shipping fall with them. The 8% line is the gate. On the apparel preset 14% refunds 231 of 1,650 backers — $15,708 — and is the first thing to fix: a refund cut from 14% to 8% returns $6,732 to contribution.</p></div></details>
+      <details><summary>Why these lines — 25% margin, 8% refunds, 20% shipping, 10% fees, 100 backers?</summary><div class="a"><p>They are planning heuristics, printed on the page so you can argue with them. 25% is the contribution a campaign should keep to absorb a cost overrun (the default survives a 20% overrun on product and shipping with $37,575). 8% refunds is where the pledge page and the product still agree; 20% is the point where shipping stops being a rounding error; 10% is the fee take a 5% platform and a 3% processor leave. Under 100 backers one refund is over 0.5 points of the backer count, so the rates are noise.</p></div></details>
+      <details><summary>Is this the same as a break-even ROAS or an ROI calculator?</summary><div class="a"><p>No. A break-even ROAS calculator looks at how much an ad dollar returns; this one runs the campaign’s whole cash timeline from the close payout to the delivery bill, with tooling, the deposit, the split shipment and late pre-orders. It does not look at ad spend, traffic or conversion — put the landed cost and contribution margin it finds into your ad calculator when the pre-order becomes a paid campaign.</p></div></details>
+      <details><summary>Does the calculator connect to Kickstarter, BackerKit or my store?</summary><div class="a"><p>No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 12 inputs in the URL, Copy CSV hands the ledger, the backer ladder and the levers to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the backers, average pledge, late pre-orders, platform fee, payment processing, landed cost, tooling, wave-1 shipping, split share, wave-2 shipping, refunds and deposit you enter. One campaign, one pledge, one delivery.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 33 free tools + 5 actors</a></li>
+          <li><a href="crowdfunding-preorder-fulfilment-cash-flow-calculator.html">Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator (free)</a></li>
+          <li><a href="email-sms-send-cadence-fatigue-calculator.html">Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator (free)</a></li>
+          <li><a href="google-ads-search-waste-negative-keyword-calculator.html">Google Ads search waste, negative-keyword savings &amp; blended CPA calculator (free)</a></li>
+          <li><a href="amazon-fba-fee-tacos-margin-calculator.html">Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator (free)</a></li>
+          <li><a href="referral-program-cac-calculator.html">Referral program, reward cost &amp; referred-customer CAC calculator (free)</a></li>
+          <li><a href="failed-payment-recovery-dunning-calculator.html">Failed payment recovery, dunning &amp; involuntary churn calculator (free)</a></li>
+          <li><a href="wholesale-net-terms-factoring-calculator.html">Wholesale net-terms, early-pay discount &amp; factoring calculator (free)</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail cost calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · CROWDFUNDING &amp; PRE-ORDER FULFILMENT, SPLIT-SHIPMENT &amp; CASH-FLOW MARGIN CALCULATOR</p>
+  <p class="pr-title">The contribution, the cash timeline and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The campaign</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-cash"></div>
+    <div class="chart" id="pr-size"></div>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Line</th><th>Per campaign</th><th>Per backer</th><th>% of funds</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+    <table><thead><tr><th>Backers</th><th>Contribution</th><th>Margin</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="pr-unit"></tbody></table>
+    <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This campaign’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. One campaign, one pledge, one delivery; the deposit moves cash, not contribution. hmadae.github.io/tools/crowdfunding-preorder-fulfilment-cash-flow-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function usdSign(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (x > 0) return '+$' + usd(x, d).slice(1);
+    return usd(x, d);
+  }
+  function p1(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return x.toFixed(d).replace('-', '−') + '%';
+  }
+  function num(x, d){ if (d == null) d = 0; return (x == null || !isFinite(x)) ? '—' : x.toFixed(d).replace('-', '−'); }
+  function ints(x){ return grp(Math.round(x)); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+  function axisCount(x){
+    if (x == null || !isFinite(x)) return '—';
+    var ax = Math.abs(x), sign = x < 0 ? '−' : '';
+    if (ax >= 1e6) return sign + (ax / 1e6).toFixed(1) + 'M';
+    if (ax >= 1e4) return sign + Math.round(ax / 1e3) + 'k';
+    return sign + grp(ax);
+  }
+
+  var FIELD_IDS = ['backers', 'pledge', 'latePct', 'platformPct', 'paymentPct', 'cogs',
+    'tooling', 'ship1', 'splitPct', 'ship2', 'refundPct', 'depositPct'];
+  var MAXV = {backers: 200000, pledge: 2000, latePct: 100, platformPct: 20, paymentPct: 10,
+    cogs: 1000, tooling: 1000000, ship1: 200, splitPct: 100, ship2: 200, refundPct: 30, depositPct: 100};
+  var MINV = {backers: 20, pledge: 5, latePct: 0, platformPct: 0, paymentPct: 0,
+    cogs: 0.5, tooling: 0, ship1: 0, splitPct: 0, ship2: 0, refundPct: 0, depositPct: 0};
+
+  var MARGIN_LINE = 25.0;
+  var REFUND_LINE = 8.0;
+  var SHIPPING_LINE = 20.0;
+  var FEE_LINE = 10.0;
+  var MIN_BACKERS = 100.0;
+  var OVERRUN = 20.0;
+  var EPS = 1e-9;
+
+  var PRESETS = {
+    healthy: {backers: 1200, pledge: 79, latePct: 15, platformPct: 5, paymentPct: 3.2, cogs: 22, tooling: 6000, ship1: 9, splitPct: 30, ship2: 6, refundPct: 4, depositPct: 30},
+    cashGap: {backers: 1200, pledge: 79, latePct: 50, platformPct: 5, paymentPct: 3.2, cogs: 22, tooling: 30000, ship1: 9, splitPct: 30, ship2: 6, refundPct: 4, depositPct: 30},
+    refundHeavy: {backers: 1500, pledge: 68, latePct: 10, platformPct: 5, paymentPct: 3.2, cogs: 19, tooling: 5000, ship1: 8, splitPct: 25, ship2: 5, refundPct: 14, depositPct: 30},
+    shippingOver: {backers: 1500, pledge: 85, latePct: 10, platformPct: 5, paymentPct: 3.2, cogs: 22, tooling: 7000, ship1: 10, splitPct: 60, ship2: 14, refundPct: 4, depositPct: 30},
+    feesHigh: {backers: 1000, pledge: 95, latePct: 20, platformPct: 9, paymentPct: 3.5, cogs: 20, tooling: 6000, ship1: 10, splitPct: 20, ship2: 5, refundPct: 3, depositPct: 30},
+    marginThin: {backers: 900, pledge: 79, latePct: 10, platformPct: 5, paymentPct: 3.2, cogs: 32, tooling: 9000, ship1: 10, splitPct: 30, ship2: 6, refundPct: 4, depositPct: 30}
+  };
+
+  var WATCH = 'contribution ≥ 25% of funds raised · cash at close covers the production balance and shipping without the late pre-orders · refunds & chargebacks ≤ 8% of backers · shipping ≤ 20% of funds raised · platform + payment fees ≤ 10% of funds raised';
+  var GATE_ALL = 'contribution ≥ 25% of funds raised · cash at close covers the production balance and shipping without the late pre-orders · refunds & chargebacks ≤ 8% of backers · shipping ≤ 20% of funds raised · platform + payment fees ≤ 10% of funds raised';
+  var BASE_LADDER = [250, 500, 750, 1000, 1500, 2000, 3000];
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    return o;
+  }
+
+  function atBackers(M, k){
+    var P = M.P, L = M.L, f = M.f, R = M.R, r = M.r, cogs = M.cogs, tooling = M.tooling, shipPU = M.shipPerUnit, dep = M.dep;
+    var gross = k * (1 + L) * P;
+    var contribution = k * (1 + L) * (P * (1 - f - R) - r * (cogs + shipPU)) - tooling;
+    var margin = gross > 1e-9 ? contribution / gross * 100 : null;
+    var cashClose = k * (P * (1 - f - R) - dep * r * cogs) - tooling;
+    var lateNet = k * L * P * (1 - f - R);
+    var cashDelivery = contribution - lateNet;
+    var g1 = margin != null && margin >= MARGIN_LINE - 1e-7;
+    var g2 = cashDelivery >= -1e-7;
+    var g3 = M.g3, g4 = M.g4, g5 = M.g5;
+    return {k: Math.round(k), gross: gross, contribution: contribution, margin: margin,
+      cashAtClose: cashClose, cashToDelivery: cashDelivery, yours: Math.round(k) === M.B,
+      clear: !!(g1 && g2 && g3 && g4 && g5),
+      gates: (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0)};
+  }
+
+  function ladderRows(M){
+    var vals = BASE_LADDER.slice();
+    if (vals.indexOf(M.B) < 0) vals.push(M.B);
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    vals.forEach(function(k){ out.push(atBackers(M, k)); });
+    return out;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M);
+      M.ladder = []; M.ledger = []; M.levers = []; M.unitRows = [];
+      return M;
+    }
+    var i, k;
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (typeof inp[k] !== 'number' || !isFinite(inp[k])) return bad();
+    }
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (inp[k] > MAXV[k] || inp[k] < MINV[k]) return bad();
+    }
+    if (Math.abs(inp.backers - Math.round(inp.backers)) > 1e-9) return bad();
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id] + 0; });
+    M.inp = I;
+
+    var B = Math.round(I.backers), P = I.pledge;
+    var L = I.latePct / 100, fplat = I.platformPct / 100, fpay = I.paymentPct / 100;
+    var f = fplat + fpay;
+    var R = I.refundPct / 100, r = 1 - R;
+    var cogs = I.cogs, tooling = I.tooling, ship1 = I.ship1, s = I.splitPct / 100, ship2 = I.ship2, dep = I.depositPct / 100;
+
+    var lateBackers = B * L;
+    var totalBackers = B * (1 + L);
+    var units = totalBackers * r;
+    var gross = totalBackers * P;
+    var platformFee = gross * fplat;
+    var paymentFee = gross * fpay;
+    var fees = platformFee + paymentFee;
+    var feeTakePct = f * 100;
+    var refunds = gross * R;
+    var refundedBackers = totalBackers * R;
+    var netRevenue = gross - fees - refunds;
+    var production = units * cogs;
+    var shipWave1 = units * ship1;
+    var splitUnits = units * s;
+    var shipWave2 = splitUnits * ship2;
+    var shipping = shipWave1 + shipWave2;
+    var shipPerUnit = ship1 + s * ship2;
+    var costs = production + tooling + shipping;
+    var contribution = netRevenue - costs;
+    var marginPct = contribution / gross * 100;
+    var shippingSharePct = shipping / gross * 100;
+    var landedCostPerUnit = costs / units;
+    var landedSharePct = landedCostPerUnit / P * 100;
+    var contributionPerBacker = contribution / totalBackers;
+    var contributionPerUnit = contribution / units;
+    var grossPerBacker = gross / totalBackers;
+    var netPerBacker = netRevenue / totalBackers;
+    var overrunCost = OVERRUN / 100 * (production + shipping);
+    var overrun20 = contribution - overrunCost;
+    var overrunPct = overrun20 / gross * 100;
+    var marginRoom = contribution - MARGIN_LINE / 100 * gross;
+    var productionPerUnit = cogs;
+    var toolingPerUnit = tooling / units;
+    var shippingPerUnit = shipping / units;
+    var feePerBacker = fees / totalBackers;
+
+    var gross0 = B * P;
+    var fees0 = gross0 * f;
+    var payout0 = gross0 - fees0;
+    var refunds0 = gross0 * R;
+    var units0 = B * r;
+    var deposit0 = dep * units0 * cogs;
+    var cashAtClose = payout0 - refunds0 - tooling - deposit0;
+    var lateGross = lateBackers * P;
+    var lateFees = lateGross * f;
+    var lateRefunds = lateGross * R;
+    var lateNet = lateGross - lateFees - lateRefunds;
+    var cashAfterLate = cashAtClose + lateNet;
+    var balance = production - deposit0;
+    var cashAfterBalance = cashAfterLate - balance;
+    var cashAfterShipping = cashAfterBalance - shipping;
+    var trough = Math.min(cashAtClose, contribution);
+    var fundingGap = Math.max(0, -trough);
+    var cashToDelivery = cashAtClose - (balance + shipping);
+    var deliveryBill = balance + shipping;
+    var cashCoverRatio = deliveryBill > 1e-9 ? cashAtClose / deliveryBill : 1;
+
+    var D = (1 - MARGIN_LINE / 100) - f - R;
+    var K = B * (1 + L);
+    var perBackerMargin = P * D - r * (cogs + shipPerUnit);
+    var pMin = D > 1e-12 ? (r * (cogs + shipPerUnit) + tooling / K) / D : null;
+    var cogsMax = (P * D - r * shipPerUnit - tooling / K) / r;
+    if (cogsMax <= 0) cogsMax = null;
+    var toolingMax = K * (P * D - r * (cogs + shipPerUnit));
+    if (toolingMax < 0) toolingMax = 0;
+    var ship1Max = (P * D - r * (cogs + s * ship2) - tooling / K) / r;
+    if (ship1Max < 0) ship1Max = null;
+    var denomRef = P - cogs - shipPerUnit;
+    var refundMax = denomRef > 1e-9 ? (P * (1 - f) - (cogs + shipPerUnit) - tooling / K) / denomRef : null;
+    if (refundMax != null){
+      refundMax = refundMax * 100;
+      if (refundMax < 0) refundMax = 0;
+    }
+    var ship2Max = null;
+    if (r * s > 1e-12) ship2Max = (P * D - r * (cogs + ship1) - tooling / K) / (r * s);
+    if (ship2Max != null && ship2Max < 0) ship2Max = null;
+    var denomLate = r * (cogs + shipPerUnit);
+    var lateMaxPct = null;
+    if (denomLate > 1e-12){
+      lateMaxPct = ((P * (1 - f - R) - denomLate) - tooling / B) / denomLate * 100;
+      if (lateMaxPct > 100) lateMaxPct = 100;
+      if (lateMaxPct < 0) lateMaxPct = 0;
+    }
+    var shipLinePU = r > 1e-12 ? (SHIPPING_LINE / 100) * P / r : null;
+    var splitLineMax = null, ship1LineMax = null;
+    if (shipLinePU != null){
+      splitLineMax = ship2 > 1e-12 ? (shipLinePU - ship1) / ship2 * 100 : null;
+      if (splitLineMax != null && splitLineMax < 0) splitLineMax = 0;
+      ship1LineMax = shipLinePU - s * ship2;
+      if (ship1LineMax < 0) ship1LineMax = 0;
+    }
+    var denomBackers = (1 + L) * (P * D - r * (cogs + shipPerUnit));
+    var backersMin = denomBackers > 1e-12 ? tooling / denomBackers : null;
+    var denomBreakEven = (1 + L) * (P * (1 - f - R) - r * (cogs + shipPerUnit));
+    var backersBreakEven = denomBreakEven > 0 ? tooling / denomBreakEven : null;
+    var depositMaxPct = null;
+    if (units0 * cogs > 1e-9){
+      depositMaxPct = (payout0 - refunds0 - tooling) / (units0 * cogs) * 100;
+      if (depositMaxPct > 100) depositMaxPct = 100;
+      if (depositMaxPct < 0) depositMaxPct = null;
+    }
+    var toolingMaxCash = B * (P * (1 - f - R) - (1 + L) * r * (cogs + shipPerUnit));
+    if (toolingMaxCash < 0) toolingMaxCash = 0;
+
+    M.B = B; M.P = P; M.L = L; M.fplat = fplat; M.fpay = fpay; M.f = f; M.R = R; M.r = r;
+    M.cogs = cogs; M.tooling = tooling; M.ship1 = ship1; M.s = s; M.ship2 = ship2; M.dep = dep;
+    M.lateBackers = lateBackers; M.totalBackers = totalBackers; M.units = units; M.gross = gross;
+    M.platformFee = platformFee; M.paymentFee = paymentFee; M.fees = fees; M.feeTakePct = feeTakePct;
+    M.refunds = refunds; M.refundedBackers = refundedBackers; M.netRevenue = netRevenue;
+    M.production = production; M.shipWave1 = shipWave1; M.splitUnits = splitUnits;
+    M.shipWave2 = shipWave2; M.shipping = shipping; M.shipPerUnit = shipPerUnit; M.costs = costs;
+    M.contribution = contribution; M.marginPct = marginPct; M.shippingSharePct = shippingSharePct;
+    M.landedCostPerUnit = landedCostPerUnit; M.landedSharePct = landedSharePct;
+    M.contributionPerBacker = contributionPerBacker; M.contributionPerUnit = contributionPerUnit;
+    M.grossPerBacker = grossPerBacker; M.netPerBacker = netPerBacker;
+    M.overrunCost = overrunCost; M.overrun20 = overrun20; M.overrunPct = overrunPct;
+    M.marginRoom = marginRoom; M.productionPerUnit = productionPerUnit;
+    M.toolingPerUnit = toolingPerUnit; M.shippingPerUnit = shippingPerUnit; M.feePerBacker = feePerBacker;
+    M.gross0 = gross0; M.fees0 = fees0; M.payout0 = payout0; M.refunds0 = refunds0; M.units0 = units0;
+    M.deposit0 = deposit0; M.cashAtClose = cashAtClose; M.lateGross = lateGross; M.lateFees = lateFees;
+    M.lateRefunds = lateRefunds; M.lateNet = lateNet; M.cashAfterLate = cashAfterLate;
+    M.balance = balance; M.cashAfterBalance = cashAfterBalance; M.cashAfterShipping = cashAfterShipping;
+    M.trough = trough; M.fundingGap = fundingGap; M.cashToDelivery = cashToDelivery;
+    M.deliveryBill = deliveryBill; M.cashCoverRatio = cashCoverRatio;
+    M.D = D; M.perBackerMargin = perBackerMargin;
+    M.pMin = pMin; M.cogsMax = cogsMax; M.toolingMax = toolingMax; M.ship1Max = ship1Max;
+    M.refundMax = refundMax; M.ship2Max = ship2Max; M.lateMaxPct = lateMaxPct;
+    M.shipLinePU = shipLinePU; M.splitLineMax = splitLineMax; M.ship1LineMax = ship1LineMax;
+    M.backersMin = backersMin; M.backersBreakEven = backersBreakEven;
+    M.depositMaxPct = depositMaxPct; M.toolingMaxCash = toolingMaxCash;
+
+    M.g1 = marginPct >= MARGIN_LINE - EPS;
+    M.g2 = cashToDelivery >= -EPS;
+    M.g3 = I.refundPct <= REFUND_LINE + EPS;
+    M.g4 = shippingSharePct <= SHIPPING_LINE + EPS;
+    M.g5 = feeTakePct <= FEE_LINE + EPS;
+    M.gates = (M.g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+
+    M.per100Hundred = {fees: fees / (gross / 100), refunds: refunds / (gross / 100),
+      production: production / (gross / 100), tooling: tooling / (gross / 100),
+      shipping: shipping / (gross / 100), contribution: contribution / (gross / 100)};
+
+    M.ladder = ladderRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    M.ledger = ledgerRows(M);
+    M.levers = leverRows(M);
+    M.unitRows = unitRows(M);
+    return M;
+  }
+
+  function ledgerRows(M){
+    if (!M.ok) return [];
+    var base = M.gross;
+    function share(x){ return base > 1e-9 ? p1(x / base * 100, 1) : '—'; }
+    function perBacker(x){ return M.totalBackers > 1e-9 ? usd(x / M.totalBackers, 2) : '—'; }
+    return [
+      ['Funds raised (' + ints(M.totalBackers) + ' backers × ' + usd(M.P) + ')', usd(M.gross), perBacker(M.gross), share(M.gross), 'base'],
+      ['Platform fee (' + p1(M.inp.platformPct, 1) + ')', usd(M.platformFee), perBacker(M.platformFee), share(M.platformFee), 'cut'],
+      ['Payment processing (' + p1(M.inp.paymentPct, 1) + ')', usd(M.paymentFee), perBacker(M.paymentFee), share(M.paymentFee), 'cut'],
+      ['Refunds & chargebacks (' + p1(M.inp.refundPct, 1) + ' — ' + ints(M.refundedBackers) + ' backers)', usd(M.refunds), perBacker(M.refunds), share(M.refunds), 'cut'],
+      ['Net funds kept', usd(M.netRevenue), perBacker(M.netRevenue), share(M.netRevenue), 'base'],
+      ['Landed product cost (' + ints(M.units) + ' units × ' + usd(M.cogs, 2) + ')', usd(M.production), perBacker(M.production), share(M.production), 'cut'],
+      ['Tooling, molds & certification (one-time)', usd(M.tooling), perBacker(M.tooling), share(M.tooling), 'cut'],
+      ['Wave-1 fulfilment & shipping (' + ints(M.units) + ' × ' + usd(M.ship1, 2) + ')', usd(M.shipWave1), perBacker(M.shipWave1), share(M.shipWave1), 'cut'],
+      ['Wave-2 split shipment (' + ints(M.splitUnits) + ' × ' + usd(M.ship2, 2) + ', ' + p1(M.inp.splitPct, 0) + ')', usd(M.shipWave2), perBacker(M.shipWave2), share(M.shipWave2), 'cut'],
+      ['Contribution', usdSign(M.contribution), perBacker(M.contribution), share(M.contribution), 'net'],
+      ['Contribution after a ' + num(OVERRUN, 0) + '% overrun on product cost + shipping', usdSign(M.overrun20), perBacker(M.overrun20), share(M.overrun20), 'net'],
+      ['Cash at close — after refunds, tooling & the ' + p1(M.inp.depositPct, 0) + ' deposit', usdSign(M.cashAtClose), usd(M.cashAtClose / M.B, 2), M.gross0 > 1e-9 ? p1(M.cashAtClose / M.gross0 * 100, 1) : '—', 'net']
+    ];
+  }
+
+  function leverRows(M){
+    if (!M.ok) return [];
+    return [
+      ['Min average pledge at the 25% margin line', M.pMin != null ? usd(M.pMin, 2) : '—', usd(M.P, 2)],
+      ['Max landed product cost per unit at the 25% margin line', M.cogsMax != null ? usd(M.cogsMax, 2) : 'none', usd(M.cogs, 2)],
+      ['Max one-time tooling at the 25% margin line', M.toolingMax != null ? usd(M.toolingMax) : '—', usd(M.tooling)],
+      ['Max wave-1 shipping per unit at the 25% margin line', M.ship1Max != null ? usd(M.ship1Max, 2) : 'none', usd(M.ship1, 2)],
+      ['Max wave-2 shipping per add-on at the 25% margin line', M.ship2Max != null ? usd(M.ship2Max, 2) : 'no split', usd(M.ship2, 2)],
+      ['Max refund rate at the 25% margin line', M.refundMax != null ? p1(M.refundMax, 1) : '—', p1(M.inp.refundPct, 1)],
+      ['Min backers for the 25% margin line', M.backersMin != null ? ints(M.backersMin) : 'never', ints(M.B)],
+      ['Max late pre-order share the close payout can carry', M.lateMaxPct != null ? p1(M.lateMaxPct, 0) : '—', p1(M.inp.latePct, 0)]
+    ];
+  }
+
+  function unitRows(M){
+    if (!M.ok) return [];
+    var be = M.backersBreakEven != null ? ints(M.backersBreakEven) : 'never';
+    var bm = M.backersMin != null ? ints(M.backersMin) : 'never';
+    return [
+      ['Backers / late pre-orders', ints(M.B) + ' / ' + ints(M.lateBackers) + ' (' + p1(M.inp.latePct, 0) + ')'],
+      ['Units fulfilled / refunded', ints(M.units) + ' / ' + ints(M.refundedBackers)],
+      ['Funds raised / net funds kept', usd(M.gross) + ' / ' + usd(M.netRevenue)],
+      ['Landed cost per unit (product + shipping + tooling)', usd(M.landedCostPerUnit, 2) + ' (' + p1(M.landedSharePct, 1) + ' of pledge)'],
+      ['Contribution per backer / per unit', usd(M.contributionPerBacker, 2) + ' / ' + usd(M.contributionPerUnit, 2)],
+      ['Cash at close / cash to delivery', usd(M.cashAtClose) + ' / ' + usd(M.cashToDelivery)],
+      ['Break-even backers / margin-line backers', be + ' / ' + bm]
+    ];
+  }
+
+  function classify(M){
+    if (!M.ok){
+      M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var v;
+    if (!M.g3){
+      v = {pill: 'REFUNDS ' + p1(M.inp.refundPct, 1) + ' OF BACKERS vs THE 8% LINE · ' + ints(M.refundedBackers) + ' BACKERS REFUNDED', cls: 'pill--bad', key: 'refundsOut'};
+    } else if (!M.g2){
+      v = {pill: 'CASH SHORT AT DELIVERY — ' + usd(-M.cashToDelivery) + ' UNFUNDED WITHOUT LATE PRE-ORDERS · CASH AT CLOSE ' + usd(M.cashAtClose) + ' vs ' + usd(M.deliveryBill) + ' STILL OWED', cls: 'pill--bad', key: 'cashGap'};
+    } else if (!M.g4){
+      v = {pill: 'SHIPPING ' + p1(M.shippingSharePct, 1) + ' OF FUNDS vs THE 20% LINE · ' + usd(M.shipping) + ' A CAMPAIGN', cls: 'pill--bad', key: 'shippingOver'};
+    } else if (!M.g5){
+      v = {pill: 'FEES ' + p1(M.feeTakePct, 1) + ' OF FUNDS vs THE 10% LINE · ' + usd(M.fees) + ' A CAMPAIGN', cls: 'pill--warn', key: 'feesHigh'};
+    } else if (!M.g1){
+      v = {pill: 'MARGIN THIN — ' + p1(M.marginPct, 1) + ' OF FUNDS RAISED vs THE 25% LINE · ' + usd(M.contribution) + ' CONTRIBUTION', cls: 'pill--warn', key: 'marginThin'};
+    } else if (M.B < MIN_BACKERS - EPS){
+      v = {pill: 'THIN DATA — ONLY ' + ints(M.B) + ' BACKERS (LINE 100) · 5 OF 5 GATES PASS', cls: 'pill--warn', key: 'thinData'};
+    } else {
+      v = {pill: 'CLEARS THE LINE — ' + usd(M.contribution) + ' CONTRIBUTION, ' + p1(M.marginPct, 1) + ' MARGIN · CASH TO DELIVERY ' + usd(M.cashToDelivery) + ' · 5 OF 5 GATES', cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the twelve inputs — backers, average pledge, late pre-orders, platform fee, payment fee, landed cost, tooling, wave-1 shipping, split share, wave-2 shipping, refunds and deposit',
+        text: 'Enter the backers at campaign close (a whole number, 20–200,000), the average pledge ($), the late pre-orders after the campaign (%), the platform fee (%), the payment processing fee (%), the landed product cost per unit ($), the one-time tooling and certification ($), the wave-1 fulfilment and shipping per unit ($), the share of backers whose add-on ships separately in a second wave (%), the second-wave shipping per add-on ($), the refund and chargeback rate (% of backers) and the production deposit paid at campaign close (% of product cost).',
+        watch: WATCH};
+    }
+    var B = M.B, P = M.P, tooling = M.tooling;
+    if (k === 'refundsOut'){
+      return {tag: 'FIX #1 · BRING REFUNDS UNDER 8% OF BACKERS', pillCls: 'pill--bad',
+        title: 'Refunds are ' + p1(I.refundPct, 1) + ' of backers — ' + ints(M.refundedBackers) + ' backers, ' + usd(M.refunds) + ' against the 8% line (' + ints(REFUND_LINE / 100 * M.totalBackers) + ' backers)',
+        text: 'At ' + p1(I.refundPct, 1) + ' refunds and chargebacks the campaign refunds ' + ints(M.refundedBackers) + ' of ' + ints(M.totalBackers) + ' backers — ' + usd(M.refunds) + ' of funds raised — and the units you still make and ship drop to ' + ints(M.units) + '. The fees on the refunded pledges are already spent. Contribution is still ' + usd(M.contribution) + ' (' + p1(M.marginPct, 1) + ' of funds raised) and the close payout covers delivery. The 8% line holds while refunds stay under ' + ints(REFUND_LINE / 100 * M.totalBackers) + ' backers; the 25% margin line holds to a ' + (M.refundMax != null ? p1(M.refundMax, 1) : '—') + ' refund rate. Fix sizing charts and the pledge page first; a pre-order that has not shipped can still be cancelled.',
+        watch: WATCH};
+    }
+    if (k === 'cashGap'){
+      return {tag: 'FIX #1 · FUND THE DELIVERY BILL AT CLOSE OR CUT THE TOOLING', pillCls: 'pill--bad',
+        title: 'Cash at close is ' + usd(M.cashAtClose) + ' against ' + usd(M.deliveryBill) + ' still owed at delivery — ' + usd(-M.cashToDelivery) + ' short without the late pre-orders',
+        text: 'The campaign payout is ' + usd(M.payout0) + ' (' + usd(M.gross0) + ' less ' + usd(M.fees0) + ' of fees); ' + usd(M.refunds0) + ' goes back in refunds, ' + usd(tooling) + ' pays tooling and ' + usd(M.deposit0) + ' the ' + p1(I.depositPct, 0) + ' deposit — leaving ' + usd(M.cashAtClose) + ' at close. The production balance (' + usd(M.balance) + ') and shipping (' + usd(M.shipping) + ') come due at delivery: ' + usd(M.deliveryBill) + '. Late pre-orders (' + ints(M.lateBackers) + ' at ' + p1(I.latePct, 0) + ') add ' + usd(M.lateNet) + ', so the campaign still ends at ' + usd(M.contribution) + ' — ' + p1(M.marginPct, 1) + ' of funds raised — but the close payout is ' + usd(-M.cashToDelivery) + ' short before they arrive. ' + (M.toolingMaxCash > 0 ? ('Tooling at or under ' + usd(M.toolingMaxCash) + ' makes delivery self-funded, or bring the late pre-order share down to ' + p1(M.lateMaxPct, 0) + ' or less.') : ('No tooling level fixes it: even free tooling leaves the close payout short at a ' + p1(I.latePct, 0) + ' late share — bring late pre-orders down to ' + p1(M.lateMaxPct, 0) + ' or less.')),
+        watch: WATCH};
+    }
+    if (k === 'shippingOver'){
+      return {tag: 'FIX #1 · BRING SHIPPING UNDER 20% OF FUNDS RAISED', pillCls: 'pill--bad',
+        title: 'Shipping is ' + p1(M.shippingSharePct, 1) + ' of funds raised — ' + usd(M.shipping) + ' against the 20% line (' + usd(SHIPPING_LINE / 100 * M.gross) + ')',
+        text: 'Wave-1 fulfilment is ' + usd(M.shipWave1) + ' (' + ints(M.units) + ' units × ' + usd(M.ship1, 2) + ') and the wave-2 split shipment is ' + usd(M.shipWave2) + ' (' + ints(M.splitUnits) + ' add-ons × ' + usd(M.ship2, 2) + ' at a ' + p1(I.splitPct, 0) + ' split share) — ' + usd(M.shipping) + ', ' + p1(M.shippingSharePct, 1) + ' of the ' + usd(M.gross) + ' raised. Contribution is still ' + usd(M.contribution) + ' (' + p1(M.marginPct, 1) + ') and cash at close covers delivery. The 20% line holds at shipping of ' + (M.shipLinePU != null ? usd(M.shipLinePU, 2) : '—') + ' a unit: a split share of ' + (M.splitLineMax != null ? p1(M.splitLineMax, 0) : '—') + ' or less (you ship ' + p1(I.splitPct, 0) + ') or wave-1 shipping of ' + (M.ship1LineMax != null ? usd(M.ship1LineMax, 2) : '—') + ' a unit (you pay ' + usd(M.ship1, 2) + '). Bundle the add-on into the main parcel or charge for shipping.',
+        watch: WATCH};
+    }
+    if (k === 'feesHigh'){
+      return {tag: 'FIX #1 · BRING PLATFORM AND PAYMENT FEES UNDER 10% OF FUNDS', pillCls: 'pill--warn',
+        title: 'Fees take ' + p1(M.feeTakePct, 1) + ' of funds raised — ' + usd(M.fees) + ' against the 10% line (' + usd(FEE_LINE / 100 * M.gross) + ')',
+        text: 'Platform fee ' + p1(I.platformPct, 1) + ' (' + usd(M.platformFee) + ') plus payment processing ' + p1(I.paymentPct, 1) + ' (' + usd(M.paymentFee) + ') takes ' + usd(M.fees) + ' from the ' + usd(M.gross) + ' raised — ' + p1(M.feeTakePct, 1) + ' against the 10% line. Contribution is still ' + usd(M.contribution) + ' (' + p1(M.marginPct, 1) + ' of funds raised) and the other gates pass. A 5% platform and a 3% processor (8.2%) would leave ' + usd(M.gross * (M.f - 0.082)) + ' more in the campaign. Check the platform tier and the processor rate before launch; on a self-hosted pre-order you pay processing only.',
+        watch: WATCH};
+    }
+    if (k === 'marginThin'){
+      return {tag: 'FIX #1 · LIFT CONTRIBUTION ABOVE 25% OF FUNDS RAISED', pillCls: 'pill--warn',
+        title: 'Contribution is ' + usd(M.contribution) + ' — ' + p1(M.marginPct, 1) + ' of funds raised against the 25% line (' + usd(MARGIN_LINE / 100 * M.gross) + ')',
+        text: 'Of the ' + usd(M.gross) + ' raised, ' + usd(M.fees) + ' goes to fees (' + p1(M.feeTakePct, 1) + '), ' + usd(M.refunds) + ' to refunds (' + p1(I.refundPct, 1) + '), ' + usd(M.production) + ' to product (' + p1(M.production / M.gross * 100, 1) + '), ' + usd(tooling) + ' to tooling (' + p1(tooling / M.gross * 100, 1) + ') and ' + usd(M.shipping) + ' to shipping (' + p1(M.shippingSharePct, 1) + ') — contribution ' + usd(M.contribution) + ', ' + p1(M.marginPct, 1) + ', ' + usd(MARGIN_LINE / 100 * M.gross - M.contribution) + ' short of the 25% line. The other gates pass. The line holds at an average pledge of ' + (M.pMin != null ? usd(M.pMin, 2) : '—') + ' (you charge ' + usd(P, 2) + '), a landed cost under ' + (M.cogsMax != null ? usd(M.cogsMax, 2) : 'none') + ' a unit (you pay ' + usd(M.cogs, 2) + '), or ' + (M.backersMin != null ? ints(M.backersMin) : '—') + ' backers (you have ' + ints(B) + '). All three at once would get there too — or cut the tooling.',
+        watch: WATCH};
+    }
+    if (k === 'thinData'){
+      return {tag: 'FIX #1 · TREAT A SUB-100-BACKER CAMPAIGN AS A TEST', pillCls: 'pill--warn',
+        title: 'Only ' + ints(B) + ' backers — under the 100-backer line where one refund moves the rate',
+        text: 'A campaign of ' + ints(B) + ' backers is under the 100-backer line: one refund is ' + p1(100 / M.totalBackers, 2) + ' of the backers, and one pledge of ' + usd(P) + ' is ' + p1(100 / B, 1) + ' of the backers. The five gates pass as arithmetic (contribution ' + usdSign(M.contribution) + ', ' + p1(M.marginPct, 1) + ' of funds raised, cash to delivery ' + usd(M.cashToDelivery) + '), but treat the campaign as a pilot and re-run once 100 backers have paid.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP IT AND WATCH THE DEPOSIT AND THE SPLIT', pillCls: 'pill--good',
+      title: 'Clears all five gates — ' + usd(M.contribution) + ' contribution (' + p1(M.marginPct, 1) + ' of funds raised), ' + usd(M.cashToDelivery) + ' to delivery after the close payout',
+      text: ints(M.totalBackers) + ' backers (' + ints(B) + ' at close and ' + ints(M.lateBackers) + ' late pre-orders at ' + p1(I.latePct, 0) + ') pledge ' + usd(M.gross) + ' at ' + usd(P, 2) + ' a backer. Fees ' + usd(M.fees) + ' (' + p1(M.feeTakePct, 1) + '), refunds ' + usd(M.refunds) + ' (' + p1(I.refundPct, 1) + '), product ' + usd(M.production) + ' (' + ints(M.units) + ' units), tooling ' + usd(tooling) + ' and shipping ' + usd(M.shipping) + ' (' + p1(M.shippingSharePct, 1) + ') leave ' + usd(M.contribution) + ' — ' + p1(M.marginPct, 1) + ' of funds raised, ' + usd(M.marginRoom) + ' above the 25% line. Cash at close is ' + usd(M.cashAtClose) + ' against the ' + usd(M.deliveryBill) + ' still owed at delivery, so ' + usd(M.cashToDelivery) + ' of the delivery is self-funded before a single late pre-order. Re-run when the pledge, the landed cost or the split share moves.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return [
+        {tag: 'CAMPAIGN', text: 'Backers at close (whole number, 20–200,000), average pledge ($), late pre-orders (% of backers), platform fee (%) and payment processing (%).'},
+        {tag: 'COSTS', text: 'Landed product cost per unit ($), one-time tooling and certification ($), wave-1 fulfilment and shipping per unit ($), split-shipment share (%) and wave-2 shipping per add-on ($).'},
+        {tag: 'CASH', text: 'Refunds and chargebacks (% of backers) and the production deposit paid at campaign close (% of product cost).'}
+      ];
+    }
+    var B = M.B, P = M.P, tooling = M.tooling;
+    if (k === 'refundsOut'){
+      return [
+        {tag: 'REFUNDS', text: p1(I.refundPct, 1) + ' of ' + ints(M.totalBackers) + ' backers = ' + ints(M.refundedBackers) + ' refunded · ' + usd(M.refunds) + ' returned · fees on those pledges are already spent.'},
+        {tag: 'LINE', text: 'The 8% line is ' + ints(REFUND_LINE / 100 * M.totalBackers) + ' backers; the 25% margin line holds to a ' + (M.refundMax != null ? p1(M.refundMax, 1) : '—') + ' refund rate.'},
+        {tag: 'FIX', text: 'Publish a size chart and a real sample photo, confirm the size before fulfilment, and answer the pledge page’s sizing questions; a refund cut from ' + p1(I.refundPct, 1) + ' to 8% returns ' + usd(M.refunds - REFUND_LINE / 100 * M.gross) + ' to contribution.'}
+      ];
+    }
+    if (k === 'cashGap'){
+      return [
+        {tag: 'CLOSE', text: 'Payout ' + usd(M.payout0) + ' − refunds ' + usd(M.refunds0) + ' − tooling ' + usd(tooling) + ' − deposit ' + usd(M.deposit0) + ' = ' + usd(M.cashAtClose) + ' at close.'},
+        {tag: 'DELIVERY', text: 'Balance ' + usd(M.balance) + ' + shipping ' + usd(M.shipping) + ' = ' + usd(M.deliveryBill) + ' owed at delivery; late pre-orders bring ' + usd(M.lateNet) + ' — ' + usd(-M.cashToDelivery) + ' short without them.'},
+        {tag: 'FIX', text: (M.toolingMaxCash > 0 ? ('Cut tooling to ' + usd(M.toolingMaxCash) + ' or below and ') : '') + 'bring late pre-orders down to ' + p1(M.lateMaxPct, 0) + ' or less, or hold ' + usd(-M.cashToDelivery) + ' of cash until the late pre-orders pay.'}
+      ];
+    }
+    if (k === 'shippingOver'){
+      return [
+        {tag: 'SHIPPING', text: 'Wave 1 ' + usd(M.shipWave1) + ' + wave 2 ' + usd(M.shipWave2) + ' = ' + usd(M.shipping) + ' = ' + p1(M.shippingSharePct, 1) + ' of ' + usd(M.gross) + ' (line 20%, ' + usd(SHIPPING_LINE / 100 * M.gross) + ').'},
+        {tag: 'ROOM', text: 'The 20% line holds at ' + (M.shipLinePU != null ? usd(M.shipLinePU, 2) : '—') + ' a unit: a split share of ' + (M.splitLineMax != null ? p1(M.splitLineMax, 0) : '—') + ' or less (you ship ' + p1(I.splitPct, 0) + ') or wave-1 shipping of ' + (M.ship1LineMax != null ? usd(M.ship1LineMax, 2) : '—') + ' a unit (you pay ' + usd(M.ship1, 2) + ').'},
+        {tag: 'FIX', text: 'Bundle the add-on into the main parcel, cut the split share to ' + (M.splitLineMax != null ? p1(M.splitLineMax, 0) : '0%') + ' or less, or charge shipping on the second wave.'}
+      ];
+    }
+    if (k === 'feesHigh'){
+      return [
+        {tag: 'FEES', text: 'Platform ' + p1(I.platformPct, 1) + ' (' + usd(M.platformFee) + ') + payment ' + p1(I.paymentPct, 1) + ' (' + usd(M.paymentFee) + ') = ' + usd(M.fees) + ' · ' + p1(M.feeTakePct, 1) + ' of funds (line 10%).'},
+        {tag: 'ROOM', text: 'A 5% platform and a 3.2% processor would take ' + usd(M.gross * 0.082) + ' — ' + usd(M.gross * (M.f) - M.gross * 0.082) + ' less.'},
+        {tag: 'FIX', text: 'Check which platform tier or processor rate applies before launch, or run the pre-order on your own store where you pay processing only.'}
+      ];
+    }
+    if (k === 'marginThin'){
+      return [
+        {tag: 'MARGIN', text: 'Funds ' + usd(M.gross) + ' = fees ' + usd(M.fees) + ' + refunds ' + usd(M.refunds) + ' + product ' + usd(M.production) + ' + tooling ' + usd(tooling) + ' + shipping ' + usd(M.shipping) + ' + contribution ' + usd(M.contribution) + ' (' + p1(M.marginPct, 1) + ' vs 25%).'},
+        {tag: 'ROOM', text: '25% holds at a pledge of ' + (M.pMin != null ? usd(M.pMin, 2) : '—') + ', a landed cost of ' + (M.cogsMax != null ? usd(M.cogsMax, 2) : 'none') + ' or ' + (M.backersMin != null ? ints(M.backersMin) : '—') + ' backers (you are at ' + usd(P, 2) + ', ' + usd(M.cogs, 2) + ', ' + ints(B) + ').'},
+        {tag: 'FIX', text: 'Raise the pledge, re-quote the landed cost or cut tooling until contribution clears ' + usd(MARGIN_LINE / 100 * M.gross, 0) + ' — or ' + (M.backersMin != null ? ints(M.backersMin) : '—') + ' backers at the same pledge does it.'}
+      ];
+    }
+    if (k === 'thinData'){
+      return [
+        {tag: 'SIZE', text: ints(B) + ' backers — one refund is ' + p1(100 / M.totalBackers, 2) + ' of the backers, under the 100-backer line.'},
+        {tag: 'READ', text: 'Contribution ' + usdSign(M.contribution) + ' · ' + p1(M.marginPct, 1) + ' of funds raised · cash to delivery ' + usd(M.cashToDelivery) + ' — all five gates pass as arithmetic.'},
+        {tag: 'POOL', text: 'Treat a sub-100-backer campaign as a pilot and re-run it once 100 backers have paid.'}
+      ];
+    }
+    return [
+      {tag: 'CEILING', text: 'Margin ' + p1(M.marginPct, 1) + ' vs the 25% line (' + usd(M.marginRoom) + ' of room) · cash to delivery ' + usd(M.cashToDelivery) + ' · refunds ' + p1(I.refundPct, 1) + ' vs 8% · shipping ' + p1(M.shippingSharePct, 1) + ' vs 20% · fees ' + p1(M.feeTakePct, 1) + ' vs 10%.'},
+      {tag: 'LEVERS', text: 'Min pledge ' + (M.pMin != null ? usd(M.pMin, 2) : '—') + ' · max landed cost ' + (M.cogsMax != null ? usd(M.cogsMax, 2) : 'none') + ' · max tooling ' + usd(M.toolingMax) + ' · min backers for 25% ' + (M.backersMin != null ? ints(M.backersMin) : '—') + ' · max late share ' + (M.lateMaxPct != null ? p1(M.lateMaxPct, 0) : '—') + '.'},
+      {tag: 'WATCH', text: 'Cash at close ' + usd(M.cashAtClose) + ' against a ' + usd(M.deliveryBill) + ' delivery bill; contribution after a ' + num(OVERRUN, 0) + '% overrun on product and shipping is ' + usdSign(M.overrun20) + '. Re-run when the pledge, landed cost or split share moves.'}
+    ];
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: ' + GATE_ALL + '.';
+    var fails = [];
+    if (!M.g1) fails.push('margin (' + p1(M.marginPct, 1) + ' of funds raised vs the 25% line)');
+    if (!M.g2) fails.push('cash to delivery (' + usd(M.cashToDelivery) + ' after the close payout against the delivery bill)');
+    if (!M.g3) fails.push('refunds (' + p1(M.inp.refundPct, 1) + ' of backers vs the 8% line)');
+    if (!M.g4) fails.push('shipping (' + p1(M.shippingSharePct, 1) + ' of funds raised vs the 20% line)');
+    if (!M.g5) fails.push('fees (' + p1(M.feeTakePct, 1) + ' of funds raised vs the 10% line)');
+    if (!fails.length){
+      return 'All five gates pass: contribution is ' + p1(M.marginPct, 1) + ' of funds raised (line 25%), cash at close covers the ' + usd(M.deliveryBill) + ' delivery bill with ' + usd(M.cashToDelivery) + ' to spare before late pre-orders, refunds are ' + p1(M.inp.refundPct, 1) + ' of backers (line 8%), shipping is ' + p1(M.shippingSharePct, 1) + ' of funds raised (line 20%), and fees are ' + p1(M.feeTakePct, 1) + ' (line 10%).';
+    }
+    return 'Fails: ' + fails.join('; ') + '. Gates: ' + GATE_ALL + '.';
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      return 'A value is out of range. Check that every input sits inside the range the form shows: backers 20–200,000 (a whole number), average pledge $5–$2,000, late pre-orders 0–100%, platform fee 0–20%, payment processing 0–10%, landed product cost $0.50–$1,000, tooling $0–$1,000,000, wave-1 shipping $0–$200, split share 0–100%, wave-2 shipping $0–$200, refunds 0–30% and deposit 0–100%.';
+    }
+    if (M.classKey === 'refundsOut'){
+      return 'Refunds are <b>' + p1(M.inp.refundPct, 1) + '</b> of backers — <b>' + ints(M.refundedBackers) + '</b> backers, <b>' + usd(M.refunds) + '</b> against the 8% line (<b>' + ints(REFUND_LINE / 100 * M.totalBackers) + '</b>). The campaign still ends with <b>' + usd(M.contribution) + '</b> contribution (<b>' + p1(M.marginPct, 1) + '</b> of funds raised) and the close payout covers delivery.';
+    }
+    if (M.classKey === 'cashGap'){
+      return 'Cash at close is <b>' + usd(M.cashAtClose) + '</b> against <b>' + usd(M.deliveryBill) + '</b> still owed at delivery — you are <b>' + usd(-M.cashToDelivery) + '</b> short before the late pre-orders arrive. The campaign still ends at <b>' + usd(M.contribution) + '</b> contribution (<b>' + p1(M.marginPct, 1) + '</b> of funds raised).';
+    }
+    if (M.classKey === 'shippingOver'){
+      return 'Shipping is <b>' + p1(M.shippingSharePct, 1) + '</b> of funds raised — <b>' + usd(M.shipping) + '</b> against the 20% line (<b>' + usd(SHIPPING_LINE / 100 * M.gross) + '</b>). Contribution is still <b>' + usd(M.contribution) + '</b> (<b>' + p1(M.marginPct, 1) + '</b>) and cash at close covers delivery.';
+    }
+    if (M.classKey === 'feesHigh'){
+      return 'Fees take <b>' + p1(M.feeTakePct, 1) + '</b> of funds raised — <b>' + usd(M.fees) + '</b> against the 10% line (<b>' + usd(FEE_LINE / 100 * M.gross) + '</b>). Contribution is still <b>' + usd(M.contribution) + '</b> (<b>' + p1(M.marginPct, 1) + '</b> of funds raised).';
+    }
+    if (M.classKey === 'marginThin'){
+      return 'Contribution is <b>' + usd(M.contribution) + '</b> — <b>' + p1(M.marginPct, 1) + '</b> of <b>' + usd(M.gross) + '</b> of funds raised against the 25% line (<b>' + usd(MARGIN_LINE / 100 * M.gross) + '</b>).';
+    }
+    if (M.classKey === 'thinData'){
+      return 'Only <b>' + ints(M.B) + '</b> backers — under the 100-backer line where one refund is <b>' + p1(100 / M.totalBackers, 2) + '</b> of backers. The five gates pass as arithmetic.';
+    }
+    return '<b>' + ints(M.totalBackers) + '</b> backers pledge <b>' + usd(M.gross) + '</b> at <b>' + usd(M.P, 2) + '</b> a backer. Fees <b>' + usd(M.fees) + '</b> (' + p1(M.feeTakePct, 1) + '), refunds <b>' + usd(M.refunds) + '</b> (' + p1(M.inp.refundPct, 1) + '), product <b>' + usd(M.production) + '</b>, tooling <b>' + usd(M.tooling) + '</b> and shipping <b>' + usd(M.shipping) + '</b> (' + p1(M.shippingSharePct, 1) + ') leave <b>' + usd(M.contribution) + '</b> — <b>' + p1(M.marginPct, 1) + '</b> of funds raised. Cash at close is <b>' + usd(M.cashAtClose) + '</b> against the <b>' + usd(M.deliveryBill) + '</b> still owed at delivery — <b>' + usd(M.cashToDelivery) + '</b> self-funded before late pre-orders.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5 && M.classKey === 'thinData') return {txt: '5 OF 5 GATES PASS · THIN DATA', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Margin</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var rMargin = M.marginPct <= 0 ? 0 : clamp(M.marginPct / MARGIN_LINE, 0, 1);
+    var rCash = M.deliveryBill > 1e-9 ? clamp(M.cashAtClose / M.deliveryBill, 0, 1) : 1;
+    var rRefund = M.inp.refundPct <= 1e-9 ? 1 : clamp(REFUND_LINE / M.inp.refundPct, 0, 1);
+    var rShip = M.shippingSharePct <= 1e-9 ? 1 : clamp(SHIPPING_LINE / M.shippingSharePct, 0, 1);
+    var rFee = M.feeTakePct <= 1e-9 ? 1 : clamp(FEE_LINE / M.feeTakePct, 0, 1);
+    var rows = [
+      ['Margin', M.g1, rMargin, p1(M.marginPct, 1) + ' vs 25%'],
+      ['Cash to delivery', M.g2, rCash, usd(M.cashToDelivery) + ' vs $0'],
+      ['Refunds', M.g3, rRefund, p1(M.inp.refundPct, 1) + ' vs 8%'],
+      ['Shipping', M.g4, rShip, p1(M.shippingSharePct, 1) + ' vs 20%'],
+      ['Fees', M.g5, rFee, p1(M.feeTakePct, 1) + ' vs 10%']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    var f = fitFs(msg, fs || 11, W - 16);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + f.toFixed(1) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(5.5, fs * maxW / w);
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73';
+
+  function textBox(s, x, y, fs, anchor){
+    var w = tw(s, fs);
+    var l = anchor === 'middle' ? x - w / 2 : (anchor === 'end' ? x - w : x);
+    return {l: l, r: l + w, t: y - fs, b: y};
+  }
+  function boxOverlap(a, b, pad){
+    pad = pad || 0;
+    return !(a.r + pad < b.l || b.r + pad < a.l || a.b + pad < b.t || b.b + pad < a.t);
+  }
+
+  function cashPoints(M){
+    return [
+      {short: 'Raised', long: 'Funds raised', v: M.gross0},
+      {short: 'Fees', long: 'After fees', v: M.payout0},
+      {short: 'Close', long: 'Close payout', v: M.cashAtClose},
+      {short: 'Late', long: 'Late pre-orders', v: M.cashAfterLate},
+      {short: 'Balance', long: 'Balance', v: M.cashAfterBalance},
+      {short: 'Ship', long: 'Shipping', v: M.cashAfterShipping}
+    ];
+  }
+
+  // ---- chart 1: the cash timeline ----
+  function cashSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 176 : 214;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see the cash timeline from campaign close to delivery.', compact ? 10 : 11);
+    var pts = cashPoints(M);
+    var vals = pts.map(function(p){ return p.v; });
+    var vmax = Math.max.apply(null, vals), vmin = Math.min.apply(null, vals);
+    var lo = Math.min(0, vmin), hi = Math.max(0, vmax);
+    if (Math.abs(hi - lo) < 1e-9){ hi = lo + 1; }
+    hi = hi + (hi - lo) * 0.14;
+    var x0 = compact ? 40 : 56, x1 = W - (compact ? 8 : 12);
+    var yTop = compact ? 30 : 36, yBase = H - (compact ? 26 : 30);
+    var n = pts.length;
+    function xp(i){ return x0 + (i / (n - 1)) * (x1 - x0); }
+    function yp(v){ return yBase - clamp((v - lo) / (hi - lo), 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsA = compact ? 6.2 : 8.4, fsL = compact ? 6.6 : 9;
+    var title = 'THE CASH TIMELINE — FROM CAMPAIGN CLOSE TO DELIVERY';
+    var s = svgOpen(W, H, 'The cash timeline: funds raised ' + usd(M.gross0) + ', after fees ' + usd(M.payout0) + ', at close ' + usd(M.cashAtClose) + ', after late pre-orders ' + usd(M.cashAfterLate) + ', after the production balance ' + usd(M.cashAfterBalance) + ', after shipping ' + usd(M.cashAfterShipping) + '.');
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+
+    s += '<line x1="' + x0 + '" y1="' + yBase + '" x2="' + x1 + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    if (lo < 0 && hi > 0){
+      var yz = yp(0);
+      s += '<line x1="' + x0 + '" y1="' + yz.toFixed(1) + '" x2="' + x1 + '" y2="' + yz.toFixed(1) + '" stroke="#b9b4ab" stroke-width="1" stroke-dasharray="2 3"></line>';
+    }
+    var poly = [];
+    for (var i = 0; i < n; i++) poly.push(xp(i).toFixed(1) + ',' + yp(vals[i]).toFixed(1));
+    s += '<polyline points="' + poly.join(' ') + '" fill="none" stroke="' + C_DARK + '" stroke-width="' + (compact ? 1.6 : 2) + '"></polyline>';
+
+    var placed = [];
+    // y-axis labels (left): top value, 0
+    function ylab(v, str){
+      var yy = yp(v);
+      var box = textBox(str, x0 - 4, yy + fsA * 0.35, fsA, 'end');
+      if (box.t < yTop - fsA || box.b > yBase + fsA * 0.5) return;
+      if (box.l < 1) return;
+      for (var j = 0; j < placed.length; j++){ if (boxOverlap(box, placed[j], 1.5)) return; }
+      placed.push(box);
+      s += txt(x0 - 4, yy + fsA * 0.35, str, fsA, '#8e8981', 'end');
+    }
+    ylab(hi, axisCount(vmax));
+    if (lo < 0 && hi > 0) ylab(0, '0');
+    if (Math.abs(vmin - lo) < 1e-9 || vmin < hi - 1e-9) ylab(vmin, axisCount(vmin));
+
+    // dots + value labels
+    for (i = 0; i < n; i++){
+      var cx = xp(i), cy = yp(vals[i]);
+      var last = (i === n - 1);
+      var col = last ? (vals[i] >= 0 ? C_GREEN : C_RED) : C_DARK;
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (last ? (compact ? 3 : 4) : (compact ? 2.2 : 2.8)) + '" fill="' + col + '" stroke="#ffffff" stroke-width="1"></circle>';
+      var lab = axisUsd(vals[i]);
+      var fl = fitFs(lab, fsL, (x1 - x0) / (n - 1) * 0.98);
+      var lanchor = (i === 0) ? 'start' : ((i === n - 1) ? 'end' : 'middle');
+      var cands = [
+        {x: cx, y: cy - 6, anchor: lanchor},
+        {x: cx, y: cy + fsL + 5, anchor: lanchor}
+      ];
+      for (var ci = 0; ci < cands.length; ci++){
+        var b = textBox(lab, cands[ci].x, cands[ci].y, fl, cands[ci].anchor);
+        if (b.l < x0 - 2 || b.r > x1 + 2 || b.t < yTop - 3 || b.b > yBase + fsA + 1) continue;
+        if (cy >= b.t - 3 && cy <= b.b + 3 && cx >= b.l - 3 && cx <= b.r + 3) continue;
+        var ok = true;
+        for (var j2 = 0; j2 < placed.length; j2++){ if (boxOverlap(b, placed[j2], 1.5)) ok = false; }
+        if (!ok) continue;
+        s += txt(cands[ci].x, cands[ci].y, lab, fl, last ? (vals[i] >= 0 ? '#204d33' : '#8a3520') : '#2d2d33', cands[ci].anchor, last ? '600' : null);
+        placed.push(b);
+        break;
+      }
+    }
+
+    // x tick labels
+    var ty = yBase + (compact ? 10 : 14);
+    for (i = 0; i < n; i++){
+      var label = compact ? pts[i].short : pts[i].long;
+      var fsx = fsA;
+      var w = tw(label, fsx) + 4;
+      var anchor = i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle');
+      var tx = xp(i);
+      if (anchor === 'start') tx = Math.min(tx, x0);
+      if (anchor === 'end') tx = Math.min(tx, x1);
+      var bx = textBox(label, tx, ty, fsx, anchor);
+      if (bx.l < 1 || bx.r > W - 1) continue;
+      var hit = false;
+      for (var j3 = 0; j3 < placed.length; j3++){ if (boxOverlap(bx, placed[j3], 1)) hit = true; }
+      if (hit) continue;
+      s += txt(tx, ty, label, fsx, '#8e8981', anchor);
+      placed.push(bx);
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function axisUsd(v){
+    var ax = Math.abs(v), sign = v < 0 ? '−' : '';
+    if (ax >= 1e6) return sign + '$' + (ax / 1e6).toFixed(2) + 'M';
+    if (ax >= 1e5) return sign + '$' + Math.round(ax / 1e3) + 'k';
+    if (ax >= 1e4) return sign + '$' + (ax / 1e3).toFixed(1) + 'k';
+    return sign + '$' + grp(Math.round(ax));
+  }
+
+  function cashNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the cash timeline.';
+    return 'Cumulative cash from the campaign close to delivery: funds raised ' + usd(M.gross0) + ' → after ' + usd(M.fees0) + ' of fees ' + usd(M.payout0) + ' → after ' + usd(M.refunds0) + ' of refunds, ' + usd(M.tooling) + ' of tooling and the ' + usd(M.deposit0) + ' deposit ' + usd(M.cashAtClose) + ' at close → plus ' + usd(M.lateNet) + ' of late pre-orders ' + usd(M.cashAfterLate) + ' → less the ' + usd(M.balance) + ' production balance ' + usd(M.cashAfterBalance) + ' → less ' + usd(M.shipping) + ' of shipping ' + usd(M.cashAfterShipping) + ' = contribution. The lowest point is ' + usd(M.trough) + (M.fundingGap > 0 ? (' — a funding gap of ' + usd(M.fundingGap) + ' to cover.') : '.');
+  }
+
+  // ---- chart 2: contribution at every campaign size ----
+  function contribAt(M, k){
+    return k * (1 + M.L) * (M.P * (1 - M.f - M.R) - M.r * (M.cogs + M.shipPerUnit)) - M.tooling;
+  }
+
+  function sizeSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 176 : 214;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see the contribution at every campaign size.', compact ? 10 : 11);
+    var xmax = Math.max(2 * M.B, 400);
+    var v0 = contribAt(M, 0), vX = contribAt(M, xmax);
+    var lo = Math.min(0, v0, vX), hi = Math.max(0, v0, vX);
+    if (Math.abs(hi - lo) < 1e-9) hi = lo + 1;
+    hi = hi + (hi - lo) * 0.10;
+    var x0 = compact ? 44 : 58, x1 = W - (compact ? 8 : 12);
+    var yTop = compact ? 30 : 36, yBase = H - (compact ? 26 : 30);
+    function xp(k){ return x0 + clamp(k / xmax, 0, 1) * (x1 - x0); }
+    function yp(v){ return yBase - clamp((v - lo) / (hi - lo), 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsA = compact ? 6.2 : 8.4, fsL = compact ? 6.6 : 9;
+    var title = 'CONTRIBUTION AT EVERY CAMPAIGN SIZE (BACKERS)';
+    var s = svgOpen(W, H, 'Contribution at every campaign size: at ' + ints(M.B) + ' backers the campaign leaves ' + usd(M.contribution) + '; the 25% margin line sits at ' + (M.backersMin != null ? ints(M.backersMin) : '—') + ' backers.');
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+
+    s += '<line x1="' + x0 + '" y1="' + yBase + '" x2="' + x1 + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var yz = yp(0);
+    s += '<line x1="' + x0 + '" y1="' + yz.toFixed(1) + '" x2="' + x1 + '" y2="' + yz.toFixed(1) + '" stroke="#b9b4ab" stroke-width="1" stroke-dasharray="2 3"></line>';
+
+    // margin-line vertical
+    if (M.backersMin != null && M.backersMin > 0 && M.backersMin < xmax){
+      var xb = xp(M.backersMin);
+      s += '<line x1="' + xb.toFixed(1) + '" y1="' + yTop + '" x2="' + xb.toFixed(1) + '" y2="' + yBase + '" stroke="' + C_AMBER + '" stroke-width="1" stroke-dasharray="2 3"></line>';
+    }
+    var N = 48, pts = [];
+    for (var i = 0; i <= N; i++){
+      var k = xmax * i / N;
+      pts.push(xp(k).toFixed(1) + ',' + yp(contribAt(M, k)).toFixed(1));
+    }
+    s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + C_DARK + '" stroke-width="' + (compact ? 1.6 : 2) + '"></polyline>';
+
+    var placed = [];
+    // y labels
+    function ylab(v, str){
+      var yy = yp(v);
+      var box = textBox(str, x0 - 4, yy + fsA * 0.35, fsA, 'end');
+      if (box.t < yTop - fsA || box.b > yBase + fsA * 0.5 || box.l < 1) return;
+      for (var j = 0; j < placed.length; j++){ if (boxOverlap(box, placed[j], 1.5)) return; }
+      placed.push(box);
+      s += txt(x0 - 4, yy + fsA * 0.35, str, fsA, '#8e8981', 'end');
+    }
+    ylab(hi, axisCount(hi));
+    ylab(0, '0');
+    if (lo < 0) ylab(lo, axisCount(lo));
+
+    // x ticks: 0, half, max
+    var ty = yBase + (compact ? 10 : 12);
+    [[0, '0'], [xmax / 2, ints(xmax / 2)], [xmax, ints(xmax)]].forEach(function(t){
+      var px = xp(t[0]);
+      var anchor = t[0] === 0 ? 'start' : (t[0] === xmax ? 'end' : 'middle');
+      var tx = t[0] === xmax ? Math.min(px, x1) : px;
+      var bx = textBox(t[1], tx, ty, fsA, anchor);
+      if (bx.l < 1 || bx.r > W - 1) return;
+      var hit = false;
+      for (var j = 0; j < placed.length; j++){ if (boxOverlap(bx, placed[j], 1)) hit = true; }
+      if (hit) return;
+      s += txt(tx, ty, t[1], fsA, '#8e8981', anchor);
+      placed.push(bx);
+    });
+
+    // your dot
+    var xt = xp(M.B), yt = yp(M.contribution);
+    var okDot = M.g1 && M.g2;
+    s += '<circle cx="' + xt.toFixed(1) + '" cy="' + yt.toFixed(1) + '" r="' + (compact ? 3 : 4) + '" fill="' + (okDot ? C_GREEN : C_RED) + '" stroke="#ffffff" stroke-width="1"></circle>';
+
+    var lab = ints(M.B) + ' → ' + usd(M.contribution);
+    var fl = fitFs(lab, fsL, (x1 - x0) * 0.48);
+    var gap = compact ? 5 : 6;
+    var cands = [
+      {x: xt + 6, y: yt - gap, anchor: 'start'},
+      {x: xt - 6, y: yt - gap, anchor: 'end'},
+      {x: xt + 6, y: yt + fsL + 4, anchor: 'start'},
+      {x: xt - 6, y: yt + fsL + 4, anchor: 'end'}
+    ];
+    function fits(c){
+      var b = textBox(lab, c.x, c.y, fl, c.anchor);
+      if (b.l < x0 - 4 || b.r > x1 + 2 || b.t < yTop - 2 || b.b > yBase - 1) return false;
+      if (xt >= b.l - 4 && xt <= b.r + 4 && yt >= b.t - 4 && yt <= b.b + 4) return false;
+      for (var j = 0; j < placed.length; j++){ if (boxOverlap(b, placed[j], 2)) return false; }
+      for (var q2 = 0; q2 <= 48; q2++){
+        var kk = xmax * q2 / 48;
+        var cx = xp(kk), cy = yp(contribAt(M, kk));
+        if (cx >= b.l - 3 && cx <= b.r + 3 && cy >= b.t - 3 && cy <= b.b + 3) return false;
+      }
+      return true;
+    }
+    var pick = null, pickBox = null;
+    for (var ci = 0; ci < cands.length; ci++){
+      if (fits(cands[ci])){ pick = cands[ci]; pickBox = textBox(lab, pick.x, pick.y, fl, pick.anchor); break; }
+    }
+    if (!pick){
+      pick = {x: xt + 6, y: yt - gap, anchor: 'start'};
+      if (pick.x + tw(lab, fl) > x1 - 1){ pick.x = xt - 6; pick.anchor = 'end'; }
+      pickBox = textBox(lab, pick.x, pick.y, fl, pick.anchor);
+    }
+    s += txt(pick.x, pick.y, lab, fl, okDot ? '#204d33' : '#8a3520', pick.anchor, '600');
+    placed.push(pickBox);
+
+    // margin-line label
+    if (M.backersMin != null && M.backersMin > 0 && M.backersMin < xmax){
+      var blab = 'margin line ' + ints(M.backersMin);
+      var fb = fitFs(blab, fsA, (x1 - x0) * 0.5);
+      var bx2 = xp(M.backersMin), by = yTop + fsA - 1;
+      var banchor = 'middle';
+      if (bx2 - tw(blab, fb) / 2 < x0) banchor = 'start';
+      if (bx2 + tw(blab, fb) / 2 > x1) banchor = 'end';
+      var bbox = textBox(blab, bx2, by, fb, banchor);
+      var okb = !(bbox.l < 0 || bbox.r > W);
+      for (var pi = 0; pi < placed.length; pi++){ if (boxOverlap(bbox, placed[pi], 2)) okb = false; }
+      // avoid the polyline / dots near the label
+      if (okb){
+        for (var q3 = 0; q3 <= 48; q3++){
+          var kk2 = xmax * q3 / 48;
+          var cxx = xp(kk2), cyy = yp(contribAt(M, kk2));
+          if (cxx >= bbox.l - 2 && cxx <= bbox.r + 2 && cyy >= bbox.t - 2 && cyy <= bbox.b + 2){ okb = false; break; }
+        }
+      }
+      if (okb){
+        s += txt(bbox.l < x0 ? x0 + 2 : bx2, by, blab, fb, C_AMBER, bbox.l < x0 ? 'start' : banchor);
+        placed.push(bbox);
+      }
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function sizeNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the contribution at every campaign size.';
+    var be = M.backersBreakEven != null ? ints(M.backersBreakEven) : '—';
+    var bm = M.backersMin != null ? ints(M.backersMin) : '—';
+    return 'Contribution at every campaign size, from 0 to ' + ints(Math.max(2 * M.B, 400)) + ' backers at this pledge and cost structure: contribution = backers × (1 + late share) × (pledge × (1 − fees − refunds) − (1 − refunds) × (unit cost + shipping)) − tooling. The curve crosses zero at ' + be + ' backers; the amber dashed line is the 25% margin line at ' + bm + ' backers. The dot is your campaign: ' + ints(M.B) + ' backers, ' + usd(M.contribution) + '.';
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + esc(ints(r.k)) + '</td><td>' + esc(usdSign(r.contribution)) + '</td><td class="hide-sm">' + esc(r.margin == null ? '—' : p1(r.margin, 1)) + '</td><td class="hide-sm">' + esc(usd(r.cashAtClose)) + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the backer ladder.';
+    return 'The same campaign at 250 to 3,000 backers (the ladder fixes the pledge, the late share, the fees and the unit costs). Contribution = backers × (1 + late share) × (pledge × (1 − fees − refunds) − (1 − refunds) × (unit cost + shipping)) − tooling; margin = contribution ÷ funds raised. A row is CLEAR while all five gates pass at that size — contribution ≥ 25% of funds raised, cash at close covers the delivery bill, refunds ≤ 8%, shipping ≤ 20% and fees ≤ 10%. YOURS is the ' + ints(M.B) + ' backers you entered: ' + usdSign(M.contribution) + ' contribution, ' + p1(M.marginPct, 1) + ' margin. The campaign breaks even at ' + (M.backersBreakEven != null ? ints(M.backersBreakEven) : '—') + ' backers and reaches the 25% line at ' + (M.backersMin != null ? ints(M.backersMin) : '—') + '.';
+  }
+
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ledger.forEach(function(r){
+      var sign = (r[4] === 'total' || r[4] === 'net') ? 'net' : (r[4] === 'plus' ? '+' : (r[4] === 'base' ? 'base' : '−'));
+      var isNeg = r[4] === 'net' && (r[0].indexOf('Contribution') === 0 ? M.contribution < 0 : (r[0].indexOf('Contribution after') === 0 ? M.overrun20 < 0 : M.cashAtClose < 0));
+      out += '<tr class="' + (isNeg ? 'neg' : '') + '"><td class="wrap">' + esc(r[0]) + '</td><td class="' + (isNeg ? 'neg' : '') + '">' + esc(r[1]) + '</td><td class="hide-sm">' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the ledger.';
+    var I = M.inp;
+    return 'The campaign at ' + ints(M.totalBackers) + ' backers and ' + usd(M.P) + ' a pledge: ' + usd(M.gross) + ' raised. Fees ' + usd(M.fees) + ' (' + p1(M.feeTakePct, 1) + '), refunds ' + usd(M.refunds) + ' (' + p1(I.refundPct, 1) + ') → ' + usd(M.netRevenue) + ' kept. Product ' + usd(M.production) + ', tooling ' + usd(M.tooling) + ', wave-1 shipping ' + usd(M.shipWave1) + ' and the wave-2 split ' + usd(M.shipWave2) + ' → contribution ' + usd(M.contribution) + ', ' + p1(M.marginPct, 1) + ' of funds raised. On $100 raised: ' + usd(M.per100Hundred.fees, 2) + ' fees, ' + usd(M.per100Hundred.refunds, 2) + ' refunds, ' + usd(M.per100Hundred.production, 2) + ' product, ' + usd(M.per100Hundred.tooling, 2) + ' tooling, ' + usd(M.per100Hundred.shipping, 2) + ' shipping and ' + usd(M.per100Hundred.contribution, 2) + ' kept. The last line is cash at close — the campaign backers only, after refunds, tooling and the ' + p1(I.depositPct, 0) + ' production deposit, before any late pre-order.';
+  }
+
+  function unitHtml(M){
+    if (!M.ok) return '<tr><td colspan="2">—</td></tr>';
+    var out = '';
+    M.unitRows.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function unitNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the unit economics.';
+    return 'One campaign, one backer, one unit. ' + ints(M.B) + ' backers at close plus ' + ints(M.lateBackers) + ' late pre-orders (' + p1(M.inp.latePct, 0) + ') = ' + ints(M.totalBackers) + ' backers; ' + ints(M.refundedBackers) + ' refund (' + p1(M.inp.refundPct, 1) + ') leaving ' + ints(M.units) + ' units. Each unit costs ' + usd(M.landedCostPerUnit, 2) + ' landed (' + usd(M.cogs, 2) + ' product + ' + usd(M.shippingPerUnit, 2) + ' shipping + ' + usd(M.toolingPerUnit, 2) + ' tooling) and leaves ' + usd(M.contributionPerUnit, 2) + '. Cash at close is ' + usd(M.cashAtClose) + '; after the ' + usd(M.deliveryBill) + ' still owed at delivery, cash to delivery is ' + usd(M.cashToDelivery) + '. The campaign breaks even at ' + (M.backersBreakEven != null ? ints(M.backersBreakEven) : '—') + ' backers and reaches the 25% margin line at ' + (M.backersMin != null ? ints(M.backersMin) : '—') + '.';
+  }
+
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    M.levers.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function leverNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the break-even levers.';
+    return 'Each lever is solved at the 25% margin line with everything else as entered. The pledge can fall to ' + (M.pMin != null ? usd(M.pMin, 2) : '—') + ' (you charge ' + usd(M.P, 2) + '); the landed product cost can rise to ' + (M.cogsMax != null ? usd(M.cogsMax, 2) : 'none') + ' a unit (you pay ' + usd(M.cogs, 2) + '); one-time tooling to ' + usd(M.toolingMax) + ' (you spend ' + usd(M.tooling) + '); wave-1 shipping to ' + (M.ship1Max != null ? usd(M.ship1Max, 2) : 'none') + ' a unit (you pay ' + usd(M.ship1, 2) + ') and wave-2 shipping to ' + (M.ship2Max != null ? usd(M.ship2Max, 2) : 'no split') + ' an add-on (you pay ' + usd(M.ship2, 2) + '). Refunds could run to ' + (M.refundMax != null ? p1(M.refundMax, 1) : '—') + ' before the margin line breaks (you are at ' + p1(M.inp.refundPct, 1) + '), and the campaign needs at least ' + (M.backersMin != null ? ints(M.backersMin) : '—') + ' backers (you have ' + ints(M.B) + '). The close payout carries a late pre-order share up to ' + (M.lateMaxPct != null ? p1(M.lateMaxPct, 0) : '—') + ' (you plan ' + p1(M.inp.latePct, 0) + ').';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'crowdfunding-preorder-fulfilment-cash-flow-calculator', version: '2026-12-26',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {marginLinePct: MARGIN_LINE, refundLinePct: REFUND_LINE, shippingLinePct: SHIPPING_LINE, feeLinePct: FEE_LINE, minBackers: MIN_BACKERS, overrunPct: OVERRUN};
+    o.outputs = {
+      totalBackers: r2(M.totalBackers), lateBackers: r2(M.lateBackers), units: r2(M.units),
+      gross: r2(M.gross), platformFee: r2(M.platformFee), paymentFee: r2(M.paymentFee), fees: r2(M.fees),
+      feeTakePct: r4(M.feeTakePct), refunds: r2(M.refunds), refundedBackers: r2(M.refundedBackers),
+      netRevenue: r2(M.netRevenue), production: r2(M.production), tooling: r2(M.tooling),
+      shipWave1: r2(M.shipWave1), splitUnits: r2(M.splitUnits), shipWave2: r2(M.shipWave2),
+      shipping: r2(M.shipping), shipPerUnit: r4(M.shipPerUnit), costs: r2(M.costs),
+      contribution: r2(M.contribution), marginPct: r4(M.marginPct), shippingSharePct: r4(M.shippingSharePct),
+      landedCostPerUnit: r2(M.landedCostPerUnit), landedSharePct: r4(M.landedSharePct),
+      contributionPerBacker: r2(M.contributionPerBacker), contributionPerUnit: r2(M.contributionPerUnit),
+      overrun20: r2(M.overrun20), overrunPct: r4(M.overrunPct), marginRoom: r2(M.marginRoom),
+      gross0: r2(M.gross0), fees0: r2(M.fees0), payout0: r2(M.payout0), refunds0: r2(M.refunds0),
+      units0: r2(M.units0), deposit0: r2(M.deposit0), cashAtClose: r2(M.cashAtClose),
+      lateNet: r2(M.lateNet), cashAfterLate: r2(M.cashAfterLate), balance: r2(M.balance),
+      cashAfterBalance: r2(M.cashAfterBalance), cashAfterShipping: r2(M.cashAfterShipping),
+      trough: r2(M.trough), fundingGap: r2(M.fundingGap), cashToDelivery: r2(M.cashToDelivery),
+      deliveryBill: r2(M.deliveryBill),
+      pMin: r4(M.pMin), cogsMax: r4(M.cogsMax), toolingMax: r2(M.toolingMax), ship1Max: r4(M.ship1Max),
+      ship2Max: r4(M.ship2Max), refundMax: r4(M.refundMax), lateMaxPct: r4(M.lateMaxPct),
+      backersMin: r2(M.backersMin), backersBreakEven: r2(M.backersBreakEven),
+      depositMaxPct: r4(M.depositMaxPct), toolingMaxCash: r2(M.toolingMaxCash),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {margin: M.g1, cashToDelivery: M.g2, refunds: M.g3, shipping: M.g4, fees: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {backers: r.k, contribution: r2(r.contribution), marginPct: r4(r.margin), cashAtClose: r2(r.cashAtClose),
+        cashToDelivery: r2(r.cashToDelivery), clear: r.clear, yours: r.yours, gates: r.gates};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Crowdfunding & pre-order fulfilment, split-shipment & cash-flow margin calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    FIELD_IDS.forEach(function(id){ row(id, M.inp[id]); });
+    row('total_backers', M.totalBackers.toFixed(1));
+    row('units', M.units.toFixed(1));
+    row('funds_raised', M.gross.toFixed(2));
+    row('fees', M.fees.toFixed(2));
+    row('fee_take_pct', M.feeTakePct.toFixed(4));
+    row('refunds', M.refunds.toFixed(2));
+    row('net_funds_kept', M.netRevenue.toFixed(2));
+    row('production', M.production.toFixed(2));
+    row('tooling', M.tooling.toFixed(2));
+    row('shipping', M.shipping.toFixed(2));
+    row('shipping_share_pct', M.shippingSharePct.toFixed(4));
+    row('contribution', M.contribution.toFixed(2));
+    row('margin_pct', M.marginPct.toFixed(4));
+    row('landed_cost_per_unit', M.landedCostPerUnit.toFixed(2));
+    row('landed_share_pct', M.landedSharePct.toFixed(4));
+    row('contribution_per_backer', M.contributionPerBacker.toFixed(2));
+    row('contribution_per_unit', M.contributionPerUnit.toFixed(2));
+    row('overrun20', M.overrun20.toFixed(2));
+    row('payout0', M.payout0.toFixed(2));
+    row('deposit0', M.deposit0.toFixed(2));
+    row('cash_at_close', M.cashAtClose.toFixed(2));
+    row('late_net', M.lateNet.toFixed(2));
+    row('cash_after_late', M.cashAfterLate.toFixed(2));
+    row('balance', M.balance.toFixed(2));
+    row('cash_after_balance', M.cashAfterBalance.toFixed(2));
+    row('cash_after_shipping', M.cashAfterShipping.toFixed(2));
+    row('trough', M.trough.toFixed(2));
+    row('funding_gap', M.fundingGap.toFixed(2));
+    row('cash_to_delivery', M.cashToDelivery.toFixed(2));
+    row('delivery_bill', M.deliveryBill.toFixed(2));
+    row('min_pledge', M.pMin == null ? '' : M.pMin.toFixed(4));
+    row('max_cogs', M.cogsMax == null ? '' : M.cogsMax.toFixed(4));
+    row('max_tooling', M.toolingMax == null ? '' : M.toolingMax.toFixed(2));
+    row('max_ship1', M.ship1Max == null ? '' : M.ship1Max.toFixed(4));
+    row('max_ship2', M.ship2Max == null ? '' : M.ship2Max.toFixed(4));
+    row('max_refund_pct', M.refundMax == null ? '' : M.refundMax.toFixed(4));
+    row('max_late_pct', M.lateMaxPct == null ? '' : M.lateMaxPct.toFixed(4));
+    row('min_backers', M.backersMin == null ? '' : M.backersMin.toFixed(2));
+    row('breakeven_backers', M.backersBreakEven == null ? '' : M.backersBreakEven.toFixed(2));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('backers,contribution,margin_pct,cash_at_close,cash_to_delivery,read');
+    M.ladder.forEach(function(r){
+      L.push([r.k, r.contribution.toFixed(2), r.margin == null ? '' : r.margin.toFixed(1), r.cashAtClose.toFixed(2),
+        r.cashToDelivery.toFixed(2), r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')].join(','));
+    });
+    L.push('');
+    L.push('line,per_campaign,per_backer,pct_of_funds,sign');
+    M.ledger.forEach(function(r){
+      function numf(s){ return s.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }).replace(/,/g, '') || '0'; }
+      L.push(['"' + r[0] + '"', numf(r[1]), numf(r[2]), r[3].replace('%', ''), r[4]].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) return '**Crowdfunding & pre-order cash-flow calculator — inputs incomplete**';
+    L.push('**Pre-order campaign: ' + ints(I.backers) + ' backers · ' + usd(I.pledge) + ' average pledge · ' + p1(I.latePct, 0) + ' late pre-orders · ' + p1(I.platformPct, 1) + ' platform + ' + p1(I.paymentPct, 1) + ' payment · ' + usd(I.cogs, 2) + ' landed cost · ' + usd(I.tooling) + ' tooling · ' + usd(I.ship1, 2) + ' wave-1 shipping · ' + p1(I.splitPct, 0) + ' split at ' + usd(I.ship2, 2) + ' · ' + p1(I.refundPct, 1) + ' refunds · ' + p1(I.depositPct, 0) + ' deposit**');
+    L.push('');
+    L.push('- Funds raised **' + usd(M.gross) + '** (' + ints(M.totalBackers) + ' backers) · fees **' + usd(M.fees) + '** (' + p1(M.feeTakePct, 1) + ') · refunds **' + usd(M.refunds) + '** (' + p1(I.refundPct, 1) + ') · net funds kept **' + usd(M.netRevenue) + '**');
+    L.push('- Contribution **' + usdSign(M.contribution) + '** (' + p1(M.marginPct, 1) + ' of funds raised) · landed cost **' + usd(M.landedCostPerUnit, 2) + '** a unit (' + p1(M.landedSharePct, 1) + ' of pledge) · shipping **' + usd(M.shipping) + '** (' + p1(M.shippingSharePct, 1) + ')');
+    L.push('- Cash at close **' + usd(M.cashAtClose) + '** against a **' + usd(M.deliveryBill) + '** delivery bill · cash to delivery **' + usd(M.cashToDelivery) + '** · trough **' + usd(M.trough) + '**');
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('**Backer ladder**');
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      L.push('- ' + ints(r.k) + ' backers: contribution ' + usdSign(r.contribution) + ' · margin ' + (r.margin == null ? '—' : p1(r.margin, 1)) + ' · cash at close ' + usd(r.cashAtClose) + ' · ' + read);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Crowdfunding & Pre-Order Fulfilment, Split-Shipment & Cash-Flow Margin Calculator — https://hmadae.github.io/tools/crowdfunding-preorder-fulfilment-cash-flow-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  var STAT_IDS = ['st-contribution', 'st-contribution-s', 'st-margin', 'st-margin-s', 'st-gross', 'st-gross-s',
+    'st-cashdel', 'st-cashdel-s', 'st-refund', 'st-refund-s', 'st-shipping', 'st-shipping-s',
+    'st-fees', 'st-fees-s', 'st-unit', 'st-unit-s'];
+
+  function renderAllEmpty(){
+    STAT_IDS.forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('cash-chart', cashSvg(M, {compact: false})); setText('cash-note', cashNote(M));
+      setHtml('size-chart', sizeSvg(M, {compact: false})); setText('size-note', sizeNote(M));
+      setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+      setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+      setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+      setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, cashSvg(M, {compact: false}), sizeSvg(M, {compact: false}));
+      return;
+    }
+    var I = M.inp;
+
+    setText('st-contribution', usd(M.contribution));
+    setText('st-contribution-s', p1(M.marginPct, 1) + ' of funds raised · ' + usd(M.contributionPerBacker, 2) + ' a backer');
+    setCls('stat-contribution', 'stat ' + (M.contribution > 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-margin', p1(M.marginPct, 1));
+    setText('st-margin-s', 'line 25% · ' + usd(M.marginRoom) + (M.marginRoom >= 0 ? ' of room' : ' short'));
+    setCls('stat-margin', 'stat ' + (M.g1 ? 'is-pos' : 'is-neg'));
+
+    setText('st-gross', usd(M.gross));
+    setText('st-gross-s', ints(M.totalBackers) + ' backers incl. ' + ints(M.lateBackers) + ' late · net ' + usd(M.netRevenue));
+    setCls('stat-gross', 'stat');
+
+    setText('st-cashdel', usd(M.cashToDelivery));
+    setText('st-cashdel-s', 'cash at close ' + usd(M.cashAtClose) + ' vs ' + usd(M.deliveryBill) + ' at delivery');
+    setCls('stat-cashdel', 'stat ' + (M.g2 ? 'is-pos' : 'is-neg'));
+
+    setText('st-refund', p1(I.refundPct, 1));
+    setText('st-refund-s', ints(M.refundedBackers) + ' backers · line 8% (' + ints(REFUND_LINE / 100 * M.totalBackers) + ')');
+    setCls('stat-refund', 'stat ' + (M.g3 ? 'is-pos' : 'is-neg'));
+
+    setText('st-shipping', p1(M.shippingSharePct, 1));
+    setText('st-shipping-s', usd(M.shipping) + ' · line 20% (' + usd(SHIPPING_LINE / 100 * M.gross) + ')');
+    setCls('stat-shipping', 'stat ' + (M.g4 ? 'is-pos' : 'is-neg'));
+
+    setText('st-fees', p1(M.feeTakePct, 1));
+    setText('st-fees-s', usd(M.fees) + ' · line 10% (' + usd(FEE_LINE / 100 * M.gross) + ')');
+    setCls('stat-fees', 'stat ' + (M.g5 ? 'is-pos' : 'is-neg'));
+
+    setText('st-unit', usd(M.landedCostPerUnit, 2));
+    setText('st-unit-s', p1(M.landedSharePct, 1) + ' of the ' + usd(M.P) + ' pledge · ' + usd(M.contributionPerUnit, 2) + ' contribution a unit');
+    setCls('stat-unit', 'stat');
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('cash-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var cHtml = cashSvg(M, {compact: compact});
+    var lHtml = sizeSvg(M, {compact: compact});
+    setHtml('cash-chart', cHtml); setText('cash-note', cashNote(M));
+    setHtml('size-chart', lHtml); setText('size-note', sizeNote(M));
+
+    setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+    setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+    setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+    setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, cashSvg(M, {compact: false}), sizeSvg(M, {compact: false}));
+  }
+
+  function printLedgerRows(M){
+    var I = M.inp;
+    return [
+      ['Funds raised (' + ints(M.totalBackers) + ' × ' + usd(M.P) + ')', usd(M.gross), usd(M.grossPerBacker, 2), p1(100, 1)],
+      ['Fees: platform + payment (' + p1(M.feeTakePct, 1) + ')', usd(M.fees), usd(M.feePerBacker, 2), p1(M.feeTakePct, 1)],
+      ['Refunds & chargebacks (' + p1(I.refundPct, 1) + ')', usd(M.refunds), usd(M.refunds / M.totalBackers, 2), p1(M.refunds / M.gross * 100, 1)],
+      ['Net funds kept', usd(M.netRevenue), usd(M.netPerBacker, 2), p1(M.netRevenue / M.gross * 100, 1)],
+      ['Landed product cost (' + ints(M.units) + ' units)', usd(M.production), usd(M.production / M.totalBackers, 2), p1(M.production / M.gross * 100, 1)],
+      ['Tooling, molds & certification', usd(M.tooling), usd(M.tooling / M.totalBackers, 2), p1(M.tooling / M.gross * 100, 1)],
+      ['Wave-1 + wave-2 shipping', usd(M.shipping), usd(M.shipping / M.totalBackers, 2), p1(M.shippingSharePct, 1)],
+      ['Contribution', usdSign(M.contribution), usd(M.contributionPerBacker, 2), p1(M.marginPct, 1)]
+    ];
+  }
+
+  function renderPrint(M, cashHtml, sizeHtml){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setHtml('pr-verdict', '—');
+      setHtml('pr-cash', ''); setHtml('pr-size', '');
+      setHtml('pr-ledger', ''); setHtml('pr-ladder', ''); setHtml('pr-unit', ''); setHtml('pr-lever', '');
+      setHtml('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['Backers / late pre-orders', ints(I.backers) + ' / ' + p1(I.latePct, 0)],
+      ['Average pledge / refunds', usd(I.pledge, 2) + ' / ' + p1(I.refundPct, 1)],
+      ['Platform / payment fees', p1(I.platformPct, 1) + ' / ' + p1(I.paymentPct, 1)],
+      ['Landed cost / tooling', usd(I.cogs, 2) + ' / ' + usd(I.tooling)],
+      ['Wave-1 shipping / split share', usd(I.ship1, 2) + ' / ' + p1(I.splitPct, 0)],
+      ['Wave-2 shipping / deposit', usd(I.ship2, 2) + ' / ' + p1(I.depositPct, 0)]
+    ];
+    var outRows = [
+      ['Funds raised / net funds kept', usd(M.gross) + ' / ' + usd(M.netRevenue)],
+      ['Contribution / margin', usdSign(M.contribution) + ' / ' + p1(M.marginPct, 1)],
+      ['Landed cost a unit / share', usd(M.landedCostPerUnit, 2) + ' / ' + p1(M.landedSharePct, 1)],
+      ['Refunds / shipping share', p1(I.refundPct, 1) + ' / ' + p1(M.shippingSharePct, 1)],
+      ['Fee take / cash to delivery', p1(M.feeTakePct, 1) + ' / ' + usd(M.cashToDelivery)],
+      ['Cash at close / delivery bill', usd(M.cashAtClose) + ' / ' + usd(M.deliveryBill)],
+      ['Break-even / margin-line backers', (M.backersBreakEven != null ? ints(M.backersBreakEven) : 'never') + ' / ' + (M.backersMin != null ? ints(M.backersMin) : 'never')]
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-cash', cashHtml);
+    setHtml('pr-size', sizeHtml);
+    var lh = '';
+    printLedgerRows(M).forEach(function(r){
+      lh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[3]) + '</td></tr>';
+    });
+    setHtml('pr-ledger', lh);
+    var rdh = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      rdh += '<tr><td>' + esc(ints(r.k)) + '</td><td class="num">' + esc(usdSign(r.contribution)) + '</td><td class="num">' + esc(r.margin == null ? '—' : p1(r.margin, 1)) + '</td><td>' + esc(read) + '</td></tr>';
+    });
+    setHtml('pr-ladder', rdh);
+    var uh = '';
+    M.unitRows.forEach(function(r){
+      uh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>';
+    });
+    setHtml('pr-unit', uh);
+    var vh = '';
+    M.levers.forEach(function(r){
+      vh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td></tr>';
+    });
+    setHtml('pr-lever', vh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the backer ladder and the levers.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__preorder = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
