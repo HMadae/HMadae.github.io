@@ -1,0 +1,2049 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator — how many sends a week pay for themselves</title>
+<meta name="description" content="Free email and SMS send-cadence calculator: enter the list size, sends a week, new subscribers, revenue per recipient on the first send, the share each extra send keeps, the incremental share of email revenue, the first-send unsubscribe rate, unsubscribe growth per extra send, the gross-margin value of a subscriber, the send cost per 1,000, the production hours per send and the hourly rate. Get weekly revenue and net contribution, the weekly unsubscribe rate, unsubscriber value, the last send's net, the break-even cadence, list half-life, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/email-sms-send-cadence-fatigue-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator">
+<meta property="og:description" content="25,000 subscribers at 3 sends a week earn $8,957 a week and $5,280 of net contribution. A 4th send adds $522, a fifth $14 and a sixth loses $475. The break-even cadence is 5, the weekly unsubscribe rate is 0.305%. Five gates and Fix #1.">
+<meta property="og:url" content="https://hmadae.github.io/tools/email-sms-send-cadence-fatigue-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-email-sms-send-cadence-fatigue-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator">
+<meta name="twitter:description" content="Free, no login: subscribers, sends a week, joins, revenue per recipient, decay, incremental share, unsubscribe rate, unsub growth, subscriber value, send cost, hours and hourly rate become revenue per recipient, the weekly unsubscribe rate, unsubscriber value, net contribution, the break-even cadence, list half-life, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-email-sms-send-cadence-fatigue-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- email & sms send-cadence, unsubscribe decay & list-fatigue calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:17px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:8.4px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:9.2px;color:#6e6a63;margin:0 0 6px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:7.7px;margin:0 0 3px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.8px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:8.1px;line-height:1.35;border:1px solid #dcd9d3;padding:3px 6px;margin:0 0 4px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:4px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:86px}
+  #print-summary .pr-fine{font-size:8px;color:#6e6a63;line-height:1.45;margin:5px 0 0}
+  @page{margin:11mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Email & SMS Send-Cadence, Unsubscribe Decay & List-Fatigue Calculator","url":"https://hmadae.github.io/tools/email-sms-send-cadence-fatigue-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for email and SMS send cadence: enter the list size, sends a week, new subscribers a week, the revenue per recipient on the first send of the week, the share of that revenue each extra send keeps, the incremental share of email revenue, the first-send unsubscribe rate, how much more each extra send unsubscribes, the gross-margin value of a subscriber, the send cost per 1,000 recipients, the production hours per send and the hourly rate. Get weekly revenue and net contribution, revenue per recipient, the weekly unsubscribe rate, unsubscriber value, the net of the last send of the week, the break-even cadence, the list half-life, seven break-even levers, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-26","availability":"https://schema.org/InStock"},"featureList":["Inputs: active subscribers, campaign sends a week, new subscribers a week, revenue per recipient on the first send of the week, the share each extra send keeps, incremental share of email revenue, first-send unsubscribe rate, unsubscribe growth per extra send, gross-margin value of a subscriber, send cost per 1,000 recipients, production hours per send and hourly rate","Revenue per recipient per week = first-send RPR x (1 + d + d^2 + ... + d^(K-1)); weekly unsubscribe rate = first-send rate x (1 + g + g^2 + ... + g^(K-1)); weekly revenue = list x RPR week","Net contribution = incremental revenue - send cost - production time - unsubscriber value; attrition share = unsubscriber value / incremental revenue; net margin = net contribution / incremental revenue","Marginal send k: revenue = list x first-send RPR x d^(k-1) x incremental share; cost = list x send cost per recipient + hours x rate + list x first-send unsubscribe x g^(k-1) x subscriber value; the break-even cadence is the last send whose marginal net is above zero","List next week = list x (1 - weekly unsub rate) + joins; equilibrium list = joins / weekly unsub rate; half-life = weeks until the list halves; list in 24 months = equilibrium + (list - equilibrium) x (1 - weekly unsub rate)^104","Five gates: the last send of the week nets more than zero, weekly unsubscribe rate <= 0.50% of the list, new subscribers >= unsubscribes a week, unsubscriber value <= 25% of incremental revenue, net contribution >= 50% of incremental revenue","Eight verdicts (list shrinking, over-sending, unsubscribe rate high, attrition high, net margin thin, thin data, inside the line), Fix #1 and three checks","Two SVG charts: weekly net contribution at every send cadence from 1 to 7 a week, and the list over 24 months against its equilibrium","Weekly ledger, cadence ladder, unit economics and break-even lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (12 inputs in the URL) and a printable one-page summary","Six presets: a 25,000-subscriber list at 3 sends a week that clears all five gates, the same list at 6 sends, a 0.15% unsubscribe rate at 4 sends, acquisition paused, a $28 subscriber value, and an SMS-heavy boutique","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Email & SMS send-cadence, unsubscribe decay & list-fatigue calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate how many emails I can send a week without burning the list?","acceptedAnswer":{"@type":"Answer","text":"Value each send on its own: revenue = list × first-send revenue per recipient × decay<sup>k−1</sup> × incremental share, and cost = send cost + production time + list × first-send unsubscribe × growth<sup>k−1</sup> × subscriber value. Keep adding sends while the next one earns more than it costs. On the default 25,000-subscriber list at a $0.15 first-send revenue per recipient and a 78% decay, send #5 nets +$14 and send #6 loses $475 — so the break-even cadence is 5 sends a week."}},{"@type":"Question","name":"What is revenue per recipient (RPR) and how do I read the first-send number?","acceptedAnswer":{"@type":"Answer","text":"Revenue per recipient is a campaign’s revenue divided by recipients delivered. The calculator takes the first send of the week as the baseline: $0.15 a recipient on 25,000 subscribers is $3,750. Each extra send in the same week earns the share you enter (78% on the default), so send #2 earns 0.78 × $0.15 = $0.117 and send #3 $0.091. The week’s RPR is the sum: $0.358."}},{"@type":"Question","name":"How does the weekly unsubscribe rate work?","acceptedAnswer":{"@type":"Answer","text":"Take the first-send unsubscribe rate and compound it by the growth per extra send: 0.08% × (1 + 1.25 + 1.5625) = 0.305% of the list in a 3-send week — 76.3 subscribers on 25,000. The 0.50% weekly line is a planning threshold; on the default a first-send rate under 0.131% keeps a 3-send week inside it. A list at 0.15% per first send and +35% growth reaches 0.995% a week at 4 sends."}},{"@type":"Question","name":"Why count unsubscribes as a cost?","acceptedAnswer":{"@type":"Answer","text":"Because an unsubscribe is a subscriber you paid to acquire and will not earn from again. The calculator values each one at the gross-margin value you enter — $20 on the default, 12-month rather than lifetime — so the week’s 76.3 unsubscribes cost $1,525. Without that line, every extra send looks profitable. The 25% attrition line says the subscriber value a week’s sends burn should stay under a quarter of the incremental revenue they bring."}},{"@type":"Question","name":"What is the break-even cadence?","acceptedAnswer":{"@type":"Answer","text":"The last send of the week whose incremental revenue is above its own cost — send cost, production time and the subscriber value of the extra unsubscribes it causes. On the default send #5 still nets +$14 and send #6 loses $475, so the break-even cadence is 5. It is not automatically the right cadence: at 4 sends the unsubscriber value is already 26.9% of incremental revenue, so the cadence ladder marks 4 to 7 OVER."}},{"@type":"Question","name":"How is list half-life calculated?","acceptedAnswer":{"@type":"Answer","text":"The list next week is list × (1 − weekly unsub rate) + joins. If joins are below the unsubscribes, the list falls toward an equilibrium of joins ÷ weekly unsub rate; the half-life is the month it reaches half its current size. On the Acquisition-paused preset (12,000 subscribers, 45.8 unsubscribes a week, 12 joins) the equilibrium is 3,148 and the list halves in 68 months. A growing list has no half-life — it prints “grows” and the list in 24 months instead."}},{"@type":"Question","name":"What does the incremental share do?","acceptedAnswer":{"@type":"Answer","text":"Not all email revenue is caused by the email — part of it would have been bought anyway. The incremental share is the part the email can claim (80% on the default). It scales every revenue line: $8,957 of gross email revenue is $7,165 incremental. Lower it and the break-even cadence falls with it — a holdout test is the honest way to set it."}},{"@type":"Question","name":"How do the five gates work?","acceptedAnswer":{"@type":"Answer","text":"The last send of the week nets more than zero · the weekly unsubscribe rate is ≤ 0.50% of the list · new subscribers are at least the unsubscribes a week · unsubscriber value is ≤ 25% of incremental revenue · net contribution is ≥ 50% of incremental revenue. On the default: +$1,080, 0.305%, 450 vs 76.3, 21.3% and 73.7% — 5 of 5 gates. They are checked in that order for the verdict, with a shrinking list reported first."}},{"@type":"Question","name":"Why these lines — 0.50% a week, 25% attrition, 50% net margin, 2,000 subscribers?","acceptedAnswer":{"@type":"Answer","text":"They are planning heuristics, printed on the page so you can argue with them. 0.50% a week is roughly 2% of the list a month, where a healthy ecommerce list sits before complaints climb; 25% is the point at which the subscriber value a cadence burns starts to dwarf the incremental revenue it brings; 50% is the contribution a programme usually keeps after send, tooling and creative time; and under 2,000 subscribers one unsubscribe is 0.05% of the list, so the rate is noise. The one hard line is the marginal send — revenue above cost — which is arithmetic, not a heuristic."}},{"@type":"Question","name":"Does the calculator connect to my ESP or my store?","acceptedAnswer":{"@type":"Answer","text":"No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 12 inputs in the URL, Copy CSV hands the ledger, the cadence ladder and the unit economics to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · Email &amp; SMS send cadence, unsubscribe decay &amp; list fatigue · no login · runs in your browser</p>
+    <h1>3 sends a week to 25,000 subscribers earns $8,957 — a 4th adds $522, a fifth $14 and a sixth loses $475</h1>
+    <p class="lede"><strong>25,000 subscribers at 3 sends a week and a $0.15 revenue per recipient on the first send (each extra send keeps 78%) earn $8,957 a week — $7,165 of it incremental.</strong> After $90 of send cost, $270 of production time and $1,525 of subscriber value from 76.3 unsubscribes (<strong>0.305%</strong> of the list a week), net contribution is <strong>$5,280</strong> a week — <strong>73.7%</strong> of incremental revenue. The last send, #3, still nets <strong>+$1,080</strong>, and the break-even cadence is <strong>5</strong> sends a week: a 4th send would add <strong>$522</strong> of net contribution and a 5th <strong>$14</strong>, but at 4 sends the unsubscriber value is already <strong>26.9%</strong> of incremental revenue, past the 25% line — and a 6th send loses <strong>$475</strong> and pushes the weekly unsubscribe rate to <strong>0.901%</strong> against the 0.50% line. The list grows <strong>374</strong> a week to <strong>58,352</strong> in 24 months. This calculator turns twelve inputs — subscribers, sends a week, joins, revenue per recipient, decay, incremental share, unsubscribe rate, unsubscribe growth, subscriber value, send cost, production hours and hourly cost — into the weekly revenue, the weekly unsubscribe rate, unsubscriber value, the break-even cadence, the list half-life, five gates and Fix #1.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">Skincare · 25,000 subscribers at 3 sends a week that clears all five gates</button>
+      <button class="preset" type="button" data-preset="overSending">The same list at 6 sends a week — send #6 loses $475</button>
+      <button class="preset" type="button" data-preset="unsubHigh">Discounted list · 0.15% unsubscribe on the first send, 0.995% a week</button>
+      <button class="preset" type="button" data-preset="listShrink">Acquisition paused · 12 joins against 46 unsubscribes a week</button>
+      <button class="preset" type="button" data-preset="attritionHigh">High-LTV store · subscriber value $28 — attrition eats 29.8%</button>
+      <button class="preset" type="button" data-preset="marginThin">SMS-heavy boutique · $8 per 1,000 sends, 12 h of production each</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The list and the cadence</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="listSize">Active subscribers <span>people</span></label>
+            <input id="listSize" type="number" min="100" max="5000000" step="100" value="25000" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="sendsPerWeek">Campaign sends a week <span>1–14</span></label>
+            <input id="sendsPerWeek" type="number" min="1" max="14" step="1" value="3" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="joinsPerWeek">New subscribers a week <span>people</span></label>
+            <input id="joinsPerWeek" type="number" min="0" max="100000" step="10" value="450" inputmode="decimal">
+          </div>
+          <div class="field"></div>
+        </div>
+
+        <h2 class="grp">What one send earns</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="rpr">Revenue per recipient — first send of the week <span>$</span></label>
+            <input id="rpr" type="number" min="0.01" max="5" step="0.01" value="0.15" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="decayPct">Each extra send earns <span>% of the one before</span></label>
+            <input id="decayPct" type="number" min="5" max="99" step="1" value="78" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="incrementalPct">Share of email revenue that is incremental <span>%</span></label>
+            <input id="incrementalPct" type="number" min="10" max="100" step="1" value="80" inputmode="decimal">
+          </div>
+          <div class="field"></div>
+        </div>
+
+        <h2 class="grp">What one send costs the list</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="unsubPct">Unsubscribe rate — first send of the week <span>% of list</span></label>
+            <input id="unsubPct" type="number" min="0.005" max="2" step="0.005" value="0.08" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="unsubGrowthPct">Each extra send unsubscribes <span>% more than the one before</span></label>
+            <input id="unsubGrowthPct" type="number" min="0" max="200" step="5" value="25" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="subLtv">Gross-margin value of one subscriber <span>$</span></label>
+            <input id="subLtv" type="number" min="1" max="1000" step="1" value="20" inputmode="decimal">
+          </div>
+          <div class="field"></div>
+        </div>
+
+        <h2 class="grp">What one send costs to make and send</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="sendCost">Send cost per 1,000 recipients <span>$</span></label>
+            <input id="sendCost" type="number" min="0" max="50" step="0.1" value="1.2" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="hoursPerSend">Production hours per send <span>h</span></label>
+            <input id="hoursPerSend" type="number" min="0" max="60" step="0.5" value="2" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="hourlyRate">Cost of that time <span>$/h</span></label>
+            <input id="hourlyRate" type="number" min="0" max="500" step="5" value="45" inputmode="decimal">
+          </div>
+          <div class="field"></div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Revenue per recipient, week</b> = first-send RPR × (1 + d + d² + … + d<sup>K−1</sup>), where d is the share each extra send keeps. <b>Weekly unsubscribe rate</b> = first-send unsubscribe × (1 + g + g² + … + g<sup>K−1</sup>), where g = 1 + the growth per extra send. <b>Weekly revenue</b> = subscribers × RPR week; <b>incremental revenue</b> = weekly revenue × incremental share. <b>Unsubscriber value</b> = unsubscribes × subscriber value. <b>Send cost</b> = subscribers × sends × cost per 1,000 ÷ 1,000; <b>production time</b> = sends × hours × hourly rate. <b>Net contribution</b> = incremental revenue − send cost − production time − unsubscriber value. A send pays for itself while its revenue (first-send RPR × d<sup>k−1</sup> × incremental share) is above its cost (send cost + production time + first-send unsubscribe × g<sup>k−1</sup> × subscriber value).</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-net"><div class="k">Net contribution a week</div><div class="v" id="st-net">—</div><div class="s" id="st-net-s">—</div></div>
+          <div class="stat" id="stat-rev"><div class="k">Email revenue a week</div><div class="v" id="st-rev">—</div><div class="s" id="st-rev-s">—</div></div>
+          <div class="stat" id="stat-rpr"><div class="k">Revenue per recipient · week</div><div class="v" id="st-rpr">—</div><div class="s" id="st-rpr-s">—</div></div>
+          <div class="stat" id="stat-unsub"><div class="k">Weekly unsubscribe rate</div><div class="v" id="st-unsub">—</div><div class="s" id="st-unsub-s">—</div></div>
+          <div class="stat" id="stat-value"><div class="k">Unsubscriber value a week</div><div class="v" id="st-value">—</div><div class="s" id="st-value-s">—</div></div>
+          <div class="stat" id="stat-last"><div class="k">Net of the last send</div><div class="v" id="st-last">—</div><div class="s" id="st-last-s">—</div></div>
+          <div class="stat" id="stat-becad"><div class="k">Break-even cadence</div><div class="v" id="st-becad">—</div><div class="s" id="st-becad-s">—</div></div>
+          <div class="stat" id="stat-life"><div class="k">List half-life at this cadence</div><div class="v" id="st-life">—</div><div class="s" id="st-life-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Weekly net contribution at every send cadence, 1 to 7 a week</h2>
+        <div class="chart" id="cadence-chart">—</div>
+        <p class="calc-note" id="cadence-note">—</p>
+
+        <h2 style="margin-top:20px">The list over 24 months at this cadence</h2>
+        <div class="chart" id="list-chart">—</div>
+        <p class="calc-note" id="list-note">—</p>
+
+        <h2 style="margin-top:20px">The weekly ledger</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Per week</th><th class="hide-sm">Per 1,000 recipients</th><th class="hide-sm">% of incremental</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The cadence ladder — one to seven sends a week</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Sends/wk</th><th>Revenue/wk</th><th class="hide-sm">Unsubs/wk</th><th>Net/wk</th><th class="hide-sm">Net margin</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The unit economics of one recipient, one send and one unsubscribe</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="unit-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="unit-body"><tr><td colspan="2">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="unit-note">—</p>
+
+        <h2 style="margin-top:20px">What would clear the last send, the 0.50% line or the 50% margin</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this week’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Retention &amp; LTV Email/SMS Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">A send cadence is one line on an email P&amp;L. <b>Retention &amp; LTV Email/SMS Profit OS</b> is the 12-tab Google Sheets and Excel workbook that runs the programme: nine flows scored SCALE / OPTIMIZE / REBUILD / BUILD against your revenue-per-send lines, a 54-campaign log, 13 weeks of list growth and deliverability health, eight RFM segments with the monthly revenue at risk, 12 monthly cohorts, a CAC payback calculator and a three-period P&amp;L, with a Monday 08:00 digest in your inbox. Put this calculator’s break-even cadence (<b>5 sends a week</b> on the default) and weekly unsubscribe rate (<b>0.305%</b>) next to the flow report: the same arithmetic decides how many sends the list can take. <b>$29 Solo / $49 Agency</b>, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/retention-ltv-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=retention-ltv-os" rel="noopener">See Retention &amp; LTV OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/retention-ltv-os.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter, in US dollars. Revenue per recipient and the unsubscribe rate are your own read of the last few campaigns: revenue per recipient is one campaign’s revenue ÷ recipients delivered, and the decay and growth shares are how the next send in the same week behaves. The calculator does not read Klaviyo, Mailchimp, Attentive or your Shopify store. Press a preset to see a worked week, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">Every email and SMS programme has a setting almost nobody can price: how many times a week to send. Send too little and the list leaves money on the table; send too much and the subscribers who would have bought next quarter unsubscribe this one. On <b>25,000</b> subscribers at <b>3</b> sends a week and a <b>$0.15</b> revenue per recipient on the first send (each extra send keeps <b>78%</b>), the week earns <b>$8,957</b> of email revenue — <b>$7,165</b> of it incremental. After <b>$90</b> of send cost, <b>$270</b> of production time and <b>$1,525</b> of subscriber value from <b>76.3</b> unsubscribes (<b>0.305%</b> a week), net contribution is <b>$5,280</b> a week — <b>73.7%</b> of incremental revenue. The last send, #3, still nets <b>+$1,080</b>, and the break-even cadence is <b>5</b> sends a week: a 4th adds <b>$522</b>, a 5th <b>$14</b> and a 6th loses <b>$475</b>. This is the arithmetic behind the free <a href="https://hmadae.github.io/tools/email-sms-send-cadence-fatigue-calculator.html">Email &amp; SMS Send-Cadence, Unsubscribe Decay &amp; List-Fatigue Calculator</a>: twelve inputs — subscribers, sends a week, joins, revenue per recipient, decay, incremental share, unsubscribe rate, unsubscribe growth, subscriber value, send cost, production hours and hourly cost — and you get the weekly revenue, the weekly unsubscribe rate, unsubscriber value, the break-even cadence, the list half-life, five gates and Fix #1.</p>
+
+    <p>The numbers below come from one fictional ecommerce list — the calculator’s default — and the five presets beside it, each built around a different way a send cadence goes wrong. Every figure is printed on the page, so you can argue with it.</p>
+
+    <h2>What 3 sends a week to 25,000 subscribers leaves: $8,957 of revenue and $5,280 of net contribution</h2>
+    <p>Start with one send. A campaign to 25,000 subscribers that brings $0.15 a recipient earns <b>$3,750</b>. Send again in the same week and the list is tired: at a 78% decay the second send earns 0.78 × $0.15 = <b>$0.117</b> a recipient and the third 0.78² × $0.15 = <b>$0.091</b>. The week's revenue per recipient is $0.15 × (1 + 0.78 + 0.6084) = <b>$0.358</b>, or <b>$8,957</b> across the list. Only <b>80%</b> of that is incremental — the rest would have bought anyway — so the week's incremental revenue is <b>$7,165</b> and the non-incremental $1,791.</p>
+    <p>The cost side has three pieces. Send cost is 25,000 × 3 sends × $1.20 per 1,000 = <b>$90</b>. Production time is 3 × 2.0 h × $45 = <b>$270</b>. And the list pays too: the first send unsubscribes 0.08% of the list, and each extra send unsubscribes 25% more than the one before, so the week loses 0.08% × (1 + 1.25 + 1.5625) = <b>0.305%</b> of the list — <b>76.3</b> subscribers. At a <b>$20</b> gross-margin value a subscriber, that is <b>$1,525</b>. Net contribution: $7,165 − $90 − $270 − $1,525 = <b>$5,280</b> a week, <b>$22,881</b> a month and <b>$274,570</b> a year — <b>73.7%</b> of incremental revenue, or <b>$211.21</b> per 1,000 recipients a week.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">RPR week = first-send RPR × (1 + d + … + d<sup>K−1</sup>) · weekly unsub rate = first-send unsub × (1 + g + … + g<sup>K−1</sup>)<br>net contribution = incremental revenue − send cost − production time − unsubscriber value</p>
+
+    <h2>The marginal send: a 4th adds $522, a fifth $14 and a sixth loses $475</h2>
+    <p>Each send in the week has its own little P&amp;L. Send #3 earns 25,000 × $0.15 × 0.78² × 80% = <b>$1,825</b> of incremental revenue ($73.01 per 1,000 recipients) and costs $30 to send, $90 of production time and 31.25 unsubscribes × $20 = $625 — <b>$745</b> in all. Net: <b>+$1,080</b>. Send #4 earns <b>$1,424</b> and costs $901: <b>+$522</b>. Send #5 earns <b>$1,110</b> against $1,097 of cost: <b>+$14</b>. Send #6 earns <b>$866</b> and costs <b>$1,341</b> ($1,221 of subscriber value from 61.0 unsubscribes plus $120 to send and make it): <b>−$475</b>. The last send that still pays for itself is send #5, so the <b>break-even cadence is 5</b> sends a week.</p>
+    <p>The break-even cadence is not the answer on its own. At 4 sends the unsubscriber value is <b>26.9%</b> of incremental revenue — past the 25% line — so the cadence ladder marks rows 1 to 3 CLEAR and 4 to 7 OVER. A cadence can pay for its last send and still spend too much subscriber value to get there.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">send k revenue = list × first-send RPR × d<sup>k−1</sup> × incremental share<br>send k cost = list × cost per 1,000 ÷ 1,000 + hours × rate + list × first-send unsub × g<sup>k−1</sup> × subscriber value</p>
+
+    <h2>The list: 0.305% a week, 374 more subscribers a week, 58,352 in 24 months</h2>
+    <p>A list is a bucket with a hole in it. This one loses 0.305% of its subscribers a week (<b>76.3</b> people) and gains <b>450</b>, so it grows by <b>373.8</b> a week — 1.49%. Left alone at this cadence, it settles at 450 ÷ 0.00305 = <b>147,541</b> subscribers: <b>42,997</b> after 12 months and <b>58,352</b> after 24. There is no half-life to speak of while the list is growing. That changes fast with cadence: the same list at 6 sends a week unsubscribes <b>0.901%</b> a week (225.2 people), settles at <b>49,961</b> and reaches only <b>40,220</b> in 24 months — and stops growing the moment joins fall under 225 a week.</p>
+    <p>When a list does shrink, the half-life is the date the list reaches half its size with today’s joins: with 12 joins a week against 45.8 unsubscribes, a 12,000-subscriber list settles at <b>3,148</b> and halves in <b>68 months</b>.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">next week’s list = list × (1 − weekly unsub rate) + joins · equilibrium = joins ÷ weekly unsub rate<br>list in 24 months = equilibrium + (list − equilibrium) × (1 − weekly unsub rate)<sup>104</sup></p>
+
+    <h2>The levers: a 5-send cadence, a $23 subscriber value, a $0.061 first-send RPR, a 0.131% unsubscribe rate</h2>
+    <p>Each lever has a limit at this list and this cadence. The cadence can rise to <b>5</b> sends a week before the last send loses money. The send cost per 1,000 could rise to <b>$44.41</b> (you pay $1.20) and the production time to <b>14.6 h</b> a send (you take 2.0 h) before the last send stops paying for itself. The first-send revenue per recipient can fall to <b>$0.061</b> (you are at $0.150) and the gross-margin value of a subscriber can rise to <b>$23</b> (you enter $20) before the 25% attrition line breaks. The first-send unsubscribe rate can rise to <b>0.131%</b> (you are at 0.08%) before the week crosses the 0.50% line — and <b>76</b> substitutes a week would hold the list where it is (you add 450). Each of those is the same arithmetic flipped around: solve the last send’s revenue ≥ its cost for the variable you want to move.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">max subscriber value at 25% attrition = 25% × incremental revenue ÷ unsubscribes<br>max first-send unsub for the 0.50% line = 0.50% ÷ (1 + g + … + g<sup>K−1</sup>)</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails the week on five checks: <b>the last send of the week nets more than zero · weekly unsubscribe rate ≤ 0.50% of the list · new subscribers ≥ unsubscribes a week · unsubscriber value ≤ 25% of incremental revenue · net contribution ≥ 50% of incremental revenue</b>. On the default all five pass — the last send nets +$1,080; 0.305% ≤ 0.50%; 450 joins against 76.3 unsubscribes; 21.3% ≤ 25%; 73.7% ≥ 50% — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. A list losing more subscribers than it adds is <b>list shrinking</b> — no send cadence fixes an acquisition channel. A last send that loses money is <b>over-sending</b>: you are past the break-even cadence. A weekly unsubscribe rate above 0.50% is an <b>unsubscribe</b> problem even while the last send still clears. When the rate is fine but the subscriber value eats over 25% of incremental revenue, that is <b>attrition high</b> — check the subscriber value you entered before cutting sends. A net contribution under 50% of incremental revenue with the list cost in line is <b>net margin thin</b>: send cost and production time are eating the week. And a list under 2,000 subscribers is <b>thin data</b> — the arithmetic holds, but one unsubscribe is 0.05% of the list.</p>
+
+    <h2>Six lists, six verdicts</h2>
+    <ul>
+      <li><b>Skincare — 25,000 subscribers at 3 sends a week that clears all five gates (default).</b> 25,000 · 3 sends · $0.15 first-send RPR · 78% decay · 80% incremental · 0.08% first-send unsub · +25% growth · 450 joins · $1.20 per 1,000 · $20 subscriber value · 2 h at $45. Revenue <b>$8,957</b> a week (<b>$7,165</b> incremental), unsubs <b>76.3</b> (<b>0.305%</b>), unsubscriber value <b>$1,525</b>, net <b>+$5,280</b> (<b>73.7%</b>); last send #3 <b>+$1,080</b>, break-even cadence <b>5</b>; list <b>58,352</b> in 24 months. <b>5 of 5 gates</b>.</li>
+      <li><b>The same list at 6 sends a week — send #6 loses $475.</b> 6 sends, everything else the same. Revenue <b>$13,207</b> (<b>$10,565</b> incremental), unsubs <b>225.2</b> (<b>0.901%</b>), unsubscriber value <b>$4,504</b> — <b>42.6%</b> of incremental revenue. Net <b>+$5,342</b> (<b>50.6%</b>): only $62 more than 3 sends for twice the list burn. The last send nets <b>−$475</b>; the list settles at <b>49,961</b> and reaches <b>40,220</b> in 24 months. <b>2 of 5 gates</b> — last send, unsubscribe rate and attrition fail.</li>
+      <li><b>A discounted list — 0.15% unsubscribe on the first send, 0.995% a week.</b> 18,000 · 4 sends · $0.20 · 80% decay · 0.15% first-send unsub · +35% growth · 350 joins · $16 subscriber value. Revenue <b>$10,627</b>, unsubs <b>179.1</b> (<b>0.995%</b>), unsubscriber value <b>$2,865</b> (<b>33.7%</b>), net <b>+$5,190</b> (<b>61.0%</b>). The last send still nets <b>+$300</b> — the break-even cadence is exactly <b>4</b> — but the week breaks the 0.50% line (<b>90</b> subscribers) and the 25% attrition line. <b>3 of 5 gates</b> — unsubscribe rate and attrition.</li>
+      <li><b>Acquisition paused — 12 joins against 46 unsubscribes a week.</b> 12,000 · 3 sends · $0.16 · 82% decay · 0.10% first-send unsub · +25% growth · <b>12 joins</b> · $16 subscriber value · 1.5 h at $40. Revenue <b>$4,785</b>, unsubs <b>45.8</b> (<b>0.381%</b>), unsubscriber value <b>$732</b> (<b>19.1%</b>), net <b>+$2,873</b> (<b>75.0%</b>), last send <b>+$658</b>. The list loses <b>33.8</b> a week, settles at <b>3,148</b> and halves in <b>68 months</b>; 24 months out it is <b>9,098</b>. <b>4 of 5 gates</b> — list growth.</li>
+      <li><b>High-LTV store — subscriber value $28 — attrition eats 29.8%.</b> The default list with one change: subscriber value <b>$28</b> instead of $20. Revenue <b>$8,957</b>, unsubs <b>76.3</b>, unsubscriber value <b>$2,135</b> — <b>29.8%</b> of incremental revenue. Net <b>+$4,670</b> (<b>65.2%</b>); the last send still nets <b>+$830</b>, break-even cadence <b>4</b>. The 25% line holds only while a subscriber is worth under <b>$23</b>. <b>4 of 5 gates</b> — attrition.</li>
+      <li><b>SMS-heavy boutique — $8 per 1,000 sends and 12 h of production at $100/h a send.</b> 10,000 · 2 sends · $0.30 · 80% decay · 0.04% first-send unsub · +15% growth · 200 joins · $10 subscriber value. Revenue <b>$5,400</b> (<b>$4,320</b> incremental), unsubs <b>8.6</b> (<b>0.086%</b>), send cost <b>$160</b>, production time <b>$2,400</b>. Net <b>+$1,674</b> (<b>38.7%</b> against the 50% line); the last send still nets <b>+$594</b> and the break-even cadence is <b>3</b>. <b>4 of 5 gates</b> — net margin.</li>
+    </ul>
+
+    <h2>Where the $7,165 of incremental revenue goes</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Line</th><th>Per week</th><th class="hide-sm">Per 1,000 recipients</th><th class="hide-sm">% of incremental</th><th>Sign</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">Gross email revenue (25,000 recipients × $0.358 a week)</td><td>$8,957</td><td class="hide-sm">$358.26</td><td class="hide-sm">125.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Non-incremental (20.0% — would have bought anyway)</td><td>$1,791</td><td class="hide-sm">$71.65</td><td class="hide-sm">25.0%</td><td>−</td></tr>
+          <tr><td class="wrap">Incremental revenue</td><td>$7,165</td><td class="hide-sm">$286.61</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Send cost (3 sends × $1.20 per 1,000)</td><td>$90</td><td class="hide-sm">$3.60</td><td class="hide-sm">1.3%</td><td>−</td></tr>
+          <tr><td class="wrap">Production time (3 × 2.0 h × $45)</td><td>$270</td><td class="hide-sm">$10.80</td><td class="hide-sm">3.8%</td><td>−</td></tr>
+          <tr><td class="wrap">Unsubscriber value (76.3 unsubs × $20)</td><td>$1,525</td><td class="hide-sm">$61.00</td><td class="hide-sm">21.3%</td><td>−</td></tr>
+          <tr class="is-now"><td class="wrap">Net contribution a week</td><td>+$5,280</td><td class="hide-sm">$211.21</td><td class="hide-sm">73.7%</td><td>net</td></tr>
+          <tr><td class="wrap">Net contribution a month (×4.33)</td><td>+$22,881</td><td class="hide-sm">$915.23</td><td class="hide-sm">73.7%</td><td>net</td></tr>
+          <tr><td class="wrap">Net contribution a year (×52)</td><td>+$274,570</td><td class="hide-sm">$10,982.82</td><td class="hide-sm">73.7%</td><td>net</td></tr>
+          <tr><td class="wrap">Last send (send #3) incremental revenue</td><td>+$1,825</td><td class="hide-sm">$73.01</td><td class="hide-sm">25.5%</td><td>+</td></tr>
+          <tr><td class="wrap">Last send cost (send + time + unsubs)</td><td>$745</td><td class="hide-sm">$29.80</td><td class="hide-sm">10.4%</td><td>−</td></tr>
+          <tr class="is-now"><td class="wrap">Last send net — pays for itself</td><td>+$1,080</td><td class="hide-sm">$43.21</td><td class="hide-sm">15.1%</td><td>net</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read it in two blocks. The week: $8,957 of email revenue is 80% incremental ($7,165), and from that $7,165 the send costs take $90, the production time $270 and the subscribers who unsubscribed $1,525, leaving <b>$5,280</b> — <b>73.7%</b> of incremental revenue. On $100 of incremental revenue the path is <b>$125.00</b> of gross email revenue, <b>$25.00</b> non-incremental, <b>$1.26</b> of send cost, <b>$3.77</b> of production time, <b>$21.28</b> of subscriber value and <b>$73.69</b> kept. The last block is the marginal send: #3 earns $1,825 and costs $745 — it pays for itself with $1,080 to spare.</p>
+
+    <h2>The cadence ladder</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Sends/wk</th><th>Revenue/wk</th><th class="hide-sm">Unsubs/wk</th><th>Net/wk</th><th class="hide-sm">Net margin</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>$3,750</td><td class="hide-sm">20.0</td><td>+$2,480</td><td class="hide-sm">82.7%</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>2</td><td>$6,675</td><td class="hide-sm">45.0</td><td>+$4,200</td><td class="hide-sm">78.7%</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr class="is-now"><td><b>3</b></td><td>$8,957</td><td class="hide-sm">76.3</td><td>+$5,280</td><td class="hide-sm">73.7%</td><td><span class="read read--mid">YOURS</span></td></tr>
+          <tr><td>4</td><td>$10,736</td><td class="hide-sm">115.3</td><td>+$5,803</td><td class="hide-sm">67.6%</td><td><span class="read read--bad">OVER</span></td></tr>
+          <tr><td>5</td><td>$12,124</td><td class="hide-sm">164.1</td><td>+$5,817</td><td class="hide-sm">60.0%</td><td><span class="read read--bad">OVER</span></td></tr>
+          <tr><td>6</td><td>$13,207</td><td class="hide-sm">225.2</td><td>+$5,342</td><td class="hide-sm">50.6%</td><td><span class="read read--bad">OVER</span></td></tr>
+          <tr><td>7</td><td>$14,051</td><td class="hide-sm">301.5</td><td>+$4,372</td><td class="hide-sm">38.9%</td><td><span class="read read--bad">OVER</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The same 25,000 subscribers at a different number of sends a week. Revenue = list × first-send RPR × (1 + d + … + d<sup>K−1</sup>); unsubs = list × first-send unsub × (1 + g + … + g<sup>K−1</sup>); net = incremental revenue − send cost − production time − unsubscriber value. One send a week clears all five gates: <b>+$2,480</b> and 82.7% of incremental revenue, for 20.0 unsubscribes. Four sends a week would add <b>$522</b> of net over three — but the unsubscriber value hits <b>26.9%</b> of incremental revenue, so the row turns OVER. Seven sends add <b>$301.5</b> unsubscribes a week for $4,372 — less net than three sends, with four times the list burn.</p>
+
+    <h2>Six lists, six verdicts — side by side</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Preset</th><th>List · sends · RPR · decay · unsub</th><th>Revenue/wk</th><th>Unsubs/wk</th><th>Unsub value</th><th>Net/wk</th><th>BE cadence</th><th>List in 24 mo</th><th>Gates</th><th>Fix #1</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">Skincare (default)</td><td class="wrap">25,000 · 3 · $0.15 · 78% · 0.08%</td><td>$8,957</td><td>76.3 (0.305%)</td><td>$1,525 (21.3%)</td><td>$5,280</td><td>5</td><td>58,352</td><td>5/5</td><td class="wrap">Keep it: last send +$1,080, unsub 0.305% vs 0.50%; each send past 5 loses money</td></tr>
+          <tr><td class="wrap">The same list at 6 sends</td><td class="wrap">25,000 · 6 · $0.15 · 78% · 0.08%</td><td>$13,207</td><td>225.2 (0.901%)</td><td>$4,504 (42.6%)</td><td>$5,342</td><td>5</td><td>40,220</td><td>2/5</td><td class="wrap">Send #6 loses $475: cut to 5 sends a week — net $5,817, unsubs 164.1</td></tr>
+          <tr><td class="wrap">Discounted list</td><td class="wrap">18,000 · 4 · $0.20 · 80% · 0.15%</td><td>$10,627</td><td>179.1 (0.995%)</td><td>$2,865 (33.7%)</td><td>$5,190</td><td>4</td><td>29,106</td><td>3/5</td><td class="wrap">Unsub 0.995% vs 0.50%: cut the first-send rate to 0.075% or send once a week (0.150%)</td></tr>
+          <tr><td class="wrap">Acquisition paused</td><td class="wrap">12,000 · 3 · $0.16 · 82% · 0.10%</td><td>$4,785</td><td>45.8 (0.381%)</td><td>$732 (19.1%)</td><td>$2,873</td><td>5</td><td>9,098</td><td>4/5</td><td class="wrap">Joins 12 vs 45.8 unsubscribes: lift joins to 46 a week or cut to 1 send (12.0 unsubs)</td></tr>
+          <tr><td class="wrap">High-LTV store</td><td class="wrap">25,000 · 3 · $0.15 · 78% · 0.08% · $28 value</td><td>$8,957</td><td>76.3 (0.305%)</td><td>$2,135 (29.8%)</td><td>$4,670</td><td>4</td><td>58,352</td><td>4/5</td><td class="wrap">Attrition 29.8% vs 25%: subscriber value $28 vs $23 max — use a 12-month value or cut unsubs to 64.0 a week</td></tr>
+          <tr><td class="wrap">SMS-heavy boutique</td><td class="wrap">10,000 · 2 · $0.30 · 80% · 0.04%</td><td>$5,400</td><td>8.6 (0.086%)</td><td>$86 (2.0%)</td><td>$1,674</td><td>3</td><td>29,049</td><td>4/5</td><td class="wrap">Net 38.7% vs 50%: production is 12.0 h at $100/h — cap at 9.6 h or $67.40 per 1,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How the two charts read</h2>
+    <ul>
+      <li><b>Weekly net contribution at every send cadence, 1 to 7 a week</b> plots net contribution = list × first-send RPR × (1 + d + … + d<sup>K−1</sup>) × incremental share − K × (send cost + production time) − list × first-send unsub × (1 + g + … + g<sup>K−1</sup>) × subscriber value at every cadence from 1 to 7 sends a week. On the default it rises from $2,480 at one send to a peak of <b>$5,817</b> at <b>5</b> — the break-even cadence — and falls to $4,372 at seven. The dot is your cadence: 3 sends, <b>$5,280</b>. The amber dashed line marks the break-even cadence.</li>
+      <li><b>The list over 24 months at this cadence</b> plots list(t) = equilibrium + (list − equilibrium) × (1 − weekly unsub rate)<sup>t×4.33</sup>, with equilibrium = joins ÷ weekly unsub rate. On the default the list climbs from 25,000 to <b>58,352</b> in 24 months on its way to a 147,541 equilibrium. When the list shrinks the curve falls toward the equilibrium and a marker shows the month it reaches half; the Acquired-paused preset falls from 12,000 to 9,098 with the half-life at 68 months.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not read Klaviyo, Mailchimp, Attentive, Postscript or your store. Every number is one you type: revenue per recipient is one campaign’s revenue ÷ recipients delivered, and the decay and unsubscribe growth are how the next send in the same week behaves.</li>
+      <li>It treats one week as one steady state: the same list, the same revenue per recipient, the same unsubscribe rate every week. Seasonality, a new product launch or a list that cleans itself are not modeled.</li>
+      <li>It assumes every extra send in the week decays the same way (a geometric decay with one share d) and that unsubscribe growth is the same geometric pattern (one share g). Real fatigue is rarely that tidy.</li>
+      <li>The subscriber value is one number you enter. It should be a 12-month gross-margin value, not a lifetime LTV — the page prints it as a lever so you can see what the 25% line allows.</li>
+      <li>It does not model deliverability, spam complaints, bounce rates, inbox placement or the platform fee that does not change with cadence. It also does not model flows (welcome, abandoned cart) — this is the campaign cadence.</li>
+      <li>It does not model discount cost, refunds, returns or the margin of the product behind the revenue — that is another calculator’s job.</li>
+      <li>The 0.50% weekly unsubscribe line, the 25% attrition line, the 50% net margin line and the 2,000-subscriber line are planning thresholds, not laws. They are printed on the page so you can argue with them with your own numbers.</li>
+      <li>Nothing you type leaves the page: no account, no upload, no cookie and no analytics.</li>
+    </ul>
+
+    <h2>Run it on your own numbers</h2>
+    <p>The calculator is free and runs in the browser: type the active subscribers, the campaign sends a week, the new subscribers a week, the revenue per recipient on the first send of the week, the share each extra send keeps, the share of email revenue that is incremental, the first-send unsubscribe rate, how much more each extra send unsubscribes, the gross-margin value of a subscriber, the send cost per 1,000 recipients, the production hours per send and the hourly cost — and read the weekly revenue, the weekly unsubscribe rate, unsubscriber value, the net of the last send, the break-even cadence, the list half-life, seven levers, five gates and Fix #1. Copy share link puts all 12 inputs in the URL; Copy CSV, Copy JSON and Copy Markdown hand the result to a sheet or a client note; Print summary opens a one-page view with both charts and the checklist. Press a preset to see a worked week, then replace every number with your own.</p>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — thirty-two free calculators, builders and checkers plus five Apify actors</a>
+    <a href="retention-ltv-payback-calculator.html"><span>Free calculator</span>Email/SMS retention &amp; LTV payback calculator — gross-margin LTV, CAC payback and list health</a>
+    <a href="failed-payment-recovery-dunning-calculator.html"><span>Free calculator</span>Failed payment recovery, dunning &amp; involuntary churn calculator — how much a retry sequence recovers</a>
+    <a href="referral-program-cac-calculator.html"><span>Free calculator</span>Referral program, reward cost &amp; referred-customer CAC calculator</a>
+    <a href="amazon-fba-fee-tacos-margin-calculator.html"><span>Free calculator</span>Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator</a>
+    <a href="google-ads-search-waste-negative-keyword-calculator.html"><span>Free calculator</span>Google Ads search waste, negative-keyword savings &amp; blended CPA calculator</a>
+    <a href="discount-bundle-ltv-calculator.html"><span>Free calculator</span>Discount, bundle &amp; LTV:CAC calculator — what a discount leaves after cost</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Retention &amp; LTV Email/SMS Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel</p>
+    <h2>A 5-send break-even cadence and a 0.305% weekly unsubscribe rate. The workbook is the monthly check on the programme.</h2>
+    <p><strong>Retention &amp; LTV Email/SMS Profit OS</strong> is the 12-tab Google Sheets and Excel workbook that runs the email and SMS programme: nine flows scored SCALE / OPTIMIZE / REBUILD / BUILD against your revenue-per-send lines, a 54-campaign log, 13 weeks of list growth and deliverability health, eight RFM segments with the monthly revenue at risk, 12 monthly cohorts, a CAC payback calculator and a three-period P&amp;L, with a Monday 08:00 digest in your inbox. Put this calculator’s break-even cadence and weekly unsubscribe rate next to the flow report and the same arithmetic decides how many sends the list can take. The <a href="../products/ad-profit-suite.html">Ad Profit Suite</a> ($89 Solo / $109 Agency, save $47) adds the Creative Test Autopilot, Competitor Ad Teardown Kit and White-Label Client Report Kit. CSV import runs from a Google Sheets menu; nothing logs in to your ESP.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/retention-ltv-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=retention-ltv-os" rel="noopener">See Retention &amp; LTV OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/retention-ltv-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (one store) or $49 Agency (up to 5 client accounts, white-label setup guide). The checkout always shows the current price; 30-day refund.</p>
+  </div>
+</div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How do I calculate how many emails I can send a week without burning the list?</summary><div class="a"><p>Value each send on its own: revenue = list × first-send revenue per recipient × decay<sup>k−1</sup> × incremental share, and cost = send cost + production time + list × first-send unsubscribe × growth<sup>k−1</sup> × subscriber value. Keep adding sends while the next one earns more than it costs. On the default 25,000-subscriber list at a $0.15 first-send revenue per recipient and a 78% decay, send #5 nets +$14 and send #6 loses $475 — so the break-even cadence is 5 sends a week.</p></div></details>
+      <details><summary>What is revenue per recipient (RPR) and how do I read the first-send number?</summary><div class="a"><p>Revenue per recipient is a campaign’s revenue divided by recipients delivered. The calculator takes the first send of the week as the baseline: $0.15 a recipient on 25,000 subscribers is $3,750. Each extra send in the same week earns the share you enter (78% on the default), so send #2 earns 0.78 × $0.15 = $0.117 and send #3 $0.091. The week’s RPR is the sum: $0.358.</p></div></details>
+      <details><summary>How does the weekly unsubscribe rate work?</summary><div class="a"><p>Take the first-send unsubscribe rate and compound it by the growth per extra send: 0.08% × (1 + 1.25 + 1.5625) = 0.305% of the list in a 3-send week — 76.3 subscribers on 25,000. The 0.50% weekly line is a planning threshold; on the default a first-send rate under 0.131% keeps a 3-send week inside it. A list at 0.15% per first send and +35% growth reaches 0.995% a week at 4 sends.</p></div></details>
+      <details><summary>Why count unsubscribes as a cost?</summary><div class="a"><p>Because an unsubscribe is a subscriber you paid to acquire and will not earn from again. The calculator values each one at the gross-margin value you enter — $20 on the default, 12-month rather than lifetime — so the week’s 76.3 unsubscribes cost $1,525. Without that line, every extra send looks profitable. The 25% attrition line says the subscriber value a week’s sends burn should stay under a quarter of the incremental revenue they bring.</p></div></details>
+      <details><summary>What is the break-even cadence?</summary><div class="a"><p>The last send of the week whose incremental revenue is above its own cost — send cost, production time and the subscriber value of the extra unsubscribes it causes. On the default send #5 still nets +$14 and send #6 loses $475, so the break-even cadence is 5. It is not automatically the right cadence: at 4 sends the unsubscriber value is already 26.9% of incremental revenue, so the cadence ladder marks 4 to 7 OVER.</p></div></details>
+      <details><summary>How is list half-life calculated?</summary><div class="a"><p>The list next week is list × (1 − weekly unsub rate) + joins. If joins are below the unsubscribes, the list falls toward an equilibrium of joins ÷ weekly unsub rate; the half-life is the month it reaches half its current size. On the Acquisition-paused preset (12,000 subscribers, 45.8 unsubscribes a week, 12 joins) the equilibrium is 3,148 and the list halves in 68 months. A growing list has no half-life — it prints “grows” and the list in 24 months instead.</p></div></details>
+      <details><summary>What does the incremental share do?</summary><div class="a"><p>Not all email revenue is caused by the email — part of it would have been bought anyway. The incremental share is the part the email can claim (80% on the default). It scales every revenue line: $8,957 of gross email revenue is $7,165 incremental. Lower it and the break-even cadence falls with it — a holdout test is the honest way to set it.</p></div></details>
+      <details><summary>How do the five gates work?</summary><div class="a"><p>The last send of the week nets more than zero · the weekly unsubscribe rate is ≤ 0.50% of the list · new subscribers are at least the unsubscribes a week · unsubscriber value is ≤ 25% of incremental revenue · net contribution is ≥ 50% of incremental revenue. On the default: +$1,080, 0.305%, 450 vs 76.3, 21.3% and 73.7% — 5 of 5 gates. They are checked in that order for the verdict, with a shrinking list reported first.</p></div></details>
+      <details><summary>Why these lines — 0.50% a week, 25% attrition, 50% net margin, 2,000 subscribers?</summary><div class="a"><p>They are planning heuristics, printed on the page so you can argue with them. 0.50% a week is roughly 2% of the list a month, where a healthy ecommerce list sits before complaints climb; 25% is the point at which the subscriber value a cadence burns starts to dwarf the incremental revenue it brings; 50% is the contribution a programme usually keeps after send, tooling and creative time; and under 2,000 subscribers one unsubscribe is 0.05% of the list, so the rate is noise. The one hard line is the marginal send — revenue above cost — which is arithmetic, not a heuristic.</p></div></details>
+      <details><summary>Does the calculator connect to my ESP or my store?</summary><div class="a"><p>No. Every number is one you type — nothing is uploaded, no login, no cookie. Copy share link puts all 12 inputs in the URL, Copy CSV hands the ledger, the cadence ladder and the unit economics to a sheet, Copy JSON and Copy Markdown hand the result to a client note, and Print summary opens a one-page view with both charts and the checklist.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the subscribers, sends a week, joins, revenue per recipient, decay, incremental share, unsubscribe rate, unsubscribe growth, subscriber value, send cost, production hours and hourly cost you enter. One week is one steady state.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 32 free tools + 5 actors</a></li>
+          <li><a href="email-sms-send-cadence-fatigue-calculator.html">Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator (free)</a></li>
+          <li><a href="google-ads-search-waste-negative-keyword-calculator.html">Google Ads search waste, negative-keyword savings &amp; blended CPA calculator (free)</a></li>
+          <li><a href="amazon-fba-fee-tacos-margin-calculator.html">Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator (free)</a></li>
+          <li><a href="referral-program-cac-calculator.html">Referral program, reward cost &amp; referred-customer CAC calculator (free)</a></li>
+          <li><a href="failed-payment-recovery-dunning-calculator.html">Failed payment recovery, dunning &amp; involuntary churn calculator (free)</a></li>
+          <li><a href="wholesale-net-terms-factoring-calculator.html">Wholesale net-terms, early-pay discount &amp; factoring calculator (free)</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail cost calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · EMAIL &amp; SMS SEND-CADENCE, UNSUBSCRIBE DECAY &amp; LIST-FATIGUE CALCULATOR</p>
+  <p class="pr-title">The weekly net contribution, the break-even cadence and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The list, the cadence and the send</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-cadence"></div>
+    <div class="chart" id="pr-list"></div>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Line</th><th>Per week</th><th>Per 1,000</th><th>% of incr.</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+    <table><thead><tr><th>Sends/wk</th><th>Unsubs/wk</th><th>Net/wk</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="pr-unit"></tbody></table>
+    <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This week’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. One week is one steady state; the subscriber value should be a 12-month gross-margin value. hmadae.github.io/tools/email-sms-send-cadence-fatigue-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function usdSign(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (x > 0) return '+$' + usd(x, d).slice(1);
+    return usd(x, d);
+  }
+  function pct(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return (x * 100).toFixed(d).replace('-', '−') + '%';
+  }
+  function p1(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    return x.toFixed(d).replace('-', '−') + '%';
+  }
+  function num(x, d){ if (d == null) d = 0; return (x == null || !isFinite(x)) ? '—' : x.toFixed(d).replace('-', '−'); }
+  function ints(x){ return grp(Math.round(x)); }
+  function snum(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    var s = Math.abs(x).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (x >= 0 ? '+' : '−') + s;
+  }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+  function axisCount(x){
+    if (x == null || !isFinite(x)) return '—';
+    var ax = Math.abs(x), sign = x < 0 ? '−' : '';
+    if (ax >= 1e6) return sign + (ax / 1e6).toFixed(1) + 'M';
+    if (ax >= 1e4) return sign + Math.round(ax / 1e3) + 'k';
+    return sign + grp(ax);
+  }
+
+  var FIELD_IDS = ['listSize', 'sendsPerWeek', 'joinsPerWeek', 'rpr', 'decayPct', 'incrementalPct',
+    'unsubPct', 'unsubGrowthPct', 'subLtv', 'sendCost', 'hoursPerSend', 'hourlyRate'];
+  var MAXV = {listSize: 5000000, sendsPerWeek: 14, joinsPerWeek: 100000, rpr: 5, decayPct: 99,
+    incrementalPct: 100, unsubPct: 2, unsubGrowthPct: 200, subLtv: 1000, sendCost: 50,
+    hoursPerSend: 60, hourlyRate: 500};
+  var MINV = {listSize: 100, sendsPerWeek: 1, joinsPerWeek: 0, rpr: 0.01, decayPct: 5,
+    incrementalPct: 10, unsubPct: 0.005, unsubGrowthPct: 0, subLtv: 1, sendCost: 0,
+    hoursPerSend: 0, hourlyRate: 0};
+
+  var UNSUB_LINE = 0.50;
+  var ATTRITION_LINE = 25.0;
+  var NET_LINE = 50.0;
+  var MIN_LIST = 2000.0;
+  var MAX_SENDS = 14;
+  var WEEKS_PER_MONTH = 52 / 12;
+  var EPS = 1e-9;
+
+  var PRESETS = {
+    healthy: {listSize: 25000, sendsPerWeek: 3, joinsPerWeek: 450, rpr: 0.15, decayPct: 78, incrementalPct: 80, unsubPct: 0.08, unsubGrowthPct: 25, subLtv: 20, sendCost: 1.2, hoursPerSend: 2, hourlyRate: 45},
+    overSending: {listSize: 25000, sendsPerWeek: 6, joinsPerWeek: 450, rpr: 0.15, decayPct: 78, incrementalPct: 80, unsubPct: 0.08, unsubGrowthPct: 25, subLtv: 20, sendCost: 1.2, hoursPerSend: 2, hourlyRate: 45},
+    unsubHigh: {listSize: 18000, sendsPerWeek: 4, joinsPerWeek: 350, rpr: 0.2, decayPct: 80, incrementalPct: 80, unsubPct: 0.15, unsubGrowthPct: 35, subLtv: 16, sendCost: 1.2, hoursPerSend: 2, hourlyRate: 45},
+    listShrink: {listSize: 12000, sendsPerWeek: 3, joinsPerWeek: 12, rpr: 0.16, decayPct: 82, incrementalPct: 80, unsubPct: 0.1, unsubGrowthPct: 25, subLtv: 16, sendCost: 1.2, hoursPerSend: 1.5, hourlyRate: 40},
+    attritionHigh: {listSize: 25000, sendsPerWeek: 3, joinsPerWeek: 450, rpr: 0.15, decayPct: 78, incrementalPct: 80, unsubPct: 0.08, unsubGrowthPct: 25, subLtv: 28, sendCost: 1.2, hoursPerSend: 2, hourlyRate: 45},
+    marginThin: {listSize: 10000, sendsPerWeek: 2, joinsPerWeek: 200, rpr: 0.3, decayPct: 80, incrementalPct: 80, unsubPct: 0.04, unsubGrowthPct: 15, subLtv: 10, sendCost: 8, hoursPerSend: 12, hourlyRate: 100}
+  };
+
+  var WATCH = 'the last send of the week nets more than zero · weekly unsubscribe rate ≤ 0.50% of the list · new subscribers ≥ unsubscribes a week · unsubscriber value ≤ 25% of incremental revenue · net contribution ≥ 50% of incremental revenue';
+  var GATE_ALL = 'the last send of the week nets more than zero · weekly unsubscribe rate ≤ 0.50% of the list · new subscribers ≥ unsubscribes a week · unsubscriber value ≤ 25% of incremental revenue · net contribution ≥ 50% of incremental revenue';
+  var BASE_LADDER = [1, 2, 3, 4, 5, 6, 7];
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    return o;
+  }
+
+  function sumD(k, d){
+    if (Math.abs(1 - d) < 1e-12) return k;
+    return (1 - Math.pow(d, k)) / (1 - d);
+  }
+  function sumG(k, g){
+    if (Math.abs(g - 1) < 1e-12) return k;
+    return (Math.pow(g, k) - 1) / (g - 1);
+  }
+  function margRevAt(M, k){ return M.L * M.R * Math.pow(M.d, k - 1) * M.q; }
+  function margUnsubsAt(M, k){ return M.L * M.U * Math.pow(M.g, k - 1); }
+  function margFixed(M){ return M.L * M.c + M.h * M.r; }
+  function margCostAt(M, k){ return margFixed(M) + margUnsubsAt(M, k) * M.V; }
+  function margNetAt(M, k){ return margRevAt(M, k) - margCostAt(M, k); }
+  function netAtCadence(M, k){
+    if (k <= 0) return 0;
+    return M.L * M.R * sumD(k, M.d) * M.q - M.L * k * M.c - k * M.h * M.r - M.L * M.U * sumG(k, M.g) * M.V;
+  }
+  function unsubsAtCadence(M, k){ return k > 0 ? M.L * M.U * sumG(k, M.g) : 0; }
+
+  function cadenceStr(M){
+    if (M.classKey === 'invalid' || M.breakEvenCadence == null) return '0';
+    if (M.breakEvenCadence <= 0) return '0';
+    if (M.breakEvenCapped) return '14+';
+    return String(Math.round(M.breakEvenCadence));
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      M.breakEvenCadence = 0; M.breakEvenCapped = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M);
+      M.ladder = []; M.ledger = []; M.levers = []; M.units = [];
+      return M;
+    }
+    var i, k;
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (typeof inp[k] !== 'number' || !isFinite(inp[k])) return bad();
+    }
+    for (i = 0; i < FIELD_IDS.length; i++){
+      k = FIELD_IDS[i];
+      if (inp[k] > MAXV[k] || inp[k] < MINV[k]) return bad();
+    }
+    if (Math.abs(inp.sendsPerWeek - Math.round(inp.sendsPerWeek)) > 1e-9) return bad();
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id] + 0; });
+    M.inp = I;
+
+    var L = I.listSize, K = Math.round(I.sendsPerWeek), J = I.joinsPerWeek, R = I.rpr;
+    var d = I.decayPct / 100, q = I.incrementalPct / 100, U = I.unsubPct / 100;
+    var gg = I.unsubGrowthPct / 100, g = 1 + gg, V = I.subLtv;
+    var c = I.sendCost / 1000, h = I.hoursPerSend, r = I.hourlyRate;
+
+    var sd = sumD(K, d), sg = sumG(K, g);
+    var rprWeek = R * sd;
+    var weeklyRevenue = L * rprWeek;
+    var weeklyIncremental = weeklyRevenue * q;
+    var nonIncremental = weeklyRevenue - weeklyIncremental;
+    var unsubWeek = U * sg;
+    var weeklyUnsubRatePct = unsubWeek * 100;
+    var unsubsWeek = L * unsubWeek;
+    var unsubValueWeek = unsubsWeek * V;
+    var sendCostWeek = L * K * c;
+    var prodCostWeek = K * h * r;
+    var costWeek = sendCostWeek + prodCostWeek;
+    var netWeek = weeklyIncremental - costWeek - unsubValueWeek;
+    var netMarginPct = netWeek / weeklyIncremental * 100;
+    var attritionSharePct = unsubValueWeek / weeklyIncremental * 100;
+    var avgRprPerSend = rprWeek / K;
+    var avgUnsubPerSendPct = unsubWeek / K * 100;
+
+    var monthlyRevenue = weeklyRevenue * WEEKS_PER_MONTH;
+    var monthlyIncremental = weeklyIncremental * WEEKS_PER_MONTH;
+    var monthlyNet = netWeek * WEEKS_PER_MONTH;
+    var monthlyUnsubs = unsubsWeek * WEEKS_PER_MONTH;
+    var monthlyUnsubValue = unsubValueWeek * WEEKS_PER_MONTH;
+    var yearlyRevenue = weeklyRevenue * 52;
+    var yearlyIncremental = weeklyIncremental * 52;
+    var yearlyNet = netWeek * 52;
+    var yearlyUnsubs = unsubsWeek * 52;
+    var yearlyUnsubValue = unsubValueWeek * 52;
+
+    var per1000Revenue = rprWeek * 1000;
+    var per1000Net = netWeek / L * 1000;
+    var per1000UnsubValue = unsubValueWeek / L * 1000;
+    var per1000SendCost = sendCostWeek / L * 1000;
+    var per1000ProdCost = prodCostWeek / L * 1000;
+
+    var per100 = {
+      gross: 100 * weeklyRevenue / weeklyIncremental,
+      nonIncr: 100 * nonIncremental / weeklyIncremental,
+      send: 100 * sendCostWeek / weeklyIncremental,
+      prod: 100 * prodCostWeek / weeklyIncremental,
+      unsub: 100 * unsubValueWeek / weeklyIncremental,
+      net: 100 * netWeek / weeklyIncremental
+    };
+
+    M.L = L; M.K = K; M.J = J; M.R = R; M.d = d; M.q = q; M.U = U; M.gg = gg; M.g = g; M.V = V;
+    M.c = c; M.h = h; M.r = r; M.sumD = sd; M.sumG = sg; M.rprWeek = rprWeek;
+    M.weeklyRevenue = weeklyRevenue; M.weeklyIncremental = weeklyIncremental;
+    M.nonIncremental = nonIncremental; M.unsubWeek = unsubWeek;
+    M.weeklyUnsubRatePct = weeklyUnsubRatePct; M.unsubsWeek = unsubsWeek;
+    M.unsubValueWeek = unsubValueWeek; M.sendCostWeek = sendCostWeek; M.prodCostWeek = prodCostWeek;
+    M.costWeek = costWeek; M.netWeek = netWeek; M.netMarginPct = netMarginPct;
+    M.attritionSharePct = attritionSharePct; M.avgRprPerSend = avgRprPerSend;
+    M.avgUnsubPerSendPct = avgUnsubPerSendPct;
+    M.monthlyRevenue = monthlyRevenue; M.monthlyIncremental = monthlyIncremental; M.monthlyNet = monthlyNet;
+    M.monthlyUnsubs = monthlyUnsubs; M.monthlyUnsubValue = monthlyUnsubValue;
+    M.yearlyRevenue = yearlyRevenue; M.yearlyIncremental = yearlyIncremental; M.yearlyNet = yearlyNet;
+    M.yearlyUnsubs = yearlyUnsubs; M.yearlyUnsubValue = yearlyUnsubValue;
+    M.per1000Revenue = per1000Revenue; M.per1000Net = per1000Net; M.per1000UnsubValue = per1000UnsubValue;
+    M.per1000SendCost = per1000SendCost; M.per1000ProdCost = per1000ProdCost; M.per100 = per100;
+
+    // break-even cadence: monotone decreasing marginal net → the positive prefix
+    var bec = 0;
+    for (k = 1; k <= MAX_SENDS; k++){
+      if (margNetAt(M, k) > EPS) bec = k; else break;
+    }
+    M.breakEvenCadence = bec;
+    M.breakEvenCapped = (bec === MAX_SENDS);
+
+    var lastMargRev = margRevAt(M, K);
+    var lastMargUnsubs = margUnsubsAt(M, K);
+    var lastMargUnsubValue = lastMargUnsubs * V;
+    var lastMargFixed = margFixed(M);
+    var lastMargCost = margCostAt(M, K);
+    var lastMargNet = lastMargRev - lastMargCost;
+    M.lastMargRev = lastMargRev; M.lastMargUnsubs = lastMargUnsubs;
+    M.lastMargUnsubValue = lastMargUnsubValue; M.lastMargFixed = lastMargFixed;
+    M.lastMargCost = lastMargCost; M.lastMargNet = lastMargNet;
+    M.lastMargRevPer1000 = lastMargRev / L * 1000;
+    M.lastMargCostPer1000 = lastMargCost / L * 1000;
+    M.lastMargUnsubValuePer1000 = lastMargUnsubValue / L * 1000;
+    M.lastMargFixedPer1000 = lastMargFixed / L * 1000;
+
+    var netGrowthWeek = J - unsubsWeek;
+    var netGrowthPctWeek = netGrowthWeek / L * 100;
+    var listEq;
+    if (unsubWeek > 1e-12) listEq = J / unsubWeek;
+    else listEq = (J > 0) ? Infinity : L;
+    var uEff = Math.min(unsubWeek, 0.999999);
+    var list12, list24;
+    if (unsubWeek > 1e-12){
+      list12 = listEq + (L - listEq) * Math.pow(1 - uEff, 52);
+      list24 = listEq + (L - listEq) * Math.pow(1 - uEff, 104);
+    } else {
+      list12 = L + J * 52;
+      list24 = L + J * 104;
+    }
+    var halfLifeMonths = null;
+    if (unsubWeek > 1e-12 && (L / 2) > listEq + 1e-9){
+      var tWeeks = Math.log((L / 2 - listEq) / (L - listEq)) / Math.log(1 - uEff);
+      halfLifeMonths = tWeeks * 12 / 52;
+    }
+    M.netGrowthWeek = netGrowthWeek; M.netGrowthPctWeek = netGrowthPctWeek;
+    M.listEq = listEq; M.list12 = list12; M.list24 = list24;
+    M.uEff = uEff; M.halfLifeMonths = halfLifeMonths;
+
+    var cMax = (R * q * Math.pow(d, K - 1) - (h * r) / L - U * Math.pow(g, K - 1) * V) * 1000;
+    if (cMax <= 0) cMax = null;
+    var rMin = (c + (h * r) / L + U * Math.pow(g, K - 1) * V) / (q * Math.pow(d, K - 1));
+    var vMax = unsubsWeek > 1e-12 ? (ATTRITION_LINE / 100) * weeklyIncremental / unsubsWeek : null;
+    var uMaxLinePct = sg > 1e-12 ? UNSUB_LINE / sg : null;
+    var maxUnsubsForAttr = V > 1e-12 ? (ATTRITION_LINE / 100) * weeklyIncremental / V : null;
+    var hMax = null;
+    if (r > 1e-9) hMax = (NET_LINE / 100 * weeklyIncremental - sendCostWeek - unsubValueWeek) / (K * r);
+    if (hMax != null && hMax < 0) hMax = 0;
+    var lhsBe = lastMargRev - L * c - h * r;
+    var uMaxBePct = (lhsBe > 0 && V > 1e-12) ? (lhsBe / (L * Math.pow(g, K - 1) * V) * 100) : 0;
+    M.cMax = cMax; M.rMin = rMin; M.vMax = vMax; M.uMaxLinePct = uMaxLinePct;
+    M.maxUnsubsForAttr = maxUnsubsForAttr; M.hMax = hMax; M.uMaxBePct = uMaxBePct;
+    M.peakNet = bec > 0 ? netAtCadence(M, bec) : netAtCadence(M, 1);
+
+    M.g1 = lastMargNet > EPS;
+    M.g2 = weeklyUnsubRatePct <= UNSUB_LINE + EPS;
+    M.g3 = J >= unsubsWeek - EPS;
+    M.g4 = attritionSharePct <= ATTRITION_LINE + EPS;
+    M.g5 = netMarginPct >= NET_LINE - EPS;
+    M.gates = (M.g1 ? 1 : 0) + (M.g2 ? 1 : 0) + (M.g3 ? 1 : 0) + (M.g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+
+    M.ladder = ladderRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    M.ledger = ledgerRows(M);
+    M.levers = leverRows(M);
+    M.units = unitRows(M);
+    return M;
+  }
+
+  function cadenceRow(M, k, yours){
+    var rev = M.L * M.R * sumD(k, M.d);
+    var incr = rev * M.q;
+    var unsubs = M.L * M.U * sumG(k, M.g);
+    var unsubVal = unsubs * M.V;
+    var net = incr - M.L * k * M.c - k * M.h * M.r - unsubVal;
+    var nm = incr > 1e-9 ? net / incr * 100 : null;
+    var last = margNetAt(M, k);
+    var g1 = last > EPS;
+    var g2 = (unsubs / M.L * 100) <= UNSUB_LINE + EPS;
+    var g3 = M.J >= unsubs - EPS;
+    var g4 = incr > 1e-9 ? (unsubVal / incr * 100) <= ATTRITION_LINE + EPS : false;
+    var g5 = nm != null && nm >= NET_LINE - 1e-7;
+    return {k: k, rev: rev, unsubs: unsubs, net: net, netMargin: nm, yours: !!yours,
+      clear: !!(g1 && g2 && g3 && g4 && g5),
+      gates: (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0)};
+  }
+
+  function ladderRows(M){
+    var mine = M.K, vals = BASE_LADDER.slice();
+    if (vals.indexOf(mine) < 0) vals.push(mine);
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    vals.forEach(function(k){ out.push(cadenceRow(M, k, k === mine)); });
+    return out;
+  }
+
+  function ledgerRows(M){
+    if (!M.ok) return [];
+    var I = M.inp, base = M.weeklyIncremental;
+    function share(x){ return base > 1e-9 ? p1(x / base * 100, 1) : '—'; }
+    function per1000(x){ return M.L > 1e-9 ? usd(x / M.L * 1000, 2) : '—'; }
+    return [
+      ['Gross email revenue (' + ints(M.L) + ' recipients × ' + usd(M.rprWeek, 3) + ' a week)', usd(M.weeklyRevenue), per1000(M.weeklyRevenue), share(M.weeklyRevenue), 'base'],
+      ['Non-incremental (' + p1(100 - I.incrementalPct, 1) + ' — would have bought anyway)', usd(M.nonIncremental), per1000(M.nonIncremental), share(M.nonIncremental), 'cut'],
+      ['Incremental revenue', usd(M.weeklyIncremental), per1000(M.weeklyIncremental), share(M.weeklyIncremental), 'base'],
+      ['Send cost (' + ints(M.K) + ' sends × ' + usd(I.sendCost, 2) + ' per 1,000)', usd(M.sendCostWeek), per1000(M.sendCostWeek), share(M.sendCostWeek), 'cut'],
+      ['Production time (' + ints(M.K) + ' × ' + num(I.hoursPerSend, 1) + ' h × ' + usd(I.hourlyRate) + ')', usd(M.prodCostWeek), per1000(M.prodCostWeek), share(M.prodCostWeek), 'cut'],
+      ['Unsubscriber value (' + num(M.unsubsWeek, 1) + ' unsubs × ' + usd(M.V) + ')', usd(M.unsubValueWeek), per1000(M.unsubValueWeek), share(M.unsubValueWeek), 'cut'],
+      ['Net contribution a week', usdSign(M.netWeek), per1000(M.netWeek), share(M.netWeek), 'net'],
+      ['Net contribution a month (×' + num(WEEKS_PER_MONTH, 2) + ')', usdSign(M.monthlyNet), usd(M.monthlyNet / M.L * 1000, 2), share(M.netWeek), 'net'],
+      ['Net contribution a year (×52)', usdSign(M.yearlyNet), usd(M.yearlyNet / M.L * 1000, 2), share(M.netWeek), 'net'],
+      ['Last send (send #' + ints(M.K) + ') incremental revenue', usdSign(M.lastMargRev), usd(M.lastMargRevPer1000, 2), share(M.lastMargRev), 'plus'],
+      ['Last send cost (send + time + unsubs)', usd(M.lastMargCost), usd(M.lastMargCostPer1000, 2), share(M.lastMargCost), 'cut'],
+      ['Last send net — ' + (M.lastMargNet > 0 ? 'pays for itself' : 'loses money'), usdSign(M.lastMargNet), usd(M.lastMargNet / M.L * 1000, 2), share(M.lastMargNet), 'total']
+    ];
+  }
+
+  function leverRows(M){
+    if (!M.ok) return [];
+    var cs = cadenceStr(M);
+    return [
+      ['Max sends a week at break-even', (M.breakEvenCadence > 0 ? cs + ' a week' : 'none'), ints(M.K) + ' a week'],
+      ['Max send cost per 1,000 at this cadence', M.cMax != null ? usd(M.cMax, 2) : 'none', usd(M.inp.sendCost, 2)],
+      ['Min first-send revenue per recipient at this cadence', usd(M.rMin, 3), usd(M.R, 3)],
+      ['Max subscriber value at a 25% attrition share', M.vMax != null ? usd(M.vMax, 0) : 'no limit', usd(M.V, 0)],
+      ['Max first-send unsubscribe rate for the 0.50% line', M.uMaxLinePct != null ? p1(M.uMaxLinePct, 3) : '—', p1(M.U * 100, 3)],
+      ['Min weekly joins to hold the list', num(M.unsubsWeek, 0), ints(M.J)],
+      ['Max production hours per send at a 50% net margin', M.hMax != null ? num(M.hMax, 1) + ' h' : '—', num(M.h, 1) + ' h']
+    ];
+  }
+
+  function unitRows(M){
+    if (!M.ok) return [];
+    var hl = M.halfLifeMonths != null ? num(M.halfLifeMonths, 0) + ' months' : 'grows';
+    return [
+      ['Subscribers / sends a week', ints(M.L) + ' / ' + ints(M.K)],
+      ['Revenue per recipient — first send / week', usd(M.R, 2) + ' / ' + usd(M.rprWeek, 3)],
+      ['Weekly unsubscribe rate / per send average', p1(M.weeklyUnsubRatePct, 3) + ' / ' + p1(M.avgUnsubPerSendPct, 3)],
+      ['Unsubscribers a week / a month', num(M.unsubsWeek, 1) + ' / ' + ints(M.monthlyUnsubs)],
+      ['Value per unsubscribe / unsubscriber value a week', usd(M.V) + ' / ' + usd(M.unsubValueWeek)],
+      ['Last send revenue vs cost per 1,000', usd(M.lastMargRevPer1000, 2) + ' vs ' + usd(M.lastMargCostPer1000, 2)],
+      ['List half-life / list in 24 months', hl + ' / ' + ints(M.list24)]
+    ];
+  }
+
+  function classify(M){
+    if (!M.ok){
+      M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var v;
+    if (!M.g3){
+      v = {pill: 'LIST SHRINKING — ' + num(M.unsubsWeek, 0) + ' UNSUBSCRIBES vs ' + ints(M.J) + ' NEW SUBSCRIBERS A WEEK · EQUILIBRIUM ' + ints(M.listEq), cls: 'pill--bad', key: 'listShrink'};
+    } else if (!M.g1){
+      if (M.breakEvenCadence <= 0){
+        v = {pill: 'OVER-SENDING — NO SEND PAYS FOR ITSELF · SEND #1 NETS ' + usdSign(margNetAt(M, 1)) + ' A WEEK', cls: 'pill--bad', key: 'overSending'};
+      } else {
+        v = {pill: 'OVER-SENDING — SEND #' + ints(M.K) + ' LOSES ' + usd(-M.lastMargNet) + ' A WEEK · BREAK-EVEN CADENCE ' + cadenceStr(M) + ' A WEEK', cls: 'pill--bad', key: 'overSending'};
+      }
+    } else if (!M.g2){
+      v = {pill: 'UNSUBSCRIBE RATE ' + p1(M.weeklyUnsubRatePct, 3) + ' A WEEK vs THE 0.50% LINE · ' + num(M.unsubsWeek, 0) + ' SUBSCRIBERS LOST', cls: 'pill--bad', key: 'unsubHigh'};
+    } else if (!M.g4){
+      v = {pill: 'UNSUBSCRIBER VALUE EATS ' + p1(M.attritionSharePct, 1) + ' OF INCREMENTAL REVENUE vs THE 25% LINE · ' + usd(M.unsubValueWeek) + ' A WEEK', cls: 'pill--warn', key: 'attritionHigh'};
+    } else if (!M.g5){
+      v = {pill: 'NET MARGIN THIN — ' + p1(M.netMarginPct, 1) + ' OF INCREMENTAL REVENUE vs THE 50% LINE · ' + usd(M.netWeek) + ' A WEEK', cls: 'pill--warn', key: 'marginThin'};
+    } else if (M.L < MIN_LIST - EPS){
+      v = {pill: 'THIN DATA — ONLY ' + ints(M.L) + ' SUBSCRIBERS (LINE 2,000) · 5 OF 5 GATES PASS', cls: 'pill--warn', key: 'thinData'};
+    } else {
+      v = {pill: 'INSIDE THE LINE — ' + usd(M.netWeek) + ' NET A WEEK, ' + p1(M.netMarginPct, 1) + ' MARGIN · UNSUB ' + p1(M.weeklyUnsubRatePct, 3) + ' · 5 OF 5 GATES', cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the twelve inputs — subscribers, sends a week, new subscribers, revenue per recipient, decay, incremental share, unsubscribe rate, unsub growth, subscriber value, send cost, production hours and hourly cost',
+        text: 'Enter the active subscribers on the list, the campaign sends a week (1–14), the new subscribers a week, the revenue per recipient on the first send of the week ($), the share of that revenue each extra send keeps (%), the share of email revenue that is incremental (%), the unsubscribe rate on the first send of the week (%), how much more each extra send unsubscribes (%), the gross-margin value of one subscriber ($), the send cost per 1,000 recipients ($), the production hours per send and the hourly cost ($).',
+        watch: WATCH};
+    }
+    var L = M.L, K = M.K, J = M.J, V = M.V, c = M.c, h = M.h, r = M.r, cs = cadenceStr(M);
+    if (k === 'listShrink'){
+      return {tag: 'FIX #1 · STOP THE LIST SHRINKING', pillCls: 'pill--bad',
+        title: 'New subscribers ' + ints(J) + ' a week against ' + num(M.unsubsWeek, 1) + ' unsubscribes — the list settles at ' + ints(M.listEq) + ' (from ' + ints(L) + ')',
+        text: 'At ' + ints(K) + ' sends a week, ' + num(M.unsubsWeek, 1) + ' subscribers unsubscribe a week (' + p1(M.weeklyUnsubRatePct, 3) + ' of the list) against ' + ints(J) + ' new subscribers — a net ' + num(M.netGrowthWeek, 1) + ' a week. The list settles at ' + ints(M.listEq) + ' subscribers: ' + ints(M.list12) + ' after 12 months and ' + ints(M.list24) + ' after 24 months. The rate is inside the 0.50% line and the last send nets ' + usdSign(M.lastMargNet) + ', so the lever is acquisition: lift joins to ' + num(M.unsubsWeek, 0) + ' a week to hold the list, or cut to 1 send a week where ' + num(L * M.U, 1) + ' unsubscribe a week.',
+        watch: WATCH};
+    }
+    if (k === 'overSending'){
+      if (M.breakEvenCadence <= 0){
+        return {tag: 'FIX #1 · CUT THE CADENCE TO THE BREAK-EVEN SEND', pillCls: 'pill--bad',
+          title: 'No send pays for itself — send #1 loses ' + usd(-margNetAt(M, 1)) + ' a week at a ' + usd(V) + ' subscriber value',
+          text: 'Send #1 of the week earns ' + usd(margRevAt(M, 1)) + ' of incremental revenue (' + usd(margRevAt(M, 1) / L * 1000, 2) + ' per 1,000 recipients) against ' + usd(margCostAt(M, 1)) + ' of cost (' + usd(L * c + h * r) + ' to send and make it + ' + usd(margUnsubsAt(M, 1) * V) + ' of subscriber value from ' + num(margUnsubsAt(M, 1), 1) + ' unsubscribes). At this subscriber value, the hourly cost and the send cost, no send clears: send #1 loses ' + usd(-margNetAt(M, 1)) + '. Lift the first-send revenue per recipient to ' + usd(M.rMin, 3) + ' (you enter ' + usd(M.R, 3) + '), cut the subscriber value to ' + usd(M.vMax, 0) + ' (you enter ' + usd(V) + ') or cut the send cost to ' + usd(M.cMax, 2) + ' per 1,000 (you pay ' + usd(I.sendCost, 2) + ').',
+          watch: WATCH};
+      }
+      return {tag: 'FIX #1 · CUT THE CADENCE TO THE BREAK-EVEN SEND', pillCls: 'pill--bad',
+        title: 'Send #' + ints(K) + ' loses ' + usd(-M.lastMargNet) + ' a week — the break-even cadence is ' + cs + ' a week',
+        text: 'Send #' + ints(K) + ' of the week earns ' + usd(M.lastMargRev) + ' of incremental revenue (' + usd(M.lastMargRevPer1000, 2) + ' per 1,000 recipients) against ' + usd(M.lastMargCost) + ' of cost (' + usd(M.lastMargFixed) + ' to send and make it + ' + usd(M.lastMargUnsubValue) + ' of subscriber value from ' + num(M.lastMargUnsubs, 1) + ' unsubscribes). It loses ' + usd(-M.lastMargNet) + ' a week. Send #1 earns ' + usd(margRevAt(M, 1)) + ' and costs ' + usd(margCostAt(M, 1)) + '. Send #' + cs + ' still nets ' + usdSign(margNetAt(M, M.breakEvenCadence)) + ': cutting from ' + ints(K) + ' to ' + cs + ' a week lifts the weekly net from ' + usd(M.netWeek) + ' to ' + usd(netAtCadence(M, M.breakEvenCadence)) + ' and cuts unsubscribes from ' + num(M.unsubsWeek, 1) + ' to ' + num(unsubsAtCadence(M, M.breakEvenCadence), 1) + ' a week.',
+        watch: WATCH};
+    }
+    if (k === 'unsubHigh'){
+      return {tag: 'FIX #1 · BRING THE WEEKLY UNSUBSCRIBE RATE UNDER 0.50%', pillCls: 'pill--bad',
+        title: 'The list loses ' + p1(M.weeklyUnsubRatePct, 3) + ' a week — ' + num(M.unsubsWeek, 0) + ' subscribers against the 0.50% line (' + ints(UNSUB_LINE / 100 * L) + ')',
+        text: 'At ' + ints(K) + ' sends a week with a ' + p1(M.U * 100, 2) + ' first-send unsubscribe rate and +' + p1(M.gg * 100, 0) + ' growth per extra send, the weekly unsubscribe rate is ' + p1(M.weeklyUnsubRatePct, 3) + ' — ' + num(M.unsubsWeek, 0) + ' subscribers a week. The line is 0.50% (' + ints(UNSUB_LINE / 100 * L) + '). ' + (M.g3 ? ('Joins are ' + ints(J) + ' a week, so the list still grows. ') : '') + 'The last send still nets ' + usdSign(M.lastMargNet) + ' and net contribution is ' + p1(M.netMarginPct, 1) + ' of incremental revenue. A first-send rate under ' + p1(M.uMaxLinePct, 3) + ' (with the same +' + p1(M.gg * 100, 0) + ' growth) keeps the week under 0.50%; at 1 send a week the rate is ' + p1(M.U * 100, 3) + '. Start with the unsubscribe reasons in the ESP and suppress non-openers for 90 days.',
+        watch: WATCH};
+    }
+    if (k === 'attritionHigh'){
+      return {tag: 'FIX #1 · BRING UNSUBSCRIBER VALUE UNDER 25% OF INCREMENTAL REVENUE', pillCls: 'pill--warn',
+        title: 'Unsubscriber value is ' + usd(M.unsubValueWeek) + ' a week — ' + p1(M.attritionSharePct, 1) + ' of incremental revenue against the 25% line',
+        text: 'The week\'s ' + num(M.unsubsWeek, 1) + ' unsubscribes cost ' + usd(M.unsubValueWeek) + ' of subscriber value against ' + usd(M.weeklyIncremental) + ' of incremental email revenue — ' + p1(M.attritionSharePct, 1) + ' (line 25%, ' + usd(ATTRITION_LINE / 100 * M.weeklyIncremental) + '). The last send still nets ' + usdSign(M.lastMargNet) + ' and net contribution is ' + p1(M.netMarginPct, 1) + ' of incremental revenue. The 25% line holds while one subscriber is worth under ' + usd(M.vMax, 0) + ' (you enter ' + usd(V, 0) + ') or unsubscribes fall under ' + num(M.maxUnsubsForAttr, 1) + ' a week (you lose ' + num(M.unsubsWeek, 1) + '). Enter a 12-month gross-margin value, not a lifetime LTV, and stem the unsubscribe with a preference centre.',
+        watch: WATCH};
+    }
+    if (k === 'marginThin'){
+      var hmaxTxt = M.hMax != null ? num(M.hMax, 1) + ' h' : '—';
+      var cmaxTxt = M.cMax != null ? usd(M.cMax, 2) + ' per 1,000' : '—';
+      return {tag: 'FIX #1 · LIFT NET CONTRIBUTION ABOVE 50% OF INCREMENTAL REVENUE', pillCls: 'pill--warn',
+        title: 'Net contribution is ' + usd(M.netWeek) + ' a week — ' + p1(M.netMarginPct, 1) + ' of incremental revenue against the 50% line',
+        text: 'Incremental revenue is ' + usd(M.weeklyIncremental) + ' a week. Send cost is ' + usd(M.sendCostWeek) + ' (' + p1(M.sendCostWeek / M.weeklyIncremental * 100, 1) + '), production time ' + usd(M.prodCostWeek) + ' (' + p1(M.prodCostWeek / M.weeklyIncremental * 100, 1) + ') and unsubscriber value ' + usd(M.unsubValueWeek) + ' (' + p1(M.attritionSharePct, 1) + ') — net ' + usd(M.netWeek) + ', ' + p1(M.netMarginPct, 1) + ' against the 50% line (' + usd(NET_LINE / 100 * M.weeklyIncremental) + '). The last send still nets ' + usdSign(M.lastMargNet) + '. At this cadence the 50% line holds up to ' + hmaxTxt + ' a send (you enter ' + num(h, 1) + ' h at ' + usd(r) + '/h) and ' + cmaxTxt + ' (you pay ' + usd(I.sendCost, 2) + ').',
+        watch: WATCH};
+    }
+    if (k === 'thinData'){
+      return {tag: 'FIX #1 · POOL MONTHS OF SEND HISTORY', pillCls: 'pill--warn',
+        title: 'Only ' + ints(L) + ' subscribers — under the 2,000 line where one unsubscribe moves the rate',
+        text: 'A list of ' + ints(L) + ' subscribers is under the 2,000-subscriber line: one unsubscribe is ' + p1(100 / L, 2) + ' of the list, and at ' + p1(M.weeklyUnsubRatePct, 3) + ' a week the count moves in whole subscribers. The five gates pass as arithmetic (net ' + usdSign(M.netWeek) + ' a week, ' + p1(M.netMarginPct, 1) + ' of incremental revenue, ' + num(M.unsubsWeek, 1) + ' unsubscribes a week), but pool the last three months of sends or wait for 2,000 subscribers before reading the decay.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP IT AND WATCH THE BREAK-EVEN SEND', pillCls: 'pill--good',
+      title: 'Inside the line — ' + usd(M.netWeek) + ' net a week (' + p1(M.netMarginPct, 1) + ' of incremental revenue), ' + p1(M.weeklyUnsubRatePct, 3) + ' unsubscribes a week',
+      text: 'At ' + ints(K) + ' sends a week, ' + ints(L) + ' subscribers earn ' + usd(M.rprWeek, 3) + ' per recipient (' + usd(M.weeklyRevenue) + ' a week, ' + usd(M.weeklyIncremental) + ' incremental). After ' + usd(M.sendCostWeek) + ' of send cost, ' + usd(M.prodCostWeek) + ' of production time and ' + usd(M.unsubValueWeek) + ' of subscriber value (' + num(M.unsubsWeek, 1) + ' unsubscribes at ' + usd(V) + '), net contribution is ' + usd(M.netWeek) + ' a week — ' + p1(M.netMarginPct, 1) + ' of incremental revenue. The last send still nets ' + usdSign(M.lastMargNet) + ': the break-even cadence is ' + cs + ' a week (you send ' + ints(K) + '). The weekly unsubscribe rate is ' + p1(M.weeklyUnsubRatePct, 3) + ' against the 0.50% line, joins are ' + ints(J) + ' against ' + num(M.unsubsWeek, 1) + ' unsubscribes, and the list reaches ' + ints(M.list24) + ' in 24 months. Re-run when the revenue per recipient, the decay or the unsubscribe rate moves.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return [
+        {tag: 'LIST', text: 'Active subscribers, campaign sends a week (1–14) and new subscribers a week.'},
+        {tag: 'ECONOMICS', text: 'Revenue per recipient on the first send of the week ($), the share each extra send keeps (%), the incremental share of email revenue (%) and the gross-margin value of one subscriber ($).'},
+        {tag: 'FIX', text: 'First-send unsubscribe rate (%), unsubscribe growth per extra send (%), send cost per 1,000 recipients ($), production hours per send and hourly cost ($).'}
+      ];
+    }
+    var L = M.L, K = M.K, J = M.J, V = M.V, c = M.c, h = M.h, r = M.r, cs = cadenceStr(M);
+    if (k === 'listShrink'){
+      var hl = M.halfLifeMonths != null ? num(M.halfLifeMonths, 0) + ' months' : 'never — settles above half';
+      return [
+        {tag: 'NET', text: 'Joins ' + ints(J) + ' − unsubscribes ' + num(M.unsubsWeek, 1) + ' = ' + num(M.netGrowthWeek, 1) + ' a week (' + p1(M.netGrowthPctWeek, 2) + ' of the list).'},
+        {tag: 'PATH', text: 'Equilibrium ' + ints(M.listEq) + ' · 12 months ' + ints(M.list12) + ' · 24 months ' + ints(M.list24) + ' · half-life ' + hl + '.'},
+        {tag: 'FIX', text: 'Lift joins to ' + num(M.unsubsWeek, 0) + ' a week (today ' + ints(J) + '), or move to 1 send a week (' + num(L * M.U, 1) + ' unsubscribes a week); the 0.50% line is ' + ints(UNSUB_LINE / 100 * L) + ' a week.'}
+      ];
+    }
+    if (k === 'overSending'){
+      if (M.breakEvenCadence <= 0){
+        return [
+          {tag: 'MARGINAL', text: 'Send #1 earns ' + usd(margRevAt(M, 1)) + ' (' + usd(margRevAt(M, 1) / L * 1000, 2) + ' per 1,000) vs ' + usd(margCostAt(M, 1)) + ' cost (' + usd(margUnsubsAt(M, 1) * V) + ' of subscriber value + ' + usd(L * c + h * r) + ' send & time) — net ' + usdSign(margNetAt(M, 1)) + '.'},
+          {tag: 'LINE', text: 'Break-even cadence 0 a week — no send clears. At ' + ints(K) + ' sends the week nets ' + usdSign(M.netWeek) + '.'},
+          {tag: 'FIX', text: 'Lift the first-send revenue per recipient to ' + usd(M.rMin, 3) + ' (you enter ' + usd(M.R, 3) + ') or cut the subscriber value to ' + usd(M.vMax, 0) + ' (you enter ' + usd(V) + ').'}
+        ];
+      }
+      return [
+        {tag: 'MARGINAL', text: 'Send #' + ints(K) + ' earns ' + usd(M.lastMargRev) + ' (' + usd(M.lastMargRevPer1000, 2) + ' per 1,000) vs ' + usd(M.lastMargCost) + ' cost (' + usd(M.lastMargUnsubValue) + ' of subscriber value + ' + usd(M.lastMargFixed) + ' send & time) — net ' + usdSign(M.lastMargNet) + '.'},
+        {tag: 'BREAK-EVEN', text: 'Break-even cadence ' + cs + ' a week (you send ' + ints(K) + '). At ' + cs + ': net ' + usdSign(netAtCadence(M, M.breakEvenCadence)) + ' a week, ' + num(unsubsAtCadence(M, M.breakEvenCadence), 1) + ' unsubscribes vs ' + num(M.unsubsWeek, 1) + '.'},
+        {tag: 'FIX', text: 'Cut to ' + cs + ' sends a week, or drop the subscriber value, the hourly rate or the hours per send until send #' + ints(K) + ' clears.'}
+      ];
+    }
+    if (k === 'unsubHigh'){
+      return [
+        {tag: 'RATE', text: 'Weekly ' + p1(M.weeklyUnsubRatePct, 3) + ' = first send ' + p1(M.U * 100, 2) + ' × (1 + ' + p1(M.gg * 100, 0) + ' growth over ' + ints(K) + ' sends) — ' + num(M.unsubsWeek, 0) + ' subscribers a week on ' + ints(L) + '.'},
+        {tag: 'LINE', text: 'The 0.50% line is ' + ints(UNSUB_LINE / 100 * L) + ' a week; a first-send rate under ' + p1(M.uMaxLinePct, 3) + ' keeps this cadence inside it.'},
+        {tag: 'FIX', text: 'Cut the first-send unsubscribe rate to ' + p1(M.uMaxLinePct, 3) + ' (reasons, preference centre, 90-day non-opener suppression) or drop to 1 send a week (' + p1(M.U * 100, 3) + ' a week).'}
+      ];
+    }
+    if (k === 'attritionHigh'){
+      return [
+        {tag: 'VALUE', text: num(M.unsubsWeek, 1) + ' unsubs × ' + usd(V) + ' = ' + usd(M.unsubValueWeek) + ' a week = ' + p1(M.attritionSharePct, 1) + ' of ' + usd(M.weeklyIncremental) + ' incremental revenue (line 25%).'},
+        {tag: 'LINE', text: '25% holds while a subscriber is worth under ' + usd(M.vMax, 0) + ' (you enter ' + usd(V, 0) + ') or unsubscribes fall under ' + num(M.maxUnsubsForAttr, 1) + ' a week.'},
+        {tag: 'FIX', text: 'Use a 12-month gross-margin value in place of lifetime LTV, or cut the unsubscribe rate; the weekly unsub rate is ' + p1(M.weeklyUnsubRatePct, 3) + ' vs the 0.50% line.'}
+      ];
+    }
+    if (k === 'marginThin'){
+      var hmaxTxt2 = M.hMax != null ? num(M.hMax, 1) + ' h' : '—';
+      var cmaxTxt2 = M.cMax != null ? usd(M.cMax, 2) + ' per 1,000' : '—';
+      return [
+        {tag: 'MARGIN', text: 'Incremental ' + usd(M.weeklyIncremental) + ' = send ' + usd(M.sendCostWeek) + ' + time ' + usd(M.prodCostWeek) + ' + unsubscriber value ' + usd(M.unsubValueWeek) + ' + net ' + usd(M.netWeek) + ' (' + p1(M.netMarginPct, 1) + ' vs the 50% line).'},
+        {tag: 'ROOM', text: 'At this cadence the 50% line holds up to ' + hmaxTxt2 + ' a send (you enter ' + num(h, 1) + ' h at ' + usd(r) + '/h) and ' + cmaxTxt2 + ' (you pay ' + usd(I.sendCost, 2) + ').'},
+        {tag: 'FIX', text: 'Drop production time, send cost (email before SMS) or subscriber value until net contribution clears ' + usd(NET_LINE / 100 * M.weeklyIncremental) + ' a week.'}
+      ];
+    }
+    if (k === 'thinData'){
+      return [
+        {tag: 'SIZE', text: ints(L) + ' subscribers — one unsubscribe is ' + p1(100 / L, 2) + ' of the list, under the 2,000-subscriber line.'},
+        {tag: 'READ', text: 'Net ' + usdSign(M.netWeek) + ' a week · ' + p1(M.netMarginPct, 1) + ' of incremental revenue · ' + p1(M.weeklyUnsubRatePct, 3) + ' weekly unsubscribe — all five gates pass as arithmetic.'},
+        {tag: 'POOL', text: 'Pool the last three months of sends or wait for 2,000 subscribers before trusting the decay.'}
+      ];
+    }
+    return [
+      {tag: 'CEILING', text: 'Unsub ' + p1(M.weeklyUnsubRatePct, 3) + ' vs the 0.50% line (' + num(M.unsubsWeek, 1) + ' vs ' + ints(UNSUB_LINE / 100 * L) + ' a week) · unsubscriber value ' + p1(M.attritionSharePct, 1) + ' vs 25% of incremental revenue · net ' + p1(M.netMarginPct, 1) + ' vs 50%.'},
+      {tag: 'LEVERS', text: 'Break-even cadence ' + cs + ' a week (you send ' + ints(K) + ', last send nets ' + usdSign(M.lastMargNet) + ') · max subscriber value ' + (M.vMax != null ? usd(M.vMax, 0) : 'no limit') + ' · min first-send RPR ' + usd(M.rMin, 3) + ' · min joins to hold the list ' + num(M.unsubsWeek, 0) + ' a week.'},
+      {tag: 'WATCH', text: 'Each send past ' + cs + ' a week loses money; the list reaches ' + ints(M.list24) + ' in 24 months (equilibrium ' + ints(M.listEq) + '). Re-run when revenue per recipient, decay or the unsubscribe rate moves.'}
+    ];
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: ' + GATE_ALL + '.';
+    var fails = [];
+    if (!M.g1) fails.push('last send (send #' + ints(M.K) + ' nets ' + usdSign(M.lastMargNet) + ' a week)');
+    if (!M.g2) fails.push('unsubscribe rate (' + p1(M.weeklyUnsubRatePct, 3) + ' a week vs the 0.50% line)');
+    if (!M.g3) fails.push('list growth (joins ' + ints(M.J) + ' vs ' + num(M.unsubsWeek, 1) + ' unsubscribes a week)');
+    if (!M.g4) fails.push('attrition share (' + p1(M.attritionSharePct, 1) + ' vs the 25% line)');
+    if (!M.g5) fails.push('net margin (' + p1(M.netMarginPct, 1) + ' vs the 50% line)');
+    if (!fails.length){
+      return 'All five gates pass: the last send, #' + ints(M.K) + ', nets ' + usdSign(M.lastMargNet) + ' a week (break-even cadence ' + cadenceStr(M) + '), the weekly unsubscribe rate is ' + p1(M.weeklyUnsubRatePct, 3) + ' (line 0.50%), joins are ' + ints(M.J) + ' against ' + num(M.unsubsWeek, 1) + ' unsubscribes, unsubscriber value is ' + p1(M.attritionSharePct, 1) + ' of incremental revenue (line 25%), and net contribution is ' + p1(M.netMarginPct, 1) + ' (line 50%).';
+    }
+    return 'Fails: ' + fails.join('; ') + '. Gates: the last send of the week nets more than zero · weekly unsubscribe rate ≤ 0.50% of the list · new subscribers ≥ unsubscribes a week · unsubscriber value ≤ 25% of incremental revenue · net contribution ≥ 50% of incremental revenue.';
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      return 'A value is out of range. Check that every input sits inside the range the form shows: subscribers 100–5,000,000, sends a week 1–14 (a whole number), joins 0–100,000, revenue per recipient $0.01–$5, decay 5–99%, incremental share 10–100%, first-send unsubscribe rate 0.005–2%, unsubscribe growth 0–200%, subscriber value $1–$1,000, send cost $0–$50 per 1,000, hours per send 0–60 and hourly rate $0–$500.';
+    }
+    var I = M.inp;
+    if (M.classKey === 'listShrink'){
+      return 'The list loses <b>' + num(M.unsubsWeek, 1) + '</b> subscribers a week (<b>' + p1(M.weeklyUnsubRatePct, 3) + '</b> of the list) against <b>' + ints(M.J) + '</b> new subscribers — a net <b>' + num(M.netGrowthWeek, 1) + '</b> a week. Without a change it settles at <b>' + ints(M.listEq) + '</b>, reaches <b>' + ints(M.list24) + '</b> in 24 months. The last send still nets <b>' + usdSign(M.lastMargNet) + '</b> and net contribution is <b>' + usd(M.netWeek) + '</b> a week.';
+    }
+    if (M.classKey === 'overSending'){
+      if (M.breakEvenCadence <= 0){
+        return 'No send pays for itself at a <b>' + usd(M.V) + '</b> subscriber value: send #1 earns <b>' + usd(margRevAt(M, 1)) + '</b> and costs <b>' + usd(margCostAt(M, 1)) + '</b> — net <b>' + usdSign(margNetAt(M, 1)) + '</b> a week. The week nets <b>' + usd(M.netWeek) + '</b>.';
+      }
+      return 'Send #' + ints(M.K) + ' of the week earns <b>' + usd(M.lastMargRev) + '</b> of incremental revenue and costs <b>' + usd(M.lastMargCost) + '</b> — it loses <b>' + usd(-M.lastMargNet) + '</b> a week. The break-even cadence is <b>' + cadenceStr(M) + '</b> sends a week; at ' + cadenceStr(M) + ' the week nets <b>' + usd(netAtCadence(M, M.breakEvenCadence)) + '</b> and unsubscribes fall to <b>' + num(unsubsAtCadence(M, M.breakEvenCadence), 1) + '</b> a week.';
+    }
+    if (M.classKey === 'unsubHigh'){
+      return 'The weekly unsubscribe rate is <b>' + p1(M.weeklyUnsubRatePct, 3) + '</b> — <b>' + num(M.unsubsWeek, 0) + '</b> subscribers a week — against the 0.50% line (<b>' + ints(UNSUB_LINE / 100 * M.L) + '</b>). At ' + ints(M.K) + ' sends a week the last send still nets <b>' + usdSign(M.lastMargNet) + '</b> and net contribution is <b>' + p1(M.netMarginPct, 1) + '</b> of incremental revenue.';
+    }
+    if (M.classKey === 'attritionHigh'){
+      return 'The week\'s <b>' + num(M.unsubsWeek, 1) + '</b> unsubscribes cost <b>' + usd(M.unsubValueWeek) + '</b> of subscriber value — <b>' + p1(M.attritionSharePct, 1) + '</b> of the <b>' + usd(M.weeklyIncremental) + '</b> of incremental revenue, against the 25% line. The last send still nets <b>' + usdSign(M.lastMargNet) + '</b>.';
+    }
+    if (M.classKey === 'marginThin'){
+      return 'Net contribution is <b>' + usd(M.netWeek) + '</b> a week — <b>' + p1(M.netMarginPct, 1) + '</b> of <b>' + usd(M.weeklyIncremental) + '</b> of incremental revenue against the 50% line — after <b>' + usd(M.sendCostWeek) + '</b> of send cost, <b>' + usd(M.prodCostWeek) + '</b> of production time and <b>' + usd(M.unsubValueWeek) + '</b> of subscriber value.';
+    }
+    if (M.classKey === 'thinData'){
+      return 'Only <b>' + ints(M.L) + '</b> subscribers — under the 2,000-subscriber line where one unsubscribe is <b>' + p1(100 / M.L, 2) + '</b> of the list. The five gates pass as arithmetic.';
+    }
+    return '<b>' + ints(M.L) + '</b> subscribers at <b>' + ints(M.K) + '</b> sends a week earn <b>' + usd(M.weeklyRevenue) + '</b> a week — <b>' + usd(M.weeklyIncremental) + '</b> incremental. After <b>' + usd(M.sendCostWeek) + '</b> of send cost, <b>' + usd(M.prodCostWeek) + '</b> of production time and <b>' + usd(M.unsubValueWeek) + '</b> of subscriber value (<b>' + num(M.unsubsWeek, 1) + '</b> unsubscribes, <b>' + p1(M.weeklyUnsubRatePct, 3) + '</b>), net contribution is <b>' + usd(M.netWeek) + '</b> — <b>' + p1(M.netMarginPct, 1) + '</b> of incremental revenue. The last send nets <b>' + usdSign(M.lastMargNet) + '</b>; the break-even cadence is <b>' + cadenceStr(M) + '</b> a week.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5 && M.classKey === 'thinData') return {txt: '5 OF 5 GATES PASS · THIN DATA', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Last send</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var rLast = M.lastMargRev > 1e-9 ? clamp(M.lastMargNet / M.lastMargRev, 0, 1) : 0;
+    if (M.lastMargNet <= 0) rLast = 0;
+    var rUnsub = M.weeklyUnsubRatePct <= 1e-9 ? 1 : clamp(UNSUB_LINE / M.weeklyUnsubRatePct, 0, 1);
+    var rGrowth = M.unsubsWeek <= 1e-9 ? 1 : clamp(M.J / M.unsubsWeek, 0, 1);
+    var rAttr = M.attritionSharePct <= 1e-9 ? 1 : clamp(ATTRITION_LINE / M.attritionSharePct, 0, 1);
+    var rNet = M.netMarginPct <= 0 ? 0 : clamp(M.netMarginPct / NET_LINE, 0, 1);
+    var lastVal = (M.lastMargNet > 0 ? 'nets ' + usdSign(M.lastMargNet) : 'loses ' + usd(-M.lastMargNet)) + ' a week';
+    var rows = [
+      ['Last send', M.g1, rLast, lastVal],
+      ['Unsub rate', M.g2, rUnsub, p1(M.weeklyUnsubRatePct, 3) + ' vs 0.50%'],
+      ['List growth', M.g3, rGrowth, num(M.unsubsWeek, 0) + ' vs ' + ints(M.J) + ' joins'],
+      ['Attrition', M.g4, rAttr, p1(M.attritionSharePct, 1) + ' vs 25%'],
+      ['Net margin', M.g5, rNet, p1(M.netMarginPct, 1) + ' vs 50%']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    var f = fitFs(msg, fs || 11, W - 16);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + f.toFixed(1) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(5.5, fs * maxW / w);
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73';
+
+  function textBox(s, x, y, fs, anchor){
+    var w = tw(s, fs);
+    var l = anchor === 'middle' ? x - w / 2 : (anchor === 'end' ? x - w : x);
+    return {l: l, r: l + w, t: y - fs, b: y};
+  }
+  function boxOverlap(a, b, pad){
+    pad = pad || 0;
+    return !(a.r + pad < b.l || b.r + pad < a.l || a.b + pad < b.t || b.b + pad < a.t);
+  }
+
+  // ---- chart 1: weekly net contribution at every send cadence ----
+  function cadenceSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 172 : 210;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see the weekly net contribution at each cadence.', compact ? 10 : 11);
+    var xmax = Math.max(7, Math.min(M.K, 14));
+    var vals = [], k;
+    for (k = 1; k <= xmax; k++) vals.push(netAtCadence(M, k));
+    var vmax = 0, vmin = 0;
+    for (k = 0; k < vals.length; k++){ if (vals[k] > vmax) vmax = vals[k]; if (vals[k] < vmin) vmin = vals[k]; }
+    var span = Math.max(vmax - vmin, 1e-6);
+    var lo = Math.min(vmin - span * 0.10, 0), hi = Math.max(vmax + span * 0.16, 0);
+    if (Math.abs(hi - lo) < 1e-9){ hi += 1; lo -= 1; }
+    var x0 = compact ? 40 : 54, x1 = W - (compact ? 8 : 10);
+    var yTop = compact ? 30 : 38, yBase = H - (compact ? 24 : 28);
+    function xp(idx){ return x0 + (idx - 1) / Math.max(xmax - 1, 1) * (x1 - x0); }
+    function yp(v){ return yBase - clamp((v - lo) / (hi - lo), 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsA = compact ? 6.2 : 8.4, fsL = compact ? 6.6 : 9;
+    var title = 'WEEKLY NET CONTRIBUTION BY SEND CADENCE (1 TO ' + xmax + ' A WEEK)';
+    var s = svgOpen(W, H, 'Weekly net contribution at every send cadence from 1 to ' + xmax + ' a week: your ' + ints(M.K) + ' sends a week net ' + usd(M.netWeek) + '; the break-even cadence is ' + cadenceStr(M) + '.');
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+
+    s += '<line x1="' + x0 + '" y1="' + yBase + '" x2="' + x1 + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    if (lo < 0 && hi > 0){
+      var yz = yp(0);
+      s += '<line x1="' + x0 + '" y1="' + yz.toFixed(1) + '" x2="' + x1 + '" y2="' + yz.toFixed(1) + '" stroke="#b9b4ab" stroke-width="1" stroke-dasharray="2 3"></line>';
+    }
+    // break-even vertical
+    if (M.breakEvenCadence >= 1 && M.breakEvenCadence <= xmax){
+      var xb = xp(M.breakEvenCadence);
+      s += '<line x1="' + xb.toFixed(1) + '" y1="' + yTop + '" x2="' + xb.toFixed(1) + '" y2="' + yBase + '" stroke="' + C_AMBER + '" stroke-width="1" stroke-dasharray="2 3"></line>';
+    }
+    var pts = [];
+    for (k = 1; k <= xmax; k++) pts.push(xp(k).toFixed(1) + ',' + yp(vals[k - 1]).toFixed(1));
+    s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + C_DARK + '" stroke-width="' + (compact ? 1.6 : 2) + '"></polyline>';
+    for (k = 1; k <= xmax; k++){
+      if (k === M.K) continue;
+      s += '<circle cx="' + xp(k).toFixed(1) + '" cy="' + yp(vals[k - 1]).toFixed(1) + '" r="' + (compact ? 1.8 : 2.4) + '" fill="' + C_DARK + '"></circle>';
+    }
+    var xt = xp(M.K), yt = yp(M.netWeek);
+    s += '<circle cx="' + xt.toFixed(1) + '" cy="' + yt.toFixed(1) + '" r="' + (compact ? 3 : 4) + '" fill="' + (M.g1 ? C_GREEN : C_RED) + '" stroke="#ffffff" stroke-width="1"></circle>';
+
+    var placed = [];
+    // y-axis labels (left): top value, 0
+    function ylab(v, str, color){
+      var yy = yp(v);
+      var box = textBox(str, x0 - 3, yy + fsA * 0.35, fsA, 'end');
+      if (box.t < yTop - fsA || box.b > yBase + 2) return;
+      if (box.l < 1) return;
+      for (var i = 0; i < placed.length; i++){ if (boxOverlap(box, placed[i], 1.5)) return; }
+      placed.push(box);
+      s += txt(x0 - 3, yy + fsA * 0.35, str, fsA, color, 'end');
+    }
+    ylab(hi, axisCount(vmax), '#8e8981');
+    if (lo < 0 && hi > 0) ylab(0, '0', '#8e8981');
+    ylab(lo, axisCount(vmin), '#8e8981');
+
+    // x ticks
+    var step = xmax <= 8 ? 1 : 2;
+    var ty = yBase + (compact ? 10 : 12);
+    var lastR = -1e9;
+    for (k = 1; k <= xmax; k++){
+      if (k !== 1 && k !== xmax && k !== M.K && k !== M.breakEvenCadence && (k % step !== 0)) continue;
+      var label = String(k);
+      var lw = tw(label, fsA) + 2;
+      var px = clamp(xp(k), x0 + lw / 2, x1 - lw / 2);
+      if (px - lw / 2 < lastR + 2) continue;
+      var col = (k === M.K) ? (M.g1 ? '#204d33' : '#a8432a') : '#8e8981';
+      s += txt(px, ty, label, fsA, col, 'middle');
+      lastR = px + lw / 2;
+    }
+
+    // label: your cadence
+    var lab = M.K + ' → ' + usd(M.netWeek);
+    var fl = fitFs(lab, fsL, (x1 - x0) * 0.46);
+    var gap = compact ? 4 : 5;
+    var cands = [
+      {x: xt + 6, y: yt - gap, anchor: 'start'},
+      {x: xt - 6, y: yt - gap, anchor: 'end'},
+      {x: xt - 6, y: yt + fsL + 4, anchor: 'end'},
+      {x: xt + 6, y: yt + fsL + 4, anchor: 'start'}
+    ];
+    function labFits(c){
+      var b = textBox(lab, c.x, c.y, fl, c.anchor);
+      if (b.l < x0 - 2 || b.r > x1 + 2 || b.t < yTop - 2 || b.b > yBase - 1) return false;
+      if (xt >= b.l - 4 && xt <= b.r + 4 && yt >= b.t - 4 && yt <= b.b + 4) return false;
+      if (Math.abs(c.y - ty) < fsA + 2 && c.y > yBase) return false;
+      for (var i = 0; i < placed.length; i++){ if (boxOverlap(b, placed[i], 2)) return false; }
+      for (var q2 = 0; q2 <= 60; q2++){
+        var kv = 1 + (xmax - 1) * q2 / 60;
+        var cx = xp(kv);
+        var ci = Math.round(kv);
+        var cv = vals[clamp(ci, 1, xmax) - 1];
+        var cy = yp(cv);
+        if (cx >= b.l - 3 && cx <= b.r + 3 && cy >= b.t - 3 && cy <= b.b + 3) return false;
+      }
+      return true;
+    }
+    var pick = null, ci2;
+    for (ci2 = 0; ci2 < cands.length; ci2++){ if (labFits(cands[ci2])) { pick = cands[ci2]; break; } }
+    if (!pick){
+      pick = {x: xt + 6, y: clamp(yt - gap, yTop + fsL, yBase - 3), anchor: 'start'};
+      if (pick.x + tw(lab, fl) > x1 - 1) { pick.x = xt - 6; pick.anchor = 'end'; }
+    }
+    s += txt(pick.x, pick.y, lab, fl, M.g1 ? '#204d33' : '#8a3520', pick.anchor, '600');
+    placed.push(textBox(lab, pick.x, pick.y, fl, pick.anchor));
+
+    // label: break-even cadence
+    if (M.breakEvenCadence >= 1 && M.breakEvenCadence <= xmax){
+      var blab = 'break-even ' + M.breakEvenCadence;
+      var fb = fitFs(blab, fsA, (x1 - x0) * 0.34);
+      var bx = xp(M.breakEvenCadence), by = yTop + fsA - 1;
+      var banchor = 'middle';
+      if (bx - tw(blab, fb) / 2 < x0) banchor = 'start';
+      if (bx + tw(blab, fb) / 2 > x1) banchor = 'end';
+      var bbox = textBox(blab, bx, by, fb, banchor);
+      if (bbox.l < 1) bbox = textBox(blab, x0 + 2, by, fb, 'start');
+      var okb = !(bbox.l < 0 || bbox.r > W);
+      for (var pi = 0; pi < placed.length; pi++){ if (boxOverlap(bbox, placed[pi], 2)) okb = false; }
+      if (okb){ s += txt(bbox.l < x0 ? x0 + 2 : bx, by, blab, fb, C_AMBER, bbox.l < x0 ? 'start' : banchor); }
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function cadenceNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the weekly net contribution at each cadence.';
+    var xmax = Math.max(7, Math.min(M.K, 14));
+    return 'Net contribution at every send cadence from 1 to ' + xmax + ' a week: list × first-send RPR × (1 + d + … + d^(K−1)) × incremental share − K × (send cost + production time) − list × first-send unsubscribe × (1 + g + … + g^(K−1)) × subscriber value. The amber dashed line is the break-even cadence (' + cadenceStr(M) + ' a week — the last send whose own revenue clears its own cost). The dot is your cadence: ' + ints(M.K) + ' sends, ' + usd(M.netWeek) + ' a week.';
+  }
+
+  // ---- chart 2: the list over 24 months ----
+  function listAt(M, m){
+    if (M.unsubWeek > 1e-12) return M.listEq + (M.L - M.listEq) * Math.pow(1 - M.uEff, m * WEEKS_PER_MONTH);
+    return M.L + M.J * m * WEEKS_PER_MONTH;
+  }
+
+  function listSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 176 : 214;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see the list over 24 months.', compact ? 10 : 11);
+    var x0 = compact ? 46 : 56, x1 = W - (compact ? 8 : 10);
+    var yTop = compact ? 30 : 36, yBase = H - (compact ? 28 : 32);
+    var v0 = M.L, v24 = M.list24;
+    var low = Math.min(v0, v24), high = Math.max(v0, v24);
+    if (high - low < 1e-9){ var pad0 = Math.max(high * 0.05, 1); low = Math.max(0, low - pad0); high = high + pad0; }
+    var lo = Math.max(0, low - (high - low) * 0.20), hi = high + (high - low) * 0.14;
+    function xp(m){ return x0 + clamp(m / 24, 0, 1) * (x1 - x0); }
+    function yp(v){ return yBase - clamp((v - lo) / (hi - lo), 0, 1) * (yBase - yTop); }
+    var fsT = compact ? 6.8 : 9.6, fsA = compact ? 6.2 : 8.4, fsL = compact ? 6.6 : 9;
+    var title = 'THE LIST OVER 24 MONTHS AT THIS CADENCE';
+    var s = svgOpen(W, H, 'The list over 24 months at ' + ints(M.K) + ' sends a week: from ' + ints(M.L) + ' to ' + ints(M.list24) + '.');
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+
+    s += '<line x1="' + x0 + '" y1="' + yBase + '" x2="' + x1 + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    // equilibrium dashed line if in range
+    var eqIn = isFinite(M.listEq) && M.listEq >= lo && M.listEq <= hi;
+    if (eqIn){
+      var ye = yp(M.listEq);
+      s += '<line x1="' + x0 + '" y1="' + ye.toFixed(1) + '" x2="' + x1 + '" y2="' + ye.toFixed(1) + '" stroke="' + C_AMBER + '" stroke-width="1" stroke-dasharray="3 3"></line>';
+    }
+    var pts = [];
+    for (var m = 0; m <= 24; m++) pts.push(xp(m).toFixed(1) + ',' + yp(listAt(M, m)).toFixed(1));
+    s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + C_DARK + '" stroke-width="' + (compact ? 1.6 : 2) + '"></polyline>';
+    s += '<circle cx="' + xp(0).toFixed(1) + '" cy="' + yp(v0).toFixed(1) + '" r="' + (compact ? 2.4 : 3.2) + '" fill="' + C_DARK + '"></circle>';
+    s += '<circle cx="' + xp(24).toFixed(1) + '" cy="' + yp(v24).toFixed(1) + '" r="' + (compact ? 2.4 : 3.2) + '" fill="' + (M.g3 ? C_GREEN : C_RED) + '"></circle>';
+
+    var placed = [];
+    function ylab(v, str){
+      var yy = yp(v);
+      var box = textBox(str, x0 - 3, yy + fsA * 0.35, fsA, 'end');
+      if (box.t < yTop - fsA || box.b > yBase + 2 || box.l < 1) return;
+      for (var i = 0; i < placed.length; i++){ if (boxOverlap(box, placed[i], 1.5)) return; }
+      placed.push(box);
+      s += txt(x0 - 3, yy + fsA * 0.35, str, fsA, '#8e8981', 'end');
+    }
+    ylab(high, axisCount(high));
+    ylab(low, axisCount(low));
+
+    // x ticks: 0, 12, 24 months
+    var ty = yBase + (compact ? 10 : 12);
+    [[0, '0'], [12, '12 mo'], [24, '24 mo']].forEach(function(t){
+      var px = xp(t[0]);
+      var anchor = t[0] === 0 ? 'start' : (t[0] === 24 ? 'end' : 'middle');
+      var lw = tw(t[1], fsA);
+      var tx = px;
+      if (anchor === 'end') tx = Math.min(px, x1);
+      if (anchor === 'start') tx = px;
+      s += txt(tx, ty, t[1], fsA, '#8e8981', anchor);
+    });
+
+    // half-life marker
+    if (M.halfLifeMonths != null && M.halfLifeMonths <= 24){
+      var mh = M.halfLifeMonths;
+      var xh = xp(mh), yh = yp(M.L / 2);
+      s += '<circle cx="' + xh.toFixed(1) + '" cy="' + yh.toFixed(1) + '" r="' + (compact ? 2.4 : 3) + '" fill="' + C_RED + '" stroke="#ffffff" stroke-width="1"></circle>';
+      var hlab = 'half ' + num(mh, 0) + ' mo';
+      var fh = fitFs(hlab, fsL, (x1 - x0) * 0.5);
+      var hc = [
+        {x: xh + 6, y: yh + fsL + 3, anchor: 'start'},
+        {x: xh - 6, y: yh + fsL + 3, anchor: 'end'},
+        {x: xh + 6, y: yh - 4, anchor: 'start'},
+        {x: xh - 6, y: yh - 4, anchor: 'end'}
+      ];
+      for (var hi2 = 0; hi2 < hc.length; hi2++){
+        var hb = textBox(hlab, hc[hi2].x, hc[hi2].y, fh, hc[hi2].anchor);
+        if (hb.l < x0 || hb.r > x1 || hb.t < yTop || hb.b > yBase) continue;
+        if (boxOverlap(hb, {l: xh - 4, r: xh + 4, t: yh - 4, b: yh + 4}, 1)) continue;
+        var hok = true;
+        for (var pi2 = 0; pi2 < placed.length; pi2++){ if (boxOverlap(hb, placed[pi2], 2)) hok = false; }
+        if (hok){
+          s += txt(hc[hi2].x, hc[hi2].y, hlab, fh, '#8a3520', hc[hi2].anchor, '600');
+          placed.push(hb);
+          break;
+        }
+      }
+    }
+
+    // end label
+    var elab = '24 mo ' + ints(v24);
+    var fe = fitFs(elab, fsL, (x1 - x0) * 0.46);
+    var ec = [
+      {x: x1 - 2, y: yp(v24) - 5, anchor: 'end'},
+      {x: x1 - 2, y: yp(v24) + fsL + 5, anchor: 'end'}
+    ];
+    for (var ei = 0; ei < ec.length; ei++){
+      var eb = textBox(elab, ec[ei].x, ec[ei].y, fe, ec[ei].anchor);
+      if (eb.l < x0 || eb.r > x1 || eb.t < yTop || eb.b > yBase) continue;
+      if (boxOverlap(eb, {l: xp(24) - 5, r: xp(24) + 5, t: yp(v24) - 5, b: yp(v24) + 5}, 1)) continue;
+      var eok = true;
+      for (var pi3 = 0; pi3 < placed.length; pi3++){ if (boxOverlap(eb, placed[pi3], 2)) eok = false; }
+      if (eok){
+        s += txt(ec[ei].x, ec[ei].y, elab, fe, M.g3 ? '#204d33' : '#8a3520', ec[ei].anchor, '600');
+        placed.push(eb);
+        break;
+      }
+    }
+
+    // equilibrium label (left, on the dashed line)
+    if (eqIn){
+      var qlab = 'equilibrium ' + axisCount(M.listEq);
+      var fq = fitFs(qlab, fsA, (x1 - x0) * 0.5);
+      var qc = [
+        {x: x0 + 4, y: yp(M.listEq) - 3, anchor: 'start'},
+        {x: x0 + 4, y: yp(M.listEq) + fsA + 3, anchor: 'start'},
+        {x: x1 - 4, y: yp(M.listEq) - 3, anchor: 'end'}
+      ];
+      for (var qi = 0; qi < qc.length; qi++){
+        var qb = textBox(qlab, qc[qi].x, qc[qi].y, fq, qc[qi].anchor);
+        if (qb.l < x0 || qb.r > x1 || qb.t < yTop || qb.b > yBase) continue;
+        var qok = true;
+        for (var pi4 = 0; pi4 < placed.length; pi4++){ if (boxOverlap(qb, placed[pi4], 2)) qok = false; }
+        for (var q3 = 0; q3 <= 24; q3++){
+          var qx = xp(q3), qy = yp(listAt(M, q3));
+          if (qx >= qb.l - 2 && qx <= qb.r + 2 && qy >= qb.t - 2 && qy <= qb.b + 2) qok = false;
+        }
+        if (qok){
+          s += txt(qc[qi].x, qc[qi].y, qlab, fq, C_AMBER, qc[qi].anchor);
+          placed.push(qb);
+          break;
+        }
+      }
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function listNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the list over 24 months.';
+    var hl = M.halfLifeMonths != null ? (num(M.halfLifeMonths, 0) + ' months') : 'none — the list is growing';
+    return 'The list at ' + ints(M.K) + ' sends a week: next month = list × (1 − weekly unsub rate) + joins. At ' + p1(M.weeklyUnsubRatePct, 3) + ' a week and ' + ints(M.J) + ' joins a week the equilibrium is ' + (isFinite(M.listEq) ? ints(M.listEq) : '—') + ' subscribers; the list is ' + ints(M.list12) + ' after 12 months and ' + ints(M.list24) + ' after 24. Half-life: ' + hl + '.';
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      var nm = r.netMargin == null ? '—' : p1(r.netMargin, 1);
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + esc(ints(r.k)) + '</td><td>' + esc(usd(r.rev)) + '</td><td class="hide-sm">' + esc(num(r.unsubs, 1)) + '</td><td>' + esc(usdSign(r.net)) + '</td><td class="hide-sm">' + esc(nm) + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the cadence ladder.';
+    var I = M.inp;
+    return 'The same ' + ints(M.L) + ' subscribers at 1 to 7 sends a week. Revenue = list × first-send RPR × (1 + d + … + d^(K−1)); unsubs = list × first-send unsubscribe × (1 + g + … + g^(K−1)); net = incremental revenue − send cost − production time − unsubscriber value. A row is CLEAR while all five gates pass at that cadence — the last send nets above zero, the weekly unsubscribe rate is under 0.50%, joins hold the list, unsubscriber value is under 25% of incremental revenue and net contribution is at least 50% of it. YOURS is the ' + ints(M.K) + ' sends a week you entered: ' + usdSign(M.netWeek) + ' a week; the break-even cadence is ' + cadenceStr(M) + '.';
+  }
+
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ledger.forEach(function(r){
+      var sign = (r[4] === 'total' || r[4] === 'net') ? 'net' : (r[4] === 'plus' ? '+' : (r[4] === 'base' ? 'base' : '−'));
+      var isNeg = (r[4] === 'total' && M.lastMargNet < 0) || (r[4] === 'net' && M.netWeek < 0);
+      out += '<tr class="' + (r[4] === 'total' ? (isNeg ? 'is-now neg' : 'is-now') : (r[4] === 'net' ? (isNeg ? 'neg' : '') : '')) + '"><td class="wrap">' + esc(r[0]) + '</td><td class="' + (isNeg ? 'neg' : '') + '">' + esc(r[1]) + '</td><td class="hide-sm">' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the ledger.';
+    var I = M.inp;
+    return 'The week at ' + ints(M.L) + ' subscribers and ' + ints(M.K) + ' sends: ' + usd(M.weeklyRevenue) + ' of email revenue, ' + p1(I.incrementalPct, 1) + ' incremental (' + usd(M.weeklyIncremental) + '). Send cost ' + usd(M.sendCostWeek) + ', production time ' + usd(M.prodCostWeek) + ', unsubscriber value ' + usd(M.unsubValueWeek) + ' (' + num(M.unsubsWeek, 1) + ' unsubs × ' + usd(M.V) + ') — net ' + usd(M.netWeek) + ' a week, ' + p1(M.netMarginPct, 1) + ' of incremental revenue. On $100 of incremental revenue: ' + usd(M.per100.gross, 2) + ' gross email revenue, ' + usd(M.per100.nonIncr, 2) + ' non-incremental, ' + usd(M.per100.send, 2) + ' send cost, ' + usd(M.per100.prod, 2) + ' production time, ' + usd(M.per100.unsub, 2) + ' unsubscriber value and ' + usd(M.per100.net, 2) + ' kept. The last block is the marginal send #' + ints(M.K) + ': ' + usdSign(M.lastMargRev) + ' revenue vs ' + usd(M.lastMargCost) + ' cost — ' + usdSign(M.lastMargNet) + '.';
+  }
+
+  function unitHtml(M){
+    if (!M.ok) return '<tr><td colspan="2">—</td></tr>';
+    var out = '';
+    M.units.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function unitNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the unit economics.';
+    var hl = M.halfLifeMonths != null ? num(M.halfLifeMonths, 0) + ' months' : 'growing';
+    return 'One recipient, one send, one unsubscribe. ' + ints(M.L) + ' subscribers at ' + ints(M.K) + ' sends a week earn ' + usd(M.rprWeek, 3) + ' a recipient a week (' + usd(M.avgRprPerSend, 3) + ' a send). The week unsubscribes ' + num(M.unsubsWeek, 1) + ' (' + p1(M.weeklyUnsubRatePct, 3) + ', ' + p1(M.avgUnsubPerSendPct, 3) + ' a send); at ' + usd(M.V) + ' a subscriber that is ' + usd(M.unsubValueWeek) + '. The last send earns ' + usd(M.lastMargRevPer1000, 2) + ' and costs ' + usd(M.lastMargCostPer1000, 2) + ' per 1,000 recipients. Half-life: ' + hl + '; the list is ' + ints(M.list24) + ' in 24 months.';
+  }
+
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    M.levers.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function leverNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the break-even levers.';
+    return 'The limits on each lever at ' + ints(M.L) + ' subscribers and ' + ints(M.K) + ' sends a week. The cadence can rise to ' + cadenceStr(M) + ' sends a week before the last send loses money (you send ' + ints(M.K) + '). The send cost per 1,000 can rise to ' + (M.cMax != null ? usd(M.cMax, 2) : '—') + ' (you pay ' + usd(M.inp.sendCost, 2) + ') and the production time to ' + (M.hMax != null ? num(M.hMax, 1) + ' h' : '—') + ' a send (you take ' + num(M.h, 1) + ' h). The first-send revenue per recipient can fall to ' + usd(M.rMin, 3) + ' (you are at ' + usd(M.R, 3) + '), the subscriber value can rise to ' + (M.vMax != null ? usd(M.vMax, 0) : 'no limit') + ' (you enter ' + usd(M.V, 0) + ') and the first-send unsubscribe rate to ' + (M.uMaxLinePct != null ? p1(M.uMaxLinePct, 3) : '—') + ' (you are at ' + p1(M.U * 100, 3) + ') before the 0.50% line breaks. ' + num(M.unsubsWeek, 0) + ' joins a week hold the list where it is (you add ' + ints(M.J) + ').';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'email-sms-send-cadence-fatigue-calculator', version: '2026-12-26',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {unsubLinePct: UNSUB_LINE, attritionLinePct: ATTRITION_LINE, netLinePct: NET_LINE, minList: MIN_LIST};
+    o.outputs = {
+      sumD: r4(M.sumD), sumG: r4(M.sumG), rprWeek: r4(M.rprWeek), weeklyRevenue: r2(M.weeklyRevenue),
+      weeklyIncremental: r2(M.weeklyIncremental), nonIncremental: r2(M.nonIncremental),
+      unsubWeek: r4(M.unsubWeek), weeklyUnsubRatePct: r4(M.weeklyUnsubRatePct), unsubsWeek: r2(M.unsubsWeek),
+      unsubValueWeek: r2(M.unsubValueWeek), sendCostWeek: r2(M.sendCostWeek), prodCostWeek: r2(M.prodCostWeek),
+      costWeek: r2(M.costWeek), netWeek: r2(M.netWeek), netMarginPct: r4(M.netMarginPct),
+      attritionSharePct: r4(M.attritionSharePct), avgRprPerSend: r4(M.avgRprPerSend),
+      avgUnsubPerSendPct: r4(M.avgUnsubPerSendPct),
+      monthlyRevenue: r2(M.monthlyRevenue), monthlyIncremental: r2(M.monthlyIncremental), monthlyNet: r2(M.monthlyNet),
+      monthlyUnsubs: r2(M.monthlyUnsubs), monthlyUnsubValue: r2(M.monthlyUnsubValue),
+      yearlyRevenue: r2(M.yearlyRevenue), yearlyNet: r2(M.yearlyNet),
+      per1000Revenue: r2(M.per1000Revenue), per1000Net: r2(M.per1000Net), per1000UnsubValue: r2(M.per1000UnsubValue),
+      breakEvenCadence: M.breakEvenCadence, breakEvenCapped: M.breakEvenCapped,
+      lastMargRev: r2(M.lastMargRev), lastMargUnsubs: r2(M.lastMargUnsubs),
+      lastMargUnsubValue: r2(M.lastMargUnsubValue), lastMargFixed: r2(M.lastMargFixed),
+      lastMargCost: r2(M.lastMargCost), lastMargNet: r2(M.lastMargNet),
+      lastMargRevPer1000: r2(M.lastMargRevPer1000), lastMargCostPer1000: r2(M.lastMargCostPer1000),
+      netGrowthWeek: r2(M.netGrowthWeek), netGrowthPctWeek: r4(M.netGrowthPctWeek),
+      listEq: r2(M.listEq), list12: r2(M.list12), list24: r2(M.list24),
+      halfLifeMonths: r2(M.halfLifeMonths),
+      cMax: r4(M.cMax), rMin: r4(M.rMin), vMax: r4(M.vMax), uMaxLinePct: r4(M.uMaxLinePct),
+      maxUnsubsForAttr: r4(M.maxUnsubsForAttr), hMax: r4(M.hMax), peakNet: r2(M.peakNet),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.per100 = {gross: r2(M.per100.gross), nonIncr: r2(M.per100.nonIncr), send: r2(M.per100.send),
+      prod: r2(M.per100.prod), unsub: r2(M.per100.unsub), net: r2(M.per100.net)};
+    o.gates = {lastSend: M.g1, unsubRate: M.g2, listGrowth: M.g3, attrition: M.g4, netMargin: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {sendsPerWeek: r.k, revenue: r2(r.rev), unsubs: r2(r.unsubs), net: r2(r.net),
+        netMarginPct: r4(r.netMargin), clear: r.clear, yours: r.yours, gates: r.gates};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Email & SMS send-cadence, unsubscribe decay & list-fatigue calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    var I = M.inp;
+    FIELD_IDS.forEach(function(id){ row(id, I[id]); });
+    row('rpr_week', M.rprWeek.toFixed(4));
+    row('weekly_revenue', M.weeklyRevenue.toFixed(2));
+    row('weekly_incremental', M.weeklyIncremental.toFixed(2));
+    row('non_incremental', M.nonIncremental.toFixed(2));
+    row('weekly_unsub_rate_pct', M.weeklyUnsubRatePct.toFixed(4));
+    row('unsubs_week', M.unsubsWeek.toFixed(2));
+    row('unsub_value_week', M.unsubValueWeek.toFixed(2));
+    row('send_cost_week', M.sendCostWeek.toFixed(2));
+    row('prod_cost_week', M.prodCostWeek.toFixed(2));
+    row('net_week', M.netWeek.toFixed(2));
+    row('net_margin_pct', M.netMarginPct.toFixed(4));
+    row('attrition_share_pct', M.attritionSharePct.toFixed(4));
+    row('monthly_net', M.monthlyNet.toFixed(2));
+    row('yearly_net', M.yearlyNet.toFixed(2));
+    row('last_marg_rev', M.lastMargRev.toFixed(2));
+    row('last_marg_cost', M.lastMargCost.toFixed(2));
+    row('last_marg_net', M.lastMargNet.toFixed(2));
+    row('last_marg_rev_per_1000', M.lastMargRevPer1000.toFixed(2));
+    row('last_marg_cost_per_1000', M.lastMargCostPer1000.toFixed(2));
+    row('break_even_cadence', M.breakEvenCapped ? '14+' : M.breakEvenCadence);
+    row('peak_net', M.peakNet.toFixed(2));
+    row('net_growth_week', M.netGrowthWeek.toFixed(2));
+    row('list_eq', isFinite(M.listEq) ? M.listEq.toFixed(0) : '');
+    row('list_12mo', M.list12.toFixed(0));
+    row('list_24mo', M.list24.toFixed(0));
+    row('half_life_months', M.halfLifeMonths == null ? '' : M.halfLifeMonths.toFixed(2));
+    row('max_send_cost_per_1000', M.cMax == null ? '' : M.cMax.toFixed(4));
+    row('min_first_send_rpr', M.rMin.toFixed(4));
+    row('max_subscriber_value', M.vMax == null ? '' : M.vMax.toFixed(4));
+    row('max_first_send_unsub_pct', M.uMaxLinePct == null ? '' : M.uMaxLinePct.toFixed(4));
+    row('min_joins_week', M.unsubsWeek.toFixed(2));
+    row('max_prod_hours_per_send', M.hMax == null ? '' : M.hMax.toFixed(2));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('sends_per_week,revenue_week,unsubs_week,net_week,net_margin_pct,read');
+    M.ladder.forEach(function(r){
+      L.push([r.k, r.rev.toFixed(2), r.unsubs.toFixed(2), r.net.toFixed(2),
+        r.netMargin == null ? '' : r.netMargin.toFixed(1), r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER')].join(','));
+    });
+    L.push('');
+    L.push('line,per_week,per_1000_recipients,pct_of_incremental,sign');
+    M.ledger.forEach(function(r){
+      function numf(s){ return s.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }).replace(/,/g, '') || '0'; }
+      L.push(['"' + r[0] + '"', numf(r[1]), numf(r[2]), r[3].replace('%', ''), r[4]].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) return '**Email & SMS send-cadence calculator — inputs incomplete**';
+    L.push('**Email/SMS cadence: ' + ints(I.listSize) + ' subscribers · ' + ints(I.sendsPerWeek) + ' sends a week · ' + ints(I.joinsPerWeek) + ' joins · ' + usd(I.rpr, 2) + ' first-send RPR · ' + p1(I.decayPct, 0) + ' decay · ' + p1(I.incrementalPct, 0) + ' incremental · ' + p1(I.unsubPct, 2) + ' first-send unsub +' + p1(I.unsubGrowthPct, 0) + ' · ' + usd(I.subLtv) + ' subscriber value · ' + usd(I.sendCost, 2) + ' per 1,000 · ' + num(I.hoursPerSend, 1) + ' h at ' + usd(I.hourlyRate) + '/h**');
+    L.push('');
+    L.push('- Revenue **' + usd(M.weeklyRevenue) + '** a week (**' + usd(M.weeklyIncremental) + '** incremental) · RPR week **' + usd(M.rprWeek, 3) + '** · unsubscribe **' + p1(M.weeklyUnsubRatePct, 3) + '** a week (' + num(M.unsubsWeek, 1) + ' subscribers) · unsubscriber value **' + usd(M.unsubValueWeek) + '** (' + p1(M.attritionSharePct, 1) + ' of incremental revenue)');
+    L.push('- Net contribution **' + usdSign(M.netWeek) + '** a week (' + p1(M.netMarginPct, 1) + ' of incremental revenue) · **' + usdSign(M.monthlyNet) + '** a month · **' + usdSign(M.yearlyNet) + '** a year');
+    L.push('- Last send #' + ints(M.K) + ' nets **' + usdSign(M.lastMargNet) + '** (' + usd(M.lastMargRev) + ' revenue vs ' + usd(M.lastMargCost) + ' cost) · break-even cadence **' + cadenceStr(M) + '** a week');
+    L.push('- List: ' + num(M.netGrowthWeek, 1) + ' a week (' + p1(M.netGrowthPctWeek, 2) + ') · equilibrium ' + ints(M.listEq) + ' · 24 months ' + ints(M.list24) + ' · half-life ' + (M.halfLifeMonths != null ? num(M.halfLifeMonths, 0) + ' months' : 'growing'));
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '**');
+    L.push('');
+    L.push('**Cadence ladder**');
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      L.push('- ' + ints(r.k) + ' sends a week: ' + usd(r.rev) + ' revenue · ' + num(r.unsubs, 1) + ' unsubs · net ' + usdSign(r.net) + ' (' + (r.netMargin == null ? '—' : p1(r.netMargin, 1)) + ') · ' + read);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Email & SMS Send-Cadence, Unsubscribe Decay & List-Fatigue Calculator — https://hmadae.github.io/tools/email-sms-send-cadence-fatigue-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  var STAT_IDS = ['st-net', 'st-net-s', 'st-rev', 'st-rev-s', 'st-rpr', 'st-rpr-s', 'st-unsub', 'st-unsub-s',
+    'st-value', 'st-value-s', 'st-last', 'st-last-s', 'st-becad', 'st-becad-s', 'st-life', 'st-life-s'];
+
+  function renderAllEmpty(){
+    STAT_IDS.forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('cadence-chart', cadenceSvg(M, {compact: false})); setText('cadence-note', cadenceNote(M));
+      setHtml('list-chart', listSvg(M, {compact: false})); setText('list-note', listNote(M));
+      setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+      setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+      setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+      setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, cadenceSvg(M, {compact: false}), listSvg(M, {compact: false}));
+      return;
+    }
+    var I = M.inp;
+
+    setText('st-net', usd(M.netWeek));
+    setText('st-net-s', p1(M.netMarginPct, 1) + ' of incremental · ' + usd(M.monthlyNet) + ' a month · ' + usd(M.yearlyNet) + ' a year');
+    setCls('stat-net', 'stat ' + (M.netWeek > 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-rev', usd(M.weeklyRevenue));
+    setText('st-rev-s', usd(M.weeklyIncremental) + ' incremental (' + p1(I.incrementalPct, 0) + ') · ' + usd(M.weeklyRevenue / 1000 * 0 + M.monthlyRevenue) + ' a month');
+    setCls('stat-rev', 'stat');
+
+    setText('st-rpr', usd(M.rprWeek, 3));
+    setText('st-rpr-s', usd(M.avgRprPerSend, 3) + ' a send × ' + ints(M.K) + ' · first send ' + usd(M.R, 2));
+    setCls('stat-rpr', 'stat');
+
+    setText('st-unsub', p1(M.weeklyUnsubRatePct, 3));
+    setText('st-unsub-s', num(M.unsubsWeek, 1) + ' subscribers a week · line 0.50% (' + ints(UNSUB_LINE / 100 * M.L) + ')');
+    setCls('stat-unsub', 'stat ' + (M.g2 ? 'is-pos' : 'is-neg'));
+
+    setText('st-value', usd(M.unsubValueWeek));
+    setText('st-value-s', p1(M.attritionSharePct, 1) + ' of incremental revenue · line 25% · ' + usd(M.monthlyUnsubValue) + ' a month');
+    setCls('stat-value', 'stat ' + (M.g4 ? 'is-pos' : 'is-neg'));
+
+    setText('st-last', usdSign(M.lastMargNet));
+    setText('st-last-s', 'send #' + ints(M.K) + ' · ' + usd(M.lastMargRev) + ' revenue vs ' + usd(M.lastMargCost) + ' cost');
+    setCls('stat-last', 'stat ' + (M.g1 ? 'is-pos' : 'is-neg'));
+
+    setText('st-becad', M.breakEvenCadence > 0 ? cadenceStr(M) + ' a week' : 'none');
+    setText('st-becad-s', 'you send ' + ints(M.K) + ' · ' + (M.breakEvenCadence >= M.K ? (ints(M.breakEvenCadence - M.K) + ' more before the last send loses money') : (ints(M.K - M.breakEvenCadence) + ' past the break-even send')));
+    setCls('stat-becad', 'stat ' + (M.g1 ? 'is-pos' : 'is-neg'));
+
+    setText('st-life', M.halfLifeMonths != null ? num(M.halfLifeMonths, 0) + ' months' : 'grows');
+    setText('st-life-s', '24-month list ' + ints(M.list24) + ' · equilibrium ' + ints(M.listEq) + ' · ' + num(M.netGrowthWeek, 1) + ' a week');
+    setCls('stat-life', 'stat ' + (M.g3 ? 'is-pos' : 'is-neg'));
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('cadence-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    var cHtml = cadenceSvg(M, {compact: compact});
+    var lHtml = listSvg(M, {compact: compact});
+    setHtml('cadence-chart', cHtml); setText('cadence-note', cadenceNote(M));
+    setHtml('list-chart', lHtml); setText('list-note', listNote(M));
+
+    setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+    setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+    setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+    setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, cadenceSvg(M, {compact: false}), listSvg(M, {compact: false}));
+  }
+
+  function printLedgerRows(M){
+    var I = M.inp;
+    function per1000(x){ return usd(x / M.L * 1000, 2); }
+    return [
+      ['Gross email revenue (' + ints(M.L) + ' × ' + usd(M.rprWeek, 3) + ')', usd(M.weeklyRevenue), per1000(M.weeklyRevenue), p1(100, 1)],
+      ['Non-incremental (' + p1(100 - I.incrementalPct, 1) + ')', usd(M.nonIncremental), per1000(M.nonIncremental), p1(M.nonIncremental / M.weeklyIncremental * 100, 1)],
+      ['Incremental revenue', usd(M.weeklyIncremental), per1000(M.weeklyIncremental), p1(100, 1)],
+      ['Send cost (' + ints(M.K) + ' sends)', usd(M.sendCostWeek), per1000(M.sendCostWeek), p1(M.sendCostWeek / M.weeklyIncremental * 100, 1)],
+      ['Production time (' + ints(M.K) + ' × ' + num(I.hoursPerSend, 1) + ' h × ' + usd(I.hourlyRate) + ')', usd(M.prodCostWeek), per1000(M.prodCostWeek), p1(M.prodCostWeek / M.weeklyIncremental * 100, 1)],
+      ['Unsubscriber value (' + num(M.unsubsWeek, 1) + ' × ' + usd(M.V) + ')', usd(M.unsubValueWeek), per1000(M.unsubValueWeek), p1(M.attritionSharePct, 1)],
+      ['Net contribution a week', usdSign(M.netWeek), per1000(M.netWeek), p1(M.netMarginPct, 1)],
+      ['Net contribution a month', usdSign(M.monthlyNet), usd(M.monthlyNet / M.L * 1000, 2), p1(M.netMarginPct, 1)]
+    ];
+  }
+
+  function renderPrint(M, cadenceHtml, listHtml){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setText('pr-verdict', '—');
+      setHtml('pr-cadence', ''); setHtml('pr-list', '');
+      setHtml('pr-ledger', ''); setHtml('pr-ladder', ''); setHtml('pr-unit', ''); setHtml('pr-lever', '');
+      setText('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['Subscribers / sends a week', ints(I.listSize) + ' / ' + ints(I.sendsPerWeek)],
+      ['Joins / unsub growth', ints(I.joinsPerWeek) + ' / +' + p1(I.unsubGrowthPct, 0)],
+      ['First-send RPR / decay', usd(I.rpr, 2) + ' / ' + p1(I.decayPct, 0)],
+      ['Incremental / first-send unsub', p1(I.incrementalPct, 0) + ' / ' + p1(I.unsubPct, 2)],
+      ['Subscriber value / send cost', usd(I.subLtv) + ' / ' + usd(I.sendCost, 2)],
+      ['Hours a send / hourly rate', num(I.hoursPerSend, 1) + ' h / ' + usd(I.hourlyRate)]
+    ];
+    var outRows = [
+      ['Revenue a week / incremental', usd(M.weeklyRevenue) + ' / ' + usd(M.weeklyIncremental)],
+      ['RPR week / per send', usd(M.rprWeek, 3) + ' / ' + usd(M.avgRprPerSend, 3)],
+      ['Unsub rate / unsubs a week', p1(M.weeklyUnsubRatePct, 3) + ' / ' + num(M.unsubsWeek, 1)],
+      ['Unsubscriber value / share', usd(M.unsubValueWeek) + ' / ' + p1(M.attritionSharePct, 1)],
+      ['Net a week / margin', usdSign(M.netWeek) + ' / ' + p1(M.netMarginPct, 1)],
+      ['Last send net / break-even cadence', usdSign(M.lastMargNet) + ' / ' + cadenceStr(M)],
+      ['List in 24 months / half-life', ints(M.list24) + ' / ' + (M.halfLifeMonths != null ? num(M.halfLifeMonths, 0) + ' mo' : 'grows')]
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-cadence', cadenceHtml);
+    setHtml('pr-list', listHtml);
+    var lh = '';
+    printLedgerRows(M).forEach(function(r){
+      lh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[3]) + '</td></tr>';
+    });
+    setHtml('pr-ledger', lh);
+    var rdh = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'OVER');
+      rdh += '<tr><td>' + esc(ints(r.k)) + '</td><td class="num">' + esc(num(r.unsubs, 1)) + '</td><td class="num">' + esc(usdSign(r.net)) + '</td><td>' + esc(read) + '</td></tr>';
+    });
+    setHtml('pr-ladder', rdh);
+    var uh = '';
+    M.units.forEach(function(r){
+      uh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>';
+    });
+    setHtml('pr-unit', uh);
+    var vh = '';
+    M.levers.forEach(function(r){
+      vh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td></tr>';
+    });
+    setHtml('pr-lever', vh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the cadence ladder and the unit economics.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__cadence = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
