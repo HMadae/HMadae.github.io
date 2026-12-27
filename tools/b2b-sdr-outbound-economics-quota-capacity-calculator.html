@@ -1,0 +1,2187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B SDR outbound economics &amp; quota capacity calculator — what 4 SDRs and 50 dials a day return</title>
+<meta name="description" content="Free B2B SDR outbound economics &amp; quota capacity calculator: enter SDRs, cost per SDR, tooling, dials a day, selling days, connect rate, meeting rate, show rate, close rate, ACV, gross margin and quota per SDR. Get dials, held demos, deals, new ARR, quota attainment, cost per held demo, CAC, payback, net outbound contribution, the dial ladder, ten levers, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/b2b-sdr-outbound-economics-quota-capacity-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="B2B SDR outbound economics &amp; quota capacity calculator">
+<meta property="og:description" content="4 SDRs at 50 dials a day hold 36 demos, close 9 deals and book $180,000 of new ARR — 125.0% of a $144,000 quota. $27,000 of outbound cost is $750 a held demo (3.75% of ACV) and 2.25 months CAC payback: $117,000 net outbound contribution a month. A $48,000 quota, a 6.5% connect rate, a 65% show rate, $9,000 a SDR or a 10% margin each break one gate.">
+<meta property="og:url" content="https://hmadae.github.io/tools/b2b-sdr-outbound-economics-quota-capacity-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-b2b-sdr-outbound-economics-quota-capacity-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="B2B SDR outbound economics &amp; quota capacity calculator">
+<meta name="twitter:description" content="Free, no login: SDRs, cost per SDR, tooling, dials a day, selling days, connect rate, meeting rate, show rate, close rate, ACV, margin and quota per SDR become dials, held demos, deals, new ARR, quota attainment, cost per held demo, CAC, payback, net outbound contribution, the dial ladder, ten levers, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-b2b-sdr-outbound-economics-quota-capacity-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- B2B SDR outbound economics & quota capacity calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:14px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:7.8px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:8.2px;color:#6e6a63;margin:0 0 3px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:6.9px;margin:0 0 2px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.4px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:7.5px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:7.3px;line-height:1.28;border:1px solid #dcd9d3;padding:2px 6px;margin:0 0 3px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 3px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:3px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:66px}
+  #print-summary .pr-fine{font-size:7px;color:#6e6a63;line-height:1.35;margin:2px 0 0}
+  @page{margin:8mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"B2B SDR Outbound Economics & Quota Capacity Calculator","url":"https://hmadae.github.io/tools/b2b-sdr-outbound-economics-quota-capacity-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for a B2B outbound SDR team: enter the SDRs, cost per SDR, tooling, dials per day, selling days, connect rate, meeting rate, show rate, close rate, ACV, gross margin and quota per SDR. Get dials, conversations, booked and held meetings, deals, new ARR, quota attainment, pipeline coverage, cost per held demo, CAC, payback, net outbound contribution, the dial ladder, ten levers, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-27","availability":"https://schema.org/InStock"},"featureList":["Inputs: SDRs, fully-loaded cost per SDR a month, tooling and data a month, dials per SDR per day, selling days a month, dial-to-conversation rate, conversation-to-meeting rate, show rate, close rate, ACV, gross margin, monthly new-ARR quota per SDR","Dials = SDRs x dials a day x selling days; conversations = dials x connect rate; booked meetings = conversations x meeting rate; held demos = booked x show rate; closed-won deals = held demos x close rate; new ARR = deals x ACV","Team quota = SDRs x quota per SDR; quota attainment = new ARR / team quota; pipeline coverage = booked meetings x ACV / team quota","Outbound cost = SDRs x cost per SDR + tooling; cost per held demo = outbound cost / held demos and as % of ACV; CAC = outbound cost / deals; outbound cost ratio = outbound cost / new ARR","New-ARR gross margin = new ARR x gross margin; net outbound contribution = new-ARR gross margin - outbound cost; monthly gross margin per customer = ACV x margin / 12; CAC payback = CAC / monthly margin per customer","Ten levers: min held demos, dials per SDR per day, connect, meeting, show and close rate at quota; max cost per SDR and min ACV at the 5% cost-per-held rail; min gross margin at the 12-month payback rail; max quota per SDR at 100% attainment","Five gates: quota attainment >= 100%, connect rate >= 7% of dials, show rate >= 70% of booked meetings, cost per held demo <= 5% of ACV, CAC payback <= 12 months","Eight verdicts (quota short, dial quality, no-show leak, expensive demos, long payback, thin data, clears the line, check the inputs), Fix #1 and three checks","Two SVG charts: where the new-ARR gross margin goes per month, and net outbound contribution at each dials-per-SDR-per-day pace","Outbound P&L ledger, dial ladder, unit economics and break-even lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (12 inputs in the URL) and a printable one-page summary","Six presets: a month that clears all five gates, a $48,000 quota, a 6.5% connect rate, a 65% show rate, $9,000 a SDR and a 10% gross margin","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"B2B SDR outbound economics & quota capacity calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you calculate SDR outbound economics and quota capacity?","acceptedAnswer":{"@type":"Answer","text":"Walk the funnel from the dialer to new ARR, price the outbound cost against it, then compare new ARR to the quota. Dials = SDRs × dials a day × selling days; conversations = dials × connect rate; booked meetings = conversations × meeting rate; held demos = booked × show rate; closed-won deals = held demos × close rate; new ARR = deals × ACV; team quota = SDRs × quota per SDR; outbound cost = SDRs × cost per SDR + tooling; cost per held demo = outbound cost ÷ held demos; CAC = outbound cost ÷ deals; CAC payback = CAC ÷ (ACV × gross margin ÷ 12); net outbound contribution = new ARR × gross margin − outbound cost. On the default: 4 × 50 × 20 = 4,000 dials → 320 conversations → 48 booked → 36 held → 9.00 deals × $20,000 = $180,000 new ARR against a $144,000 quota (125.0%); $27,000 of outbound cost = $750 a held demo (3.75% of ACV), $3,000 CAC and 2.25 months payback; net outbound contribution $117,000 a month."}},{"@type":"Question","name":"What is a good cost per held demo for B2B outbound?","acceptedAnswer":{"@type":"Answer","text":"The page draws the rail at 5% of the ACV. On the default $27,000.00 of outbound cost ÷ 36 held demos = $750.00 a held demo — 3.75% of the $20,000.00 ACV. On the $9,000-a-SDR preset outbound cost is $37,000.00 and a held demo costs $1,027.78 = 5.14% of ACV, $1,000.00 a month over the $36,000.00 the rail allows: it holds at $8,750.00 a SDR, at an ACV of $20,555.56 or at 60 dials a day. Outbound cost is 15.00% of new ARR on the default."}},{"@type":"Question","name":"What is a good SDR connect rate?","acceptedAnswer":{"@type":"Answer","text":"The page draws the line at 7% of dials. On the default 8.0% of 4,000 dials = 320 conversations. On the 6.5% preset 4,000 dials give 260 conversations — 20 short of the 280 the line needs — which leaves 29.3 held demos, 7.31 deals and $146,250.00 of new ARR, only 101.6% of the $144,000.00 quota. The 20 missing conversations are 2.25 held demos, 0.56 deals and $11,250.00 of new ARR a month ($135,000 a year)."}},{"@type":"Question","name":"What is a good show rate for booked sales meetings?","acceptedAnswer":{"@type":"Answer","text":"The page draws the line at 70% of booked meetings. On the default 48 booked × 75.0% = 36 held demos. On the 65% preset 31.2 of 48 booked meetings are held — 2.4 short of the 33.6 the line needs — leaving 7.80 deals and $156,000.00 of new ARR (108.3% of quota). The 2.4 missing held demos are 0.60 deals and $12,000.00 of new ARR a month ($144,000 a year)."}},{"@type":"Question","name":"How do you calculate CAC payback for SDR-sourced deals?","acceptedAnswer":{"@type":"Answer","text":"CAC = outbound cost ÷ closed-won deals; monthly gross margin per customer = ACV × gross margin ÷ 12; payback = CAC ÷ that monthly margin. On the default $27,000.00 ÷ 9.00 = $3,000.00 CAC, and $20,000.00 × 80.0% ÷ 12 = $1,333.33 a month, so payback is 2.25 months. On the 10% gross margin preset the margin is $166.67 a month and the same $3,000.00 CAC takes 18.00 months against the 12-month rail; the rail holds at a 15.0% gross margin or a CAC of $2,000.00."}},{"@type":"Question","name":"How do you set quota per SDR from the funnel?","acceptedAnswer":{"@type":"Answer","text":"Work backward from what the funnel carries at 100% attainment. On the default new ARR is $180,000.00 across 4 SDRs = $45,000.00 a SDR, against the $36,000.00 quota set — 125.0% attainment. At a $48,000.00 quota ($192,000.00 a month) the same funnel reaches 93.8% and is $12,000.00 (0.60 deals) short; closing the gap takes 2.4 more held demos = 267 more dials (3.3 a SDR a day), or a connect rate of 8.5%, a show rate of 80.0% or a close rate of 26.7%."}},{"@type":"Question","name":"How do you read the dial ladder?","acceptedAnswer":{"@type":"Answer","text":"It holds the rates, ACV, margin, cost and quota fixed and changes only the dials per SDR per day from 20 to 100, adding your own pace. At 20 dials the month returns $30,600.00 on $72,000.00 of new ARR and 14.4 held demos — SHORT; at 30 $59,400.00 — SHORT; at 40 $88,200.00 — CLEAR, the first pace at 100.0% of quota with a held demo at 4.69% of ACV; your 50 dials are $117,000.00 — YOURS; at 60 $145,800.00; 80 $203,400.00; 100 $261,000.00. Every extra dial per SDR per day adds $3,600.00 of new ARR and $2,880.00 of net outbound contribution a month."}},{"@type":"Question","name":"What does the 5% cost-per-held rail and the 12-month payback rail mean?","acceptedAnswer":{"@type":"Answer","text":"They are the two guards on how the funnel is paid for. The 5% rail: a held demo should cost no more than 5% of the ACV it can produce — $1,000.00 on a $20,000.00 ACV — so the AE, onboarding and margin still fit. At the default the rail allows $36,000.00 of outbound cost: $8,750.00 a SDR, $10,000.00 of tooling, or an ACV floor of $15,000.00 at this cost. The 12-month rail: the CAC has to be repaid within a year of gross margin — payback at the default is 2.25 months, it holds while gross margin is 15.0% or more (80.0% entered) and while the CAC is $16,000.00 or less ($3,000.00 entered)."}},{"@type":"Question","name":"What happens to the number when the team misses quota?","acceptedAnswer":{"@type":"Answer","text":"The page names quota attainment first and writes the gap in the units the team can act on: $12,000.00 is 0.60 deals, 2.4 held demos and 267 dials (3.3 a SDR a day) at the entered rates. Under 20 held demos a month the month is thin data — the five gates can pass as arithmetic, but one deal is a large share of the volume and the month should be treated as a pilot. On a 2-SDR team at the default rates, 18 held demos and 4.50 deals give $90,000.00 of new ARR and 5 of 5 gates, but the verdict reads THIN DATA."}},{"@type":"Question","name":"What does the calculator not model?","acceptedAnswer":{"@type":"Answer","text":"It runs one blended funnel (one connect, meeting, show and close rate across reps and segments), counts SDR cost and tooling only — no AE time, marketing, events or onboarding cost — prices one first-year ACV at one flat margin, and leaves out ramp, attrition, seasonality and the sales-cycle lag between a held demo and booked ARR. It is planning arithmetic on the numbers you type; nothing is read from a CRM, dialer or ledger and nothing is uploaded."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>B2B SDR outbound economics &amp; quota capacity calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · B2B SDR outbound economics &amp; quota capacity · no login · runs in your browser</p>
+    <h1>4 SDRs at 50 dials a day: 36 held demos, 9 closed deals, $180,000 new ARR — 125.0% of quota and a $117,000 net outbound contribution a month</h1>
+    <p class="lede">A team of <strong>4</strong> SDRs at <strong>$6,500</strong> fully loaded each plus <strong>$1,000</strong> of tooling dials <strong>50</strong> times a day over <strong>20</strong> selling days — <strong>4,000</strong> dials a month. At <strong>8.0%</strong> connect that is <strong>320</strong> conversations; at a <strong>15.0%</strong> meeting rate <strong>48</strong> booked meetings; at <strong>75.0%</strong> show <strong>36</strong> held demos; at <strong>25.0%</strong> close <strong>9.00</strong> closed-won deals. At a <strong>$20,000</strong> ACV that is <strong>$180,000.00</strong> of new ARR — <strong>125.0%</strong> of a 4 × <strong>$36,000</strong> = <strong>$144,000.00</strong> quota. Outbound cost is <strong>$27,000.00</strong> a month: <strong>$750.00</strong> a held demo (<strong>3.75%</strong> of ACV), <strong>$3,000.00</strong> CAC and <strong>2.25</strong> months payback. New-ARR gross margin of <strong>$144,000.00</strong> less the outbound cost is a <strong>$117,000.00</strong> net outbound contribution a month (<strong>$1,404,000</strong> a year). This calculator turns twelve inputs — SDRs, cost per SDR, tooling, dials per day, selling days, connect rate, meeting rate, show rate, close rate, ACV, gross margin and quota per SDR — into quota attainment, cost per held demo, CAC payback, net outbound contribution, the dial ladder, ten levers, five gates and Fix #1.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">4 SDRs · 50 dials a day · $36,000 quota — clears all five gates</button>
+      <button class="preset" type="button" data-preset="quotaShort">Quota set high · $48,000 new ARR a SDR</button>
+      <button class="preset" type="button" data-preset="connectLow">Weak dial quality · 6.5% connect rate</button>
+      <button class="preset" type="button" data-preset="showLow">No-show leak · 65% show rate</button>
+      <button class="preset" type="button" data-preset="costHigh">Expensive reps · $9,000 a SDR</button>
+      <button class="preset" type="button" data-preset="marginThin">Thin margin · 10% gross margin</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The team and its activity</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="sdrs">SDRs on the team <span>SDRs</span></label>
+            <input id="sdrs" type="number" min="1" max="1000" step="1" value="4" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="costPerSdr">Cost per SDR <span>$ a month, fully loaded</span></label>
+            <input id="costPerSdr" type="number" min="0" max="1000000" step="500" value="6500" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="toolCost">Tooling, data &amp; dialer <span>$ a month</span></label>
+            <input id="toolCost" type="number" min="0" max="1000000" step="100" value="1000" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="dialsPerDay">Dials per SDR a day <span>dials</span></label>
+            <input id="dialsPerDay" type="number" min="1" max="1000" step="5" value="50" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="workdays">Selling days a month <span>days</span></label>
+            <input id="workdays" type="number" min="1" max="31" step="1" value="20" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="connectRate">Dial-to-conversation rate <span>% of dials</span></label>
+            <input id="connectRate" type="number" min="0" max="100" step="0.5" value="8" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The funnel</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="meetingRate">Conversation-to-meeting rate <span>% of conversations</span></label>
+            <input id="meetingRate" type="number" min="0" max="100" step="1" value="15" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="showRate">Show rate <span>% of booked meetings</span></label>
+            <input id="showRate" type="number" min="0" max="100" step="1" value="75" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="closeRate">Held-demo close rate <span>% of held demos</span></label>
+            <input id="closeRate" type="number" min="0" max="100" step="1" value="25" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="acv">Average contract value <span>$ first-year ACV</span></label>
+            <input id="acv" type="number" min="0.01" max="10000000" step="1000" value="20000" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The deal and the quota</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="marginRate">Gross margin on the contract <span>%</span></label>
+            <input id="marginRate" type="number" min="0" max="100" step="1" value="80" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="quotaPerSdr">Quota per SDR <span>$ new ARR a month</span></label>
+            <input id="quotaPerSdr" type="number" min="0" max="10000000" step="1000" value="36000" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Dials</b> = SDRs × dials a day × selling days; <b>conversations</b> = dials × connect rate; <b>booked meetings</b> = conversations × meeting rate; <b>held demos</b> = booked meetings × show rate; <b>closed-won deals</b> = held demos × close rate; <b>new ARR</b> = deals × ACV. <b>Team quota</b> = SDRs × quota per SDR; <b>quota attainment</b> = new ARR ÷ team quota; <b>pipeline coverage</b> = booked meetings × ACV ÷ team quota. <b>Outbound cost</b> = SDRs × cost per SDR + tooling; <b>cost per held demo</b> = outbound cost ÷ held demos, as a % of ACV; <b>CAC</b> = outbound cost ÷ closed-won deals; <b>outbound cost ratio</b> = outbound cost ÷ new ARR. <b>New-ARR gross margin</b> = new ARR × gross margin; <b>net outbound contribution</b> = new-ARR gross margin − outbound cost; <b>monthly gross margin per customer</b> = ACV × gross margin ÷ 12; <b>CAC payback</b> = CAC ÷ monthly gross margin per customer. A gate passes while quota attainment is 100% or more, the connect rate is 7% of dials or more, the show rate is 70% of booked meetings or more, the cost per held demo is 5% of ACV or less and CAC payback is 12 months or less.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-net"><div class="k">Net outbound contribution</div><div class="v" id="st-net">—</div><div class="s" id="st-net-s">—</div></div>
+          <div class="stat" id="stat-arr"><div class="k">New ARR a month</div><div class="v" id="st-arr">—</div><div class="s" id="st-arr-s">—</div></div>
+          <div class="stat" id="stat-quota"><div class="k">Quota attainment</div><div class="v" id="st-quota">—</div><div class="s" id="st-quota-s">—</div></div>
+          <div class="stat" id="stat-held"><div class="k">Held demos a month</div><div class="v" id="st-held">—</div><div class="s" id="st-held-s">—</div></div>
+          <div class="stat" id="stat-cph"><div class="k">Cost per held demo</div><div class="v" id="st-cph">—</div><div class="s" id="st-cph-s">—</div></div>
+          <div class="stat" id="stat-cac"><div class="k">CAC per won deal</div><div class="v" id="st-cac">—</div><div class="s" id="st-cac-s">—</div></div>
+          <div class="stat" id="stat-pay"><div class="k">CAC payback</div><div class="v" id="st-pay">—</div><div class="s" id="st-pay-s">—</div></div>
+          <div class="stat" id="stat-year"><div class="k">Annual net outbound contribution</div><div class="v" id="st-year">—</div><div class="s" id="st-year-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Where the $144,000.00 new-ARR gross margin goes — net outbound contribution, SDR cost and tooling</h2>
+        <div class="chart" id="stack-chart">—</div>
+        <p class="calc-note" id="stack-note">—</p>
+
+        <h2 style="margin-top:20px">Net outbound contribution at each dials-per-SDR-per-day pace — 20 to 100 dials, 50 dials a day is yours</h2>
+        <div class="chart" id="dial-chart">—</div>
+        <p class="calc-note" id="dial-note">—</p>
+
+        <h2 style="margin-top:20px">The outbound P&amp;L — per month and per year</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Per month</th><th class="hide-sm">Per year</th><th class="hide-sm">% of new-ARR margin</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The dial ladder — 20 to 100 dials per SDR per day, one step at a time</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Dials/day</th><th>New ARR</th><th class="hide-sm">Held demos</th><th class="hide-sm">Cost per held</th><th>Net a month</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The unit economics of one month and one year</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="unit-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="unit-body"><tr><td colspan="2">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="unit-note">—</p>
+
+        <h2 style="margin-top:20px">What would hit 100% of quota, the 5% cost-per-held rail and the 12-month payback rail</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">A $117,000.00 net outbound contribution a month still depends on the paid pipeline that feeds the dials. <b>Ad Profit OS</b> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row and judges every campaign and creative <b>SCALE / KEEP / CUT</b>, with an 8:00 digest in your inbox. Put this month’s <b>$27,000.00</b> of outbound cost, <b>$180,000.00</b> of new ARR and <b>80.0%</b> margin into the Setup tab to see what each deal can afford to spend on demand generation. <b>$29 Solo / $49 Agency</b>, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter, in US dollars. SDRs, cost per SDR, tooling, dials per day, selling days, connect rate, meeting rate, show rate, close rate, ACV, gross margin and quota per SDR are your own read of the team and the funnel. The calculator does not read your CRM, your dialer or your ledger; it runs one month at one blended funnel and one blended ACV. Press a preset to see a worked month, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A B2B outbound SDR team is a factory with four machines in a row: dials, conversations, held demos and closed deals. Most teams count the top of the funnel and argue about the bottom. On the calculator’s default, <b>4</b> SDRs at <b>$6,500</b> a month each plus <b>$1,000</b> of tooling dial <b>50</b> times a day over <b>20</b> selling days: <b>4,000</b> dials. At <b>8.0%</b> connect that is <b>320</b> conversations; at a <b>15.0%</b> meeting rate <b>48</b> booked meetings; at <b>75.0%</b> show <b>36</b> held demos; at <b>25.0%</b> close <b>9.00</b> closed-won deals. At a <b>$20,000</b> ACV that is <b>$180,000.00</b> of new ARR — <b>125.0%</b> of a 4 × <b>$36,000</b> = <b>$144,000.00</b> quota. Outbound cost is <b>$27,000.00</b> a month: <b>$750.00</b> a held demo (<b>3.75%</b> of ACV), <b>$3,000.00</b> CAC and <b>2.25</b> months payback. New-ARR gross margin of <b>$144,000.00</b> less the outbound cost is a <b>$117,000.00</b> net outbound contribution a month — <b>81.3%</b> of the margin, <b>$1,404,000</b> a year.</p>
+
+    <p>The numbers below come from one fictional outbound month — the calculator’s default — and the five presets beside it, each built around a different way an SDR team stops paying for itself. Every figure is printed on the page, so you can argue with it.</p>
+
+    <h2>What the 4,000-dial month returns: $180,000.00 of new ARR, $750.00 a held demo, $117,000.00 net outbound contribution</h2>
+    <p>Start at the dialer. <b>4</b> SDRs × <b>50</b> dials × <b>20</b> days = <b>4,000</b> dials a month, <b>1,000</b> dials a SDR (<b>250</b> a week). At <b>8.0%</b> connect that is <b>320</b> conversations; at a <b>15.0%</b> meeting rate <b>48</b> booked meetings; at <b>75.0%</b> show <b>36</b> held demos — <b>9</b> a SDR, <b>111.1</b> dials for every held demo. At <b>25.0%</b> close that is <b>9.00</b> closed-won deals, <b>2.25</b> a SDR. At <b>$20,000.00</b> an ACV, <b>$180,000.00</b> of new ARR — <b>$45,000.00</b> per SDR against a <b>$36,000.00</b> quota: <b>125.0%</b>, <b>$36,000.00</b> ahead. Booked-demo pipeline is <b>$960,000.00</b> (<b>6.67×</b> the quota) and held-demo pipeline <b>$720,000.00</b> (<b>5.00×</b>).</p>
+    <p>Then the cost. <b>4</b> SDRs × <b>$6,500.00</b> + <b>$1,000.00</b> of tooling = <b>$27,000.00</b> a month. Divide it through the funnel: <b>$6.75</b> a dial, <b>$84.38</b> a conversation, <b>$562.50</b> a booked meeting, <b>$750.00</b> a held demo — <b>3.75%</b> of the <b>$20,000.00</b> ACV — and <b>$3,000.00</b> per closed-won deal. Outbound cost is <b>15.00%</b> of the <b>$180,000.00</b> of new ARR. A customer at <b>$20,000.00</b> and <b>80.0%</b> gross margin is worth <b>$1,333.33</b> of gross margin a month, so the <b>$3,000.00</b> CAC is repaid in <b>2.25</b> months.</p>
+    <p>What is left is the number to run the team on. New-ARR gross margin of <b>$180,000.00</b> × <b>80.0%</b> = <b>$144,000.00</b>, less <b>$27,000.00</b> of outbound cost = <b>$117,000.00</b> of net outbound contribution a month — <b>$1,404,000</b> a year, <b>81.3%</b> of the margin and <b>65.00%</b> of the new ARR. What it costs is <b>$27,000.00</b>; what it returns is <b>$180,000.00</b> of new ARR — <b>$6.67</b> of new ARR and <b>$4.33</b> of net contribution for every dollar of outbound cost.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">dials = SDRs × dials a day × selling days · conversations = dials × connect rate · booked meetings = conversations × meeting rate · held demos = booked × show rate · closed-won deals = held demos × close rate · new ARR = deals × ACV<br>team quota = SDRs × quota per SDR · quota attainment = new ARR ÷ team quota · outbound cost = SDRs × cost per SDR + tooling<br>cost per held demo = outbound cost ÷ held demos · CAC = outbound cost ÷ deals · outbound cost ratio = outbound cost ÷ new ARR<br>new-ARR gross margin = new ARR × gross margin · net outbound contribution = new-ARR gross margin − outbound cost · CAC payback = CAC ÷ (ACV × gross margin ÷ 12)</p>
+
+    <h2>The outbound P&amp;L: $144,000.00 of new-ARR margin, $26,000.00 of SDR cost, $1,000.00 of tooling, $117,000.00 net</h2>
+    <p><b>Adding it back up:</b> $117,000.00 of net outbound contribution + $26,000.00 of SDR cost + $1,000.00 of tooling = the <b>$144,000.00</b> new-ARR gross margin. Nothing is missing and nothing is counted twice. The <b>$180,000.00</b> of new ARR is <b>9.00</b> closed-won deals × <b>$20,000.00</b>; at <b>80.0%</b> gross margin it is worth <b>$144,000.00</b>; the team’s quota of <b>4 × $36,000.00 = $144,000.00</b> is met with <b>$36,000.00</b> to spare.</p>
+    <p>Across the year — <b>108</b> closed-won deals, <b>$2,160,000</b> of new ARR and <b>$1,728,000</b> of new-ARR gross margin — that is <b>$312,000</b> of SDR cost, <b>$12,000</b> of tooling, <b>$324,000</b> of outbound cost and <b>$1,404,000</b> of net outbound contribution. SDR cost takes <b>18.1%</b> of the new-ARR margin, tooling <b>0.7%</b>, the net <b>81.3%</b>. A held demo costs <b>$750.00</b> (<b>3.75%</b> of ACV), a booked meeting <b>$562.50</b>, a conversation <b>$84.38</b> and a dial <b>$6.75</b>.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">outbound cost = SDR cost + tooling · cost per held demo = outbound cost ÷ held demos · cost per held demo % of ACV = cost per held demo ÷ ACV<br>outbound cost ratio = outbound cost ÷ new ARR · net outbound contribution = new-ARR gross margin − outbound cost<br>pipeline coverage = booked meetings × ACV ÷ team quota · quota gap = new ARR − team quota · capacity quota per SDR = new ARR ÷ SDRs</p>
+
+    <h2>The levers: a 40-dial quota pace, an $8,750.00 cost-per-SDR ceiling, a $15,000.00 ACV floor, a 15.0% margin floor, a $45,000.00 quota per SDR</h2>
+    <p>Each lever is the same arithmetic solved for one number with everything else as entered. At <b>100%</b> of the <b>$144,000.00</b> quota the team needs <b>28.8</b> held demos a month (you are at 36), <b>40.0</b> dials per SDR per day (you are at 50.0), a connect rate of <b>6.4%</b> (8.0%), a meeting rate of <b>12.0%</b> (15.0%), a show rate of <b>60.0%</b> (75.0%) and a close rate of <b>20.0%</b> (25.0%). At the 5% cost-per-held rail the outbound cost can be <b>$36,000.00</b> a month: <b>$8,750.00</b> a SDR (you pay $6,500.00), <b>$10,000.00</b> of tooling (you pay $1,000.00) or an ACV of <b>$15,000.00</b> at this cost (you are at $20,000.00). At the 12-month payback rail the gross margin has to be <b>15.0%</b> (you are at 80.0%), and at 100% attainment the same funnel carries a quota of <b>$45,000.00</b> a SDR (you set $36,000.00).</p>
+    <p>The dial ladder shows the same thing from the other side. Hold the rates, the ACV, the margin, the cost and the quota, and change only the dials per SDR per day. At 20 dials the month returns <b>$30,600.00</b> on <b>$72,000.00</b> of new ARR and <b>14.4</b> held demos — SHORT, because new ARR is only 50.0% of quota and a held demo costs 9.38% of ACV. At 30 dials <b>$59,400.00</b>, SHORT. At 40 dials the month returns <b>$88,200.00</b> and is CLEAR: <b>$144,000.00</b> of new ARR is 100.0% of quota and a held demo costs 4.69% of ACV. Your 50 dials are <b>$117,000.00</b> — YOURS. At 60 dials <b>$145,800.00</b>, at 80 <b>$203,400.00</b> and at 100 <b>$261,000.00</b>. Every extra dial per SDR per day turns <b>80</b> dials into <b>6.4</b> conversations, <b>0.96</b> booked meetings, <b>0.72</b> held demos and <b>0.18</b> deals — <b>+$3,600.00</b> of new ARR and <b>+$2,880.00</b> of net outbound contribution a month.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">min held demos at quota = (team quota ÷ ACV) ÷ close rate · min dials per SDR per day at quota = min held demos ÷ (connect × meeting × show) ÷ (SDRs × selling days)<br>min connect rate at quota = connect rate × (team quota ÷ new ARR) · max cost per SDR at the 5% rail = (held demos × 5% × ACV − tooling) ÷ SDRs<br>min ACV at the 5% rail = outbound cost ÷ (held demos × 5%) · min gross margin at the 12-month rail = CAC ÷ ACV · max quota per SDR at 100% = new ARR ÷ SDRs</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails the month on five checks: <b>quota attainment ≥ 100% · connect rate ≥ 7% of dials · show rate ≥ 70% of booked meetings · cost per held demo ≤ 5% of ACV · CAC payback ≤ 12 months</b>. On the default all five pass — 125.0% ≥ 100; 8.0% ≥ 7; 75.0% ≥ 70; 3.75% ≤ 5; 2.25 ≤ 12 — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. Quota comes first: the whole point of the team is new ARR against the number the company set. Then the connect rate — whether the dials reach a human at all. Then the show rate — whether a booked meeting actually happens. Then the cost per held demo — whether the pipeline is paid for at a sane price against the ACV it can produce. Only then CAC payback — whether the margin the deal carries repays the cost inside a year. And under <b>20 held demos</b> a month is <b>thin data</b>: the arithmetic holds, but one deal moves the numbers.</p>
+    <p>Why those lines: 100% of quota is the only line a sales team is already measured on; a 7% dial-to-conversation rate is the floor of a list with verified numbers and a reason to pick up; 70% of booked meetings showing is what disciplined confirmation buys; a held demo that costs 5% of the ACV leaves room for the AE, onboarding and the margin; and a 12-month CAC payback is the usual ceiling for a small B2B team that funds growth from its own cash. Change any one input and the verdict moves in that fixed order, and the page names the first failing gate in the pill and writes the fix into Fix #1.</p>
+    <p>The quota gate is the one that bites a team given a number the funnel cannot carry. On the $48,000-a-SDR preset quota is <b>$192,000.00</b> and new ARR is <b>$180,000.00</b> — <b>93.8%</b>, <b>$12,000.00</b> (<b>0.60</b> deals) short. Every other rail passes and the month still returns <b>$117,000.00</b> net. Closing the gap takes <b>2.4</b> more held demos = <b>267</b> more dials (<b>3.3</b> a SDR a day), or a connect rate of 8.5%, a show rate of 80.0% or a close rate of 26.7%.</p>
+    <p>The connect gate is the one that bites a list that has gone stale. On the 6.5% connect preset <b>260</b> conversations from 4,000 dials against the 7% line of <b>280</b>: <b>39</b> booked, <b>29.3</b> held, <b>7.31</b> deals, <b>$146,250.00</b> new ARR — <b>101.6%</b> of quota, so the month scrapes by on the other four gates. The 20 missing conversations are worth <b>$11,250.00</b> of new ARR a month (<b>$135,000</b> a year).</p>
+    <p>The show gate is the one that bites a team that books and forgets. On the 65% show preset <b>31.2</b> of 48 booked meetings are held against the 70% line of <b>33.6</b>: <b>7.80</b> deals and <b>$156,000.00</b> new ARR, <b>108.3%</b> of quota. The <b>2.4</b> missing held demos are <b>0.60</b> deals and <b>$12,000.00</b> of new ARR a month.</p>
+    <p>The cost gate is the one that bites a team that has priced its reps above its deals. On the $9,000-a-SDR preset outbound cost is <b>$37,000.00</b> and a held demo costs <b>$1,027.78</b> = <b>5.14%</b> of the <b>$20,000.00</b> ACV against the 5% rail of <b>$1,000.00</b> — <b>$1,000.00</b> a month over. The rail holds at <b>$8,750.00</b> a SDR, at an ACV of <b>$20,555.56</b> or at 60 dials a day (<b>$135,800.00</b> net, CLEAR).</p>
+    <p>The payback gate is the one that bites a thin-margin product. On the 10% gross margin preset a customer is worth <b>$20,000.00 × 10.0% ÷ 12 = $166.67</b> of gross margin a month, so the <b>$3,000.00</b> CAC takes <b>18.00</b> months to repay — <b>6.00</b> months over the rail. The rail holds at a <b>15.0%</b> gross margin or a CAC of <b>$2,000.00</b>. New-ARR gross margin of <b>$18,000.00</b> is less than the <b>$27,000.00</b> outbound cost: net outbound contribution is <b>−$9,000.00</b> a month.</p>
+
+    <h2>Six months, six verdicts</h2>
+    <ul>
+      <li><b>4 SDRs — 50 dials a day, 8% connect, 75% show, 25% close, $20,000 ACV, 80% margin, $36,000 quota (default).</b> 4,000 dials · 320 conversations · 48 booked · 36 held · 9.00 deals = <b>$180,000.00</b> new ARR (<b>125.0%</b> of the $144,000.00 quota) · outbound cost <b>$27,000.00</b> = 15.00% of new ARR · <b>$750.00</b> a held demo (3.75% of ACV) · <b>$3,000.00</b> CAC at <b>2.25</b> months · <b>$117,000.00</b> net outbound contribution a month (<b>$1,404,000</b> a year). <b>5 of 5 gates</b>.</li>
+      <li><b>Quota set high — $48,000 new ARR a SDR.</b> Quota $192,000.00 vs <b>$180,000.00</b> new ARR = <b>93.8%</b> · <b>$12,000.00</b> (0.60 deals) short · net unchanged at $117,000.00 · closing it takes 2.4 more held demos = 267 dials (3.3 a SDR a day). <b>4 of 5 gates</b> — quota attainment.</li>
+      <li><b>Weak dial quality — 6.5% connect rate.</b> 260 conversations from 4,000 dials (line 280) · 39 booked · <b>29.3 held</b> · 7.31 deals · <b>$146,250.00</b> new ARR = <b>101.6%</b> of quota · cost per held demo $923.08 = 4.62% of ACV · net <b>$90,000.00</b> · the 7% line adds 20 conversations = <b>+$11,250.00 a month</b>. <b>4 of 5 gates</b> — connect rate.</li>
+      <li><b>No-show leak — 65% show rate.</b> <b>31.2 of 48 booked</b> held (line 33.6) · 7.80 deals · <b>$156,000.00</b> new ARR = <b>108.3%</b> of quota · cost per held demo $865.38 = 4.33% of ACV · net <b>$97,800.00</b> · the 70% line adds 2.4 held demos = <b>+$12,000.00 a month</b>. <b>4 of 5 gates</b> — show rate.</li>
+      <li><b>Expensive reps — $9,000 a SDR.</b> Outbound cost <b>$37,000.00</b> · cost per held demo <b>$1,027.78 = 5.14% of ACV</b> (rail $1,000.00, $1,000.00 a month over) · CAC $4,111.11 at 3.08 months · net <b>$107,000.00</b> · the rail holds at $8,750.00 a SDR or an ACV of $20,555.56. <b>4 of 5 gates</b> — cost per held demo.</li>
+      <li><b>Thin margin — 10% gross margin.</b> Monthly gross margin per customer <b>$166.67</b> · CAC <b>$3,000.00</b> → <b>18.00 months payback</b> (rail 12) · new-ARR margin $18,000.00 − $27,000.00 cost = <b>−$9,000.00</b> net · the rail holds at a 15.0% margin or a $2,000.00 CAC. <b>4 of 5 gates</b> — CAC payback.</li>
+    </ul>
+
+    <h2>Where the $144,000.00 new-ARR gross margin goes</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Line</th><th>Per month</th><th class="hide-sm">Per year</th><th class="hide-sm">% of new-ARR margin</th><th>Sign</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">Booked-demo pipeline — 48 booked meetings × $20,000.00</td><td>$960,000.00</td><td class="hide-sm">—</td><td class="hide-sm">666.7%</td><td>base</td></tr>
+          <tr><td class="wrap">Held-demo pipeline — 36 held demos × $20,000.00</td><td>$720,000.00</td><td class="hide-sm">—</td><td class="hide-sm">500.0%</td><td>base</td></tr>
+          <tr><td class="wrap">New ARR closed — 9.00 closed-won deals × $20,000.00</td><td>$180,000.00</td><td class="hide-sm">$2,160,000</td><td class="hide-sm">125.0%</td><td>base</td></tr>
+          <tr><td class="wrap">New-ARR gross margin — $180,000.00 × 80.0%</td><td>$144,000.00</td><td class="hide-sm">$1,728,000</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr><td class="wrap">SDR cost — 4 SDRs × $6,500.00</td><td>$26,000.00</td><td class="hide-sm">$312,000</td><td class="hide-sm">18.1%</td><td>−</td></tr>
+          <tr><td class="wrap">Tooling, data &amp; dialer</td><td>$1,000.00</td><td class="hide-sm">$12,000</td><td class="hide-sm">0.7%</td><td>−</td></tr>
+          <tr><td class="wrap">Outbound cost — SDR cost + tooling</td><td>$27,000.00</td><td class="hide-sm">$324,000</td><td class="hide-sm">18.8%</td><td>net</td></tr>
+          <tr class="is-now"><td class="wrap">Net outbound contribution — new-ARR gross margin − outbound cost</td><td>$117,000.00</td><td class="hide-sm">$1,404,000</td><td class="hide-sm">81.3%</td><td>net</td></tr>
+          <tr><td class="wrap">Team quota — 4 SDRs × $36,000.00</td><td>$144,000.00</td><td class="hide-sm">$1,728,000</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr><td class="wrap">New ARR over quota — $180,000.00 − $144,000.00</td><td>$36,000.00</td><td class="hide-sm">$432,000</td><td class="hide-sm">25.0%</td><td>+</td></tr>
+          <tr><td class="wrap">Cost per held demo — $27,000.00 ÷ 36 held</td><td>$750.00</td><td class="hide-sm">—</td><td class="hide-sm">—</td><td>−</td></tr>
+          <tr><td class="wrap">Cost per closed-won deal (CAC) — $27,000.00 ÷ 9.00 deals</td><td>$3,000.00</td><td class="hide-sm">$36,000</td><td class="hide-sm">—</td><td>−</td></tr>
+          <tr><td class="wrap">Cost per booked meeting — $27,000.00 ÷ 48 booked</td><td>$562.50</td><td class="hide-sm">—</td><td class="hide-sm">—</td><td>−</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read it in two blocks. The funnel: 48 booked meetings × $20,000.00 is $960,000.00 of booked-demo pipeline (666.7% of the margin), 36 held demos × $20,000.00 is $720,000.00 (500.0%), and 9.00 closed-won deals × $20,000.00 is <b>$180,000.00</b> of new ARR (125.0%) — <b>$144,000.00</b> of gross margin at 80.0%. Then the cost: SDR cost of <b>$26,000.00</b> (18.1%), tooling of <b>$1,000.00</b> (0.7%) and <b>$27,000.00</b> of outbound cost (18.8%), leaving <b>$117,000.00</b> of net outbound contribution (81.3%). The team quota is $144,000.00 and the month is $36,000.00 over it; a held demo costs $750.00 (3.75% of ACV), a booked meeting $562.50 and a closed-won deal $3,000.00.</p>
+
+    <h2>The dial ladder</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Dials/day</th><th>New ARR</th><th class="hide-sm">Held demos</th><th class="hide-sm">Cost per held</th><th>Net a month</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>20</td><td>$72,000.00</td><td class="hide-sm">14.4</td><td class="hide-sm">9.38%</td><td>$30,600.00</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>30</td><td>$108,000.00</td><td class="hide-sm">21.6</td><td class="hide-sm">6.25%</td><td>$59,400.00</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>40</td><td>$144,000.00</td><td class="hide-sm">28.8</td><td class="hide-sm">4.69%</td><td>$88,200.00</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr class="is-now"><td><b>50</b></td><td>$180,000.00</td><td class="hide-sm">36</td><td class="hide-sm">3.75%</td><td>$117,000.00</td><td><span class="read read--mid">YOURS</span></td></tr>
+          <tr><td>60</td><td>$216,000.00</td><td class="hide-sm">43.2</td><td class="hide-sm">3.13%</td><td>$145,800.00</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>80</td><td>$288,000.00</td><td class="hide-sm">57.6</td><td class="hide-sm">2.34%</td><td>$203,400.00</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>100</td><td>$360,000.00</td><td class="hide-sm">72</td><td class="hide-sm">1.88%</td><td>$261,000.00</td><td><span class="read read--open">CLEAR</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The ladder holds everything except the dials per SDR per day. At 20 dials the month returns $30,600.00 on $72,000.00 of new ARR and 14.4 held demos — SHORT: new ARR is 50.0% of quota and a held demo costs 9.38% of ACV. At 30 dials $59,400.00 — SHORT. At 40 dials $88,200.00 — CLEAR, the first pace that reaches 100.0% of quota with a held demo at 4.69% of ACV. Your 50 dials are $117,000.00 — YOURS. At 60 dials $145,800.00; 80 dials $203,400.00; 100 dials $261,000.00. Every extra dial per SDR per day adds 0.18 of a deal, $3,600.00 of new ARR and $2,880.00 of net outbound contribution a month.</p>
+
+    <h2>Six months, six verdicts — side by side</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Month</th><th>Attainment</th><th>Cost per held</th><th class="hide-sm">% of ACV</th><th>Net a month</th><th class="hide-sm">Payback</th><th>Gates</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">4 SDRs · 50 dials · $36,000 quota (default)</td><td>125.0%</td><td>$750.00</td><td>3.75%</td><td>$117,000.00</td><td>2.25</td><td>5 of 5</td></tr>
+          <tr><td class="wrap">Quota set high · $48,000 a SDR</td><td>93.8%</td><td>$750.00</td><td>3.75%</td><td>$117,000.00</td><td>2.25</td><td>4 of 5</td></tr>
+          <tr><td class="wrap">Weak dial quality · 6.5% connect</td><td>101.6%</td><td>$923.08</td><td>4.62%</td><td>$90,000.00</td><td>2.77</td><td>4 of 5</td></tr>
+          <tr><td class="wrap">No-show leak · 65% show rate</td><td>108.3%</td><td>$865.38</td><td>4.33%</td><td>$97,800.00</td><td>2.60</td><td>4 of 5</td></tr>
+          <tr><td class="wrap">Expensive reps · $9,000 a SDR</td><td>125.0%</td><td>$1,027.78</td><td>5.14%</td><td>$107,000.00</td><td>3.08</td><td>4 of 5</td></tr>
+          <tr><td class="wrap">Thin margin · 10% gross margin</td><td>125.0%</td><td>$750.00</td><td>3.75%</td><td>−$9,000.00</td><td>18.00</td><td>4 of 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>All six months hold the dials, selling days, connect rate, meeting rate, show rate, close rate, ACV and margin at the default and change one input. The first clears the line. The other five each fail exactly one gate: quota attainment, the connect rate, the show rate, the cost per held demo and CAC payback — in the order the verdict reads them.</p>
+
+    <h2>How the two charts read</h2>
+    <p>The first chart splits the $144,000.00 new-ARR gross margin into three bars: the $117,000.00 you keep as net outbound contribution (green), the $26,000.00 of SDR cost (dark) and the $1,000.00 of tooling (blue). The three add back up to the gross margin. When the margin goes negative — the 10% margin preset — the green bar turns red and the same outbound cost is paid out of margin that is not there.</p>
+    <p>The second chart is the dial ladder as bars: net outbound contribution at 20, 30, 40, 50, 60, 80 and 100 dials per SDR per day. Green bars clear all five gates at that pace, red bars fall short, and the amber bar is your 50.0 dials a day. The value above each bar is the monthly net outbound contribution; a label with a minus sign is a pace where outbound cost outruns the margin.</p>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not know your SDRs, cost per SDR, dials a day, connect rate, show rate, close rate, ACV or quota. Every number is one you type.</li>
+      <li>It runs one blended funnel: one connect rate, one show rate, one close rate across every SDR and every segment. Rep-to-rep differences and segment mix are absorbed into the averages.</li>
+      <li>It counts SDR cost and tooling only. Account-executive time, marketing, events and onboarding cost are not in the outbound cost — add them to the cost per SDR if you want a full-CAC view.</li>
+      <li>ACV is one first-year figure and gross margin is one flat rate. Multi-year contracts, expansion and tiered pricing are not modelled.</li>
+      <li>It does not model ramp (a new SDR at 40% of full productivity), attrition, seasonality or the sales-cycle lag between a held demo and booked ARR.</li>
+      <li>It is planning arithmetic, not a CRM forecast: the five gate lines are heuristics exposed on the page so you can argue with them.</li>
+    </ul>
+
+    <h2>Run it on your own numbers</h2>
+    <p>The calculator is free and runs in the browser: type the SDRs, cost per SDR, tooling, dials per day, selling days, connect rate, meeting rate, show rate, close rate, ACV, gross margin and quota per SDR — and read quota attainment, held demos, cost per held demo, CAC, payback, net outbound contribution, the dial ladder, ten levers, five gates and Fix #1. Copy share link puts all 12 inputs in the URL; Copy CSV, Copy JSON and Copy Markdown hand the result to a spreadsheet, a script or a board deck; Print summary opens a one-page A4 view with both charts, the ledger, the ladder, the levers and the three checks.</p>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — forty-two free calculators, builders and checkers plus five Apify actors</a>
+    <a href="agency-client-profit-calculator.html"><span>Free calculator</span>Agency client profit &amp; retainer calculator — what a B2B retainer really leaves</a>
+    <a href="retention-ltv-payback-calculator.html"><span>Free calculator</span>Email/SMS retention &amp; LTV payback calculator — what a customer is worth</a>
+    <a href="referral-program-cac-calculator.html"><span>Free calculator</span>Referral program, reward cost &amp; referred-customer CAC calculator</a>
+    <a href="ad-spend-allocation-optimizer.html"><span>Free calculator</span>Ad spend allocation &amp; channel mix optimizer — where the next $1 goes</a>
+    <a href="podcast-youtube-sponsorship-cpm-brand-deal-calculator.html"><span>Free calculator</span>Podcast &amp; YouTube sponsorship CPM &amp; brand-deal ROI calculator</a>
+    <a href="webinar-live-shopping-product-drop-funnel-calculator.html"><span>Free calculator</span>Webinar, live-shopping &amp; product-drop funnel economics calculator</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel</p>
+    <h2>4,000 dials a month is $27,000.00 of outbound cost. The workbook is the check when the next deal meets paid demand.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row: SCALE, KEEP or CUT on 7, 14 and 30 days per campaign and creative, a fatigue date, a test planner, and an HTML digest in your inbox at 8:00 every morning. Put this month’s $27,000.00 of outbound cost, $180,000.00 of new ARR and 80.0% margin into the Setup tab: your break-even CPA is the number the paid pipeline that feeds the next 4,000 dials has to beat. <strong>$29 Solo / $49 Agency</strong>, instant download, 30-day refund. <a href="../products/ad-profit-suite.html">The Ad Profit Suite</a> bundles it with the Creative Test Autopilot, Competitor Ad Teardown Kit and Retention &amp; LTV OS for $89 Solo / $109 Agency.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (one store) or $49 Agency (up to 5 client accounts, white-label Looker Studio setup guide). The checkout always shows the current price; 30-day refund.</p>
+  </div>
+</div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How do you calculate SDR outbound economics and quota capacity?</summary><div class="a"><p>Walk the funnel from the dialer to new ARR, price the outbound cost against it, then compare new ARR to the quota. Dials = SDRs × dials a day × selling days; conversations = dials × connect rate; booked meetings = conversations × meeting rate; held demos = booked × show rate; closed-won deals = held demos × close rate; new ARR = deals × ACV; team quota = SDRs × quota per SDR; outbound cost = SDRs × cost per SDR + tooling; cost per held demo = outbound cost ÷ held demos; CAC = outbound cost ÷ deals; CAC payback = CAC ÷ (ACV × gross margin ÷ 12); net outbound contribution = new ARR × gross margin − outbound cost. On the default: 4 × 50 × 20 = 4,000 dials → 320 conversations → 48 booked → 36 held → 9.00 deals × $20,000 = $180,000 new ARR against a $144,000 quota (125.0%); $27,000 of outbound cost = $750 a held demo (3.75% of ACV), $3,000 CAC and 2.25 months payback; net outbound contribution $117,000 a month.</p></div></details>
+      <details><summary>What is a good cost per held demo for B2B outbound?</summary><div class="a"><p>The page draws the rail at 5% of the ACV. On the default $27,000.00 of outbound cost ÷ 36 held demos = $750.00 a held demo — 3.75% of the $20,000.00 ACV. On the $9,000-a-SDR preset outbound cost is $37,000.00 and a held demo costs $1,027.78 = 5.14% of ACV, $1,000.00 a month over the $36,000.00 the rail allows: it holds at $8,750.00 a SDR, at an ACV of $20,555.56 or at 60 dials a day. Outbound cost is 15.00% of new ARR on the default.</p></div></details>
+      <details><summary>What is a good SDR connect rate?</summary><div class="a"><p>The page draws the line at 7% of dials. On the default 8.0% of 4,000 dials = 320 conversations. On the 6.5% preset 4,000 dials give 260 conversations — 20 short of the 280 the line needs — which leaves 29.3 held demos, 7.31 deals and $146,250.00 of new ARR, only 101.6% of the $144,000.00 quota. The 20 missing conversations are 2.25 held demos, 0.56 deals and $11,250.00 of new ARR a month ($135,000 a year).</p></div></details>
+      <details><summary>What is a good show rate for booked sales meetings?</summary><div class="a"><p>The page draws the line at 70% of booked meetings. On the default 48 booked × 75.0% = 36 held demos. On the 65% preset 31.2 of 48 booked meetings are held — 2.4 short of the 33.6 the line needs — leaving 7.80 deals and $156,000.00 of new ARR (108.3% of quota). The 2.4 missing held demos are 0.60 deals and $12,000.00 of new ARR a month ($144,000 a year).</p></div></details>
+      <details><summary>How do you calculate CAC payback for SDR-sourced deals?</summary><div class="a"><p>CAC = outbound cost ÷ closed-won deals; monthly gross margin per customer = ACV × gross margin ÷ 12; payback = CAC ÷ that monthly margin. On the default $27,000.00 ÷ 9.00 = $3,000.00 CAC, and $20,000.00 × 80.0% ÷ 12 = $1,333.33 a month, so payback is 2.25 months. On the 10% gross margin preset the margin is $166.67 a month and the same $3,000.00 CAC takes 18.00 months against the 12-month rail; the rail holds at a 15.0% gross margin or a CAC of $2,000.00.</p></div></details>
+      <details><summary>How do you set quota per SDR from the funnel?</summary><div class="a"><p>Work backward from what the funnel carries at 100% attainment. On the default new ARR is $180,000.00 across 4 SDRs = $45,000.00 a SDR, against the $36,000.00 quota set — 125.0% attainment. At a $48,000.00 quota ($192,000.00 a month) the same funnel reaches 93.8% and is $12,000.00 (0.60 deals) short; closing the gap takes 2.4 more held demos = 267 more dials (3.3 a SDR a day), or a connect rate of 8.5%, a show rate of 80.0% or a close rate of 26.7%.</p></div></details>
+      <details><summary>How do you read the dial ladder?</summary><div class="a"><p>It holds the rates, ACV, margin, cost and quota fixed and changes only the dials per SDR per day from 20 to 100, adding your own pace. At 20 dials the month returns $30,600.00 on $72,000.00 of new ARR and 14.4 held demos — SHORT; at 30 $59,400.00 — SHORT; at 40 $88,200.00 — CLEAR, the first pace at 100.0% of quota with a held demo at 4.69% of ACV; your 50 dials are $117,000.00 — YOURS; at 60 $145,800.00; 80 $203,400.00; 100 $261,000.00. Every extra dial per SDR per day adds $3,600.00 of new ARR and $2,880.00 of net outbound contribution a month.</p></div></details>
+      <details><summary>What does the 5% cost-per-held rail and the 12-month payback rail mean?</summary><div class="a"><p>They are the two guards on how the funnel is paid for. The 5% rail: a held demo should cost no more than 5% of the ACV it can produce — $1,000.00 on a $20,000.00 ACV — so the AE, onboarding and margin still fit. At the default the rail allows $36,000.00 of outbound cost: $8,750.00 a SDR, $10,000.00 of tooling, or an ACV floor of $15,000.00 at this cost. The 12-month rail: the CAC has to be repaid within a year of gross margin — payback at the default is 2.25 months, it holds while gross margin is 15.0% or more (80.0% entered) and while the CAC is $16,000.00 or less ($3,000.00 entered).</p></div></details>
+      <details><summary>What happens to the number when the team misses quota?</summary><div class="a"><p>The page names quota attainment first and writes the gap in the units the team can act on: $12,000.00 is 0.60 deals, 2.4 held demos and 267 dials (3.3 a SDR a day) at the entered rates. Under 20 held demos a month the month is thin data — the five gates can pass as arithmetic, but one deal is a large share of the volume and the month should be treated as a pilot. On a 2-SDR team at the default rates, 18 held demos and 4.50 deals give $90,000.00 of new ARR and 5 of 5 gates, but the verdict reads THIN DATA.</p></div></details>
+      <details><summary>What does the calculator not model?</summary><div class="a"><p>It runs one blended funnel (one connect, meeting, show and close rate across reps and segments), counts SDR cost and tooling only — no AE time, marketing, events or onboarding cost — prices one first-year ACV at one flat margin, and leaves out ramp, attrition, seasonality and the sales-cycle lag between a held demo and booked ARR. It is planning arithmetic on the numbers you type; nothing is read from a CRM, dialer or ledger and nothing is uploaded.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the SDRs, cost per SDR, tooling, dials per day, selling days, connect rate, meeting rate, show rate, close rate, ACV, gross margin and quota per SDR you enter. One month, one blended funnel and one blended ACV.</p>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 42 free tools + 5 actors</a></li>
+          <li><a href="b2b-sdr-outbound-economics-quota-capacity-calculator.html">B2B SDR outbound economics &amp; quota capacity calculator (free)</a></li>
+          <li><a href="loyalty-points-liability-breakage-redemption-margin-calculator.html">Loyalty points liability, breakage &amp; redemption margin calculator (free)</a></li>
+          <li><a href="support-cost-per-ticket-ai-deflection-csat-calculator.html">Support cost per ticket, AI deflection &amp; CSAT retention calculator (free)</a></li>
+          <li><a href="pod-apparel-size-curve-returns-liquidation-calculator.html">Print-on-demand size-curve, return &amp; liquidation margin calculator (free)</a></li>
+          <li><a href="pop-up-shop-trade-show-booth-roi-calculator.html">Pop-up shop &amp; trade-show booth ROI calculator (free)</a></li>
+          <li><a href="podcast-youtube-sponsorship-cpm-brand-deal-calculator.html">Podcast &amp; YouTube sponsorship CPM &amp; brand-deal calculator (free)</a></li>
+          <li><a href="webinar-live-shopping-product-drop-funnel-calculator.html">Webinar, live-shopping &amp; product-drop funnel economics calculator (free)</a></li>
+          <li><a href="packaging-dim-weight-freight-cube-calculator.html">Packaging, DIM weight &amp; freight cube utilization calculator (free)</a></li>
+          <li><a href="wholesale-linesheet-distributor-margin-msrp-calculator.html">Wholesale line-sheet, distributor margin &amp; MSRP stack calculator (free)</a></li>
+          <li><a href="crowdfunding-preorder-fulfilment-cash-flow-calculator.html">Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator (free)</a></li>
+          <li><a href="email-sms-send-cadence-fatigue-calculator.html">Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator (free)</a></li>
+          <li><a href="google-ads-search-waste-negative-keyword-calculator.html">Google Ads search waste, negative-keyword savings &amp; blended CPA calculator (free)</a></li>
+          <li><a href="amazon-fba-fee-tacos-margin-calculator.html">Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator (free)</a></li>
+          <li><a href="referral-program-cac-calculator.html">Referral program, reward cost &amp; referred-customer CAC calculator (free)</a></li>
+          <li><a href="failed-payment-recovery-dunning-calculator.html">Failed payment recovery, dunning &amp; involuntary churn calculator (free)</a></li>
+          <li><a href="wholesale-net-terms-factoring-calculator.html">Wholesale net-terms, early-pay discount &amp; factoring calculator (free)</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail cost calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · B2B SDR OUTBOUND ECONOMICS &amp; QUOTA CAPACITY CALCULATOR</p>
+  <p class="pr-title">The outbound P&amp;L, the dial ladder and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The month</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-stack"></div>
+    <div class="chart" id="pr-dial"></div>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Line</th><th>Per month</th><th>Per year</th><th>% of margin</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+    <table><thead><tr><th>Dials/day</th><th>New ARR</th><th>Net a month</th><th>Cost/held</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="pr-unit"></tbody></table>
+    <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. One month, one blended funnel and one blended ACV. hmadae.github.io/tools/b2b-sdr-outbound-economics-quota-capacity-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function p1(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−') + '%';
+  }
+  function num(x, d){
+    if (d == null) d = 0;
+    if (x == null || !isFinite(x)) return '—';
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−');
+  }
+  function cents(x, d){
+    if (d == null) d = 1;
+    if (x == null || !isFinite(x)) return '—';
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−') + '¢';
+  }
+  function ints(x){ return grp(Math.round(x)); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+  function people(x){
+    if (x == null || !isFinite(x)) return '—';
+    if (Math.abs(x - Math.round(x)) < 1e-9) return ints(x);
+    var t = Math.abs(x).toFixed(1);
+    var neg = x < 0 && t !== '0.0';
+    var s = t.split('.');
+    s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s.join('.');
+  }
+
+  var FIELD_IDS = ['sdrs', 'costPerSdr', 'toolCost', 'dialsPerDay', 'workdays', 'connectRate',
+    'meetingRate', 'showRate', 'closeRate', 'acv', 'marginRate', 'quotaPerSdr'];
+  var INT_FIELDS = ['sdrs', 'workdays'];
+  var MAXV = {sdrs: 1000, costPerSdr: 1000000, toolCost: 1000000, dialsPerDay: 1000,
+    workdays: 31, connectRate: 100, meetingRate: 100, showRate: 100, closeRate: 100,
+    acv: 10000000, marginRate: 100, quotaPerSdr: 10000000};
+  var MINV = {sdrs: 1, costPerSdr: 0, toolCost: 0, dialsPerDay: 1, workdays: 1, connectRate: 0,
+    meetingRate: 0, showRate: 0, closeRate: 0, acv: 0.01, marginRate: 0, quotaPerSdr: 0};
+
+  var QUOTA_LINE = 100.0;
+  var CONNECT_LINE = 7.0;
+  var SHOW_LINE = 70.0;
+  var HELD_COST_LINE = 5.0;
+  var PAYBACK_LINE = 12.0;
+  var MIN_HELD = 20.0;
+  var EPS = 1e-9;
+
+  var PRESETS = {
+    healthy: {sdrs: 4, costPerSdr: 6500, toolCost: 1000, dialsPerDay: 50, workdays: 20,
+      connectRate: 8, meetingRate: 15, showRate: 75, closeRate: 25, acv: 20000, marginRate: 80, quotaPerSdr: 36000},
+    quotaShort: {sdrs: 4, costPerSdr: 6500, toolCost: 1000, dialsPerDay: 50, workdays: 20,
+      connectRate: 8, meetingRate: 15, showRate: 75, closeRate: 25, acv: 20000, marginRate: 80, quotaPerSdr: 48000},
+    connectLow: {sdrs: 4, costPerSdr: 6500, toolCost: 1000, dialsPerDay: 50, workdays: 20,
+      connectRate: 6.5, meetingRate: 15, showRate: 75, closeRate: 25, acv: 20000, marginRate: 80, quotaPerSdr: 36000},
+    showLow: {sdrs: 4, costPerSdr: 6500, toolCost: 1000, dialsPerDay: 50, workdays: 20,
+      connectRate: 8, meetingRate: 15, showRate: 65, closeRate: 25, acv: 20000, marginRate: 80, quotaPerSdr: 36000},
+    costHigh: {sdrs: 4, costPerSdr: 9000, toolCost: 1000, dialsPerDay: 50, workdays: 20,
+      connectRate: 8, meetingRate: 15, showRate: 75, closeRate: 25, acv: 20000, marginRate: 80, quotaPerSdr: 36000},
+    marginThin: {sdrs: 4, costPerSdr: 6500, toolCost: 1000, dialsPerDay: 50, workdays: 20,
+      connectRate: 8, meetingRate: 15, showRate: 75, closeRate: 25, acv: 20000, marginRate: 10, quotaPerSdr: 36000}
+  };
+
+  var WATCH = 'quota attainment ≥ 100% · connect rate ≥ 7% of dials · show rate ≥ 70% of booked meetings · cost per held demo ≤ 5% of ACV · CAC payback ≤ 12 months';
+  var GATE_ALL = WATCH;
+
+  var LADDER_DIALS = [20, 30, 40, 50, 60, 80, 100];
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    return o;
+  }
+
+  function ladderAt(M, d){
+    var I = M.inp;
+    var cr = I.connectRate / 100, mr = I.meetingRate / 100, sr = I.showRate / 100, cl = I.closeRate / 100, m = I.marginRate / 100;
+    var acv = I.acv;
+    var dials = M.sdrs * d * M.workdays;
+    var conversations = dials * cr;
+    var booked = conversations * mr;
+    var held = booked * sr;
+    var deals = held * cl;
+    var newArr = deals * acv;
+    var attainmentPct = M.teamQuota > 1e-12 ? newArr * 100 / M.teamQuota : null;
+    var cphPct = (held * acv) > 1e-12 ? M.totalCost * 100 / (held * acv) : null;
+    var cac = deals > 1e-12 ? M.totalCost / deals : null;
+    var mm = acv * m / 12;
+    var payback = (cac != null && mm > 1e-12) ? cac / mm : null;
+    var netContribution = newArr * m - M.totalCost;
+    var g1 = attainmentPct != null && attainmentPct >= QUOTA_LINE - EPS;
+    var g2 = I.connectRate >= CONNECT_LINE - EPS;
+    var g3 = I.showRate >= SHOW_LINE - EPS;
+    var g4 = cphPct != null && cphPct <= HELD_COST_LINE + EPS;
+    var g5 = payback != null && payback <= PAYBACK_LINE + EPS;
+    var clear = !!(g1 && g2 && g3 && g4 && g5);
+    var yours = Math.abs(d - I.dialsPerDay) < 1e-9;
+    return {d: d, dials: dials, conversations: conversations, booked: booked, held: held,
+      deals: deals, newArr: newArr, attainmentPct: attainmentPct, cphPct: cphPct,
+      payback: payback, netContribution: netContribution,
+      yours: yours, clear: clear, g1: g1, g2: g2, g3: g3, g4: g4, g5: g5,
+      gates: (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0)};
+  }
+
+  function ladderRows(M){
+    if (!M.ok) return [];
+    var d = M.inp.dialsPerDay;
+    var vals = LADDER_DIALS.slice();
+    vals.push(d);
+    vals = vals.filter(function(v){ return v >= 1 && v <= 1000; });
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    vals.forEach(function(v){
+      if (out.length && Math.abs(v - out[out.length - 1].d) < 1e-9) return;
+      out.push(ladderAt(M, v));
+    });
+    return out;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M);
+      M.fix = fixFor(M);
+      M.checklist = buildChecklist(M);
+      M.ladder = []; M.ledger = []; M.levers = []; M.unitRows = [];
+      return M;
+    }
+    for (var i = 0; i < FIELD_IDS.length; i++){
+      var k = FIELD_IDS[i], v0 = inp[k];
+      if (typeof v0 !== 'number' || !isFinite(v0)) return bad();
+    }
+    for (var j = 0; j < FIELD_IDS.length; j++){
+      var k2 = FIELD_IDS[j];
+      if (inp[k2] > MAXV[k2] || inp[k2] < MINV[k2]) return bad();
+    }
+    for (var m0 = 0; m0 < INT_FIELDS.length; m0++){
+      var k3 = INT_FIELDS[m0];
+      if (Math.abs(inp[k3] - Math.round(inp[k3])) > 1e-9) return bad();
+    }
+
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id]; });
+    M.inp = I;
+
+    var O = Math.round(I.sdrs), W = Math.round(I.workdays);
+    var cps = I.costPerSdr, tool = I.toolCost, dpd = I.dialsPerDay;
+    var cr = I.connectRate / 100, mr = I.meetingRate / 100, sr = I.showRate / 100, cl = I.closeRate / 100;
+    var acv = I.acv, m = I.marginRate / 100, q = I.quotaPerSdr;
+
+    var dials = O * dpd * W;
+    var dialsPerSdr = dpd * W;
+    var conversations = dials * cr;
+    var conversationsPerSdr = O > 1e-12 ? conversations / O : null;
+    var booked = conversations * mr;
+    var bookedPerSdr = O > 1e-12 ? booked / O : null;
+    var held = booked * sr;
+    var heldPerSdr = O > 1e-12 ? held / O : null;
+    var dealsWon = held * cl;
+    var dealsPerSdr = O > 1e-12 ? dealsWon / O : null;
+    var newArr = dealsWon * acv;
+    var newArrPerSdr = O > 1e-12 ? newArr / O : null;
+    var teamQuota = O * q;
+    var attainmentPct = teamQuota > 1e-12 ? newArr * 100 / teamQuota : null;
+    var quotaGap = teamQuota - newArr;
+    var quotaShortArr = Math.max(0, teamQuota - newArr);
+    var quotaAheadArr = Math.max(0, newArr - teamQuota);
+    var dealsToQuota = acv > 1e-12 ? teamQuota / acv : null;
+    var dealsShort = dealsToQuota != null ? dealsToQuota - dealsWon : null;
+    var capacityQuotaPerSdr = O > 1e-12 ? newArr / O : null;
+    var pipelineBooked = booked * acv;
+    var pipelineHeld = held * acv;
+    var coverageBooked = teamQuota > 1e-12 ? pipelineBooked / teamQuota : null;
+    var coverageHeld = teamQuota > 1e-12 ? pipelineHeld / teamQuota : null;
+    var dialsPerHeld = held > 1e-12 ? dials / held : null;
+    var conversationsPerHeld = held > 1e-12 ? conversations / held : null;
+
+    var sdrCost = O * cps;
+    var totalCost = sdrCost + tool;
+    var costPerDial = dials > 1e-12 ? totalCost / dials : null;
+    var costPerConversation = conversations > 1e-12 ? totalCost / conversations : null;
+    var costPerBooked = booked > 1e-12 ? totalCost / booked : null;
+    var costPerHeld = held > 1e-12 ? totalCost / held : null;
+    var cphPctAcv = (held * acv) > 1e-12 ? totalCost * 100 / (held * acv) : null;
+    var cac = dealsWon > 1e-12 ? totalCost / dealsWon : null;
+    var cacPctAcv = (cac != null && acv > 1e-12) ? cac * 100 / acv : null;
+    var costRatioPct = newArr > 1e-12 ? totalCost * 100 / newArr : null;
+    var costPerDollarArr = newArr > 1e-12 ? totalCost / newArr : null;
+    var newArrMargin = newArr * m;
+    var netContribution = newArrMargin - totalCost;
+    var contributionPerSdr = O > 1e-12 ? netContribution / O : null;
+    var netPctArr = newArr > 1e-12 ? netContribution * 100 / newArr : null;
+    var monthlyMarginPerCustomer = acv * m / 12;
+    var paybackMonths = (cac != null && monthlyMarginPerCustomer > 1e-12) ? cac / monthlyMarginPerCustomer : null;
+
+    // ---- gate helper values / break-even levers ----
+    var heldAtQuota = (dealsToQuota != null && cl > 1e-12) ? dealsToQuota / cl : null;
+    var dialsAtQuota = (heldAtQuota != null && (cr * mr * sr) > 1e-12) ? heldAtQuota / (cr * mr * sr) : null;
+    var dialsPerSdrPerDayAtQuota = (dialsAtQuota != null && (O * W) > 1e-12) ? dialsAtQuota / (O * W) : null;
+    var connectAtQuota = null, meetingAtQuota = null, showAtQuota = null, closeAtQuota = null;
+    if (newArr > 1e-12){
+      var ratio = teamQuota / newArr;
+      if (I.connectRate * ratio <= 100 + 1e-9) connectAtQuota = I.connectRate * ratio;
+      if (I.meetingRate * ratio <= 100 + 1e-9) meetingAtQuota = I.meetingRate * ratio;
+      if (I.showRate * ratio <= 100 + 1e-9) showAtQuota = I.showRate * ratio;
+      if (I.closeRate * ratio <= 100 + 1e-9) closeAtQuota = I.closeRate * ratio;
+    }
+
+    var heldCostRail = acv * HELD_COST_LINE / 100;
+    var maxTotalCostAtRail = held * heldCostRail;
+    var maxCostPerSdrAtRail = O > 1e-12 ? (maxTotalCostAtRail - tool) / O : null;
+    if (maxCostPerSdrAtRail != null && maxCostPerSdrAtRail < 0) maxCostPerSdrAtRail = null;
+    var maxToolCostAtRail = maxTotalCostAtRail - sdrCost;
+    if (maxToolCostAtRail < 0) maxToolCostAtRail = null;
+    var minAcvAtRail = held > 1e-12 ? totalCost / (held * HELD_COST_LINE / 100) : null;
+    var minMarginAtPaybackRail = (cac != null && acv > 1e-12) ? cac * 100 / acv : null;
+    if (minMarginAtPaybackRail != null && minMarginAtPaybackRail > 100 + 1e-9) minMarginAtPaybackRail = null;
+    var maxCacAtPaybackRail = acv * m;
+    var maxQuotaPerSdrAt100 = capacityQuotaPerSdr;
+
+    var quotaShortMargin = quotaShortArr * m;
+    var quotaShortDeals = quotaShortArr > 0 && acv > 1e-12 ? quotaShortArr / acv : 0;
+    var quotaShortHeld = quotaShortDeals && cl > 1e-12 ? quotaShortDeals / cl : 0;
+    var quotaShortDials = quotaShortHeld && (cr * mr * sr) > 1e-12 ? quotaShortHeld / (cr * mr * sr) : 0;
+    var quotaShortDialsPerSdr = quotaShortDials && (O * W) > 1e-12 ? quotaShortDials / (O * W) : 0;
+
+    var connectShortPts = Math.max(0, CONNECT_LINE - I.connectRate);
+    var conversationsAtConnectLine = dials * CONNECT_LINE / 100;
+    var extraConversationsAtLine = Math.max(0, conversationsAtConnectLine - conversations);
+    var extraHeldAtConnectLine = extraConversationsAtLine * mr * sr;
+    var extraDealsAtConnectLine = extraHeldAtConnectLine * cl;
+    var extraNewArrAtConnectLine = extraDealsAtConnectLine * acv;
+
+    var showShortPts = Math.max(0, SHOW_LINE - I.showRate);
+    var heldAtShowLine = booked * SHOW_LINE / 100;
+    var extraHeldAtShowLine = Math.max(0, heldAtShowLine - held);
+    var extraDealsAtShowLine = extraHeldAtShowLine * cl;
+    var extraNewArrAtShowLine = extraDealsAtShowLine * acv;
+
+    var costOverRail = totalCost - maxTotalCostAtRail;
+    var cphOverRailPct = cphPctAcv != null ? cphPctAcv - HELD_COST_LINE : null;
+    var cphOverPerHeld = costPerHeld != null ? costPerHeld - heldCostRail : null;
+    var costOverPerSdr = O > 1e-12 ? costOverRail / O : null;
+
+    var paybackOver = paybackMonths != null ? paybackMonths - PAYBACK_LINE : null;
+    var marginShortPts = minMarginAtPaybackRail != null ? minMarginAtPaybackRail - I.marginRate : null;
+
+    // ---- gates ----
+    var g1 = attainmentPct != null && attainmentPct >= QUOTA_LINE - EPS;
+    var g2 = I.connectRate >= CONNECT_LINE - EPS;
+    var g3 = I.showRate >= SHOW_LINE - EPS;
+    var g4 = cphPctAcv != null && cphPctAcv <= HELD_COST_LINE + EPS;
+    var g5 = paybackMonths != null && paybackMonths <= PAYBACK_LINE + EPS;
+
+    M.sdrs = O; M.workdays = W; M.dials = dials; M.dialsPerSdr = dialsPerSdr;
+    M.conversations = conversations; M.conversationsPerSdr = conversationsPerSdr;
+    M.booked = booked; M.bookedPerSdr = bookedPerSdr; M.held = held; M.heldPerSdr = heldPerSdr;
+    M.dealsWon = dealsWon; M.dealsPerSdr = dealsPerSdr; M.newArr = newArr; M.newArrPerSdr = newArrPerSdr;
+    M.teamQuota = teamQuota; M.attainmentPct = attainmentPct; M.quotaGap = quotaGap;
+    M.quotaShortArr = quotaShortArr; M.quotaAheadArr = quotaAheadArr; M.dealsToQuota = dealsToQuota;
+    M.dealsShort = dealsShort; M.capacityQuotaPerSdr = capacityQuotaPerSdr;
+    M.pipelineBooked = pipelineBooked; M.pipelineHeld = pipelineHeld;
+    M.coverageBooked = coverageBooked; M.coverageHeld = coverageHeld;
+    M.dialsPerHeld = dialsPerHeld; M.conversationsPerHeld = conversationsPerHeld;
+    M.sdrCost = sdrCost; M.totalCost = totalCost; M.costPerDial = costPerDial;
+    M.costPerConversation = costPerConversation; M.costPerBooked = costPerBooked;
+    M.costPerHeld = costPerHeld; M.cphPctAcv = cphPctAcv; M.cac = cac; M.cacPctAcv = cacPctAcv;
+    M.costRatioPct = costRatioPct; M.costPerDollarArr = costPerDollarArr;
+    M.newArrMargin = newArrMargin; M.netContribution = netContribution;
+    M.contributionPerSdr = contributionPerSdr; M.netPctArr = netPctArr;
+    M.monthlyMarginPerCustomer = monthlyMarginPerCustomer; M.paybackMonths = paybackMonths;
+    M.heldAtQuota = heldAtQuota; M.dialsAtQuota = dialsAtQuota;
+    M.dialsPerSdrPerDayAtQuota = dialsPerSdrPerDayAtQuota;
+    M.connectAtQuota = connectAtQuota; M.meetingAtQuota = meetingAtQuota;
+    M.showAtQuota = showAtQuota; M.closeAtQuota = closeAtQuota;
+    M.heldCostRail = heldCostRail; M.maxTotalCostAtRail = maxTotalCostAtRail;
+    M.maxCostPerSdrAtRail = maxCostPerSdrAtRail; M.maxToolCostAtRail = maxToolCostAtRail;
+    M.minAcvAtRail = minAcvAtRail; M.minMarginAtPaybackRail = minMarginAtPaybackRail;
+    M.maxCacAtPaybackRail = maxCacAtPaybackRail; M.maxQuotaPerSdrAt100 = maxQuotaPerSdrAt100;
+    M.quotaShortMargin = quotaShortMargin; M.quotaShortDeals = quotaShortDeals;
+    M.quotaShortHeld = quotaShortHeld; M.quotaShortDials = quotaShortDials;
+    M.quotaShortDialsPerSdr = quotaShortDialsPerSdr;
+    M.connectShortPts = connectShortPts; M.conversationsAtConnectLine = conversationsAtConnectLine;
+    M.extraConversationsAtLine = extraConversationsAtLine;
+    M.extraHeldAtConnectLine = extraHeldAtConnectLine; M.extraDealsAtConnectLine = extraDealsAtConnectLine;
+    M.extraNewArrAtConnectLine = extraNewArrAtConnectLine;
+    M.showShortPts = showShortPts; M.heldAtShowLine = heldAtShowLine;
+    M.extraHeldAtShowLine = extraHeldAtShowLine; M.extraDealsAtShowLine = extraDealsAtShowLine;
+    M.extraNewArrAtShowLine = extraNewArrAtShowLine;
+    M.costOverRail = costOverRail; M.cphOverRailPct = cphOverRailPct; M.cphOverPerHeld = cphOverPerHeld;
+    M.costOverPerSdr = costOverPerSdr; M.paybackOver = paybackOver; M.marginShortPts = marginShortPts;
+    M.yearDials = dials * 12; M.yearConversations = conversations * 12; M.yearBooked = booked * 12;
+    M.yearHeld = held * 12; M.yearDeals = dealsWon * 12; M.yearNewArr = newArr * 12;
+    M.yearTeamQuota = teamQuota * 12; M.yearSdrCost = sdrCost * 12; M.yearToolCost = tool * 12;
+    M.yearTotalCost = totalCost * 12; M.yearNewArrMargin = newArrMargin * 12;
+    M.yearNetContribution = netContribution * 12;
+    M.g1 = g1; M.g2 = g2; M.g3 = g3; M.g4 = g4; M.g5 = g5;
+    M.gates = (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0);
+
+    M.ladder = ladderRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    M.ledger = ledgerRows(M);
+    M.levers = leverRows(M);
+    M.unitRows = unitRows(M);
+    return M;
+  }
+
+  function shareOf(M, x){
+    var base = M.newArrMargin;
+    if (x == null || base == null || base <= 1e-12) return '—';
+    return p1(x / base * 100, 1);
+  }
+
+  function ledgerRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    var over = M.newArr - M.teamQuota;
+    return [
+      ['Booked-demo pipeline — ' + people(M.booked) + ' booked meetings × ' + usd(I.acv, 2),
+        usd(M.pipelineBooked, 2), '—', shareOf(M, M.pipelineBooked), 'base'],
+      ['Held-demo pipeline — ' + people(M.held) + ' held demos × ' + usd(I.acv, 2),
+        usd(M.pipelineHeld, 2), '—', shareOf(M, M.pipelineHeld), 'base'],
+      ['New ARR closed — ' + num(M.dealsWon, 2) + ' closed-won deals × ' + usd(I.acv, 2),
+        usd(M.newArr, 2), usd(M.yearNewArr), shareOf(M, M.newArr), 'base'],
+      ['New-ARR gross margin — ' + usd(M.newArr, 2) + ' × ' + p1(I.marginRate, 1),
+        usd(M.newArrMargin, 2), usd(M.yearNewArrMargin), shareOf(M, M.newArrMargin), 'base'],
+      ['SDR cost — ' + ints(M.sdrs) + ' SDRs × ' + usd(I.costPerSdr, 2),
+        usd(M.sdrCost, 2), usd(M.yearSdrCost), shareOf(M, M.sdrCost), 'cut'],
+      ['Tooling, data & dialer', usd(I.toolCost, 2), usd(M.yearToolCost), shareOf(M, I.toolCost), 'cut'],
+      ['Outbound cost — SDR cost + tooling', usd(M.totalCost, 2), usd(M.yearTotalCost), shareOf(M, M.totalCost), 'net'],
+      ['Net outbound contribution — new-ARR gross margin − outbound cost', usd(M.netContribution, 2),
+        usd(M.yearNetContribution), shareOf(M, M.netContribution), 'net'],
+      ['Team quota — ' + ints(M.sdrs) + ' SDRs × ' + usd(I.quotaPerSdr, 2),
+        usd(M.teamQuota, 2), usd(M.yearTeamQuota), shareOf(M, M.teamQuota), 'base'],
+      ['New ARR over quota — ' + usd(M.newArr, 2) + ' − ' + usd(M.teamQuota, 2),
+        usd(over, 2), usd(over * 12), shareOf(M, over), over >= 0 ? 'plus' : 'cut'],
+      ['Cost per held demo — ' + usd(M.totalCost, 2) + ' ÷ ' + people(M.held) + ' held',
+        usd(M.costPerHeld, 2), '—', '—', 'cut'],
+      ['Cost per closed-won deal (CAC) — ' + usd(M.totalCost, 2) + ' ÷ ' + num(M.dealsWon, 2) + ' deals',
+        usd(M.cac, 2), M.cac != null ? usd(M.cac * 12) : '—', '—', 'cut'],
+      ['Cost per booked meeting — ' + usd(M.totalCost, 2) + ' ÷ ' + people(M.booked) + ' booked',
+        usd(M.costPerBooked, 2), '—', '—', 'cut']
+    ];
+  }
+
+  function leverRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    function lb(v, fmt){ return v != null ? fmt(v) : 'none'; }
+    return [
+      ['Min held demos a month at quota', lb(M.heldAtQuota, function(v){ return num(v, 1); }), people(M.held)],
+      ['Min dials per SDR per day at quota', lb(M.dialsPerSdrPerDayAtQuota, function(v){ return num(v, 1); }), num(I.dialsPerDay, 1)],
+      ['Min connect rate at quota', lb(M.connectAtQuota, function(v){ return p1(v, 1); }), p1(I.connectRate, 1)],
+      ['Min meeting rate at quota', lb(M.meetingAtQuota, function(v){ return p1(v, 1); }), p1(I.meetingRate, 1)],
+      ['Min show rate at quota', lb(M.showAtQuota, function(v){ return p1(v, 1); }), p1(I.showRate, 1)],
+      ['Min close rate at quota', lb(M.closeAtQuota, function(v){ return p1(v, 1); }), p1(I.closeRate, 1)],
+      ['Max cost per SDR at the 5% cost-per-held rail', lb(M.maxCostPerSdrAtRail, function(v){ return usd(v, 2); }), usd(I.costPerSdr, 2)],
+      ['Min ACV at the 5% cost-per-held rail', lb(M.minAcvAtRail, function(v){ return usd(v, 2); }), usd(I.acv, 2)],
+      ['Min gross margin at the 12-month payback rail', lb(M.minMarginAtPaybackRail, function(v){ return p1(v, 1); }), p1(I.marginRate, 1)],
+      ['Max quota per SDR at 100% attainment', lb(M.maxQuotaPerSdrAt100, function(v){ return usd(v, 2); }), usd(I.quotaPerSdr, 2)]
+    ];
+  }
+
+  function unitRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    var cover = (M.coverageBooked == null ? '—' : num(M.coverageBooked, 2) + '× booked') + ' / ' +
+      (M.coverageHeld == null ? '—' : num(M.coverageHeld, 2) + '× held');
+    var r1 = ints(M.sdrs) + ' SDRs × ' + num(I.dialsPerDay, 1) + ' dials × ' + ints(M.workdays) +
+      ' days = ' + ints(M.dials) + ' dials a month · ' + ints(M.dialsPerSdr) +
+      ' dials per SDR · ' + ints(I.dialsPerDay * 5) + ' dials a week';
+    var r2 = ints(M.dials) + ' dials × ' + p1(I.connectRate, 1) + ' connect = ' +
+      people(M.conversations) + ' conversations = ' + people(M.conversationsPerSdr) + ' per SDR';
+    var r3 = people(M.conversations) + ' conversations × ' + p1(I.meetingRate, 1) + ' = ' +
+      people(M.booked) + ' booked meetings = ' + people(M.bookedPerSdr) + ' per SDR (' +
+      num(M.bookedPerSdr / 4, 1) + ' a week)';
+    var r4 = people(M.booked) + ' booked × ' + p1(I.showRate, 1) + ' show = ' + people(M.held) +
+      ' held demos = ' + people(M.heldPerSdr) + ' per SDR (' + num(M.heldPerSdr / 4, 1) +
+      ' a week) · ' + num(M.dialsPerHeld, 1) + ' dials per held demo';
+    var r5 = people(M.held) + ' held × ' + p1(I.closeRate, 1) + ' close = ' + num(M.dealsWon, 2) +
+      ' closed-won deals = ' + num(M.dealsPerSdr, 2) + ' per SDR';
+    var r6 = num(M.dealsWon, 2) + ' × ' + usd(I.acv, 2) + ' = ' + usd(M.newArr, 2) +
+      ' a month (' + usd(M.yearNewArr) + ' a year) · ' + usd(M.newArrPerSdr, 2) + ' per SDR';
+    var r7 = ints(M.sdrs) + ' × ' + usd(I.quotaPerSdr, 2) + ' = ' + usd(M.teamQuota, 2) +
+      ' team quota → ' + p1(M.attainmentPct, 1) + ' attainment · ' + usd(Math.abs(M.quotaGap), 2) +
+      (M.quotaGap <= 0 ? ' ahead' : ' short') + ' · pipeline coverage ' + cover;
+    var r8 = ints(M.sdrs) + ' × ' + usd(I.costPerSdr, 2) + ' + ' + usd(I.toolCost, 2) + ' = ' +
+      usd(M.totalCost, 2) + ' = ' + p1(M.costRatioPct, 2) + ' of new ARR · ' +
+      usd(M.costPerHeld, 2) + ' per held demo (' + p1(M.cphPctAcv, 2) + ' of ACV) · ' +
+      usd(M.costPerBooked, 2) + ' per booked meeting · ' + usd(M.cac, 2) + ' per won deal';
+    var r9 = usd(M.cac, 2) + ' CAC ÷ ' + usd(M.monthlyMarginPerCustomer, 2) +
+      ' monthly gross margin per customer (' + usd(I.acv, 2) + ' × ' + p1(I.marginRate, 1) +
+      ' ÷ 12) = ' + num(M.paybackMonths, 2) + ' months · rail ' + num(PAYBACK_LINE, 0) + ' months';
+    var r10 = usd(M.newArr, 2) + ' × ' + p1(I.marginRate, 1) + ' − ' + usd(M.totalCost, 2) +
+      ' = ' + usd(M.netContribution, 2) + ' a month · ' + usd(M.yearNetContribution) +
+      ' a year · ' + p1(M.netPctArr, 2) + ' of new ARR';
+    var r11 = num(M.yearDeals, 0) + ' deals a year · ' + usd(M.yearNewArr) + ' new ARR · ' +
+      usd(M.yearNewArrMargin) + ' gross margin · ' + usd(M.yearTotalCost) +
+      ' outbound cost · ' + usd(M.yearNetContribution) + ' net outbound contribution';
+    return [
+      ['Team & activity', r1],
+      ['Conversations', r2],
+      ['Meetings booked', r3],
+      ['Meetings held', r4],
+      ['Deals won', r5],
+      ['New ARR', r6],
+      ['Quota & attainment', r7],
+      ['Outbound cost', r8],
+      ['CAC payback', r9],
+      ['Net outbound contribution', r10],
+      ['Annual (12 months)', r11]
+    ];
+  }
+
+  function classify(M){
+    if (!M.ok){
+      M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var I = M.inp, v;
+    if (!M.g1){
+      v = {pill: 'QUOTA SHORT — ' + usd(M.newArr, 2) + ' NEW ARR = ' + p1(M.attainmentPct, 1) +
+        ' OF THE ' + usd(M.teamQuota, 2) + ' QUOTA · ' + usd(M.quotaShortArr, 2) +
+        ' (' + num(M.quotaShortDeals, 2) + ' DEALS) SHORT', cls: 'pill--bad', key: 'quotaShort'};
+    } else if (!M.g2){
+      v = {pill: 'DIAL QUALITY — ' + p1(I.connectRate, 1) + ' CONNECT RATE vs THE 7% LINE · ' +
+        people(M.conversations) + ' CONVERSATIONS, THE LINE NEEDS ' +
+        people(M.conversationsAtConnectLine), cls: 'pill--bad', key: 'connectLow'};
+    } else if (!M.g3){
+      v = {pill: 'NO-SHOW LEAK — ' + p1(I.showRate, 1) + ' SHOW RATE vs THE 70% LINE · ' +
+        people(M.held) + ' OF ' + people(M.booked) + ' BOOKED HELD, THE LINE NEEDS ' +
+        people(M.heldAtShowLine), cls: 'pill--warn', key: 'showLow'};
+    } else if (!M.g4){
+      v = {pill: 'EXPENSIVE DEMOS — ' + usd(M.costPerHeld, 2) + ' PER HELD DEMO = ' +
+        p1(M.cphPctAcv, 1) + ' OF ACV vs THE 5% RAIL · ' + usd(M.costOverRail, 2) + ' OVER',
+        cls: 'pill--warn', key: 'costHigh'};
+    } else if (!M.g5){
+      v = {pill: 'LONG PAYBACK — ' + num(M.paybackMonths, 1) + ' MONTHS vs THE 12-MONTH RAIL · ' +
+        usd(M.cac, 2) + ' CAC AT ' + p1(I.marginRate, 1) + ' MARGIN', cls: 'pill--warn', key: 'paybackLong'};
+    } else if (M.held < MIN_HELD - EPS){
+      v = {pill: 'THIN DATA — ONLY ' + people(M.held) + ' HELD DEMOS A MONTH (LINE 20) · 5 OF 5 GATES PASS',
+        cls: 'pill--warn', key: 'thinData'};
+    } else {
+      v = {pill: 'CLEARS THE LINE — ' + usd(M.netContribution, 0) + ' NET OUTBOUND CONTRIBUTION A MONTH · ' +
+        p1(M.attainmentPct, 1) + ' OF QUOTA · 5 OF 5 GATES', cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function breakevenList(M){
+    var bits = [];
+    if (M.connectAtQuota != null) bits.push('a connect rate of ' + p1(M.connectAtQuota, 1));
+    if (M.meetingAtQuota != null) bits.push('a meeting rate of ' + p1(M.meetingAtQuota, 1));
+    if (M.showAtQuota != null) bits.push('a show rate of ' + p1(M.showAtQuota, 1));
+    if (M.closeAtQuota != null) bits.push('a close rate of ' + p1(M.closeAtQuota, 1));
+    if (!bits.length) return 'no single conversion lever at these inputs';
+    if (bits.length === 1) return bits[0];
+    return bits.slice(0, -1).join(', ') + ' or ' + bits[bits.length - 1];
+  }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the twelve inputs — SDRs, cost per SDR, tooling, dials per day, selling days, connect rate, meeting rate, show rate, close rate, ACV, gross margin and quota per SDR',
+        text: 'Enter the SDRs on the team (whole), the fully-loaded monthly cost of one SDR ($), the sales-engagement, data and dialer cost a month ($), the dials one SDR makes per selling day, the selling days a month (whole), the dial-to-conversation rate (%), the conversation-to-booked-meeting rate (%), the booked-to-held show rate (%), the held-demo-to-closed-won close rate (%), the first-year average contract value ($), the gross margin on the contract (%) and the monthly new-ARR quota per SDR ($).',
+        watch: WATCH};
+    }
+    if (k === 'quotaShort'){
+      return {tag: 'FIX #1 · CLOSE A ' + usd(M.quotaShortArr, 2) + ' QUOTA GAP — ' + num(M.quotaShortDeals, 2) +
+          ' MORE DEALS, ' + num(M.quotaShortHeld, 1) + ' MORE HELD DEMOS OR ' + num(M.quotaShortDialsPerSdr, 1) +
+          ' MORE DIALS A SDR A DAY', pillCls: 'pill--bad',
+        title: 'Quota is ' + usd(M.teamQuota, 2) + ' — new ARR of ' + usd(M.newArr, 2) + ' reaches ' +
+          p1(M.attainmentPct, 1) + '; ' + usd(M.quotaShortArr, 2) + ' (' + num(M.quotaShortDeals, 2) +
+          ' deals) short at the current funnel',
+        text: 'New ARR is ' + usd(M.newArr, 2) + ' — ' + num(M.dealsWon, 2) + ' closed-won deals × ' +
+          usd(I.acv, 2) + ' — against a team quota of ' + usd(M.teamQuota, 2) + ' (' + ints(M.sdrs) +
+          ' SDRs × ' + usd(I.quotaPerSdr, 2) + '): ' + p1(M.attainmentPct, 1) + ', ' +
+          usd(M.quotaShortArr, 2) + ' short. The funnel is ' + ints(M.dials) + ' dials → ' +
+          people(M.conversations) + ' conversations → ' + people(M.booked) + ' booked → ' +
+          people(M.held) + ' held → ' + num(M.dealsWon, 2) + ' deals. Closing the gap at the same rates takes ' +
+          num(M.quotaShortDeals, 2) + ' more deals = ' + num(M.quotaShortHeld, 1) + ' more held demos = ' +
+          ints(M.quotaShortDials) + ' more dials (' + num(M.quotaShortDialsPerSdr, 1) + ' more dials per SDR per day), or ' +
+          breakevenList(M) + '. It is worth ' + usd(M.quotaShortMargin, 2) + ' of gross margin a month (' +
+          usd(M.quotaShortMargin * 12) + ' a year) at ' + p1(I.marginRate, 1) + '. Connect rate (' +
+          p1(I.connectRate, 1) + ' vs 7%), show rate (' + p1(I.showRate, 1) + ' vs 70%), cost per held demo (' +
+          p1(M.cphPctAcv, 1) + ' of ACV vs 5%) and CAC payback (' + num(M.paybackMonths, 1) +
+          ' months vs 12) all pass. Set quota at what the funnel can carry (' + usd(M.capacityQuotaPerSdr, 2) +
+          ' per SDR at 100%), add dials before you add headcount, and re-book the meeting-rate conversation with the weakest rep first.',
+        watch: WATCH};
+    }
+    if (k === 'connectLow'){
+      return {tag: 'FIX #1 · LIFT THE CONNECT RATE FROM ' + p1(I.connectRate, 1) + ' TO 7.0% OF DIALS — ' +
+          ints(M.extraConversationsAtLine) + ' MORE CONVERSATIONS = ' + num(M.extraDealsAtConnectLine, 2) +
+          ' MORE DEALS', pillCls: 'pill--bad',
+        title: 'Connect rate is ' + p1(I.connectRate, 1) + ' — ' + people(M.conversations) + ' conversations from ' +
+          ints(M.dials) + ' dials; the 7% line is ' + people(M.conversationsAtConnectLine) +
+          ' conversations (' + ints(M.extraConversationsAtLine) + ' more a month)',
+        text: ints(M.dials) + ' dials (' + ints(M.sdrs) + ' SDRs × ' + num(I.dialsPerDay, 1) + ' × ' +
+          ints(M.workdays) + ' days) at ' + p1(I.connectRate, 1) + ' connect = ' + people(M.conversations) +
+          ' conversations → ' + people(M.booked) + ' booked → ' + people(M.held) + ' held → ' +
+          num(M.dealsWon, 2) + ' deals → ' + usd(M.newArr, 2) + ' new ARR, ' + p1(M.attainmentPct, 1) +
+          ' of the ' + usd(M.teamQuota, 2) + ' quota. At 7.0% the same dials give ' +
+          people(M.conversationsAtConnectLine) + ' conversations: +' + ints(M.extraConversationsAtLine) +
+          ' → +' + num(M.extraHeldAtConnectLine, 2) + ' held demos → +' + num(M.extraDealsAtConnectLine, 2) +
+          ' deals → +' + usd(M.extraNewArrAtConnectLine, 2) + ' new ARR a month (' +
+          usd(M.extraNewArrAtConnectLine * 12) + ' a year). Show rate (' + p1(I.showRate, 1) +
+          ' vs 70%), cost per held demo (' + p1(M.cphPctAcv, 1) + ' of ACV vs 5%) and CAC payback (' +
+          num(M.paybackMonths, 1) + ' months vs 12) all pass; quota is at ' + p1(M.attainmentPct, 1) +
+          '. Tighten the dial list (verified mobiles, right segment, local presence), move dials into the two hours the connect rate runs highest, try a second number, and drop numbers that never connect after three attempts.',
+        watch: WATCH};
+    }
+    if (k === 'showLow'){
+      return {tag: 'FIX #1 · LIFT THE SHOW RATE FROM ' + p1(I.showRate, 1) + ' TO 70% OF BOOKED MEETINGS — ' +
+          num(M.extraHeldAtShowLine, 1) + ' MORE HELD DEMOS = ' + num(M.extraDealsAtShowLine, 2) + ' MORE DEALS',
+          pillCls: 'pill--warn',
+        title: 'Show rate is ' + p1(I.showRate, 1) + ' — ' + people(M.held) + ' of ' + people(M.booked) +
+          ' booked meetings held; the 70% line is ' + people(M.heldAtShowLine) + ' held (' +
+          num(M.extraHeldAtShowLine, 1) + ' more a month)',
+        text: people(M.conversations) + ' conversations × ' + p1(I.meetingRate, 1) + ' = ' + people(M.booked) +
+          ' booked meetings; ' + p1(I.showRate, 1) + ' show = ' + people(M.held) + ' held demos → ' +
+          num(M.dealsWon, 2) + ' deals → ' + usd(M.newArr, 2) + ' new ARR = ' + p1(M.attainmentPct, 1) +
+          ' of the ' + usd(M.teamQuota, 2) + ' quota. At a 70% show rate ' + people(M.heldAtShowLine) +
+          ' demos are held: +' + num(M.extraHeldAtShowLine, 1) + ' held → +' + num(M.extraDealsAtShowLine, 2) +
+          ' deals → +' + usd(M.extraNewArrAtShowLine, 2) + ' new ARR a month (' +
+          usd(M.extraNewArrAtShowLine * 12) + ' a year). Connect rate (' + p1(I.connectRate, 1) +
+          ' vs 7%), cost per held demo (' + p1(M.cphPctAcv, 1) + ' of ACV vs 5%) and CAC payback (' +
+          num(M.paybackMonths, 1) + ' months vs 12) all pass. Confirm the slot twice (email and calendar invite), ' +
+          'send a one-line agenda the day before, ask a qualifying question before you book, and let the rep call the no-show inside 24 hours to re-book.',
+        watch: WATCH};
+    }
+    if (k === 'costHigh'){
+      return {tag: 'FIX #1 · GET THE COST PER HELD DEMO UNDER ' + usd(M.heldCostRail, 2) + ' (' + p1(HELD_COST_LINE, 1) +
+          ' OF ACV) — ' + usd(M.costOverRail, 2) + ' A MONTH OVER THE RAIL', pillCls: 'pill--warn',
+        title: 'Cost per held demo is ' + usd(M.costPerHeld, 2) + ' — ' + usd(M.totalCost, 2) + ' ÷ ' +
+          people(M.held) + ' held = ' + p1(M.cphPctAcv, 1) + ' of the ' + usd(I.acv, 2) +
+          ' ACV; the 5% rail allows ' + usd(M.heldCostRail, 2),
+        text: ints(M.sdrs) + ' SDRs × ' + usd(I.costPerSdr, 2) + ' + ' + usd(I.toolCost, 2) +
+          ' tooling = ' + usd(M.totalCost, 2) + ' a month ÷ ' + people(M.held) + ' held demos = ' +
+          usd(M.costPerHeld, 2) + ' a demo — ' + p1(M.cphPctAcv, 1) + ' of the ' + usd(I.acv, 2) +
+          ' ACV, ' + usd(M.cphOverPerHeld, 2) + ' over the ' + usd(M.heldCostRail, 2) + ' rail (' +
+          usd(M.costOverRail, 2) + ' a month across the team). At the 5% rail the team can spend ' +
+          usd(M.maxTotalCostAtRail, 2) + ': ' + usd(M.maxCostPerSdrAtRail, 2) + ' a SDR (you pay ' +
+          usd(I.costPerSdr, 2) + '), ' + usd(M.maxToolCostAtRail, 2) + ' of tooling (you pay ' +
+          usd(I.toolCost, 2) + ') or an ACV of ' + usd(M.minAcvAtRail, 2) + ' at this cost (you are at ' +
+          usd(I.acv, 2) + '). Quota (' + p1(M.attainmentPct, 1) + '), connect rate (' +
+          p1(I.connectRate, 1) + ' vs 7%), show rate (' + p1(I.showRate, 1) + ' vs 70%) and CAC payback (' +
+          num(M.paybackMonths, 1) + ' months vs 12) all pass. Hold headcount flat and lift held demos (dials, connect rate, show rate), trim tooling to the seats you actually dial from, and price the next tier or the annual plan up toward the ACV the rail needs.',
+        watch: WATCH};
+    }
+    if (k === 'paybackLong'){
+      return {tag: 'FIX #1 · BRING CAC PAYBACK UNDER 12 MONTHS — IT NEEDS A ' + p1(M.minMarginAtPaybackRail, 1) +
+          ' GROSS MARGIN OR A ' + usd(M.maxCacAtPaybackRail, 2) + ' CAC AT THIS MARGIN', pillCls: 'pill--warn',
+        title: 'CAC payback is ' + num(M.paybackMonths, 2) + ' months — ' + usd(M.cac, 2) + ' CAC ÷ ' +
+          usd(M.monthlyMarginPerCustomer, 2) + ' of monthly gross margin at ' + p1(I.marginRate, 1) +
+          ' margin; the rail is 12 months',
+        text: usd(M.totalCost, 2) + ' of outbound cost ÷ ' + num(M.dealsWon, 2) + ' closed-won deals = ' +
+          usd(M.cac, 2) + ' of CAC a won deal. A customer is worth ' + usd(I.acv, 2) + ' × ' + p1(I.marginRate, 1) +
+          ' ÷ 12 = ' + usd(M.monthlyMarginPerCustomer, 2) + ' of gross margin a month, so the CAC takes ' +
+          num(M.paybackMonths, 2) + ' months to repay — ' + num(M.paybackOver, 2) + ' months over the 12-month rail. ' +
+          'The rail holds at a ' + p1(M.minMarginAtPaybackRail, 1) + ' gross margin (you are at ' + p1(I.marginRate, 1) +
+          ') or a CAC of ' + usd(M.maxCacAtPaybackRail, 2) + ' or less (you are at ' + usd(M.cac, 2) + '). ' +
+          'Quota (' + p1(M.attainmentPct, 1) + '), connect rate (' + p1(I.connectRate, 1) + ' vs 7%), show rate (' +
+          p1(I.showRate, 1) + ' vs 70%) and cost per held demo (' + p1(M.cphPctAcv, 1) +
+          ' of ACV vs 5%) all pass. Sell the margin, not the discount: move the mix toward the annual plan and the higher tier, count implementation and onboarding cost in the ACV, and refuse discounts below the margin the rail needs.',
+        watch: WATCH};
+    }
+    if (k === 'thinData'){
+      return {tag: 'FIX #1 · TREAT A SUB-20-HELD-DEMO MONTH AS A PILOT', pillCls: 'pill--warn',
+        title: 'Only ' + people(M.held) + ' held demos a month — under the 20-held-demo line where one deal moves the numbers',
+        text: 'At ' + people(M.held) + ' held demos a month, one closed-won deal is ' +
+          p1(100 / Math.max(M.dealsWon, 1e-9), 1) + ' of the ' + num(M.dealsWon, 2) + ' deals and the year is ' +
+          num(M.yearDeals, 0) + ' deals. The five gates pass as arithmetic (quota ' + p1(M.attainmentPct, 1) +
+          ', connect rate ' + p1(I.connectRate, 1) + ', show rate ' + p1(I.showRate, 1) +
+          ', cost per held demo ' + p1(M.cphPctAcv, 1) + ' of ACV, CAC payback ' + num(M.paybackMonths, 1) +
+          ' months), but treat the month as a pilot and re-run it once the team holds 20 demos a month.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP THE DIAL PACE, THE CONNECT RATE AND THE SHOW RATE WHERE THEY ARE', pillCls: 'pill--good',
+      title: 'Clears all five gates — ' + usd(M.netContribution, 2) + ' net outbound contribution a month, ' +
+        p1(M.attainmentPct, 1) + ' of quota, ' + usd(M.cac, 2) + ' CAC at ' + num(M.paybackMonths, 1) + ' months payback',
+      text: ints(M.dials) + ' dials a month → ' + people(M.conversations) + ' conversations → ' + people(M.booked) +
+        ' booked → ' + people(M.held) + ' held demos → ' + num(M.dealsWon, 2) + ' closed-won deals × ' +
+        usd(I.acv, 2) + ' = ' + usd(M.newArr, 2) + ' of new ARR, ' + p1(M.attainmentPct, 1) + ' of the ' +
+        usd(M.teamQuota, 2) + ' quota (' + usd(Math.abs(M.quotaGap), 2) + (M.quotaGap <= 0 ? ' ahead' : ' short') +
+        '). Outbound cost is ' + usd(M.totalCost, 2) + ' (' + ints(M.sdrs) + ' SDRs × ' + usd(I.costPerSdr, 2) +
+        ' + ' + usd(I.toolCost, 2) + ' tooling) = ' + p1(M.costRatioPct, 2) + ' of new ARR; a held demo costs ' +
+        usd(M.costPerHeld, 2) + ' (' + p1(M.cphPctAcv, 2) + ' of ACV) and CAC is ' + usd(M.cac, 2) + ' at ' +
+        num(M.paybackMonths, 2) + ' months payback. New-ARR gross margin ' + usd(M.newArrMargin, 2) + ' − outbound cost = ' +
+        usd(M.netContribution, 2) + ' a month (' + usd(M.yearNetContribution) + ' a year). Re-run when the dial pace, ' +
+        'connect rate, show rate, ACV, margin or quota moves.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return [
+        {tag: 'TEAM', text: 'SDRs 1–1,000 (whole); cost per SDR $0–$1,000,000 a month; tooling $0–$1,000,000 a month; dials per day 1–1,000; selling days 1–31 (whole).'},
+        {tag: 'FUNNEL', text: 'Connect rate 0–100%; meeting rate 0–100%; show rate 0–100%; close rate 0–100%.'},
+        {tag: 'DEAL', text: 'ACV $0.01–$10,000,000; gross margin 0–100%; quota per SDR $0–$10,000,000 a month.'}
+      ];
+    }
+    if (k === 'quotaShort'){
+      return [
+        {tag: 'QUOTA', text: p1(M.attainmentPct, 1) + ' of ' + usd(M.teamQuota, 2) + ' = ' + usd(M.newArr, 2) +
+          ' new ARR — ' + usd(M.quotaShortArr, 2) + ' (' + num(M.quotaShortDeals, 2) + ' deals) short.'},
+        {tag: 'ROOM', text: num(M.quotaShortHeld, 1) + ' more held demos = ' + ints(M.quotaShortDials) + ' more dials (' +
+          num(M.quotaShortDialsPerSdr, 1) + ' per SDR per day) → +' + usd(M.quotaShortArr, 2) + ' new ARR, ' +
+          usd(M.quotaShortMargin, 2) + ' of gross margin a month (' + usd(M.quotaShortMargin * 12) + ' a year).'},
+        {tag: 'FIX', text: 'Set quota at what the funnel carries (' + usd(M.capacityQuotaPerSdr, 2) + ' a SDR at 100%), add dials before headcount, and review the meeting rate with the weakest rep.'}
+      ];
+    }
+    if (k === 'connectLow'){
+      return [
+        {tag: 'CONNECT', text: p1(I.connectRate, 1) + ' of ' + ints(M.dials) + ' dials = ' + people(M.conversations) +
+          ' conversations — the 7% line needs ' + people(M.conversationsAtConnectLine) + '.'},
+        {tag: 'ROOM', text: '+' + ints(M.extraConversationsAtLine) + ' conversations → +' + num(M.extraHeldAtConnectLine, 2) +
+          ' held demos → +' + num(M.extraDealsAtConnectLine, 2) + ' deals → +' + usd(M.extraNewArrAtConnectLine, 2) +
+          ' new ARR a month (' + usd(M.extraNewArrAtConnectLine * 12) + ' a year).'},
+        {tag: 'FIX', text: 'Tighten the dial list (verified mobiles, right segment, local presence), dial in the two highest-connect hours and drop numbers that never connect after three attempts.'}
+      ];
+    }
+    if (k === 'showLow'){
+      return [
+        {tag: 'SHOW', text: p1(I.showRate, 1) + ' of ' + people(M.booked) + ' booked = ' + people(M.held) +
+          ' held — the 70% line needs ' + people(M.heldAtShowLine) + ' (' + num(M.extraHeldAtShowLine, 1) + ' more).'},
+        {tag: 'ROOM', text: '+' + num(M.extraHeldAtShowLine, 1) + ' held → +' + num(M.extraDealsAtShowLine, 2) + ' deals → +' +
+          usd(M.extraNewArrAtShowLine, 2) + ' new ARR a month (' + usd(M.extraNewArrAtShowLine * 12) + ' a year).'},
+        {tag: 'FIX', text: 'Confirm the slot twice (email + calendar invite), send a one-line agenda the day before, qualify before you book and call the no-show inside 24 hours to re-book.'}
+      ];
+    }
+    if (k === 'costHigh'){
+      return [
+        {tag: 'COST', text: usd(M.costPerHeld, 2) + ' per held demo = ' + p1(M.cphPctAcv, 1) + ' of the ' +
+          usd(I.acv, 2) + ' ACV — the 5% rail allows ' + usd(M.heldCostRail, 2) + '.'},
+        {tag: 'ROOM', text: usd(M.costOverRail, 2) + ' over a month — the rail holds at ' + usd(M.maxCostPerSdrAtRail, 2) +
+          ' a SDR, ' + usd(M.maxToolCostAtRail, 2) + ' of tooling or an ACV of ' + usd(M.minAcvAtRail, 2) + '.'},
+        {tag: 'FIX', text: 'Hold headcount flat and lift held demos (dials, connect rate, show rate), trim tooling to the seats you dial from and raise the next tier or annual plan toward the ACV the rail needs.'}
+      ];
+    }
+    if (k === 'paybackLong'){
+      return [
+        {tag: 'PAYBACK', text: usd(M.cac, 2) + ' CAC ÷ ' + usd(M.monthlyMarginPerCustomer, 2) + ' a month = ' +
+          num(M.paybackMonths, 2) + ' months — ' + num(M.paybackOver, 2) + ' over the 12-month rail.'},
+        {tag: 'ROOM', text: 'The rail holds at a ' + p1(M.minMarginAtPaybackRail, 1) + ' gross margin or a CAC of ' +
+          usd(M.maxCacAtPaybackRail, 2) + ' or less.'},
+        {tag: 'FIX', text: 'Move the mix to the annual plan and the higher tier, count implementation and onboarding cost in the ACV and refuse discounts below the margin the rail needs.'}
+      ];
+    }
+    if (k === 'thinData'){
+      return [
+        {tag: 'SIZE', text: people(M.held) + ' held demos a month — one deal is ' + p1(100 / Math.max(M.dealsWon, 1e-9), 1) +
+          ' of the ' + num(M.dealsWon, 2) + ' deals, under the 20-held-demo line.'},
+        {tag: 'READ', text: 'Quota ' + p1(M.attainmentPct, 1) + ' · connect ' + p1(I.connectRate, 1) + ' · show ' +
+          p1(I.showRate, 1) + ' · cost per held demo ' + p1(M.cphPctAcv, 1) + ' of ACV · payback ' +
+          num(M.paybackMonths, 1) + ' months — all five gates pass as arithmetic.'},
+        {tag: 'PILOT', text: 'Treat a sub-20-held-demo month as a pilot and re-run it once the team holds 20 demos a month.'}
+      ];
+    }
+    return [
+      {tag: 'CEILING', text: 'Quota ' + p1(M.attainmentPct, 1) + ' vs 100% · connect rate ' + p1(I.connectRate, 1) +
+        ' vs 7% · show rate ' + p1(I.showRate, 1) + ' vs 70% · cost per held demo ' + p1(M.cphPctAcv, 1) +
+        ' vs 5% of ACV · CAC payback ' + num(M.paybackMonths, 2) + ' vs 12 months.'},
+      {tag: 'LEVERS', text: 'Min dials per SDR per day at quota ' + (M.dialsPerSdrPerDayAtQuota != null ? num(M.dialsPerSdrPerDayAtQuota, 1) : 'none') +
+        ' · min connect rate at quota ' + (M.connectAtQuota != null ? p1(M.connectAtQuota, 1) : 'none') +
+        ' · max cost per SDR at the 5% rail ' + (M.maxCostPerSdrAtRail != null ? usd(M.maxCostPerSdrAtRail, 2) : 'none') +
+        ' · min ACV at the 5% rail ' + (M.minAcvAtRail != null ? usd(M.minAcvAtRail, 2) : 'none') +
+        ' · min gross margin at the 12-month rail ' + (M.minMarginAtPaybackRail != null ? p1(M.minMarginAtPaybackRail, 1) : 'none') +
+        ' · max quota per SDR at 100% ' + (M.maxQuotaPerSdrAt100 != null ? usd(M.maxQuotaPerSdrAt100, 2) : 'none') + '.'},
+      {tag: 'WATCH', text: 'Net outbound contribution ' + usd(M.netContribution, 2) + ' a month (' + usd(M.yearNetContribution, 2) +
+        ' a year) · ' + usd(M.cac, 2) + ' CAC at ' + num(M.paybackMonths, 2) + ' months payback · ' +
+        p1(M.costRatioPct, 2) + ' of new ARR spent on outbound. Re-run when the dial pace, connect rate, show rate, ACV, margin or quota moves.'}
+    ];
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: ' + GATE_ALL + '.';
+    var fails = [], I = M.inp;
+    if (!M.g1) fails.push('quota attainment (' + p1(M.attainmentPct, 1) + ' vs the 100% line)');
+    if (!M.g2) fails.push('connect rate (' + p1(I.connectRate, 1) + ' of dials vs the 7% line)');
+    if (!M.g3) fails.push('show rate (' + p1(I.showRate, 1) + ' of booked meetings vs the 70% line)');
+    if (!M.g4) fails.push('cost per held demo (' + p1(M.cphPctAcv, 1) + ' of ACV vs the 5% rail)');
+    if (!M.g5) fails.push('CAC payback (' + num(M.paybackMonths, 1) + ' months vs the 12-month rail)');
+    if (!fails.length){
+      return 'All five gates pass: quota attainment is ' + p1(M.attainmentPct, 1) + ' (line 100%), the connect rate ' +
+        p1(I.connectRate, 1) + ' of dials (line 7%), the show rate ' + p1(I.showRate, 1) +
+        ' of booked meetings (line 70%), the cost per held demo ' + p1(M.cphPctAcv, 1) +
+        ' of ACV (line 5%) and CAC payback ' + num(M.paybackMonths, 2) + ' months (under 12).';
+    }
+    return 'Fails: ' + fails.join('; ') + '. Gates: ' + GATE_ALL + '.';
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      return 'A value is out of range. Check that every input sits inside the range the form shows: SDRs 1–1,000 (whole), cost per SDR $0–$1,000,000 a month, tooling $0–$1,000,000 a month, dials per day 1–1,000, selling days 1–31 (whole), connect rate 0–100%, meeting rate 0–100%, show rate 0–100%, close rate 0–100%, ACV $0.01–$10,000,000, gross margin 0–100% and quota per SDR $0–$10,000,000 a month.';
+    }
+    var I = M.inp, k = M.classKey;
+    if (k === 'quotaShort'){
+      return 'New ARR is <b>' + usd(M.newArr, 2) + '</b> against a team quota of <b>' + usd(M.teamQuota, 2) +
+        '</b> — <b>' + p1(M.attainmentPct, 1) + '</b>, <b>' + usd(M.quotaShortArr, 2) + '</b> short. ' + people(M.held) +
+        ' held demos × <b>' + p1(I.closeRate, 1) + '</b> close = <b>' + num(M.dealsWon, 2) + '</b> deals × <b>' +
+        usd(I.acv, 2) + '</b>. The gap is <b>' + num(M.quotaShortDeals, 2) + '</b> deals and <b>' +
+        num(M.quotaShortHeld, 1) + '</b> held demos.';
+    }
+    if (k === 'connectLow'){
+      return '<b>' + people(M.conversations) + '</b> conversations from <b>' + ints(M.dials) + '</b> dials = <b>' +
+        p1(I.connectRate, 1) + '</b> connect rate. The 7% line is <b>' + people(M.conversationsAtConnectLine) +
+        '</b> conversations (<b>' + ints(M.extraConversationsAtLine) + '</b> more).';
+    }
+    if (k === 'showLow'){
+      return '<b>' + people(M.held) + '</b> of <b>' + people(M.booked) + '</b> booked meetings held = <b>' + p1(I.showRate, 1) +
+        '</b> show rate. The 70% line is <b>' + people(M.heldAtShowLine) + '</b> held (<b>' + num(M.extraHeldAtShowLine, 1) +
+        '</b> more).';
+    }
+    if (k === 'costHigh'){
+      return 'Cost per held demo is <b>' + usd(M.costPerHeld, 2) + '</b> — <b>' + usd(M.totalCost, 2) + '</b> ÷ <b>' +
+        people(M.held) + '</b> held = <b>' + p1(M.cphPctAcv, 1) + '</b> of the <b>' + usd(I.acv, 2) +
+        '</b> ACV. The 5% rail allows <b>' + usd(M.heldCostRail, 2) + '</b> (<b>' + usd(M.costOverRail, 2) +
+        '</b> a month over).';
+    }
+    if (k === 'paybackLong'){
+      return 'CAC is <b>' + usd(M.cac, 2) + '</b> ÷ <b>' + usd(M.monthlyMarginPerCustomer, 2) + '</b> of monthly gross margin = <b>' +
+        num(M.paybackMonths, 2) + '</b> months payback. The rail is <b>12</b> months at a <b>' + p1(M.minMarginAtPaybackRail, 1) +
+        '</b> gross margin.';
+    }
+    if (k === 'thinData'){
+      return 'Only <b>' + people(M.held) + '</b> held demos a month — under the 20-held-demo line where one deal is <b>' +
+        p1(100 / Math.max(M.dealsWon, 1e-9), 1) + '</b> of the volume. The five gates pass as arithmetic.';
+    }
+    return '<b>' + ints(M.dials) + '</b> dials → <b>' + people(M.conversations) + '</b> conversations → <b>' +
+      people(M.booked) + '</b> booked → <b>' + people(M.held) + '</b> held demos → <b>' + num(M.dealsWon, 2) +
+      '</b> closed-won deals → <b>' + usd(M.newArr, 2) + '</b> new ARR, <b>' + p1(M.attainmentPct, 1) +
+      '</b> of the <b>' + usd(M.teamQuota, 2) + '</b> quota. Outbound cost <b>' + usd(M.totalCost, 2) +
+      '</b> = <b>' + p1(M.costRatioPct, 2) + '</b> of new ARR; a held demo costs <b>' + usd(M.costPerHeld, 2) +
+      '</b> (<b>' + p1(M.cphPctAcv, 2) + '</b> of ACV), CAC <b>' + usd(M.cac, 2) + '</b> at <b>' +
+      num(M.paybackMonths, 2) + '</b> months payback. Net outbound contribution <b>' + usd(M.netContribution, 2) +
+      '</b> a month.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5 && M.classKey === 'thinData') return {txt: '5 OF 5 GATES PASS · THIN DATA', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Quota attainment</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var I = M.inp;
+    var rQ = M.attainmentPct == null ? 0 : clamp(M.attainmentPct / (QUOTA_LINE * 1.5), 0, 1);
+    var rC = clamp(I.connectRate / CONNECT_LINE, 0, 1);
+    var rS = clamp(I.showRate / SHOW_LINE, 0, 1);
+    var rH = M.cphPctAcv == null ? 0 : (M.cphPctAcv <= 1e-9 ? 1 : clamp(HELD_COST_LINE / M.cphPctAcv, 0, 1));
+    var rP = M.paybackMonths == null ? 0 : clamp(PAYBACK_LINE / M.paybackMonths, 0, 1);
+    var rows = [
+      ['Quota attainment', M.g1, rQ, p1(M.attainmentPct, 1) + ' vs 100%'],
+      ['Connect rate', M.g2, rC, p1(I.connectRate, 1) + ' vs 7%'],
+      ['Show rate', M.g3, rS, p1(I.showRate, 1) + ' vs 70%'],
+      ['Cost per held demo', M.g4, rH, p1(M.cphPctAcv, 1) + ' of ACV vs 5%'],
+      ['CAC payback', M.g5, rP, num(M.paybackMonths, 1) + ' mo vs 12']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    var f = fitFs(msg, fs || 11, W - 16);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + f.toFixed(1) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(4.4, fs * maxW / w);
+  }
+  function usdAbbrev(x){
+    if (x == null || !isFinite(x)) return '—';
+    var a = Math.abs(x), neg = x < 0, s;
+    if (a >= 1e12) s = (a / 1e12).toFixed(1) + 'T';
+    else if (a >= 1e9) s = (a / 1e9).toFixed(1) + 'B';
+    else if (a >= 1e6) s = (a / 1e6).toFixed(1) + 'M';
+    else s = (a / 1e3).toFixed(1) + 'K';
+    return (neg ? '−' : '') + '$' + s;
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73', C_BLUE = '#4a6b8a';
+
+  // ---- chart 1: where the new-ARR gross margin goes ----
+  function moneyBars(M){
+    var base = M.newArrMargin;
+    function sh(v){ return base > 1e-12 ? v / base * 100 : 0; }
+    return [
+      {label: 'Net contribution', note: 'net outbound contribution', v: M.netContribution, share: sh(M.netContribution), col: C_GREEN},
+      {label: 'SDR cost', note: 'SDR cost', v: M.sdrCost, share: sh(M.sdrCost), col: C_DARK},
+      {label: 'Tooling & data', note: 'tooling, data & dialer', v: M.inp.toolCost, share: sh(M.inp.toolCost), col: C_BLUE}
+    ];
+  }
+
+  function moneySvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 176 : 214;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see where the new-ARR gross margin goes.', compact ? 10 : 11);
+    var bars = moneyBars(M);
+    var fsT = compact ? 6.8 : 9.6, fsL = compact ? 7.6 : 9.6, fsV = compact ? 6.4 : 8.8;
+    var title = 'WHERE THE ' + usd(M.newArrMargin, 2) + ' NEW-ARR GROSS MARGIN GOES — PER MONTH';
+    var y0 = compact ? 26 : 32, y1 = H - (compact ? 6 : 8);
+    var rowH = (y1 - y0) / bars.length;
+    var labelX = compact ? 5 : 6;
+    var barL = compact ? 110 : 172;
+    var barR = compact ? 246 : 464;
+    var valR = W - (compact ? 5 : 6);
+    var bh = Math.min(compact ? 14 : 20, rowH - (compact ? 16 : 20));
+    var aria = 'Where the new-ARR gross margin goes: net outbound contribution ' + usd(M.netContribution, 2) +
+      ', SDR cost ' + usd(M.sdrCost, 2) + ', tooling ' + usd(M.inp.toolCost, 2) + '.';
+    var s = svgOpen(W, H, aria);
+    s += txt(6, compact ? 12 : 15, title, fitFs(title, fsT, W - 12), '#8e8981');
+    bars.forEach(function(b, i){
+      var yc = y0 + rowH * (i + 0.5);
+      var yTop = yc - bh / 2;
+      s += txt(labelX, yc + fsL * 0.35, b.label, fitFs(b.label, fsL, barL - labelX - 3), '#2d2d33');
+      s += '<rect x="' + barL + '" y="' + yTop.toFixed(1) + '" width="' + (barR - barL) + '" height="' + bh + '" fill="#f3f1ec" stroke="#dcd9d3" stroke-width="0.6"></rect>';
+      var len = clamp(b.share / 100, 0, 1) * (barR - barL);
+      if (len > 0.2){
+        s += '<rect x="' + barL + '" y="' + yTop.toFixed(1) + '" width="' + len.toFixed(1) + '" height="' + bh + '" fill="' + (b.v < 0 ? C_RED : b.col) + '"></rect>';
+      }
+      var vlab = usd(b.v, 2) + ' · ' + p1(b.share, 1);
+      var fv = fitFs(vlab, fsV, valR - barR - 2);
+      if (tw(vlab, fv) > valR - barR - 2 + 0.01){
+        vlab = usdAbbrev(b.v) + ' · ' + p1(b.share, 1);
+        fv = fitFs(vlab, fsV, valR - barR - 2);
+      }
+      s += txt(valR, yc + fsV * 0.35, vlab, fv, '#2d2d33', 'end');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function moneyNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see where the new-ARR gross margin goes.';
+    return 'Across the ' + usd(M.newArrMargin, 2) + ' of new-ARR gross margin a month the split is ' + usd(M.netContribution, 2) +
+      ' of net outbound contribution (' + shareOf(M, M.netContribution) + '), ' + usd(M.sdrCost, 2) + ' of SDR cost (' +
+      shareOf(M, M.sdrCost) + ') and ' + usd(M.inp.toolCost, 2) + ' of tooling (' + shareOf(M, M.inp.toolCost) +
+      '). New ARR is ' + usd(M.newArr, 2) + ' at ' + p1(M.inp.marginRate, 1) + ' gross margin; outbound cost ' +
+      usd(M.totalCost, 2) + ' is ' + p1(M.costRatioPct, 2) + ' of it, so the net outbound contribution is ' +
+      usd(M.netContribution, 2) + ' a month (' + usd(M.yearNetContribution, 2) + ' a year).';
+  }
+
+  // ---- chart 2: net outbound contribution at each dials-per-day pace ----
+  function dialSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 176 : 214;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see net outbound contribution at each dials-per-day pace.', compact ? 10 : 11);
+    var rows = M.ladder;
+    var maxAbs = 0;
+    rows.forEach(function(r){ var a = Math.abs(r.netContribution); if (a > maxAbs) maxAbs = a; });
+    if (maxAbs < 1e-12) maxAbs = 1;
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 6.0 : 8.4, fsN = compact ? 6.6 : 9, fsD = compact ? 5.8 : 7.8;
+    var pad = compact ? 4 : 8;
+    var colW = (W - pad * 2) / rows.length;
+    var bw = Math.min(colW * 0.56, compact ? 26 : 54);
+    var yTop = compact ? 26 : 32;
+    var yBase = H - (compact ? 30 : 34);
+    var title = 'NET OUTBOUND CONTRIBUTION AT EACH DIAL PACE — 20 TO 100 DIALS A DAY';
+    var aria = 'Net outbound contribution at each dials per SDR per day pace: ';
+    rows.forEach(function(r){
+      aria += num(r.d, 0) + ' dials ' + usd(r.netContribution, 2) + ' net' + (r.yours ? ' (yours)' : '') + '; ';
+    });
+    var s = svgOpen(W, H, aria);
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+    s += '<line x1="' + pad + '" y1="' + yBase + '" x2="' + (W - pad) + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    rows.forEach(function(r, i){
+      var cx = pad + colW * (i + 0.5);
+      var bx = cx - bw / 2;
+      var h = clamp(Math.abs(r.netContribution) / maxAbs, 0, 1) * (yBase - yTop);
+      s += '<rect x="' + bx.toFixed(1) + '" y="' + yTop + '" width="' + bw.toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#f3f1ec" stroke="#e3ded5" stroke-width="0.5"></rect>';
+      var col = r.yours ? C_AMBER : (r.clear ? C_GREEN : C_RED);
+      if (h > 0.1){
+        s += '<rect x="' + bx.toFixed(1) + '" y="' + (yBase - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + col + '"></rect>';
+      }
+      var vlab = usd(r.netContribution, 2);
+      var fv = fitFs(vlab, fsV, colW - 4);
+      if (tw(vlab, fv) > colW - 4 + 0.01){
+        vlab = usdAbbrev(r.netContribution);
+        fv = fitFs(vlab, fsV, colW - 4);
+      }
+      var ny = Math.max(yTop - 2, yBase - h - (compact ? 3 : 4));
+      s += txt(cx, ny, vlab, fv, r.netContribution < 0 ? C_RED : '#2d2d33', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 10 : 12), num(r.d, 0), fsN, '#2d2d33', 'middle');
+      var rlab = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var fd = fitFs(rlab, fsD, colW - 3);
+      s += txt(cx, yBase + (compact ? 19 : 22), rlab, fd, '#8e8981', 'middle');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function dialNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see net outbound contribution at each dials-per-day pace.';
+    var bits = [];
+    M.ladder.forEach(function(r){
+      bits.push(num(r.d, 0) + ' dials → ' + usd(r.netContribution, 2) + ' net, ' + usd(r.newArr, 2) + ' new ARR' + (r.yours ? ' (yours)' : ''));
+    });
+    return 'Net outbound contribution at each dials-per-SDR-per-day pace, holding the connect, meeting, show and close rates, the ACV, the margin, the SDR cost and the quota as entered: ' +
+      bits.join('; ') + '. Green bars clear all five gates at that pace; red bars fall short; the amber bar is your ' +
+      num(M.inp.dialsPerDay, 1) + ' dials a day.';
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + esc(num(r.d, 0)) + '</td><td>' + esc(usd(r.newArr, 2)) +
+        '</td><td class="hide-sm">' + esc(people(r.held)) + '</td><td class="hide-sm">' + esc(p1(r.cphPct, 2)) +
+        '</td><td>' + esc(usd(r.netContribution, 2)) + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the dial ladder.';
+    var yours = null;
+    M.ladder.forEach(function(r){ if (r.yours) yours = r; });
+    if (!yours) return '';
+    return 'The same team at every dials-per-SDR-per-day pace from 20 to 100, plus the ' + num(M.inp.dialsPerDay, 1) +
+      ' you entered. Dials = SDRs × dials a day × selling days; new ARR = dials × connect × meeting × show × close × ACV; ' +
+      'cost per held demo = outbound cost ÷ (dials × connect × meeting × show) and CAC payback = (outbound cost ÷ deals) ÷ (ACV × margin ÷ 12). ' +
+      'A row is CLEAR while new ARR reaches quota, the connect and show rates are on the right side of their lines, cost per held demo is 5% ' +
+      'of ACV or less and CAC payback is 12 months or less. YOURS is the ' + num(M.inp.dialsPerDay, 1) + ' dials you entered: ' +
+      usd(yours.netContribution, 2) + ' net a month, ' + usd(yours.newArr, 2) + ' new ARR and ' +
+      p1(yours.attainmentPct, 1) + ' of quota.';
+  }
+
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ledger.forEach(function(r){
+      var sign = (r[4] === 'net' ? 'net' : (r[4] === 'plus' ? '+' : (r[4] === 'base' ? 'base' : '−')));
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td class="hide-sm">' + esc(r[2]) +
+        '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the ledger.';
+    var I = M.inp;
+    return 'The month at ' + ints(M.sdrs) + ' SDRs: ' + ints(M.dials) + ' dials → ' + people(M.conversations) +
+      ' conversations → ' + people(M.booked) + ' booked → ' + people(M.held) + ' held demos → ' + num(M.dealsWon, 2) +
+      ' deals × ' + usd(I.acv, 2) + ' = ' + usd(M.newArr, 2) + ' of new ARR (' + p1(M.attainmentPct, 1) +
+      ' of the ' + usd(M.teamQuota, 2) + ' quota). New-ARR gross margin is ' + usd(M.newArrMargin, 2) + ' at ' +
+      p1(I.marginRate, 1) + '; SDR cost ' + usd(M.sdrCost, 2) + ' + tooling ' + usd(I.toolCost, 2) + ' = ' +
+      usd(M.totalCost, 2) + ' of outbound cost, so net outbound contribution is ' + usd(M.netContribution, 2) + ' (' +
+      usd(M.yearNetContribution, 2) + ' a year, ' + shareOf(M, M.netContribution) + ' of the margin). A held demo costs ' +
+      usd(M.costPerHeld, 2) + ' (' + p1(M.cphPctAcv, 2) + ' of ACV), a booked meeting ' + usd(M.costPerBooked, 2) +
+      ', a closed-won deal ' + usd(M.cac, 2) + ' — ' + num(M.paybackMonths, 2) + ' months of gross margin at ' +
+      usd(M.monthlyMarginPerCustomer, 2) + ' a month.';
+  }
+
+  function unitHtml(M){
+    if (!M.ok) return '<tr><td colspan="2">—</td></tr>';
+    var out = '';
+    M.unitRows.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function unitNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the unit economics.';
+    var I = M.inp;
+    return ints(M.dials) + ' dials a month = ' + ints(M.sdrs) + ' SDRs × ' + num(I.dialsPerDay, 1) + ' dials × ' +
+      ints(M.workdays) + ' days; ' + p1(I.connectRate, 1) + ' connect = ' + people(M.conversations) +
+      ' conversations; ' + p1(I.meetingRate, 1) + ' = ' + people(M.booked) + ' booked; ' + p1(I.showRate, 1) + ' show = ' +
+      people(M.held) + ' held demos (' + num(M.dialsPerHeld, 1) + ' dials each); ' + p1(I.closeRate, 1) + ' close = ' +
+      num(M.dealsWon, 2) + ' deals × ' + usd(I.acv, 2) + ' = ' + usd(M.newArr, 2) + ' of new ARR, ' +
+      p1(M.attainmentPct, 1) + ' of the ' + usd(M.teamQuota, 2) + ' quota. Outbound cost is ' + usd(M.totalCost, 2) +
+      ' = ' + p1(M.costRatioPct, 2) + ' of new ARR → ' + usd(M.netContribution, 2) + ' net outbound contribution a month (' +
+      usd(M.yearNetContribution) + ' a year).';
+  }
+
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    M.levers.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function leverNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the quota and rail levers.';
+    var I = M.inp;
+    function o(v, s){ return v != null ? s : 'none'; }
+    return 'Each lever is solved with everything else as entered. At 100% of the ' + usd(M.teamQuota, 2) + ' quota the team needs ' +
+      o(M.heldAtQuota, num(M.heldAtQuota, 1)) + ' held demos a month (you are at ' + people(M.held) + '), ' +
+      o(M.dialsPerSdrPerDayAtQuota, num(M.dialsPerSdrPerDayAtQuota, 1)) + ' dials per SDR per day (you are at ' + num(I.dialsPerDay, 1) + '), a connect rate of ' +
+      o(M.connectAtQuota, p1(M.connectAtQuota, 1)) + ' (' + p1(I.connectRate, 1) + '), a meeting rate of ' + o(M.meetingAtQuota, p1(M.meetingAtQuota, 1)) + ' (' +
+      p1(I.meetingRate, 1) + '), a show rate of ' + o(M.showAtQuota, p1(M.showAtQuota, 1)) + ' (' + p1(I.showRate, 1) + ') and a close rate of ' +
+      o(M.closeAtQuota, p1(M.closeAtQuota, 1)) + ' (' + p1(I.closeRate, 1) + '). At the 5% cost-per-held rail the outbound cost can be ' +
+      usd(M.maxTotalCostAtRail, 2) + ': ' + o(M.maxCostPerSdrAtRail, usd(M.maxCostPerSdrAtRail, 2)) + ' a SDR (you pay ' + usd(I.costPerSdr, 2) +
+      '), ' + o(M.maxToolCostAtRail, usd(M.maxToolCostAtRail, 2)) + ' of tooling, or an ACV of ' + o(M.minAcvAtRail, usd(M.minAcvAtRail, 2)) + ' (' + usd(I.acv, 2) +
+      '). At the 12-month payback rail the gross margin has to be ' + o(M.minMarginAtPaybackRail, p1(M.minMarginAtPaybackRail, 1)) + ' (' + p1(I.marginRate, 1) +
+      '), and at 100% attainment the quota can be ' + o(M.maxQuotaPerSdrAt100, usd(M.maxQuotaPerSdrAt100, 2)) + ' a SDR (you set ' + usd(I.quotaPerSdr, 2) + ').';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'b2b-sdr-outbound-economics-quota-capacity-calculator', version: '2026-12-27',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {quotaLinePct: QUOTA_LINE, connectLinePct: CONNECT_LINE, showLinePct: SHOW_LINE,
+      heldCostLinePctOfAcv: HELD_COST_LINE, paybackLineMonths: PAYBACK_LINE, minHeldDemos: MIN_HELD};
+    o.outputs = {
+      dials: r4(M.dials), dialsPerSdr: r4(M.dialsPerSdr), conversations: r4(M.conversations),
+      conversationsPerSdr: r4(M.conversationsPerSdr), booked: r4(M.booked), bookedPerSdr: r4(M.bookedPerSdr),
+      held: r4(M.held), heldPerSdr: r4(M.heldPerSdr), dealsWon: r4(M.dealsWon), dealsPerSdr: r4(M.dealsPerSdr),
+      newArr: r2(M.newArr), newArrPerSdr: r2(M.newArrPerSdr), teamQuota: r2(M.teamQuota),
+      attainmentPct: r4(M.attainmentPct), quotaGap: r2(M.quotaGap), quotaShortArr: r2(M.quotaShortArr),
+      dealsToQuota: r4(M.dealsToQuota), capacityQuotaPerSdr: r2(M.capacityQuotaPerSdr),
+      pipelineBooked: r2(M.pipelineBooked), pipelineHeld: r2(M.pipelineHeld), coverageBooked: r4(M.coverageBooked),
+      coverageHeld: r4(M.coverageHeld), dialsPerHeld: r4(M.dialsPerHeld), sdrCost: r2(M.sdrCost),
+      totalCost: r2(M.totalCost), costPerDial: r4(M.costPerDial), costPerConversation: r4(M.costPerConversation),
+      costPerBooked: r4(M.costPerBooked), costPerHeld: r4(M.costPerHeld), cphPctAcv: r4(M.cphPctAcv),
+      cac: r2(M.cac), cacPctAcv: r4(M.cacPctAcv), costRatioPct: r4(M.costRatioPct), newArrMargin: r2(M.newArrMargin),
+      netContribution: r2(M.netContribution), contributionPerSdr: r2(M.contributionPerSdr), netPctArr: r4(M.netPctArr),
+      monthlyMarginPerCustomer: r4(M.monthlyMarginPerCustomer), paybackMonths: r4(M.paybackMonths),
+      heldAtQuota: r4(M.heldAtQuota), dialsPerSdrPerDayAtQuota: r4(M.dialsPerSdrPerDayAtQuota),
+      connectAtQuota: r4(M.connectAtQuota), meetingAtQuota: r4(M.meetingAtQuota), showAtQuota: r4(M.showAtQuota),
+      closeAtQuota: r4(M.closeAtQuota), heldCostRail: r2(M.heldCostRail), maxTotalCostAtRail: r2(M.maxTotalCostAtRail),
+      maxCostPerSdrAtRail: r2(M.maxCostPerSdrAtRail), maxToolCostAtRail: r2(M.maxToolCostAtRail),
+      minAcvAtRail: r2(M.minAcvAtRail), minMarginAtPaybackRail: r4(M.minMarginAtPaybackRail),
+      maxCacAtPaybackRail: r2(M.maxCacAtPaybackRail), maxQuotaPerSdrAt100: r2(M.maxQuotaPerSdrAt100),
+      quotaShortMargin: r2(M.quotaShortMargin), quotaShortDeals: r4(M.quotaShortDeals),
+      quotaShortHeld: r4(M.quotaShortHeld), quotaShortDials: r4(M.quotaShortDials),
+      quotaShortDialsPerSdr: r4(M.quotaShortDialsPerSdr),
+      conversationsAtConnectLine: r4(M.conversationsAtConnectLine), extraConversationsAtLine: r4(M.extraConversationsAtLine),
+      extraHeldAtConnectLine: r4(M.extraHeldAtConnectLine), extraDealsAtConnectLine: r4(M.extraDealsAtConnectLine),
+      extraNewArrAtConnectLine: r2(M.extraNewArrAtConnectLine), heldAtShowLine: r4(M.heldAtShowLine),
+      extraHeldAtShowLine: r4(M.extraHeldAtShowLine), extraDealsAtShowLine: r4(M.extraDealsAtShowLine),
+      extraNewArrAtShowLine: r2(M.extraNewArrAtShowLine), costOverRail: r2(M.costOverRail),
+      cphOverPerHeld: r4(M.cphOverPerHeld), paybackOver: r4(M.paybackOver), marginShortPts: r4(M.marginShortPts),
+      yearDials: r2(M.yearDials), yearConversations: r2(M.yearConversations), yearBooked: r2(M.yearBooked),
+      yearHeld: r2(M.yearHeld), yearDeals: r2(M.yearDeals), yearNewArr: r2(M.yearNewArr),
+      yearNewArrMargin: r2(M.yearNewArrMargin), yearTotalCost: r2(M.yearTotalCost),
+      yearNetContribution: r2(M.yearNetContribution),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {quotaAttainment: M.g1, connectRate: M.g2, showRate: M.g3, costPerHeld: M.g4, cacPayback: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {dialsPerDay: r4(r.d), dials: r4(r.dials), conversations: r4(r.conversations), booked: r4(r.booked),
+        held: r4(r.held), deals: r4(r.deals), newArr: r2(r.newArr), attainmentPct: r4(r.attainmentPct),
+        cphPct: r4(r.cphPct), paybackMonths: r4(r.payback), netContribution: r2(r.netContribution),
+        clear: r.clear, yours: r.yours, gates: r.gates};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('B2B SDR outbound economics & quota capacity calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    FIELD_IDS.forEach(function(id){ row(id, M.inp[id]); });
+    row('dials', M.dials.toFixed(4));
+    row('dials_per_sdr', M.dialsPerSdr.toFixed(4));
+    row('conversations', M.conversations.toFixed(4));
+    row('booked', M.booked.toFixed(4));
+    row('held', M.held.toFixed(4));
+    row('deals_won', M.dealsWon.toFixed(4));
+    row('new_arr', M.newArr.toFixed(2));
+    row('team_quota', M.teamQuota.toFixed(2));
+    row('attainment_pct', M.attainmentPct == null ? '' : M.attainmentPct.toFixed(4));
+    row('quota_gap', M.quotaGap.toFixed(2));
+    row('pipeline_booked', M.pipelineBooked.toFixed(2));
+    row('pipeline_held', M.pipelineHeld.toFixed(2));
+    row('coverage_booked', M.coverageBooked == null ? '' : M.coverageBooked.toFixed(4));
+    row('coverage_held', M.coverageHeld == null ? '' : M.coverageHeld.toFixed(4));
+    row('dials_per_held', M.dialsPerHeld == null ? '' : M.dialsPerHeld.toFixed(4));
+    row('sdr_cost', M.sdrCost.toFixed(2));
+    row('total_cost', M.totalCost.toFixed(2));
+    row('cost_per_dial', M.costPerDial == null ? '' : M.costPerDial.toFixed(4));
+    row('cost_per_booked', M.costPerBooked == null ? '' : M.costPerBooked.toFixed(4));
+    row('cost_per_held', M.costPerHeld == null ? '' : M.costPerHeld.toFixed(4));
+    row('cph_pct_acv', M.cphPctAcv == null ? '' : M.cphPctAcv.toFixed(4));
+    row('cac', M.cac == null ? '' : M.cac.toFixed(2));
+    row('cac_pct_acv', M.cacPctAcv == null ? '' : M.cacPctAcv.toFixed(4));
+    row('cost_ratio_pct', M.costRatioPct == null ? '' : M.costRatioPct.toFixed(4));
+    row('new_arr_margin', M.newArrMargin.toFixed(2));
+    row('net_contribution', M.netContribution.toFixed(2));
+    row('net_pct_arr', M.netPctArr == null ? '' : M.netPctArr.toFixed(4));
+    row('monthly_margin_per_customer', M.monthlyMarginPerCustomer.toFixed(4));
+    row('payback_months', M.paybackMonths == null ? '' : M.paybackMonths.toFixed(4));
+    row('held_at_quota', M.heldAtQuota == null ? '' : M.heldAtQuota.toFixed(4));
+    row('dials_per_sdr_per_day_at_quota', M.dialsPerSdrPerDayAtQuota == null ? '' : M.dialsPerSdrPerDayAtQuota.toFixed(4));
+    row('connect_at_quota', M.connectAtQuota == null ? '' : M.connectAtQuota.toFixed(4));
+    row('meeting_at_quota', M.meetingAtQuota == null ? '' : M.meetingAtQuota.toFixed(4));
+    row('show_at_quota', M.showAtQuota == null ? '' : M.showAtQuota.toFixed(4));
+    row('close_at_quota', M.closeAtQuota == null ? '' : M.closeAtQuota.toFixed(4));
+    row('held_cost_rail', M.heldCostRail.toFixed(4));
+    row('max_total_cost_at_rail', M.maxTotalCostAtRail.toFixed(2));
+    row('max_cost_per_sdr_at_rail', M.maxCostPerSdrAtRail == null ? '' : M.maxCostPerSdrAtRail.toFixed(2));
+    row('max_tool_cost_at_rail', M.maxToolCostAtRail == null ? '' : M.maxToolCostAtRail.toFixed(2));
+    row('min_acv_at_rail', M.minAcvAtRail == null ? '' : M.minAcvAtRail.toFixed(2));
+    row('min_margin_at_payback_rail', M.minMarginAtPaybackRail == null ? '' : M.minMarginAtPaybackRail.toFixed(4));
+    row('max_cac_at_payback_rail', M.maxCacAtPaybackRail.toFixed(2));
+    row('max_quota_per_sdr_at_100', M.maxQuotaPerSdrAt100 == null ? '' : M.maxQuotaPerSdrAt100.toFixed(2));
+    row('year_dials', M.yearDials.toFixed(0));
+    row('year_new_arr', M.yearNewArr.toFixed(2));
+    row('year_new_arr_margin', M.yearNewArrMargin.toFixed(2));
+    row('year_total_cost', M.yearTotalCost.toFixed(2));
+    row('year_net_contribution', M.yearNetContribution.toFixed(2));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('dials_per_day,new_arr,held,deals,attainment_pct,cost_per_held_pct,net_contribution,read');
+    M.ladder.forEach(function(r){
+      L.push([r.d.toFixed(2), r.newArr.toFixed(2), r.held.toFixed(4), r.deals.toFixed(4),
+        r.attainmentPct == null ? '' : r.attainmentPct.toFixed(4),
+        r.cphPct == null ? '' : r.cphPct.toFixed(4), r.netContribution.toFixed(2),
+        r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')].join(','));
+    });
+    L.push('');
+    L.push('line,per_month,per_year,pct_of_arr_margin,sign');
+    M.ledger.forEach(function(r){
+      function numf(s){ return (s.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }).replace(/,/g, '') || '0'); }
+      L.push(['"' + r[0].replace(/"/g, '""') + '"', numf(r[1]), numf(r[2]), r[3].replace('%', ''), r[4]].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) return '**B2B SDR outbound economics & quota capacity calculator — inputs incomplete**';
+    L.push('**Month: ' + ints(M.sdrs) + ' SDRs × ' + usd(I.costPerSdr, 2) + ' + ' + usd(I.toolCost, 2) + ' tooling · ' +
+      num(I.dialsPerDay, 1) + ' dials × ' + ints(M.workdays) + ' days · ' + p1(I.connectRate, 1) + ' connect · ' +
+      p1(I.meetingRate, 1) + ' meeting · ' + p1(I.showRate, 1) + ' show · ' + p1(I.closeRate, 1) + ' close · ' +
+      usd(I.acv, 2) + ' ACV · ' + p1(I.marginRate, 1) + ' margin · ' + usd(I.quotaPerSdr, 2) + ' quota a SDR**');
+    L.push('');
+    L.push('- Funnel: ' + ints(M.dials) + ' dials → ' + people(M.conversations) + ' conversations → ' + people(M.booked) +
+      ' booked → ' + people(M.held) + ' held → ' + num(M.dealsWon, 2) + ' deals → ' + usd(M.newArr, 2) + ' new ARR = ' +
+      p1(M.attainmentPct, 1) + ' of the ' + usd(M.teamQuota, 2) + ' quota');
+    L.push('- Cost: ' + usd(M.totalCost, 2) + ' = ' + p1(M.costRatioPct, 2) + ' of new ARR · ' + usd(M.costPerHeld, 2) +
+      ' per held demo (' + p1(M.cphPctAcv, 2) + ' of ACV) · ' + usd(M.cac, 2) + ' CAC at ' + num(M.paybackMonths, 2) +
+      ' months payback');
+    L.push('- Contribution: ' + usd(M.newArr, 2) + ' × ' + p1(I.marginRate, 1) + ' − ' + usd(M.totalCost, 2) + ' = **' +
+      usd(M.netContribution, 2) + '** a month (' + usd(M.yearNetContribution, 2) + ' a year)');
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '** (' + M.gates + ' of 5 gates)');
+    L.push('');
+    L.push('**Dial ladder**');
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      L.push('- ' + num(r.d, 0) + ' dials/day: ' + usd(r.newArr, 2) + ' new ARR · ' + people(r.held) + ' held · ' +
+        p1(r.cphPct, 2) + ' of ACV per held demo · ' + usd(r.netContribution, 2) + ' net · ' + read);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free B2B SDR Outbound Economics & Quota Capacity Calculator — https://hmadae.github.io/tools/b2b-sdr-outbound-economics-quota-capacity-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  var STAT_IDS = ['st-net', 'st-net-s', 'st-arr', 'st-arr-s', 'st-quota', 'st-quota-s',
+    'st-held', 'st-held-s', 'st-cph', 'st-cph-s', 'st-cac', 'st-cac-s', 'st-pay', 'st-pay-s',
+    'st-year', 'st-year-s'];
+
+  function renderAllEmpty(){
+    STAT_IDS.forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('stack-chart', moneySvg(M, {compact: false})); setText('stack-note', moneyNote(M));
+      setHtml('dial-chart', dialSvg(M, {compact: false})); setText('dial-note', dialNote(M));
+      setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+      setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+      setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+      setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, moneySvg(M, {compact: false}), dialSvg(M, {compact: false}));
+      return;
+    }
+
+    setText('st-net', usd(M.netContribution, 2));
+    setText('st-net-s', 'new-ARR margin ' + usd(M.newArrMargin, 2) + ' − ' + usd(M.totalCost, 2) + ' outbound cost · ' + usd(M.yearNetContribution) + ' a year');
+    setCls('stat-net', 'stat ' + (M.netContribution >= 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-arr', usd(M.newArr));
+    setText('st-arr-s', num(M.dealsWon, 2) + ' deals × ' + usd(M.inp.acv, 2) + ' · ' + usd(M.yearNewArr) + ' a year');
+    setCls('stat-arr', 'stat');
+
+    setText('st-quota', p1(M.attainmentPct, 1));
+    setText('st-quota-s', usd(M.newArr, 2) + ' vs ' + usd(M.teamQuota, 2) + ' quota · ' + usd(Math.abs(M.quotaGap), 2) + (M.quotaGap <= 0 ? ' ahead · line 100%' : ' short · line 100%'));
+    setCls('stat-quota', 'stat ' + (M.g1 ? 'is-pos' : 'is-neg'));
+
+    setText('st-held', people(M.held));
+    setText('st-held-s', people(M.booked) + ' booked × ' + p1(M.inp.showRate, 1) + ' show · ' + people(M.heldPerSdr) + ' a SDR');
+    setCls('stat-held', 'stat');
+
+    setText('st-cph', usd(M.costPerHeld, 2));
+    setText('st-cph-s', p1(M.cphPctAcv, 2) + ' of ' + usd(M.inp.acv, 2) + ' ACV · rail 5%');
+    setCls('stat-cph', 'stat ' + (M.g4 ? 'is-pos' : 'is-neg'));
+
+    setText('st-cac', usd(M.cac, 2));
+    setText('st-cac-s', usd(M.totalCost, 2) + ' ÷ ' + num(M.dealsWon, 2) + ' deals · ' + p1(M.cacPctAcv, 1) + ' of ACV');
+    setCls('stat-cac', 'stat');
+
+    setText('st-pay', num(M.paybackMonths, 2) + ' mo');
+    setText('st-pay-s', usd(M.cac, 2) + ' CAC ÷ ' + usd(M.monthlyMarginPerCustomer, 2) + ' a month · rail 12 mo');
+    setCls('stat-pay', 'stat ' + (M.g5 ? 'is-pos' : 'is-neg'));
+
+    setText('st-year', usd(M.yearNetContribution));
+    setText('st-year-s', usd(M.yearNewArr) + ' new ARR · ' + usd(M.yearTotalCost) + ' outbound cost · ' + p1(M.costRatioPct, 2) + ' of new ARR');
+    setCls('stat-year', 'stat ' + (M.yearNetContribution >= 0 ? 'is-pos' : 'is-neg'));
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('stack-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    setHtml('stack-chart', moneySvg(M, {compact: compact})); setText('stack-note', moneyNote(M));
+    setHtml('dial-chart', dialSvg(M, {compact: compact})); setText('dial-note', dialNote(M));
+
+    setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+    setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+    setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+    setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, moneySvg(M, {compact: false}), dialSvg(M, {compact: false}));
+  }
+
+  function printLedgerRows(M){
+    return [
+      ['New ARR closed (' + num(M.dealsWon, 2) + ' deals)', usd(M.newArr, 2), usd(M.yearNewArr), p1(100, 1)],
+      ['New-ARR gross margin', usd(M.newArrMargin, 2), usd(M.yearNewArrMargin), shareOf(M, M.newArrMargin)],
+      ['SDR cost', usd(M.sdrCost, 2), usd(M.yearSdrCost), shareOf(M, M.sdrCost)],
+      ['Tooling, data & dialer', usd(M.inp.toolCost, 2), usd(M.yearToolCost), shareOf(M, M.inp.toolCost)],
+      ['Outbound cost', usd(M.totalCost, 2), usd(M.yearTotalCost), shareOf(M, M.totalCost)],
+      ['Net outbound contribution', usd(M.netContribution, 2), usd(M.yearNetContribution), shareOf(M, M.netContribution)],
+      ['Team quota (' + ints(M.sdrs) + ' SDRs)', usd(M.teamQuota, 2), usd(M.yearTeamQuota), shareOf(M, M.teamQuota)],
+      ['Cost per held demo / CAC', usd(M.costPerHeld, 2) + ' / ' + usd(M.cac, 2), '—', p1(M.cphPctAcv, 2) + ' of ACV']
+    ];
+  }
+
+  function renderPrint(M, moneyHtml, dialHtml){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setHtml('pr-verdict', '—');
+      setHtml('pr-stack', ''); setHtml('pr-dial', '');
+      setHtml('pr-ledger', ''); setHtml('pr-ladder', ''); setHtml('pr-unit', ''); setHtml('pr-lever', '');
+      setHtml('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['SDRs / cost per SDR / tooling', ints(I.sdrs) + ' SDRs / ' + usd(I.costPerSdr, 2) + ' / ' + usd(I.toolCost, 2)],
+      ['Dials a day / selling days / dials a month', num(I.dialsPerDay, 1) + ' / ' + ints(I.workdays) + ' / ' + ints(M.dials)],
+      ['Connect / meeting / show / close rate', p1(I.connectRate, 1) + ' / ' + p1(I.meetingRate, 1) + ' / ' + p1(I.showRate, 1) + ' / ' + p1(I.closeRate, 1)],
+      ['ACV / gross margin / quota per SDR', usd(I.acv, 2) + ' / ' + p1(I.marginRate, 1) + ' / ' + usd(I.quotaPerSdr, 2)]
+    ];
+    var outRows = [
+      ['Dials / conversations / booked / held', ints(M.dials) + ' / ' + people(M.conversations) + ' / ' + people(M.booked) + ' / ' + people(M.held)],
+      ['Deals won / new ARR / team quota', num(M.dealsWon, 2) + ' / ' + usd(M.newArr, 2) + ' / ' + usd(M.teamQuota, 2)],
+      ['Quota attainment / pipeline coverage', p1(M.attainmentPct, 1) + ' / ' + num(M.coverageBooked, 2) + '× booked'],
+      ['Outbound cost / cost ratio', usd(M.totalCost, 2) + ' / ' + p1(M.costRatioPct, 2) + ' of new ARR'],
+      ['Cost per held demo / % of ACV', usd(M.costPerHeld, 2) + ' / ' + p1(M.cphPctAcv, 2)],
+      ['CAC / payback', usd(M.cac, 2) + ' / ' + num(M.paybackMonths, 2) + ' months'],
+      ['New-ARR gross margin / net contribution', usd(M.newArrMargin, 2) + ' / ' + usd(M.netContribution, 2)],
+      ['Annual net outbound contribution', usd(M.yearNetContribution)]
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-stack', moneyHtml);
+    setHtml('pr-dial', dialHtml);
+    var lh = '';
+    printLedgerRows(M).forEach(function(r){
+      lh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[3]) + '</td></tr>';
+    });
+    setHtml('pr-ledger', lh);
+    var rdh = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      rdh += '<tr><td>' + esc(num(r.d, 0)) + ' dials</td><td class="num">' + esc(usd(r.newArr, 2)) + '</td><td class="num">' + esc(usd(r.netContribution, 2)) + '</td><td class="num">' + esc(p1(r.cphPct, 2)) + '</td><td>' + esc(read) + '</td></tr>';
+    });
+    setHtml('pr-ladder', rdh);
+    var uh = '';
+    var prUnit = [
+      ['Team & activity', ints(M.sdrs) + ' SDRs × ' + num(I.dialsPerDay, 1) + ' dials × ' + ints(M.workdays) + ' days = ' + ints(M.dials) + ' dials'],
+      ['Funnel', people(M.conversations) + ' conversations · ' + people(M.booked) + ' booked · ' + people(M.held) + ' held · ' + num(M.dealsWon, 2) + ' deals'],
+      ['New ARR / quota', usd(M.newArr, 2) + ' / ' + usd(M.teamQuota, 2) + ' = ' + p1(M.attainmentPct, 1)],
+      ['Outbound cost / held demo', usd(M.totalCost, 2) + ' / ' + usd(M.costPerHeld, 2) + ' (' + p1(M.cphPctAcv, 2) + ' of ACV)'],
+      ['CAC / payback', usd(M.cac, 2) + ' / ' + num(M.paybackMonths, 2) + ' months'],
+      ['Net contribution / year', usd(M.netContribution, 2) + ' / ' + usd(M.yearNetContribution)],
+      ['Pipeline coverage', num(M.coverageBooked, 2) + '× booked / ' + num(M.coverageHeld, 2) + '× held']
+    ];
+    prUnit.forEach(function(r){
+      uh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>';
+    });
+    setHtml('pr-unit', uh);
+    var vh = '';
+    var PR_LEVER = ['Min held demos at quota', 'Min dials per SDR per day at quota', 'Min connect rate at quota',
+      'Min meeting rate at quota', 'Min show rate at quota', 'Min close rate at quota',
+      'Max cost per SDR (5% rail)', 'Min ACV (5% rail)', 'Min gross margin (12-mo rail)', 'Max quota per SDR (100%)'];
+    M.levers.forEach(function(r, li){
+      vh += '<tr><td>' + esc(PR_LEVER[li] || r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td></tr>';
+    });
+    setHtml('pr-lever', vh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the dial ladder and the outputs.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__sdr = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
