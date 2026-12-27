@@ -1,0 +1,2232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extended warranty plan attachment, claim rate &amp; reserve calculator — what 432 plans a month keep</title>
+<meta name="description" content="Free extended warranty &amp; protection plan attachment, claim rate and reserve calculator: enter eligible units sold, attachment rate, plan price, provider and admin fee, claim rate, average claim cost, claim handling cost, attachment spiff, cancellation rate, reserve % of net premium, reserve yield and months held. Get plans written, active plans, net premium, expected claims, loss ratio, net margin, reserve held, reserve coverage, interest on reserve, net contribution, the claim-rate ladder, ten levers, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/extended-warranty-plan-attachment-claim-reserve-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Extended warranty &amp; protection plan attachment, claim rate &amp; reserve calculator">
+<meta property="og:description" content="2,400 units at an 18% attachment rate is 432 plans — 406.08 active, $15,837.12 of net premium, a 30.0% loss ratio, $7,785.50 of net margin and a 75% reserve at 2.50× expected claims. An 11% attachment, a 17% claim rate, a 30% reserve, a $20 provider fee or a 16% cancellation rate each break one gate.">
+<meta property="og:url" content="https://hmadae.github.io/tools/extended-warranty-plan-attachment-claim-reserve-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-extended-warranty-plan-attachment-claim-reserve-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Extended warranty &amp; protection plan attachment, claim rate &amp; reserve calculator">
+<meta name="twitter:description" content="Free, no login: eligible units, attachment rate, plan price, provider fee, claim rate, claim cost, handling, spiff, cancellation rate, reserve %, reserve yield and months held become plans, active plans, net premium, loss ratio, net margin, reserve coverage, interest on reserve, the claim-rate ladder, ten levers, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-extended-warranty-plan-attachment-claim-reserve-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- product sampling & trial-to-paid CAC calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:14px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:7.8px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:8.2px;color:#6e6a63;margin:0 0 3px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:6.9px;margin:0 0 2px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.4px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:7.5px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:7.3px;line-height:1.28;border:1px solid #dcd9d3;padding:2px 6px;margin:0 0 3px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 3px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:3px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:66px}
+  #print-summary .pr-fine{font-size:7px;color:#6e6a63;line-height:1.35;margin:2px 0 0}
+  @page{margin:8mm}
+}
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Extended Warranty & Protection Plan Attachment, Claim Rate & Reserve Calculator","url":"https://hmadae.github.io/tools/extended-warranty-plan-attachment-claim-reserve-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Any modern browser. JavaScript only; nothing is sent to a server.","description":"A free browser calculator for extended warranty and protection plan economics: enter eligible units sold a month, the attachment rate, the plan price, the provider and admin fee, the claim rate, the average claim cost, the claim handling cost, the attachment spiff, the cancellation rate, the reserve as a share of net premium, the reserve yield and the months the reserve is held. Get plans written, active plans, net premium, expected claims, loss ratio, net margin, reserve held, reserve coverage, interest on reserve, net contribution, the claim-rate ladder, ten levers, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","validFrom":"2026-12-27","availability":"https://schema.org/InStock"},"featureList":["Inputs: eligible units sold a month, attachment rate, plan price, provider and admin fee, claim rate, average claim cost, claim handling cost, attachment spiff, cancellation rate, reserve % of net premium, reserve yield, months the reserve is held","Plans = units x attachment rate; active plans = plans x (1 - cancellation rate); net premium = active plans x plan price","Expected claims = active plans x claim rate x (claim cost + handling cost); loss ratio = expected claims / net premium","Provider & admin fee = active plans x admin cost; spiff = plans x spiff; net margin = net premium - expected claims - admin - spiff; net margin % of net premium","Reserve held = net premium x reserve %; reserve coverage = reserve held / expected claims; reserve headroom = reserve held - expected claims; interest on reserve = reserve held x yield x months / 12; net contribution = net margin + interest","Ten levers: min plans at the 15% attachment line; min units to hold plans at the line; max claim rate, max claim cost and min plan price at the 55% loss ratio line; min reserve at the 1.25x coverage line; max provider fee, max spiff, min plan price and max claim rate at the 20% net margin line","Five gates: attachment rate >= 15% of units, loss ratio <= 55% of net premium, reserve coverage >= 1.25x expected claims, net margin >= 20% of net premium, cancellation rate <= 10% of plans written","Eight verdicts (low attachment, high loss ratio, thin reserve, thin margin, high cancellation, thin data, clears the line, check the inputs), Fix #1 and three checks","Two SVG charts: where the gross plan premium goes per month, and net margin a month at each claim rate from 0% to 20%","Cohort P&L ledger, claim-rate ladder, unit economics and break-even lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (12 inputs in the URL) and a printable one-page summary","Six presets: a cohort that clears all five gates, 11% attachment, a 17% claim rate, a 30% reserve, a $20 provider fee and a 16% cancellation rate","Runs entirely in the browser — no login, no upload, no cookie"],"publisher":{"@type":"Organization","name":"Madae Studio","url":"https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hmadae.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://hmadae.github.io/tools/"},{"@type":"ListItem","position":3,"name":"Extended warranty plan attachment, claim rate & reserve calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you calculate the margin and reserve of an extended warranty or protection plan program?","acceptedAnswer":{"@type":"Answer","text":"Walk one month of plans from checkout to claim and hold the reserve against it. Plans = units × attachment rate; active plans = plans × (1 − cancellation rate); net premium = active plans × plan price. Expected claims = active plans × claim rate × (claim cost + handling cost); loss ratio = expected claims ÷ net premium. Provider fee = active plans × admin fee; spiff = plans × spiff; net margin = net premium − expected claims − provider fee − spiff; net margin % = net margin ÷ net premium. Reserve held = net premium × reserve %; reserve coverage = reserve held ÷ expected claims; interest on reserve = reserve held × yield × months ÷ 12; net contribution = net margin + interest. On the default: 2,400 units → 432 plans → 406.08 active × $39.00 = $15,837.12 of net premium, $4,751.14 of expected claims (30.0% loss ratio), $8,051.62 of program cost and $7,785.50 of net margin (49.2% of net premium); a 75.0% reserve of $11,877.84 is 2.50× expected claims and earns $712.67, so net contribution is $8,498.17 a month."}},{"@type":"Question","name":"What is a good attachment rate for an extended warranty at checkout?","acceptedAnswer":{"@type":"Answer","text":"The page draws the line at 15% of eligible units. On the default 18.0% of 2,400 units = 432 plans. On the 11% preset 264 plans against the 15% line of 360 — 96 plans, 90.24 active plans and $1,922.11 of net margin a month short. The fix is at the cart: name the plan on the product page with its daily cost, default the recommended 2-year term, put the add-on one tap away beside the replacement price, and pay the spiff only on plans that clear the 30-day free look."}},{"@type":"Question","name":"What loss ratio should an extended protection plan run at?","acceptedAnswer":{"@type":"Answer","text":"The page draws the line at 55% of net premium — the claims paid plus claim handling divided by the premium that stays after cancellations. On the default a 9.0% claim rate at $118.00 a claim and $12.00 handling is 30.0%. On the 17% claim-rate preset 69.03 claims cost $8,974.37 against $15,837.12 of net premium = 56.7%, $263.95 a month over the line; a 16.5% claim rate, a $114.18 claim cost or a $40.18 plan price clears it."}},{"@type":"Question","name":"How big should the claim reserve be, and what does reserve coverage mean?","acceptedAnswer":{"@type":"Answer","text":"Reserve held = net premium × reserve %; reserve coverage = reserve held ÷ expected claims. The page draws the line at 1.25× expected claims — a 25% cushion over what the claims are expected to cost. On the default 75.0% of $15,837.12 = $11,877.84 against $4,751.14 of expected claims is 2.50×, with $7,126.70 of headroom. On the 30% preset $4,751.14 is 1.00×, $1,187.78 short of the 1.25× line: 37.5% of net premium would clear it at this 30.0% loss ratio."}},{"@type":"Question","name":"How do you calculate net margin and net margin % on a protection plan?","acceptedAnswer":{"@type":"Answer","text":"Net premium − expected claims − provider and admin fee − attachment spiff. On the default $15,837.12 − $4,751.14 − $2,436.48 − $864.00 = $7,785.50, which is 49.2% of net premium and $19.17 an active plan. The page draws the margin line at 20% of net premium. On the $20-a-plan provider-fee preset the fee is $8,121.60 and net margin falls to $2,100.38 = 13.3%, $1,067.04 a month short; the line holds at a $17.37 provider fee or a $42.28 plan price."}},{"@type":"Question","name":"How much does a cancellation in the free-look window cost?","acceptedAnswer":{"@type":"Answer","text":"Every cancelled plan takes its premium back and its share of fixed spiff stays spent. On the default 6.0% of 432 plans = 25.92 plans and $1,010.88 refunded. On the 16% preset 69.12 of 432 plans cancel (line 43.20), $2,695.68 refunded — 25.92 more cancellations, 25.92 fewer active plans, $1,010.88 of net premium and $552.10 of net margin a month. The page draws the line at 10% of plans written; email the plan terms and claim URL within the hour and withhold the spiff until the free look closes."}},{"@type":"Question","name":"What does the 1.25× reserve coverage line mean in practice?","acceptedAnswer":{"@type":"Answer","text":"It is the guard on the cash you cannot spend until the claims settle. The line needs 1.25 × expected claims; on the default that is $5,938.92 of the $11,877.84 you hold. On the 30%-reserve preset $4,751.14 held is 1.00× and $1,187.78 a month short. The reserve earns interest too: $11,877.84 at a 4.0% yield for 18 months is $712.67, so net contribution is $8,498.17 a month against $7,785.50 of net margin."}},{"@type":"Question","name":"What claim rate does the 55% loss ratio line allow?","acceptedAnswer":{"@type":"Answer","text":"At the default plan price, claim cost and handling, the line allows a 16.5% claim rate — that is 55% × $15,837.12 = $8,710.42 of expected claims ÷ ($118.00 + $12.00) = 67.00 claims on 406.08 active plans. At a 9.0% claim rate you are at 36.55 claims and 30.0%. Every 1 point of claim rate adds $1.30 an active plan and $527.90 across the cohort; the claim-rate ladder in the tool shows 0% to 20% with your 9.0% flagged."}},{"@type":"Question","name":"What happens when a month writes very few plans?","acceptedAnswer":{"@type":"Answer","text":"Under 25 plans written a month the verdict reads THIN DATA — the five gates can pass as arithmetic, but one plan is a large share of the volume. On 120 units at an 18.0% attachment rate, 21.6 plans give $791.86 of net premium, $389.28 of net margin and 2.50× reserve coverage with 5 of 5 gates, but one plan is 4.6% of the volume; the page tells you to treat it as a pilot and re-run it once the program writes 25 plans a month."}},{"@type":"Question","name":"What does the calculator not model?","acceptedAnswer":{"@type":"Answer","text":"It runs one blended monthly cohort at one claim rate and one claim cost, with every active plan carrying the same lifetime claim rate and average claim cost and every cancellation landing before a claim. The reserve is held for the months you type at one yield; cash sweeps, a provider-held reserve, taxes on the interest and the cost of the cash are not modelled. Payment fees, chargebacks, customer-service time, marketing of the plan and replacement shipping beyond the average claim cost are not modelled — fold them into the claim cost or the provider fee. It is planning arithmetic on the numbers you type; nothing is read from a store, warranty provider or ledger and nothing is uploaded."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Extended warranty plan attachment, claim rate &amp; reserve calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · extended warranty &amp; protection plan attachment, claim rate &amp; reserve · no login · runs in your browser</p>
+    <h1>2,400 units, 18% attached, 432 plans: $7,785.50 net margin a month, 30.0% loss ratio, 2.50× reserve coverage</h1>
+    <p class="lede"><strong>2,400</strong> units sold a month at an <strong>18.0%</strong> attachment rate is <strong>432</strong> protection plans; <strong>6.0%</strong> cancelled in the free look leaves <strong>406.08</strong> active plans × <strong>$39.00</strong> = <strong>$15,837.12</strong> of net premium. At a <strong>9.0%</strong> claim rate, <strong>$118.00</strong> a claim and <strong>$12.00</strong> handling, <strong>36.55</strong> claims cost <strong>$4,751.14</strong> — a <strong>30.0%</strong> loss ratio. Provider fee <strong>$2,436.48</strong> (<strong>$6.00</strong> an active plan) and attachment spiff <strong>$864.00</strong> (<strong>$2.00</strong> a plan sold) bring program cost to <strong>$8,051.62</strong> and net margin to <strong>$7,785.50</strong> (<strong>49.2%</strong> of net premium, <strong>$19.17</strong> an active plan). Hold <strong>75.0%</strong> of net premium in reserve — <strong>$11,877.84</strong>, <strong>2.50×</strong> the expected claims — and at a <strong>4.0%</strong> yield over <strong>18</strong> months it earns <strong>$712.67</strong> of interest, for <strong>$8,498.17</strong> of net contribution a month (<strong>$101,978.09</strong> a year). This calculator turns twelve inputs — eligible units, attachment rate, plan price, provider fee, claim rate, claim cost, handling, spiff, cancellation rate, reserve %, reserve yield and months held — into plans, active plans, net premium, loss ratio, net margin, reserve coverage, interest on reserve, the claim-rate ladder, ten levers, five gates and Fix #1.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">2,400 units · 18% attached · 9% claim rate — clears all five gates</button>
+      <button class="preset" type="button" data-preset="attachLow">Checkout add-on buried · 11% attachment</button>
+      <button class="preset" type="button" data-preset="claimHigh">Two-year failure spike · 17% claim rate</button>
+      <button class="preset" type="button" data-preset="reserveLow">Reserve only 30% of premium</button>
+      <button class="preset" type="button" data-preset="marginLow">Provider takes $20 a plan</button>
+      <button class="preset" type="button" data-preset="cancelHigh">16% cancel in the free-look window</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The units and the plan</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="units">Eligible units sold a month <span>units</span></label>
+            <input id="units" type="number" min="1" max="1000000" step="1" value="2400" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="attachRate">Plan attachment rate <span>% of units</span></label>
+            <input id="attachRate" type="number" min="0" max="100" step="1" value="18" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="planPrice">Plan price <span>$ a plan</span></label>
+            <input id="planPrice" type="number" min="0.01" max="10000000" step="1" value="39" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="adminCost">Provider &amp; admin fee <span>$ an active plan</span></label>
+            <input id="adminCost" type="number" min="0" max="100" step="0.5" value="6" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The claims and the spiff</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="claimRate">Claim rate <span>% of active plans</span></label>
+            <input id="claimRate" type="number" min="0" max="100" step="1" value="9" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="claimCost">Average claim cost <span>$ a claim</span></label>
+            <input id="claimCost" type="number" min="0" max="100000" step="1" value="118" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="handlingCost">Claim handling <span>$ a claim</span></label>
+            <input id="handlingCost" type="number" min="0" max="1000" step="1" value="12" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="spiff">Attachment spiff <span>$ a plan sold</span></label>
+            <input id="spiff" type="number" min="0" max="1000" step="0.5" value="2" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The cancellation and the reserve</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cancelRate">Cancellation rate <span>% of plans written</span></label>
+            <input id="cancelRate" type="number" min="0" max="100" step="1" value="6" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="reservePct">Reserve held <span>% of net premium</span></label>
+            <input id="reservePct" type="number" min="0" max="100" step="1" value="75" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="reserveYield">Reserve yield <span>% a year</span></label>
+            <input id="reserveYield" type="number" min="0" max="30" step="0.5" value="4" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="holdMonths">Months reserve is held <span>months</span></label>
+            <input id="holdMonths" type="number" min="0" max="120" step="1" value="18" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Plans</b> = units × attachment rate; <b>active plans</b> = plans × (1 − cancellation rate); <b>net premium</b> = active plans × plan price. <b>Claims</b> = active plans × claim rate; <b>expected claims</b> = claims × (claim cost + handling); <b>loss ratio</b> = expected claims ÷ net premium. <b>Provider fee</b> = active plans × admin fee; <b>spiff</b> = plans × spiff; <b>net margin</b> = net premium − expected claims − provider fee − spiff; <b>net margin %</b> = net margin ÷ net premium. <b>Reserve held</b> = net premium × reserve %; <b>reserve coverage</b> = reserve held ÷ expected claims; <b>interest on reserve</b> = reserve held × yield × months ÷ 12; <b>net contribution</b> = net margin + interest on reserve. A gate passes while the attachment rate is 15% of units or more, the loss ratio 55% of net premium or less, reserve coverage 1.25× expected claims or more, net margin 20% of net premium or more and cancellations 10% of plans or less.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-net"><div class="k">Net margin a month</div><div class="v" id="st-net">—</div><div class="s" id="st-net-s">—</div></div>
+          <div class="stat" id="stat-prem"><div class="k">Net premium a month</div><div class="v" id="st-prem">—</div><div class="s" id="st-prem-s">—</div></div>
+          <div class="stat" id="stat-plans"><div class="k">Plans written a month</div><div class="v" id="st-plans">—</div><div class="s" id="st-plans-s">—</div></div>
+          <div class="stat" id="stat-loss"><div class="k">Loss ratio</div><div class="v" id="st-loss">—</div><div class="s" id="st-loss-s">—</div></div>
+          <div class="stat" id="stat-perplan"><div class="k">Net margin an active plan</div><div class="v" id="st-perplan">—</div><div class="s" id="st-perplan-s">—</div></div>
+          <div class="stat" id="stat-reserve"><div class="k">Reserve held</div><div class="v" id="st-reserve">—</div><div class="s" id="st-reserve-s">—</div></div>
+          <div class="stat" id="stat-coverage"><div class="k">Reserve coverage</div><div class="v" id="st-coverage">—</div><div class="s" id="st-coverage-s">—</div></div>
+          <div class="stat" id="stat-annual"><div class="k">Annual net margin</div><div class="v" id="st-annual">—</div><div class="s" id="st-annual-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Where the $16,848.00 of gross plan premium goes — net margin, claims, fees, refunds and spiff</h2>
+        <div class="chart" id="stack-chart">—</div>
+        <p class="calc-note" id="stack-note">—</p>
+
+        <h2 style="margin-top:20px">Net margin a month at each claim rate — 0% to 20%, 9.0% is yours</h2>
+        <div class="chart" id="seq-chart">—</div>
+        <p class="calc-note" id="seq-note">—</p>
+
+        <h2 style="margin-top:20px">The monthly cohort P&amp;L — per month and per active plan</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Per month</th><th>Per active plan</th><th class="hide-sm">% of gross premium</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The claim-rate ladder — 0% to 20% claim rate, one point at a time</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Claim rate</th><th>Loss ratio</th><th class="hide-sm">Reserve coverage</th><th class="hide-sm">Expected claims</th><th>Net margin a month</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The unit economics of one month and 12 cohorts</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="unit-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="unit-body"><tr><td colspan="2">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="unit-note">—</p>
+
+        <h2 style="margin-top:20px">What would hit the 15% attachment line, the 55% loss ratio line, the 1.25× coverage line and the 20% margin line</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">A $7,785.50 monthly net margin on 432 protection plans still sits beside the margin on the product the plan covers. <b>Ad Profit OS</b> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row and judges every campaign and creative <b>SCALE / KEEP / CUT</b>, with an 8:00 digest in your inbox. Put this month’s <b>$39.00</b> plan price, <b>$6.00</b> provider fee and <b>30.0%</b> loss ratio into the Setup tab to see what the traffic behind those 2,400 units can afford to spend. <b>$29 Solo / $49 Agency</b>, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter, in US dollars. Eligible units, attachment rate, plan price, provider fee, claim rate, claim cost, handling, spiff, cancellation rate, reserve % and yield are your own read of the program. The calculator does not read your store, warranty provider or ledger; it runs one monthly cohort of plans for the life of the plan at one blended claim rate and one blended claim cost. Press a preset to see a worked month, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A protection plan is a small premium sold at checkout and a large bill that arrives later, one claim at a time. Most stores count the attachment rate and the plans written. What decides whether the program keeps anything is the loss ratio and the reserve behind it: <b>2,400</b> units at an <b>18.0%</b> attachment rate is <b>432</b> plans; <b>6.0%</b> cancelled in the free look leaves <b>406.08</b> active plans × <b>$39.00</b> = <b>$15,837.12</b> of net premium. At a <b>9.0%</b> claim rate, <b>$118.00</b> a claim and <b>$12.00</b> handling, <b>36.55</b> claims cost <b>$4,751.14</b> — a <b>30.0%</b> loss ratio. With a <b>$6.00</b> provider fee an active plan and a <b>$2.00</b> spiff a plan sold, net margin is <b>$7,785.50</b> (<b>49.2%</b> of net premium), the <b>75.0%</b> reserve is <b>$11,877.84</b> — <b>2.50×</b> the expected claims — and the month contributes <b>$8,498.17</b> once the reserve earns its <b>$712.67</b> of interest.</p>
+
+    <p>The numbers below come from one fictional month of plans — the calculator’s default — and the five presets beside it, each built around a different way an extended warranty program stops paying for itself. Every figure is printed on the page, so you can argue with it.</p>
+
+    <h2>What the month of 432 plans returns: $15,837.12 of net premium, a 30.0% loss ratio, $7,785.50 of net margin</h2>
+    <p>Start at the checkout. <b>2,400</b> units × <b>18.0%</b> attachment = <b>432</b> plans. In the free-look window <b>6.0%</b> cancel — <b>25.92</b> plans and <b>$1,010.88</b> refunded — leaving <b>406.08</b> active plans × <b>$39.00</b> = <b>$15,837.12</b> of net premium.</p>
+    <p>Then the claims. <b>406.08</b> active plans × <b>9.0%</b> claim rate = <b>36.55</b> claims × (<b>$118.00</b> average claim + <b>$12.00</b> handling) = <b>$4,751.14</b> of expected claims — <b>30.0%</b> of net premium, <b>$11.70</b> an active plan.</p>
+    <p>Then the fees. <b>$2,436.48</b> of provider and admin fee (<b>406.08</b> active plans × <b>$6.00</b>) and <b>$864.00</b> of attachment spiff (<b>432</b> plans × <b>$2.00</b>) bring program cost to <b>$8,051.62</b>. <b>$15,837.12</b> of net premium − <b>$8,051.62</b> = <b>$7,785.50</b> of net margin a month — <b>49.2%</b> of net premium, <b>$19.17</b> an active plan, <b>46.2%</b> of gross premium.</p>
+    <p>Then the reserve. <b>75.0%</b> of net premium = <b>$11,877.84</b> held against <b>$4,751.14</b> of expected claims — <b>2.50×</b> coverage and <b>$7,126.70</b> of headroom. Held for <b>18</b> months at a <b>4.0%</b> yield it earns <b>$712.67</b> of interest, so the month contributes <b>$8,498.17</b> (<b>53.7%</b> of net premium) — <b>$93,426.05</b> of net margin and <b>$101,978.09</b> incl. reserve income across 12 months.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">plans = units × attachment rate · active plans = plans × (1 − cancellation rate) · net premium = active plans × plan price · cancellation refunds = plans × cancellation rate × plan price<br>claims = active plans × claim rate · expected claims = claims × (claim cost + handling cost) · loss ratio = expected claims ÷ net premium<br>provider fee = active plans × admin fee · spiff = plans × spiff · program cost = expected claims + provider fee + spiff · net margin = net premium − program cost · net margin % = net margin ÷ net premium<br>reserve held = net premium × reserve % · reserve coverage = reserve held ÷ expected claims · reserve headroom = reserve held − expected claims<br>interest on reserve = reserve held × reserve yield × months ÷ 12 · net contribution = net margin + interest on reserve</p>
+
+    <h2>The monthly P&amp;L: $16,848.00 of gross premium, $8,051.62 of program cost, $7,785.50 of net margin</h2>
+    <p><b>Adding it back up:</b> $7,785.50 of net margin + $8,051.62 of program cost = the <b>$15,837.12</b> of net premium, and $15,837.12 + $1,010.88 of cancellation refunds = the <b>$16,848.00</b> of gross plan premium. Nothing is missing and nothing is counted twice. The program cost is <b>$4,751.14</b> of expected claims (25.6% of gross premium in claims paid and 2.6% in handling), <b>$2,436.48</b> of provider and admin fee (14.5%) and <b>$864.00</b> of spiff (5.1%); the net margin is <b>46.2%</b> of gross premium and the refunds <b>6.0%</b>.</p>
+    <p>Across 12 months — <b>28,800</b> units, <b>5,184</b> plans, <b>$190,045.44</b> of net premium — that is <b>$438.57</b> of expected claims, <b>$96,619.39</b> of program cost and <b>$93,426.05</b> of net margin, plus <b>$8,552.04</b> of interest on a reserve that turns over every month. <b>$15,837.12</b> of net premium keeps <b>$7,785.50</b>; break-even is a <b>23.7%</b> claim rate, a <b>$331.03</b> claim cost or a <b>$19.83</b> plan price.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">max claim rate at the 55% loss line = 55% × net premium ÷ (active plans × (claim cost + handling)) · max claim cost at the 55% line = 55% × net premium ÷ claims − handling · min plan price at the 55% line = expected claims ÷ (active plans × 55%)<br>min reserve at the 1.25× coverage line = 1.25 × expected claims · min reserve % at the line = 1.25 × expected claims ÷ net premium<br>max provider fee at the 20% margin line = (net premium − expected claims − spiff − 20% × net premium) ÷ active plans · min plan price at the 20% margin line = program cost ÷ (active plans × 80%) · max claim rate at the 20% margin line = (net premium − provider fee − spiff − 20% × net premium) ÷ (active plans × (claim cost + handling))</p>
+
+    <h2>The levers: a 16.5% claim-rate ceiling, a $226.33 claim-cost ceiling, a $21.27 plan-price floor, a $17.37 provider-fee ceiling</h2>
+    <p>Each lever is the same arithmetic solved for one number with everything else as entered. At the <b>15%</b> attachment line the month needs <b>360</b> plans (you are at 432) — and holding today’s 432 plans at a 15% attachment rate takes <b>2,880</b> units (you are at 2,400). At the <b>55%</b> loss ratio line the claim rate can be <b>16.5%</b> (you are at 9.0%), a claim can cost <b>$226.33</b> (you are at $118.00) or the plan can sell for <b>$21.27</b> ($39.00). At the <b>1.25×</b> coverage line <b>$5,938.92</b> must be held — 37.5% of net premium; you hold <b>$11,877.84</b> at 75.0%. At the <b>20%</b> net margin line the provider fee can be <b>$17.37</b> (you pay $6.00), the spiff <b>$12.69</b> (you pay $2.00), the plan price <b>$24.78</b> ($39.00) or the claim rate <b>17.7%</b> (9.0%).</p>
+    <p>The claim-rate ladder shows the same thing from the other side. Hold the units, the attachment rate, the plan price, the provider fee, the claim cost, handling, the spiff, cancellations, the reserve and its yield, and change only the claim rate. At 0% the month keeps <b>$12,536.64</b> at a 0.0% loss ratio — CLEAR. At 4% <b>$10,425.02</b> at 13.3% — CLEAR. At 8% <b>$8,313.41</b> at 26.7% — CLEAR. At 12% <b>$6,201.79</b> at 40.0% — CLEAR. At 16% <b>$4,090.18</b> at 53.3% and 1.41× coverage — still CLEAR, but only just: the net margin is down to 25.8% of net premium. At 20% <b>$1,978.56</b> and a 66.7% loss ratio — SHORT: the 55% line breaks first and the 20% margin line with it. Every point of claim rate adds <b>$1.30</b> an active plan, or <b>$527.90</b> across the cohort.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">min plans at the 15% attachment line = units × 15% · min units to hold today's plans at 15% = plans ÷ 15%<br>min reserve held at 1.25× = 1.25 × expected claims · extra net margin at the 15% line = extra active plans × (plan price − expected claims an active plan − admin fee)<br>extra net margin at the 10% cancellation line = extra active plans × (plan price − expected claims an active plan − admin fee) · extra reserve interest at the 15% line = extra net premium × reserve % × yield × months ÷ 12</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails the month on five checks: <b>attachment rate ≥ 15% of units · loss ratio ≤ 55% of net premium · reserve coverage ≥ 1.25× expected claims · net margin ≥ 20% of net premium · cancellation rate ≤ 10% of plans written</b>. On the default all five pass — 18.0% ≥ 15; 30.0% ≤ 55; 2.50× ≥ 1.25; 49.2% ≥ 20; 6.0% ≤ 10 — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. Attachment comes first: whether the plan is added at all — the checkout has to ask. Then the loss ratio — whether the claims the plan pays out stay under 55% of the premium it took in. Then reserve coverage — whether the cash set aside covers the claims at least 1.25 times over. Then net margin — whether the premium left after claims, provider fee and spiff is 20% of net premium. And only then cancellation — whether the 10% that cancel in the free look stay under one plan in ten. Under <b>25 plans written</b> a month is <b>thin data</b>: the arithmetic holds, but one plan moves the numbers.</p>
+    <p>Why those lines: 15% of units attaching is what a plan named at the cart, with the replacement price beside it, reaches; a 55% loss ratio is where the premium still covers claims and leaves the provider fee and spiff; 1.25× coverage is a 25% cushion over the expected claims; a 20% net margin is the floor for a plan that carries claim risk; and 10% cancellation is what a clean free-look email keeps. Change any one input and the verdict moves in that fixed order, and the page names the first failing gate in the pill and writes the fix into Fix #1.</p>
+    <p>The attachment gate is the one that bites a plan nobody is offered. On the 11%-attachment preset <b>264</b> plans from 2,400 units is <b>11.0%</b> against the 15% line of <b>360</b> — <b>96</b> plans short: 90.24 active plans, <b>$3,519.36</b> of net premium, <b>$1,922.11</b> of net margin and <b>$158.37</b> of reserve interest a month. Every other gate passes (loss ratio 30.0%, coverage 2.50×, net margin 49.2%, cancellation 6.0%) and the month still keeps <b>$4,757.81</b>.</p>
+    <p>The loss ratio gate is the one that bites a failure spike. On the 17%-claim-rate preset <b>69.03</b> claims cost <b>$8,974.37</b> against <b>$15,837.12</b> of net premium — <b>56.7%</b> against the 55% line of <b>$8,710.42</b>, <b>$263.95</b> a month over: a claim rate of 16.5%, a claim cost of $114.18 or a plan price of $40.18 would clear it. Net margin 22.5% still passes the 20% line, coverage 1.32× still passes 1.25×, and the month keeps <b>$3,562.27</b>.</p>
+    <p>The reserve gate is the one that bites cash set aside too thin. On the 30%-reserve preset <b>$4,751.14</b> held against <b>$4,751.14</b> of expected claims is <b>1.00×</b> against the 1.25× line of <b>$5,938.92</b> — <b>$1,187.78</b> short, or 37.5% of net premium instead of 30.0%. The loss ratio is still 30.0% and the net margin still 49.2%; the month keeps <b>$7,785.50</b> of net margin but only <b>$285.07</b> of interest.</p>
+    <p>The margin gate is the one that bites an expensive provider. On the $20-a-plan provider-fee preset the fee is <b>$8,121.60</b> of the <b>$15,837.12</b> net premium and net margin falls to <b>$2,100.38</b> = <b>13.3%</b> against the 20% line of <b>$3,167.42</b> — <b>$1,067.04</b> a month short. The line holds at a $17.37 provider fee (you pay $20.00) or a $42.28 plan price; the claim rate is still 9.0% and the loss ratio 30.0%.</p>
+    <p>The cancellation gate is the one that bites the free-look window. On the 16%-cancellation preset <b>69.12</b> of 432 plans cancel — <b>$2,695.68</b> refunded — against the 10% line of <b>43.20</b>: <b>25.92</b> more cancellations, <b>25.92</b> fewer active plans, <b>$1,010.88</b> of net premium and <b>$552.10</b> of net margin a month. Loss ratio 30.0%, coverage 2.50× and net margin 48.5% all still pass and the month keeps <b>$6,865.34</b>.</p>
+
+    <h2>Six months, six verdicts</h2>
+    <ul>
+      <li><b>2,400 units — 18% attached, 9% claim rate, $39 plan, $6 provider fee, $118 claim, $12 handling, $2 spiff, 6% cancelled, 75% reserve, 4% yield, 18 months (default).</b> 432 plans → <b>406.08 active</b> = <b>$15,837.12</b> of net premium · expected claims <b>$4,751.14</b> = <b>30.0%</b> loss ratio · <b>$7,785.50</b> net margin a month (<b>49.2%</b> of net premium) · reserve <b>$11,877.84</b> = <b>2.50×</b> expected claims · net contribution <b>$8,498.17</b>. <b>5 of 5 gates</b>.</li>
+      <li><b>Checkout add-on buried — 11% attachment.</b> <b>264</b> plans from 2,400 units against the 15% line of 360 · $9,678.24 net premium · loss ratio 30.0% · net margin <b>$4,757.81</b> · the gap is 96 plans = 90.24 active = <b>+$1,922.11</b> of net margin a month. <b>4 of 5 gates</b> — attachment.</li>
+      <li><b>Two-year failure spike — 17% claim rate.</b> <b>69.03</b> claims = <b>$8,974.37</b> against $15,837.12 net premium = <b>56.7%</b> loss ratio (line 55%) · net margin $3,562.27 (22.5%) · coverage 1.32× · the gap is <b>$263.95</b> a month. <b>4 of 5 gates</b> — loss ratio.</li>
+      <li><b>Reserve only 30% of premium.</b> <b>$4,751.14</b> held against $4,751.14 of expected claims = <b>1.00×</b> (line 1.25×) · the gap is <b>$1,187.78</b> a month, or 37.5% of net premium · net margin still $7,785.50. <b>4 of 5 gates</b> — reserve coverage.</li>
+      <li><b>Provider takes $20 a plan.</b> Provider fee <b>$8,121.60</b> · net margin <b>$2,100.38 = 13.3%</b> of net premium (line 20%) · the gap is <b>$1,067.04</b> a month · the line holds at a $17.37 provider fee or a $42.28 plan price · loss ratio still 30.0%. <b>4 of 5 gates</b> — net margin.</li>
+      <li><b>16% cancel in the free-look window.</b> <b>69.12</b> of 432 plans cancelled = <b>16.0%</b> (line 10%) · $2,695.68 refunded · net margin $6,865.34 (48.5%) · the gap is 25.92 cancellations = <b>+$552.10</b> of net margin a month. <b>4 of 5 gates</b> — cancellation.</li>
+    </ul>
+
+    <h2>Where the $16,848.00 of gross plan premium goes</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Line</th><th>Per month</th><th>Per active plan</th><th class="hide-sm">% of gross premium</th><th>Sign</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">Gross plan premium — 432 plans × $39.00</td><td>$16,848.00</td><td>$41.49</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Cancellation refunds — 25.92 plans × $39.00</td><td>$1,010.88</td><td>$2.49</td><td class="hide-sm">6.0%</td><td>−</td></tr>
+          <tr><td class="wrap">Net premium — 406.08 active plans × $39.00</td><td>$15,837.12</td><td>$39.00</td><td class="hide-sm">94.0%</td><td>net</td></tr>
+          <tr><td class="wrap">Claims paid — 36.55 claims × $118.00</td><td>$4,312.57</td><td>$10.62</td><td class="hide-sm">25.6%</td><td>−</td></tr>
+          <tr><td class="wrap">Claim handling — 36.55 claims × $12.00</td><td>$438.57</td><td>$1.08</td><td class="hide-sm">2.6%</td><td>−</td></tr>
+          <tr><td class="wrap">Provider &amp; admin fee — 406.08 active plans × $6.00</td><td>$2,436.48</td><td>$6.00</td><td class="hide-sm">14.5%</td><td>−</td></tr>
+          <tr><td class="wrap">Attachment spiff — 432 plans × $2.00</td><td>$864.00</td><td>$2.13</td><td class="hide-sm">5.1%</td><td>−</td></tr>
+          <tr><td class="wrap">Total program cost — claims + handling + admin + spiff</td><td>$8,051.62</td><td>$19.83</td><td class="hide-sm">47.8%</td><td>net</td></tr>
+          <tr><td class="wrap">Net margin — net premium − program cost</td><td>$7,785.50</td><td>$19.17</td><td class="hide-sm">46.2%</td><td>net</td></tr>
+          <tr><td class="wrap">Reserve held — 75.0% of net premium (2.50× expected claims)</td><td>$11,877.84</td><td>$29.25</td><td class="hide-sm">70.5%</td><td>base</td></tr>
+          <tr><td class="wrap">Reserve headroom — reserve held − expected claims of $4,751.14</td><td>$7,126.70</td><td>$17.55</td><td class="hide-sm">42.3%</td><td>net</td></tr>
+          <tr><td class="wrap">Interest on reserve — 75.0% × 4.0% a year × 18 months</td><td>$712.67</td><td>$1.75</td><td class="hide-sm">4.2%</td><td>+</td></tr>
+          <tr class="is-now"><td class="wrap">Net contribution — net margin + interest on reserve</td><td>$8,498.17</td><td>$20.93</td><td class="hide-sm">50.4%</td><td>net</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read it in two blocks. First the premium: <b>432</b> plans × $39.00 is <b>$16,848.00</b> of gross plan premium, $1,010.88 of it refunded on cancellation, leaving <b>$15,837.12</b> of net premium (94.0%). Then the cost: <b>$4,312.57</b> of claims paid (25.6% of gross premium), <b>$2,436.48</b> of provider and admin fee (14.5%), <b>$1,010.88</b> of cancellation refunds (6.0%), <b>$864.00</b> of attachment spiff (5.1%) and <b>$438.57</b> of claim handling (2.6%) — <b>$8,051.62</b> of program cost (47.8% of gross premium), leaving <b>$7,785.50</b> of net margin (46.2%). The reserve of <b>$11,877.84</b> (75.0% of net premium, 2.50× expected claims) is held, not spent, and earns <b>$712.67</b>; net contribution is <b>$8,498.17</b> a month, 53.7% of net premium.</p>
+
+    <h2>The claim-rate ladder</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Claim rate</th><th>Loss ratio</th><th class="hide-sm">Reserve coverage</th><th class="hide-sm">Expected claims</th><th>Net margin a month</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>0%</td><td>0.0%</td><td class="hide-sm">—</td><td class="hide-sm">$0.00</td><td>$12,536.64</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>4%</td><td>13.3%</td><td class="hide-sm">5.63×</td><td class="hide-sm">$2,111.62</td><td>$10,425.02</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>8%</td><td>26.7%</td><td class="hide-sm">2.81×</td><td class="hide-sm">$4,223.23</td><td>$8,313.41</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr class="is-now"><td><b>9%</b></td><td>30.0%</td><td class="hide-sm">2.50×</td><td class="hide-sm">$4,751.14</td><td>$7,785.50</td><td><span class="read read--mid">YOURS</span></td></tr>
+          <tr><td>12%</td><td>40.0%</td><td class="hide-sm">1.88×</td><td class="hide-sm">$6,334.85</td><td>$6,201.79</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>16%</td><td>53.3%</td><td class="hide-sm">1.41×</td><td class="hide-sm">$8,446.46</td><td>$4,090.18</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>20%</td><td>66.7%</td><td class="hide-sm">1.13×</td><td class="hide-sm">$10,558.08</td><td>$1,978.56</td><td><span class="read read--bad">SHORT</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The ladder holds everything except the claim rate. At 0% the month keeps $12,536.64 — CLEAR. At 4% $10,425.02 at 13.3% loss ratio — CLEAR. At 8% $8,313.41 at 26.7% — CLEAR. Your 9.0% is $7,785.50 at 30.0% — YOURS. At 12% $6,201.79 at 40.0% — CLEAR. At 16% $4,090.18 at 53.3% and 1.41× coverage — CLEAR. At 20% $1,978.56 at 66.7% and 1.13× — SHORT. The 55% loss ratio line is hit first, just past 16.5%.</p>
+
+    <h2>Six months, six verdicts — side by side</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Month</th><th>Loss ratio</th><th>Net margin</th><th class="hide-sm">% of net premium</th><th>Reserve coverage</th><th>Gates</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">2,400 units · 18% attached · 9% claim rate (default)</td><td>30.0%</td><td>$7,785.50</td><td>49.2%</td><td>2.50×</td><td>5 of 5</td></tr>
+          <tr><td class="wrap">Checkout add-on buried · 11% attachment</td><td>30.0%</td><td>$4,757.81</td><td>49.2%</td><td>2.50×</td><td>4 of 5</td></tr>
+          <tr><td class="wrap">Two-year failure spike · 17% claim rate</td><td>56.7%</td><td>$3,562.27</td><td>22.5%</td><td>1.32×</td><td>4 of 5</td></tr>
+          <tr><td class="wrap">Reserve only 30% of premium</td><td>30.0%</td><td>$7,785.50</td><td>49.2%</td><td>1.00×</td><td>4 of 5</td></tr>
+          <tr><td class="wrap">Provider takes $20 a plan</td><td>30.0%</td><td>$2,100.38</td><td>13.3%</td><td>2.50×</td><td>4 of 5</td></tr>
+          <tr><td class="wrap">16% cancel in the free-look window</td><td>30.0%</td><td>$6,865.34</td><td>48.5%</td><td>2.50×</td><td>4 of 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>All six months hold the units, the attachment rate, the plan price, the provider fee, the claim rate, the claim cost, handling, the spiff, the cancellation rate, the reserve, its yield and the hold months at the default and change one input. The first clears all five gates. The other five each fail exactly one gate: attachment, loss ratio, reserve coverage, net margin and cancellation — in the order the verdict reads them.</p>
+
+    <h2>How the two charts read</h2>
+    <p>The first chart splits the $16,848.00 of gross plan premium into six bars: the $7,785.50 you keep as net margin (green), the $4,312.57 of claims paid (blue), the $2,436.48 of provider and admin fee (dark), the $1,010.88 of cancellation refunds (brown), the $864.00 of attachment spiff (grey) and the $438.57 of claim handling (amber). The six add back up to the gross plan premium. When the net margin goes negative the green bar turns red and the same cost is paid out of premium that is not there.</p>
+    <p>The second chart is the claim-rate ladder as bars: net margin a month at 0%, 4%, 8%, 9.0%, 12%, 16% and 20% claim rate. Green bars clear all five gates at that claim rate, red bars fall short, and the amber bar is your 9.0% claim rate. The value above each bar is the net margin a month; a label with a minus sign is a claim rate where the claims outrun the premium.</p>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not know your units, attachment rate, plan price, provider fee, claim rate, claim cost, spiff, cancellation rate or reserve. Every number is one you type.</li>
+      <li>It runs one monthly cohort of plans at one blended claim rate and one blended claim cost. Per-product, per-tier and per-store claim rates differ — watch them in your own provider report.</li>
+      <li>It assumes every active plan carries the same lifetime claim rate and the same average claim cost, and that cancellations happen in the free look before a claim. Plans that claim after cancelling, recurring claims and abandoned claims are not modelled.</li>
+      <li>It treats the reserve as held for the months you enter at one yield. Cash sweeps, a provider that holds the reserve for you, taxes on the interest and the cost of the cash itself are not modelled.</li>
+      <li>It counts the premium, the claims, the provider fee, the spiff, the cancellation refund and the interest only. Payment fees, chargebacks on the product, customer-service time, marketing of the plan and shipping on a replacement beyond the average claim cost are not modelled — fold them into the claim cost or the provider fee.</li>
+      <li>It does not model attachments that would have happened anyway, a plan re-sold on renewal, or a provider commission share on gross written premium. If the provider pays you a commission instead of charging a fee, enter it as a negative cost or lower the plan price to the net premium.</li>
+      <li>It is planning arithmetic, not an actuarial reserve report: the five gate lines are heuristics exposed on the page so you can argue with them.</li>
+    </ul>
+
+    <h2>Run it on your own numbers</h2>
+    <p>The calculator is free and runs in the browser: type the eligible units, attachment rate, plan price, provider and admin fee, claim rate, average claim cost, claim handling cost, attachment spiff, cancellation rate, reserve % of net premium, reserve yield and months held — and read plans written, active plans, net premium, expected claims, loss ratio, net margin, reserve held, reserve coverage, interest on reserve, net contribution, the claim-rate ladder, ten levers, five gates and Fix #1. Copy share link puts all 12 inputs in the URL; Copy CSV, Copy JSON and Copy Markdown hand the result to a spreadsheet, a script or a board deck; Print summary opens a one-page A4 view with both charts, the ledger, the ladder, the levers and the three checks.</p>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — forty-five free calculators, builders and checkers plus five Apify actors</a>
+    <a href="product-sampling-trial-to-paid-cac-payback-calculator.html"><span>Free calculator</span>Product sampling &amp; trial-to-paid CAC payback calculator — what a free sample really costs</a>
+    <a href="payment-fee-chargeback-calculator.html"><span>Free calculator</span>Payment fee &amp; chargeback calculator — what 2.9% + $0.30 really costs</a>
+    <a href="return-rate-refund-calculator.html"><span>Free calculator</span>Return rate &amp; refund cost calculator — what returns cost, and the break-even</a>
+    <a href="amazon-fba-fee-tacos-margin-calculator.html"><span>Free calculator</span>Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator</a>
+    <a href="loyalty-points-liability-breakage-redemption-margin-calculator.html"><span>Free calculator</span>Loyalty points liability, breakage &amp; redemption margin calculator</a>
+    <a href="wholesale-net-terms-factoring-calculator.html"><span>Free calculator</span>Wholesale net-terms, early-pay discount &amp; factoring calculator</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel</p>
+    <h2>432 plans a month is a second margin beside the product. The workbook is the check when that margin meets paid demand.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row: SCALE, KEEP or CUT on 7, 14 and 30 days per campaign and creative, a fatigue date, a test planner, and an HTML digest in your inbox at 8:00 every morning. Put this month’s $39.00 plan price, $6.00 provider fee and 30.0% loss ratio into the Setup tab: the margin the plan adds is the room the traffic behind those 2,400 units can use. <strong>$29 Solo / $49 Agency</strong>, instant download, 30-day refund. <a href="../products/ad-profit-suite.html">The Ad Profit Suite</a> bundles it with the Creative Test Autopilot, Competitor Ad Teardown Kit and Retention &amp; LTV OS for $89 Solo / $109 Agency.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (one store) or $49 Agency (up to 5 client accounts, white-label Looker Studio setup guide). The checkout always shows the current price; 30-day refund.</p>
+  </div>
+</div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How do you calculate the margin and reserve of an extended warranty or protection plan program?</summary><div class="a"><p>Walk one month of plans from checkout to claim and hold the reserve against it. Plans = units × attachment rate; active plans = plans × (1 − cancellation rate); net premium = active plans × plan price. Expected claims = active plans × claim rate × (claim cost + handling cost); loss ratio = expected claims ÷ net premium. Provider fee = active plans × admin fee; spiff = plans × spiff; net margin = net premium − expected claims − provider fee − spiff; net margin % = net margin ÷ net premium. Reserve held = net premium × reserve %; reserve coverage = reserve held ÷ expected claims; interest on reserve = reserve held × yield × months ÷ 12; net contribution = net margin + interest. On the default: 2,400 units → 432 plans → 406.08 active × $39.00 = $15,837.12 of net premium, $4,751.14 of expected claims (30.0% loss ratio), $8,051.62 of program cost and $7,785.50 of net margin (49.2% of net premium); a 75.0% reserve of $11,877.84 is 2.50× expected claims and earns $712.67, so net contribution is $8,498.17 a month.</p></div></details>
+      <details><summary>What is a good attachment rate for an extended warranty at checkout?</summary><div class="a"><p>The page draws the line at 15% of eligible units. On the default 18.0% of 2,400 units = 432 plans. On the 11% preset 264 plans against the 15% line of 360 — 96 plans, 90.24 active plans and $1,922.11 of net margin a month short. The fix is at the cart: name the plan on the product page with its daily cost, default the recommended 2-year term, put the add-on one tap away beside the replacement price, and pay the spiff only on plans that clear the 30-day free look.</p></div></details>
+      <details><summary>What loss ratio should an extended protection plan run at?</summary><div class="a"><p>The page draws the line at 55% of net premium — the claims paid plus claim handling divided by the premium that stays after cancellations. On the default a 9.0% claim rate at $118.00 a claim and $12.00 handling is 30.0%. On the 17% claim-rate preset 69.03 claims cost $8,974.37 against $15,837.12 of net premium = 56.7%, $263.95 a month over the line; a 16.5% claim rate, a $114.18 claim cost or a $40.18 plan price clears it.</p></div></details>
+      <details><summary>How big should the claim reserve be, and what does reserve coverage mean?</summary><div class="a"><p>Reserve held = net premium × reserve %; reserve coverage = reserve held ÷ expected claims. The page draws the line at 1.25× expected claims — a 25% cushion over what the claims are expected to cost. On the default 75.0% of $15,837.12 = $11,877.84 against $4,751.14 of expected claims is 2.50×, with $7,126.70 of headroom. On the 30% preset $4,751.14 is 1.00×, $1,187.78 short of the 1.25× line: 37.5% of net premium would clear it at this 30.0% loss ratio.</p></div></details>
+      <details><summary>How do you calculate net margin and net margin % on a protection plan?</summary><div class="a"><p>Net premium − expected claims − provider and admin fee − attachment spiff. On the default $15,837.12 − $4,751.14 − $2,436.48 − $864.00 = $7,785.50, which is 49.2% of net premium and $19.17 an active plan. The page draws the margin line at 20% of net premium. On the $20-a-plan provider-fee preset the fee is $8,121.60 and net margin falls to $2,100.38 = 13.3%, $1,067.04 a month short; the line holds at a $17.37 provider fee or a $42.28 plan price.</p></div></details>
+      <details><summary>How much does a cancellation in the free-look window cost?</summary><div class="a"><p>Every cancelled plan takes its premium back and its share of fixed spiff stays spent. On the default 6.0% of 432 plans = 25.92 plans and $1,010.88 refunded. On the 16% preset 69.12 of 432 plans cancel (line 43.20), $2,695.68 refunded — 25.92 more cancellations, 25.92 fewer active plans, $1,010.88 of net premium and $552.10 of net margin a month. The page draws the line at 10% of plans written; email the plan terms and claim URL within the hour and withhold the spiff until the free look closes.</p></div></details>
+      <details><summary>What does the 1.25× reserve coverage line mean in practice?</summary><div class="a"><p>It is the guard on the cash you cannot spend until the claims settle. The line needs 1.25 × expected claims; on the default that is $5,938.92 of the $11,877.84 you hold. On the 30%-reserve preset $4,751.14 held is 1.00× and $1,187.78 a month short. The reserve earns interest too: $11,877.84 at a 4.0% yield for 18 months is $712.67, so net contribution is $8,498.17 a month against $7,785.50 of net margin.</p></div></details>
+      <details><summary>What claim rate does the 55% loss ratio line allow?</summary><div class="a"><p>At the default plan price, claim cost and handling, the line allows a 16.5% claim rate — that is 55% × $15,837.12 = $8,710.42 of expected claims ÷ ($118.00 + $12.00) = 67.00 claims on 406.08 active plans. At a 9.0% claim rate you are at 36.55 claims and 30.0%. Every 1 point of claim rate adds $1.30 an active plan and $527.90 across the cohort; the claim-rate ladder in the tool shows 0% to 20% with your 9.0% flagged.</p></div></details>
+      <details><summary>What happens when a month writes very few plans?</summary><div class="a"><p>Under 25 plans written a month the verdict reads THIN DATA — the five gates can pass as arithmetic, but one plan is a large share of the volume. On 120 units at an 18.0% attachment rate, 21.6 plans give $791.86 of net premium, $389.28 of net margin and 2.50× reserve coverage with 5 of 5 gates, but one plan is 4.6% of the volume; the page tells you to treat it as a pilot and re-run it once the program writes 25 plans a month.</p></div></details>
+      <details><summary>What does the calculator not model?</summary><div class="a"><p>It runs one blended monthly cohort at one claim rate and one claim cost, with every active plan carrying the same lifetime claim rate and average claim cost and every cancellation landing before a claim. The reserve is held for the months you type at one yield; cash sweeps, a provider-held reserve, taxes on the interest and the cost of the cash are not modelled. Payment fees, chargebacks, customer-service time, marketing of the plan and replacement shipping beyond the average claim cost are not modelled — fold them into the claim cost or the provider fee. It is planning arithmetic on the numbers you type; nothing is read from a store, warranty provider or ledger and nothing is uploaded.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the units, attachment rate, plan price, provider fee, claim rate, claim cost, handling, spiff, cancellation rate, reserve and yield you enter. One monthly cohort, one blended claim rate and one blended claim cost.</p>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 45 free tools + 5 actors</a></li>
+          <li><a href="extended-warranty-plan-attachment-claim-reserve-calculator.html">Extended warranty plan attachment, claim rate &amp; reserve calculator (free)</a></li>
+          <li><a href="product-sampling-trial-to-paid-cac-payback-calculator.html">Product sampling &amp; trial-to-paid CAC payback calculator (free)</a></li>
+          <li><a href="sms-whatsapp-abandoned-cart-recovery-calculator.html">SMS &amp; WhatsApp abandoned-cart recovery calculator (free)</a></li>
+          <li><a href="b2b-sdr-outbound-economics-quota-capacity-calculator.html">B2B SDR outbound economics &amp; quota capacity calculator (free)</a></li>
+          <li><a href="loyalty-points-liability-breakage-redemption-margin-calculator.html">Loyalty points liability, breakage &amp; redemption margin calculator (free)</a></li>
+          <li><a href="support-cost-per-ticket-ai-deflection-csat-calculator.html">Support cost per ticket, AI deflection &amp; CSAT retention calculator (free)</a></li>
+          <li><a href="pod-apparel-size-curve-returns-liquidation-calculator.html">Print-on-demand size-curve, return &amp; liquidation margin calculator (free)</a></li>
+          <li><a href="pop-up-shop-trade-show-booth-roi-calculator.html">Pop-up shop &amp; trade-show booth ROI calculator (free)</a></li>
+          <li><a href="podcast-youtube-sponsorship-cpm-brand-deal-calculator.html">Podcast &amp; YouTube sponsorship CPM &amp; brand-deal calculator (free)</a></li>
+          <li><a href="webinar-live-shopping-product-drop-funnel-calculator.html">Webinar, live-shopping &amp; product-drop funnel economics calculator (free)</a></li>
+          <li><a href="packaging-dim-weight-freight-cube-calculator.html">Packaging, DIM weight &amp; freight cube utilization calculator (free)</a></li>
+          <li><a href="wholesale-linesheet-distributor-margin-msrp-calculator.html">Wholesale line-sheet, distributor margin &amp; MSRP stack calculator (free)</a></li>
+          <li><a href="crowdfunding-preorder-fulfilment-cash-flow-calculator.html">Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator (free)</a></li>
+          <li><a href="email-sms-send-cadence-fatigue-calculator.html">Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator (free)</a></li>
+          <li><a href="google-ads-search-waste-negative-keyword-calculator.html">Google Ads search waste, negative-keyword savings &amp; blended CPA calculator (free)</a></li>
+          <li><a href="amazon-fba-fee-tacos-margin-calculator.html">Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator (free)</a></li>
+          <li><a href="referral-program-cac-calculator.html">Referral program, reward cost &amp; referred-customer CAC calculator (free)</a></li>
+          <li><a href="failed-payment-recovery-dunning-calculator.html">Failed payment recovery, dunning &amp; involuntary churn calculator (free)</a></li>
+          <li><a href="wholesale-net-terms-factoring-calculator.html">Wholesale net-terms, early-pay discount &amp; factoring calculator (free)</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail cost calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · EXTENDED WARRANTY PLAN ATTACHMENT, CLAIM RATE &amp; RESERVE CALCULATOR</p>
+  <p class="pr-title">The monthly cohort P&amp;L, the claim-rate ladder and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The month</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-stack"></div>
+    <div class="chart" id="pr-seq"></div>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Line</th><th>Per month</th><th>Per plan</th><th>%</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+    <table><thead><tr><th>Claim rate</th><th>Loss ratio</th><th>Net margin</th><th>Coverage</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="pr-unit"></tbody></table>
+    <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This month’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. One monthly cohort, one blended claim rate and one blended claim cost. hmadae.github.io/tools/extended-warranty-plan-attachment-claim-reserve-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function usdAbs(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    return usd(Math.abs(x), d == null ? 2 : d);
+  }
+  function p1(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−') + '%';
+  }
+  function num(x, d){
+    if (d == null) d = 0;
+    if (x == null || !isFinite(x)) return '—';
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−');
+  }
+  function numg(x, d){
+    if (d == null) d = 2;
+    if (x == null || !isFinite(x)) return '—';
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var out = p.join('.');
+    if (parseFloat(out.replace(/,/g, '')) === 0) neg = false;
+    return (neg ? '−' : '') + out;
+  }
+  function rlab(r){
+    if (r == null || !isFinite(r)) return '—';
+    if (Math.abs(r - Math.round(r)) < 1e-9) return num(r, 0);
+    return num(r, 1);
+  }
+  function ints(x){ return grp(Math.round(x)); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+  function people(x){
+    if (x == null || !isFinite(x)) return '—';
+    if (Math.abs(x - Math.round(x)) < 1e-9) return ints(x);
+    var t = Math.abs(x).toFixed(1);
+    var neg = x < 0 && t !== '0.0';
+    var s = t.split('.');
+    s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s.join('.');
+  }
+
+  var FIELD_IDS = ['units', 'attachRate', 'planPrice', 'adminCost', 'claimRate', 'claimCost',
+    'handlingCost', 'spiff', 'cancelRate', 'reservePct', 'reserveYield', 'holdMonths'];
+  var INT_FIELDS = ['units'];
+  var MAXV = {units: 1000000, attachRate: 100, planPrice: 10000000, adminCost: 100,
+    claimRate: 100, claimCost: 100000, handlingCost: 1000, spiff: 1000,
+    cancelRate: 100, reservePct: 100, reserveYield: 30, holdMonths: 120};
+  var MINV = {units: 1, attachRate: 0, planPrice: 0.01, adminCost: 0,
+    claimRate: 0, claimCost: 0, handlingCost: 0, spiff: 0,
+    cancelRate: 0, reservePct: 0, reserveYield: 0, holdMonths: 0};
+
+  var ATTACH_LINE = 15.0;
+  var LOSS_LINE = 55.0;
+  var COVERAGE_LINE = 1.25;
+  var MARGIN_LINE = 20.0;
+  var CANCEL_LINE = 10.0;
+  var MIN_PLANS = 25.0;
+  var EPS = 1e-9;
+
+  var PRESETS = {
+    healthy: {units: 2400, attachRate: 18, planPrice: 39, adminCost: 6, claimRate: 9,
+      claimCost: 118, handlingCost: 12, spiff: 2, cancelRate: 6, reservePct: 75,
+      reserveYield: 4, holdMonths: 18},
+    attachLow: {units: 2400, attachRate: 11, planPrice: 39, adminCost: 6, claimRate: 9,
+      claimCost: 118, handlingCost: 12, spiff: 2, cancelRate: 6, reservePct: 75,
+      reserveYield: 4, holdMonths: 18},
+    claimHigh: {units: 2400, attachRate: 18, planPrice: 39, adminCost: 6, claimRate: 17,
+      claimCost: 118, handlingCost: 12, spiff: 2, cancelRate: 6, reservePct: 75,
+      reserveYield: 4, holdMonths: 18},
+    reserveLow: {units: 2400, attachRate: 18, planPrice: 39, adminCost: 6, claimRate: 9,
+      claimCost: 118, handlingCost: 12, spiff: 2, cancelRate: 6, reservePct: 30,
+      reserveYield: 4, holdMonths: 18},
+    marginLow: {units: 2400, attachRate: 18, planPrice: 39, adminCost: 20, claimRate: 9,
+      claimCost: 118, handlingCost: 12, spiff: 2, cancelRate: 6, reservePct: 75,
+      reserveYield: 4, holdMonths: 18},
+    cancelHigh: {units: 2400, attachRate: 18, planPrice: 39, adminCost: 6, claimRate: 9,
+      claimCost: 118, handlingCost: 12, spiff: 2, cancelRate: 16, reservePct: 75,
+      reserveYield: 4, holdMonths: 18}
+  };
+
+  var WATCH = 'attachment rate ≥ 15% of units · loss ratio ≤ 55% of net premium · reserve coverage ≥ 1.25× expected claims · net margin ≥ 20% of net premium · cancellation rate ≤ 10% of plans written';
+  var GATE_ALL = WATCH;
+
+  var LADDER_CLAIMS = [0, 4, 8, 12, 16, 20];
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    return o;
+  }
+
+  function ladderAt(M, r){
+    var I = M.inp;
+    var active = M.activePlans;
+    var claims = active * r / 100;
+    var claimsTotal = claims * (I.claimCost + I.handlingCost);
+    var lossRatio = M.netPremium > 1e-12 ? claimsTotal * 100 / M.netPremium : null;
+    var netMargin = M.netPremium - claimsTotal - M.adminTotal - M.spiffTotal;
+    var netMarginPct = M.netPremium > 1e-12 ? netMargin * 100 / M.netPremium : null;
+    var coverage = claimsTotal > 1e-12 ? M.reserveHeld / claimsTotal : null;
+    var contribution = netMargin + M.reserveIncome;
+    var g2 = lossRatio != null ? (lossRatio <= LOSS_LINE + EPS) : false;
+    var g3 = coverage != null ? (coverage >= COVERAGE_LINE - EPS) : (M.reserveHeld > EPS && claimsTotal <= 1e-12);
+    var g4 = netMarginPct != null ? (netMarginPct >= MARGIN_LINE - EPS) : false;
+    var clear = !!(M.g1 && g2 && g3 && g4 && M.g5);
+    var yours = Math.abs(r - I.claimRate) < 1e-9;
+    var gates = (M.g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (M.g5 ? 1 : 0);
+    return {r: r, claims: claims, claimsTotal: claimsTotal, lossRatio: lossRatio,
+      netMargin: netMargin, netMarginPct: netMarginPct, coverage: coverage,
+      contribution: contribution, yours: yours, clear: clear,
+      g2: g2, g3: g3, g4: g4, gates: gates};
+  }
+
+  function ladderRows(M){
+    if (!M.ok) return [];
+    var n = M.inp.claimRate;
+    var vals = LADDER_CLAIMS.slice();
+    vals.push(n);
+    vals = vals.filter(function(v){ return v >= 0 && v <= 100; });
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    vals.forEach(function(v){
+      if (out.length && Math.abs(v - out[out.length - 1].r) < 1e-9) return;
+      out.push(ladderAt(M, v));
+    });
+    return out;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M);
+      M.fix = fixFor(M);
+      M.checklist = buildChecklist(M);
+      M.ladder = []; M.ledger = []; M.levers = []; M.unitRows = [];
+      return M;
+    }
+    for (var i = 0; i < FIELD_IDS.length; i++){
+      var k = FIELD_IDS[i], v0 = inp[k];
+      if (typeof v0 !== 'number' || !isFinite(v0)) return bad();
+    }
+    for (var j = 0; j < FIELD_IDS.length; j++){
+      var k2 = FIELD_IDS[j];
+      if (inp[k2] > MAXV[k2] + 1e-9 || inp[k2] < MINV[k2] - 1e-9) return bad();
+    }
+    for (var m0 = 0; m0 < INT_FIELDS.length; m0++){
+      var k3 = INT_FIELDS[m0];
+      if (Math.abs(inp[k3] - Math.round(inp[k3])) > 1e-9) return bad();
+    }
+
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id]; });
+    M.inp = I;
+
+    var U = Math.round(I.units);
+    var at = I.attachRate / 100, price = I.planPrice, admin = I.adminCost;
+    var cr = I.claimRate / 100, cc = I.claimCost, hc = I.handlingCost, sp = I.spiff;
+    var cx = I.cancelRate / 100, rp = I.reservePct / 100, ry = I.reserveYield / 100, hm = I.holdMonths;
+
+    var plans = U * at;
+    var cancelledPlans = plans * cx;
+    var activePlans = plans - cancelledPlans;
+    var grossPremium = plans * price;
+    var refunds = cancelledPlans * price;
+    var netPremium = activePlans * price;
+    var claims = activePlans * cr;
+    var claimsPaid = claims * cc;
+    var handlingTotal = claims * hc;
+    var claimsTotal = claimsPaid + handlingTotal;
+    var adminTotal = activePlans * admin;
+    var spiffTotal = plans * sp;
+    var programCost = claimsTotal + adminTotal + spiffTotal;
+
+    var lossRatio = netPremium > 1e-12 ? claimsTotal * 100 / netPremium : null;
+    var adminShare = netPremium > 1e-12 ? adminTotal * 100 / netPremium : null;
+    var spiffShare = netPremium > 1e-12 ? spiffTotal * 100 / netPremium : null;
+    var claimsPerPlan = activePlans > 1e-12 ? claimsTotal / activePlans : null;
+    var claimsPaidPerPlan = activePlans > 1e-12 ? claimsPaid / activePlans : null;
+    var handlingPerPlan = activePlans > 1e-12 ? handlingTotal / activePlans : null;
+    var adminPerPlan = activePlans > 1e-12 ? adminTotal / activePlans : null;
+    var spiffPerPlan = activePlans > 1e-12 ? spiffTotal / activePlans : null;
+
+    var netMargin = netPremium - programCost;
+    var netMarginPct = netPremium > 1e-12 ? netMargin * 100 / netPremium : null;
+    var marginPerPlan = activePlans > 1e-12 ? netMargin / activePlans : null;
+    var marginPerUnit = U > 0 ? netMargin / U : null;
+    var premiumPerUnit = U > 0 ? netPremium / U : null;
+    var costPerPlan = plans > 1e-12 ? programCost / plans : null;
+
+    var reserveHeld = netPremium * rp;
+    var reservePerPlan = activePlans > 1e-12 ? reserveHeld / activePlans : null;
+    var reserveCoverage = claimsTotal > 1e-12 ? reserveHeld / claimsTotal : null;
+    var reserveHeadroom = reserveHeld - claimsTotal;
+    var reserveIncome = reserveHeld * ry * hm / 12;
+    var netContribution = netMargin + reserveIncome;
+    var contributionPct = netPremium > 1e-12 ? netContribution * 100 / netPremium : null;
+    var reserveIncomePerPlan = activePlans > 1e-12 ? reserveIncome / activePlans : null;
+
+    var breakevenClaimRate = (activePlans * (cc + hc)) > 1e-12 ? (netPremium - adminTotal - spiffTotal) * 100 / (activePlans * (cc + hc)) : null;
+    var breakevenClaimCost = claims > 1e-12 ? (netPremium - adminTotal - spiffTotal) / claims - hc : null;
+    var breakevenPlanPrice = activePlans > 1e-12 ? (claimsTotal + adminTotal + spiffTotal) / activePlans : null;
+
+    var attachLinePlans = U * ATTACH_LINE / 100;
+    var attachGapPlans = Math.max(0, attachLinePlans - plans);
+    var extraPlansAtAttachLine = attachGapPlans;
+    var extraActiveAtAttachLine = extraPlansAtAttachLine * (1 - cx);
+    var extraNetPremiumAtAttachLine = extraActiveAtAttachLine * price;
+    var marginPerExtraPlan = price - (claimsPerPlan != null ? claimsPerPlan : 0) - admin;
+    var extraNetMarginAtAttachLine = extraActiveAtAttachLine * marginPerExtraPlan;
+    var extraReserveIncomeAtAttachLine = extraNetPremiumAtAttachLine * rp * ry * hm / 12;
+    var extraContributionAtAttachLine = extraNetMarginAtAttachLine + extraReserveIncomeAtAttachLine;
+    var unitsAtAttachLine = plans * 100 / ATTACH_LINE;
+
+    var lossLineClaimsTotal = netPremium * LOSS_LINE / 100;
+    var lossLineClaims = (cc + hc) > 1e-12 ? lossLineClaimsTotal / (cc + hc) : null;
+    var extraClaimsAtLossLine = Math.max(0, claims - (lossLineClaims != null ? lossLineClaims : 0));
+    var excessClaimsCostAtLossLine = claimsTotal - lossLineClaimsTotal;
+    var maxClaimRateAtLossLine = (activePlans * (cc + hc)) > 1e-12 ? lossLineClaimsTotal * 100 / (activePlans * (cc + hc)) : null;
+    var maxClaimCostAtLossLine = claims > 1e-12 ? lossLineClaimsTotal / claims - hc : null;
+    var minPriceAtLossLine = activePlans > 1e-12 ? claimsTotal / (activePlans * LOSS_LINE / 100) : null;
+
+    var coverageRequiredReserve = claimsTotal * COVERAGE_LINE;
+    var reserveCoverageShortfall = Math.max(0, coverageRequiredReserve - reserveHeld);
+    var minReservePctForCoverage = netPremium > 1e-12 ? coverageRequiredReserve * 100 / netPremium : null;
+
+    var marginLineMargin = netPremium * MARGIN_LINE / 100;
+    var marginShortfall = Math.max(0, marginLineMargin - netMargin);
+    var marginLinePerPlan = activePlans > 1e-12 ? marginLineMargin / activePlans : null;
+    var maxAdminAtMarginLine = activePlans > 1e-12 ? (netPremium - claimsTotal - spiffTotal - marginLineMargin) / activePlans : null;
+    if (maxAdminAtMarginLine != null && maxAdminAtMarginLine < 0) maxAdminAtMarginLine = null;
+    var maxSpiffAtMarginLine = plans > 1e-12 ? (netPremium - claimsTotal - adminTotal - marginLineMargin) / plans : null;
+    if (maxSpiffAtMarginLine != null && maxSpiffAtMarginLine < 0) maxSpiffAtMarginLine = null;
+    var minPriceAtMarginLine = activePlans > 1e-12 ? (claimsTotal + adminTotal + spiffTotal) / (activePlans * (1 - MARGIN_LINE / 100)) : null;
+    var maxClaimRateAtMarginLine = (activePlans * (cc + hc)) > 1e-12 ? (netPremium - adminTotal - spiffTotal - marginLineMargin) * 100 / (activePlans * (cc + hc)) : null;
+    if (maxClaimRateAtMarginLine != null && maxClaimRateAtMarginLine < 0) maxClaimRateAtMarginLine = null;
+
+    var cancelLinePlans = plans * CANCEL_LINE / 100;
+    var excessCancellations = Math.max(0, cancelledPlans - cancelLinePlans);
+    var excessRefunds = excessCancellations * price;
+    var activePlansAtCancelLine = plans * (1 - CANCEL_LINE / 100);
+    var extraActiveAtCancelLine = Math.max(0, activePlansAtCancelLine - activePlans);
+    var extraNetPremiumAtCancelLine = extraActiveAtCancelLine * price;
+    var extraNetMarginAtCancelLine = extraActiveAtCancelLine * marginPerExtraPlan;
+
+    var g1 = I.attachRate >= ATTACH_LINE - EPS;
+    var g2 = (lossRatio != null) && (lossRatio <= LOSS_LINE + EPS);
+    var g3 = (netPremium > 1e-12) && (reserveHeld >= COVERAGE_LINE * claimsTotal - EPS);
+    var g4 = (netMarginPct != null) && (netMarginPct >= MARGIN_LINE - EPS);
+    var g5 = I.cancelRate <= CANCEL_LINE + EPS;
+
+    M.units = U; M.plans = plans; M.cancelledPlans = cancelledPlans; M.activePlans = activePlans;
+    M.grossPremium = grossPremium; M.refunds = refunds; M.netPremium = netPremium;
+    M.claims = claims; M.claimsPaid = claimsPaid; M.handlingTotal = handlingTotal;
+    M.claimsTotal = claimsTotal; M.adminTotal = adminTotal; M.spiffTotal = spiffTotal;
+    M.programCost = programCost; M.lossRatio = lossRatio; M.adminShare = adminShare;
+    M.spiffShare = spiffShare; M.claimsPerPlan = claimsPerPlan; M.claimsPaidPerPlan = claimsPaidPerPlan;
+    M.handlingPerPlan = handlingPerPlan; M.adminPerPlan = adminPerPlan; M.spiffPerPlan = spiffPerPlan;
+    M.netMargin = netMargin; M.netMarginPct = netMarginPct; M.marginPerPlan = marginPerPlan;
+    M.marginPerUnit = marginPerUnit; M.premiumPerUnit = premiumPerUnit; M.costPerPlan = costPerPlan;
+    M.reserveHeld = reserveHeld; M.reservePerPlan = reservePerPlan; M.reserveCoverage = reserveCoverage;
+    M.reserveHeadroom = reserveHeadroom; M.reserveIncome = reserveIncome;
+    M.netContribution = netContribution; M.contributionPct = contributionPct;
+    M.reserveIncomePerPlan = reserveIncomePerPlan;
+    M.breakevenClaimRate = breakevenClaimRate; M.breakevenClaimCost = breakevenClaimCost;
+    M.breakevenPlanPrice = breakevenPlanPrice;
+    M.attachLinePlans = attachLinePlans; M.attachGapPlans = attachGapPlans;
+    M.extraPlansAtAttachLine = extraPlansAtAttachLine; M.extraActiveAtAttachLine = extraActiveAtAttachLine;
+    M.extraNetPremiumAtAttachLine = extraNetPremiumAtAttachLine;
+    M.extraNetMarginAtAttachLine = extraNetMarginAtAttachLine;
+    M.extraReserveIncomeAtAttachLine = extraReserveIncomeAtAttachLine;
+    M.extraContributionAtAttachLine = extraContributionAtAttachLine;
+    M.marginPerExtraPlan = marginPerExtraPlan; M.unitsAtAttachLine = unitsAtAttachLine;
+    M.lossLineClaimsTotal = lossLineClaimsTotal; M.lossLineClaims = lossLineClaims;
+    M.extraClaimsAtLossLine = extraClaimsAtLossLine; M.excessClaimsCostAtLossLine = excessClaimsCostAtLossLine;
+    M.maxClaimRateAtLossLine = maxClaimRateAtLossLine; M.maxClaimCostAtLossLine = maxClaimCostAtLossLine;
+    M.minPriceAtLossLine = minPriceAtLossLine;
+    M.coverageRequiredReserve = coverageRequiredReserve; M.reserveCoverageShortfall = reserveCoverageShortfall;
+    M.minReservePctForCoverage = minReservePctForCoverage; M.coverageLineReservePct = minReservePctForCoverage;
+    M.marginLineMargin = marginLineMargin; M.marginShortfall = marginShortfall;
+    M.marginLinePerPlan = marginLinePerPlan; M.maxAdminAtMarginLine = maxAdminAtMarginLine;
+    M.maxSpiffAtMarginLine = maxSpiffAtMarginLine; M.minPriceAtMarginLine = minPriceAtMarginLine;
+    M.maxClaimRateAtMarginLine = maxClaimRateAtMarginLine;
+    M.cancelLinePlans = cancelLinePlans; M.excessCancellations = excessCancellations;
+    M.excessRefunds = excessRefunds; M.activePlansAtCancelLine = activePlansAtCancelLine;
+    M.extraActiveAtCancelLine = extraActiveAtCancelLine;
+    M.extraNetPremiumAtCancelLine = extraNetPremiumAtCancelLine;
+    M.extraNetMarginAtCancelLine = extraNetMarginAtCancelLine;
+    M.g1 = g1; M.g2 = g2; M.g3 = g3; M.g4 = g4; M.g5 = g5;
+    M.gates = (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0);
+
+    M.annualUnits = U * 12; M.annualPlans = plans * 12; M.annualActivePlans = activePlans * 12;
+    M.annualGrossPremium = grossPremium * 12; M.annualNetPremium = netPremium * 12;
+    M.annualClaims = claims * 12; M.annualClaimsPaid = claimsPaid * 12; M.annualHandling = handlingTotal * 12;
+    M.annualAdmin = adminTotal * 12; M.annualSpiff = spiffTotal * 12; M.annualProgramCost = programCost * 12;
+    M.annualNetMargin = netMargin * 12; M.annualReserveIncome = reserveIncome * 12;
+    M.annualContribution = netContribution * 12;
+
+    M.ladder = ladderRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    M.ledger = ledgerRows(M);
+    M.levers = leverRows(M);
+    M.unitRows = unitRows(M);
+    return M;
+  }
+
+  function shareOf(M, x){
+    var base = M.grossPremium;
+    if (x == null || base == null || base <= 1e-12) return '—';
+    return p1(x / base * 100, 1);
+  }
+
+  function ledgerRows(M){
+    if (!M.ok) return [];
+    var I = M.inp, act = M.activePlans;
+    function per(v){ return act > 1e-12 ? usd(v / act, 2) : '—'; }
+    return [
+      ['Gross plan premium — ' + num(M.plans, 0) + ' plans × ' + usd(I.planPrice, 2),
+        usd(M.grossPremium, 2), per(M.grossPremium), shareOf(M, M.grossPremium), 'base'],
+      ['Cancellation refunds — ' + numg(M.cancelledPlans, 2) + ' plans × ' + usd(I.planPrice, 2),
+        usd(M.refunds, 2), per(M.refunds), shareOf(M, M.refunds), 'cut'],
+      ['Net premium — ' + numg(M.activePlans, 2) + ' active plans × ' + usd(I.planPrice, 2),
+        usd(M.netPremium, 2), usd(I.planPrice, 2), shareOf(M, M.netPremium), 'net'],
+      ['Claims paid — ' + numg(M.claims, 2) + ' claims × ' + usd(I.claimCost, 2),
+        usd(M.claimsPaid, 2), per(M.claimsPaid), shareOf(M, M.claimsPaid), 'cut'],
+      ['Claim handling — ' + numg(M.claims, 2) + ' claims × ' + usd(I.handlingCost, 2),
+        usd(M.handlingTotal, 2), per(M.handlingTotal), shareOf(M, M.handlingTotal), 'cut'],
+      ['Provider & admin fee — ' + numg(M.activePlans, 2) + ' active plans × ' + usd(I.adminCost, 2),
+        usd(M.adminTotal, 2), per(M.adminTotal), shareOf(M, M.adminTotal), 'cut'],
+      ['Attachment spiff — ' + num(M.plans, 0) + ' plans × ' + usd(I.spiff, 2),
+        usd(M.spiffTotal, 2), per(M.spiffTotal), shareOf(M, M.spiffTotal), 'cut'],
+      ['Total program cost — claims + handling + admin + spiff', usd(M.programCost, 2),
+        per(M.programCost), shareOf(M, M.programCost), 'net'],
+      ['Net margin — net premium − program cost', usd(M.netMargin, 2),
+        per(M.netMargin), shareOf(M, M.netMargin), 'net'],
+      ['Reserve held — ' + p1(I.reservePct, 1) + ' of net premium (' + num(M.reserveCoverage, 2) + '× expected claims)',
+        usd(M.reserveHeld, 2), per(M.reserveHeld), shareOf(M, M.reserveHeld), 'base'],
+      ['Reserve headroom — reserve held − expected claims of ' + usd(M.claimsTotal, 2),
+        usd(M.reserveHeadroom, 2), per(M.reserveHeadroom), shareOf(M, M.reserveHeadroom), 'net'],
+      ['Interest on reserve — ' + p1(I.reservePct, 1) + ' × ' + p1(I.reserveYield, 1) + ' a year × ' +
+        num(I.holdMonths, 0) + ' months',
+        usd(M.reserveIncome, 2), per(M.reserveIncome), shareOf(M, M.reserveIncome), 'plus'],
+      ['Net contribution — net margin + interest on reserve', usd(M.netContribution, 2),
+        per(M.netContribution), shareOf(M, M.netContribution), 'net']
+    ];
+  }
+
+  function leverRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    function lb(v, fmt){ return v != null ? fmt(v) : 'none'; }
+    function u(v){ return usd(v, 2); }
+    function pc(v){ return p1(v, 1); }
+    function pp(v){ return people(v); }
+    return [
+      ['Min plans a month at the 15% attachment line', pp(M.attachLinePlans), pp(M.plans)],
+      ["Min units a month to hold today's plans at the 15% line", lb(M.unitsAtAttachLine, pp), pp(M.units)],
+      ['Max claim rate at the 55% loss ratio line', lb(M.maxClaimRateAtLossLine, pc), pc(I.claimRate)],
+      ['Max claim cost a claim at the 55% loss ratio line', lb(M.maxClaimCostAtLossLine, u), u(I.claimCost)],
+      ['Min plan price at the 55% loss ratio line', lb(M.minPriceAtLossLine, u), u(I.planPrice)],
+      ['Min reserve held at the 1.25× coverage line', u(M.coverageRequiredReserve), u(M.reserveHeld)],
+      ['Max provider fee a plan at the 20% net margin line', lb(M.maxAdminAtMarginLine, u), u(I.adminCost)],
+      ['Max attachment spiff a plan at the 20% net margin line', lb(M.maxSpiffAtMarginLine, u), u(I.spiff)],
+      ['Min plan price at the 20% net margin line', lb(M.minPriceAtMarginLine, u), u(I.planPrice)],
+      ['Max claim rate at the 20% net margin line', lb(M.maxClaimRateAtMarginLine, pc), pc(I.claimRate)]
+    ];
+  }
+
+  function unitRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    var r1 = ints(M.units) + ' units × ' + p1(I.attachRate, 1) + ' attached = ' + numg(M.plans, 0) + ' plans a month';
+    var r2 = numg(M.plans, 0) + ' plans × (1 − ' + p1(I.cancelRate, 1) + ' cancelled) = ' + numg(M.activePlans, 2) + ' active plans';
+    var r3 = numg(M.activePlans, 2) + ' active plans × ' + usd(I.planPrice, 2) + ' = ' + usd(M.netPremium, 2) +
+      ' of net premium · ' + usd(I.planPrice, 2) + ' an active plan';
+    var r4 = numg(M.activePlans, 2) + ' × ' + p1(I.claimRate, 1) + ' = ' + numg(M.claims, 2) + ' claims × (' +
+      usd(I.claimCost, 2) + ' + ' + usd(I.handlingCost, 2) + ') = ' + usd(M.claimsTotal, 2) + ' · ' +
+      p1(M.lossRatio, 1) + ' loss ratio';
+    var r5 = numg(M.activePlans, 2) + ' × ' + usd(I.adminCost, 2) + ' = ' + usd(M.adminTotal, 2) + ' + ' +
+      numg(M.plans, 0) + ' × ' + usd(I.spiff, 2) + ' spiff = ' + usd(M.spiffTotal, 2) + ' → ' +
+      usd(M.adminTotal + M.spiffTotal, 2) + ' of fees; with claims ' + usd(M.claimsTotal, 2) + ' = ' +
+      usd(M.programCost, 2) + ' of program cost';
+    var r6 = usd(M.netPremium, 2) + ' − ' + usd(M.programCost, 2) + ' = ' + usd(M.netMargin, 2) + ' · ' +
+      p1(M.netMarginPct, 1) + ' of net premium · ' + usd(M.marginPerPlan, 2) + ' an active plan';
+    var r7 = p1(I.reservePct, 1) + ' × ' + usd(M.netPremium, 2) + ' = ' + usd(M.reserveHeld, 2) + ' · ' +
+      usd(M.reservePerPlan, 2) + ' an active plan · ' + num(M.reserveCoverage, 2) + '× expected claims (' +
+      usd(M.claimsTotal, 2) + ')';
+    var r8 = usd(M.reserveHeld, 2) + ' × ' + p1(I.reserveYield, 1) + ' × ' + num(I.holdMonths, 0) + '/12 = ' +
+      usd(M.reserveIncome, 2) + ' · net contribution ' + usd(M.netContribution, 2) + ' (' +
+      p1(M.contributionPct, 1) + ' of net premium)';
+    var r9 = numg(M.cancelledPlans, 2) + ' plans cancelled × ' + usd(I.planPrice, 2) + ' = ' + usd(M.refunds, 2) +
+      ' refunded · ' + p1(I.cancelRate, 1) + ' of plans written';
+    var r10 = 'break-even claim rate ' + p1(M.breakevenClaimRate, 1) + ' · break-even claim cost ' +
+      usd(M.breakevenClaimCost, 2) + ' · break-even plan price ' + usd(M.breakevenPlanPrice, 2) +
+      ' · break-even reserve ' + p1(M.minReservePctForCoverage, 1) + ' at the 1.25× line';
+    var r11 = ints(M.annualUnits) + ' units · ' + numg(M.annualPlans, 0) + ' plans · ' +
+      usd(M.annualNetPremium, 2) + ' net premium · ' + usd(M.annualNetMargin, 2) + ' net margin · ' +
+      usd(M.annualContribution, 2) + ' incl. reserve income';
+    return [
+      ['Plans written', r1],
+      ['Active plans', r2],
+      ['Net premium', r3],
+      ['Claims & loss ratio', r4],
+      ['Provider fee & spiff', r5],
+      ['Net margin', r6],
+      ['Reserve', r7],
+      ['Interest on reserve', r8],
+      ['Cancellations', r9],
+      ['Break-even', r10],
+      ['Annual (12 cohorts)', r11]
+    ];
+  }
+
+  function classify(M){
+    if (!M.ok){
+      M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var I = M.inp, v;
+    if (!M.g1){
+      v = {pill: 'LOW ATTACHMENT — ' + p1(I.attachRate, 1) + ' OF UNITS vs THE 15% LINE · ' +
+        num(M.plans, 0) + ' PLANS, THE LINE NEEDS ' + num(M.attachLinePlans, 0), cls: 'pill--bad', key: 'attachLow'};
+    } else if (!M.g2){
+      v = {pill: 'HIGH LOSS RATIO — ' + p1(M.lossRatio, 1) + ' OF NET PREMIUM vs THE 55% LINE · ' +
+        usdAbs(M.excessClaimsCostAtLossLine, 2) + ' OVER', cls: 'pill--bad', key: 'claimHigh'};
+    } else if (!M.g3){
+      v = {pill: 'THIN RESERVE — ' + num(M.reserveCoverage, 2) + '× EXPECTED CLAIMS vs THE 1.25× LINE · ' +
+        usdAbs(M.reserveCoverageShortfall, 2) + ' SHORT', cls: 'pill--warn', key: 'reserveLow'};
+    } else if (!M.g4){
+      v = {pill: 'THIN MARGIN — ' + p1(M.netMarginPct, 1) + ' OF NET PREMIUM vs THE 20% LINE · ' +
+        usdAbs(M.marginShortfall, 2) + ' A MONTH SHORT', cls: 'pill--warn', key: 'marginLow'};
+    } else if (!M.g5){
+      v = {pill: 'HIGH CANCELLATION — ' + p1(I.cancelRate, 1) + ' OF PLANS vs THE 10% LINE · ' +
+        numg(M.excessCancellations, 2) + ' PLANS CANCELLED', cls: 'pill--warn', key: 'cancelHigh'};
+    } else if (M.plans < MIN_PLANS - EPS){
+      v = {pill: 'THIN DATA — ONLY ' + numg(M.plans, 1) + ' PLANS WRITTEN A MONTH (LINE 25) · 5 OF 5 GATES PASS',
+        cls: 'pill--warn', key: 'thinData'};
+    } else {
+      v = {pill: 'CLEARS THE LINE — ' + usd(M.netMargin, 0) + ' NET MARGIN A MONTH · ' +
+        p1(M.lossRatio, 1) + ' LOSS RATIO · ' + num(M.reserveCoverage, 2) + '× RESERVE COVERAGE',
+        cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    function oPct(v){ return v != null ? p1(v, 1) : 'none'; }
+    function oUsd(v, d){ if (d == null) d = 2; return v != null ? usd(v, d) : 'none'; }
+    function oNum(v, d){ return v != null ? num(v, d) : 'none'; }
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the twelve inputs — eligible units, attachment rate, plan price, provider fee, claim rate, claim cost, handling, spiff, cancellation, reserve %, yield and hold months',
+        text: 'Enter the eligible units sold a month (whole), the share of units that add the protection plan (%), the plan price ($), the provider and admin fee a plan ($), the share of active plans that file a claim (%), the average claim cost paid out a claim ($), the claim handling cost a claim ($), the attachment spiff a plan sold ($), the share of plans cancelled in the free-look window (%), the share of net premium held in reserve (%), the annual yield on the reserve (%) and the months the reserve is held.',
+        watch: WATCH};
+    }
+    if (k === 'attachLow'){
+      return {tag: 'FIX #1 · LIFT ATTACHMENT FROM ' + p1(I.attachRate, 1) + ' TO 15.0% OF UNITS — ' +
+          num(M.extraPlansAtAttachLine, 0) + ' MORE PLANS A MONTH', pillCls: 'pill--bad',
+        title: 'Attachment is ' + p1(I.attachRate, 1) + ' — ' + num(M.plans, 0) + ' plans from ' +
+          ints(M.units) + ' units; the 15% line needs ' + num(M.attachLinePlans, 0) + ' (' +
+          num(M.extraPlansAtAttachLine, 0) + ' more a month)',
+        text: ints(M.units) + ' units × ' + p1(I.attachRate, 1) + ' attached = ' +
+          num(M.plans, 0) + ' plans → ' + numg(M.activePlans, 2) + ' active after ' +
+          p1(I.cancelRate, 1) + ' cancelled → ' + usd(M.netPremium, 2) + ' of net premium → ' +
+          usd(M.netMargin, 2) + ' of net margin. At 15.0% the same units give ' +
+          num(M.attachLinePlans, 0) + ' plans: +' + num(M.extraPlansAtAttachLine, 0) +
+          ' plans → +' + numg(M.extraActiveAtAttachLine, 2) + ' active → +' +
+          usd(M.extraNetPremiumAtAttachLine, 2) + ' of net premium → +' +
+          usd(M.extraNetMarginAtAttachLine, 2) + ' of net margin a month → +' +
+          usd(M.extraReserveIncomeAtAttachLine, 2) + ' of interest on the reserve. Loss ratio (' +
+          p1(M.lossRatio, 1) + ' vs 55%), reserve coverage (' + num(M.reserveCoverage, 2) +
+          '× vs 1.25×), net margin (' + p1(M.netMarginPct, 1) +
+          ' of net premium vs 20%) and cancellation (' + p1(I.cancelRate, 1) +
+          ' vs 10%) all pass. Attachment is lost at the checkout step: name the plan on the product page ' +
+          'with its price as a daily cost ("less than 4 cents a day"), default the recommended 2-year term, ' +
+          'put the add-on in the cart as one tap with the replacement price shown beside it, and pay the ' +
+          'spiff only on plans that clear the 30-day free look.',
+        watch: WATCH};
+    }
+    if (k === 'claimHigh'){
+      return {tag: 'FIX #1 · GET THE LOSS RATIO FROM ' + p1(M.lossRatio, 1) + ' TO 55.0% OF NET PREMIUM — ' +
+          usdAbs(M.excessClaimsCostAtLossLine, 2) + ' A MONTH OVER', pillCls: 'pill--bad',
+        title: 'Loss ratio is ' + p1(M.lossRatio, 1) + ' — ' + usd(M.claimsTotal, 2) +
+          ' of claims and handling on ' + usd(M.netPremium, 2) + ' of net premium; the 55% line allows ' +
+          usd(M.lossLineClaimsTotal, 2),
+        text: numg(M.activePlans, 2) + ' active plans × ' + p1(I.claimRate, 1) + ' claim rate = ' +
+          numg(M.claims, 2) + ' claims × (' + usd(I.claimCost, 2) + ' claim + ' +
+          usd(I.handlingCost, 2) + ' handling) = ' + usd(M.claimsTotal, 2) + ' against ' +
+          usd(M.netPremium, 2) + ' of net premium = ' + p1(M.lossRatio, 1) +
+          '. The 55% line allows ' + usd(M.lossLineClaimsTotal, 2) + ' (' +
+          usdAbs(M.excessClaimsCostAtLossLine, 2) + ' a month over): a claim rate of ' +
+          oPct(M.maxClaimRateAtLossLine) + ' (you are at ' + p1(I.claimRate, 1) +
+          '), a claim cost of ' + oUsd(M.maxClaimCostAtLossLine) + ' (you are at ' +
+          usd(I.claimCost, 2) + ') or a plan price of ' + oUsd(M.minPriceAtLossLine) +
+          ' (' + usd(I.planPrice, 2) + '). Net margin (' + p1(M.netMarginPct, 1) +
+          ' vs 20%), reserve coverage (' + num(M.reserveCoverage, 2) + '× vs 1.25×), attachment (' +
+          p1(I.attachRate, 1) + ' vs 15%) and cancellation (' + p1(I.cancelRate, 1) +
+          ' vs 10%) all pass. Claims are lost in what the plan covers: require a serial number and two ' +
+          'photos at claim, route a repair or a refurbished replacement before a new unit, exclude ' +
+          'accidental damage from the base tier, and check the age of the units the claims come from.',
+        watch: WATCH};
+    }
+    if (k === 'reserveLow'){
+      return {tag: 'FIX #1 · LIFT RESERVE COVERAGE FROM ' + num(M.reserveCoverage, 2) +
+          '× TO 1.25× EXPECTED CLAIMS — ' + p1(M.minReservePctForCoverage, 1) + ' OF NET PREMIUM', pillCls: 'pill--warn',
+        title: 'Reserve coverage is ' + num(M.reserveCoverage, 2) + '× — ' + usd(M.reserveHeld, 2) +
+          ' held against ' + usd(M.claimsTotal, 2) + ' of expected claims; the 1.25× line needs ' +
+          usd(M.coverageRequiredReserve, 2),
+        text: p1(I.reservePct, 1) + ' of ' + usd(M.netPremium, 2) + ' net premium = ' +
+          usd(M.reserveHeld, 2) + ' held against ' + usd(M.claimsTotal, 2) +
+          ' of expected claims (' + usd(M.claimsPaid, 2) + ' paid + ' +
+          usd(M.handlingTotal, 2) + ' handling) = ' + num(M.reserveCoverage, 2) +
+          '× coverage. The 1.25× line needs ' + usd(M.coverageRequiredReserve, 2) + ' (' +
+          usdAbs(M.reserveCoverageShortfall, 2) + ' more a month): ' +
+          p1(M.minReservePctForCoverage, 1) + ' of net premium at this ' + p1(M.lossRatio, 1) +
+          ' loss ratio (you hold ' + p1(I.reservePct, 1) + '); at today\'s claims the reserve runs ' +
+          usd(M.reserveHeadroom, 2) + ' of headroom before the 1.25× line. Loss ratio (' +
+          p1(M.lossRatio, 1) + ' vs 55%), net margin (' + p1(M.netMarginPct, 1) +
+          ' vs 20%), attachment (' + p1(I.attachRate, 1) + ' vs 15%) and cancellation (' +
+          p1(I.cancelRate, 1) + ' vs 10%) all pass. The reserve is cash you cannot spend until ' +
+          'the claims settle: move the plan to a provider that holds it for you, sweep it into a ' +
+          'segregated account on the day the plan is sold, and re-check the percentage every quarter ' +
+          'against the claims actually filed.',
+        watch: WATCH};
+    }
+    if (k === 'marginLow'){
+      return {tag: 'FIX #1 · LIFT NET MARGIN FROM ' + p1(M.netMarginPct, 1) + ' TO 20.0% OF NET PREMIUM — ' +
+          usdAbs(M.marginShortfall, 2) + ' A MONTH SHORT', pillCls: 'pill--warn',
+        title: 'Net margin is ' + p1(M.netMarginPct, 1) + ' of net premium — ' +
+          usd(M.netMargin, 2) + ' on ' + usd(M.netPremium, 2) +
+          ' after claims and fees; the 20% line needs ' + usd(M.marginLineMargin, 2) + ' (' +
+          usdAbs(M.marginShortfall, 2) + ' more a month)',
+        text: usd(M.netPremium, 2) + ' of net premium − ' + usd(M.claimsTotal, 2) +
+          ' of claims and handling − ' + usd(M.adminTotal, 2) + ' of provider and admin fee (' +
+          numg(M.activePlans, 2) + ' × ' + usd(I.adminCost, 2) + ') − ' +
+          usd(M.spiffTotal, 2) + ' of spiff = ' + usd(M.netMargin, 2) + ' = ' +
+          p1(M.netMarginPct, 1) + ' of net premium. The 20% line needs ' +
+          usd(M.marginLineMargin, 2) + ': a provider fee of ' + oUsd(M.maxAdminAtMarginLine) +
+          ' a plan (you pay ' + usd(I.adminCost, 2) + '), a plan price of ' +
+          oUsd(M.minPriceAtMarginLine) + ' (you are at ' + usd(I.planPrice, 2) +
+          ')' + (M.maxSpiffAtMarginLine != null ? ' or a spiff of ' + oUsd(M.maxSpiffAtMarginLine) +
+          ' a plan (you pay ' + usd(I.spiff, 2) + ')' : ' — the spiff alone cannot close it (it would have to be below zero)') +
+          '. Loss ratio (' + p1(M.lossRatio, 1) +
+          ' vs 55%), reserve coverage (' + num(M.reserveCoverage, 2) + '× vs 1.25×), attachment (' +
+          p1(I.attachRate, 1) + ' vs 15%) and cancellation (' + p1(I.cancelRate, 1) +
+          ' vs 10%) all pass. The provider fee is the line to renegotiate first: get the admin fee ' +
+          'priced per active plan (not per plan written), ask for a commission share on the retail ' +
+          'premium, and raise the plan price a few dollars before you cut coverage.',
+        watch: WATCH};
+    }
+    if (k === 'cancelHigh'){
+      return {tag: 'FIX #1 · CUT CANCELLATIONS FROM ' + p1(I.cancelRate, 1) + ' TO 10.0% OF PLANS — ' +
+          numg(M.excessCancellations, 2) + ' FEWER CANCELLATIONS A MONTH', pillCls: 'pill--warn',
+        title: 'Cancellation is ' + p1(I.cancelRate, 1) + ' — ' + numg(M.cancelledPlans, 2) +
+          ' of ' + num(M.plans, 0) + ' plans cancelled; the 10% line allows ' +
+          numg(M.cancelLinePlans, 2) + ' (' + numg(M.excessCancellations, 2) + ' fewer)',
+        text: num(M.plans, 0) + ' plans × ' + p1(I.cancelRate, 1) + ' cancelled = ' +
+          numg(M.cancelledPlans, 2) + ' plans → ' + usd(M.refunds, 2) + ' of refunds → ' +
+          numg(M.activePlans, 2) + ' active plans → ' + usd(M.netPremium, 2) +
+          ' of net premium → ' + usd(M.netMargin, 2) + ' of net margin. At 10.0% the same ' +
+          num(M.plans, 0) + ' plans keep ' + numg(M.activePlansAtCancelLine, 2) + ' active: +' +
+          numg(M.extraActiveAtCancelLine, 2) + ' active plans → +' +
+          usd(M.extraNetPremiumAtCancelLine, 2) + ' of net premium → +' +
+          usd(M.extraNetMarginAtCancelLine, 2) + ' of net margin a month. Loss ratio (' +
+          p1(M.lossRatio, 1) + ' vs 55%), reserve coverage (' + num(M.reserveCoverage, 2) +
+          '× vs 1.25×), net margin (' + p1(M.netMarginPct, 1) + ' of net premium vs 20%) and attachment (' +
+          p1(I.attachRate, 1) + ' vs 15%) all pass. Cancellations cluster in the free-look window: ' +
+          'send the plan terms and the claim URL in the first email within the hour, explain what is ' +
+          'covered before the 30-day cancel date, and withhold the spiff until the free look closes.',
+        watch: WATCH};
+    }
+    if (k === 'thinData'){
+      var c = Math.max(M.plans, 1e-9);
+      return {tag: 'FIX #1 · TREAT A SUB-25-PLAN MONTH AS A PILOT', pillCls: 'pill--warn',
+        title: 'Only ' + numg(M.plans, 1) + ' plans a month — under the 25-plan line where one plan moves the numbers',
+        text: 'At ' + numg(M.plans, 1) + ' plans a month, one plan is ' + p1(100 / c, 1) +
+          ' of the volume and the month is ' + usd(M.netPremium, 2) + ' of net premium. The five gates ' +
+          'pass as arithmetic (attachment ' + p1(I.attachRate, 1) + ', loss ratio ' +
+          p1(M.lossRatio, 1) + ', reserve coverage ' + num(M.reserveCoverage, 2) +
+          '×, net margin ' + p1(M.netMarginPct, 1) + ' of net premium, cancellation ' +
+          p1(I.cancelRate, 1) + '), but treat the month as a pilot and re-run it once the program ' +
+          'writes 25 plans a month.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP THE PLAN PRICE, THE PROVIDER FEE AND THE RESERVE WHERE THEY ARE', pillCls: 'pill--good',
+      title: 'Clears all five gates — ' + usd(M.netMargin, 2) + ' net margin a month, ' +
+        p1(M.lossRatio, 1) + ' loss ratio, ' + num(M.reserveCoverage, 2) + '× reserve coverage on a ' +
+        usd(I.planPrice, 2) + ' plan',
+      text: ints(M.units) + ' units × ' + p1(I.attachRate, 1) + ' attachment = ' +
+        num(M.plans, 0) + ' plans → ' + numg(M.activePlans, 2) + ' active after ' +
+        p1(I.cancelRate, 1) + ' cancelled × ' + usd(I.planPrice, 2) + ' = ' +
+        usd(M.netPremium, 2) + ' of net premium. Claims ' + numg(M.activePlans, 2) + ' × ' +
+        p1(I.claimRate, 1) + ' = ' + numg(M.claims, 2) + ' × (' + usd(I.claimCost, 2) + ' + ' +
+        usd(I.handlingCost, 2) + ') = ' + usd(M.claimsTotal, 2) + ' (' + p1(M.lossRatio, 1) +
+        ' loss ratio) + provider fee ' + usd(M.adminTotal, 2) + ' + spiff ' + usd(M.spiffTotal, 2) +
+        ' = ' + usd(M.programCost, 2) + ' of program cost → ' + usd(M.netMargin, 2) +
+        ' of net margin (' + p1(M.netMarginPct, 1) + ' of net premium, ' + usd(M.marginPerPlan, 2) +
+        ' an active plan). Reserve ' + p1(I.reservePct, 1) + ' of net premium = ' +
+        usd(M.reserveHeld, 2) + ', ' + num(M.reserveCoverage, 2) + '× expected claims, ' +
+        usd(M.reserveIncome, 2) + ' of interest at ' + p1(I.reserveYield, 1) + ' over ' +
+        num(I.holdMonths, 0) + ' months → ' + usd(M.netContribution, 2) + ' of net contribution a month (' +
+        usd(M.annualContribution, 2) + ' a year). Re-run when attachment, the claim rate, the claim cost, ' +
+        'the provider fee, the plan price, the cancellation rate or the reserve moves.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    function oPct(v){ return v != null ? p1(v, 1) : 'none'; }
+    function oUsd(v, d){ if (d == null) d = 2; return v != null ? usd(v, d) : 'none'; }
+    if (k === 'invalid'){
+      return [
+        {tag: 'SCOPE', text: 'Eligible units 1–1,000,000 (whole); attachment 0–100%; plan price $0.01–$10,000,000; provider fee $0–$100 a plan.'},
+        {tag: 'CLAIMS', text: 'Claim rate 0–100% of active plans; average claim cost $0–$100,000; handling $0–$1,000 a claim; spiff $0–$1,000 a plan sold.'},
+        {tag: 'RESERVE', text: 'Cancellation 0–100% of plans; reserve 0–100% of net premium; yield 0–30% a year; hold 0–120 months.'}
+      ];
+    }
+    if (k === 'attachLow'){
+      return [
+        {tag: 'ATTACH', text: p1(I.attachRate, 1) + ' of ' + ints(M.units) + ' units = ' + num(M.plans, 0) +
+          ' plans — the 15% line needs ' + num(M.attachLinePlans, 0) + '.'},
+        {tag: 'ROOM', text: '+' + num(M.extraPlansAtAttachLine, 0) + ' plans → +' + numg(M.extraActiveAtAttachLine, 2) +
+          ' active → +' + usd(M.extraNetPremiumAtAttachLine, 2) + ' of net premium → +' +
+          usd(M.extraNetMarginAtAttachLine, 2) + ' of net margin → +' + usd(M.extraReserveIncomeAtAttachLine, 2) + ' of reserve interest a month.'},
+        {tag: 'FIX', text: 'Name the plan on the product page at its daily cost, default the recommended 2-year term, one-tap add-on in the cart beside the replacement price, and pay the spiff only after the 30-day free look.'}
+      ];
+    }
+    if (k === 'claimHigh'){
+      return [
+        {tag: 'LOSS', text: p1(I.claimRate, 1) + ' of ' + numg(M.activePlans, 2) + ' active plans = ' + numg(M.claims, 2) +
+          ' claims × (' + usd(I.claimCost, 2) + ' + ' + usd(I.handlingCost, 2) + ') = ' + usd(M.claimsTotal, 2) +
+          ' = ' + p1(M.lossRatio, 1) + ' of net premium — the 55% line allows ' + usd(M.lossLineClaimsTotal, 2) + '.'},
+        {tag: 'ROOM', text: usdAbs(M.excessClaimsCostAtLossLine, 2) + ' a month over — the line holds at a ' +
+          oPct(M.maxClaimRateAtLossLine) + ' claim rate (you are at ' + p1(I.claimRate, 1) + '), a ' +
+          oUsd(M.maxClaimCostAtLossLine) + ' claim cost or a ' + oUsd(M.minPriceAtLossLine) + ' plan price.'},
+        {tag: 'FIX', text: 'Require a serial number and two photos at claim, route a repair or refurbished replacement before a new unit, exclude accidental damage from the base tier and check the claim age mix.'}
+      ];
+    }
+    if (k === 'reserveLow'){
+      return [
+        {tag: 'RESERVE', text: p1(I.reservePct, 1) + ' of ' + usd(M.netPremium, 2) + ' = ' + usd(M.reserveHeld, 2) +
+          ' held against ' + usd(M.claimsTotal, 2) + ' of expected claims = ' + num(M.reserveCoverage, 2) + '× — the 1.25× line needs ' +
+          usd(M.coverageRequiredReserve, 2) + '.'},
+        {tag: 'ROOM', text: usdAbs(M.reserveCoverageShortfall, 2) + ' more a month — ' + p1(M.minReservePctForCoverage, 1) +
+          ' of net premium at this ' + p1(M.lossRatio, 1) + ' loss ratio (you hold ' + p1(I.reservePct, 1) + ').'},
+        {tag: 'FIX', text: 'Move to a provider that holds the reserve for you, sweep the reserve into a segregated account on the day the plan is sold, and re-check the percentage each quarter against claims actually filed.'}
+      ];
+    }
+    if (k === 'marginLow'){
+      return [
+        {tag: 'MARGIN', text: p1(M.netMarginPct, 1) + ' of net premium = ' + usd(M.netMargin, 2) + ' on ' + usd(M.netPremium, 2) +
+          ' — the 20% line needs ' + usd(M.marginLineMargin, 2) + '.'},
+        {tag: 'ROOM', text: usdAbs(M.marginShortfall, 2) + ' a month short — a ' + oUsd(M.maxAdminAtMarginLine) +
+          ' provider fee (you pay ' + usd(I.adminCost, 2) + '), a ' + oUsd(M.minPriceAtMarginLine) + ' plan price' +
+          (M.maxSpiffAtMarginLine != null ? ' or a ' + oUsd(M.maxSpiffAtMarginLine) + ' spiff' : ' (the spiff cannot close it)') + ' clears it.'},
+        {tag: 'FIX', text: 'Renegotiate the provider fee to a per-active-plan price, ask for a commission share on the retail premium, and raise the plan price a few dollars before you cut coverage.'}
+      ];
+    }
+    if (k === 'cancelHigh'){
+      return [
+        {tag: 'CANCEL', text: p1(I.cancelRate, 1) + ' of ' + num(M.plans, 0) + ' plans = ' + numg(M.cancelledPlans, 2) +
+          ' cancelled (line ' + numg(M.cancelLinePlans, 2) + ') · ' + usd(M.refunds, 2) + ' refunded.'},
+        {tag: 'ROOM', text: numg(M.excessCancellations, 2) + ' fewer cancellations → +' + numg(M.extraActiveAtCancelLine, 2) +
+          ' active plans → +' + usd(M.extraNetPremiumAtCancelLine, 2) + ' of net premium → +' + usd(M.extraNetMarginAtCancelLine, 2) + ' of net margin a month.'},
+        {tag: 'FIX', text: 'Email the plan terms and claim URL within the hour of purchase, explain what is covered before the 30-day cancel date, and withhold the spiff until the free look closes.'}
+      ];
+    }
+    if (k === 'thinData'){
+      var c = Math.max(M.plans, 1e-9);
+      return [
+        {tag: 'SIZE', text: numg(M.plans, 1) + ' plans a month — one plan is ' + p1(100 / c, 1) + ' of the volume, under the 25-plan line.'},
+        {tag: 'READ', text: 'Attachment ' + p1(I.attachRate, 1) + ' · loss ratio ' + p1(M.lossRatio, 1) + ' · reserve coverage ' +
+          num(M.reserveCoverage, 2) + '× · net margin ' + p1(M.netMarginPct, 1) + ' of premium · cancellation ' + p1(I.cancelRate, 1) +
+          ' — all five gates pass as arithmetic.'},
+        {tag: 'PILOT', text: 'Treat a sub-25-plan month as a pilot and re-run it once the program writes 25 plans a month.'}
+      ];
+    }
+    return [
+      {tag: 'CEILING', text: 'Attachment ' + p1(I.attachRate, 1) + ' vs 15% · loss ratio ' + p1(M.lossRatio, 1) +
+        ' vs 55% · reserve coverage ' + num(M.reserveCoverage, 2) + '× vs 1.25× · net margin ' + p1(M.netMarginPct, 1) +
+        ' vs 20% · cancellation ' + p1(I.cancelRate, 1) + ' vs 10%.'},
+      {tag: 'LEVERS', text: 'Min plans at the 15% line ' + num(M.attachLinePlans, 0) + ' · max claim rate at the 55% line ' +
+        oPct(M.maxClaimRateAtLossLine) + ' · max claim cost ' + oUsd(M.maxClaimCostAtLossLine) + ' · min plan price ' +
+        oUsd(M.minPriceAtLossLine) + ' · min reserve at 1.25× ' + usd(M.coverageRequiredReserve, 2) + ' · max provider fee ' +
+        oUsd(M.maxAdminAtMarginLine) + ' · max spiff ' + oUsd(M.maxSpiffAtMarginLine) + ' · max claim rate at the 20% margin line ' +
+        oPct(M.maxClaimRateAtMarginLine) + '.'},
+      {tag: 'WATCH', text: 'Net margin ' + usd(M.netMargin, 2) + ' a month (' + usd(M.annualNetMargin, 2) +
+        ' a year) · net contribution ' + usd(M.netContribution, 2) + ' · reserve ' + usd(M.reserveHeld, 2) +
+        ' (' + num(M.reserveCoverage, 2) + '× expected claims). Re-run when attachment, the claim rate, claim cost, the provider fee, the plan price, cancellation or the reserve moves.'}
+    ];
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: ' + GATE_ALL + '.';
+    var fails = [], I = M.inp;
+    if (!M.g1) fails.push('attachment rate (' + p1(I.attachRate, 1) + ' of units vs the 15% line)');
+    if (!M.g2) fails.push('loss ratio (' + p1(M.lossRatio, 1) + ' of net premium vs the 55% line)');
+    if (!M.g3) fails.push('reserve coverage (' + num(M.reserveCoverage, 2) + '× expected claims vs the 1.25× line)');
+    if (!M.g4) fails.push('net margin (' + p1(M.netMarginPct, 1) + ' of net premium vs the 20% line)');
+    if (!M.g5) fails.push('cancellation rate (' + p1(I.cancelRate, 1) + ' of plans vs the 10% line)');
+    if (!fails.length){
+      return 'All five gates pass: the attachment rate is ' + p1(I.attachRate, 1) + ' of units (line 15%), the loss ratio ' +
+        p1(M.lossRatio, 1) + ' of net premium (under 55%), reserve coverage ' + num(M.reserveCoverage, 2) +
+        '× expected claims (line 1.25×), net margin ' + p1(M.netMarginPct, 1) + ' of net premium (line 20%) and cancellations ' +
+        p1(I.cancelRate, 1) + ' of plans (under 10%).';
+    }
+    return 'Fails: ' + fails.join('; ') + '. Gates: ' + GATE_ALL + '.';
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      return 'A value is out of range. Check that every input sits inside the range the form shows: eligible units 1–1,000,000 (whole), attachment rate 0–100%, plan price $0.01–$10,000,000, provider and admin fee $0–$100 a plan, claim rate 0–100% of active plans, average claim cost $0–$100,000, claim handling $0–$1,000 a claim, attachment spiff $0–$1,000 a plan sold, cancellation rate 0–100% of plans, reserve 0–100% of net premium, reserve yield 0–30% a year and hold 0–120 months.';
+    }
+    var I = M.inp, k = M.classKey;
+    if (k === 'attachLow'){
+      return '<b>' + num(M.plans, 0) + '</b> plans from <b>' + ints(M.units) + '</b> units = <b>' + p1(I.attachRate, 1) +
+        '</b> attachment. The 15% line needs <b>' + num(M.attachLinePlans, 0) + '</b> plans (<b>' + num(M.extraPlansAtAttachLine, 0) + '</b> more).';
+    }
+    if (k === 'claimHigh'){
+      return 'Loss ratio is <b>' + p1(M.lossRatio, 1) + '</b> — <b>' + usd(M.claimsTotal, 2) + '</b> of claims and handling on <b>' +
+        usd(M.netPremium, 2) + '</b> of net premium. The 55% line allows <b>' + usd(M.lossLineClaimsTotal, 2) + '</b> (<b>' +
+        usdAbs(M.excessClaimsCostAtLossLine, 2) + '</b> a month over).';
+    }
+    if (k === 'reserveLow'){
+      return 'Reserve coverage is <b>' + num(M.reserveCoverage, 2) + '×</b> — <b>' + usd(M.reserveHeld, 2) + '</b> held against <b>' +
+        usd(M.claimsTotal, 2) + '</b> of expected claims. The 1.25× line needs <b>' + usd(M.coverageRequiredReserve, 2) +
+        '</b> (<b>' + p1(M.minReservePctForCoverage, 1) + '</b> of net premium).';
+    }
+    if (k === 'marginLow'){
+      return 'Net margin is <b>' + p1(M.netMarginPct, 1) + '</b> of net premium — <b>' + usd(M.netMargin, 2) + '</b> on <b>' +
+        usd(M.netPremium, 2) + '</b>. The 20% line needs <b>' + usd(M.marginLineMargin, 2) + '</b> (<b>' +
+        usdAbs(M.marginShortfall, 2) + '</b> more a month).';
+    }
+    if (k === 'cancelHigh'){
+      return '<b>' + numg(M.cancelledPlans, 2) + '</b> of <b>' + num(M.plans, 0) + '</b> plans cancelled = <b>' + p1(I.cancelRate, 1) +
+        '</b> cancellation rate. The 10% line allows <b>' + numg(M.cancelLinePlans, 2) + '</b> (<b>' + numg(M.excessCancellations, 2) + '</b> fewer).';
+    }
+    if (k === 'thinData'){
+      var c = Math.max(M.plans, 1e-9);
+      return 'Only <b>' + numg(M.plans, 1) + '</b> plans a month — under the 25-plan line where one plan is <b>' + p1(100 / c, 1) +
+        '</b> of the volume. The five gates pass as arithmetic.';
+    }
+    return '<b>' + ints(M.units) + '</b> units × <b>' + p1(I.attachRate, 1) + '</b> = <b>' + num(M.plans, 0) +
+      '</b> plans → <b>' + numg(M.activePlans, 2) + '</b> active × <b>' + usd(I.planPrice, 2) + '</b> = <b>' +
+      usd(M.netPremium, 2) + '</b> of net premium. Claims <b>' + usd(M.claimsTotal, 2) + '</b> (loss ratio <b>' +
+      p1(M.lossRatio, 1) + '</b>) + provider fee <b>' + usd(M.adminTotal, 2) + '</b> + spiff <b>' + usd(M.spiffTotal, 2) +
+      '</b> → net margin <b>' + usd(M.netMargin, 2) + '</b> (<b>' + p1(M.netMarginPct, 1) + '</b> of net premium). Reserve <b>' +
+      usd(M.reserveHeld, 2) + '</b>, <b>' + num(M.reserveCoverage, 2) + '×</b> expected claims; net contribution <b>' +
+      usd(M.netContribution, 2) + '</b> with <b>' + usd(M.reserveIncome, 2) + '</b> of reserve interest.';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5 && M.classKey === 'thinData') return {txt: '5 OF 5 GATES PASS · THIN DATA', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Attachment rate</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var I = M.inp;
+    var r1 = clamp(I.attachRate / ATTACH_LINE, 0, 1);
+    var r2 = M.lossRatio == null ? 0 : (M.lossRatio <= 1e-9 ? 1 : clamp(LOSS_LINE / M.lossRatio, 0, 1));
+    var r3 = M.reserveCoverage == null ? (M.g3 ? 1 : 0) : clamp(M.reserveCoverage / (COVERAGE_LINE * 1.5), 0, 1);
+    var r4 = M.netMarginPct == null ? 0 : (M.netMarginPct <= 1e-9 ? 0 : clamp(M.netMarginPct / (MARGIN_LINE * 1.5), 0, 1));
+    var r5 = clamp(CANCEL_LINE / Math.max(I.cancelRate, 1e-9), 0, 1);
+    if (I.cancelRate <= 1e-9) r5 = 1;
+    var rows = [
+      ['Attachment rate', M.g1, r1, p1(I.attachRate, 1) + ' vs 15%'],
+      ['Loss ratio', M.g2, r2, (M.lossRatio == null ? '—' : p1(M.lossRatio, 1)) + ' vs 55%'],
+      ['Reserve coverage', M.g3, r3, (M.reserveCoverage == null ? '—' : num(M.reserveCoverage, 2) + '×') + ' vs 1.25×'],
+      ['Net margin', M.g4, r4, (M.netMarginPct == null ? '—' : p1(M.netMarginPct, 1)) + ' of premium vs 20%'],
+      ['Cancellation', M.g5, r5, p1(I.cancelRate, 1) + ' vs 10%']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    var f = fitFs(msg, fs || 11, W - 16);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + f.toFixed(1) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(4.4, fs * maxW / w);
+  }
+  function usdAbbrev(x){
+    if (x == null || !isFinite(x)) return '—';
+    var a = Math.abs(x), neg = x < 0, s;
+    if (a >= 1e12) s = (a / 1e12).toFixed(1) + 'T';
+    else if (a >= 1e9) s = (a / 1e9).toFixed(1) + 'B';
+    else if (a >= 1e6) s = (a / 1e6).toFixed(1) + 'M';
+    else s = (a / 1e3).toFixed(1) + 'K';
+    return (neg ? '−' : '') + '$' + s;
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73', C_BLUE = '#4a6b8a', C_BROWN = '#8a6a4a';
+
+  // ---- chart 1: where the gross plan premium goes ----
+  function premiumBars(M){
+    var base = M.grossPremium;
+    function sh(v){ return base > 1e-12 ? v / base * 100 : 0; }
+    return [
+      {label: 'Net margin', v: M.netMargin, share: sh(M.netMargin), col: C_GREEN},
+      {label: 'Claims paid', v: M.claimsPaid, share: sh(M.claimsPaid), col: C_BLUE},
+      {label: 'Provider & admin fee', v: M.adminTotal, share: sh(M.adminTotal), col: C_DARK},
+      {label: 'Cancellation refunds', v: M.refunds, share: sh(M.refunds), col: C_BROWN},
+      {label: 'Attachment spiff', v: M.spiffTotal, share: sh(M.spiffTotal), col: C_GREY},
+      {label: 'Claim handling', v: M.handlingTotal, share: sh(M.handlingTotal), col: C_AMBER}
+    ];
+  }
+
+  function premiumSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 206 : 250;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see where the gross plan premium goes.', compact ? 10 : 11);
+    var bars = premiumBars(M);
+    var fsT = compact ? 6.8 : 9.6, fsL = compact ? 7.6 : 9.6, fsV = compact ? 6.4 : 8.8;
+    var title = 'WHERE THE ' + usd(M.grossPremium, 2) + ' OF GROSS PLAN PREMIUM GOES — PER MONTH';
+    var y0 = compact ? 24 : 32, y1 = H - (compact ? 6 : 8);
+    var rowH = (y1 - y0) / bars.length;
+    var labelX = compact ? 5 : 6;
+    var barL = compact ? 118 : 172;
+    var barR = compact ? 250 : 464;
+    var valR = W - (compact ? 5 : 6);
+    var bh = Math.min(compact ? 12 : 18, rowH - (compact ? 14 : 18));
+    var aria = 'Where the gross plan premium goes: net margin ' + usd(M.netMargin, 2) +
+      ', claims paid ' + usd(M.claimsPaid, 2) + ', provider and admin fee ' + usd(M.adminTotal, 2) +
+      ', cancellation refunds ' + usd(M.refunds, 2) + ', attachment spiff ' + usd(M.spiffTotal, 2) +
+      ', claim handling ' + usd(M.handlingTotal, 2) + '.';
+    var s = svgOpen(W, H, aria);
+    s += txt(6, compact ? 11 : 15, title, fitFs(title, fsT, W - 12), '#8e8981');
+    bars.forEach(function(b, i){
+      var yc = y0 + rowH * (i + 0.5);
+      var yTop = yc - bh / 2;
+      s += txt(labelX, yc + fsL * 0.35, b.label, fitFs(b.label, fsL, barL - labelX - 3), '#2d2d33');
+      s += '<rect x="' + barL + '" y="' + yTop.toFixed(1) + '" width="' + (barR - barL) + '" height="' + bh.toFixed(1) + '" fill="#f3f1ec" stroke="#dcd9d3" stroke-width="0.6"></rect>';
+      var len = clamp(b.share / 100, 0, 1) * (barR - barL);
+      if (len > 0.2){
+        s += '<rect x="' + barL + '" y="' + yTop.toFixed(1) + '" width="' + len.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + (b.v < 0 ? C_RED : b.col) + '"></rect>';
+      }
+      var vlab = usd(b.v, 2) + ' · ' + p1(b.share, 1);
+      var fv = fitFs(vlab, fsV, valR - barR - 2);
+      if (tw(vlab, fv) > valR - barR - 2 + 0.01){
+        vlab = usdAbbrev(b.v) + ' · ' + p1(b.share, 1);
+        fv = fitFs(vlab, fsV, valR - barR - 2);
+      }
+      s += txt(valR, yc + fsV * 0.35, vlab, fv, '#2d2d33', 'end');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function moneyNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see where the gross plan premium goes.';
+    return 'Across the ' + usd(M.grossPremium, 2) + ' of gross plan premium a month the split is ' +
+      usd(M.netMargin, 2) + ' of net margin (' + shareOf(M, M.netMargin) + '), ' + usd(M.claimsPaid, 2) +
+      ' of claims paid (' + shareOf(M, M.claimsPaid) + '), ' + usd(M.adminTotal, 2) + ' of provider and admin fee (' +
+      shareOf(M, M.adminTotal) + '), ' + usd(M.refunds, 2) + ' of cancellation refunds (' + shareOf(M, M.refunds) +
+      '), ' + usd(M.spiffTotal, 2) + ' of attachment spiff (' + shareOf(M, M.spiffTotal) + ') and ' +
+      usd(M.handlingTotal, 2) + ' of claim handling (' + shareOf(M, M.handlingTotal) + '). ' +
+      usd(M.netPremium, 2) + ' of net premium at a ' + p1(M.lossRatio, 1) + ' loss ratio leaves ' +
+      usd(M.netMargin, 2) + ' of net margin (' + p1(M.netMarginPct, 1) + ' of net premium, ' +
+      usd(M.marginPerPlan, 2) + ' an active plan); the reserve of ' + usd(M.reserveHeld, 2) +
+      ' is held, not spent, and earns ' + usd(M.reserveIncome, 2) + ' of interest, so net contribution is ' +
+      usd(M.netContribution, 2) + ' a month (' + usd(M.annualContribution, 2) + ' a year).';
+  }
+
+  // ---- chart 2: net margin at each claim rate ----
+  function claimSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 196 : 236;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see net margin at each claim rate.', compact ? 10 : 11);
+    var rows = M.ladder;
+    var maxAbs = 0;
+    rows.forEach(function(r){ var a = Math.abs(r.netMargin); if (a > maxAbs) maxAbs = a; });
+    if (maxAbs < 1e-12) maxAbs = 1;
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 5.8 : 8.4, fsN = compact ? 6.4 : 9, fsD = compact ? 5.6 : 7.8;
+    var pad = compact ? 4 : 8;
+    var colW = (W - pad * 2) / rows.length;
+    var bw = Math.min(colW * 0.56, compact ? 26 : 54);
+    var yTop = compact ? 30 : 38;
+    var yBase = H - (compact ? 34 : 40);
+    var title = 'NET MARGIN A MONTH AT EACH CLAIM RATE — 0% TO 20%, YOUR ' + p1(M.inp.claimRate, 1) + ' IS AMBER';
+    var aria = 'Net margin a month at each claim rate: ';
+    rows.forEach(function(r){
+      aria += rlab(r.r) + '% claim rate ' + usd(r.netMargin, 2) + ' net margin' + (r.yours ? ' (yours)' : '') + '; ';
+    });
+    var s = svgOpen(W, H, aria);
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, W - 12), '#8e8981');
+    s += '<line x1="' + pad + '" y1="' + yBase + '" x2="' + (W - pad) + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    rows.forEach(function(r, i){
+      var cx = pad + colW * (i + 0.5);
+      var bx = cx - bw / 2;
+      var h = clamp(Math.abs(r.netMargin) / maxAbs, 0, 1) * (yBase - yTop);
+      s += '<rect x="' + bx.toFixed(1) + '" y="' + yTop + '" width="' + bw.toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#f3f1ec" stroke="#e3ded5" stroke-width="0.5"></rect>';
+      var col = r.yours ? C_AMBER : (r.clear ? C_GREEN : C_RED);
+      if (h > 0.1){
+        s += '<rect x="' + bx.toFixed(1) + '" y="' + (yBase - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + col + '"></rect>';
+      }
+      var vlab = usd(r.netMargin, 2);
+      var fv = fitFs(vlab, fsV, colW - 4);
+      if (tw(vlab, fv) > colW - 4 + 0.01){
+        vlab = usdAbbrev(r.netMargin);
+        fv = fitFs(vlab, fsV, colW - 4);
+      }
+      var ny = Math.max(yTop - 2, yBase - h - (compact ? 3 : 4));
+      s += txt(cx, ny, vlab, fv, r.netMargin < 0 ? C_RED : '#2d2d33', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 10 : 13), rlab(r.r) + '%', fsN, '#2d2d33', 'middle');
+      var rlab2 = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var fd = fitFs(rlab2, fsD, colW - 3);
+      s += txt(cx, yBase + (compact ? 20 : 25), rlab2, fd, '#8e8981', 'middle');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function dialNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see net margin at each claim rate.';
+    var bits = [];
+    M.ladder.forEach(function(r){
+      bits.push(rlab(r.r) + '% claim rate → ' + usd(r.netMargin, 2) + ' net margin, ' + p1(r.lossRatio, 1) + ' loss ratio' +
+        (r.yours ? ' (yours)' : ''));
+    });
+    return 'Net margin a month at each claim rate, holding the units, the attachment rate, the plan price, the provider fee, the claim cost, ' +
+      'handling, the spiff, cancellations, the reserve and its yield as entered: ' + bits.join('; ') +
+      '. Green bars clear all five gates at that claim rate; red bars fall short; the amber bar is your ' + p1(M.inp.claimRate, 1) + ' claim rate.';
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + (r.yours ? '<b>' + esc(rlab(r.r) + '%') + '</b>' : esc(rlab(r.r) + '%')) +
+        '</td><td>' + esc(r.lossRatio != null ? p1(r.lossRatio, 1) : '—') +
+        '</td><td class="hide-sm">' + esc(r.coverage != null ? num(r.coverage, 2) + '×' : '—') +
+        '</td><td class="hide-sm">' + esc(usd(r.claimsTotal, 2)) +
+        '</td><td>' + esc(usd(r.netMargin, 2)) + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the claim-rate ladder.';
+    var yours = null;
+    M.ladder.forEach(function(r){ if (r.yours) yours = r; });
+    if (!yours) return '';
+    return 'The same cohort at every claim rate from 0% to 20%, plus the ' + p1(M.inp.claimRate, 1) +
+      ' you entered. Claims = active plans × claim rate; expected claims = claims × (claim cost + handling); loss ratio = ' +
+      'expected claims ÷ net premium; net margin = net premium − expected claims − provider fee − spiff; reserve coverage = ' +
+      'reserve held ÷ expected claims. A row is CLEAR while attachment is 15% of units or more, the loss ratio 55% of net ' +
+      'premium or less, reserve coverage 1.25× or more, net margin 20% of net premium or more and cancellations 10% of plans ' +
+      'or less. YOURS is the ' + p1(M.inp.claimRate, 1) + ' claim rate you entered: ' + usd(yours.netMargin, 2) +
+      ' net margin a month, ' + p1(yours.lossRatio, 1) + ' loss ratio and ' + num(yours.coverage, 2) + '× reserve coverage.';
+  }
+
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ledger.forEach(function(r){
+      var sign = (r[4] === 'net' ? 'net' : (r[4] === 'plus' ? '+' : (r[4] === 'base' ? 'base' : '−')));
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) +
+        '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the cohort ledger.';
+    var I = M.inp;
+    return 'The month at ' + ints(M.units) + ' units: ' + p1(I.attachRate, 1) + ' attachment = ' + num(M.plans, 0) +
+      ' plans → ' + p1(I.cancelRate, 1) + ' cancelled = ' + numg(M.activePlans, 2) + ' active × ' + usd(I.planPrice, 2) +
+      ' = ' + usd(M.netPremium, 2) + ' of net premium. At a ' + p1(I.claimRate, 1) + ' claim rate, ' + usd(I.claimCost, 2) +
+      ' a claim and ' + usd(I.handlingCost, 2) + ' handling, expected claims are ' + usd(M.claimsTotal, 2) + ' (' +
+      p1(M.lossRatio, 1) + ' loss ratio); provider fee ' + usd(M.adminTotal, 2) + ' + spiff ' + usd(M.spiffTotal, 2) +
+      ' brings program cost to ' + usd(M.programCost, 2) + ' and net margin to ' + usd(M.netMargin, 2) + ' (' +
+      p1(M.netMarginPct, 1) + ' of net premium). The reserve holds ' + usd(M.reserveHeld, 2) + ' (' + p1(I.reservePct, 1) +
+      ' of net premium, ' + num(M.reserveCoverage, 2) + '× expected claims, ' + usd(M.reserveHeadroom, 2) +
+      ' of headroom) and earns ' + usd(M.reserveIncome, 2) + ' of interest → net contribution ' + usd(M.netContribution, 2) +
+      ' a month (' + usd(M.annualContribution, 2) + ' a year).';
+  }
+
+  function unitHtml(M){
+    if (!M.ok) return '<tr><td colspan="2">—</td></tr>';
+    var out = '';
+    M.unitRows.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function unitNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the unit economics.';
+    var I = M.inp;
+    return ints(M.units) + ' units × ' + p1(I.attachRate, 1) + ' attachment = ' + num(M.plans, 0) + ' plans; ' +
+      p1(I.cancelRate, 1) + ' cancelled leaves ' + numg(M.activePlans, 2) + ' active plans × ' + usd(I.planPrice, 2) +
+      ' = ' + usd(M.netPremium, 2) + ' of net premium. Claims ' + numg(M.claims, 2) + ' × ' +
+      usd(I.claimCost + I.handlingCost, 2) + ' = ' + usd(M.claimsTotal, 2) + ' (' + p1(M.lossRatio, 1) +
+      ' loss ratio) + provider fee ' + usd(M.adminTotal, 2) + ' + spiff ' + usd(M.spiffTotal, 2) + ' = ' +
+      usd(M.programCost, 2) + ' of program cost. Net margin ' + usd(M.netMargin, 2) + ' (' + p1(M.netMarginPct, 1) +
+      ' of net premium, ' + usd(M.marginPerPlan, 2) + ' an active plan); reserve ' + usd(M.reserveHeld, 2) + ' (' +
+      num(M.reserveCoverage, 2) + '× expected claims) earns ' + usd(M.reserveIncome, 2) + ' → net contribution ' +
+      usd(M.netContribution, 2) + ' a month. Break-even is a ' + p1(M.breakevenClaimRate, 1) + ' claim rate, a ' +
+      usd(M.breakevenClaimCost, 2) + ' claim cost or a ' + usd(M.breakevenPlanPrice, 2) + ' plan price.';
+  }
+
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    M.levers.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function leverNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the attachment, loss ratio, reserve and margin levers.';
+    var I = M.inp;
+    return 'Each lever is solved with everything else as entered. At the 15% attachment line the month needs ' +
+      num(M.attachLinePlans, 0) + ' plans (you are at ' + num(M.plans, 0) + '); holding today\'s plans at a 15% attachment rate takes ' +
+      (M.unitsAtAttachLine != null ? people(M.unitsAtAttachLine) : 'none') + ' units (you are at ' + ints(M.units) +
+      '). At the 55% loss ratio line the claim rate can be ' + (M.maxClaimRateAtLossLine != null ? p1(M.maxClaimRateAtLossLine, 1) : 'none') +
+      ' (you are at ' + p1(I.claimRate, 1) + '), a claim can cost ' + (M.maxClaimCostAtLossLine != null ? usd(M.maxClaimCostAtLossLine, 2) : 'none') +
+      ' (you are at ' + usd(I.claimCost, 2) + ') or the plan can sell for ' + (M.minPriceAtLossLine != null ? usd(M.minPriceAtLossLine, 2) : 'none') +
+      ' (' + usd(I.planPrice, 2) + '). At the 1.25× reserve coverage line ' + usd(M.coverageRequiredReserve, 2) +
+      ' must be held (' + p1(M.minReservePctForCoverage, 1) + ' of net premium; you hold ' + usd(M.reserveHeld, 2) + ' at ' +
+      p1(I.reservePct, 1) + '). At the 20% net margin line the provider fee can be ' +
+      (M.maxAdminAtMarginLine != null ? usd(M.maxAdminAtMarginLine, 2) : 'none') + ' (you pay ' + usd(I.adminCost, 2) + '), the spiff ' +
+      (M.maxSpiffAtMarginLine != null ? usd(M.maxSpiffAtMarginLine, 2) : 'none') + ' (you pay ' + usd(I.spiff, 2) + '), the plan price ' +
+      (M.minPriceAtMarginLine != null ? usd(M.minPriceAtMarginLine, 2) : 'none') + ' (' + usd(I.planPrice, 2) + ') or the claim rate ' +
+      (M.maxClaimRateAtMarginLine != null ? p1(M.maxClaimRateAtMarginLine, 1) : 'none') + ' (' + p1(I.claimRate, 1) + ').';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'extended-warranty-plan-attachment-claim-reserve-calculator', version: '2026-12-27',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {attachLinePct: ATTACH_LINE, lossLinePct: LOSS_LINE, coverageLine: COVERAGE_LINE,
+      marginLinePct: MARGIN_LINE, cancelLinePct: CANCEL_LINE, minPlans: MIN_PLANS};
+    o.outputs = {
+      units: M.units, plans: r4(M.plans), cancelledPlans: r4(M.cancelledPlans), activePlans: r4(M.activePlans),
+      grossPremium: r2(M.grossPremium), refunds: r2(M.refunds), netPremium: r2(M.netPremium),
+      claims: r4(M.claims), claimsPaid: r2(M.claimsPaid), handlingTotal: r2(M.handlingTotal),
+      claimsTotal: r2(M.claimsTotal), adminTotal: r2(M.adminTotal), spiffTotal: r2(M.spiffTotal),
+      programCost: r2(M.programCost), lossRatio: r4(M.lossRatio), adminShare: r4(M.adminShare),
+      spiffShare: r4(M.spiffShare), claimsPerPlan: r4(M.claimsPerPlan), claimsPaidPerPlan: r4(M.claimsPaidPerPlan),
+      handlingPerPlan: r4(M.handlingPerPlan), adminPerPlan: r4(M.adminPerPlan), spiffPerPlan: r4(M.spiffPerPlan),
+      netMargin: r2(M.netMargin), netMarginPct: r4(M.netMarginPct), marginPerPlan: r4(M.marginPerPlan),
+      marginPerUnit: r4(M.marginPerUnit), premiumPerUnit: r4(M.premiumPerUnit), costPerPlan: r4(M.costPerPlan),
+      reserveHeld: r2(M.reserveHeld), reservePerPlan: r4(M.reservePerPlan), reserveCoverage: r4(M.reserveCoverage),
+      reserveHeadroom: r2(M.reserveHeadroom), reserveIncome: r2(M.reserveIncome),
+      netContribution: r2(M.netContribution), contributionPct: r4(M.contributionPct),
+      reserveIncomePerPlan: r4(M.reserveIncomePerPlan),
+      breakevenClaimRate: r4(M.breakevenClaimRate), breakevenClaimCost: r4(M.breakevenClaimCost),
+      breakevenPlanPrice: r4(M.breakevenPlanPrice),
+      attachLinePlans: r4(M.attachLinePlans), attachGapPlans: r4(M.attachGapPlans),
+      extraPlansAtAttachLine: r4(M.extraPlansAtAttachLine), extraActiveAtAttachLine: r4(M.extraActiveAtAttachLine),
+      extraNetPremiumAtAttachLine: r2(M.extraNetPremiumAtAttachLine),
+      extraNetMarginAtAttachLine: r2(M.extraNetMarginAtAttachLine),
+      extraReserveIncomeAtAttachLine: r2(M.extraReserveIncomeAtAttachLine),
+      extraContributionAtAttachLine: r2(M.extraContributionAtAttachLine),
+      marginPerExtraPlan: r4(M.marginPerExtraPlan), unitsAtAttachLine: r4(M.unitsAtAttachLine),
+      lossLineClaimsTotal: r2(M.lossLineClaimsTotal), lossLineClaims: r4(M.lossLineClaims),
+      extraClaimsAtLossLine: r4(M.extraClaimsAtLossLine), excessClaimsCostAtLossLine: r2(M.excessClaimsCostAtLossLine),
+      maxClaimRateAtLossLine: r4(M.maxClaimRateAtLossLine), maxClaimCostAtLossLine: r4(M.maxClaimCostAtLossLine),
+      minPriceAtLossLine: r4(M.minPriceAtLossLine),
+      coverageRequiredReserve: r2(M.coverageRequiredReserve), reserveCoverageShortfall: r2(M.reserveCoverageShortfall),
+      minReservePctForCoverage: r4(M.minReservePctForCoverage),
+      marginLineMargin: r2(M.marginLineMargin), marginShortfall: r2(M.marginShortfall),
+      marginLinePerPlan: r4(M.marginLinePerPlan), maxAdminAtMarginLine: r4(M.maxAdminAtMarginLine),
+      maxSpiffAtMarginLine: r4(M.maxSpiffAtMarginLine), minPriceAtMarginLine: r4(M.minPriceAtMarginLine),
+      maxClaimRateAtMarginLine: r4(M.maxClaimRateAtMarginLine),
+      cancelLinePlans: r4(M.cancelLinePlans), excessCancellations: r4(M.excessCancellations),
+      excessRefunds: r2(M.excessRefunds), activePlansAtCancelLine: r4(M.activePlansAtCancelLine),
+      extraActiveAtCancelLine: r4(M.extraActiveAtCancelLine),
+      extraNetPremiumAtCancelLine: r2(M.extraNetPremiumAtCancelLine),
+      extraNetMarginAtCancelLine: r2(M.extraNetMarginAtCancelLine),
+      annualUnits: r2(M.annualUnits), annualPlans: r2(M.annualPlans), annualActivePlans: r2(M.annualActivePlans),
+      annualGrossPremium: r2(M.annualGrossPremium), annualNetPremium: r2(M.annualNetPremium),
+      annualClaims: r2(M.annualClaims), annualClaimsPaid: r2(M.annualClaimsPaid),
+      annualHandling: r2(M.annualHandling), annualAdmin: r2(M.annualAdmin), annualSpiff: r2(M.annualSpiff),
+      annualProgramCost: r2(M.annualProgramCost), annualNetMargin: r2(M.annualNetMargin),
+      annualReserveIncome: r2(M.annualReserveIncome), annualContribution: r2(M.annualContribution),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {attachmentRate: M.g1, lossRatio: M.g2, reserveCoverage: M.g3, netMargin: M.g4, cancellationRate: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {claimRate: r4(r.r), claims: r4(r.claims), claimsTotal: r2(r.claimsTotal), lossRatio: r4(r.lossRatio),
+        netMargin: r2(r.netMargin), netMarginPct: r4(r.netMarginPct), coverage: r4(r.coverage),
+        contribution: r2(r.contribution), clear: r.clear, yours: r.yours, gates: r.gates};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Extended warranty & protection plan attachment, claim rate & reserve calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    FIELD_IDS.forEach(function(id){ row(id, M.inp[id]); });
+    function f4(x){ return x == null ? '' : x.toFixed(4); }
+    function f2(x){ return x == null ? '' : x.toFixed(2); }
+    row('plans', f4(M.plans)); row('cancelled_plans', f4(M.cancelledPlans)); row('active_plans', f4(M.activePlans));
+    row('gross_premium', f2(M.grossPremium)); row('refunds', f2(M.refunds)); row('net_premium', f2(M.netPremium));
+    row('claims', f4(M.claims)); row('claims_paid', f2(M.claimsPaid)); row('handling_total', f2(M.handlingTotal));
+    row('claims_total', f2(M.claimsTotal)); row('admin_total', f2(M.adminTotal)); row('spiff_total', f2(M.spiffTotal));
+    row('program_cost', f2(M.programCost)); row('loss_ratio', f4(M.lossRatio)); row('admin_share', f4(M.adminShare));
+    row('spiff_share', f4(M.spiffShare)); row('claims_per_plan', f4(M.claimsPerPlan)); row('admin_per_plan', f4(M.adminPerPlan));
+    row('spiff_per_plan', f4(M.spiffPerPlan));
+    row('net_margin', f2(M.netMargin)); row('net_margin_pct', f4(M.netMarginPct)); row('margin_per_plan', f4(M.marginPerPlan));
+    row('margin_per_unit', f4(M.marginPerUnit)); row('premium_per_unit', f4(M.premiumPerUnit)); row('cost_per_plan', f4(M.costPerPlan));
+    row('reserve_held', f2(M.reserveHeld)); row('reserve_per_plan', f4(M.reservePerPlan)); row('reserve_coverage', f4(M.reserveCoverage));
+    row('reserve_headroom', f2(M.reserveHeadroom)); row('reserve_income', f2(M.reserveIncome));
+    row('net_contribution', f2(M.netContribution)); row('contribution_pct', f4(M.contributionPct));
+    row('breakeven_claim_rate', f4(M.breakevenClaimRate)); row('breakeven_claim_cost', f4(M.breakevenClaimCost));
+    row('breakeven_plan_price', f4(M.breakevenPlanPrice));
+    row('attach_line_plans', f4(M.attachLinePlans)); row('extra_plans_at_attach_line', f4(M.extraPlansAtAttachLine));
+    row('extra_net_margin_at_attach_line', f2(M.extraNetMarginAtAttachLine));
+    row('max_claim_rate_at_loss_line', f4(M.maxClaimRateAtLossLine)); row('max_claim_cost_at_loss_line', f4(M.maxClaimCostAtLossLine));
+    row('min_price_at_loss_line', f4(M.minPriceAtLossLine));
+    row('coverage_required_reserve', f2(M.coverageRequiredReserve)); row('reserve_coverage_shortfall', f2(M.reserveCoverageShortfall));
+    row('min_reserve_pct_for_coverage', f4(M.minReservePctForCoverage));
+    row('margin_line_margin', f2(M.marginLineMargin)); row('margin_shortfall', f2(M.marginShortfall));
+    row('max_admin_at_margin_line', f4(M.maxAdminAtMarginLine)); row('max_spiff_at_margin_line', f4(M.maxSpiffAtMarginLine));
+    row('min_price_at_margin_line', f4(M.minPriceAtMarginLine)); row('max_claim_rate_at_margin_line', f4(M.maxClaimRateAtMarginLine));
+    row('cancel_line_plans', f4(M.cancelLinePlans)); row('excess_cancellations', f4(M.excessCancellations));
+    row('extra_active_at_cancel_line', f4(M.extraActiveAtCancelLine)); row('extra_net_margin_at_cancel_line', f2(M.extraNetMarginAtCancelLine));
+    row('annual_units', f2(M.annualUnits)); row('annual_plans', f2(M.annualPlans)); row('annual_net_premium', f2(M.annualNetPremium));
+    row('annual_net_margin', f2(M.annualNetMargin)); row('annual_reserve_income', f2(M.annualReserveIncome));
+    row('annual_contribution', f2(M.annualContribution));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('claim_rate,loss_ratio,reserve_coverage,claims_total,net_margin,read');
+    M.ladder.forEach(function(r){
+      L.push([r.r.toFixed(2), r.lossRatio == null ? '' : r.lossRatio.toFixed(4), r.coverage == null ? '' : r.coverage.toFixed(4),
+        r.claimsTotal.toFixed(2), r.netMargin.toFixed(2),
+        r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')].join(','));
+    });
+    L.push('');
+    L.push('line,per_month,per_active_plan,pct_of_gross_premium,sign');
+    M.ledger.forEach(function(r){
+      function numf(s){ return (s.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }).replace(/,/g, '') || '0'); }
+      L.push(['"' + r[0].replace(/"/g, '""') + '"', numf(r[1]), numf(r[2]), r[3].replace('%', ''), r[4]].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) return '**Extended warranty & protection plan calculator — inputs incomplete**';
+    L.push('**Cohort: ' + ints(M.units) + ' units · ' + p1(I.attachRate, 1) + ' attached · $' +
+      (I.planPrice) + ' plan · ' + p1(I.claimRate, 1) + ' claim rate on $' + I.claimCost + ' claims + $' + I.handlingCost +
+      ' handling · $' + I.adminCost + ' provider fee · $' + I.spiff + ' spiff · ' + p1(I.cancelRate, 1) + ' cancelled · ' +
+      p1(I.reservePct, 1) + ' reserve at ' + p1(I.reserveYield, 1) + ' over ' + I.holdMonths + ' months**');
+    L.push('');
+    L.push('- Plans: ' + ints(M.units) + ' units × ' + p1(I.attachRate, 1) + ' = ' + num(M.plans, 0) + ' plans → ' +
+      numg(M.activePlans, 2) + ' active · ' + usd(M.netPremium, 2) + ' net premium · ' + usd(M.refunds, 2) + ' refunded');
+    L.push('- Claims: ' + numg(M.claims, 2) + ' claims · ' + usd(M.claimsTotal, 2) + ' expected (' + p1(M.lossRatio, 1) +
+      ' loss ratio) · provider fee ' + usd(M.adminTotal, 2) + ' · spiff ' + usd(M.spiffTotal, 2));
+    L.push('- **Net margin: ' + usd(M.netMargin, 2) + '** (' + p1(M.netMarginPct, 1) + ' of net premium, ' +
+      usd(M.marginPerPlan, 2) + ' an active plan) · ' + usd(M.annualNetMargin, 2) + ' a year at 12 cohorts');
+    L.push('- Reserve: ' + usd(M.reserveHeld, 2) + ' (' + p1(I.reservePct, 1) + ' of net premium) · ' +
+      num(M.reserveCoverage, 2) + '× expected claims · interest ' + usd(M.reserveIncome, 2) + ' → net contribution ' +
+      usd(M.netContribution, 2));
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '** (' + M.gates + ' of 5 gates)');
+    L.push('');
+    L.push('**Claim-rate ladder**');
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      L.push('- ' + rlab(r.r) + '% claim rate: ' + p1(r.lossRatio, 1) + ' loss ratio · ' + usd(r.netMargin, 2) +
+        ' net margin · ' + (r.coverage == null ? '—' : num(r.coverage, 2) + '×') + ' coverage · ' + read);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free Extended Warranty & Protection Plan Attachment, Claim Rate & Reserve Calculator — https://hmadae.github.io/tools/extended-warranty-plan-attachment-claim-reserve-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  var STAT_IDS = ['st-net', 'st-net-s', 'st-prem', 'st-prem-s', 'st-plans', 'st-plans-s', 'st-loss', 'st-loss-s',
+    'st-perplan', 'st-perplan-s', 'st-reserve', 'st-reserve-s', 'st-coverage', 'st-coverage-s', 'st-annual', 'st-annual-s'];
+
+  function renderAllEmpty(){
+    STAT_IDS.forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('stack-chart', premiumSvg(M, {compact: false})); setText('stack-note', moneyNote(M));
+      setHtml('seq-chart', claimSvg(M, {compact: false})); setText('seq-note', dialNote(M));
+      setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+      setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+      setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+      setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, premiumSvg(M, {compact: false}), claimSvg(M, {compact: false}));
+      return;
+    }
+
+    setText('st-net', usd(M.netMargin, 2));
+    setText('st-net-s', usd(M.netPremium, 2) + ' net premium − ' + usd(M.programCost, 2) + ' program cost · ' +
+      p1(M.netMarginPct, 1) + ' of net premium');
+    setCls('stat-net', 'stat ' + (M.netMargin >= 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-prem', usd(M.netPremium, 2));
+    setText('st-prem-s', numg(M.activePlans, 2) + ' active plans × ' + usd(M.inp.planPrice, 2) + ' · ' +
+      num(M.plans, 0) + ' written, ' + p1(M.inp.cancelRate, 1) + ' cancelled');
+    setCls('stat-prem', 'stat');
+
+    setText('st-plans', num(M.plans, 0));
+    setText('st-plans-s', ints(M.units) + ' units × ' + p1(M.inp.attachRate, 1) + ' attached · ' + numg(M.claims, 2) +
+      ' claims at ' + p1(M.inp.claimRate, 1));
+    setCls('stat-plans', 'stat');
+
+    setText('st-loss', p1(M.lossRatio, 1));
+    setText('st-loss-s', usd(M.claimsTotal, 2) + ' claims + handling ÷ ' + usd(M.netPremium, 2) + ' net premium · line 55%');
+    setCls('stat-loss', 'stat ' + (M.g2 ? 'is-pos' : 'is-neg'));
+
+    setText('st-perplan', usd(M.marginPerPlan, 2));
+    setText('st-perplan-s', usd(M.inp.planPrice, 2) + ' − ' + usd(M.claimsPerPlan, 2) + ' claims − ' + usd(M.inp.adminCost, 2) +
+      ' fee − ' + usd(M.spiffPerPlan, 2) + ' spiff an active plan');
+    setCls('stat-perplan', 'stat ' + (M.marginPerPlan != null && M.marginPerPlan >= 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-reserve', usd(M.reserveHeld, 2));
+    setText('st-reserve-s', p1(M.inp.reservePct, 1) + ' of net premium · ' + usd(M.reservePerPlan, 2) + ' an active plan · ' +
+      usd(M.reserveIncome, 2) + ' interest');
+    setCls('stat-reserve', 'stat');
+
+    setText('st-coverage', M.reserveCoverage != null ? num(M.reserveCoverage, 2) + '×' : '—');
+    setText('st-coverage-s', usd(M.reserveHeld, 2) + ' reserve ÷ ' + usd(M.claimsTotal, 2) + ' expected claims · line 1.25×');
+    setCls('stat-coverage', 'stat ' + (M.g3 ? 'is-pos' : 'is-neg'));
+
+    setText('st-annual', usd(M.annualNetMargin));
+    setText('st-annual-s', '12 cohorts × ' + usd(M.netMargin, 2) + ' · ' + usd(M.annualContribution) + ' incl. ' +
+      usd(M.annualReserveIncome) + ' reserve interest');
+    setCls('stat-annual', 'stat ' + (M.annualNetMargin >= 0 ? 'is-pos' : 'is-neg'));
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('stack-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    setHtml('stack-chart', premiumSvg(M, {compact: compact})); setText('stack-note', moneyNote(M));
+    setHtml('seq-chart', claimSvg(M, {compact: compact})); setText('seq-note', dialNote(M));
+
+    setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+    setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+    setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+    setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, premiumSvg(M, {compact: false}), claimSvg(M, {compact: false}));
+  }
+
+  function printLedgerRows(M){
+    var act = M.activePlans;
+    function per(v){ return act > 1e-12 ? usd(v / act, 2) : '—'; }
+    return [
+      ['Gross plan premium (' + num(M.plans, 0) + ' plans)', usd(M.grossPremium, 2), per(M.grossPremium), shareOf(M, M.grossPremium)],
+      ['Cancellation refunds', usd(M.refunds, 2), per(M.refunds), shareOf(M, M.refunds)],
+      ['Net premium', usd(M.netPremium, 2), usd(M.inp.planPrice, 2), shareOf(M, M.netPremium)],
+      ['Claims paid', usd(M.claimsPaid, 2), per(M.claimsPaid), shareOf(M, M.claimsPaid)],
+      ['Claim handling', usd(M.handlingTotal, 2), per(M.handlingTotal), shareOf(M, M.handlingTotal)],
+      ['Provider & admin fee', usd(M.adminTotal, 2), per(M.adminTotal), shareOf(M, M.adminTotal)],
+      ['Attachment spiff', usd(M.spiffTotal, 2), per(M.spiffTotal), shareOf(M, M.spiffTotal)],
+      ['Total program cost', usd(M.programCost, 2), per(M.programCost), shareOf(M, M.programCost)],
+      ['Net margin', usd(M.netMargin, 2), per(M.netMargin), shareOf(M, M.netMargin)],
+      ['Reserve held', usd(M.reserveHeld, 2), per(M.reserveHeld), shareOf(M, M.reserveHeld)],
+      ['Reserve headroom', usd(M.reserveHeadroom, 2), per(M.reserveHeadroom), shareOf(M, M.reserveHeadroom)],
+      ['Interest on reserve', usd(M.reserveIncome, 2), per(M.reserveIncome), shareOf(M, M.reserveIncome)],
+      ['Net contribution', usd(M.netContribution, 2), per(M.netContribution), shareOf(M, M.netContribution)]
+    ];
+  }
+
+  function renderPrint(M, premHtml, claimHtml){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setHtml('pr-verdict', '—');
+      setHtml('pr-stack', ''); setHtml('pr-seq', '');
+      setHtml('pr-ledger', ''); setHtml('pr-ladder', ''); setHtml('pr-unit', ''); setHtml('pr-lever', '');
+      setHtml('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['Units / attachment / plan price', ints(I.units) + ' / ' + p1(I.attachRate, 1) + ' / ' + usd(I.planPrice, 2)],
+      ['Provider fee / claim rate / claim cost', usd(I.adminCost, 2) + ' / ' + p1(I.claimRate, 1) + ' / ' + usd(I.claimCost, 2)],
+      ['Handling / spiff / cancellation', usd(I.handlingCost, 2) + ' / ' + usd(I.spiff, 2) + ' / ' + p1(I.cancelRate, 1)],
+      ['Reserve % / yield / months held', p1(I.reservePct, 1) + ' / ' + p1(I.reserveYield, 1) + ' / ' + num(I.holdMonths, 0)]
+    ];
+    var outRows = [
+      ['Plans written / active plans', num(M.plans, 0) + ' / ' + numg(M.activePlans, 2)],
+      ['Gross premium / net premium', usd(M.grossPremium, 2) + ' / ' + usd(M.netPremium, 2)],
+      ['Expected claims / loss ratio', usd(M.claimsTotal, 2) + ' / ' + p1(M.lossRatio, 1)],
+      ['Provider fee / spiff', usd(M.adminTotal, 2) + ' / ' + usd(M.spiffTotal, 2)],
+      ['Program cost / net margin', usd(M.programCost, 2) + ' / ' + usd(M.netMargin, 2)],
+      ['Net margin % / per active plan', p1(M.netMarginPct, 1) + ' / ' + usd(M.marginPerPlan, 2)],
+      ['Reserve held / coverage', usd(M.reserveHeld, 2) + ' / ' + num(M.reserveCoverage, 2) + '×'],
+      ['Interest on reserve / net contribution', usd(M.reserveIncome, 2) + ' / ' + usd(M.netContribution, 2)],
+      ['Annual net margin / incl. interest', usd(M.annualNetMargin) + ' / ' + usd(M.annualContribution)]
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-stack', premHtml);
+    setHtml('pr-seq', claimHtml);
+    var lh = '';
+    printLedgerRows(M).forEach(function(r){
+      lh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[3]) + '</td></tr>';
+    });
+    setHtml('pr-ledger', lh);
+    var rdh = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      rdh += '<tr><td>' + esc(rlab(r.r) + '%') + '</td><td class="num">' + esc(r.lossRatio != null ? p1(r.lossRatio, 1) : '—') +
+        '</td><td class="num">' + esc(usd(r.netMargin, 2)) + '</td><td class="num">' + esc(r.coverage != null ? num(r.coverage, 2) + '×' : '—') +
+        '</td><td>' + esc(read) + '</td></tr>';
+    });
+    setHtml('pr-ladder', rdh);
+    var uh = '';
+    var prUnit = [
+      ['Plans written', ints(M.units) + ' × ' + p1(I.attachRate, 1) + ' = ' + num(M.plans, 0) + ' plans'],
+      ['Active plans', num(M.plans, 0) + ' × (1 − ' + p1(I.cancelRate, 1) + ') = ' + numg(M.activePlans, 2)],
+      ['Net premium', usd(M.netPremium, 2) + ' (' + usd(I.planPrice, 2) + ' an active plan)'],
+      ['Expected claims / loss ratio', usd(M.claimsTotal, 2) + ' / ' + p1(M.lossRatio, 1)],
+      ['Net margin / % of premium', usd(M.netMargin, 2) + ' / ' + p1(M.netMarginPct, 1)],
+      ['Reserve / coverage', usd(M.reserveHeld, 2) + ' / ' + num(M.reserveCoverage, 2) + '×'],
+      ['Net contribution / year', usd(M.netContribution, 2) + ' / ' + usd(M.annualContribution)]
+    ];
+    prUnit.forEach(function(r){
+      uh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>';
+    });
+    setHtml('pr-unit', uh);
+    var vh = '';
+    var PR_LEVER = ['Min plans at 15% attachment', "Min units to hold plans at 15%", 'Max claim rate at 55% loss ratio',
+      'Max claim cost at 55% loss ratio', 'Min plan price at 55% loss ratio', 'Min reserve at 1.25× coverage',
+      'Max provider fee at 20% net margin', 'Max spiff at 20% net margin', 'Min plan price at 20% net margin',
+      'Max claim rate at 20% net margin'];
+    M.levers.forEach(function(r, li){
+      vh += '<tr><td>' + esc(PR_LEVER[li] || r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td></tr>';
+    });
+    setHtml('pr-lever', vh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the claim-rate ladder and the outputs.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__warranty = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+
+</script>
+</body>
+</html>
