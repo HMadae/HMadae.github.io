@@ -1,0 +1,2359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third-party delivery commission, menu-markup &amp; order-profit calculator — what 900 orders keep</title>
+<meta name="description" content="Free delivery-app calculator: enter monthly orders, items an order, in-store item price, delivery-menu markup, marketplace commission, deals, sponsored placement, refunded orders, dispute fee, food cost, packaging and the program fee. Get the delivery ticket, subtotal, net marketplace payout, monthly contribution, order contribution margin, the markup ladder, ten levers, five gates and Fix #1.">
+<link rel="canonical" href="https://hmadae.github.io/tools/third-party-delivery-commission-menu-markup-profit-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Third-party delivery commission, menu-markup &amp; order-profit calculator — what 900 orders keep">
+<meta property="og:description" content="900 orders × 3.2 items × $10.50 in-store at a 25% delivery markup = a $42.00 ticket → $37,800.00 subtotal → $22,032.00 net payout → $8,676.80 a month contribution (39.4% of net payout) after 28% commission, 8% deals, 3% placement, 2% refunds, 38% food cost, $1.85 packaging and a $199 fee. Five gates.">
+<meta property="og:url" content="https://hmadae.github.io/tools/third-party-delivery-commission-menu-markup-profit-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-third-party-delivery-commission-menu-markup-profit-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Third-party delivery commission, menu-markup &amp; order-profit calculator — what 900 orders keep">
+<meta name="twitter:description" content="Free, no login: monthly orders, items an order, in-store item price, delivery-menu markup, commission, deals, sponsored placement, refunded orders, dispute fee, food cost, packaging and the program fee become the delivery ticket, subtotal, net marketplace payout, monthly contribution, order contribution margin, the markup ladder, ten levers, five gates and Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-third-party-delivery-commission-menu-markup-profit-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- Third-party delivery commission, menu-markup & order-profit calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:nowrap}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:14px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:7.8px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:8.2px;color:#6e6a63;margin:0 0 3px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:6.9px;margin:0 0 2px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.4px 4px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:7.5px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:7.3px;line-height:1.28;border:1px solid #dcd9d3;padding:2px 6px;margin:0 0 3px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 3px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:3px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:66px}
+  #print-summary .pr-fine{font-size:7px;color:#6e6a63;line-height:1.35;margin:2px 0 0}
+  @page{margin:8mm}
+}
+</style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Third-Party Delivery Commission, Menu-Markup & Order-Profit Calculator: What Delivery Orders Keep", "url": "https://hmadae.github.io/tools/third-party-delivery-commission-menu-markup-profit-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "browserRequirements": "Any modern browser. JavaScript only; nothing is sent to a server.", "description": "A free browser calculator for a restaurant's third-party delivery programme: enter the monthly orders, the items an order, the in-store item price, the delivery-menu markup, the marketplace commission, restaurant-funded deals, sponsored placement, refunded orders, the dispute fee, the food cost, the packaging and the program fee. Get the delivery ticket, subtotal, net marketplace payout, monthly contribution, order contribution margin, the delivery-menu markup ladder, ten levers, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "validFrom": "2026-12-28", "availability": "https://schema.org/InStock"}, "featureList": ["Inputs: monthly orders, items an order, in-store item price, delivery-menu markup, marketplace commission, deals and coupons, sponsored placement, refunded orders, dispute fee, food cost, packaging and the program fee", "Ticket = items x item price x (1 + markup %); delivery subtotal = orders x ticket; in-store equivalent = orders x items x item price; markup dollars = subtotal - in-store equivalent", "Commission, deals and placement = subtotal x their %; refunds = orders x refunded % x ticket; dispute fees = refunded orders x fee; net payout = subtotal - commission - deals - placement - refunds - dispute fees", "Food cost = in-store equivalent x food cost %; packaging = orders x packaging an order; monthly contribution = net payout - food - packaging - program fee; contribution margin = contribution / net payout", "Ten levers at the 25% contribution-margin line: min in-store item price, min orders a month, max commission, min delivery-menu markup, max deals and placement, max refunded orders, max packaging, max program fee, max food cost and max chargeback fee", "Five gates: commission <= 30% of the delivery subtotal, order contribution margin >= 25% of the net payout, delivery-menu markup >= 15% over in-store, deals & sponsored placement <= 12% of the delivery subtotal, refunded orders <= 3% of orders", "Eight verdicts (heavy commission, thin order margin, no menu markup, deals & ads overload, refund leak, thin data, clears the line, check the inputs), Fix #1 and three checks", "Two SVG charts: where the delivery subtotal of one month goes, and monthly contribution at each delivery-menu markup from 0% to 40%", "Monthly delivery P&L ledger, delivery-menu markup ladder, unit economics and break-even lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (12 inputs in the URL) and a printable one-page summary", "Six presets: a programme that clears all five gates, a 34% commission, a 50% food cost, a 5% markup, 17% deals + 3% placement and 5% refunded orders", "Runs entirely in the browser — no login, no upload, no cookie"], "publisher": {"@type": "Organization", "name": "Madae Studio", "url": "https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hmadae.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://hmadae.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Third-party delivery commission, menu-markup & order-profit calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you work out what a delivery-app order actually pays?","acceptedAnswer":{"@type":"Answer","text":"Follow the ticket from the customer to the kitchen. The delivery ticket is items × in-store item price × (1 + delivery-menu markup %). Multiply by the orders in the month and you have the delivery subtotal. Take off the commission, restaurant-funded deals, sponsored placement, refunds (orders × refunded % × ticket) and the dispute fee a refunded order, and what is left is the net marketplace payout. Then you pay the food — in-store equivalent × food cost % — the packaging a order and the monthly program fee, and what is left is the monthly contribution. On the default: 900 orders × 3.2 items × $10.50 × 1.25 = a $42.00 ticket → $37,800.00 subtotal → $22,032.00 net payout → $8,676.80 of monthly contribution (39.4% of net payout, $9.64 a ticket)."}},{"@type":"Question","name":"What commission do delivery apps charge, and what should I treat as too high?","acceptedAnswer":{"@type":"Answer","text":"Marketplaces price in tiers — a basic listing, a marketing or plus tier and a premium or white-glove tier — and the rate is negotiated per store, per region and per contract length. The page draws the line at 30% of the delivery subtotal. On the default 28.0% of $37,800.00 = $10,584.00. On the 34% preset commission is $12,852.00 against the 30% line of $11,340.00 — $1,512.00 a month over — and monthly contribution falls to $6,408.80 with a 32.4% order margin. Cutting to 30% adds back $1,512.00 of net payout and takes contribution to $7,920.80."}},{"@type":"Question","name":"Should I raise delivery-menu prices to cover the commission?","acceptedAnswer":{"@type":"Answer","text":"Price the delivery menu as its own menu. The page draws the line at a 15% markup over the in-store menu price: on a 3.2-item, $10.50 ticket the delivery menu is $38.64 against $33.60 in-store, and a 25% markup prices it at $42.00. On the 5%-markup preset the delivery ticket is only $35.28 — $3,024.00 a month less than the 15% line — which cuts contribution to $5,108.48; at 15% it is $6,892.64 and the order margin is 34.0%. The delivery menu is a different menu: price it 15–25% over dine-in so the commission is paid by the ticket, not by the kitchen."}},{"@type":"Question","name":"How do I calculate food cost on a delivery order?","acceptedAnswer":{"@type":"Answer","text":"Food cost is the real cost of the food that went in the bag — the recipe at in-store prices, not the marked-up delivery price. The calculator takes the in-store equivalent of all delivery orders (orders × items × in-store price) and applies the food cost % to it. On the default 38.0% of $30,240.00 = $11,491.20, or $12.77 a ticket. On the 50%-food-cost preset it is $15,120.00, contribution drops to $5,048.00 and the order margin to 22.9% against the 25% line; capping food cost at 48.48% (or packaging at $5.37 an order) gets the margin back to the line."}},{"@type":"Question","name":"How much should a restaurant spend on deals and sponsored placement?","acceptedAnswer":{"@type":"Answer","text":"The page draws the line at 12% of the delivery subtotal for restaurant-funded deals and discounts plus sponsored placement. On the default 8.0% deals ($3,024.00) and 3.0% placement ($1,134.00) = 11.0% ($4,158.00). On the 17%-deals preset spend is $7,560.00 (20.0%) against the 12% line of $4,536.00 — $3,024.00 a month over — contribution falls to $5,274.80 and the order margin to 28.3%; cutting back to the line adds $3,024.00 of net payout and takes contribution to $8,298.80."}},{"@type":"Question","name":"What refund rate is normal on third-party delivery, and what does a refund cost?","acceptedAnswer":{"@type":"Answer","text":"Refunds are full-ticket in this calculator: a refunded order gives back the whole delivery ticket and pays the dispute fee on top, while the food and packaging are already gone. The page draws the line at 3% of orders. On the default 2.0% of 900 orders = 18 refunded orders × $42.00 = $756.00 plus 18 × $15.00 = $270.00 of dispute fees = $1,026.00 a month. On the 5% preset 45 orders cost $2,565.00 against the 3% line of $1,539.00 — $1,026.00 a month over — and contribution falls to $7,137.80; holding refunds at 3% takes contribution to $8,163.80."}},{"@type":"Question","name":"What is order contribution margin, and why is 25% the line?","acceptedAnswer":{"@type":"Answer","text":"Order contribution margin is the monthly contribution divided by the net marketplace payout — what the app deposits, before food, packaging and program fees. It answers the only question that matters after the app has taken its cut: how much of the money that actually arrived does the kitchen keep? The page draws the line at 25% of net payout. On the default $8,676.80 ÷ $22,032.00 = 39.4%; on the 50%-food-cost preset $5,048.00 ÷ $22,032.00 = 22.9%, $460.00 a month short of the line."}},{"@type":"Question","name":"What does the delivery-menu markup ladder show?","acceptedAnswer":{"@type":"Answer","text":"The same delivery month at every delivery-menu markup from 0% to 40% over the in-store menu price, with everything else held as entered: 0% → $4,216.40 contribution, 24.0% order margin — SHORT; 10% → $6,000.56, 31.0% — SHORT; 15% → $6,892.64, 34.0% — CLEAR; 20% → $7,784.72, 36.8% — CLEAR; 25% → $8,676.80, 39.4% — YOURS; 30% → $9,568.88, 41.7% — CLEAR; 40% → $11,353.04, 45.9% — CLEAR. The delivery month clears all five gates at a markup of 15% or better — the markup line — and 0% fails the order-margin gate as well."}},{"@type":"Question","name":"What are the break-even levers at the 25% margin line?","acceptedAnswer":{"@type":"Answer","text":"Each lever solves the same margin arithmetic for one input with everything else as entered. On the default the 25% margin line holds with an in-store item price of at least $4.14 (you are at $10.50), at least 53.2 orders a month (you are at 900), commission at most 39.18% (you are at 28.0%), delivery-menu markup at least 1.32% (you are at 25.0%), deals and placement at most 22.18% (you are at 11.0%), refunded orders at most 10.24% (you are at 2.0%), packaging at most $5.37 an order (you are at $1.85), a program fee at most $3,367.80 a month (you are at $199.00), food cost at most 48.48% (you are at 38.0%) and a dispute fee at most $249.73 a refunded order (you are at $15.00)."}},{"@type":"Question","name":"What does the calculator not model?","acceptedAnswer":{"@type":"Answer","text":"It runs one blended marketplace at one commission, one menu markup, one food-cost rate and one refund rate across every order. DoorDash, Uber Eats and Grubhub are not read or compared order by order; mixed commission tiers, per-item or per-zone pricing, delivery-fee splitting, tax on the subtotal, tip handling, own-fleet delivery, merchant-funded delivery, pickup orders, chargeback recovery, menu item mix, food waste beyond the refund rate, labor, rent and other fixed costs are not modelled — fold them into the food cost, the packaging, the program fee or the menu markup. It is planning arithmetic on the numbers you type; nothing is uploaded."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Third-party delivery commission, menu-markup &amp; order-profit calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · Delivery-app commission, menu markup, deals, refunds &amp; order margin · no login · runs in your browser</p>
+    <h1>900 delivery orders at $42.00 and 28% commission: $8,677 a month kept, a 39.4% order margin and a 25% menu markup</h1>
+    <p class="lede"><strong>900</strong> marketplace orders × <strong>3.2</strong> items × <strong>$10.50</strong> in-store × <strong>1.25</strong> delivery markup = a <strong>$42.00</strong> ticket → <strong>$37,800.00</strong> of delivery subtotal. Commission <strong>28.0%</strong> (<strong>$10,584.00</strong>), deals <strong>8.0%</strong> (<strong>$3,024.00</strong>), sponsored placement <strong>3.0%</strong> (<strong>$1,134.00</strong>), <strong>18</strong> refunded orders (<strong>$756.00</strong>) and <strong>$270.00</strong> of dispute fees take <strong>$15,768.00</strong> (<strong>41.7%</strong>) and leave <strong>$22,032.00</strong> of net marketplace payout. Take <strong>$11,491.20</strong> of food (<strong>38.0%</strong> of the <strong>$30,240.00</strong> in-store equivalent), <strong>$1,665.00</strong> of packaging and the <strong>$199.00</strong> program fee → <strong>$8,676.80</strong> of monthly contribution (<strong>39.4%</strong> of net payout, <strong>$9.64</strong> a ticket, <strong>$104,121.60</strong> a year). This calculator turns twelve inputs — orders, items an order, in-store item price, delivery-menu markup, commission, deals, sponsored placement, refunded orders, dispute fee, food cost, packaging and the program fee — into the delivery ticket, subtotal, net payout, monthly contribution, order contribution margin, the markup ladder, ten levers, five gates and Fix #1.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">900 orders × $42.00 · 28% commission · 25% menu markup · 39.4% order margin — clears all five gates</button>
+      <button class="preset" type="button" data-preset="commissionHigh">34% commission — premium-tier take rate</button>
+      <button class="preset" type="button" data-preset="marginLow">Thin order margin · 50% food cost</button>
+      <button class="preset" type="button" data-preset="markupLow">No menu markup · 5% over in-store</button>
+      <button class="preset" type="button" data-preset="promoHigh">Deals &amp; ads overload · 17% deals + 3% placement</button>
+      <button class="preset" type="button" data-preset="refundHigh">Refund leak · 5% of orders refunded</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The delivery month</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="orders">Marketplace orders a month <span>orders</span></label>
+            <input id="orders" type="number" min="1" max="1000000" step="10" value="900" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="itemsPerOrder">Items a delivery order <span>items</span></label>
+            <input id="itemsPerOrder" type="number" min="0.1" max="100" step="0.1" value="3.2" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="itemPrice">In-store menu price of an item <span>$ an item</span></label>
+            <input id="itemPrice" type="number" min="0.01" max="1000" step="0.25" value="10.50" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="markupPct">Delivery-menu markup <span>% over in-store</span></label>
+            <input id="markupPct" type="number" min="0" max="200" step="1" value="25" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The marketplace deal</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="commissionPct">Marketplace commission <span>% of delivery subtotal</span></label>
+            <input id="commissionPct" type="number" min="0" max="100" step="0.5" value="28" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="promoRate">Deals &amp; discounts you fund <span>% of delivery subtotal</span></label>
+            <input id="promoRate" type="number" min="0" max="100" step="0.5" value="8" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="placementPct">Sponsored placement <span>% of delivery subtotal</span></label>
+            <input id="placementPct" type="number" min="0" max="100" step="0.5" value="3" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="refundRate">Orders refunded in full <span>% of orders</span></label>
+            <input id="refundRate" type="number" min="0" max="100" step="0.5" value="2" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="disputeFee">Chargeback &amp; dispute fee <span>$ a refunded order</span></label>
+            <input id="disputeFee" type="number" min="0" max="1000" step="5" value="15" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="fixedFee">Tablet, integration &amp; program fee <span>$ a month</span></label>
+            <input id="fixedFee" type="number" min="0" max="1000000" step="25" value="199" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="grp">The kitchen</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="foodCostPct">Food &amp; beverage cost <span>% of in-store price</span></label>
+            <input id="foodCostPct" type="number" min="0" max="100" step="1" value="38" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="packagingPerOrder">Packaging &amp; disposables <span>$ an order</span></label>
+            <input id="packagingPerOrder" type="number" min="0" max="1000" step="0.05" value="1.85" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>In-store ticket</b> = items × in-store item price; <b>delivery ticket</b> = in-store ticket × (1 + markup %); <b>delivery subtotal</b> = orders × delivery ticket. <b>In-store equivalent</b> = orders × in-store ticket; <b>markup dollars</b> = delivery subtotal − in-store equivalent. <b>Commission</b>, <b>deals</b> and <b>placement</b> = subtotal × their %; <b>refunds</b> = orders × refunded % × delivery ticket; <b>dispute fees</b> = refunded orders × the fee; <b>net payout</b> = subtotal − commission − deals − placement − refunds − dispute fees. <b>Food cost</b> = in-store equivalent × food cost %; <b>packaging</b> = orders × packaging an order; <b>monthly contribution</b> = net payout − food − packaging − program fee; <b>order contribution margin</b> = contribution ÷ net payout. A gate passes while commission is 30% of the delivery subtotal or less, order contribution margin 25% of net payout or more, delivery-menu markup 15% or more over in-store, deals &amp; sponsored placement 12% of the delivery subtotal or less and refunded orders 3% of orders or less.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-contrib"><div class="k">Monthly contribution</div><div class="v" id="st-contrib">—</div><div class="s" id="st-contrib-s">—</div></div>
+          <div class="stat" id="stat-margin"><div class="k">Order contribution margin</div><div class="v" id="st-margin">—</div><div class="s" id="st-margin-s">—</div></div>
+          <div class="stat" id="stat-net"><div class="k">Net marketplace payout</div><div class="v" id="st-net">—</div><div class="s" id="st-net-s">—</div></div>
+          <div class="stat" id="stat-take"><div class="k">Marketplace take</div><div class="v" id="st-take">—</div><div class="s" id="st-take-s">—</div></div>
+          <div class="stat" id="stat-ticket"><div class="k">Delivery ticket</div><div class="v" id="st-ticket">—</div><div class="s" id="st-ticket-s">—</div></div>
+          <div class="stat" id="stat-commission"><div class="k">Marketplace commission</div><div class="v" id="st-commission">—</div><div class="s" id="st-commission-s">—</div></div>
+          <div class="stat" id="stat-promo"><div class="k">Deals &amp; sponsored placement</div><div class="v" id="st-promo">—</div><div class="s" id="st-promo-s">—</div></div>
+          <div class="stat" id="stat-refund"><div class="k">Refunded orders</div><div class="v" id="st-refund">—</div><div class="s" id="st-refund-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">Where the $37,800.00 of delivery subtotal goes — contribution, food, commission, deals, placement, refunds, packaging and fees</h2>
+        <div class="chart" id="stack-chart">—</div>
+        <p class="calc-note" id="stack-note">—</p>
+
+        <h2 style="margin-top:20px">Monthly contribution at each delivery-menu markup — 0% to 40% over in-store, 25.0% is yours</h2>
+        <div class="chart" id="seq-chart">—</div>
+        <p class="calc-note" id="seq-note">—</p>
+
+        <h2 style="margin-top:20px">The delivery P&amp;L — one month and per order</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Month</th><th>Per order</th><th class="hide-sm">% of subtotal</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The delivery-menu markup ladder — % over the in-store menu price, 0% to 40%</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Markup</th><th class="hide-sm">Ticket</th><th class="hide-sm">Order margin</th><th>Monthly contribution</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The unit economics of the delivery month</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="unit-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="unit-body"><tr><td colspan="2">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="unit-note">—</p>
+
+        <h2 style="margin-top:20px">What would hit the 30% commission line, the 25% margin line, the 15% markup line, the 12% deals line and the 3% refund line</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month’s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">A <b>$8,676.80</b> a month contribution on <b>$37,800.00</b> of delivery subtotal is what the apps leave you to re-invest in the demand that fills the tickets. <b>Ad Profit OS</b> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row and judges every campaign and creative <b>SCALE / KEEP / CUT</b>, with an 8:00 digest in your inbox. Put this programme’s <b>$42.00</b> ticket, <b>39.4%</b> order margin and <b>23.0%</b> contribution margin into the Setup tab to see what a paid-social push behind the delivery menu can afford to spend. <b>$29 Solo / $49 Agency</b>, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter, in US dollars. Orders, items an order, in-store item price, delivery-menu markup, commission, deals, sponsored placement, refunded orders, dispute fee, food cost, packaging and the program fee are your own read of one delivery programme. The calculator does not read your DoorDash, Uber Eats or Grubhub portal, your POS, your payroll or your kitchen tickets; it runs one blended marketplace at one commission, one menu markup and one food-cost rate. Press a preset to see a worked month, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">The delivery tablet says the week brought in $9,450. The statement the marketplace actually settles is a different number: commission, restaurant-funded deals, sponsored placement, refunds, dispute fees, then food, packaging and the tablet fee. By the time the kitchen has been paid, the ticket that looked like $42.00 kept $9.64. This calculator walks one delivery month from the customer’s ticket to the contribution the kitchen keeps: <b>900</b> orders × <b>3.2</b> items × <b>$10.50</b> in-store × <b>1.25</b> delivery markup = a <b>$42.00</b> ticket → <b>$37,800.00</b> of delivery subtotal. After <b>28.0%</b> commission (<b>$10,584.00</b>), <b>8.0%</b> deals (<b>$3,024.00</b>), <b>3.0%</b> placement (<b>$1,134.00</b>), <b>18</b> refunds (<b>$756.00</b>) and <b>$270.00</b> of dispute fees, net payout is <b>$22,032.00</b>. Less <b>$11,491.20</b> of food, <b>$1,665.00</b> of packaging and the <b>$199.00</b> program fee → <b>$8,676.80</b> of monthly contribution (<b>39.4%</b> of net payout) — <b>$104,121.60</b> a year.</p>
+
+    <p>The numbers below come from one fictional delivery month — the calculator’s default — and the five presets beside it, each built around a different way third-party delivery stops paying for itself. Every figure is printed on the page, so you can argue with it.</p>
+
+    <h2>What the delivery month returns: $37,800.00 of delivery subtotal, a 39.4% order margin, $8,676.80 of monthly contribution</h2>
+    <p>Start with the ticket. <b>3.2</b> items × <b>$10.50</b> in-store = <b>$33.60</b> of in-store food; the <b>25.0%</b> delivery-menu markup lifts it to <b>$42.00</b>. Across <b>900</b> orders that is <b>$37,800.00</b> of delivery subtotal against <b>$30,240.00</b> of the same food at in-store menu prices — <b>$7,560.00</b> of delivery-menu markup (<b>$8.40</b> a ticket).</p>
+    <p>Then the marketplace takes its cut. Commission at <b>28.0%</b> is <b>$10,584.00</b> (<b>$11.76</b> a ticket); deals and discounts you fund at <b>8.0%</b> are <b>$3,024.00</b>; sponsored placement at <b>3.0%</b> is <b>$1,134.00</b>; <b>18</b> refunded orders (<b>2.0%</b> of orders) give back <b>$756.00</b> and pay <b>$270.00</b> of dispute fees. Together <b>$15,768.00</b> — a <b>41.7%</b> marketplace take — leaving <b>$22,032.00</b> of net payout (<b>58.3%</b> of the subtotal, <b>$24.48</b> a ticket).</p>
+    <p>Then the kitchen. Food and beverage at <b>38.0%</b> of the <b>$30,240.00</b> in-store equivalent is <b>$11,491.20</b> (<b>$12.77</b> a ticket) — costed at in-store prices, because the food is the same food. Packaging at <b>$1.85</b> an order is <b>$1,665.00</b> and the tablet, integration and program fee is <b>$199.00</b> a month → monthly contribution <b>$8,676.80</b> = <b>39.4%</b> of net payout, <b>$9.64</b> a ticket, <b>$104,121.60</b> a year. Of every <b>$1.00</b> of delivery subtotal the kitchen keeps <b>$0.230</b>; <b>$0.280</b> goes to commission, <b>$0.080</b> to deals, <b>$0.030</b> to placement, <b>$0.027</b> to refunds and dispute fees, <b>$0.304</b> to food, <b>$0.044</b> to packaging and <b>$0.005</b> to the program fee.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">in-store ticket = items × in-store item price · delivery ticket = in-store ticket × (1 + markup %) · delivery subtotal = orders × ticket<br>in-store equivalent = orders × in-store ticket · markup dollars = subtotal − in-store equivalent<br>commission, deals and placement = subtotal × their % · refunds = orders × refunded % × ticket · dispute fees = refunded orders × fee<br>net payout = subtotal − commission − deals − placement − refunds − dispute fees<br>food cost = in-store equivalent × food cost % · packaging = orders × packaging a order<br>monthly contribution = net payout − food cost − packaging − program fee · order margin = contribution ÷ net payout</p>
+
+    <h2>The delivery P&amp;L: $15,768.00 of marketplace take, $22,032.00 of net payout, $8,676.80 of contribution</h2>
+    <p><b>Adding it back up:</b> <b>$8,676.80</b> of monthly contribution + <b>$11,491.20</b> of food and beverage + <b>$1,665.00</b> of packaging + <b>$199.00</b> of program fees + <b>$10,584.00</b> of commission + <b>$3,024.00</b> of deals + <b>$1,134.00</b> of sponsored placement + <b>$756.00</b> of refunds + <b>$270.00</b> of dispute fees = the <b>$37,800.00</b> of delivery subtotal. Nothing is missing and nothing is counted twice.</p>
+    <p>As a share of delivery subtotal the ledger reads: food and beverage <b>$11,491.20</b> (30.4%), commission <b>$10,584.00</b> (28.0%), deals <b>$3,024.00</b> (8.0%), placement <b>$1,134.00</b> (3.0%), refunds and dispute fees <b>$1,026.00</b> (2.7%), packaging <b>$1,665.00</b> (4.4%), program fee <b>$199.00</b> (0.5%), net payout <b>$22,032.00</b> (58.3%) and monthly contribution <b>$8,676.80</b> (23.0%).</p>
+    <p>At the 25% order-margin line the levers read: commission at most <b>39.18%</b>, delivery-menu markup at least <b>1.32%</b>, deals and placement at most <b>22.18%</b>, refunded orders at most <b>10.24%</b>, packaging at most <b>$5.37</b> an order, the program fee at most <b>$3,367.80</b> a month, food cost at most <b>48.48%</b> of in-store, the dispute fee at most <b>$249.73</b> a refunded order, in-store item price at least <b>$4.14</b> or <b>53.2</b> orders a month. On today’s numbers the month keeps <b>$8,676.80</b> = <b>39.4%</b> of <b>$22,032.00</b> of net payout — with the marketplace collecting <b>$15,768.00</b>, a <b>41.7%</b> take.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">marketplace take = commission + deals + placement + refunds + dispute fees · take rate = take ÷ subtotal<br>contribution a order = contribution ÷ orders · contribution a year = contribution × 12<br>refund cost = refunded orders × (delivery ticket + dispute fee)</p>
+
+    <h2>The levers: a 1.32% markup floor, a 39.18% commission ceiling, a 22.18% deals ceiling, a 48.48% food-cost ceiling, a $5.37 packaging ceiling, a $3,367.80 fee ceiling</h2>
+    <p>Each lever is the same arithmetic solved for one number with everything else as entered. At the <b>25% order-margin</b> line the in-store item price must be at least <b>$4.14</b> (you are at $10.50), the month needs at least <b>53.2</b> orders (you are at 900), commission can be at most <b>39.18%</b> (you are at 28.00%), the delivery-menu markup at least <b>1.32%</b> (you are at 25.00%), deals and placement at most <b>22.18%</b> (you are at 11.00%), refunded orders at most <b>10.24%</b> (you are at 2.00%), packaging at most <b>$5.37</b> an order (you are at $1.85), the program fee at most <b>$3,367.80</b> a month (you are at $199.00), food cost at most <b>48.48%</b> (you are at 38.00%) and the dispute fee at most <b>$249.73</b> a refunded order (you are at $15.00).</p>
+    <p>The delivery-menu markup ladder shows the same thing from the other side. Hold the orders, the items and in-store price, the commission, the deals, the placement, the refunds and dispute fee, the food cost, the packaging, the program fee and the item count as entered, and change only the markup. At 0% the month keeps <b>$4,216.40</b> at a 24.0% order margin — SHORT. At 10% <b>$6,000.56</b> at 31.0% — SHORT. At 15% <b>$6,892.64</b> at 34.0% — CLEAR. At 20% <b>$7,784.72</b> at 36.8% — CLEAR. Your 25% is <b>$8,676.80</b> at 39.4% — YOURS. At 30% <b>$9,568.88</b> at 41.7% — CLEAR. At 40% <b>$11,353.04</b> at 45.9% — CLEAR. Contribution rises with every rung and the gates close below it: the delivery month clears all five gates at a markup of <b>15%</b> or better — the markup line.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.54;text-align:center;margin:18px 0">markup ladder, at markup m: ticket = items × in-store price × (1 + m) · delivery subtotal = orders × ticket<br>commission, deals and placement = subtotal × their % · refunds = orders × refunded % × ticket<br>net payout = subtotal − commission − deals − placement − refunds − dispute fees · food cost = in-store equivalent × food cost %<br>contribution = net payout − food cost − packaging − program fee<br>a row is CLEAR at commission ≤ 30%, order margin ≥ 25% of net payout, markup ≥ 15%, deals &amp; placement ≤ 12% and refunded orders ≤ 3%</p>
+
+    <h2>The five gates and the order to fix them</h2>
+    <p>The page passes or fails the delivery month on five checks: <b>marketplace commission ≤ 30% of the delivery subtotal · order contribution margin ≥ 25% of the net marketplace payout · delivery-menu markup ≥ 15% over the in-store menu price · deals &amp; sponsored placement ≤ 12% of the delivery subtotal · refunded orders ≤ 3% of orders</b>. On the default all five pass — 28.0% ≤ 30%; 39.4% ≥ 25%; 25.0% ≥ 15%; 11.0% ≤ 12%; 2.0% ≤ 3% — <b>5 OF 5 GATES</b>.</p>
+    <p>The order matters more than the count. Commission comes first: what the marketplace takes off the top before anyone else is paid. Then order contribution margin — whether the kitchen keeps enough of what the app does pay out. Then the delivery-menu markup — whether the ticket was priced to carry the commission at all. Then deals and sponsored placement — whether the app’s advertising and discounts are eating the price. And last refunds — whether missing items and chargebacks are leaking out the back. Under <b>100 orders</b> a month is <b>thin data</b>: the arithmetic holds, but one order moves the numbers.</p>
+    <p>Why those lines: 30% of the delivery subtotal is where a premium marketplace tier stops being worth the ranking it buys; 25% of net payout is the contribution an independent kitchen needs to carry its share of rent and labour; 15% is the smallest delivery-menu markup that pays the commission out of the ticket rather than the food; 12% of the subtotal is a deal and placement budget that buys new orders rather than renting the ones you already have; and 3% of orders is where refunds, missing items and chargebacks sit when the packing line is under control. Change any one input and the verdict moves in that fixed order, and the page names the first failing gate in the pill and writes the fix into Fix #1.</p>
+    <p>The commission gate is the one that bites the contract signed to get listed. On the 34%-commission preset commission is <b>$12,852.00</b> against the 30% line of <b>$11,340.00</b> — <b>$1,512.00</b> a month over — net payout <b>$19,764.00</b>, contribution <b>$6,408.80</b> and order margin <b>32.4%</b>. Moving to the 30% line adds <b>$1,512.00</b> of net payout and takes contribution to <b>$7,920.80</b> and the order margin to <b>37.2%</b>.</p>
+    <p>The order-margin gate is the one that bites a food cost nobody re-costed. On the 50%-food-cost preset the kitchen spends <b>$15,120.00</b> on food and beverage against <b>$22,032.00</b> of net payout → contribution <b>$5,048.00</b> and a <b>22.9%</b> order margin, <b>$460.00</b> a month short of the 25% line of <b>$5,508.00</b>. Capping food cost at <b>48.48%</b> (or packaging at <b>$5.37</b> an order) brings the margin back to 25%.</p>
+    <p>The markup gate is the one that bites a delivery menu priced the same as dine-in. On the 5%-markup preset the delivery ticket is <b>$35.28</b> against <b>$33.60</b> in-store — <b>$3,024.00</b> a month less than the 15% line — commission <b>$8,890.56</b>, net payout <b>$18,463.68</b>, contribution <b>$5,108.48</b> and order margin <b>27.7%</b>. At the 15% line the subtotal is <b>$34,776.00</b>, net payout <b>$20,247.84</b>, contribution <b>$6,892.64</b> and the order margin <b>34.0%</b>.</p>
+    <p>The deals-and-placement gate is the one that bites a promotion calendar signed in a hurry. On the 17%-deals preset <b>$7,560.00</b> of deals, discounts and sponsored placement on <b>$37,800.00</b> of subtotal = <b>20.0%</b> against the 12% line of <b>$4,536.00</b> — <b>$3,024.00</b> a month over. Net payout falls to <b>$18,630.00</b>, contribution to <b>$5,274.80</b> and the order margin to <b>28.3%</b> — every other gate passes. Cutting to 12% adds <b>$3,024.00</b> of net payout and takes contribution to <b>$8,298.80</b>.</p>
+    <p>The refund gate is the one that bites what happens after the bag leaves the pass. On the 5%-refund preset <b>45</b> refunded orders cost <b>$2,565.00</b> a month (<b>$1,890.00</b> of food refunded plus <b>$675.00</b> of dispute fees) against the 3% line of 27 orders and <b>$1,539.00</b> — <b>$1,026.00</b> a month over. Contribution falls to <b>$7,137.80</b> and the order margin to <b>34.8%</b>; holding refunds at 3% takes contribution to <b>$8,163.80</b> and the order margin to <b>37.9%</b>.</p>
+
+    <h2>Six delivery months, six verdicts</h2>
+    <ul>
+      <li><b>900 orders × $42.00 — 3.2 items at $10.50 in-store, 25% delivery markup, 28% commission, 8% deals, 3% placement, 2% refunded orders at a $15 dispute fee, 38% food cost, $1.85 packaging, $199 program fee (default).</b> <b>$37,800.00</b> of delivery subtotal → <b>$22,032.00</b> net payout · <b>39.4%</b> order margin · <b>41.7%</b> marketplace take · contribution <b>$8,676.80</b> a month (<b>39.4%</b> of net payout, <b>$9.64</b> a ticket) · <b>5 of 5 gates</b>.</li>
+      <li><b>Heavy commission — 34% of subtotal.</b> <b>$12,852.00</b> against the 30% line of <b>$11,340.00</b> — <b>$1,512.00</b> a month over · contribution <b>$6,408.80</b> · order margin <b>32.4%</b>. <b>4 of 5 gates</b> — commission.</li>
+      <li><b>Thin order margin — 50% food cost.</b> <b>22.9%</b> order margin against the 25% line · <b>$460.00</b> a month short · contribution <b>$5,048.00</b>. <b>4 of 5 gates</b> — order margin.</li>
+      <li><b>No menu markup — 5% over in-store.</b> A <b>$35.28</b> ticket on <b>$33.60</b> of in-store food · <b>$3,024.00</b> a month left on the menu · contribution <b>$5,108.48</b> · order margin <b>27.7%</b>. <b>4 of 5 gates</b> — delivery-menu markup.</li>
+      <li><b>Deals &amp; ads overload — 17% deals + 3% placement.</b> <b>$7,560.00</b> against the 12% line of <b>$4,536.00</b> — <b>$3,024.00</b> a month over · contribution <b>$5,274.80</b> · order margin <b>28.3%</b>. <b>4 of 5 gates</b> — deals &amp; sponsored placement.</li>
+      <li><b>Refund leak — 5% of orders refunded.</b> <b>45</b> refunded orders, <b>$2,565.00</b> a month against the 3% line of <b>27</b> orders and <b>$1,539.00</b> — <b>$1,026.00</b> over · contribution <b>$7,137.80</b> · order margin <b>34.8%</b>. <b>4 of 5 gates</b> — refunded orders.</li>
+    </ul>
+
+    <h2>Where the $37,800.00 of delivery subtotal goes</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Line</th><th>Month</th><th>Per order</th><th class="hide-sm">% of subtotal</th><th>Sign</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">Delivery-menu subtotal — 900 orders × $42.00</td><td>$37,800.00</td><td>$42.00</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Marketplace commission — 28.0% of subtotal</td><td>$10,584.00</td><td>$11.76</td><td class="hide-sm">28.0%</td><td>−</td></tr>
+          <tr><td class="wrap">Deals &amp; discounts — 8.0% of subtotal</td><td>$3,024.00</td><td>$3.36</td><td class="hide-sm">8.0%</td><td>−</td></tr>
+          <tr><td class="wrap">Sponsored placement — 3.0% of subtotal</td><td>$1,134.00</td><td>$1.26</td><td class="hide-sm">3.0%</td><td>−</td></tr>
+          <tr><td class="wrap">Refunds — 18 refunded orders × $42.00</td><td>$756.00</td><td>$0.84</td><td class="hide-sm">2.0%</td><td>−</td></tr>
+          <tr><td class="wrap">Chargeback &amp; dispute fees — 18 × $15.00</td><td>$270.00</td><td>$0.30</td><td class="hide-sm">0.7%</td><td>−</td></tr>
+          <tr><td class="wrap">Net marketplace payout — subtotal − commission − deals − placement − refunds − fees</td><td>$22,032.00</td><td>$24.48</td><td class="hide-sm">58.3%</td><td>net</td></tr>
+          <tr><td class="wrap">Food &amp; beverage cost — 38.0% of $30,240.00 in-store equivalent</td><td>$11,491.20</td><td>$12.77</td><td class="hide-sm">30.4%</td><td>−</td></tr>
+          <tr><td class="wrap">Packaging &amp; disposables — 900 orders × $1.85</td><td>$1,665.00</td><td>$1.85</td><td class="hide-sm">4.4%</td><td>−</td></tr>
+          <tr><td class="wrap">Tablet, integration &amp; program fee — monthly</td><td>$199.00</td><td>$0.22</td><td class="hide-sm">0.5%</td><td>−</td></tr>
+          <tr class="is-now"><td class="wrap">Monthly contribution — payout − food − packaging − program fee</td><td>$8,676.80</td><td>$9.64</td><td class="hide-sm">23.0%</td><td>net</td></tr>
+          <tr><td class="wrap">Memo: In-store equivalent subtotal — 900 × 3.2 items × $10.50</td><td>$30,240.00</td><td>$33.60</td><td class="hide-sm">80.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Delivery-menu markup — subtotal − in-store equivalent</td><td>$7,560.00</td><td>$8.40</td><td class="hide-sm">20.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Marketplace take — commission + deals + placement + refunds + fees</td><td>$15,768.00</td><td>$17.52</td><td class="hide-sm">41.7%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Refund cost — 18 refunded orders × ($42.00 + $15.00)</td><td>$1,026.00</td><td>$1.14</td><td class="hide-sm">2.7%</td><td>base</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read it in two blocks. First the marketplace: <b>$37,800.00</b> of delivery subtotal (100.0%) → commission <b>$10,584.00</b> (28.0%), deals <b>$3,024.00</b> (8.0%), placement <b>$1,134.00</b> (3.0%), refunds <b>$756.00</b> (2.0%) and dispute fees <b>$270.00</b> (0.7%) leave <b>$22,032.00</b> of net payout (58.3%). Then the kitchen: food and beverage <b>$11,491.20</b> (30.4%), packaging <b>$1,665.00</b> (4.4%) and the program fee <b>$199.00</b> (0.5%) leave <b>$8,676.80</b> of monthly contribution (23.0% of subtotal, 39.4% of net payout). The memo rows: <b>$30,240.00</b> of in-store equivalent, <b>$7,560.00</b> of delivery-menu markup, <b>$15,768.00</b> of marketplace take and <b>$1,026.00</b> of refund cost.</p>
+
+    <h2>The delivery-menu markup ladder</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Markup</th><th class="hide-sm">Ticket</th><th class="hide-sm">Order margin</th><th>Monthly contribution</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>0.0%</td><td class="hide-sm">$33.60</td><td class="hide-sm">24.0%</td><td>$4,216.40</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>10.0%</td><td class="hide-sm">$36.96</td><td class="hide-sm">31.0%</td><td>$6,000.56</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>15.0%</td><td class="hide-sm">$38.64</td><td class="hide-sm">34.0%</td><td>$6,892.64</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>20.0%</td><td class="hide-sm">$40.32</td><td class="hide-sm">36.8%</td><td>$7,784.72</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr class="is-now"><td><b>25.0%</b></td><td class="hide-sm">$42.00</td><td class="hide-sm">39.4%</td><td>$8,676.80</td><td><span class="read read--mid">YOURS</span></td></tr>
+          <tr><td>30.0%</td><td class="hide-sm">$43.68</td><td class="hide-sm">41.7%</td><td>$9,568.88</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>40.0%</td><td class="hide-sm">$47.04</td><td class="hide-sm">45.9%</td><td>$11,353.04</td><td><span class="read read--open">CLEAR</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The ladder holds everything except the delivery-menu markup. At 0% the month keeps $4,216.40 at a 24.0% order margin — SHORT. At 10% $6,000.56 at 31.0% — SHORT. At 15% $6,892.64 at 34.0% — CLEAR. At 20% $7,784.72 at 36.8% — CLEAR. Your 25% is $8,676.80 at 39.4% — YOURS. At 30% $9,568.88 at 41.7% — CLEAR. At 40% $11,353.04 at 45.9% — CLEAR. Contribution climbs with every rung; what closes the gates is the line at 15% over in-store — the markup line.</p>
+
+    <h2>Six delivery months, six verdicts — side by side</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Delivery month</th><th>Commission</th><th>Order margin</th><th>Markup</th><th>Monthly contribution</th><th>Take rate</th><th>Gates</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">900 orders × $42.00 · 28% commission · 25% menu markup · 39.4% order margin (default)</td><td>28.0%</td><td>39.4%</td><td>25.0%</td><td>$8,676.80</td><td>41.7%</td><td>5 of 5</td></tr>
+          <tr><td class="wrap">34% commission — premium-tier take rate</td><td>34.0%</td><td>32.4%</td><td>25.0%</td><td>$6,408.80</td><td>47.7%</td><td>4 of 5</td></tr>
+          <tr><td class="wrap">Thin order margin · 50% food cost</td><td>28.0%</td><td>22.9%</td><td>25.0%</td><td>$5,048.00</td><td>41.7%</td><td>4 of 5</td></tr>
+          <tr><td class="wrap">No menu markup · 5% over in-store</td><td>28.0%</td><td>27.7%</td><td>5.0%</td><td>$5,108.48</td><td>41.9%</td><td>4 of 5</td></tr>
+          <tr><td class="wrap">Deals &amp; ads overload · 17% deals + 3% placement</td><td>28.0%</td><td>28.3%</td><td>25.0%</td><td>$5,274.80</td><td>50.7%</td><td>4 of 5</td></tr>
+          <tr><td class="wrap">Refund leak · 5% of orders refunded</td><td>28.0%</td><td>34.8%</td><td>25.0%</td><td>$7,137.80</td><td>45.8%</td><td>4 of 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>All six months hold the orders, the items, the in-store price, the markup, the commission, the deals, the placement, the refunds, the dispute fee, the food cost, the packaging and the program fee at the default and change one input. The first clears all five gates. The other five each fail exactly one gate: commission, order margin, delivery-menu markup, deals and placement, refunded orders — in the order the verdict reads them.</p>
+
+    <h2>How the two charts read</h2>
+    <p>The first chart splits the $37,800.00 of delivery subtotal into eight bars: the $8,676.80 the kitchen keeps as monthly contribution (green), the $11,491.20 of food and beverage (blue), the $10,584.00 of marketplace commission (brown), the $3,024.00 of deals and discounts (plum), the $1,134.00 of sponsored placement (teal), the $1,026.00 of refunds and dispute fees (amber), the $1,665.00 of packaging and disposables (grey) and the $199.00 of tablet, integration and program fees (slate). When contribution goes negative the green bar turns red and the same costs are paid out of margin that is not there.</p>
+    <p>The second chart is the delivery-menu markup ladder as bars: monthly contribution at 0%, 10%, 15%, 20%, 25%, 30% and 40% over in-store. Green bars clear all five gates at that markup, red bars fall short, and the amber bar is your 25.0%. The value above each bar is the monthly contribution; the label under it is the markup and its read.</p>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not know your orders, items an order, in-store item price, delivery-menu markup, commission, deals, sponsored placement, refunded orders, dispute fee, food cost, packaging or program fee. Every number is one you type.</li>
+      <li>It runs one blended marketplace at one commission, one menu markup, one food-cost rate and one refund rate across every order. DoorDash, Uber Eats and Grubhub are not read or compared order by order; mixed commission tiers, per-zone or per-item pricing and delivery-fee splitting are not modelled.</li>
+      <li>It counts a refunded order as the whole delivery ticket returned plus the dispute fee. Partial refunds, refunds of individual items, chargeback recovery and tip adjustments are not modelled.</li>
+      <li>It counts the delivery subtotal only. Tax on the subtotal, customer delivery fees, service fees and tips are not modelled; where a marketplace charges its commission on tax, add the tax to the effective commission rate.</li>
+      <li>It counts food cost, packaging and the monthly program fee only. Labour, rent, utilities, menu item mix, food waste beyond the refund rate, own-fleet delivery and merchant-funded delivery are not modelled — fold them into the food cost, the packaging or the program fee.</li>
+      <li>It is planning arithmetic, not an audit report: the five gate lines are heuristics exposed on the page so you can argue with them.</li>
+    </ul>
+
+    <h2>Run it on your own numbers</h2>
+    <p>The calculator is free and runs in the browser: type the orders a month, the items a delivery order, the in-store item price, the delivery-menu markup, the commission, deals, sponsored placement, refunded orders, dispute fee, food cost, packaging and the program fee — and read the delivery ticket, subtotal, net marketplace payout, monthly contribution, order contribution margin, the delivery-menu markup ladder, ten levers, five gates and Fix #1. Copy share link puts all 12 inputs in the URL; Copy CSV, Copy JSON and Copy Markdown hand the result to a spreadsheet, a script or a partner deck; Print summary opens a one-page A4 view with both charts, the ledger, the ladder, the levers and the three checks.</p>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — fifty free calculators, builders and checkers plus five Apify actors</a>
+    <a href="retail-slotting-fee-shelf-velocity-payback-calculator.html"><span>Free calculator</span>Retail slotting-fee, shelf-velocity &amp; payback calculator — what a 1,200-store launch keeps</a>
+    <a href="direct-mail-catalog-postcard-drop-roi-calculator.html"><span>Free calculator</span>Direct-mail catalog &amp; postcard drop ROI calculator — what a 20,000-piece drop returns</a>
+    <a href="wholesale-linesheet-distributor-margin-msrp-calculator.html"><span>Free calculator</span>Wholesale line-sheet, distributor margin &amp; MSRP stack calculator — what a $24 wholesale price leaves</a>
+    <a href="amazon-fba-fee-tacos-margin-calculator.html"><span>Free calculator</span>Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator — what a $32.99 sale keeps</a>
+    <a href="payment-fee-chargeback-calculator.html"><span>Free calculator</span>Payment fee, chargeback &amp; net-settlement calculator — what a $100 sale settles to</a>
+    <a href="packaging-dim-weight-freight-cube-calculator.html"><span>Free calculator</span>Packaging, DIM weight &amp; freight cube utilization calculator — free</a>
+    <a href="pop-up-shop-trade-show-booth-roi-calculator.html"><span>Free calculator</span>Pop-up shop &amp; trade-show booth ROI calculator — what an $8,000 booth returns</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel</p>
+    <h2>A $42.00 delivery ticket that keeps $9.64 is a margin problem before it is a marketing problem. The workbook is the check when that margin meets paid demand.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row: SCALE, KEEP or CUT on 7, 14 and 30 days per campaign and creative, a fatigue date, a test planner, and an HTML digest in your inbox at 8:00 every morning. Put this delivery month’s $42.00 ticket, 39.4% order margin and 23.0% contribution margin into the Setup tab: the margin the kitchen keeps is the room a paid-social push behind the menu can use. <strong>$29 Solo / $49 Agency</strong>, instant download, 30-day refund. <a href="../products/ad-profit-suite.html">The Ad Profit Suite</a> bundles it with the Creative Test Autopilot, Competitor Ad Teardown Kit and Retention &amp; LTV OS for $89 Solo / $109 Agency.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (one store) or $49 Agency (up to 5 client accounts, white-label Looker Studio setup guide). The checkout always shows the current price; 30-day refund.</p>
+  </div>
+</div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How do you work out what a delivery-app order actually pays?</summary><div class="a"><p>Follow the ticket from the customer to the kitchen. The delivery ticket is items × in-store item price × (1 + delivery-menu markup %). Multiply by the orders in the month and you have the delivery subtotal. Take off the commission, restaurant-funded deals, sponsored placement, refunds (orders × refunded % × ticket) and the dispute fee a refunded order, and what is left is the net marketplace payout. Then you pay the food — in-store equivalent × food cost % — the packaging a order and the monthly program fee, and what is left is the monthly contribution. On the default: 900 orders × 3.2 items × $10.50 × 1.25 = a $42.00 ticket → $37,800.00 subtotal → $22,032.00 net payout → $8,676.80 of monthly contribution (39.4% of net payout, $9.64 a ticket).</p></div></details>
+      <details><summary>What commission do delivery apps charge, and what should I treat as too high?</summary><div class="a"><p>Marketplaces price in tiers — a basic listing, a marketing or plus tier and a premium or white-glove tier — and the rate is negotiated per store, per region and per contract length. The page draws the line at 30% of the delivery subtotal. On the default 28.0% of $37,800.00 = $10,584.00. On the 34% preset commission is $12,852.00 against the 30% line of $11,340.00 — $1,512.00 a month over — and monthly contribution falls to $6,408.80 with a 32.4% order margin. Cutting to 30% adds back $1,512.00 of net payout and takes contribution to $7,920.80.</p></div></details>
+      <details><summary>Should I raise delivery-menu prices to cover the commission?</summary><div class="a"><p>Price the delivery menu as its own menu. The page draws the line at a 15% markup over the in-store menu price: on a 3.2-item, $10.50 ticket the delivery menu is $38.64 against $33.60 in-store, and a 25% markup prices it at $42.00. On the 5%-markup preset the delivery ticket is only $35.28 — $3,024.00 a month less than the 15% line — which cuts contribution to $5,108.48; at 15% it is $6,892.64 and the order margin is 34.0%. The delivery menu is a different menu: price it 15–25% over dine-in so the commission is paid by the ticket, not by the kitchen.</p></div></details>
+      <details><summary>How do I calculate food cost on a delivery order?</summary><div class="a"><p>Food cost is the real cost of the food that went in the bag — the recipe at in-store prices, not the marked-up delivery price. The calculator takes the in-store equivalent of all delivery orders (orders × items × in-store price) and applies the food cost % to it. On the default 38.0% of $30,240.00 = $11,491.20, or $12.77 a ticket. On the 50%-food-cost preset it is $15,120.00, contribution drops to $5,048.00 and the order margin to 22.9% against the 25% line; capping food cost at 48.48% (or packaging at $5.37 an order) gets the margin back to the line.</p></div></details>
+      <details><summary>How much should a restaurant spend on deals and sponsored placement?</summary><div class="a"><p>The page draws the line at 12% of the delivery subtotal for restaurant-funded deals and discounts plus sponsored placement. On the default 8.0% deals ($3,024.00) and 3.0% placement ($1,134.00) = 11.0% ($4,158.00). On the 17%-deals preset spend is $7,560.00 (20.0%) against the 12% line of $4,536.00 — $3,024.00 a month over — contribution falls to $5,274.80 and the order margin to 28.3%; cutting back to the line adds $3,024.00 of net payout and takes contribution to $8,298.80.</p></div></details>
+      <details><summary>What refund rate is normal on third-party delivery, and what does a refund cost?</summary><div class="a"><p>Refunds are full-ticket in this calculator: a refunded order gives back the whole delivery ticket and pays the dispute fee on top, while the food and packaging are already gone. The page draws the line at 3% of orders. On the default 2.0% of 900 orders = 18 refunded orders × $42.00 = $756.00 plus 18 × $15.00 = $270.00 of dispute fees = $1,026.00 a month. On the 5% preset 45 orders cost $2,565.00 against the 3% line of $1,539.00 — $1,026.00 a month over — and contribution falls to $7,137.80; holding refunds at 3% takes contribution to $8,163.80.</p></div></details>
+      <details><summary>What is order contribution margin, and why is 25% the line?</summary><div class="a"><p>Order contribution margin is the monthly contribution divided by the net marketplace payout — what the app deposits, before food, packaging and program fees. It answers the only question that matters after the app has taken its cut: how much of the money that actually arrived does the kitchen keep? The page draws the line at 25% of net payout. On the default $8,676.80 ÷ $22,032.00 = 39.4%; on the 50%-food-cost preset $5,048.00 ÷ $22,032.00 = 22.9%, $460.00 a month short of the line.</p></div></details>
+      <details><summary>What does the delivery-menu markup ladder show?</summary><div class="a"><p>The same delivery month at every delivery-menu markup from 0% to 40% over the in-store menu price, with everything else held as entered: 0% → $4,216.40 contribution, 24.0% order margin — SHORT; 10% → $6,000.56, 31.0% — SHORT; 15% → $6,892.64, 34.0% — CLEAR; 20% → $7,784.72, 36.8% — CLEAR; 25% → $8,676.80, 39.4% — YOURS; 30% → $9,568.88, 41.7% — CLEAR; 40% → $11,353.04, 45.9% — CLEAR. The delivery month clears all five gates at a markup of 15% or better — the markup line — and 0% fails the order-margin gate as well.</p></div></details>
+      <details><summary>What are the break-even levers at the 25% margin line?</summary><div class="a"><p>Each lever solves the same margin arithmetic for one input with everything else as entered. On the default the 25% margin line holds with an in-store item price of at least $4.14 (you are at $10.50), at least 53.2 orders a month (you are at 900), commission at most 39.18% (you are at 28.0%), delivery-menu markup at least 1.32% (you are at 25.0%), deals and placement at most 22.18% (you are at 11.0%), refunded orders at most 10.24% (you are at 2.0%), packaging at most $5.37 an order (you are at $1.85), a program fee at most $3,367.80 a month (you are at $199.00), food cost at most 48.48% (you are at 38.0%) and a dispute fee at most $249.73 a refunded order (you are at $15.00).</p></div></details>
+      <details><summary>What does the calculator not model?</summary><div class="a"><p>It runs one blended marketplace at one commission, one menu markup, one food-cost rate and one refund rate across every order. DoorDash, Uber Eats and Grubhub are not read or compared order by order; mixed commission tiers, per-item or per-zone pricing, delivery-fee splitting, tax on the subtotal, tip handling, own-fleet delivery, merchant-funded delivery, pickup orders, chargeback recovery, menu item mix, food waste beyond the refund rate, labor, rent and other fixed costs are not modelled — fold them into the food cost, the packaging, the program fee or the menu markup. It is planning arithmetic on the numbers you type; nothing is uploaded.</p></div></details>
+    </div>
+
+    <p class="tiny" style="margin:26px 0 60px">Free tool by Madae Studio. Planning arithmetic only — not a promise of a result, nothing is collected, and the answer is only as good as the orders, items an order, in-store item price, delivery-menu markup, commission, deals, sponsored placement, refunded orders, dispute fee, food cost, packaging and program fee you enter. One blended delivery programme.</p>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 50 free tools + 5 actors</a></li>
+          <li><a href="third-party-delivery-commission-menu-markup-profit-calculator.html">Third-party delivery commission, menu-markup &amp; order-profit calculator (free)</a></li>
+          <li><a href="retail-slotting-fee-shelf-velocity-payback-calculator.html">Retail slotting-fee, shelf-velocity &amp; payback calculator (free)</a></li>
+          <li><a href="direct-mail-catalog-postcard-drop-roi-calculator.html">Direct-mail catalog &amp; postcard drop ROI calculator (free)</a></li>
+          <li><a href="saas-usage-commit-overage-breakage-margin-calculator.html">SaaS usage-based pricing: commit, overage &amp; breakage margin calculator (free)</a></li>
+          <li><a href="channel-partner-rebate-mdf-co-op-fund-roi-calculator.html">Channel partner rebate, MDF &amp; co-op fund ROI calculator (free)</a></li>
+          <li><a href="extended-warranty-plan-attachment-claim-reserve-calculator.html">Extended warranty plan attachment, claim rate &amp; reserve calculator (free)</a></li>
+          <li><a href="product-sampling-trial-to-paid-cac-payback-calculator.html">Product sampling &amp; trial-to-paid CAC payback calculator (free)</a></li>
+          <li><a href="sms-whatsapp-abandoned-cart-recovery-calculator.html">SMS &amp; WhatsApp abandoned-cart recovery calculator (free)</a></li>
+          <li><a href="b2b-sdr-outbound-economics-quota-capacity-calculator.html">B2B SDR outbound economics &amp; quota capacity calculator (free)</a></li>
+          <li><a href="loyalty-points-liability-breakage-redemption-margin-calculator.html">Loyalty points liability, breakage &amp; redemption margin calculator (free)</a></li>
+          <li><a href="support-cost-per-ticket-ai-deflection-csat-calculator.html">Support cost per ticket, AI deflection &amp; CSAT retention calculator (free)</a></li>
+          <li><a href="pod-apparel-size-curve-returns-liquidation-calculator.html">Print-on-demand size-curve, return &amp; liquidation margin calculator (free)</a></li>
+          <li><a href="pop-up-shop-trade-show-booth-roi-calculator.html">Pop-up shop &amp; trade-show booth ROI calculator (free)</a></li>
+          <li><a href="podcast-youtube-sponsorship-cpm-brand-deal-calculator.html">Podcast &amp; YouTube sponsorship CPM &amp; brand-deal calculator (free)</a></li>
+          <li><a href="webinar-live-shopping-product-drop-funnel-calculator.html">Webinar, live-shopping &amp; product-drop funnel economics calculator (free)</a></li>
+          <li><a href="packaging-dim-weight-freight-cube-calculator.html">Packaging, DIM weight &amp; freight cube utilization calculator (free)</a></li>
+          <li><a href="wholesale-linesheet-distributor-margin-msrp-calculator.html">Wholesale line-sheet, distributor margin &amp; MSRP stack calculator (free)</a></li>
+          <li><a href="crowdfunding-preorder-fulfilment-cash-flow-calculator.html">Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator (free)</a></li>
+          <li><a href="email-sms-send-cadence-fatigue-calculator.html">Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator (free)</a></li>
+          <li><a href="google-ads-search-waste-negative-keyword-calculator.html">Google Ads search waste, negative-keyword savings &amp; blended CPA calculator (free)</a></li>
+          <li><a href="amazon-fba-fee-tacos-margin-calculator.html">Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator (free)</a></li>
+          <li><a href="referral-program-cac-calculator.html">Referral program, reward cost &amp; referred-customer CAC calculator (free)</a></li>
+          <li><a href="failed-payment-recovery-dunning-calculator.html">Failed payment recovery, dunning &amp; involuntary churn calculator (free)</a></li>
+          <li><a href="wholesale-net-terms-factoring-calculator.html">Wholesale net-terms, early-pay discount &amp; factoring calculator (free)</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail cost calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · THIRD-PARTY DELIVERY COMMISSION, MENU-MARKUP &amp; ORDER-PROFIT CALCULATOR</p>
+  <p class="pr-title">The delivery P&amp;L, the delivery-menu markup ladder and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The launch</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-stack"></div>
+    <div class="chart" id="pr-seq"></div>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Line</th><th>Month</th><th>Per order</th><th>%</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+    <table><thead><tr><th>Markup</th><th>Ticket</th><th>Contribution</th><th>Margin</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="pr-unit"></tbody></table>
+    <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This launch’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. One blended delivery programme. hmadae.github.io/tools/third-party-delivery-commission-menu-markup-profit-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function p1(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−') + '%';
+  }
+  function num(x, d){
+    if (d == null) d = 0;
+    if (x == null || !isFinite(x)) return '—';
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−');
+  }
+  function mult(x, d){
+    if (d == null) d = 2;
+    if (x == null || !isFinite(x)) return '—';
+    return num(x, d) + '×';
+  }
+  function vlab(v){ return num(v, 1); }
+  function ordw(n){ return n === 1 ? "order" : "orders"; }
+  function ints(x){ return grp(Math.round(x)); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+  function people(x){
+    if (x == null || !isFinite(x)) return '—';
+    if (Math.abs(x - Math.round(x)) < 1e-9) return ints(x);
+    var t = Math.abs(x).toFixed(1);
+    var neg = x < 0 && t !== '0.0';
+    var s = t.split('.');
+    s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s.join('.');
+  }
+
+  var FIELD_IDS = ['orders', 'itemsPerOrder', 'itemPrice', 'markupPct', 'commissionPct', 'promoRate', 'placementPct',
+    'refundRate', 'disputeFee', 'foodCostPct', 'packagingPerOrder', 'fixedFee'];
+  var INT_FIELDS = ['orders'];
+  var MAXV = {orders: 1000000, itemsPerOrder: 100, itemPrice: 1000, markupPct: 200, commissionPct: 100,
+    promoRate: 100, placementPct: 100, refundRate: 100, disputeFee: 1000, foodCostPct: 100,
+    packagingPerOrder: 1000, fixedFee: 1000000};
+  var MINV = {orders: 1, itemsPerOrder: 0.1, itemPrice: 0.01, markupPct: 0, commissionPct: 0,
+    promoRate: 0, placementPct: 0, refundRate: 0, disputeFee: 0, foodCostPct: 0,
+    packagingPerOrder: 0, fixedFee: 0};
+
+  var COMMISSION_LINE = 30.0;
+  var MARGIN_LINE = 25.0;
+  var MARKUP_LINE = 15.0;
+  var PROMO_LINE = 12.0;
+  var REFUND_LINE = 3.0;
+  var MIN_MONTHLY_ORDERS = 100.0;
+  var EPS = 1e-9;
+
+  var PRESETS = {
+    healthy: {orders: 900, itemsPerOrder: 3.2, itemPrice: 10.50, markupPct: 25, commissionPct: 28,
+      promoRate: 8, placementPct: 3, refundRate: 2, disputeFee: 15, foodCostPct: 38,
+      packagingPerOrder: 1.85, fixedFee: 199},
+    commissionHigh: {orders: 900, itemsPerOrder: 3.2, itemPrice: 10.50, markupPct: 25, commissionPct: 34,
+      promoRate: 8, placementPct: 3, refundRate: 2, disputeFee: 15, foodCostPct: 38,
+      packagingPerOrder: 1.85, fixedFee: 199},
+    marginLow: {orders: 900, itemsPerOrder: 3.2, itemPrice: 10.50, markupPct: 25, commissionPct: 28,
+      promoRate: 8, placementPct: 3, refundRate: 2, disputeFee: 15, foodCostPct: 50,
+      packagingPerOrder: 1.85, fixedFee: 199},
+    markupLow: {orders: 900, itemsPerOrder: 3.2, itemPrice: 10.50, markupPct: 5, commissionPct: 28,
+      promoRate: 8, placementPct: 3, refundRate: 2, disputeFee: 15, foodCostPct: 38,
+      packagingPerOrder: 1.85, fixedFee: 199},
+    promoHigh: {orders: 900, itemsPerOrder: 3.2, itemPrice: 10.50, markupPct: 25, commissionPct: 28,
+      promoRate: 17, placementPct: 3, refundRate: 2, disputeFee: 15, foodCostPct: 38,
+      packagingPerOrder: 1.85, fixedFee: 199},
+    refundHigh: {orders: 900, itemsPerOrder: 3.2, itemPrice: 10.50, markupPct: 25, commissionPct: 28,
+      promoRate: 8, placementPct: 3, refundRate: 5, disputeFee: 15, foodCostPct: 38,
+      packagingPerOrder: 1.85, fixedFee: 199}
+  };
+
+  var WATCH = 'marketplace commission ≤ 30% of the delivery subtotal · order contribution margin ≥ 25% of the net marketplace payout · delivery-menu markup ≥ 15% over the in-store menu price · deals & sponsored placement ≤ 12% of the delivery subtotal · refunded orders ≤ 3% of orders';
+  var GATE_ALL = WATCH;
+
+  var LADDER_MARKUP = [0.0, 10.0, 15.0, 20.0, 30.0, 40.0];
+
+  var LAST = null;
+
+  function readInputs(){
+    var o = {};
+    FIELD_IDS.forEach(function(id){
+      var v = parseFloat($(id).value);
+      o[id] = isFinite(v) ? v : 0;
+    });
+    return o;
+  }
+
+  function at(I, o){
+    o = o || {};
+    var N = o.orders == null ? I.orders : o.orders;
+    var it = o.items == null ? I.itemsPerOrder : o.items;
+    var P = o.itemPrice == null ? I.itemPrice : o.itemPrice;
+    var m = (o.markup == null ? I.markupPct : o.markup) / 100;
+    var c = (o.commission == null ? I.commissionPct : o.commission) / 100;
+    var p = (o.promo == null ? I.promoRate : o.promo) / 100;
+    var pl = (o.placement == null ? I.placementPct : o.placement) / 100;
+    var r = (o.refund == null ? I.refundRate : o.refund) / 100;
+    var df = o.dispute == null ? I.disputeFee : o.dispute;
+    var F = (o.food == null ? I.foodCostPct : o.food) / 100;
+    var pk = o.packaging == null ? I.packagingPerOrder : o.packaging;
+    var FF = o.fixed == null ? I.fixedFee : o.fixed;
+    var inStoreTicket = it * P;
+    var ticket = inStoreTicket * (1 + m);
+    var subtotal = N * ticket;
+    var inStore = N * inStoreTicket;
+    var comm = subtotal * c;
+    var promoD = subtotal * p;
+    var placeD = subtotal * pl;
+    var refunded = N * r;
+    var refundD = refunded * ticket;
+    var disputeD = refunded * df;
+    var take = comm + promoD + placeD + refundD + disputeD;
+    var net = subtotal - take;
+    var foodD = inStore * F;
+    var packD = N * pk;
+    var contrib = net - foodD - packD - FF;
+    var cm = net > 1e-12 ? contrib * 100 / net : null;
+    return {orders: N, ticket: ticket, inStoreTicket: inStoreTicket, subtotal: subtotal,
+      inStore: inStore, markupD: subtotal - inStore, commission: comm, promoD: promoD,
+      placeD: placeD, refunded: refunded, refundD: refundD, disputeD: disputeD,
+      take: take, net: net, foodD: foodD, packD: packD, fixed: FF, contrib: contrib, cm: cm};
+  }
+
+  function ladderAt(M, mk){
+    var I = M.inp;
+    var A = at(I, {markup: mk});
+    var g1 = I.commissionPct <= COMMISSION_LINE + EPS;
+    var g2 = A.cm != null && A.cm >= MARGIN_LINE - EPS;
+    var g3 = mk >= MARKUP_LINE - EPS;
+    var g4 = I.promoRate + I.placementPct <= PROMO_LINE + EPS;
+    var g5 = I.refundRate <= REFUND_LINE + EPS;
+    var clear = !!(g1 && g2 && g3 && g4 && g5);
+    var yours = Math.abs(mk - I.markupPct) < 1e-9;
+    var gates = (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0);
+    return {v: mk, ticket: A.ticket, subtotal: A.subtotal, netPayout: A.net,
+      contribution: A.contrib, contributionMarginPct: A.cm, markupDollars: A.markupD,
+      g1: g1, g2: g2, g3: g3, g4: g4, g5: g5, clear: clear, yours: yours, gates: gates};
+  }
+
+  function ladderRows(M){
+    if (!M.ok) return [];
+    var n = M.inp.markupPct;
+    var vals = LADDER_MARKUP.slice();
+    vals.push(n);
+    vals = vals.filter(function(v){ return v >= 0 && v <= MAXV.markupPct; });
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    vals.forEach(function(v){
+      if (out.length && Math.abs(v - out[out.length - 1].v) < 1e-9) return;
+      out.push(ladderAt(M, v));
+    });
+    return out;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M);
+      M.fix = fixFor(M);
+      M.checklist = buildChecklist(M);
+      M.ladder = []; M.ledger = []; M.levers = []; M.unitRows = [];
+      return M;
+    }
+    for (var i = 0; i < FIELD_IDS.length; i++){
+      var k = FIELD_IDS[i], v0 = inp[k];
+      if (typeof v0 !== 'number' || !isFinite(v0)) return bad();
+    }
+    for (var j = 0; j < FIELD_IDS.length; j++){
+      var k2 = FIELD_IDS[j];
+      if (inp[k2] > MAXV[k2] + 1e-9 || inp[k2] < MINV[k2] - 1e-9) return bad();
+    }
+    for (var m0 = 0; m0 < INT_FIELDS.length; m0++){
+      var k3 = INT_FIELDS[m0];
+      if (Math.abs(inp[k3] - Math.round(inp[k3])) > 1e-9) return bad();
+    }
+
+    var I = {};
+    FIELD_IDS.forEach(function(id){ I[id] = inp[id]; });
+    M.inp = I;
+
+    var orders = Math.round(I.orders);
+    var items = I.itemsPerOrder;
+    var price = I.itemPrice;
+    var mk = I.markupPct;
+    var commRate = I.commissionPct;
+    var promoRate = I.promoRate;
+    var placeRate = I.placementPct;
+    var refundRate = I.refundRate;
+    var disputeFee = I.disputeFee;
+    var foodPct = I.foodCostPct;
+    var packagingPer = I.packagingPerOrder;
+    var fixedFee = I.fixedFee;
+
+    var inStoreTicket = items * price;
+    var ticket = inStoreTicket * (1 + mk / 100);
+    var subtotal = orders * ticket;
+    var inStoreEquivalent = orders * inStoreTicket;
+    var markupDollars = subtotal - inStoreEquivalent;
+    var markupPerOrder = ticket - inStoreTicket;
+
+    var commission = subtotal * commRate / 100;
+    var promoDollars = subtotal * promoRate / 100;
+    var placementDollars = subtotal * placeRate / 100;
+    var promoSpend = promoDollars + placementDollars;
+    var promoSpendPct = promoRate + placeRate;
+    var refundedOrders = orders * refundRate / 100;
+    var refundDollars = refundedOrders * ticket;
+    var disputeFees = refundedOrders * disputeFee;
+    var refundCost = refundDollars + disputeFees;
+    var take = commission + promoDollars + placementDollars + refundDollars + disputeFees;
+    var takeRatePct = subtotal > 1e-12 ? take * 100 / subtotal : null;
+    var netPayout = subtotal - take;
+    var keepRatePct = subtotal > 1e-12 ? netPayout * 100 / subtotal : null;
+
+    var foodCost = inStoreEquivalent * foodPct / 100;
+    var packaging = orders * packagingPer;
+    var contribution = netPayout - foodCost - packaging - fixedFee;
+    var contributionMarginPct = netPayout > 1e-12 ? contribution * 100 / netPayout : null;
+    var contributionPerOrder = orders > 0 ? contribution / orders : null;
+    var commissionPerOrder = orders > 0 ? commission / orders : null;
+    var netPerOrder = orders > 0 ? netPayout / orders : null;
+    var takePerOrder = orders > 0 ? take / orders : null;
+    var foodPerOrder = orders > 0 ? foodCost / orders : null;
+    var refundCostPerOrder = orders > 0 ? refundCost / orders : null;
+    var subtotalPerOrder = ticket;
+
+    var commissionAtLine = subtotal * COMMISSION_LINE / 100;
+    var commissionGapDollars = Math.max(0, commission - commissionAtLine);
+    var commissionGapPoints = Math.max(0, commRate - COMMISSION_LINE);
+    var AT_C = commRate > COMMISSION_LINE ? at(I, {commission: Math.min(COMMISSION_LINE, MAXV.commissionPct)}) : null;
+
+    var contributionAtMarginLine = netPayout * MARGIN_LINE / 100;
+    var contributionGapDollars = Math.max(0, contributionAtMarginLine - contribution);
+    var marginGapPoints = Math.max(0, MARGIN_LINE - (contributionMarginPct != null ? contributionMarginPct : 0));
+
+    var markupGapPoints = Math.max(0, MARKUP_LINE - mk);
+    var ticketAtMarkupLine = inStoreTicket * (1 + MARKUP_LINE / 100);
+    var subtotalAtMarkupLine = orders * ticketAtMarkupLine;
+    var markupDollarsAtLine = inStoreEquivalent * MARKUP_LINE / 100;
+    var AT_K = mk < MARKUP_LINE ? at(I, {markup: Math.max(MARKUP_LINE, mk)}) : null;
+
+    var promoSpendAtLine = subtotal * PROMO_LINE / 100;
+    var promoSpendGapDollars = Math.max(0, promoSpend - promoSpendAtLine);
+    var promoSpendGapPoints = Math.max(0, promoSpendPct - PROMO_LINE);
+    var AT_P = null;
+    if (promoSpendPct > PROMO_LINE && promoSpendPct > 1e-12){
+      var f = PROMO_LINE / promoSpendPct;
+      AT_P = at(I, {promo: promoRate * f, placement: placeRate * f});
+    }
+
+    var refundedAtLine = orders * REFUND_LINE / 100;
+    var refundAtLineDollars = refundedAtLine * ticket;
+    var refundCostAtLine = refundedAtLine * (ticket + disputeFee);
+    var refundGapOrders = Math.max(0, refundedOrders - refundedAtLine);
+    var refundGapDollars = Math.max(0, refundDollars - refundAtLineDollars);
+    var refundCostGapDollars = Math.max(0, refundCost - refundCostAtLine);
+    var refundGapPoints = Math.max(0, refundRate - REFUND_LINE);
+    var AT_R = refundRate > REFUND_LINE ? at(I, {refund: Math.min(REFUND_LINE, MAXV.refundRate)}) : null;
+
+    var c = commRate / 100, p = promoRate / 100, pl = placeRate / 100, r = refundRate / 100;
+    var F = foodPct / 100;
+    var K = 1 - MARGIN_LINE / 100;
+    var RHS = foodCost + packaging + fixedFee;
+    var netNoRefund = subtotal * (1 - c - p - pl);
+
+    var maxCommissionAtMargin = null;
+    if (subtotal > 1e-12){
+      var v1 = 1 - p - pl - r - (RHS / K + refundedOrders * disputeFee) / subtotal;
+      if (v1 >= -1e-12 && v1 <= 1 + 1e-9) maxCommissionAtMargin = Math.max(0, v1) * 100;
+    }
+
+    var minMarkupAtMargin = null;
+    var A_keep = 1 - c - p - pl - r;
+    if (inStoreEquivalent > 1e-12 && A_keep > 1e-12){
+      var denomM = K * inStoreEquivalent * A_keep;
+      if (denomM > 1e-12){
+        var oneplus = (foodCost + packaging + fixedFee + K * refundedOrders * disputeFee) / denomM;
+        var v2 = (oneplus - 1) * 100;
+        if (v2 <= MAXV.markupPct + 1e-9) minMarkupAtMargin = Math.max(0, v2);
+      }
+    }
+
+    var maxPromoAtMargin = null;
+    if (subtotal > 1e-12){
+      var v3 = 1 - c - r - (RHS / K + refundedOrders * disputeFee) / subtotal;
+      if (v3 >= -1e-12 && v3 <= 1 + 1e-9) maxPromoAtMargin = Math.max(0, v3) * 100;
+    }
+
+    var maxRefundAtMargin = null;
+    if (subtotal > 1e-12 && (subtotal + orders * disputeFee) > 1e-12){
+      var v4 = (netNoRefund - RHS / K) / (subtotal + orders * disputeFee);
+      if (v4 >= -1e-12 && v4 <= 1 + 1e-9) maxRefundAtMargin = Math.max(0, v4) * 100;
+    }
+
+    var maxPackagingAtMargin = null;
+    if (orders > 0){
+      var v5 = (K * netPayout - foodCost - fixedFee) / orders;
+      if (v5 >= -1e-9 && v5 <= MAXV.packagingPerOrder + 1e-9) maxPackagingAtMargin = Math.max(0, v5);
+    }
+
+    var maxFixedFeeAtMargin = null;
+    var v6 = K * netPayout - foodCost - packaging;
+    if (v6 >= -1e-9) maxFixedFeeAtMargin = Math.max(0, v6);
+
+    var maxFoodCostAtMargin = null;
+    if (inStoreEquivalent > 1e-12){
+      var v7 = (K * netPayout - packaging - fixedFee) * 100 / inStoreEquivalent;
+      if (v7 >= -1e-9 && v7 <= 100 + 1e-9) maxFoodCostAtMargin = Math.max(0, Math.min(100, v7));
+    }
+
+    var maxDisputeFeeAtMargin = null;
+    var netBeforeDispute = subtotal * (1 - c - p - pl - r);
+    if (refundedOrders > 1e-12){
+      var v8 = (netBeforeDispute - RHS / K) / refundedOrders;
+      if (v8 >= -1e-9 && v8 <= MAXV.disputeFee + 1e-9) maxDisputeFeeAtMargin = Math.max(0, v8);
+    }
+
+    var minOrdersAtMargin = null;
+    var perOrderMarginRoom = K * (ticket * (1 - c - p - pl - r) - r * disputeFee) - (inStoreTicket * F + packagingPer);
+    if (perOrderMarginRoom > 1e-12 && fixedFee >= 0){
+      var v9 = fixedFee / perOrderMarginRoom;
+      if (v9 >= 0 && v9 <= MAXV.orders + 1e-9) minOrdersAtMargin = v9;
+    }
+
+    var minItemPriceAtMargin = null;
+    var denomP = orders * items * (K * (1 + mk / 100) * (1 - c - p - pl - r) - F);
+    if (denomP > 1e-12){
+      var v10 = (fixedFee + packaging + K * refundedOrders * disputeFee) / denomP;
+      if (v10 >= 0 && v10 <= MAXV.itemPrice + 1e-9) minItemPriceAtMargin = v10;
+    }
+
+    var g1 = commRate <= COMMISSION_LINE + EPS;
+    var g2 = contributionMarginPct != null && contributionMarginPct >= MARGIN_LINE - EPS;
+    var g3 = mk >= MARKUP_LINE - EPS;
+    var g4 = promoSpendPct <= PROMO_LINE + EPS;
+    var g5 = refundRate <= REFUND_LINE + EPS;
+
+    M.orders = orders; M.itemsPerOrder = items; M.itemPrice = price;
+    M.inStoreTicket = inStoreTicket; M.ticket = ticket; M.subtotal = subtotal;
+    M.inStoreEquivalent = inStoreEquivalent; M.markupDollars = markupDollars; M.markupPerOrder = markupPerOrder;
+    M.commission = commission; M.promoDollars = promoDollars; M.placementDollars = placementDollars;
+    M.promoSpend = promoSpend; M.promoSpendPct = promoSpendPct;
+    M.refundedOrders = refundedOrders; M.refundDollars = refundDollars; M.disputeFees = disputeFees;
+    M.refundCost = refundCost; M.take = take; M.takeRatePct = takeRatePct; M.netPayout = netPayout;
+    M.keepRatePct = keepRatePct; M.foodCost = foodCost; M.packaging = packaging;
+    M.contribution = contribution; M.contributionMarginPct = contributionMarginPct;
+    M.contributionPerOrder = contributionPerOrder; M.commissionPerOrder = commissionPerOrder;
+    M.netPerOrder = netPerOrder; M.takePerOrder = takePerOrder; M.foodPerOrder = foodPerOrder;
+    M.refundCostPerOrder = refundCostPerOrder; M.subtotalPerOrder = subtotalPerOrder;
+    M.commissionAtLine = commissionAtLine; M.commissionGapDollars = commissionGapDollars;
+    M.commissionGapPoints = commissionGapPoints;
+    M.contributionAtMarginLine = contributionAtMarginLine; M.contributionGapDollars = contributionGapDollars;
+    M.marginGapPoints = marginGapPoints;
+    M.markupGapPoints = markupGapPoints; M.ticketAtMarkupLine = ticketAtMarkupLine;
+    M.subtotalAtMarkupLine = subtotalAtMarkupLine; M.markupDollarsAtLine = markupDollarsAtLine;
+    M.promoSpendAtLine = promoSpendAtLine; M.promoSpendGapDollars = promoSpendGapDollars;
+    M.promoSpendGapPoints = promoSpendGapPoints;
+    M.refundedAtLine = refundedAtLine; M.refundAtLineDollars = refundAtLineDollars;
+    M.refundCostAtLine = refundCostAtLine; M.refundGapOrders = refundGapOrders;
+    M.refundGapDollars = refundGapDollars; M.refundCostGapDollars = refundCostGapDollars;
+    M.refundGapPoints = refundGapPoints;
+    M.contributionAtCommissionLine = AT_C ? AT_C.contrib : null;
+    M.marginAtCommissionLine = AT_C ? AT_C.cm : null;
+    M.netAtCommissionLine = AT_C ? AT_C.net : null;
+    M.contributionAtMarkupLine = AT_K ? AT_K.contrib : null;
+    M.marginAtMarkupLine = AT_K ? AT_K.cm : null;
+    M.netAtMarkupLine = AT_K ? AT_K.net : null;
+    M.contributionAtPromoLine = AT_P ? AT_P.contrib : null;
+    M.marginAtPromoLine = AT_P ? AT_P.cm : null;
+    M.netAtPromoLine = AT_P ? AT_P.net : null;
+    M.contributionAtRefundLine = AT_R ? AT_R.contrib : null;
+    M.marginAtRefundLine = AT_R ? AT_R.cm : null;
+    M.netAtRefundLine = AT_R ? AT_R.net : null;
+    M.minItemPriceAtMargin = minItemPriceAtMargin; M.minOrdersAtMargin = minOrdersAtMargin;
+    M.maxCommissionAtMargin = maxCommissionAtMargin; M.minMarkupAtMargin = minMarkupAtMargin;
+    M.maxPromoAtMargin = maxPromoAtMargin; M.maxRefundAtMargin = maxRefundAtMargin;
+    M.maxPackagingAtMargin = maxPackagingAtMargin; M.maxFixedFeeAtMargin = maxFixedFeeAtMargin;
+    M.maxFoodCostAtMargin = maxFoodCostAtMargin; M.maxDisputeFeeAtMargin = maxDisputeFeeAtMargin;
+    M.g1 = g1; M.g2 = g2; M.g3 = g3; M.g4 = g4; M.g5 = g5;
+    M.gates = (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0);
+    M.ladder = ladderRows(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    M.ledger = ledgerRows(M);
+    M.levers = leverRows(M);
+    M.unitRows = unitRows(M);
+    return M;
+  }
+
+  function shareOf(M, x){
+    var base = M.subtotal;
+    if (x == null || base == null || base <= 1e-12) return '—';
+    return p1(x / base * 100, 1);
+  }
+
+  function ledgerRows(M){
+    if (!M.ok) return [];
+    var I = M.inp, orders = M.orders;
+    function per(v){ return orders > 0 ? usd(v / orders, 2) : '—'; }
+    return [
+      ['Delivery-menu subtotal — ' + ints(orders) + ' orders × ' + usd(M.ticket, 2),
+        usd(M.subtotal, 2), per(M.subtotal), shareOf(M, M.subtotal), 'base'],
+      ['Marketplace commission — ' + p1(I.commissionPct, 1) + ' of subtotal',
+        usd(M.commission, 2), per(M.commission), shareOf(M, M.commission), 'cut'],
+      ['Deals & discounts — ' + p1(I.promoRate, 1) + ' of subtotal',
+        usd(M.promoDollars, 2), per(M.promoDollars), shareOf(M, M.promoDollars), 'cut'],
+      ['Sponsored placement — ' + p1(I.placementPct, 1) + ' of subtotal',
+        usd(M.placementDollars, 2), per(M.placementDollars), shareOf(M, M.placementDollars), 'cut'],
+      ['Refunds — ' + people(M.refundedOrders) + ' refunded orders × ' + usd(M.ticket, 2),
+        usd(M.refundDollars, 2), per(M.refundDollars), shareOf(M, M.refundDollars), 'cut'],
+      ['Chargeback & dispute fees — ' + people(M.refundedOrders) + ' × ' + usd(I.disputeFee, 2),
+        usd(M.disputeFees, 2), per(M.disputeFees), shareOf(M, M.disputeFees), 'cut'],
+      ['Net marketplace payout — subtotal − commission − deals − placement − refunds − fees',
+        usd(M.netPayout, 2), per(M.netPayout), shareOf(M, M.netPayout), 'net'],
+      ['Food & beverage cost — ' + p1(I.foodCostPct, 1) + ' of ' + usd(M.inStoreEquivalent, 2) + ' in-store equivalent',
+        usd(M.foodCost, 2), per(M.foodCost), shareOf(M, M.foodCost), 'cut'],
+      ['Packaging & disposables — ' + ints(orders) + ' orders × ' + usd(I.packagingPerOrder, 2),
+        usd(M.packaging, 2), per(M.packaging), shareOf(M, M.packaging), 'cut'],
+      ['Tablet, integration & program fee — monthly',
+        usd(I.fixedFee, 2), per(I.fixedFee), shareOf(M, I.fixedFee), 'cut'],
+      ['Monthly contribution — payout − food − packaging − program fee',
+        usd(M.contribution, 2), per(M.contribution), shareOf(M, M.contribution), 'net'],
+      ['Memo: In-store equivalent subtotal — ' + ints(orders) + ' × ' + num(I.itemsPerOrder, 1) + ' items × ' + usd(I.itemPrice, 2),
+        usd(M.inStoreEquivalent, 2), per(M.inStoreEquivalent), shareOf(M, M.inStoreEquivalent), 'base'],
+      ['Memo: Delivery-menu markup — subtotal − in-store equivalent',
+        usd(M.markupDollars, 2), per(M.markupDollars), shareOf(M, M.markupDollars), 'base'],
+      ['Memo: Marketplace take — commission + deals + placement + refunds + fees',
+        usd(M.take, 2), per(M.take), shareOf(M, M.take), 'base'],
+      ['Memo: Refund cost — ' + people(M.refundedOrders) + ' refunded orders × (' + usd(M.ticket, 2) + ' + ' + usd(I.disputeFee, 2) + ')',
+        usd(M.refundCost, 2), per(M.refundCost), shareOf(M, M.refundCost), 'base']
+    ];
+  }
+
+  function leverRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    function lb(v, fmt){ return v != null ? fmt(v) : 'none'; }
+    function u(v){ return usd(v, 2); }
+    function pc(v){ return p1(v, 2); }
+    function pe(v){ return people(v); }
+    function n2(v){ return num(v, 2); }
+    return [
+      ['Min in-store item price at the 25% margin line', lb(M.minItemPriceAtMargin, u), u(I.itemPrice)],
+      ['Min orders a month at the 25% margin line', lb(M.minOrdersAtMargin, pe), ints(M.orders)],
+      ['Max commission at the 25% margin line', lb(M.maxCommissionAtMargin, pc), pc(I.commissionPct)],
+      ['Min delivery-menu markup at the 25% margin line', lb(M.minMarkupAtMargin, pc), pc(I.markupPct)],
+      ['Max deals & placement at the 25% margin line', lb(M.maxPromoAtMargin, pc), pc(M.promoSpendPct)],
+      ['Max refunded orders at the 25% margin line', lb(M.maxRefundAtMargin, pc), pc(I.refundRate)],
+      ['Max packaging an order at the 25% margin line', lb(M.maxPackagingAtMargin, u), u(I.packagingPerOrder)],
+      ['Max program fee a month at the 25% margin line', lb(M.maxFixedFeeAtMargin, u), u(I.fixedFee)],
+      ['Max food cost at the 25% margin line', lb(M.maxFoodCostAtMargin, pc), pc(I.foodCostPct)],
+      ['Max chargeback fee a refunded order at the 25% margin line', lb(M.maxDisputeFeeAtMargin, u), u(I.disputeFee)]
+    ];
+  }
+
+  function unitRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    function n2(v){ return v != null ? num(v, 2) : 'none'; }
+    function u2(v){ return v != null ? usd(v, 2) : 'none'; }
+    function p2(v){ return v != null ? p1(v, 2) : 'none'; }
+    var r1 = ints(M.orders) + ' orders × ' + num(I.itemsPerOrder, 1) + ' items × ' + usd(I.itemPrice, 2) +
+      ' in-store × ' + num(1 + I.markupPct / 100, 2) + ' delivery markup = ' + usd(M.ticket, 2) +
+      ' a ticket → ' + usd(M.subtotal, 2) + ' of delivery subtotal';
+    var r2 = ints(M.orders) + ' × ' + num(I.itemsPerOrder, 1) + ' × ' + usd(I.itemPrice, 2) + ' = ' +
+      usd(M.inStoreEquivalent, 2) + ' at in-store menu prices; the ' + p1(I.markupPct, 1) +
+      ' delivery-menu markup adds ' + usd(M.markupDollars, 2) + ' (' + usd(M.markupPerOrder, 2) + ' a ticket)';
+    var r3 = p1(I.commissionPct, 1) + ' of ' + usd(M.subtotal, 2) + ' = ' + usd(M.commission, 2) +
+      ' — ' + usd(M.commissionPerOrder, 2) + ' a ticket';
+    var r4 = p1(I.promoRate, 1) + ' deals (' + usd(M.promoDollars, 2) + ') + ' + p1(I.placementPct, 1) +
+      ' placement (' + usd(M.placementDollars, 2) + ') + ' + people(M.refundedOrders) + ' refunds (' +
+      usd(M.refundDollars, 2) + ') + ' + usd(M.disputeFees, 2) + ' dispute fees = ' +
+      usd(M.promoDollars + M.placementDollars + M.refundDollars + M.disputeFees, 2);
+    var r5 = usd(M.subtotal, 2) + ' − ' + usd(M.take, 2) + ' = ' + usd(M.netPayout, 2) + ' (' +
+      p1(M.keepRatePct, 1) + ' of subtotal) — a ' + p1(M.takeRatePct, 1) + ' marketplace take, ' +
+      usd(M.netPerOrder, 2) + ' a ticket';
+    var r6 = usd(M.inStoreEquivalent, 2) + ' in-store equivalent × ' + p1(I.foodCostPct, 1) + ' = ' +
+      usd(M.foodCost, 2) + ' (' + usd(M.foodPerOrder, 2) + ' a ticket)';
+    var r7 = ints(M.orders) + ' × ' + usd(I.packagingPerOrder, 2) + ' = ' + usd(M.packaging, 2) +
+      ' packaging + ' + usd(I.fixedFee, 2) + ' tablet, integration & program fee = ' +
+      usd(M.packaging + I.fixedFee, 2);
+    var r8 = usd(M.netPayout, 2) + ' − ' + usd(M.foodCost, 2) + ' − ' + usd(M.packaging, 2) + ' − ' +
+      usd(I.fixedFee, 2) + ' = ' + usd(M.contribution, 2) + ' = ' +
+      p1(M.contributionMarginPct, 1) + ' of net payout — ' + usd(M.contributionPerOrder, 2) + ' a ticket';
+    var k1 = M.subtotal > 1e-12 ? M.contribution / M.subtotal : null;
+    var r9 = '$1.00 of delivery subtotal keeps ' + (k1 != null ? usd(k1, 3) : '—') + ' of contribution: ' +
+      usd(M.subtotal > 1e-12 ? M.commission / M.subtotal : null, 2) + ' commission, ' +
+      usd(M.subtotal > 1e-12 ? M.promoDollars / M.subtotal : null, 2) + ' deals, ' +
+      usd(M.subtotal > 1e-12 ? M.placementDollars / M.subtotal : null, 2) + ' placement, ' +
+      usd(M.subtotal > 1e-12 ? M.refundCost / M.subtotal : null, 2) + ' refunds & fees, ' +
+      usd(M.subtotal > 1e-12 ? M.foodCost / M.subtotal : null, 2) + ' food, ' +
+      usd(M.subtotal > 1e-12 ? M.packaging / M.subtotal : null, 2) + ' packaging, ' +
+      usd(M.subtotal > 1e-12 ? I.fixedFee / M.subtotal : null, 2) + ' program fee';
+    var r10 = 'the 25% margin line holds down to ' + p2(M.maxCommissionAtMargin) + ' commission, ' +
+      p2(M.minMarkupAtMargin) + ' markup, ' + p2(M.maxPromoAtMargin) + ' deals+placement, ' +
+      p2(M.maxRefundAtMargin) + ' refunded orders, ' + u2(M.maxPackagingAtMargin) + ' packaging, ' +
+      u2(M.maxFixedFeeAtMargin) + ' program fee, ' + p2(M.maxFoodCostAtMargin) + ' food cost, ' +
+      u2(M.maxDisputeFeeAtMargin) + ' dispute fee, ' + (M.minOrdersAtMargin != null ? ints(M.minOrdersAtMargin) : 'none') + ' orders or ' +
+      u2(M.minItemPriceAtMargin) + ' an item';
+    var r11 = people(M.refundedOrders) + ' refunded orders (' + p1(I.refundRate, 1) + ' of ' + ints(M.orders) +
+      ') cost ' + usd(M.refundCost, 2) + ' — ' + usd(M.refundDollars, 2) + ' of food refunded plus ' +
+      usd(M.disputeFees, 2) + ' of dispute fees — against the 3% line of ' + people(M.refundedAtLine) +
+      ' orders and ' + usd(M.refundCostAtLine, 2);
+    return [
+      ['Orders & ticket', r1],
+      ['In-store equivalent & markup', r2],
+      ['Marketplace commission', r3],
+      ['Deals, placement & refunds', r4],
+      ['Net marketplace payout', r5],
+      ['Food & beverage cost', r6],
+      ['Packaging & program fees', r7],
+      ['Monthly contribution', r8],
+      ['Contribution a dollar of subtotal', r9],
+      ['Break-even levers at the 25% margin line', r10],
+      ['Refund & dispute exposure', r11]
+    ];
+  }
+
+  function classify(M){
+    if (!M.ok){
+      M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var I = M.inp, v;
+    if (!M.g1){
+      v = {pill: 'HEAVY COMMISSION — ' + p1(I.commissionPct, 1) + ' OF SUBTOTAL vs THE 30% LINE · ' +
+        usd(M.commissionGapDollars, 0) + ' A MONTH OVER', cls: 'pill--bad', key: 'commissionHigh'};
+    } else if (!M.g2){
+      v = {pill: 'THIN ORDER MARGIN — ' + p1(M.contributionMarginPct, 1) + ' OF NET PAYOUT vs THE 25% LINE · ' +
+        usd(M.contributionGapDollars, 0) + ' A MONTH SHORT', cls: 'pill--bad', key: 'marginLow'};
+    } else if (!M.g3){
+      v = {pill: 'NO MENU MARKUP — ' + p1(I.markupPct, 1) + ' OVER IN-STORE vs THE 15% LINE · ' +
+        usd(M.markupDollarsAtLine - M.markupDollars, 0) + ' A MONTH LEFT ON THE MENU', cls: 'pill--bad', key: 'markupLow'};
+    } else if (!M.g4){
+      v = {pill: 'DEALS & ADS OVERLOAD — ' + p1(M.promoSpendPct, 1) + ' OF SUBTOTAL vs THE 12% LINE · ' +
+        usd(M.promoSpendGapDollars, 0) + ' A MONTH OVER', cls: 'pill--bad', key: 'promoHigh'};
+    } else if (!M.g5){
+      v = {pill: 'REFUND LEAK — ' + p1(I.refundRate, 1) + ' OF ORDERS vs THE 3% LINE · ' +
+        usd(M.refundCostGapDollars, 0) + ' A MONTH LOST', cls: 'pill--warn', key: 'refundHigh'};
+    } else if (M.orders < MIN_MONTHLY_ORDERS - EPS){
+      v = {pill: 'THIN DATA — ONLY ' + ints(M.orders) + (M.orders === 1 ? ' ORDER' : ' ORDERS') + ' A MONTH (LINE 100) · 5 OF 5 GATES PASS',
+        cls: 'pill--warn', key: 'thinData'};
+    } else {
+      v = {pill: 'CLEARS THE LINE — ' + usd(M.contribution, 0) + ' A MONTH CONTRIBUTION · ' +
+        p1(M.contributionMarginPct, 1) + ' ORDER MARGIN · ' + p1(I.markupPct, 1) + ' MENU MARKUP',
+        cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v; M.classKey = v.key;
+    return v;
+  }
+
+  function optPct(M, key){ var v = M[key]; return v != null ? p1(v, 2) : 'none'; }
+  function optUsd(M, key){ var v = M[key]; return v != null ? usd(v, 2) : 'none'; }
+  function optNum(M, key){ var v = M[key]; return v != null ? num(v, 2) : 'none'; }
+  function optPeople(M, key){ var v = M[key]; return v != null ? people(v) : 'none'; }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the twelve inputs — orders, items an order, in-store item price, delivery-menu markup, commission, deals, sponsored placement, refunded orders, dispute fee, food cost, packaging and the program fee',
+        text: 'Enter the marketplace orders a month (whole), the average items in a delivery order, the in-store menu price of an average item ($), the delivery-menu markup over the in-store price (%), the marketplace commission (% of the delivery subtotal), restaurant-funded deals and discounts (% of the subtotal), sponsored placement and promoted listing (% of the subtotal), the share of orders refunded in full (% of orders), the chargeback and dispute fee a refunded order ($), the food and beverage cost (% of the in-store menu price), packaging and disposables a order ($) and the tablet, integration and program fee a month ($).',
+        watch: WATCH};
+    }
+    if (k === 'commissionHigh'){
+      return {tag: 'FIX #1 · GET COMMISSION FROM ' + p1(I.commissionPct, 1) + ' TO 30.0% OR LESS — ' +
+          usd(M.commissionGapDollars, 0) + ' A MONTH OVER THE LINE', pillCls: 'pill--bad',
+        title: 'Marketplace commission is ' + p1(I.commissionPct, 1) + ' of the delivery subtotal — ' +
+          usd(M.commission, 2) + ' on ' + usd(M.subtotal, 2) + ' against the 30% line of ' + usd(M.commissionAtLine, 2) +
+          ' (' + usd(M.commissionGapDollars, 2) + ' a month over)',
+        text: usd(M.commission, 2) + ' of commission on ' + usd(M.subtotal, 2) + ' of delivery-menu sales = ' +
+          p1(I.commissionPct, 1) + ', ' + p1(M.commissionGapPoints, 1) + ' points over the 30% line\'s ' +
+          usd(M.commissionAtLine, 2) + ' by ' + usd(M.commissionGapDollars, 2) + ' a month (' +
+          usd(M.commissionGapDollars * 12, 2) + ' a year). At the 30% line the same sales leave ' +
+          usd(M.netAtCommissionLine, 2) + ' of net payout, ' + usd(M.contributionAtCommissionLine, 2) +
+          ' of monthly contribution (from ' + usd(M.contribution, 2) + ') and a ' + p1(M.marginAtCommissionLine, 1) +
+          ' order margin. Every other gate passes: order margin ' + p1(M.contributionMarginPct, 1) +
+          ' vs 25%, delivery-menu markup ' + p1(I.markupPct, 1) + ' vs 15%, deals and placement ' +
+          p1(M.promoSpendPct, 1) + ' vs 12%, refunded orders ' + p1(I.refundRate, 1) +
+          ' vs 3%. A 34%-style commission is a premium or white-glove tier, not a law of nature: ask ' +
+          'the account rep to re-price to the standard tier, move the lowest-margin menu items (drinks, ' +
+          'sides, desserts) off the paid placement and onto the free basic listing, and put volume in ' +
+          'front of the rep — a second location or a co-branded store can move the rate more than any ' +
+          'menu tweak.',
+        watch: WATCH};
+    }
+    if (k === 'marginLow'){
+      return {tag: 'FIX #1 · LIFT ORDER CONTRIBUTION MARGIN FROM ' + p1(M.contributionMarginPct, 1) +
+          ' TO 25.0% OF NET PAYOUT — ' + usd(M.contributionGapDollars, 0) + ' A MONTH SHORT', pillCls: 'pill--bad',
+        title: 'Order contribution margin is ' + p1(M.contributionMarginPct, 1) + ' — ' + usd(M.netPayout, 2) +
+          ' of net payout less ' + usd(M.foodCost, 2) + ' of food, ' + usd(M.packaging, 2) + ' of packaging and ' +
+          usd(I.fixedFee, 2) + ' of program fees leaves ' + usd(M.contribution, 2) + ' against the 25% line of ' +
+          usd(M.contributionAtMarginLine, 2),
+        text: 'Food cost is ' + p1(I.foodCostPct, 1) + ' of the ' + usd(M.inStoreEquivalent, 2) +
+          ' in-store equivalent = ' + usd(M.foodCost, 2) + ' on ' + usd(M.subtotal, 2) +
+          ' of delivery sales — ' + usd(M.foodPerOrder, 2) + ' of every ' + usd(M.ticket, 2) +
+          ' ticket — before ' + usd(M.packaging, 2) + ' of packaging and ' + usd(I.fixedFee, 2) +
+          ' of program fees. Net payout ' + usd(M.netPayout, 2) + ' − ' + usd(M.foodCost, 2) +
+          ' − ' + usd(M.packaging, 2) + ' − ' + usd(I.fixedFee, 2) + ' = ' + usd(M.contribution, 2) + ' = ' +
+          p1(M.contributionMarginPct, 1) + ' of net payout, ' + p1(M.marginGapPoints, 1) +
+          ' points under the 25% line — ' + usd(M.contributionGapDollars, 2) + ' a month short of ' +
+          usd(M.contributionAtMarginLine, 2) + '. Capping food cost at ' + optPct(M, 'maxFoodCostAtMargin') +
+          ' (you are at ' + p1(I.foodCostPct, 1) + ') or packaging at ' + optUsd(M, 'maxPackagingAtMargin') +
+          ' an order (you are at ' + usd(I.packagingPerOrder, 2) + ') gets the margin to the line. Every other gate passes: ' +
+          'commission ' + p1(I.commissionPct, 1) + ' vs 30%, markup ' + p1(I.markupPct, 1) +
+          ' vs 15%, deals and placement ' + p1(M.promoSpendPct, 1) + ' vs 12%, refunded orders ' +
+          p1(I.refundRate, 1) + ' vs 3%. The food line is where delivery margins die: re-cost the ' +
+          'delivery menu portion by portion, price the heavy-lifting items (the ones that travel badly ' +
+          'and get fried twice) up instead of absorbing them, cut the free sides and free drink that ' +
+          'ride every ticket, and move the delivery size to a smaller portion than dine-in — the ' +
+          'customer sees the same plate, the kitchen buys less food.',
+        watch: WATCH};
+    }
+    if (k === 'markupLow'){
+      return {tag: 'FIX #1 · LIFT THE DELIVERY-MENU MARKUP FROM ' + p1(I.markupPct, 1) +
+          ' TO 15.0% OVER IN-STORE — ' + usd(M.markupDollarsAtLine - M.markupDollars, 0) + ' A MONTH LEFT ON THE MENU',
+        pillCls: 'pill--bad',
+        title: 'Delivery-menu markup is ' + p1(I.markupPct, 1) + ' — the delivery menu sells a ' +
+          usd(M.ticket, 2) + ' ticket for ' + usd(M.inStoreTicket, 2) + ' of in-store food; the 15% line prices the same ticket at ' +
+          usd(M.ticketAtMarkupLine, 2),
+        text: ints(M.orders) + ' orders × ' + num(I.itemsPerOrder, 1) + ' items × ' + usd(I.itemPrice, 2) +
+          ' in-store = ' + usd(M.inStoreEquivalent, 2) + ' of in-store equivalent; the ' + p1(I.markupPct, 1) +
+          ' delivery markup adds only ' + usd(M.markupDollars, 2) + ' (' + usd(M.markupPerOrder, 2) + ' a ticket) → ' +
+          usd(M.subtotal, 2) + ' of delivery subtotal, ' + usd(M.contribution, 2) + ' of monthly contribution and a ' +
+          p1(M.contributionMarginPct, 1) + ' order margin. At the 15% line the delivery menu adds ' +
+          usd(M.markupDollarsAtLine, 2) + ' (' + usd(M.markupDollarsAtLine - M.markupDollars, 2) +
+          ' more a month) → subtotal ' + usd(M.subtotalAtMarkupLine, 2) + ' → net payout ' + usd(M.netAtMarkupLine, 2) +
+          ' → monthly contribution ' + usd(M.contributionAtMarkupLine, 2) + ' (from ' + usd(M.contribution, 2) +
+          ') and a ' + p1(M.marginAtMarkupLine, 1) + ' order margin. Every other gate passes: commission ' +
+          p1(I.commissionPct, 1) + ' vs 30%, refunded orders ' + p1(I.refundRate, 1) + ' vs 3%, deals and placement ' +
+          p1(M.promoSpendPct, 1) + ' vs 12%. The delivery menu is a different menu: price it 15–25% ' +
+          'over dine-in so the commission is paid by the ticket and not by the kitchen, keep the ' +
+          'in-store prices off the app, and check the math on your top three items — a $14.00 ' +
+          'in-store plate at 15% is $16.10 before tax, not $17.00.',
+        watch: WATCH};
+    }
+    if (k === 'promoHigh'){
+      return {tag: 'FIX #1 · CUT DEALS & PLACEMENT FROM ' + p1(M.promoSpendPct, 1) +
+          ' TO 12.0% OF SUBTOTAL — ' + usd(M.promoSpendGapDollars, 0) + ' A MONTH OVER', pillCls: 'pill--bad',
+        title: 'Deals & sponsored placement are ' + p1(M.promoSpendPct, 1) + ' of the delivery subtotal — ' +
+          p1(I.promoRate, 1) + ' deals (' + usd(M.promoDollars, 2) + ') + ' + p1(I.placementPct, 1) + ' placement (' +
+          usd(M.placementDollars, 2) + ') on ' + usd(M.subtotal, 2) + '; the 12% line allows ' + usd(M.promoSpendAtLine, 2) +
+          ' (' + usd(M.promoSpendGapDollars, 2) + ' a month over)',
+        text: usd(M.promoSpend, 2) + ' of deals, discounts and sponsored placement on ' + usd(M.subtotal, 2) +
+          ' of delivery subtotal = ' + p1(M.promoSpendPct, 1) + ', ' + p1(M.promoSpendGapPoints, 1) +
+          ' points over the 12% line\'s ' + usd(M.promoSpendAtLine, 2) + ' by ' + usd(M.promoSpendGapDollars, 2) +
+          ' a month (' + usd(M.promoSpendGapDollars * 12, 2) + ' a year). Cutting to the line leaves net payout ' +
+          usd(M.netAtPromoLine, 2) + ' (from ' + usd(M.netPayout, 2) + ') → monthly contribution ' +
+          usd(M.contributionAtPromoLine, 2) + ' (from ' + usd(M.contribution, 2) + ') and a ' +
+          p1(M.marginAtPromoLine, 1) + ' order margin. Every other gate passes: commission ' + p1(I.commissionPct, 1) +
+          ' vs 30%, order margin ' + p1(M.contributionMarginPct, 1) + ' vs 25%, markup ' +
+          p1(I.markupPct, 1) + ' vs 15%, refunded orders ' + p1(I.refundRate, 1) +
+          ' vs 3%. Deals on a delivery app are a subscription to paying for orders you already have: ' +
+          'cap the funded discount at a percentage that keeps the ticket over break-even, stop paying ' +
+          'sponsored placement on the items that already rank, run one deal at a time instead of ' +
+          'stacking the app\'s own promotion on top of yours, and replace the blanket discount with a ' +
+          'bundle (a side or a drink) that costs you food cost rather than cash.',
+        watch: WATCH};
+    }
+    if (k === 'refundHigh'){
+      return {tag: 'FIX #1 · CUT REFUNDED ORDERS FROM ' + p1(I.refundRate, 1) + ' TO 3.0% — ' +
+          usd(M.refundCostGapDollars, 0) + ' A MONTH LOST', pillCls: 'pill--warn',
+        title: 'Refunded orders are ' + p1(I.refundRate, 1) + ' of orders — ' + people(M.refundedOrders) +
+          ' orders, ' + usd(M.refundCost, 2) + ' a month, against the 3% line of ' + people(M.refundedAtLine) +
+          ' orders and ' + usd(M.refundCostAtLine, 2) + ' (' + usd(M.refundCostGapDollars, 2) + ' over)',
+        text: people(M.refundedOrders) + ' refunded orders × ' + usd(M.ticket, 2) + ' = ' +
+          usd(M.refundDollars, 2) + ' of food refunded plus ' + people(M.refundedOrders) + ' × ' +
+          usd(I.disputeFee, 2) + ' = ' + usd(M.disputeFees, 2) + ' of chargeback and dispute fees = ' +
+          usd(M.refundCost, 2) + ' a month (' + usd(M.refundCostGapDollars * 12, 2) +
+          ' a year over the line). Holding refunded orders at 3% leaves net payout ' + usd(M.netAtRefundLine, 2) +
+          ' → monthly contribution ' + usd(M.contributionAtRefundLine, 2) + ' (from ' + usd(M.contribution, 2) +
+          ') and a ' + p1(M.marginAtRefundLine, 1) + ' order margin. Every other gate passes: commission ' +
+          p1(I.commissionPct, 1) + ' vs 30%, order margin ' + p1(M.contributionMarginPct, 1) + ' vs 25%, markup ' +
+          p1(I.markupPct, 1) + ' vs 15%, deals and placement ' + p1(M.promoSpendPct, 1) + ' vs 12%. Refunds are an ' +
+          'operations problem before they are a money problem: seal the containers so the sauce does ' +
+          'not travel, photograph every bag at hand-off, set the app\'s item-level refund rules instead ' +
+          'of the automatic full refund, and contest every chargeback with the photo and the ' +
+          'timestamp inside the window.',
+        watch: WATCH};
+    }
+    if (k === 'thinData'){
+      return {tag: 'FIX #1 · TREAT A SUB-100-ORDER PROGRAMME AS A TEST', pillCls: 'pill--warn',
+        title: 'Only ' + ints(M.orders) + ' ' + ordw(M.orders) + ' a month — under the 100-order line where one order is ' +
+          p1(M.orders > 1e-12 ? 100 / M.orders : null, 1) + ' of the programme',
+        text: 'At ' + ints(M.orders) + ' ' + ordw(M.orders) + ' a month the programme contributes ' + usd(M.contribution, 2) +
+          ' on ' + usd(M.subtotal, 2) + ' of delivery subtotal; the five gates pass as arithmetic (commission ' +
+          p1(I.commissionPct, 1) + ', order margin ' + p1(M.contributionMarginPct, 1) + ', markup ' + p1(I.markupPct, 1) +
+          ', deals and placement ' + p1(M.promoSpendPct, 1) + ', refunded orders ' + p1(I.refundRate, 1) +
+          '), but a programme this small is a test: re-run it once it takes 100 orders a month.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP THE COMMISSION, THE MENU MARKUP AND THE DEAL PLAN WHERE THEY ARE',
+      pillCls: 'pill--good',
+      title: 'Clears all five gates — ' + usd(M.contribution, 2) + ' of monthly contribution, a ' +
+        p1(M.contributionMarginPct, 1) + ' order margin and a ' + p1(I.markupPct, 1) +
+        ' delivery-menu markup on ' + usd(M.subtotal, 2) + ' of subtotal',
+      text: ints(M.orders) + ' orders × ' + num(I.itemsPerOrder, 1) + ' items × ' + usd(I.itemPrice, 2) +
+        ' in-store × ' + num(1 + I.markupPct / 100, 2) + ' delivery markup = ' + usd(M.ticket, 2) +
+        ' a ticket → ' + usd(M.subtotal, 2) + ' of delivery subtotal − ' + p1(I.commissionPct, 1) +
+        ' commission (' + usd(M.commission, 2) + ') − ' + p1(I.promoRate, 1) + ' deals (' +
+        usd(M.promoDollars, 2) + ') − ' + p1(I.placementPct, 1) + ' placement (' + usd(M.placementDollars, 2) +
+        ') − ' + people(M.refundedOrders) + ' refunds (' + usd(M.refundDollars, 2) + ') − ' + usd(M.disputeFees, 2) +
+        ' dispute fees = ' + usd(M.netPayout, 2) + ' net payout (' + p1(M.keepRatePct, 1) +
+        ' of subtotal). Less ' + usd(M.foodCost, 2) + ' of food (' + p1(I.foodCostPct, 1) + ' of the ' +
+        usd(M.inStoreEquivalent, 2) + ' in-store equivalent), ' + usd(M.packaging, 2) + ' of packaging and ' +
+        usd(I.fixedFee, 2) + ' of program fees = ' + usd(M.contribution, 2) + ' of monthly contribution (' +
+        p1(M.contributionMarginPct, 1) + ' of net payout; ' + usd(M.contributionPerOrder, 2) + ' a ticket; ' +
+        usd(M.contribution * 12, 2) + ' a year). Re-run when the commission, the menu markup, the deals, the ' +
+        'food cost, the packaging or the refund rate moves.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    function oPct(v){ return v != null ? p1(v, 2) : 'none'; }
+    function oUsd(v){ return v != null ? usd(v, 2) : 'none'; }
+    function oNum(v){ return v != null ? num(v, 2) : 'none'; }
+    if (k === 'invalid'){
+      return [
+        {tag: 'ORDERS', text: 'Orders 1–1,000,000 a month (whole); items an order 0.1–100; in-store item price $0.01–$1,000; delivery-menu markup 0–200% over in-store; commission 0–100% of subtotal.'},
+        {tag: 'TRADE', text: 'Deals & discounts 0–100% of subtotal; sponsored placement 0–100% of subtotal; refunded orders 0–100% of orders; dispute fee $0–$1,000 a refunded order.'},
+        {tag: 'COST', text: 'Food cost 0–100% of the in-store menu price; packaging $0–$1,000 an order; program fee $0–$1,000,000 a month.'}
+      ];
+    }
+    if (k === 'commissionHigh'){
+      return [
+        {tag: 'COMMISSION', text: p1(I.commissionPct, 1) + ' of ' + usd(M.subtotal, 2) + ' subtotal = ' +
+            usd(M.commission, 2) + ' — the 30% line allows ' + usd(M.commissionAtLine, 2) + ' (' +
+            usd(M.commissionGapDollars, 2) + ' a month over = ' + usd(M.commissionGapDollars * 12, 2) + ' a year).'},
+        {tag: 'ROOM', text: 'At 30% → net payout ' + usd(M.netAtCommissionLine, 2) + ' → contribution ' +
+            usd(M.contributionAtCommissionLine, 2) + ' (from ' + usd(M.contribution, 2) + '), order margin ' +
+            oPct(M.marginAtCommissionLine) + ' (from ' + p1(M.contributionMarginPct, 1) + ').'},
+        {tag: 'FIX', text: 'Ask the rep to re-price to the standard tier, move the lowest-margin items off paid placement, and put a second location or volume in front of the rep before signing the premium rate.'}
+      ];
+    }
+    if (k === 'marginLow'){
+      return [
+        {tag: 'MARGIN', text: 'Food ' + usd(M.foodCost, 2) + ' + packaging ' + usd(M.packaging, 2) + ' + fee ' +
+            usd(I.fixedFee, 2) + ' on ' + usd(M.netPayout, 2) + ' net payout = ' +
+            p1(M.contributionMarginPct, 1) + ' order margin — ' + p1(M.marginGapPoints, 1) +
+            ' points under 25%, ' + usd(M.contributionGapDollars, 2) + ' a month short.'},
+        {tag: 'ROOM', text: 'Food cost at ' + oPct(M.maxFoodCostAtMargin) + ' (now ' + p1(I.foodCostPct, 1) +
+            ') or packaging at ' + oUsd(M.maxPackagingAtMargin) + ' an order (now ' + usd(I.packagingPerOrder, 2) +
+            ') gets the margin to 25%; the other levers are ' + oPct(M.maxCommissionAtMargin) + ' commission, ' +
+            oPct(M.maxPromoAtMargin) + ' deals+placement, ' + oPct(M.maxRefundAtMargin) + ' refunds.'},
+        {tag: 'FIX', text: 'Re-cost the delivery portions, price the items that travel badly up, cut the free sides and drink, and send a smaller delivery portion than dine-in.'}
+      ];
+    }
+    if (k === 'markupLow'){
+      return [
+        {tag: 'MARKUP', text: p1(I.markupPct, 1) + ' over in-store = ' + usd(M.markupDollars, 2) +
+            ' a month — the 15% line adds ' + usd(M.markupDollarsAtLine, 2) + ' (' +
+            usd(M.markupDollarsAtLine - M.markupDollars, 2) + ' more a month).'},
+        {tag: 'ROOM', text: 'At 15% → subtotal ' + usd(M.subtotalAtMarkupLine, 2) + ' → net payout ' +
+            usd(M.netAtMarkupLine, 2) + ' → contribution ' + usd(M.contributionAtMarkupLine, 2) + ' (from ' +
+            usd(M.contribution, 2) + '), order margin ' + oPct(M.marginAtMarkupLine) + ' (from ' +
+            p1(M.contributionMarginPct, 1) + ').'},
+        {tag: 'FIX', text: 'Price the delivery menu 15–25% over dine-in, keep in-store prices off the app, and check the top three items at the new price before the change goes live.'}
+      ];
+    }
+    if (k === 'promoHigh'){
+      return [
+        {tag: 'DEALS', text: p1(M.promoSpendPct, 1) + ' of ' + usd(M.subtotal, 2) + ' subtotal = ' +
+            usd(M.promoSpend, 2) + ' — the 12% line allows ' + usd(M.promoSpendAtLine, 2) + ' (' +
+            usd(M.promoSpendGapDollars, 2) + ' a month over = ' + usd(M.promoSpendGapDollars * 12, 2) + ' a year).'},
+        {tag: 'ROOM', text: 'Cut to 12% → net payout ' + usd(M.netAtPromoLine, 2) + ' → contribution ' +
+            usd(M.contributionAtPromoLine, 2) + ' (from ' + usd(M.contribution, 2) + '), order margin ' +
+            oPct(M.marginAtPromoLine) + ' (from ' + p1(M.contributionMarginPct, 1) + ').'},
+        {tag: 'FIX', text: 'Cap the funded deal at a percentage that keeps the ticket over break-even, stop paying for placement on items that already rank, run one deal at a time, and swap the blanket discount for a bundle.'}
+      ];
+    }
+    if (k === 'refundHigh'){
+      return [
+        {tag: 'REFUNDS', text: people(M.refundedOrders) + ' refunded orders (' + p1(I.refundRate, 1) +
+            ' of ' + ints(M.orders) + ') = ' + usd(M.refundCost, 2) + ' a month — the 3% line allows ' +
+            people(M.refundedAtLine) + ' orders and ' + usd(M.refundCostAtLine, 2) + ' (' +
+            usd(M.refundCostGapDollars, 2) + ' over).'},
+        {tag: 'ROOM', text: 'At 3% → net payout ' + usd(M.netAtRefundLine, 2) + ' → contribution ' +
+            usd(M.contributionAtRefundLine, 2) + ' (from ' + usd(M.contribution, 2) + '), order margin ' +
+            oPct(M.marginAtRefundLine) + ' (from ' + p1(M.contributionMarginPct, 1) + ').'},
+        {tag: 'FIX', text: 'Seal containers for travel, photograph every bag at hand-off, set item-level refund rules in the app, and contest every chargeback with photo and timestamp inside the window.'}
+      ];
+    }
+    if (k === 'thinData'){
+      return [
+        {tag: 'SIZE', text: ints(M.orders) + ' ' + ordw(M.orders) + ' a month on ' + usd(M.subtotal, 2) +
+            ' subtotal — one order is ' + p1(M.orders > 1e-12 ? 100 / M.orders : null, 1) +
+            ' of the programme, under the 100-order line.'},
+        {tag: 'READ', text: 'commission ' + p1(I.commissionPct, 1) + ' · order margin ' +
+            p1(M.contributionMarginPct, 1) + ' · markup ' + p1(I.markupPct, 1) + ' · deals and placement ' +
+            p1(M.promoSpendPct, 1) + ' · refunded orders ' + p1(I.refundRate, 1) + ' — all five gates pass as arithmetic.'},
+        {tag: 'TEST', text: 'Treat a sub-100-order programme as a test and re-run it once it takes 100 orders a month.'}
+      ];
+    }
+    return [
+      {tag: 'CEILING', text: 'commission ' + p1(I.commissionPct, 1) + ' vs 30% · order margin ' +
+          p1(M.contributionMarginPct, 1) + ' vs 25% · markup ' + p1(I.markupPct, 1) + ' vs 15% · deals and placement ' +
+          p1(M.promoSpendPct, 1) + ' vs 12% · refunded orders ' + p1(I.refundRate, 1) + ' vs 3%.'},
+      {tag: 'LEVERS', text: 'the 25% margin line holds down to ' + oPct(M.maxCommissionAtMargin) + ' commission · ' +
+          oPct(M.minMarkupAtMargin) + ' markup · ' + oPct(M.maxPromoAtMargin) + ' deals+placement · ' +
+          oPct(M.maxRefundAtMargin) + ' refunds · ' + oUsd(M.maxPackagingAtMargin) + ' packaging · ' +
+          oUsd(M.maxFixedFeeAtMargin) + ' program fee · ' + oPct(M.maxFoodCostAtMargin) + ' food cost · ' +
+          oUsd(M.maxDisputeFeeAtMargin) + ' dispute fee · ' + (M.minOrdersAtMargin != null ? ints(M.minOrdersAtMargin) : 'none') + ' orders · ' +
+          oUsd(M.minItemPriceAtMargin) + ' an item.'},
+      {tag: 'WATCH', text: 'monthly contribution ' + usd(M.contribution, 2) + ' · net payout ' +
+          usd(M.netPayout, 2) + ' · subtotal ' + usd(M.subtotal, 2) + ' · ' +
+          p1(M.contributionMarginPct, 1) + ' order margin · ' + usd(M.contribution * 12, 2) +
+          ' a year. Re-run when commission, markup, deals, food cost, packaging or the refund rate moves.'}
+    ];
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: ' + GATE_ALL + '.';
+    var fails = [], I = M.inp;
+    if (!M.g1) fails.push('marketplace commission (' + p1(I.commissionPct, 1) + ' of subtotal vs the 30% line)');
+    if (!M.g2) fails.push('order contribution margin (' + p1(M.contributionMarginPct, 1) + ' of net payout vs the 25% line)');
+    if (!M.g3) fails.push('delivery-menu markup (' + p1(I.markupPct, 1) + ' over in-store vs the 15% line)');
+    if (!M.g4) fails.push('deals & sponsored placement (' + p1(M.promoSpendPct, 1) + ' of subtotal vs the 12% line)');
+    if (!M.g5) fails.push('refunded orders (' + p1(I.refundRate, 1) + ' of orders vs the 3% line)');
+    if (!fails.length){
+      return 'All five gates pass: marketplace commission is ' + p1(I.commissionPct, 1) + ' of the delivery subtotal (line 30%), order contribution margin ' +
+        p1(M.contributionMarginPct, 1) + ' of net payout (line 25%), delivery-menu markup ' + p1(I.markupPct, 1) + ' over in-store (line 15%), deals & sponsored placement ' +
+        p1(M.promoSpendPct, 1) + ' of subtotal (line 12%) and refunded orders ' + p1(I.refundRate, 1) + ' of orders (line 3%).';
+    }
+    return 'Fails: ' + fails.join('; ') + '. Gates: ' + GATE_ALL + '.';
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  function verdictHtml(M){
+    if (!M.ok){
+      return 'A value is out of range. Check that every input sits inside the range the form shows: orders 1–1,000,000 a month (whole), items an order 0.1–100, in-store item price $0.01–$1,000, delivery-menu markup 0–200% over in-store, commission 0–100% of subtotal, deals 0–100% of subtotal, sponsored placement 0–100% of subtotal, refunded orders 0–100% of orders, dispute fee $0–$1,000 a refunded order, food cost 0–100% of the in-store menu price, packaging $0–$1,000 an order and program fee $0–$1,000,000 a month.';
+    }
+    var I = M.inp, k = M.classKey;
+    if (k === 'commissionHigh'){
+      return 'Marketplace commission is <b>' + p1(I.commissionPct, 1) + '</b> of the delivery subtotal — <b>' +
+        usd(M.commission, 2) + '</b> on <b>' + usd(M.subtotal, 2) + '</b>. The 30% line allows <b>' +
+        usd(M.commissionAtLine, 2) + '</b> (<b>' + usd(M.commissionGapDollars, 2) + '</b> a month over).';
+    }
+    if (k === 'marginLow'){
+      return 'Order contribution margin is <b>' + p1(M.contributionMarginPct, 1) + '</b> — <b>' +
+        usd(M.netPayout, 2) + '</b> of net payout less <b>' + usd(M.foodCost, 2) + '</b> of food, <b>' +
+        usd(M.packaging, 2) + '</b> of packaging and <b>' + usd(I.fixedFee, 2) + '</b> of fees = <b>' +
+        usd(M.contribution, 2) + '</b>. The 25% line needs <b>' + usd(M.contributionAtMarginLine, 2) +
+        '</b> (<b>' + usd(M.contributionGapDollars, 2) + '</b> a month short).';
+    }
+    if (k === 'markupLow'){
+      return 'Delivery-menu markup is <b>' + p1(I.markupPct, 1) + '</b> over in-store — <b>' +
+        usd(M.ticket, 2) + '</b> a ticket on <b>' + usd(M.inStoreTicket, 2) + '</b> of in-store food. The 15% line prices the ticket at <b>' +
+        usd(M.ticketAtMarkupLine, 2) + '</b> (<b>' + usd(M.markupDollarsAtLine - M.markupDollars, 2) + '</b> more a month).';
+    }
+    if (k === 'promoHigh'){
+      return 'Deals &amp; sponsored placement are <b>' + p1(M.promoSpendPct, 1) + '</b> of the delivery subtotal — <b>' +
+        usd(M.promoSpend, 2) + '</b> on <b>' + usd(M.subtotal, 2) + '</b>. The 12% line allows <b>' +
+        usd(M.promoSpendAtLine, 2) + '</b> (<b>' + usd(M.promoSpendGapDollars, 2) + '</b> a month over).';
+    }
+    if (k === 'refundHigh'){
+      return 'Refunded orders are <b>' + p1(I.refundRate, 1) + '</b> of orders — <b>' + people(M.refundedOrders) +
+        '</b> orders and <b>' + usd(M.refundCost, 2) + '</b> a month. The 3% line allows <b>' +
+        people(M.refundedAtLine) + '</b> orders (<b>' + usd(M.refundCostGapDollars, 2) + '</b> over).';
+    }
+    if (k === 'thinData'){
+      return 'Only <b>' + ints(M.orders) + '</b> ' + ordw(M.orders) + ' a month — under the 100-order line where one order is <b>' +
+        p1(M.orders > 1e-12 ? 100 / M.orders : null, 1) + '</b> of the programme. The five gates pass as arithmetic.';
+    }
+    return '<b>' + ints(M.orders) + '</b> orders × <b>' + num(I.itemsPerOrder, 1) + '</b> items × <b>' +
+      usd(I.itemPrice, 2) + '</b> in-store × <b>' + num(1 + I.markupPct / 100, 2) + '</b> = <b>' +
+      usd(M.ticket, 2) + '</b> a ticket → <b>' + usd(M.subtotal, 2) + '</b> delivery subtotal → <b>' +
+      usd(M.netPayout, 2) + '</b> net after <b>' + usd(M.take, 2) + '</b> of commission, deals, placement, refunds and fees (<b>' +
+      p1(M.takeRatePct, 1) + '</b>) → <b>' + usd(M.foodCost, 2) + '</b> food and <b>' +
+      usd(M.packaging, 2) + '</b> packaging and <b>' + usd(I.fixedFee, 2) + '</b> fees → <b>' +
+      usd(M.contribution, 2) + '</b> monthly contribution (<b>' + p1(M.contributionMarginPct, 1) +
+      '</b> of net payout, <b>' + usd(M.contributionPerOrder, 2) + '</b> a ticket).';
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5 && M.classKey === 'thinData') return {txt: '5 OF 5 GATES PASS · THIN DATA', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Commission</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var I = M.inp;
+    var r1 = I.commissionPct <= 1e-9 ? 1 : clamp(COMMISSION_LINE / I.commissionPct, 0, 1);
+    var r2 = M.contributionMarginPct == null ? 0 : (M.contributionMarginPct <= 1e-9 ? 0 : clamp(M.contributionMarginPct / MARGIN_LINE, 0, 1));
+    var r3 = I.markupPct <= 1e-9 ? 0 : clamp(I.markupPct / MARKUP_LINE, 0, 1);
+    var r4 = M.promoSpendPct <= 1e-9 ? 1 : clamp(PROMO_LINE / M.promoSpendPct, 0, 1);
+    var r5 = I.refundRate <= 1e-9 ? 1 : clamp(REFUND_LINE / I.refundRate, 0, 1);
+    var rows = [
+      ['Commission', M.g1, r1, p1(I.commissionPct, 1) + ' of subtotal vs 30%'],
+      ['Order contribution margin', M.g2, r2, (M.contributionMarginPct == null ? '—' : p1(M.contributionMarginPct, 1)) + ' of net payout vs 25%'],
+      ['Delivery-menu markup', M.g3, r3, p1(I.markupPct, 1) + ' over in-store vs 15%'],
+      ['Deals & placement', M.g4, r4, p1(M.promoSpendPct, 1) + ' of subtotal vs 12%'],
+      ['Refunded orders', M.g5, r5, p1(I.refundRate, 1) + ' of orders vs 3%']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  // ---- SVG helpers ----
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    var f = fitFs(msg, fs || 11, W - 16);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + f.toFixed(1) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(4.4, fs * maxW / w);
+  }
+  function usdAbbrev(x){
+    if (x == null || !isFinite(x)) return '—';
+    var a = Math.abs(x), neg = x < 0, s;
+    if (a >= 1e15) s = (a / 1e15).toFixed(1) + 'Q';
+    else if (a >= 1e12) s = (a / 1e12).toFixed(1) + 'T';
+    else if (a >= 1e9) s = (a / 1e9).toFixed(1) + 'B';
+    else if (a >= 1e6) s = (a / 1e6).toFixed(1) + 'M';
+    else s = (a / 1e3).toFixed(1) + 'K';
+    return (neg ? '−' : '') + '$' + s;
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73', C_BLUE = '#4a6b8a', C_BROWN = '#8a6a4a', C_TEAL = '#3f6f6a', C_PLUM = '#6a4a6a', C_SLATE = '#5a5a66';
+
+  // ---- chart 1: where the delivery subtotal of one month goes ----
+  function stackBars(M){
+    var base = M.subtotal;
+    function sh(v){ return base > 1e-12 ? v / base * 100 : 0; }
+    return [
+      {label: 'Monthly contribution', v: M.contribution, share: sh(M.contribution), col: C_GREEN},
+      {label: 'Food & beverage cost', v: M.foodCost, share: sh(M.foodCost), col: C_BLUE},
+      {label: 'Marketplace commission', v: M.commission, share: sh(M.commission), col: C_BROWN},
+      {label: 'Deals & discounts', v: M.promoDollars, share: sh(M.promoDollars), col: C_PLUM},
+      {label: 'Sponsored placement', v: M.placementDollars, share: sh(M.placementDollars), col: C_TEAL},
+      {label: 'Refunds & dispute fees', v: M.refundDollars + M.disputeFees, share: sh(M.refundDollars + M.disputeFees), col: C_AMBER},
+      {label: 'Packaging & disposables', v: M.packaging, share: sh(M.packaging), col: C_GREY},
+      {label: 'Tablet, integration & program fee', v: M.inp.fixedFee, share: sh(M.inp.fixedFee), col: C_SLATE}
+    ];
+  }
+
+  function stackSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 226 : 274;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see where the delivery subtotal of one month goes.', compact ? 10 : 11);
+    var bars = stackBars(M);
+    var fsT = compact ? 6.8 : 9.6, fsL = compact ? 7.4 : 9.6, fsV = compact ? 6.4 : 8.8;
+    var pie = M.subtotal;
+    var pieLab = usd(pie, 2);
+    if (pieLab.length > 18) pieLab = usdAbbrev(pie);
+    var title = 'WHERE THE ' + pieLab + ' OF DELIVERY SUBTOTAL GOES — CONTRIBUTION, FOOD, COMMISSION, DEALS, PLACEMENT, REFUNDS, PACKAGING AND FEES';
+    var y0 = compact ? 24 : 32, y1 = H - (compact ? 6 : 8);
+    var rowH = (y1 - y0) / bars.length;
+    var labelX = compact ? 5 : 6;
+    var barL = compact ? 124 : 196;
+    var barR = compact ? 250 : 470;
+    var valR = compact ? 336 : 616;
+    var maxAbs = 0;
+    bars.forEach(function(b){ var a = Math.abs(b.v); if (a > maxAbs) maxAbs = a; });
+    if (maxAbs < 1e-12) maxAbs = 1;
+    var s = svgOpen(W, H, title + ' — ' + bars.map(function(b){ return b.label + ' ' + usd(b.v, 2); }).join('; '));
+    s += txt(labelX, compact ? 13 : 16, title, fitFs(title, fsT, (W - 12) * 0.93), '#8e8981');
+    bars.forEach(function(b, i){
+      var yc = y0 + rowH * i + rowH * 0.62;
+      var bh = Math.max(compact ? 5 : 8, rowH * (compact ? 0.46 : 0.42));
+      var by = y0 + rowH * i + (rowH - bh) / 2;
+      var lfs = fitFs(b.label, fsL, barL - labelX - 4);
+      s += txt(labelX, by + bh / 2 + lfs * 0.35, b.label, lfs, C_DARK);
+      s += '<rect x="' + barL + '" y="' + by.toFixed(1) + '" width="' + (barR - barL) + '" height="' + bh.toFixed(1) + '" fill="#f3f1ec" stroke="#e3ded5" stroke-width="0.5"></rect>';
+      var w = Math.abs(b.v) / maxAbs * (barR - barL);
+      if (w > 0.1){
+        s += '<rect x="' + barL + '" y="' + by.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + (b.v < 0 ? C_RED : b.col) + '"></rect>';
+      }
+      var vlab = usd(b.v, 2) + ' · ' + p1(b.share, 1);
+      var fv = fitFs(vlab, fsV, valR - barR - 2);
+      if (tw(vlab, fv) > valR - barR - 2 + 0.01){
+        vlab = usdAbbrev(b.v) + ' · ' + p1(b.share, 1);
+        fv = fitFs(vlab, fsV, valR - barR - 2);
+      }
+      s += txt(valR, by + bh / 2 + fv * 0.35, vlab, fv, '#2d2d33', 'end');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function moneyNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see where the delivery subtotal of one month goes.';
+    var base = M.subtotal;
+    function sh(x){ return base > 1e-12 ? p1(x / base * 100, 1) : '—'; }
+    var rc = M.refundDollars + M.disputeFees;
+    return 'Across the ' + usd(base, 2) + ' of delivery subtotal the split is ' + usd(M.contribution, 2) + ' of monthly contribution (' +
+      sh(M.contribution) + '), ' + usd(M.foodCost, 2) + ' of food and beverage (' + sh(M.foodCost) + '), ' +
+      usd(M.commission, 2) + ' of marketplace commission (' + sh(M.commission) + '), ' + usd(M.promoDollars, 2) +
+      ' of deals and discounts (' + sh(M.promoDollars) + '), ' + usd(M.placementDollars, 2) + ' of sponsored placement (' +
+      sh(M.placementDollars) + '), ' + usd(rc, 2) + ' of refunds and dispute fees (' + sh(rc) + '), ' +
+      usd(M.packaging, 2) + ' of packaging (' + sh(M.packaging) + ') and ' + usd(M.inp.fixedFee, 2) +
+      ' of program fees (' + sh(M.inp.fixedFee) + '). Contribution is ' + p1(M.contributionMarginPct, 1) + ' of ' +
+      usd(M.netPayout, 2) + ' of net payout (' + usd(M.contributionPerOrder, 2) + ' a ticket); the ' +
+      usd(M.inStoreEquivalent, 2) + ' of the same food at in-store menu prices would have been ' +
+      usd(M.markupDollars, 2) + ' lighter before the apps took their cut.';
+  }
+
+  // ---- chart 2: monthly contribution at each delivery-menu markup ----
+  function ladderSvg(M, opt){
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 196 : 236;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see monthly contribution at each delivery-menu markup.', compact ? 10 : 11);
+    var rows = M.ladder;
+    var maxAbs = 0;
+    rows.forEach(function(r){ var a = Math.abs(r.contribution); if (a > maxAbs) maxAbs = a; });
+    if (maxAbs < 1e-12) maxAbs = 1;
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 5.8 : 8.4, fsN = compact ? 6.4 : 9, fsD = compact ? 5.6 : 7.8;
+    var pad = compact ? 4 : 8;
+    var colW = (W - pad * 2) / rows.length;
+    var bw = Math.min(colW * 0.56, compact ? 26 : 54);
+    var yTop = compact ? 30 : 38;
+    var yBase = H - (compact ? 34 : 40);
+    var title = 'MONTHLY CONTRIBUTION AT EACH DELIVERY-MENU MARKUP — YOUR ' + num(M.inp.markupPct, 1) + '% IS AMBER';
+    var aria = 'Monthly contribution at each delivery-menu markup over the in-store menu price: ';
+    rows.forEach(function(r){
+      aria += vlab(r.v) + '% ' + usd(r.contribution, 2) + ' contribution' + (r.yours ? ' (yours)' : '') + '; ';
+    });
+    var s = svgOpen(W, H, aria);
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, (W - 12) * 0.93), '#8e8981');
+    s += '<line x1="' + pad + '" y1="' + yBase + '" x2="' + (W - pad) + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    rows.forEach(function(r, i){
+      var cx = pad + colW * (i + 0.5);
+      var bx = cx - bw / 2;
+      var h = clamp(Math.abs(r.contribution) / maxAbs, 0, 1) * (yBase - yTop);
+      s += '<rect x="' + bx.toFixed(1) + '" y="' + yTop + '" width="' + bw.toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#f3f1ec" stroke="#e3ded5" stroke-width="0.5"></rect>';
+      var col = r.yours ? C_AMBER : (r.clear ? C_GREEN : C_RED);
+      if (h > 0.1){
+        s += '<rect x="' + bx.toFixed(1) + '" y="' + (yBase - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + col + '"></rect>';
+      }
+      var vlabStr = usd(r.contribution, 2);
+      var fv = fitFs(vlabStr, fsV, colW - 4);
+      if (tw(vlabStr, fv) > colW - 4 + 0.01){
+        vlabStr = usdAbbrev(r.contribution);
+        fv = fitFs(vlabStr, fsV, colW - 4);
+      }
+      var ny = Math.max(yTop - 2, yBase - h - (compact ? 3 : 4));
+      s += txt(cx, ny, vlabStr, fv, r.contribution < 0 ? C_RED : '#2d2d33', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 10 : 13), vlab(r.v) + '%', fsN, '#2d2d33', 'middle');
+      var rlab2 = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var fd = fitFs(rlab2, fsD, colW - 3);
+      s += txt(cx, yBase + (compact ? 20 : 25), rlab2, fd, '#8e8981', 'middle');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function dialNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see monthly contribution at each delivery-menu markup.';
+    var bits = [];
+    M.ladder.forEach(function(r){
+      bits.push(num(r.v, 1) + '% → ' + usd(r.contribution, 2) + ' contribution, ' +
+        p1(r.contributionMarginPct, 1) + ' order margin' + (r.yours ? ' (yours)' : ''));
+    });
+    return 'Monthly contribution at each delivery-menu markup over the in-store menu price, holding the orders, the items and the in-store price, the commission, the deals, the placement, the refunds and dispute fee, the food cost, the packaging, the program fee and the item count as entered: ' +
+      bits.join('; ') + '. Green bars clear all five gates at that markup; red bars fall short; the amber bar is your ' +
+      p1(M.inp.markupPct, 1) + ' markup.';
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + (r.yours ? '<b>' + esc(vlab(r.v)) + '%</b>' : esc(vlab(r.v)) + '%') +
+        '</td><td class="hide-sm">' + esc(usd(r.ticket, 2)) +
+        '</td><td class="hide-sm">' + esc(r.contributionMarginPct != null ? p1(r.contributionMarginPct, 1) : '—') +
+        '</td><td>' + esc(usd(r.contribution, 2)) + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the delivery-menu markup ladder.';
+    var yours = null;
+    M.ladder.forEach(function(r){ if (r.yours) yours = r; });
+    if (!yours) return '';
+    return 'The same delivery programme at every delivery-menu markup from 0% to 40% over in-store, plus the ' +
+      p1(M.inp.markupPct, 1) + ' you entered. Ticket = items × item price × (1 + markup %); delivery subtotal = orders × ticket; ' +
+      'commission, deals and placement = subtotal × their %; refunds = orders × refunded % × ticket; net payout = subtotal − commission − deals − ' +
+      'placement − refunds − dispute fees; food cost = in-store equivalent × food cost %; contribution = net payout − food − packaging − program fee. ' +
+      'A row is CLEAR while commission is 30% of subtotal or less, order contribution margin 25% of net payout or more, delivery-menu markup 15% or more, ' +
+      'deals and placement 12% of subtotal or less and refunded orders 3% or less. YOURS is the ' + p1(M.inp.markupPct, 1) +
+      ' markup you entered: ' + usd(yours.contribution, 2) + ' of monthly contribution and a ' +
+      p1(yours.contributionMarginPct, 1) + ' order margin.';
+  }
+
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ledger.forEach(function(r){
+      var sign = (r[4] === 'net' ? 'net' : (r[4] === 'plus' ? '+' : (r[4] === 'base' ? 'base' : '−')));
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) +
+        '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + sign + '</td></tr>';
+    });
+    return out;
+  }
+
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the monthly delivery P&L.';
+    var I = M.inp;
+    return 'The month at ' + ints(M.orders) + ' orders and a ' + usd(M.ticket, 2) + ' delivery ticket (' +
+      num(I.itemsPerOrder, 1) + ' items × ' + usd(I.itemPrice, 2) + ' in-store × ' + num(1 + I.markupPct / 100, 2) +
+      ') = ' + usd(M.subtotal, 2) + ' of delivery subtotal. Commission ' + usd(M.commission, 2) + ', deals ' +
+      usd(M.promoDollars, 2) + ', placement ' + usd(M.placementDollars, 2) + ', refunds ' +
+      usd(M.refundDollars, 2) + ' and dispute fees ' + usd(M.disputeFees, 2) + ' leave ' +
+      usd(M.netPayout, 2) + ' of net payout. Food ' + usd(M.foodCost, 2) + ', packaging ' +
+      usd(M.packaging, 2) + ' and the ' + usd(I.fixedFee, 2) + ' program fee leave ' +
+      usd(M.contribution, 2) + ' of monthly contribution (' + p1(M.contributionMarginPct, 1) +
+      ' of net payout, ' + usd(M.contributionPerOrder, 2) + ' a ticket).';
+  }
+
+  function unitHtml(M){
+    if (!M.ok) return '<tr><td colspan="2">—</td></tr>';
+    var out = '';
+    M.unitRows.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function unitNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the unit economics.';
+    var I = M.inp;
+    return ints(M.orders) + ' orders × ' + num(I.itemsPerOrder, 1) + ' items × ' + usd(I.itemPrice, 2) +
+      ' in-store × ' + num(1 + I.markupPct / 100, 2) + ' = ' + usd(M.ticket, 2) + ' a ticket → ' +
+      usd(M.subtotal, 2) + ' of delivery subtotal. Net payout ' + usd(M.netPayout, 2) + ' − food ' +
+      usd(M.foodCost, 2) + ' − packaging ' + usd(M.packaging, 2) + ' − fee ' + usd(I.fixedFee, 2) +
+      ' = ' + usd(M.contribution, 2) + ' monthly contribution (' + p1(M.contributionMarginPct, 1) +
+      ' of net payout). The 25% margin line holds down to ' + optPct(M, 'maxCommissionAtMargin') + ' commission or ' +
+      optPct(M, 'minMarkupAtMargin') + ' delivery-menu markup.';
+  }
+
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    M.levers.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function leverNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the order-margin levers.';
+    var I = M.inp;
+    return 'Each lever is solved at the 25% contribution-margin line with everything else as entered. The line holds with an in-store item price of at least ' +
+      optUsd(M, 'minItemPriceAtMargin') + ' (you are at ' + usd(I.itemPrice, 2) + '), at least ' +
+      optPeople(M, 'minOrdersAtMargin') + ' orders a month (you are at ' + ints(M.orders) + '), commission at most ' +
+      optPct(M, 'maxCommissionAtMargin') + ' (you are at ' + p1(I.commissionPct, 1) + '), delivery-menu markup at least ' +
+      optPct(M, 'minMarkupAtMargin') + ' (you are at ' + p1(I.markupPct, 1) + '), deals and placement at most ' +
+      optPct(M, 'maxPromoAtMargin') + ' (you are at ' + p1(M.promoSpendPct, 1) + '), refunded orders at most ' +
+      optPct(M, 'maxRefundAtMargin') + ' (you are at ' + p1(I.refundRate, 1) + '), packaging at most ' +
+      optUsd(M, 'maxPackagingAtMargin') + ' an order (you are at ' + usd(I.packagingPerOrder, 2) + '), the program fee at most ' +
+      optUsd(M, 'maxFixedFeeAtMargin') + ' a month (you are at ' + usd(I.fixedFee, 2) + '), food cost at most ' +
+      optPct(M, 'maxFoodCostAtMargin') + ' of in-store (you are at ' + p1(I.foodCostPct, 1) + ') and the dispute fee at most ' +
+      optUsd(M, 'maxDisputeFeeAtMargin') + ' a refunded order (you are at ' + usd(I.disputeFee, 2) + ').';
+  }
+
+  // ---- share, JSON, CSV, Markdown ----
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'third-party-delivery-commission-menu-markup-profit-calculator', version: '2026-12-28',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {commissionLinePct: COMMISSION_LINE, contributionMarginLinePct: MARGIN_LINE,
+      markupLinePct: MARKUP_LINE, promoLinePct: PROMO_LINE, refundLinePct: REFUND_LINE,
+      minMonthlyOrders: MIN_MONTHLY_ORDERS};
+    o.outputs = {
+      orders: M.orders, itemsPerOrder: r4(M.itemsPerOrder), itemPrice: r4(M.itemPrice),
+      inStoreTicket: r4(M.inStoreTicket), ticket: r4(M.ticket), subtotal: r2(M.subtotal),
+      inStoreEquivalent: r2(M.inStoreEquivalent), markupDollars: r2(M.markupDollars),
+      markupPerOrder: r4(M.markupPerOrder),
+      commission: r2(M.commission), promoDollars: r2(M.promoDollars), placementDollars: r2(M.placementDollars),
+      promoSpend: r2(M.promoSpend), promoSpendPct: r4(M.promoSpendPct),
+      refundedOrders: r4(M.refundedOrders), refundDollars: r2(M.refundDollars), disputeFees: r2(M.disputeFees),
+      refundCost: r2(M.refundCost), take: r2(M.take), takeRatePct: r4(M.takeRatePct), netPayout: r2(M.netPayout),
+      keepRatePct: r4(M.keepRatePct), foodCost: r2(M.foodCost), packaging: r2(M.packaging),
+      contribution: r2(M.contribution), contributionMarginPct: r4(M.contributionMarginPct),
+      contributionPerOrder: r4(M.contributionPerOrder), commissionPerOrder: r4(M.commissionPerOrder),
+      netPerOrder: r4(M.netPerOrder), takePerOrder: r4(M.takePerOrder), foodPerOrder: r4(M.foodPerOrder),
+      refundCostPerOrder: r4(M.refundCostPerOrder),
+      commissionAtLine: r2(M.commissionAtLine), commissionGapDollars: r2(M.commissionGapDollars),
+      commissionGapPoints: r4(M.commissionGapPoints),
+      contributionAtMarginLine: r2(M.contributionAtMarginLine), contributionGapDollars: r2(M.contributionGapDollars),
+      marginGapPoints: r4(M.marginGapPoints),
+      markupGapPoints: r4(M.markupGapPoints), ticketAtMarkupLine: r4(M.ticketAtMarkupLine),
+      subtotalAtMarkupLine: r2(M.subtotalAtMarkupLine), markupDollarsAtLine: r2(M.markupDollarsAtLine),
+      promoSpendAtLine: r2(M.promoSpendAtLine), promoSpendGapDollars: r2(M.promoSpendGapDollars),
+      promoSpendGapPoints: r4(M.promoSpendGapPoints),
+      refundedAtLine: r4(M.refundedAtLine), refundAtLineDollars: r2(M.refundAtLineDollars),
+      refundCostAtLine: r2(M.refundCostAtLine), refundGapOrders: r4(M.refundGapOrders),
+      refundGapDollars: r2(M.refundGapDollars), refundCostGapDollars: r2(M.refundCostGapDollars),
+      refundGapPoints: r4(M.refundGapPoints),
+      contributionAtCommissionLine: r2(M.contributionAtCommissionLine), marginAtCommissionLine: r4(M.marginAtCommissionLine),
+      netAtCommissionLine: r2(M.netAtCommissionLine),
+      contributionAtMarkupLine: r2(M.contributionAtMarkupLine), marginAtMarkupLine: r4(M.marginAtMarkupLine),
+      netAtMarkupLine: r2(M.netAtMarkupLine),
+      contributionAtPromoLine: r2(M.contributionAtPromoLine), marginAtPromoLine: r4(M.marginAtPromoLine),
+      netAtPromoLine: r2(M.netAtPromoLine),
+      contributionAtRefundLine: r2(M.contributionAtRefundLine), marginAtRefundLine: r4(M.marginAtRefundLine),
+      netAtRefundLine: r2(M.netAtRefundLine),
+      minItemPriceAtMargin: r4(M.minItemPriceAtMargin), minOrdersAtMargin: r4(M.minOrdersAtMargin),
+      maxCommissionAtMargin: r4(M.maxCommissionAtMargin), minMarkupAtMargin: r4(M.minMarkupAtMargin),
+      maxPromoAtMargin: r4(M.maxPromoAtMargin), maxRefundAtMargin: r4(M.maxRefundAtMargin),
+      maxPackagingAtMargin: r4(M.maxPackagingAtMargin), maxFixedFeeAtMargin: r2(M.maxFixedFeeAtMargin),
+      maxFoodCostAtMargin: r4(M.maxFoodCostAtMargin), maxDisputeFeeAtMargin: r4(M.maxDisputeFeeAtMargin),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {commission: M.g1, contributionMargin: M.g2, menuMarkup: M.g3, dealsPlacement: M.g4, refundedOrders: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {markupPct: r4(r.v), ticket: r4(r.ticket), subtotal: r2(r.subtotal), netPayout: r2(r.netPayout),
+        contribution: r2(r.contribution), contributionMarginPct: r4(r.contributionMarginPct),
+        markupDollars: r2(r.markupDollars), clear: r.clear, yours: r.yours, gates: r.gates};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST) return '';
+    var M = LAST, L = [];
+    L.push('Third-party delivery commission, menu-markup & order-profit calculator — Madae Studio');
+    L.push('');
+    L.push('metric,value');
+    function row(k, v){ L.push(k + ',' + v); }
+    if (!M.ok){ row('inputs', 'incomplete'); return L.join('\n'); }
+    FIELD_IDS.forEach(function(id){ row(id, M.inp[id]); });
+    function f4(x){ return x == null ? '' : x.toFixed(4); }
+    function f2(x){ return x == null ? '' : x.toFixed(2); }
+    row('orders', M.orders); row('items_per_order', f4(M.itemsPerOrder)); row('item_price', f4(M.itemPrice));
+    row('in_store_ticket', f4(M.inStoreTicket)); row('ticket', f4(M.ticket)); row('subtotal', f2(M.subtotal));
+    row('in_store_equivalent', f2(M.inStoreEquivalent)); row('markup_dollars', f2(M.markupDollars));
+    row('markup_per_order', f4(M.markupPerOrder));
+    row('commission', f2(M.commission)); row('promo_dollars', f2(M.promoDollars));
+    row('placement_dollars', f2(M.placementDollars)); row('promo_spend', f2(M.promoSpend));
+    row('promo_spend_pct', f4(M.promoSpendPct)); row('refunded_orders', f4(M.refundedOrders));
+    row('refund_dollars', f2(M.refundDollars)); row('dispute_fees', f2(M.disputeFees));
+    row('refund_cost', f2(M.refundCost)); row('take', f2(M.take)); row('take_rate_pct', f4(M.takeRatePct));
+    row('net_payout', f2(M.netPayout)); row('keep_rate_pct', f4(M.keepRatePct)); row('food_cost', f2(M.foodCost));
+    row('packaging', f2(M.packaging)); row('fixed_fee', f2(M.inp.fixedFee)); row('contribution', f2(M.contribution));
+    row('contribution_margin_pct', f4(M.contributionMarginPct)); row('contribution_per_order', f4(M.contributionPerOrder));
+    row('commission_per_order', f4(M.commissionPerOrder)); row('net_per_order', f4(M.netPerOrder));
+    row('take_per_order', f4(M.takePerOrder)); row('food_per_order', f4(M.foodPerOrder));
+    row('refund_cost_per_order', f4(M.refundCostPerOrder));
+    row('commission_at_line', f2(M.commissionAtLine)); row('commission_gap_dollars', f2(M.commissionGapDollars));
+    row('commission_gap_points', f4(M.commissionGapPoints));
+    row('contribution_at_margin_line', f2(M.contributionAtMarginLine));
+    row('contribution_gap_dollars', f2(M.contributionGapDollars)); row('margin_gap_points', f4(M.marginGapPoints));
+    row('markup_gap_points', f4(M.markupGapPoints)); row('ticket_at_markup_line', f4(M.ticketAtMarkupLine));
+    row('subtotal_at_markup_line', f2(M.subtotalAtMarkupLine)); row('markup_dollars_at_line', f2(M.markupDollarsAtLine));
+    row('promo_spend_at_line', f2(M.promoSpendAtLine)); row('promo_spend_gap_dollars', f2(M.promoSpendGapDollars));
+    row('promo_spend_gap_points', f4(M.promoSpendGapPoints));
+    row('refunded_at_line', f4(M.refundedAtLine)); row('refund_at_line_dollars', f2(M.refundAtLineDollars));
+    row('refund_cost_at_line', f2(M.refundCostAtLine)); row('refund_gap_orders', f4(M.refundGapOrders));
+    row('refund_gap_dollars', f2(M.refundGapDollars)); row('refund_cost_gap_dollars', f2(M.refundCostGapDollars));
+    row('refund_gap_points', f4(M.refundGapPoints));
+    row('contribution_at_commission_line', f2(M.contributionAtCommissionLine));
+    row('margin_at_commission_line', f4(M.marginAtCommissionLine)); row('net_at_commission_line', f2(M.netAtCommissionLine));
+    row('contribution_at_markup_line', f2(M.contributionAtMarkupLine));
+    row('margin_at_markup_line', f4(M.marginAtMarkupLine)); row('net_at_markup_line', f2(M.netAtMarkupLine));
+    row('contribution_at_promo_line', f2(M.contributionAtPromoLine));
+    row('margin_at_promo_line', f4(M.marginAtPromoLine)); row('net_at_promo_line', f2(M.netAtPromoLine));
+    row('contribution_at_refund_line', f2(M.contributionAtRefundLine));
+    row('margin_at_refund_line', f4(M.marginAtRefundLine)); row('net_at_refund_line', f2(M.netAtRefundLine));
+    row('min_item_price_at_margin', f4(M.minItemPriceAtMargin)); row('min_orders_at_margin', f4(M.minOrdersAtMargin));
+    row('max_commission_at_margin', f4(M.maxCommissionAtMargin)); row('min_markup_at_margin', f4(M.minMarkupAtMargin));
+    row('max_promo_at_margin', f4(M.maxPromoAtMargin)); row('max_refund_at_margin', f4(M.maxRefundAtMargin));
+    row('max_packaging_at_margin', f4(M.maxPackagingAtMargin)); row('max_fixed_fee_at_margin', f2(M.maxFixedFeeAtMargin));
+    row('max_food_cost_at_margin', f4(M.maxFoodCostAtMargin)); row('max_dispute_fee_at_margin', f4(M.maxDisputeFeeAtMargin));
+    row('gates_passed', M.gates);
+    row('verdict', '"' + (M.verdict ? M.verdict.pill : '') + '"');
+    L.push('');
+    L.push('markup_pct,ticket,contribution_margin_pct,contribution,read');
+    M.ladder.forEach(function(r){
+      L.push([r.v.toFixed(2), r.ticket.toFixed(2),
+        r.contributionMarginPct == null ? '' : r.contributionMarginPct.toFixed(4),
+        r.contribution.toFixed(2), r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')].join(','));
+    });
+    L.push('');
+    L.push('line,month,per_order,pct_of_subtotal,sign');
+    M.ledger.forEach(function(r){
+      function numf(s){ return (s.replace(/[$,+−]/g, function(ch){ return ch === '−' ? '-' : ''; }).replace(/,/g, '') || '0'); }
+      L.push(['"' + r[0].replace(/"/g, '""') + '"', numf(r[1]), numf(r[2]), r[3].replace('%', ''), r[4]].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST) return '';
+    var M = LAST, I = M.inp, L = [];
+    if (!M.ok) return '**Third-party delivery commission, menu-markup & order-profit calculator — inputs incomplete**';
+    L.push('**Delivery programme: ' + ints(M.orders) + ' orders a month × ' + I.itemsPerOrder + ' items × $' + I.itemPrice +
+      ' in-store × ' + (1 + I.markupPct / 100).toFixed(2) + ' delivery markup ($' + M.ticket.toFixed(2) + ' a ticket) · ' +
+      I.commissionPct + '% commission · ' + I.promoRate + '% deals + ' + I.placementPct + '% placement · ' +
+      I.refundRate + '% refunded orders ($' + I.disputeFee + ' dispute fee) · ' + I.foodCostPct +
+      '% food cost · $' + I.packagingPerOrder + ' packaging · $' + I.fixedFee + ' program fee**');
+    L.push('');
+    L.push('- ' + usd(M.subtotal, 2) + ' delivery subtotal → ' + usd(M.netPayout, 2) + ' net payout (' + p1(M.keepRatePct, 1) +
+      ') → ' + usd(M.foodCost, 2) + ' food, ' + usd(M.packaging, 2) + ' packaging, ' + usd(I.fixedFee, 2) + ' fee → **monthly contribution ' +
+      usd(M.contribution, 2) + '** (' + p1(M.contributionMarginPct, 1) + ' of net payout, ' + usd(M.contributionPerOrder, 2) + ' a ticket)');
+    L.push('- Commission ' + usd(M.commission, 2) + ' (' + p1(I.commissionPct, 1) + ' of subtotal, line 30%) · deals & placement ' +
+      usd(M.promoSpend, 2) + ' (' + p1(M.promoSpendPct, 1) + ', line 12%) · refunded orders ' + people(M.refundedOrders) + ' (line 3%) · markup ' +
+      p1(I.markupPct, 1) + ' (line 15%)'); 
+    L.push('- **Verdict: ' + (M.verdict ? M.verdict.pill : '—') + '** (' + M.gates + ' of 5 gates)');
+    L.push('');
+    L.push('**Delivery-menu markup ladder**');
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      L.push('- ' + num(r.v, 1) + '% markup: ' + usd(r.ticket, 2) + ' ticket · ' + usd(r.contribution, 2) + ' monthly contribution · ' +
+        p1(r.contributionMarginPct, 1) + ' order margin · ' + read);
+    });
+    L.push('');
+    L.push('**Fix #1 — ' + (M.fix ? M.fix.title : '') + '**');
+    if (M.fix) L.push(M.fix.text);
+    (M.checklist || []).forEach(function(c, i){ L.push((i + 1) + '. ' + c.tag + ' — ' + c.text); });
+    L.push('Watch: ' + (M.fix ? M.fix.watch : '—'));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    L.push('Free third-party delivery commission, menu-markup & order-profit calculator — https://hmadae.github.io/tools/third-party-delivery-commission-menu-markup-profit-calculator.html');
+    return L.join('\n');
+  }
+
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 2800);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy failed — select the text and copy it manually.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){ var el = $(id); if (el && c[id] != null) el.value = c[id]; });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  var STAT_IDS = ['st-contrib', 'st-contrib-s', 'st-margin', 'st-margin-s', 'st-net', 'st-net-s',
+    'st-take', 'st-take-s', 'st-ticket', 'st-ticket-s', 'st-commission', 'st-commission-s', 'st-promo', 'st-promo-s',
+    'st-refund', 'st-refund-s'];
+
+  function renderAllEmpty(){
+    STAT_IDS.forEach(function(id){ setText(id, '—'); });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var v = M.verdict;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+      var gp0 = gatePill(M);
+      setText('gate-pill', gp0.txt); setCls('gate-pill', 'pill ' + gp0.cls);
+      setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+      setHtml('stack-chart', stackSvg(M, {compact: false})); setText('stack-note', moneyNote(M));
+      setHtml('seq-chart', ladderSvg(M, {compact: false})); setText('seq-note', dialNote(M));
+      setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+      setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+      setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+      setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+      setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M)); setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, stackSvg(M, {compact: false}), ladderSvg(M, {compact: false}));
+      return;
+    }
+
+    setText('st-contrib', usd(M.contribution, 2));
+    setText('st-contrib-s', usd(M.netPayout, 2) + ' net payout − ' + usd(M.foodCost, 2) + ' food − ' +
+      usd(M.packaging, 2) + ' packaging − ' + usd(M.inp.fixedFee, 2) + ' fee · ' + usd(M.contributionPerOrder, 2) +
+      ' a ticket · ' + usd(M.contribution * 12, 2) + ' a year');
+    setCls('stat-contrib', 'stat ' + (M.contribution >= 0 ? 'is-pos' : 'is-neg'));
+
+    setText('st-margin', p1(M.contributionMarginPct, 1));
+    setText('st-margin-s', usd(M.contribution, 2) + ' ÷ ' + usd(M.netPayout, 2) + ' net payout · line 25%');
+    setCls('stat-margin', 'stat ' + (M.g2 ? 'is-pos' : 'is-neg'));
+
+    setText('st-net', usd(M.netPayout, 2));
+    setText('st-net-s', usd(M.subtotal, 2) + ' subtotal − ' + usd(M.take, 2) + ' commission, deals, placement, refunds & fees · ' +
+      p1(M.keepRatePct, 1) + ' kept');
+    setCls('stat-net', 'stat');
+
+    setText('st-take', p1(M.takeRatePct, 1));
+    setText('st-take-s', usd(M.take, 2) + ' of ' + usd(M.subtotal, 2) + ' subtotal · ' + usd(M.takePerOrder, 2) + ' a ticket');
+    setCls('stat-take', 'stat');
+
+    setText('st-ticket', usd(M.ticket, 2));
+    setText('st-ticket-s', num(M.inp.itemsPerOrder, 1) + ' items × ' + usd(M.inp.itemPrice, 2) + ' in-store × ' +
+      num(1 + M.inp.markupPct / 100, 2) + ' · in-store ' + usd(M.inStoreTicket, 2));
+    setCls('stat-ticket', 'stat');
+
+    setText('st-commission', p1(M.inp.commissionPct, 1));
+    setText('st-commission-s', usd(M.commission, 2) + ' a month · ' + usd(M.commissionPerOrder, 2) + ' a ticket · line 30%');
+    setCls('stat-commission', 'stat ' + (M.g1 ? 'is-pos' : 'is-neg'));
+
+    setText('st-promo', p1(M.promoSpendPct, 1));
+    setText('st-promo-s', usd(M.promoSpend, 2) + ' of ' + usd(M.subtotal, 2) + ' subtotal (' + p1(M.inp.promoRate, 1) +
+      ' deals + ' + p1(M.inp.placementPct, 1) + ' placement) · line 12%');
+    setCls('stat-promo', 'stat ' + (M.g4 ? 'is-pos' : 'is-neg'));
+
+    setText('st-refund', p1(M.inp.refundRate, 1));
+    setText('st-refund-s', people(M.refundedOrders) + ' orders · ' + usd(M.refundCost, 2) + ' a month incl. ' +
+      usd(M.disputeFees, 2) + ' dispute fees · line 3%');
+    setCls('stat-refund', 'stat ' + (M.g5 ? 'is-pos' : 'is-neg'));
+
+    setText('verdict-pill', v.pill); setCls('verdict-pill', 'pill ' + v.cls); setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setText('gate-pill', gp.txt); setCls('gate-pill', 'pill ' + gp.cls);
+    setHtml('gate-rows', gateRowsHtml(M)); setText('gate-text', gateText(M));
+
+    var host = $('stack-chart');
+    var compact = (host && host.clientWidth && host.clientWidth < 400);
+    setHtml('stack-chart', stackSvg(M, {compact: compact})); setText('stack-note', moneyNote(M));
+    setHtml('seq-chart', ladderSvg(M, {compact: compact})); setText('seq-note', dialNote(M));
+
+    setHtml('ladder-body', ladderHtml(M)); setText('ladder-note', ladderNote(M));
+    setHtml('ledger-body', ledgerHtml(M)); setText('ledger-note', ledgerNote(M));
+    setHtml('unit-body', unitHtml(M)); setText('unit-note', unitNote(M));
+    setHtml('lever-body', leverHtml(M)); setText('lever-note', leverNote(M));
+
+    setText('fix-pill', M.fix.tag); setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-title', M.fix.title); setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, stackSvg(M, {compact: false}), ladderSvg(M, {compact: false}));
+  }
+
+  function printLedgerRows(M){
+    var orders = M.orders;
+    function per(v){ return orders > 0 ? usd(v / orders, 2) : '—'; }
+    return [
+      ['Delivery-menu subtotal', usd(M.subtotal, 2), per(M.subtotal), shareOf(M, M.subtotal)],
+      ['Marketplace commission', usd(M.commission, 2), per(M.commission), shareOf(M, M.commission)],
+      ['Deals & discounts', usd(M.promoDollars, 2), per(M.promoDollars), shareOf(M, M.promoDollars)],
+      ['Sponsored placement', usd(M.placementDollars, 2), per(M.placementDollars), shareOf(M, M.placementDollars)],
+      ['Refunds', usd(M.refundDollars, 2), per(M.refundDollars), shareOf(M, M.refundDollars)],
+      ['Chargeback & dispute fees', usd(M.disputeFees, 2), per(M.disputeFees), shareOf(M, M.disputeFees)],
+      ['Net marketplace payout', usd(M.netPayout, 2), per(M.netPayout), shareOf(M, M.netPayout)],
+      ['Food & beverage cost', usd(M.foodCost, 2), per(M.foodCost), shareOf(M, M.foodCost)],
+      ['Packaging & disposables', usd(M.packaging, 2), per(M.packaging), shareOf(M, M.packaging)],
+      ['Tablet, integration & program fee', usd(M.inp.fixedFee, 2), per(M.inp.fixedFee), shareOf(M, M.inp.fixedFee)],
+      ['Monthly contribution', usd(M.contribution, 2), per(M.contribution), shareOf(M, M.contribution)],
+      ['In-store equivalent subtotal (memo)', usd(M.inStoreEquivalent, 2), per(M.inStoreEquivalent), shareOf(M, M.inStoreEquivalent)],
+      ['Delivery-menu markup (memo)', usd(M.markupDollars, 2), per(M.markupDollars), shareOf(M, M.markupDollars)],
+      ['Marketplace take (memo)', usd(M.take, 2), per(M.take), shareOf(M, M.take)],
+      ['Refund cost (memo)', usd(M.refundCost, 2), per(M.refundCost), shareOf(M, M.refundCost)]
+    ];
+  }
+
+  function renderPrint(M, stackHtml, ladderHtmlStr){
+    if (!M.ok){
+      setText('pr-meta', 'Inputs incomplete');
+      setHtml('pr-in', ''); setHtml('pr-out', ''); setHtml('pr-verdict', '—');
+      setHtml('pr-stack', ''); setHtml('pr-seq', '');
+      setHtml('pr-ledger', ''); setHtml('pr-ladder', ''); setHtml('pr-unit', ''); setHtml('pr-lever', '');
+      setHtml('pr-fix', '—'); setHtml('pr-check', '');
+      return;
+    }
+    var I = M.inp;
+    var inRows = [
+      ['Orders / items / in-store price', ints(I.orders) + ' / ' + num(I.itemsPerOrder, 1) + ' / ' + usd(I.itemPrice, 2)],
+      ['Delivery markup / ticket', p1(I.markupPct, 1) + ' / ' + usd(M.ticket, 2) + ' (in-store ' + usd(M.inStoreTicket, 2) + ')'],
+      ['Commission / deals / placement', p1(I.commissionPct, 1) + ' / ' + p1(I.promoRate, 1) + ' / ' + p1(I.placementPct, 1)],
+      ['Refunded orders / dispute fee', p1(I.refundRate, 1) + ' / ' + usd(I.disputeFee, 2)],
+      ['Food cost / packaging / program fee', p1(I.foodCostPct, 1) + ' / ' + usd(I.packagingPerOrder, 2) + ' / ' + usd(I.fixedFee, 2)]
+    ];
+    var outRows = [
+      ['Delivery subtotal / in-store equivalent', usd(M.subtotal, 2) + ' / ' + usd(M.inStoreEquivalent, 2)],
+      ['Marketplace take / net payout', usd(M.take, 2) + ' (' + p1(M.takeRatePct, 1) + ') / ' + usd(M.netPayout, 2)],
+      ['Food / packaging / fee', usd(M.foodCost, 2) + ' / ' + usd(M.packaging, 2) + ' / ' + usd(I.fixedFee, 2)],
+      ['Monthly contribution / margin', usd(M.contribution, 2) + ' / ' + p1(M.contributionMarginPct, 1)],
+      ['Contribution a ticket / a year', usd(M.contributionPerOrder, 2) + ' / ' + usd(M.contribution * 12, 2)],
+      ['Delivery-menu markup', p1(I.markupPct, 1) + ' (' + usd(M.markupDollars, 2) + ')'],
+      ['Deals & placement', p1(M.promoSpendPct, 1) + ' (' + usd(M.promoSpend, 2) + ')'],
+      ['Refunded orders', p1(I.refundRate, 1) + ' (' + people(M.refundedOrders) + ' orders, ' + usd(M.refundCost, 2) + ')'],
+      ['Margin-line commission / markup', optPct(M, 'maxCommissionAtMargin') + ' / ' + optPct(M, 'minMarkupAtMargin')]
+    ];
+    function tb(rows){ var h = ''; rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>'; }); return h; }
+    setText('pr-meta', 'Generated ' + (new Date()).toISOString().slice(0, 10) + ' · ' + (M.verdict ? M.verdict.pill : '—'));
+    setHtml('pr-in', tb(inRows));
+    setHtml('pr-out', tb(outRows));
+    setHtml('pr-verdict', '<b>' + esc(M.verdict.pill) + '</b> — ' + verdictHtml(M));
+    setHtml('pr-stack', stackHtml);
+    setHtml('pr-seq', ladderHtmlStr);
+    var lh = '';
+    printLedgerRows(M).forEach(function(r){
+      lh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td class="num">' + esc(r[3]) + '</td></tr>';
+    });
+    setHtml('pr-ledger', lh);
+    var rdh = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      rdh += '<tr><td>' + esc(vlab(r.v)) + '%</td><td class="num">' + esc(usd(r.ticket, 2)) +
+        '</td><td class="num">' + esc(usd(r.contribution, 2)) + '</td><td class="num">' + esc(r.contributionMarginPct != null ? p1(r.contributionMarginPct, 1) : '—') +
+        '</td><td>' + esc(read) + '</td></tr>';
+    });
+    setHtml('pr-ladder', rdh);
+    var uh = '';
+    var prUnit = [
+      ['Orders / ticket / subtotal', ints(M.orders) + ' / ' + usd(M.ticket, 2) + ' / ' + usd(M.subtotal, 2)],
+      ['Net payout / contribution', usd(M.netPayout, 2) + ' / ' + usd(M.contribution, 2)],
+      ['Contribution margin / markup', p1(M.contributionMarginPct, 1) + ' / ' + p1(I.markupPct, 1)],
+      ['Commission / deals & placement', p1(I.commissionPct, 1) + ' / ' + p1(M.promoSpendPct, 1)],
+      ['Refunded orders / refund cost', p1(I.refundRate, 1) + ' / ' + usd(M.refundCost, 2)],
+      ['Food cost / packaging / fee', usd(M.foodCost, 2) + ' / ' + usd(M.packaging, 2) + ' / ' + usd(I.fixedFee, 2)],
+      ['Min item price / min orders at line', optUsd(M, 'minItemPriceAtMargin') + ' / ' + optPeople(M, 'minOrdersAtMargin')]
+    ];
+    prUnit.forEach(function(r){
+      uh += '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td></tr>';
+    });
+    setHtml('pr-unit', uh);
+    var vh = '';
+    var PR_LEVER = ['Min in-store item price', 'Min orders a month', 'Max commission', 'Min menu markup',
+      'Max deals & placement', 'Max refunded orders', 'Max packaging an order', 'Max program fee a month',
+      'Max food cost', 'Max chargeback fee'];
+    M.levers.forEach(function(r, li){
+      vh += '<tr><td>' + esc(PR_LEVER[li] || r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td></tr>';
+    });
+    setHtml('pr-lever', vh);
+    setHtml('pr-fix', '<b>' + esc(M.fix.tag) + ' · ' + esc(M.fix.title) + '</b> — ' + esc(M.fix.text) + ' <b>Watch:</b> ' + esc(M.fix.watch));
+    var chk = '';
+    (M.checklist || []).forEach(function(c2, k){ chk += '<tr><td>' + (k + 1) + '</td><td>' + esc(c2.tag + ' — ' + c2.text) + '</td></tr>'; });
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the markup ladder and the outputs.'); });
+    $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__delivery = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+</script>
+</body>
+</html>
