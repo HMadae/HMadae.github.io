@@ -1,0 +1,2186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel OTA channel mix, RevPAR &amp; break-even occupancy calculator</title>
+<meta name="description" content="Free hotel calculator: 24 rooms at 72% occupancy earn $75,168 and keep $26,609 — 35.40% GOP margin, 42.35% break-even occupancy. Five gates.">
+<link rel="canonical" href="https://hmadae.github.io/tools/hotel-ota-channel-mix-revpar-break-even-occupancy-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Hotel OTA channel mix, RevPAR &amp; break-even occupancy calculator">
+<meta property="og:description" content="Free hotel calculator: 24 rooms at 72% occupancy earn $75,168 and keep $26,609 — 35.40% GOP margin, 42.35% break-even occupancy. Five gates.">
+<meta property="og:url" content="https://hmadae.github.io/tools/hotel-ota-channel-mix-revpar-break-even-occupancy-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-hotel-ota-channel-mix-revpar-break-even-occupancy-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hotel OTA channel mix, RevPAR &amp; break-even occupancy calculator">
+<meta name="twitter:description" content="Free, no login: rooms, days, ADR, occupancy, OTA share, OTA commission, direct channel cost, length of stay, housekeeping, room variable cost, ancillary margin and fixed cost become room nights, gross room revenue, RevPAR, channel cost, net room revenue, housekeeping, GOP, GOP margin, GOPPAR, contribution per occupied room night, break-even occupancy, the occupancy ladder, ten levers and five gates with Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-hotel-ota-channel-mix-revpar-break-even-occupancy-calculator.png">
+<meta name="theme-color" content="#141316">
+<meta name="theme-color" content="#141316">
+<meta name="theme-color" content="#141316">
+<meta name="theme-color" content="#141316">
+<meta name="theme-color" content="#141316">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- Hotel OTA channel mix, RevPAR & break-even occupancy calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:normal}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:14px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:7.8px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:8.2px;color:#6e6a63;margin:0 0 3px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:6.2px;margin:0 0 2px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.2px 3px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:6.8px;letter-spacing:.05em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:7.3px;line-height:1.28;border:1px solid #dcd9d3;padding:2px 6px;margin:0 0 3px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 3px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:3px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:66px}
+  #print-summary .pr-fine{font-size:7px;color:#6e6a63;line-height:1.35;margin:2px 0 0}
+  @page{margin:8mm}
+}
+</style>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hotel & Short-Term Rental OTA Channel Mix, RevPAR & Break-Even Occupancy Calculator", "url": "https://hmadae.github.io/tools/hotel-ota-channel-mix-revpar-break-even-occupancy-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "browserRequirements": "Any modern browser. JavaScript only; nothing is sent to a server.", "description": "A free browser calculator for a hotel or short-term rental: enter rooms, days a month, ADR, occupancy, OTA share, OTA commission, direct channel cost, length of stay, housekeeping per stay, room variable cost, ancillary margin per night and fixed cost a month. Get room nights, gross room revenue, RevPAR, channel cost, net room revenue, housekeeping, GOP, GOP margin, GOPPAR, contribution per occupied room night, break-even occupancy, the occupancy ladder, ten levers, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "validFrom": "2026-12-29", "availability": "https://schema.org/InStock"}, "featureList": ["Inputs: rooms, days a month, ADR, occupancy, OTA share, OTA commission, direct channel cost, length of stay, housekeeping per stay, room variable cost a night, ancillary margin a night and fixed cost a month", "Available room nights = rooms x days; room nights = available room nights x occupancy; gross room revenue = room nights x ADR; RevPAR = gross room revenue / available room nights", "OTA commission = gross room revenue x OTA share x OTA commission; direct channel cost = gross room revenue x (1 - OTA share) x direct channel cost; net room revenue = gross room revenue - both", "Housekeeping = room nights / length of stay x housekeeping per stay; room variable cost = room nights x variable cost a night; ancillary margin = room nights x ancillary margin a night", "Contribution per occupied room night = ADR x (1 - channel rate) - housekeeping / length of stay - room variable cost + ancillary margin", "GOP = room nights x contribution per occupied room night - fixed cost; GOP margin = GOP / gross room revenue x 100; GOPPAR = GOP / available room nights", "Break-even occupancy = fixed cost / (available room nights x contribution per occupied room night) x 100", "Ten levers at the gate lines: min ADR, max OTA commission, max OTA share, max direct channel cost, max housekeeping per stay, max room variable cost, min occupancy, max fixed cost and min ancillary margin at the 25% GOP margin line; max fixed cost at the 50% break-even occupancy line", "Five gates: occupancy >= 65% of available room nights, direct share >= 55% (OTA share <= 45%), OTA commission <= 18%, GOP margin >= 25% of gross room revenue, break-even occupancy <= 50%", "Seven verdicts (occupancy too low, OTA share too high, OTA commission too high, margin too thin, break-even occupancy too high, clears the line, check the inputs), Fix #1 and three checks", "Two SVG charts: from fixed cost to gross room revenue per month, and GOP margin at each occupancy level from 50% to 80%", "Monthly property ledger, occupancy ladder, property economics and gate lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (12 inputs in the URL) and a printable one-page summary", "Six presets: a property that clears all five gates, 56% occupancy, 70% OTA share, 24% OTA commission, a $110 ADR and an 80%-occupancy property with thin break-even headroom", "Runs entirely in the browser — no login, no upload, no cookie"], "publisher": {"@type": "Organization", "name": "Madae Studio", "url": "https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hmadae.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://hmadae.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Hotel OTA channel mix, RevPAR & break-even occupancy calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you work out a hotel's GOP a month?","acceptedAnswer":{"@type":"Answer","text":"Start with room nights: 24 rooms × 30 days = 720 available room nights, and at 72.0% occupancy the property sells 518.4 room nights × $145.00 ADR = $75,168.00 of gross room revenue. Channel cost is OTA commission $5,111.42 + direct channel cost $1,127.52 = $6,238.94. Housekeeping is 288.0 stays × $24.00 = $6,912.00, room variable cost is $4,665.60, ancillary margin is $7,257.60 and fixed cost is $38,000.00. GOP = $75,168.00 − $6,238.94 − $6,912.00 − $4,665.60 − $38,000.00 + $7,257.60 = $26,609.06 — 35.40% of gross room revenue."}},{"@type":"Question","name":"What is RevPAR, and how does this calculator use it?","acceptedAnswer":{"@type":"Answer","text":"RevPAR is gross room revenue divided by available room nights: $75,168.00 ÷ 720 = $104.40, the same as ADR $145.00 × 72.0% occupancy. It is the cleanest single number for comparing room revenue across a month of different length and a property of different size. The page also shows GOPPAR — GOP ÷ available room nights = $36.96 — because RevPAR says nothing about channel cost, housekeeping or fixed cost. High RevPAR bought with 24% OTA commission can earn less GOP than lower RevPAR sold direct."}},{"@type":"Question","name":"Why does OTA share matter if commission is only 17%?","acceptedAnswer":{"@type":"Answer","text":"Because commission compounds on every OTA room night while direct channel cost is 2.5%. At a 40% OTA share the channel rate is 8.3% of gross room revenue; at 70% it is 12.7%, and the OTA commission alone rises from $5,111.42 to $8,944.99 a month. The 70%-OTA preset still clears the 25% margin line at 31.05% — that is the trap. The direct-share gate of 55% is what flags it: at a 45% OTA share the same room nights keep $26,064.09 of GOP (34.67%) instead of $23,339.25 (31.05%)."}},{"@type":"Question","name":"What is contribution per occupied room night, and why divide housekeeping by length of stay?","acceptedAnswer":{"@type":"Answer","text":"Contribution per occupied room night is ADR × (1 − channel rate) − housekeeping ÷ length of stay − room variable cost + ancillary margin. On the default: $145.00 × 91.7% − $13.33 − $9.00 + $14.00 = $124.63. Housekeeping is paid per occupied stay, not per night: 288.0 stays at a 1.8-night average length of stay. A 1.2-night stay costs $20.00 a night in housekeeping and takes GOP to $23,153.06 (30.80%); a 2.4-night stay costs $10.00 a night and takes GOP to $28,337.06 (37.70%)."}},{"@type":"Question","name":"Why use 65% occupancy, 55% direct share, 18% commission, 25% GOP margin and 50% break-even occupancy as the gate lines?","acceptedAnswer":{"@type":"Answer","text":"They are heuristics printed on the page so you can argue with them. 65% occupancy is roughly where a limited-service property covers its fixed base through the shoulder nights; 55% direct share keeps more than half the room nights off a 15–20% commission; 18% is the top of the normal OTA commission band; 25% GOP margin absorbs seasonality, maintenance and management fees; 50% break-even occupancy leaves about twenty points of cushion at a 70–75% occupancy. Every line is a gate, not a promise — replace it in the code if your market works differently."}},{"@type":"Question","name":"What happens when OTA commission is 24%?","acceptedAnswer":{"@type":"Answer","text":"On the same 518.4 room nights and a 40% OTA share, the $30,067.20 of OTA room revenue costs $7,216.13 instead of $5,111.42 — $2,104.70 more a month, $25,256.37 a year. GOP falls to $24,504.35 (32.60%) and break-even occupancy rises to 43.77%. The margin still clears 25%, so the margin gate alone would let it through; the commission gate is what catches it. At 18% GOP is $26,308.38 (35.00%) — $1,804.03 a month more than at 24%."}},{"@type":"Question","name":"How does ADR change the answer?","acceptedAnswer":{"@type":"Answer","text":"Every dollar of ADR is worth 518.4 room nights × 91.7% kept after channel cost = $475.37 of revenue a month before any new variable cost. At $160 ADR GOP is $33,739.65 (40.68%) and break-even occupancy falls to 38.14%; at $135 it is $21,855.33 (31.23%) and 45.71%. The 25% margin line needs an ADR of $122.39, but at that ADR break-even occupancy is 50.80% — one gate short. All five gates together need $124.20. The difference between $122.39 and $124.20 is the break-even cushion."}},{"@type":"Question","name":"How do length of stay and housekeeping change margin?","acceptedAnswer":{"@type":"Answer","text":"Housekeeping per night is housekeeping per stay ÷ length of stay. At $24 a stay and 1.8 nights it is $13.33 a night; at 1.2 nights it is $20.00 and GOP falls to $23,153.06 (30.80%); at 2.4 nights it is $10.00 and GOP rises to $28,337.06 (37.70%). The 25% margin line allows housekeeping of $51.14 a stay or room variable cost of $24.08 a night. A one-night booking through OTA can lose money after commission and cleaning even when the ADR looks healthy on the booking screen."}},{"@type":"Question","name":"What does the calculator not model?","acceptedAnswer":{"@type":"Answer","text":"It runs one property, one month in steady state, one average length of stay and one channel mix. It does not model seasonality, weekday/weekend rate fences, room-type mix, no-shows, cancellations, overbooking, group blocks, loyalty points, management fees, franchise fees, breakage or capital expenditure. It does not read your PMS, channel manager or accounting system; every number is one you type. It is planning arithmetic, not an audit."}},{"@type":"Question","name":"Is the calculator free, and does it send my numbers anywhere?","acceptedAnswer":{"@type":"Answer","text":"It is free, needs no account and runs entirely in your browser. Nothing you type leaves the page. Copy share link puts all 12 inputs in the URL so you can send a scenario to a partner or a lender; Copy CSV, Copy JSON and Copy Markdown take the ledger, the ladder and the checklist with you; Print summary prints one A4 page."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Hotel OTA channel mix, RevPAR &amp; break-even occupancy calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · Hotel &amp; short-term rental OTA channel mix, RevPAR &amp; break-even occupancy · no login · runs in your browser</p>
+    <h1>A 24-room hotel at 72% occupancy earns $75,168.00 and keeps $26,609.06 — 35.40% GOP margin, 42.35% break-even occupancy</h1>
+    <p class="lede"><strong>24</strong> rooms × <strong>30</strong> days = <strong>720</strong> available room nights. <strong>72.0%</strong> occupancy sells <strong>518.4</strong> room nights × <strong>$145.00</strong> ADR = <strong>$75,168.00</strong> of gross room revenue (<strong>$104.40</strong> RevPAR). Channel cost <strong>$6,238.94</strong>, housekeeping <strong>$6,912.00</strong>, variable cost <strong>$4,665.60</strong>, ancillary margin <strong>$7,257.60</strong> and fixed cost <strong>$38,000.00</strong> leave <strong>$26,609.06</strong> — <strong>35.40%</strong> GOP margin, break-even at <strong>42.35%</strong>.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">24 rooms × 72% occupancy — 35.40% GOP margin · 42.35% break-even · clears all five gates</button>
+      <button class="preset" type="button" data-preset="lowOccupancy">56% occupancy — 9.0 points short of the 65% line</button>
+      <button class="preset" type="button" data-preset="otaHeavy">70% OTA share — direct 30.0% vs the 55% line</button>
+      <button class="preset" type="button" data-preset="highCommission">24% OTA commission — 6.0 points over the 18% line</button>
+      <button class="preset" type="button" data-preset="rateCut">$110 ADR — margin 17.49%, break-even 57.03%</button>
+      <button class="preset" type="button" data-preset="thinHeadroom">80% occupancy at $46,600 fixed cost — break-even 51.93%</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The property and the calendar</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="rooms">Rooms or keys available to sell <span>whole rooms — sellable every night</span></label>
+            <input id="rooms" type="number" min="1" max="5000" step="1" value="24" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="daysMonth">Days in the month <span>days — 28 to 31</span></label>
+            <input id="daysMonth" type="number" min="1" max="31" step="1" value="30" inputmode="decimal">
+          </div>
+        </div>
+        <h2 class="grp">The rate, occupancy and channel mix</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="adr">Average daily rate (ADR) <span>$ a room night — room revenue only</span></label>
+            <input id="adr" type="number" min="1" max="100000" step="5" value="145" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="occupancyPct">Occupancy <span>% of available room nights sold</span></label>
+            <input id="occupancyPct" type="number" min="0" max="100" step="1" value="72" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="otaSharePct">OTA share of room nights <span>% booked through OTAs</span></label>
+            <input id="otaSharePct" type="number" min="0" max="100" step="1" value="40" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="otaCommissionPct">OTA commission <span>% of OTA room revenue</span></label>
+            <input id="otaCommissionPct" type="number" min="0" max="100" step="0.5" value="17" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="directCostPct">Direct channel cost <span>% of direct room revenue — payment fees, website, metasearch</span></label>
+            <input id="directCostPct" type="number" min="0" max="100" step="0.5" value="2.5" inputmode="decimal">
+          </div>
+        </div>
+        <h2 class="grp">The stay, the variable cost and the fixed base</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="lengthOfStay">Average length of stay <span>nights a booking</span></label>
+            <input id="lengthOfStay" type="number" min="1" max="365" step="0.1" value="1.8" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="housekeepingPerStay">Housekeeping per occupied stay <span>$ a stay — cleaning, linen, turnover</span></label>
+            <input id="housekeepingPerStay" type="number" min="0" max="100000" step="1" value="24" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="variableCostNight">Room variable cost a night <span>$ a room night — breakfast, amenities, utilities</span></label>
+            <input id="variableCostNight" type="number" min="0" max="100000" step="1" value="9" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="ancillaryPerNight">Ancillary margin a night <span>$ a room night — parking, F&amp;B, resort fee, net</span></label>
+            <input id="ancillaryPerNight" type="number" min="0" max="100000" step="1" value="14" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="fixedMonthly">Fixed operating cost a month <span>$ a month — front desk, base utilities, insurance, management, lease</span></label>
+            <input id="fixedMonthly" type="number" min="0" max="100000000" step="100" value="38000" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Room nights</b> = rooms × days × occupancy; <b>gross room revenue</b> = room nights × ADR; <b>RevPAR</b> = gross room revenue ÷ available room nights; <b>channel rate</b> = OTA share × OTA commission + direct share × direct channel cost; <b>contribution per occupied room night</b> = ADR × (1 − channel rate) − housekeeping ÷ length of stay − room variable cost + ancillary margin; <b>GOP</b> = room nights × contribution per occupied room night − fixed cost; <b>break-even occupancy</b> = fixed cost ÷ (available room nights × contribution per occupied room night). A gate passes while occupancy is 65% or more, direct share is 55% or more, OTA commission is 18% or less, GOP margin is 25% of gross room revenue or more and break-even occupancy is 50% or less.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-margin"><div class="k">GOP margin</div><div class="v" id="st-margin">—</div><div class="s" id="st-margin-s">—</div></div>
+          <div class="stat" id="stat-gop"><div class="k">GOP a month</div><div class="v" id="st-gop">—</div><div class="s" id="st-gop-s">—</div></div>
+          <div class="stat" id="stat-occ"><div class="k">Occupancy (rooms sold ÷ available)</div><div class="v" id="st-occ">—</div><div class="s" id="st-occ-s">—</div></div>
+          <div class="stat" id="stat-be"><div class="k">Break-even occupancy</div><div class="v" id="st-be">—</div><div class="s" id="st-be-s">—</div></div>
+          <div class="stat" id="stat-rev"><div class="k">Gross room revenue a month</div><div class="v" id="st-rev">—</div><div class="s" id="st-rev-s">—</div></div>
+          <div class="stat" id="stat-cost"><div class="k">Channel cost a month</div><div class="v" id="st-cost">—</div><div class="s" id="st-cost-s">—</div></div>
+          <div class="stat" id="stat-cpn"><div class="k">Contribution per occupied night</div><div class="v" id="st-cpn">—</div><div class="s" id="st-cpn-s">—</div></div>
+          <div class="stat" id="stat-revpar"><div class="k">RevPAR</div><div class="v" id="st-revpar">—</div><div class="s" id="st-revpar-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">From $6,238.94 of channel cost and $38,000.00 of fixed cost to $75,168.00 of gross room revenue — OTA commission, direct channel cost, housekeeping, variable cost, fixed cost, GOP</h2>
+        <div class="chart" id="stack-chart">—</div>
+        <p class="calc-note" id="stack-note">—</p>
+
+        <h2 style="margin-top:20px">GOP margin at each occupancy level — 50% to 80%, 72% is yours</h2>
+        <div class="chart" id="seq-chart">—</div>
+        <p class="calc-note" id="seq-note">—</p>
+
+        <h2 style="margin-top:20px">The property ledger — one month and per room</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Month</th><th>Per room</th><th class="hide-sm">% of gross room revenue</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The occupancy ladder — 50% to 80% occupancy</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Occupancy</th><th class="hide-sm">Room nights</th><th class="hide-sm">GOP a month</th><th>Margin</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The property economics of the month</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="unit-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="unit-body"><tr><td colspan="2">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="unit-note">—</p>
+
+        <h2 style="margin-top:20px">What each gate allows — the ten levers</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month&rsquo;s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">The property sells <b>518.4</b> room nights for <b>$75,168.00</b> of gross room revenue and keeps <b>$26,609.06</b> of GOP — a <b>35.40%</b> margin, <b>42.35%</b> break-even occupancy and <b>$124.63</b> of contribution on every occupied room night. <b>Ad Profit OS</b> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row and judges every campaign and creative <b>SCALE / KEEP / CUT</b>, with an 8:00 digest in your inbox. If the property already pays for direct-booking search and social, the workbook prices what one more direct room night can afford to cost against a <b>$124.63</b> contribution and a <b>42.35%</b> break-even occupancy. <b>$29 Solo / $49 Agency</b>, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&amp;utm_medium=tool&amp;utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What&rsquo;s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&amp;utm_medium=tool&amp;utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter, in US dollars. Rooms, days, ADR, occupancy, OTA share, OTA commission, direct channel cost, length of stay, housekeeping, room variable cost, ancillary margin and fixed cost are your own read of one property and one month in steady state. The calculator does not read your PMS, channel manager or accounting system; it runs one property at one channel mix and one average length of stay. Press a preset to see a worked property, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A hotel room is a perishable asset: every night it goes unsold, its revenue is gone forever, and every night it is sold through an OTA, a share of the rate goes with it. This page works out what one month of a 24-room property earns after OTA commission, housekeeping, room variable cost and fixed cost — and how far occupancy can fall before the property stops covering its fixed base.</p>
+
+    <p>The numbers below come from one fictional property — the calculator’s default — and the five presets beside it, each built around a different way a hotel stops paying for itself. Every figure is printed on the page, so you can argue with it.</p>
+
+    <h2>A month of 24 rooms: $75,168.00 of gross room revenue, $6,238.94 of channel cost, $26,609.06 of GOP</h2>
+    <p>Start with the rooms. <b>24</b> rooms × <b>30</b> days = <b>720</b> available room nights. At <b>72.0%</b> occupancy the property sells <b>518.4</b> room nights at <b>$145.00</b> ADR = <b>$75,168.00</b> of gross room revenue. RevPAR is <b>$104.40</b> — the same as ADR × occupancy.</p>
+    <p>The channel mix is where the first bite comes out. <b>40.0%</b> of room nights, <b>207.4</b> nights, go through OTAs and pay <b>17.00%</b> commission on <b>$30,067.20</b> of OTA room revenue = <b>$5,111.42</b>. The other <b>311.0</b> room nights are direct: <b>$45,100.80</b> × <b>2.50%</b> for payment fees, website and metasearch = <b>$1,127.52</b>. Channel cost is <b>$6,238.94</b>, <b>8.3%</b> of gross room revenue, leaving <b>$68,929.06</b> of net room revenue.</p>
+    <p>Then the cost of a sold room. The average stay is <b>1.8</b> nights, so 518.4 room nights are <b>288.0</b> stays — <b>288.0</b> × <b>$24.00</b> = <b>$6,912.00</b> of housekeeping. Room variable cost is 518.4 × <b>$9.00</b> = <b>$4,665.60</b>. Ancillary margin — parking, F&amp;B, resort fee, net of its own cost — is 518.4 × <b>$14.00</b> = <b>$7,257.60</b>. Fixed operating cost is <b>$38,000.00</b> a month for front desk, base utilities, insurance, management and lease.</p>
+    <p>Put it together: $75,168.00 − $6,238.94 − $6,912.00 − $4,665.60 − $38,000.00 + $7,257.60 = <b>$26,609.06</b> of GOP: <b>35.40%</b> of gross room revenue, or <b>$1,108.71</b> a room. GOPPAR is <b>$36.96</b>.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">room nights = rooms × days × occupancy · gross room revenue = room nights × ADR · RevPAR = gross room revenue ÷ available room nights<br>channel rate = OTA share × OTA commission + direct share × direct channel cost · contribution per occupied night = ADR × (1 − channel rate) − housekeeping ÷ length of stay − room variable cost + ancillary margin<br>GOP = room nights × contribution per occupied night − fixed cost · break-even occupancy = fixed cost ÷ (available room nights × contribution per occupied night)</p>
+
+    <h2>Every occupied room night adds $124.63 — and break-even sits at 304.9 room nights</h2>
+    <p>Contribution per occupied room night is <b>$145.00 × 91.7% − $13.33 − $9.00 + $14.00 = $124.63</b>. That is the number the whole property hangs on: each of the 518.4 occupied nights adds $124.63 before fixed cost, and the $38,000.00 fixed base breaks even at <b>304.9</b> room nights = <b>42.35%</b> occupancy = <b>$44,210.27</b> of gross room revenue.</p>
+    <p>Ten occupancy points are worth <b>72.0</b> room nights and <b>$8,973.48</b> of contribution a month. At 42.35% the property makes zero GOP; at the default 72.0% it keeps <b>$26,609.06</b>; at 80% it keeps <b>$33,787.84</b> (40.45% margin). The margin of safety is <b>$30,957.73</b> of revenue, <b>29.7</b> points of occupancy.</p>
+    <p>The same arithmetic shows why the channel mix matters even when the margin looks fine. A 70% OTA share still leaves 31.05% GOP margin — but it costs <b>$8,944.99</b> a month of OTA commission and <b>$32,698.08</b> a year against a 45% OTA share. The gate that catches it is not the margin line; it is the direct-share line.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">break-even occupancy = fixed cost ÷ (available room nights × contribution per occupied night)<br>cost per occupied room night = (channel cost + housekeeping + room variable cost) ÷ room nights · GOPPAR = GOP ÷ available room nights</p>
+
+    <h2>The five gates, in the order they bite</h2>
+    <p>The page passes or fails the month on five checks: <b>occupancy ≥ 65% of available room nights · direct share ≥ 55% (OTA share ≤ 45%) · OTA commission ≤ 18% of OTA room revenue · GOP margin ≥ 25% of gross room revenue · break-even occupancy ≤ 50% of available room nights</b>.</p>
+    <p>The order matters. Occupancy comes first because it is the demand you actually have. Then direct share — how much of that demand you own rather than rent from an OTA. Then OTA commission, the price you pay for the rented demand. Then the margin, which is what is left after housekeeping, variable cost and the fixed base. Break-even occupancy closes the list because it is the cushion: how far occupancy could fall before the property stops covering its fixed cost.</p>
+    <p>Why those lines: 65% occupancy is about where a limited-service property starts to cover its shoulder nights; 55% direct share keeps more than half the room nights off a 15–20% commission; 18% is the top of the normal OTA band; 25% GOP margin absorbs seasonality, maintenance and management fees; 50% break-even occupancy leaves about twenty points of cushion at a normal 70–75% occupancy.</p>
+    <p>Occupancy is the demand. On the 56%-occupancy preset the property sells <b>403.2</b> room nights for <b>$58,464.00</b>, keeps <b>$12,251.49</b> of GOP — <b>20.96%</b> margin, <b>9.0</b> points short of the 65% line. At 65% occupancy GOP is <b>$20,327.62</b> and margin <b>29.96%</b> — the gate clears.</p>
+    <p>Direct share is the channel you own. On the 70%-OTA preset <b>362.9</b> of 518.4 room nights pay 17.00% commission: <b>$8,944.99</b> a month against <b>$563.76</b> of direct channel cost. GOP is <b>$23,339.25</b> and margin <b>31.05%</b>; at a 45% OTA share the same room nights keep <b>$26,064.09</b>, <b>34.67%</b> — <b>$2,724.84</b> more a month.</p>
+    <p>OTA commission is the price of the channel. On the 24%-commission preset the $30,067.20 of OTA room revenue costs <b>$7,216.13</b> a month instead of $5,111.42; GOP is <b>$24,504.35</b>, <b>32.60%</b> margin. At 18% GOP is <b>$26,308.38</b> — <b>$1,804.03</b> more a month, <b>$21,648.38</b> a year.</p>
+    <p>The margin is the P&amp;L. On the $110 ADR preset gross room revenue falls to <b>$57,024.00</b> while channel cost, housekeeping, variable cost and fixed cost are little changed: GOP <b>$9,971.01</b>, <b>17.49%</b> margin — <b>7.5</b> points short of the 25% line. The ADR floor is <b>$122.39</b> for the margin alone, but at that ADR break-even occupancy is <b>25.00%</b> margin and break-even occupancy <b>50.80%</b> — one gate short. All five gates need <b>$124.20</b> ADR.</p>
+    <p>Break-even occupancy is the cushion. On the 80%-occupancy, $46,600-fixed-cost preset the margin clears — <b>30.16%</b> — but <b>$46,600.00</b> of fixed cost breaks even at <b>51.93%</b> occupancy, <b>1.9</b> points over the line. The 50% line allows fixed cost of <b>$44,867.40</b> a month — <b>$1,732.60</b> less than it carries.</p>
+
+    <h2>Six properties, six verdicts — side by side</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Property</th><th>GOP a month</th><th>Margin</th><th>Break-even occ.</th><th>Headroom</th><th>Gates</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">24 rooms · 72% occupancy · 40% OTA share · 17% commission · $145 ADR</td><td>$26,609.06</td><td>35.40%</td><td>42.35%</td><td>29.7 pts</td><td>5 / 5</td></tr>
+          <tr><td class="wrap">56% occupancy · 403.2 room nights</td><td>$12,251.49</td><td>20.96%</td><td>42.35%</td><td>13.7 pts</td><td>3 / 5</td></tr>
+          <tr><td class="wrap">70% OTA share · direct 30.0%</td><td>$23,339.25</td><td>31.05%</td><td>44.60%</td><td>27.4 pts</td><td>4 / 5</td></tr>
+          <tr><td class="wrap">24% OTA commission</td><td>$24,504.35</td><td>32.60%</td><td>43.77%</td><td>28.2 pts</td><td>4 / 5</td></tr>
+          <tr><td class="wrap">$110 ADR</td><td>$9,971.01</td><td>17.49%</td><td>57.03%</td><td>15.0 pts</td><td>3 / 5</td></tr>
+          <tr><td class="wrap">80% occupancy · $46,600 fixed cost</td><td>$25,187.84</td><td>30.16%</td><td>51.93%</td><td>28.1 pts</td><td>4 / 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The default clears all five gates. The 56%-occupancy preset fails occupancy and margin together; the 70%-OTA preset fails direct share alone even though its margin clears; the 24%-commission preset fails commission alone; the $110-ADR preset fails margin and break-even; and the 80%-occupancy preset fails break-even occupancy alone. In the order the verdict reads them, the first failing gate is the one to fix first.</p>
+
+    <h2>Where the property month goes</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Line</th><th>Month</th><th>Per room</th><th class="hide-sm">% of gross room revenue</th><th>Sign</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">OTA commission — $30,067.20 of OTA room revenue × 17.00%</td><td>$5,111.42</td><td>$212.98</td><td class="hide-sm">6.8%</td><td>−</td></tr>
+          <tr><td class="wrap">Direct channel cost — $45,100.80 direct room revenue × 2.50%</td><td>$1,127.52</td><td>$46.98</td><td class="hide-sm">1.5%</td><td>−</td></tr>
+          <tr><td class="wrap">Housekeeping — 288.0 stays × $24.00</td><td>$6,912.00</td><td>$288.00</td><td class="hide-sm">9.2%</td><td>−</td></tr>
+          <tr><td class="wrap">Room variable cost — 518.4 room nights × $9.00</td><td>$4,665.60</td><td>$194.40</td><td class="hide-sm">6.2%</td><td>−</td></tr>
+          <tr><td class="wrap">Fixed operating cost — front desk, utilities, insurance, management, lease</td><td>$38,000.00</td><td>$1,583.33</td><td class="hide-sm">50.6%</td><td>−</td></tr>
+          <tr><td class="wrap">Operating cost — channel + housekeeping + variable + fixed</td><td>$55,816.54</td><td>$2,325.69</td><td class="hide-sm">74.3%</td><td>base</td></tr>
+          <tr><td class="wrap">Gross room revenue — 518.4 room nights × $145.00</td><td>$75,168.00</td><td>$3,132.00</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Ancillary margin — 518.4 room nights × $14.00</td><td>$7,257.60</td><td>$302.40</td><td class="hide-sm">9.7%</td><td>+</td></tr>
+          <tr class="is-now"><td class="wrap">GOP a month — net room revenue − housekeeping − variable − fixed + ancillary</td><td>$26,609.06</td><td>$1,108.71</td><td class="hide-sm">35.4%</td><td>net</td></tr>
+          <tr><td class="wrap">Memo: GOP a year — 12 × the month</td><td>$319,308.67</td><td>$13,304.53</td><td class="hide-sm">35.4%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Net room revenue — gross room revenue less channel cost</td><td>$68,929.06</td><td>$2,872.04</td><td class="hide-sm">91.7%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: OTA room nights — 40.0% of 518.4 room nights</td><td>207.4</td><td>8.6</td><td class="hide-sm">40.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Direct room nights — 60.0% of 518.4 room nights</td><td>311.0</td><td>13.0</td><td class="hide-sm">60.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Break-even revenue — 304.9 room nights × $145.00 at 42.3% occupancy</td><td>$44,210.27</td><td>$1,842.09</td><td class="hide-sm">58.8%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Margin of safety — gross room revenue above break-even</td><td>$30,957.73</td><td>$1,289.91</td><td class="hide-sm">41.2%</td><td>net</td></tr>
+          <tr><td class="wrap">Memo: Annual fixed operating cost — 12 × the month</td><td>$456,000.00</td><td>$19,000.00</td><td class="hide-sm">50.6%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Annual OTA commission — 12 × the month</td><td>$61,337.09</td><td>$2,555.71</td><td class="hide-sm">6.8%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Annual housekeeping — 12 × the month</td><td>$82,944.00</td><td>$3,456.00</td><td class="hide-sm">9.2%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Contribution per occupied room night — after channel cost, housekeeping and variable cost, plus ancillary</td><td>$124.63</td><td>$64,609.06</td><td class="hide-sm">86.0%</td><td>base</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read it in three blocks. First the cost: OTA commission <b>$5,111.42</b>, direct channel cost <b>$1,127.52</b>, housekeeping <b>$6,912.00</b>, room variable cost <b>$4,665.60</b> and fixed cost <b>$38,000.00</b> → <b>$55,816.54</b> of operating cost, 74.3% of gross room revenue. Then the invoice: 518.4 room nights × <b>$145.00</b> = <b>$75,168.00</b>. Add <b>$7,257.60</b> of ancillary margin and what is left is <b>$26,609.06</b> a month, <b>$319,308.67</b> a year — of which <b>$456,000.00</b> a year is fixed cost and <b>$61,337.09</b> a year is OTA commission.</p>
+
+    <h2>The occupancy ladder — margin clears 25% at 60% occupancy, all gates clear at 65%</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Occupancy</th><th class="hide-sm">Room nights</th><th class="hide-sm">GOP a month</th><th>Margin</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>50.0%</td><td class="hide-sm">360.0</td><td class="hide-sm">$6,867.40</td><td>13.16%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>55.0%</td><td class="hide-sm">396.0</td><td class="hide-sm">$11,354.14</td><td>19.77%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>60.0%</td><td class="hide-sm">432.0</td><td class="hide-sm">$15,840.88</td><td>25.29%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>65.0%</td><td class="hide-sm">468.0</td><td class="hide-sm">$20,327.62</td><td>29.96%</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>70.0%</td><td class="hide-sm">504.0</td><td class="hide-sm">$24,814.36</td><td>33.96%</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr class="is-now"><td><b>72.0</b>%</td><td class="hide-sm">518.4</td><td class="hide-sm">$26,609.06</td><td>35.40%</td><td><span class="read read--mid">YOURS</span></td></tr>
+          <tr><td>75.0%</td><td class="hide-sm">540.0</td><td class="hide-sm">$29,301.10</td><td>37.42%</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>80.0%</td><td class="hide-sm">576.0</td><td class="hide-sm">$33,787.84</td><td>40.45%</td><td><span class="read read--open">CLEAR</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The ladder holds everything except occupancy. Each occupancy point is <b>7.20</b> room nights and <b>$897.35</b> of contribution. At 50% occupancy GOP is <b>$6,867.40</b> (13.16% margin); at 55% <b>$11,354.14</b> (19.77%); at 60% <b>$15,840.88</b> (25.29%) — the margin line clears — at 65% <b>$20,327.62</b> (29.96%) and the occupancy gate clears. Your <b>72.0%</b> is the first row that clears all five gates.</p>
+
+    <h2>The levers: a $124.20 ADR floor, $51.14 housekeeping a stay, $44,867.40 of fixed cost</h2>
+    <p>Each lever is the same arithmetic solved for one number with everything else as entered, at the gate line named in its row. The 25% GOP margin line needs an ADR of at least <b>$122.39</b> (you charge $145.00), an OTA commission of at most <b>43.00%</b> (you pay 17.00%), an OTA share of at most <b>100.00%</b> at the margin line alone (you run 40.00%), a direct channel cost of at most <b>19.83%</b> (you run 2.50%), housekeeping of at most <b>$51.14</b> a stay (you run $24.00), room variable cost of at most <b>$24.08</b> a night and occupancy of at least <b>59.72%</b>.</p>
+    <p>The 25% margin line also caps fixed cost at <b>$45,817.06</b> a month; the 50% break-even line caps it at <b>$44,867.40</b> — the stricter of the two. The minimum ancillary margin at the margin line is <b>$0.00</b> a night because the property clears 25% without any ancillary margin (GOP $19,351.46, 25.74%).</p>
+    <p>One at a time, those levers are not the whole story: the five gates have to pass together. Reading the same model for the smallest change that clears all five at once: an ADR of <b>$124.20</b>, occupancy of <b>65.00%</b>, an OTA share of at most <b>45.00%</b>, an OTA commission of at most <b>18.00%</b>, a direct channel cost of at most <b>19.83%</b>, housekeeping at or under <b>$51.14</b> a stay, variable cost at or under <b>$24.08</b> a night, fixed cost at or under <b>$44,867.40</b> a month and at least <b>25.4</b> days in the month. The ADR gap between $122.39 and $124.20 is the point: the margin gate alone accepts $122.39, but at that ADR break-even occupancy is 50.80%.</p>
+
+    <h2>How the two charts read</h2>
+    <p>The first chart turns one month into nine bars: OTA commission $5,111.42 (blue), direct channel cost $1,127.52 (teal), housekeeping $6,912.00 (slate), room variable cost $4,665.60 (grey), fixed operating cost $38,000.00 (grey), operating cost $55,816.54 (dark), gross room revenue $75,168.00 (green), GOP $26,609.06 (green) and, as a memo, ancillary margin $7,257.60 (amber). Each value is printed with its share of gross room revenue.</p>
+    <p>The second chart is the occupancy ladder as bars: GOP margin at 50, 55, 60, 65, 70, 72, 75 and 80% occupancy. The dashed line is the 25% margin gate. Green bars clear all five gates, red bars fall short, and the amber bar is your 72.0% occupancy. The slope is the $897.35 a point; the line is where the answer stops being comfortable.</p>
+
+    <h2>Three stress tests before you set next season’s rate card</h2>
+    <p><b>1. Cut ADR to the all-gates floor.</b> At <b>$124.20</b> ADR the property still clears all five gates. At $124.20 GOP is <b>$16,720.00</b>, margin <b>25.97%</b>, break-even occupancy <b>50.00%</b>. At the margin-only floor of <b>$122.39</b> margin is exactly 25.00% but break-even occupancy is 50.80% — one gate short. That $1.81 is the difference between a rate card that clears everything and one that only looks like it does.</p>
+    <p><b>2. Push fixed cost up, or ADR up.</b> Fixed cost at <b>$42,000.00</b> still clears — GOP <b>$22,609.06</b> (30.08%), break-even occupancy <b>46.80%</b>. At <b>$50,000.00</b> GOP falls to <b>$14,609.06</b> (19.44%) and the month fails margin and break-even. A move to <b>$175.00</b> ADR takes GOP to <b>$40,870.24</b> (45.05%) and break-even occupancy to <b>34.69%</b>; at <b>$130.00</b> GOP is <b>$19,478.46</b> (28.90%), break-even occupancy <b>47.60%</b>.</p>
+    <p><b>3. Change the stay or the channel mix.</b> At a 1.2-night average stay housekeeping rises to $20.00 a night and GOP falls to <b>$23,153.06</b> (30.80%); at 2.4 nights GOP rises to <b>$28,337.06</b> (37.70%). At a 30% OTA share GOP rises to <b>$27,698.99</b> (36.85%) and break-even occupancy falls to <b>41.64%</b>; at 0% OTA share GOP is <b>$30,968.80</b> (41.20%). At 4.00% direct channel cost GOP is <b>$25,932.54</b> (34.50%) — still clear.</p>
+
+    <h2>Four questions to put to your revenue manager before you change the channel mix</h2>
+    <ul>
+      <li><b>What share of room nights comes direct, measured by room night, not by booking?</b> The calculator uses room nights because commission is paid on room revenue. At a 40% OTA share the channel rate is 8.3%; at 70% it is 12.7% and the OTA commission alone is <b>$8,944.99</b> a month. Every point shifted from OTA to direct is worth <b>$108.99</b> a month here.</li>
+      <li><b>What is the net rate after commission, not the ADR?</b> A $145.00 room sold through a 17% OTA keeps $120.35 before housekeeping; sold direct at 2.5% it keeps $141.38. The OTA share gate exists because the booking screen shows the ADR, not the net rate.</li>
+      <li><b>What is the average length of stay, and what does one turnover cost?</b> A 1.8-night stay spreads $24.00 of housekeeping to $13.33 a night; a 1.2-night stay makes it $20.00 and takes GOP to <b>$23,153.06</b>. One-night OTA bookings are where a healthy ADR can still lose money.</li>
+      <li><b>What fixed cost is really fixed?</b> The $38,000.00 includes front desk, base utilities, insurance, management and lease. Cutting it to $42,000.00 raises GOP to <b>$22,609.06</b>; at $50,000.00 the month fails two gates. The 50% break-even line allows at most <b>$44,867.40</b>.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not know your rooms, ADR, occupancy, OTA share, commission, direct channel cost, length of stay, housekeeping, variable cost, ancillary margin or fixed cost. Every number is one you type.</li>
+      <li>It runs one property, one month in steady state and one average length of stay. Seasonality, rate fences, room-type mix, no-shows, cancellations, group blocks, loyalty points, management fees and capital expenditure are not modelled.</li>
+      <li>It does not read your PMS, channel manager or accounting system, and it counts no revenue beyond room revenue and ancillary margin and no cost beyond the twelve inputs.</li>
+      <li>It treats the average as the truth: a 40% OTA share and a 1.8-night stay are averages, and the nights that miss both are where the margin goes.</li>
+      <li>It is planning arithmetic, not an audit report: the five gate lines are heuristics exposed on the page so you can argue with them.</li>
+    </ul>
+
+    <h2>Run it on your own numbers</h2>
+    <p>The calculator is free and runs in the browser: type the rooms, days, ADR, occupancy, OTA share, OTA commission, direct channel cost, length of stay, housekeeping per stay, room variable cost, ancillary margin and fixed cost — and read room nights, gross room revenue, RevPAR, channel cost, net room revenue, housekeeping, GOP, GOP margin, GOPPAR, contribution per occupied room night, break-even occupancy, the occupancy ladder, ten gate levers, five gates and Fix #1. Copy share link puts all 12 inputs in the URL; Copy CSV, Copy JSON and Copy Markdown take the ledger, the ladder and the checklist with you; Print summary prints one A4 page.</p>
+
+</div>
+</div>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — fifty-six free calculators, builders and checkers plus five Apify actors</a>
+    <a href="field-service-contract-rate-utilization-truck-roll-calculator.html"><span>Free calculator</span>Field service contract rate, utilization &amp; truck-roll calculator — what 8 techs at 62.5% utilization keep</a>
+    <a href="saas-onboarding-implementation-payback-calculator.html"><span>Free calculator</span>SaaS onboarding, implementation &amp; payback calculator — what 20 new logos at $14,000 ACV cost to get live</a>
+    <a href="third-party-delivery-commission-menu-markup-profit-calculator.html"><span>Free calculator</span>Third-party delivery commission, menu-markup &amp; order-profit calculator — what 900 delivery orders keep</a>
+    <a href="gift-card-breakage-redemption-liability-calculator.html"><span>Free calculator</span>Gift card breakage, redemption &amp; liability calculator — what $100,000 of cards keeps</a>
+    <a href="franchise-royalty-ad-fund-franchisee-payback-calculator.html"><span>Free calculator</span>Franchise royalty, ad-fund &amp; franchisee payback calculator — what a franchise unit keeps</a>
+    <a href="agency-client-profit-calculator.html"><span>Free calculator</span>Agency client profit &amp; retainer margin calculator — what a $5,000 retainer keeps</a>
+    <a href="retail-slotting-fee-shelf-velocity-payback-calculator.html"><span>Free calculator</span>Retail slotting-fee, shelf-velocity &amp; payback calculator — what a $25,000 launch keeps</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel</p>
+    <h2>A $75,168.00 room-revenue month is earned one $124.63 occupied night at a time. The workbook is the check on what one more direct booking can cost.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row: SCALE, KEEP or CUT on 7, 14 and 30 days per campaign and creative, a fatigue date, a test planner, and an HTML digest in your inbox at 8:00 every morning. For a property already buying direct-booking search and social, the same workbook prices what one more direct room night can afford to cost against a <strong>$124.63</strong> contribution and a <strong>42.35%</strong> break-even occupancy.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (one store) or $49 Agency (up to 5 client accounts, white-label Looker Studio setup guide). The checkout always shows the current price; 30-day refund.</p>
+  </div>
+</div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How do you work out a hotel's GOP a month?</summary><div class="a"><p>Start with room nights: 24 rooms × 30 days = 720 available room nights, and at 72.0% occupancy the property sells 518.4 room nights × $145.00 ADR = $75,168.00 of gross room revenue. Channel cost is OTA commission $5,111.42 + direct channel cost $1,127.52 = $6,238.94. Housekeeping is 288.0 stays × $24.00 = $6,912.00, room variable cost is $4,665.60, ancillary margin is $7,257.60 and fixed cost is $38,000.00. GOP = $75,168.00 − $6,238.94 − $6,912.00 − $4,665.60 − $38,000.00 + $7,257.60 = $26,609.06 — 35.40% of gross room revenue.</p></div></details>
+      <details><summary>What is RevPAR, and how does this calculator use it?</summary><div class="a"><p>RevPAR is gross room revenue divided by available room nights: $75,168.00 ÷ 720 = $104.40, the same as ADR $145.00 × 72.0% occupancy. It is the cleanest single number for comparing room revenue across a month of different length and a property of different size. The page also shows GOPPAR — GOP ÷ available room nights = $36.96 — because RevPAR says nothing about channel cost, housekeeping or fixed cost. High RevPAR bought with 24% OTA commission can earn less GOP than lower RevPAR sold direct.</p></div></details>
+      <details><summary>Why does OTA share matter if commission is only 17%?</summary><div class="a"><p>Because commission compounds on every OTA room night while direct channel cost is 2.5%. At a 40% OTA share the channel rate is 8.3% of gross room revenue; at 70% it is 12.7%, and the OTA commission alone rises from $5,111.42 to $8,944.99 a month. The 70%-OTA preset still clears the 25% margin line at 31.05% — that is the trap. The direct-share gate of 55% is what flags it: at a 45% OTA share the same room nights keep $26,064.09 of GOP (34.67%) instead of $23,339.25 (31.05%).</p></div></details>
+      <details><summary>What is contribution per occupied room night, and why divide housekeeping by length of stay?</summary><div class="a"><p>Contribution per occupied room night is ADR × (1 − channel rate) − housekeeping ÷ length of stay − room variable cost + ancillary margin. On the default: $145.00 × 91.7% − $13.33 − $9.00 + $14.00 = $124.63. Housekeeping is paid per occupied stay, not per night: 288.0 stays at a 1.8-night average length of stay. A 1.2-night stay costs $20.00 a night in housekeeping and takes GOP to $23,153.06 (30.80%); a 2.4-night stay costs $10.00 a night and takes GOP to $28,337.06 (37.70%).</p></div></details>
+      <details><summary>Why use 65% occupancy, 55% direct share, 18% commission, 25% GOP margin and 50% break-even occupancy as the gate lines?</summary><div class="a"><p>They are heuristics printed on the page so you can argue with them. 65% occupancy is roughly where a limited-service property covers its fixed base through the shoulder nights; 55% direct share keeps more than half the room nights off a 15–20% commission; 18% is the top of the normal OTA commission band; 25% GOP margin absorbs seasonality, maintenance and management fees; 50% break-even occupancy leaves about twenty points of cushion at a 70–75% occupancy. Every line is a gate, not a promise — replace it in the code if your market works differently.</p></div></details>
+      <details><summary>What happens when OTA commission is 24%?</summary><div class="a"><p>On the same 518.4 room nights and a 40% OTA share, the $30,067.20 of OTA room revenue costs $7,216.13 instead of $5,111.42 — $2,104.70 more a month, $25,256.37 a year. GOP falls to $24,504.35 (32.60%) and break-even occupancy rises to 43.77%. The margin still clears 25%, so the margin gate alone would let it through; the commission gate is what catches it. At 18% GOP is $26,308.38 (35.00%) — $1,804.03 a month more than at 24%.</p></div></details>
+      <details><summary>How does ADR change the answer?</summary><div class="a"><p>Every dollar of ADR is worth 518.4 room nights × 91.7% kept after channel cost = $475.37 of revenue a month before any new variable cost. At $160 ADR GOP is $33,739.65 (40.68%) and break-even occupancy falls to 38.14%; at $135 it is $21,855.33 (31.23%) and 45.71%. The 25% margin line needs an ADR of $122.39, but at that ADR break-even occupancy is 50.80% — one gate short. All five gates together need $124.20. The difference between $122.39 and $124.20 is the break-even cushion.</p></div></details>
+      <details><summary>How do length of stay and housekeeping change margin?</summary><div class="a"><p>Housekeeping per night is housekeeping per stay ÷ length of stay. At $24 a stay and 1.8 nights it is $13.33 a night; at 1.2 nights it is $20.00 and GOP falls to $23,153.06 (30.80%); at 2.4 nights it is $10.00 and GOP rises to $28,337.06 (37.70%). The 25% margin line allows housekeeping of $51.14 a stay or room variable cost of $24.08 a night. A one-night booking through OTA can lose money after commission and cleaning even when the ADR looks healthy on the booking screen.</p></div></details>
+      <details><summary>What does the calculator not model?</summary><div class="a"><p>It runs one property, one month in steady state, one average length of stay and one channel mix. It does not model seasonality, weekday/weekend rate fences, room-type mix, no-shows, cancellations, overbooking, group blocks, loyalty points, management fees, franchise fees, breakage or capital expenditure. It does not read your PMS, channel manager or accounting system; every number is one you type. It is planning arithmetic, not an audit.</p></div></details>
+      <details><summary>Is the calculator free, and does it send my numbers anywhere?</summary><div class="a"><p>It is free, needs no account and runs entirely in your browser. Nothing you type leaves the page. Copy share link puts all 12 inputs in the URL so you can send a scenario to a partner or a lender; Copy CSV, Copy JSON and Copy Markdown take the ledger, the ladder and the checklist with you; Print summary prints one A4 page.</p></div></details>
+    </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 56 free tools + 5 actors</a></li>
+          <li><a href="hotel-ota-channel-mix-revpar-break-even-occupancy-calculator.html">Hotel OTA channel mix, RevPAR &amp; break-even occupancy calculator (free)</a></li>
+          <li><a href="field-service-contract-rate-utilization-truck-roll-calculator.html">Field service contract rate, utilization &amp; truck-roll calculator (free)</a></li>
+          <li><a href="saas-onboarding-implementation-payback-calculator.html">SaaS onboarding, implementation &amp; payback calculator (free)</a></li>
+          <li><a href="third-party-delivery-commission-menu-markup-profit-calculator.html">Third-party delivery commission, menu-markup &amp; order-profit calculator (free)</a></li>
+          <li><a href="franchise-royalty-ad-fund-franchisee-payback-calculator.html">Franchise royalty, ad-fund &amp; franchisee payback calculator (free)</a></li>
+          <li><a href="billboard-ooh-campaign-roi-calculator.html">Billboard &amp; out-of-home (OOH) campaign ROI calculator (free)</a></li>
+          <li><a href="gift-card-breakage-redemption-liability-calculator.html">Gift card breakage, redemption &amp; liability calculator (free)</a></li>
+          <li><a href="retail-slotting-fee-shelf-velocity-payback-calculator.html">Retail slotting-fee, shelf-velocity &amp; payback calculator (free)</a></li>
+          <li><a href="direct-mail-catalog-postcard-drop-roi-calculator.html">Direct-mail catalog &amp; postcard drop ROI calculator (free)</a></li>
+          <li><a href="saas-usage-commit-overage-breakage-margin-calculator.html">SaaS usage-based pricing: commit, overage &amp; breakage margin calculator (free)</a></li>
+          <li><a href="channel-partner-rebate-mdf-co-op-fund-roi-calculator.html">Channel partner rebate, MDF &amp; co-op fund ROI calculator (free)</a></li>
+          <li><a href="extended-warranty-plan-attachment-claim-reserve-calculator.html">Extended warranty plan attachment, claim rate &amp; reserve calculator (free)</a></li>
+          <li><a href="product-sampling-trial-to-paid-cac-payback-calculator.html">Product sampling &amp; trial-to-paid CAC payback calculator (free)</a></li>
+          <li><a href="sms-whatsapp-abandoned-cart-recovery-calculator.html">SMS &amp; WhatsApp abandoned-cart recovery calculator (free)</a></li>
+          <li><a href="b2b-sdr-outbound-economics-quota-capacity-calculator.html">B2B SDR outbound economics &amp; quota capacity calculator (free)</a></li>
+          <li><a href="loyalty-points-liability-breakage-redemption-margin-calculator.html">Loyalty points liability, breakage &amp; redemption margin calculator (free)</a></li>
+          <li><a href="support-cost-per-ticket-ai-deflection-csat-calculator.html">Support cost per ticket, AI deflection &amp; CSAT retention calculator (free)</a></li>
+          <li><a href="pod-apparel-size-curve-returns-liquidation-calculator.html">Print-on-demand size-curve, return &amp; liquidation margin calculator (free)</a></li>
+          <li><a href="pop-up-shop-trade-show-booth-roi-calculator.html">Pop-up shop &amp; trade-show booth ROI calculator (free)</a></li>
+          <li><a href="podcast-youtube-sponsorship-cpm-brand-deal-calculator.html">Podcast &amp; YouTube sponsorship CPM &amp; brand-deal calculator (free)</a></li>
+          <li><a href="webinar-live-shopping-product-drop-funnel-calculator.html">Webinar, live-shopping &amp; product-drop funnel economics calculator (free)</a></li>
+          <li><a href="packaging-dim-weight-freight-cube-calculator.html">Packaging, DIM weight &amp; freight cube utilization calculator (free)</a></li>
+          <li><a href="wholesale-linesheet-distributor-margin-msrp-calculator.html">Wholesale line-sheet, distributor margin &amp; MSRP stack calculator (free)</a></li>
+          <li><a href="crowdfunding-preorder-fulfilment-cash-flow-calculator.html">Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator (free)</a></li>
+          <li><a href="email-sms-send-cadence-fatigue-calculator.html">Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator (free)</a></li>
+          <li><a href="google-ads-search-waste-negative-keyword-calculator.html">Google Ads search waste, negative-keyword savings &amp; blended CPA calculator (free)</a></li>
+          <li><a href="amazon-fba-fee-tacos-margin-calculator.html">Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator (free)</a></li>
+          <li><a href="referral-program-cac-calculator.html">Referral program, reward cost &amp; referred-customer CAC calculator (free)</a></li>
+          <li><a href="failed-payment-recovery-dunning-calculator.html">Failed payment recovery, dunning &amp; involuntary churn calculator (free)</a></li>
+          <li><a href="wholesale-net-terms-factoring-calculator.html">Wholesale net-terms, early-pay discount &amp; factoring calculator (free)</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail cost calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · HOTEL OTA CHANNEL MIX, REVPAR &amp; BREAK-EVEN OCCUPANCY CALCULATOR</p>
+  <p class="pr-title">The property ledger, the occupancy ladder and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The property month</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-stack"></div>
+    <div class="chart" id="pr-seq"></div>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Line</th><th>Month</th><th>Per room</th><th>%</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+    <table><thead><tr><th>Occupancy</th><th>Room nights</th><th>GOP</th><th>Margin</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="pr-unit"></tbody></table>
+    <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This board’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. One property, one month. hmadae.github.io/tools/hotel-ota-channel-mix-revpar-break-even-occupancy-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (parseFloat(v) === 0) neg = false;
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function p1(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−') + '%';
+  }
+  function num(x, d){
+    if (d == null) d = 0;
+    if (x == null || !isFinite(x)) return '—';
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−');
+  }
+  function numg(x, d){
+    if (d == null) d = 2;
+    if (x == null || !isFinite(x)) return '—';
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (parseFloat(v) === 0) neg = false;
+    return (neg ? '−' : '') + p.join('.');
+  }
+  function mult(x, d){
+    if (d == null) d = 2;
+    if (x == null || !isFinite(x)) return '—';
+    return num(x, d) + '×';
+  }
+  function ints(x){ return grp(Math.round(x)); }
+  function roomw(n){ return Math.abs(n - 1) < 1e-9 ? 'room' : 'rooms'; }
+  function nightw(n){ return Math.abs(n - 1) < 1e-9 ? 'night' : 'nights'; }
+  function stayw(n){ return Math.abs(n - 1) < 1e-9 ? 'stay' : 'stays'; }
+  function pointw(n){ return Math.abs(n - 1) < 1e-9 ? 'point' : 'points'; }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(4.4, fs * maxW / w);
+  }
+  function usdAbbrev(x){
+    if (x == null || !isFinite(x)) return '—';
+    var a = Math.abs(x), neg = x < 0, s;
+    if (a >= 1e15) s = (a / 1e15).toFixed(1) + 'Q';
+    else if (a >= 1e12) s = (a / 1e12).toFixed(1) + 'T';
+    else if (a >= 1e9) s = (a / 1e9).toFixed(1) + 'B';
+    else if (a >= 1e6) s = (a / 1e6).toFixed(1) + 'M';
+    else s = (a / 1e3).toFixed(1) + 'K';
+    return (neg ? '−' : '') + '$' + s;
+  }
+
+  var FIELD_IDS = ['rooms', 'daysMonth', 'adr', 'occupancyPct', 'otaSharePct', 'otaCommissionPct',
+                   'directCostPct', 'lengthOfStay', 'housekeepingPerStay', 'variableCostNight',
+                   'ancillaryPerNight', 'fixedMonthly'];
+  var MAXV = {rooms: 5000, daysMonth: 31, adr: 100000, occupancyPct: 100, otaSharePct: 100,
+              otaCommissionPct: 100, directCostPct: 100, lengthOfStay: 365,
+              housekeepingPerStay: 100000, variableCostNight: 100000, ancillaryPerNight: 100000,
+              fixedMonthly: 100000000};
+  var MINV = {rooms: 1, daysMonth: 1, adr: 1, occupancyPct: 0, otaSharePct: 0,
+              otaCommissionPct: 0, directCostPct: 0, lengthOfStay: 1, housekeepingPerStay: 0,
+              variableCostNight: 0, ancillaryPerNight: 0, fixedMonthly: 0};
+  var OCC_LINE = 65.0;
+  var DIRECT_LINE = 55.0;
+  var COMM_LINE = 18.0;
+  var MARGIN_LINE = 25.0;
+  var BE_OCC_LINE = 50.0;
+  var EPS = 1e-9;
+  var LADDER_OCC = [50.0, 55.0, 60.0, 65.0, 70.0, 75.0, 80.0];
+
+  var WATCH = 'occupancy ≥ 65% of available room nights · direct share ≥ 55% (OTA share ≤ 45%) · ' +
+              'OTA commission ≤ 18% of OTA room revenue · GOP margin ≥ 25% of gross room revenue · ' +
+              'break-even occupancy ≤ 50% of available room nights';
+  var GATE_ALL = WATCH;
+
+  var PRESETS = {
+    healthy: {rooms: 24, daysMonth: 30, adr: 145, occupancyPct: 72, otaSharePct: 40,
+              otaCommissionPct: 17, directCostPct: 2.5, lengthOfStay: 1.8,
+              housekeepingPerStay: 24, variableCostNight: 9, ancillaryPerNight: 14, fixedMonthly: 38000},
+    lowOccupancy: {rooms: 24, daysMonth: 30, adr: 145, occupancyPct: 56, otaSharePct: 40,
+                   otaCommissionPct: 17, directCostPct: 2.5, lengthOfStay: 1.8,
+                   housekeepingPerStay: 24, variableCostNight: 9, ancillaryPerNight: 14, fixedMonthly: 38000},
+    otaHeavy: {rooms: 24, daysMonth: 30, adr: 145, occupancyPct: 72, otaSharePct: 70,
+               otaCommissionPct: 17, directCostPct: 2.5, lengthOfStay: 1.8,
+               housekeepingPerStay: 24, variableCostNight: 9, ancillaryPerNight: 14, fixedMonthly: 38000},
+    highCommission: {rooms: 24, daysMonth: 30, adr: 145, occupancyPct: 72, otaSharePct: 40,
+                     otaCommissionPct: 24, directCostPct: 2.5, lengthOfStay: 1.8,
+                     housekeepingPerStay: 24, variableCostNight: 9, ancillaryPerNight: 14, fixedMonthly: 38000},
+    rateCut: {rooms: 24, daysMonth: 30, adr: 110, occupancyPct: 72, otaSharePct: 40,
+              otaCommissionPct: 17, directCostPct: 2.5, lengthOfStay: 1.8,
+              housekeepingPerStay: 24, variableCostNight: 9, ancillaryPerNight: 14, fixedMonthly: 38000},
+    thinHeadroom: {rooms: 24, daysMonth: 30, adr: 145, occupancyPct: 80, otaSharePct: 40,
+                   otaCommissionPct: 17, directCostPct: 2.5, lengthOfStay: 1.8,
+                   housekeepingPerStay: 24, variableCostNight: 9, ancillaryPerNight: 14, fixedMonthly: 46600}
+  };
+
+  function readInputs(){
+    var inp = {};
+    for (var i = 0; i < FIELD_IDS.length; i++){
+      var id = FIELD_IDS[i], el = $(id);
+      var v = el ? parseFloat(el.value) : NaN;
+      inp[id] = v;
+    }
+    return inp;
+  }
+
+  function core(I, o){
+    o = o || {};
+    var N = o.rooms != null ? o.rooms : I.rooms;
+    var DAYS = I.daysMonth;
+    var R = o.adr != null ? o.adr : I.adr;
+    var O = (o.occ != null ? o.occ : I.occupancyPct) / 100.0;
+    var S = (o.otaShare != null ? o.otaShare : I.otaSharePct) / 100.0;
+    var C = (o.otaComm != null ? o.otaComm : I.otaCommissionPct) / 100.0;
+    var D = (o.directCost != null ? o.directCost : I.directCostPct) / 100.0;
+    var L = I.lengthOfStay;
+    var H = I.housekeepingPerStay;
+    var V = I.variableCostNight;
+    var A = I.ancillaryPerNight;
+    var F = o.fixed != null ? o.fixed : I.fixedMonthly;
+
+    var availableRoomNights = N * DAYS;
+    var roomNights = availableRoomNights * O;
+    var occupancyPct = O * 100.0;
+    var otaRoomNights = roomNights * S;
+    var directRoomNights = roomNights - otaRoomNights;
+    var grossRoomRevenue = roomNights * R;
+    var otaRoomRevenue = grossRoomRevenue * S;
+    var directRoomRevenue = grossRoomRevenue - otaRoomRevenue;
+    var otaCommissionCost = otaRoomRevenue * C;
+    var directChannelCost = directRoomRevenue * D;
+    var channelCostTotal = otaCommissionCost + directChannelCost;
+    var channelRatePct = (S * C + (1.0 - S) * D) * 100.0;
+    var netRoomRevenue = grossRoomRevenue - channelCostTotal;
+    var stays = L > 1e-12 ? (roomNights / L) : null;
+    var housekeepingCost = L > 1e-12 ? ((roomNights / L) * H) : 0.0;
+    var variableCostTotal = roomNights * V;
+    var ancillaryMargin = roomNights * A;
+    var contributionBeforeFixed = netRoomRevenue - housekeepingCost - variableCostTotal + ancillaryMargin;
+    var gop = contributionBeforeFixed - F;
+    var gopMarginPct = grossRoomRevenue > 1e-12 ? (gop / grossRoomRevenue * 100.0) : null;
+    var directSharePct = (1.0 - S) * 100.0;
+    var housekeepingPerNight = L > 1e-12 ? (H / L) : null;
+    var contributionPerNight = R * (1.0 - (S * C + (1.0 - S) * D)) - (L > 1e-12 ? (H / L) : 0.0) - V + A;
+    var costPerOccupiedNight = roomNights > 1e-12 ? ((channelCostTotal + housekeepingCost + variableCostTotal) / roomNights) : null;
+    var channelCostPerOccupiedNight = roomNights > 1e-12 ? (channelCostTotal / roomNights) : null;
+    var otaCommissionPerOtaNight = R * C;
+    var directCostPerDirectNight = R * D;
+    var netRevenuePerOccupiedNight = roomNights > 1e-12 ? (netRoomRevenue / roomNights) : null;
+    var revpar = availableRoomNights > 1e-12 ? (grossRoomRevenue / availableRoomNights) : null;
+    var goppar = availableRoomNights > 1e-12 ? (gop / availableRoomNights) : null;
+    var beRoomNights = contributionPerNight > 1e-12 ? (F / contributionPerNight) : null;
+    var beOccPct = (beRoomNights != null && availableRoomNights > 1e-12) ? (beRoomNights / availableRoomNights * 100.0) : null;
+    var beRevenue = beRoomNights != null ? (beRoomNights * R) : null;
+    var headroomPoints = beOccPct != null ? (occupancyPct - beOccPct) : null;
+    var marginOfSafety = beRevenue != null ? (grossRoomRevenue - beRevenue) : null;
+    var marginOfSafetyPct = (marginOfSafety != null && grossRoomRevenue > 1e-12) ? (marginOfSafety / grossRoomRevenue * 100.0) : null;
+    return {availableRoomNights: availableRoomNights, roomNights: roomNights, occupancyPct: occupancyPct,
+            otaRoomNights: otaRoomNights, directRoomNights: directRoomNights, directSharePct: directSharePct,
+            otaSharePct: S * 100.0, grossRoomRevenue: grossRoomRevenue, otaRoomRevenue: otaRoomRevenue,
+            directRoomRevenue: directRoomRevenue, otaCommissionCost: otaCommissionCost,
+            directChannelCost: directChannelCost, channelCostTotal: channelCostTotal,
+            channelRatePct: channelRatePct, netRoomRevenue: netRoomRevenue, stays: stays,
+            housekeepingCost: housekeepingCost, housekeepingPerNight: housekeepingPerNight,
+            variableCostTotal: variableCostTotal, ancillaryMargin: ancillaryMargin,
+            contributionBeforeFixed: contributionBeforeFixed, fixedCost: F, gop: gop,
+            gopMarginPct: gopMarginPct, contributionPerNight: contributionPerNight,
+            costPerOccupiedNight: costPerOccupiedNight, channelCostPerOccupiedNight: channelCostPerOccupiedNight,
+            netRevenuePerOccupiedNight: netRevenuePerOccupiedNight,
+            otaCommissionPerOtaNight: otaCommissionPerOtaNight, directCostPerDirectNight: directCostPerDirectNight,
+            revpar: revpar, goppar: goppar, gopPerRoom: N > 0 ? (gop / N) : null,
+            revenuePerRoom: N > 0 ? (grossRoomRevenue / N) : null,
+            beRoomNights: beRoomNights, beOccPct: beOccPct, beRevenue: beRevenue,
+            headroomPoints: headroomPoints, marginOfSafety: marginOfSafety,
+            marginOfSafetyPct: marginOfSafetyPct,
+            annualGop: gop * 12.0, annualRevenue: grossRoomRevenue * 12.0,
+            annualFixed: F * 12.0, annualHousekeeping: housekeepingCost * 12.0,
+            annualOtaCommission: otaCommissionCost * 12.0, annualDirectCost: directChannelCost * 12.0,
+            annualAncillary: ancillaryMargin * 12.0,
+            otaCostPerRoom: N > 0 ? (otaCommissionCost / N) : null,
+            gopMarginPerRoom: N > 0 ? (gop / N) : null};
+  }
+
+  function ladderAt(M, occ){
+    var I = M.inp;
+    var A = core(I, {occ: occ});
+    var g1 = A.occupancyPct >= OCC_LINE - EPS;
+    var g2 = A.directSharePct >= DIRECT_LINE - EPS;
+    var g3 = I.otaCommissionPct <= COMM_LINE + EPS;
+    var g4 = A.gopMarginPct != null && A.gopMarginPct >= MARGIN_LINE - EPS;
+    var g5 = A.beOccPct != null && A.beOccPct <= BE_OCC_LINE + EPS;
+    var clear = !!(g1 && g2 && g3 && g4 && g5);
+    var yours = Math.abs(occ - I.occupancyPct) < 1e-9;
+    var gates = (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0);
+    return {v: occ, occupancyPct: A.occupancyPct, gop: A.gop, marginPct: A.gopMarginPct,
+            revenue: A.grossRoomRevenue, beOccPct: A.beOccPct, roomNights: A.roomNights,
+            clear: clear, yours: yours, gates: gates, g1: g1, g2: g2, g3: g3, g4: g4, g5: g5};
+  }
+
+  function ladderOf(M){
+    if (!M.ok) return [];
+    var n = M.inp.occupancyPct;
+    var vals = LADDER_OCC.concat([n]);
+    vals = vals.filter(function(v){ return v >= 0.0 && v <= 100.0; });
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    for (var i = 0; i < vals.length; i++){
+      if (out.length && Math.abs(vals[i] - out[out.length - 1].v) < 1e-9) continue;
+      out.push(ladderAt(M, vals[i]));
+    }
+    return out;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M);
+      M.ladder = []; M.ledger = []; M.levers = []; M.unitRows = [];
+      return M;
+    }
+    for (var i = 0; i < FIELD_IDS.length; i++){
+      var k = FIELD_IDS[i], v = inp[k];
+      if (typeof v !== 'number' || !isFinite(v)) return bad();
+    }
+    for (var j = 0; j < FIELD_IDS.length; j++){
+      var k2 = FIELD_IDS[j], v2 = inp[k2];
+      if (v2 > MAXV[k2] + 1e-9 || v2 < MINV[k2] - 1e-9) return bad();
+    }
+    if (Math.abs(inp.rooms - Math.round(inp.rooms)) > 1e-9) return bad();
+
+    var I = {};
+    for (var m = 0; m < FIELD_IDS.length; m++) I[FIELD_IDS[m]] = inp[FIELD_IDS[m]];
+    M.inp = I;
+
+    var rooms = Math.round(I.rooms);
+    var daysMonth = I.daysMonth, adr = I.adr, occupancyPct = I.occupancyPct;
+    var otaSharePct = I.otaSharePct, otaCommissionPct = I.otaCommissionPct, directCostPct = I.directCostPct;
+    var lengthOfStay = I.lengthOfStay, housekeepingPerStay = I.housekeepingPerStay;
+    var variableCostNight = I.variableCostNight, ancillaryPerNight = I.ancillaryPerNight;
+    var fixedMonthly = I.fixedMonthly;
+
+    var A = core(I, {});
+    var availableRoomNights = A.availableRoomNights, roomNights = A.roomNights;
+    var grossRoomRevenue = A.grossRoomRevenue, otaRoomNights = A.otaRoomNights;
+    var directRoomNights = A.directRoomNights, otaRoomRevenue = A.otaRoomRevenue;
+    var directRoomRevenue = A.directRoomRevenue, otaCommissionCost = A.otaCommissionCost;
+    var directChannelCost = A.directChannelCost, channelCostTotal = A.channelCostTotal;
+    var channelRatePct = A.channelRatePct, netRoomRevenue = A.netRoomRevenue;
+    var stays = A.stays, housekeepingCost = A.housekeepingCost, housekeepingPerNight = A.housekeepingPerNight;
+    var variableCostTotal = A.variableCostTotal, ancillaryMargin = A.ancillaryMargin;
+    var contributionBeforeFixed = A.contributionBeforeFixed, gop = A.gop, gopMarginPct = A.gopMarginPct;
+    var contributionPerNight = A.contributionPerNight, costPerOccupiedNight = A.costPerOccupiedNight;
+    var netRevenuePerOccupiedNight = A.netRevenuePerOccupiedNight, revpar = A.revpar, goppar = A.goppar;
+    var directSharePct = A.directSharePct, beRoomNights = A.beRoomNights, beOccPct = A.beOccPct;
+    var beRevenue = A.beRevenue, headroomPoints = A.headroomPoints, marginOfSafety = A.marginOfSafety;
+    var marginOfSafetyPct = A.marginOfSafetyPct;
+
+    var occGapPoints = Math.max(0.0, OCC_LINE - occupancyPct);
+    var occAtLine = OCC_LINE;
+    var AT_OCC = occupancyPct < OCC_LINE - EPS ? core(I, {occ: occAtLine}) : null;
+
+    var directGapPoints = Math.max(0.0, DIRECT_LINE - directSharePct);
+    var otaShareAtDirectLine = 100.0 - DIRECT_LINE;
+    var AT_DIRECT = directSharePct < DIRECT_LINE - EPS ? core(I, {otaShare: otaShareAtDirectLine}) : null;
+
+    var commGapPoints = Math.max(0.0, otaCommissionPct - COMM_LINE);
+    var AT_COMM = otaCommissionPct > COMM_LINE + EPS ? core(I, {otaComm: COMM_LINE}) : null;
+
+    var marginGapPoints = gopMarginPct == null ? 0.0 : Math.max(0.0, MARGIN_LINE - gopMarginPct);
+    var ch_rate = otaSharePct / 100.0 * otaCommissionPct / 100.0 + (1.0 - otaSharePct / 100.0) * directCostPct / 100.0;
+    var denom_adr = 1.0 - ch_rate - MARGIN_LINE / 100.0;
+    var minAdrAtMarginLine = null;
+    if (denom_adr > 1e-12 && roomNights > 1e-12){
+      minAdrAtMarginLine = ((housekeepingPerNight + variableCostNight - ancillaryPerNight) + fixedMonthly / roomNights) / denom_adr;
+    }
+    var base_cost = housekeepingPerNight + variableCostNight - ancillaryPerNight;
+    var maxOtaCommAtMarginLine = null;
+    if (otaSharePct > 1e-9 && adr > 1e-12 && roomNights > 1e-12){
+      var numerator_c = 1.0 - (1.0 - otaSharePct / 100.0) * directCostPct / 100.0 - MARGIN_LINE / 100.0
+        - (base_cost + fixedMonthly / roomNights) / adr;
+      maxOtaCommAtMarginLine = Math.max(0.0, numerator_c / (otaSharePct / 100.0) * 100.0);
+    }
+    var c_f = otaCommissionPct / 100.0;
+    var d_f = directCostPct / 100.0;
+    var maxOtaShareAtMarginLine = null;
+    if (c_f > d_f + 1e-12 && adr > 1e-12 && roomNights > 1e-12){
+      var num_s = adr * (1.0 - d_f - MARGIN_LINE / 100.0) - base_cost - fixedMonthly / roomNights;
+      maxOtaShareAtMarginLine = Math.max(0.0, Math.min(100.0, num_s / (adr * (c_f - d_f)) * 100.0));
+    } else if (c_f <= d_f + 1e-12){
+      maxOtaShareAtMarginLine = 100.0;
+    }
+    var maxDirectCostAtMarginLine = null;
+    if ((1.0 - otaSharePct / 100.0) > 1e-9 && adr > 1e-12 && roomNights > 1e-12){
+      var num_d = 1.0 - otaSharePct / 100.0 * c_f - MARGIN_LINE / 100.0
+        - (base_cost + fixedMonthly / roomNights) / adr;
+      maxDirectCostAtMarginLine = Math.max(0.0, Math.min(100.0, num_d / (1.0 - otaSharePct / 100.0) * 100.0));
+    }
+    var maxHkAtMarginLine = roomNights > 1e-12
+      ? lengthOfStay * (adr * (1.0 - ch_rate - MARGIN_LINE / 100.0) - variableCostNight + ancillaryPerNight - fixedMonthly / roomNights)
+      : null;
+    if (maxHkAtMarginLine != null) maxHkAtMarginLine = Math.max(0.0, maxHkAtMarginLine);
+    var maxVarAtMarginLine = roomNights > 1e-12
+      ? (adr * (1.0 - ch_rate - MARGIN_LINE / 100.0) - housekeepingPerNight + ancillaryPerNight - fixedMonthly / roomNights)
+      : null;
+    if (maxVarAtMarginLine != null) maxVarAtMarginLine = Math.max(0.0, maxVarAtMarginLine);
+    var m_minus = contributionPerNight - MARGIN_LINE / 100.0 * adr;
+    var minOccAtMarginLine = null;
+    if (m_minus > 1e-12 && availableRoomNights > 1e-12) minOccAtMarginLine = fixedMonthly / (availableRoomNights * m_minus) * 100.0;
+    var maxFixedAtMarginLine = roomNights > 1e-12 ? roomNights * m_minus : null;
+    if (maxFixedAtMarginLine != null) maxFixedAtMarginLine = Math.max(0.0, maxFixedAtMarginLine);
+    var maxFixedAtBeLine = BE_OCC_LINE / 100.0 * availableRoomNights * contributionPerNight;
+    var fixedCostGapAtBeLine = Math.max(0.0, fixedMonthly - maxFixedAtBeLine);
+    var minAncillaryAtMarginLine = roomNights > 1e-12
+      ? (MARGIN_LINE / 100.0 * adr + fixedMonthly / roomNights + housekeepingPerNight + variableCostNight - adr * (1.0 - ch_rate))
+      : null;
+    if (minAncillaryAtMarginLine != null) minAncillaryAtMarginLine = Math.max(0.0, minAncillaryAtMarginLine);
+    var AT_MARGIN = (gopMarginPct != null && gopMarginPct < MARGIN_LINE - EPS && minAdrAtMarginLine != null)
+      ? core(I, {adr: minAdrAtMarginLine}) : null;
+
+    var beOccGapPoints = beOccPct == null ? 0.0 : Math.max(0.0, beOccPct - BE_OCC_LINE);
+    var fixedAtBeLine = maxFixedAtBeLine;
+    var gapFixedAtBeLine = fixedCostGapAtBeLine;
+
+    var g1 = occupancyPct >= OCC_LINE - EPS;
+    var g2 = directSharePct >= DIRECT_LINE - EPS;
+    var g3 = otaCommissionPct <= COMM_LINE + EPS;
+    var g4 = gopMarginPct != null && gopMarginPct >= MARGIN_LINE - EPS;
+    var g5 = beOccPct != null && beOccPct <= BE_OCC_LINE + EPS;
+
+    M.rooms = rooms; M.daysMonth = daysMonth; M.adr = adr; M.occupancyPct = occupancyPct;
+    M.otaSharePct = otaSharePct; M.otaCommissionPct = otaCommissionPct; M.directCostPct = directCostPct;
+    M.lengthOfStay = lengthOfStay; M.housekeepingPerStay = housekeepingPerStay;
+    M.variableCostNight = variableCostNight; M.ancillaryPerNight = ancillaryPerNight;
+    M.fixedMonthly = fixedMonthly;
+    M.availableRoomNights = availableRoomNights; M.roomNights = roomNights;
+    M.grossRoomRevenue = grossRoomRevenue; M.otaRoomNights = otaRoomNights;
+    M.directRoomNights = directRoomNights; M.directSharePct = directSharePct;
+    M.otaRoomRevenue = otaRoomRevenue; M.directRoomRevenue = directRoomRevenue;
+    M.otaCommissionCost = otaCommissionCost; M.directChannelCost = directChannelCost;
+    M.channelCostTotal = channelCostTotal; M.channelRatePct = channelRatePct;
+    M.netRoomRevenue = netRoomRevenue; M.stays = stays; M.housekeepingCost = housekeepingCost;
+    M.housekeepingPerNight = housekeepingPerNight; M.variableCostTotal = variableCostTotal;
+    M.ancillaryMargin = ancillaryMargin; M.contributionBeforeFixed = contributionBeforeFixed;
+    M.fixedCost = fixedMonthly; M.gop = gop; M.gopMarginPct = gopMarginPct;
+    M.contributionPerNight = contributionPerNight; M.costPerOccupiedNight = costPerOccupiedNight;
+    M.channelCostPerOccupiedNight = A.channelCostPerOccupiedNight;
+    M.netRevenuePerOccupiedNight = netRevenuePerOccupiedNight;
+    M.otaCommissionPerOtaNight = A.otaCommissionPerOtaNight; M.directCostPerDirectNight = A.directCostPerDirectNight;
+    M.revpar = revpar; M.goppar = goppar; M.gopPerRoom = A.gopPerRoom; M.revenuePerRoom = A.revenuePerRoom;
+    M.beRoomNights = beRoomNights; M.beOccPct = beOccPct; M.beRevenue = beRevenue;
+    M.headroomPoints = headroomPoints; M.marginOfSafety = marginOfSafety;
+    M.marginOfSafetyPct = marginOfSafetyPct;
+    M.annualGop = A.annualGop; M.annualRevenue = A.annualRevenue; M.annualFixed = A.annualFixed;
+    M.annualHousekeeping = A.annualHousekeeping; M.annualOtaCommission = A.annualOtaCommission;
+    M.annualDirectCost = A.annualDirectCost; M.annualAncillary = A.annualAncillary;
+    M.occGapPoints = occGapPoints; M.occAtLine = occAtLine;
+    M.atOccGop = AT_OCC ? AT_OCC.gop : null;
+    M.atOccMarginPct = AT_OCC ? AT_OCC.gopMarginPct : null;
+    M.directGapPoints = directGapPoints; M.otaShareAtDirectLine = otaShareAtDirectLine;
+    M.atDirectGop = AT_DIRECT ? AT_DIRECT.gop : null;
+    M.atDirectMarginPct = AT_DIRECT ? AT_DIRECT.gopMarginPct : null;
+    M.commGapPoints = commGapPoints;
+    M.atCommGop = AT_COMM ? AT_COMM.gop : null;
+    M.atCommMarginPct = AT_COMM ? AT_COMM.gopMarginPct : null;
+    M.marginGapPoints = marginGapPoints; M.minAdrAtMarginLine = minAdrAtMarginLine;
+    M.maxOtaCommAtMarginLine = maxOtaCommAtMarginLine; M.maxOtaShareAtMarginLine = maxOtaShareAtMarginLine;
+    M.maxDirectCostAtMarginLine = maxDirectCostAtMarginLine;
+    M.maxHkAtMarginLine = maxHkAtMarginLine; M.maxVarAtMarginLine = maxVarAtMarginLine;
+    M.minOccAtMarginLine = minOccAtMarginLine; M.maxFixedAtMarginLine = maxFixedAtMarginLine;
+    M.maxFixedAtBeLine = maxFixedAtBeLine; M.fixedCostGapAtBeLine = fixedCostGapAtBeLine;
+    M.minAncillaryAtMarginLine = minAncillaryAtMarginLine;
+    M.atMarginAdr = AT_MARGIN ? minAdrAtMarginLine : null;
+    M.atMarginAdrGop = AT_MARGIN ? AT_MARGIN.gop : null;
+    M.atMarginAdrMarginPct = AT_MARGIN ? AT_MARGIN.gopMarginPct : null;
+    M.beOccGapPoints = beOccGapPoints; M.fixedAtBeLine = fixedAtBeLine;
+    M.gapFixedAtBeLine = gapFixedAtBeLine;
+    M.g1 = g1; M.g2 = g2; M.g3 = g3; M.g4 = g4; M.g5 = g5;
+    M.gates = (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0);
+    M.ladder = ladderOf(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    M.ledger = ledgerRows(M);
+    M.levers = leverRows(M);
+    M.unitRows = unitRows(M);
+    return M;
+  }
+
+  // ------------------------------------------------------------------ tables
+  function shareOf(M, x){
+    var base = M.grossRoomRevenue;
+    if (x == null || base == null || base <= 1e-12) return '—';
+    return p1(x / base * 100.0, 1);
+  }
+  function shareAnnualOf(M, x){
+    var base = M.grossRoomRevenue;
+    if (x == null || base == null || base <= 1e-12) return '—';
+    return p1((x / 12.0) / base * 100.0, 1);
+  }
+
+  function ledgerRows(M){
+    if (!M.ok) return [];
+    var I = M.inp, N = M.rooms;
+    function per(v){ return N > 1e-12 ? usd(v / N, 2) : '—'; }
+    var opCost = M.otaCommissionCost + M.directChannelCost + M.housekeepingCost + M.variableCostTotal + I.fixedMonthly;
+    return [
+      ['OTA commission — ' + usd(M.otaRoomRevenue, 2) + ' of OTA room revenue × ' + p1(I.otaCommissionPct, 2),
+       usd(M.otaCommissionCost, 2), per(M.otaCommissionCost), shareOf(M, M.otaCommissionCost), 'cut'],
+      ['Direct channel cost — ' + usd(M.directRoomRevenue, 2) + ' direct room revenue × ' + p1(I.directCostPct, 2),
+       usd(M.directChannelCost, 2), per(M.directChannelCost), shareOf(M, M.directChannelCost), 'cut'],
+      ['Housekeeping — ' + numg(M.stays, 1) + ' ' + stayw(M.stays) + ' × ' + usd(I.housekeepingPerStay, 2),
+       usd(M.housekeepingCost, 2), per(M.housekeepingCost), shareOf(M, M.housekeepingCost), 'cut'],
+      ['Room variable cost — ' + numg(M.roomNights, 1) + ' room ' + nightw(M.roomNights) + ' × ' + usd(I.variableCostNight, 2),
+       usd(M.variableCostTotal, 2), per(M.variableCostTotal), shareOf(M, M.variableCostTotal), 'cut'],
+      ['Fixed operating cost — front desk, utilities, insurance, management, lease',
+       usd(I.fixedMonthly, 2), per(I.fixedMonthly), shareOf(M, I.fixedMonthly), 'cut'],
+      ['Operating cost — channel + housekeeping + variable + fixed', usd(opCost, 2), per(opCost), shareOf(M, opCost), 'base'],
+      ['Gross room revenue — ' + numg(M.roomNights, 1) + ' room ' + nightw(M.roomNights) + ' × ' + usd(I.adr, 2),
+       usd(M.grossRoomRevenue, 2), per(M.grossRoomRevenue), shareOf(M, M.grossRoomRevenue), 'base'],
+      ['Ancillary margin — ' + numg(M.roomNights, 1) + ' room ' + nightw(M.roomNights) + ' × ' + usd(I.ancillaryPerNight, 2),
+       usd(M.ancillaryMargin, 2), per(M.ancillaryMargin), shareOf(M, M.ancillaryMargin), 'plus'],
+      ['GOP a month — net room revenue − housekeeping − variable − fixed + ancillary',
+       usd(M.gop, 2), per(M.gop), shareOf(M, M.gop), 'net'],
+      ['Memo: GOP a year — 12 × the month',
+       usd(M.annualGop, 2), per(M.annualGop), shareOf(M, M.gop), 'base'],
+      ['Memo: Net room revenue — gross room revenue less channel cost',
+       usd(M.netRoomRevenue, 2), per(M.netRoomRevenue), shareOf(M, M.netRoomRevenue), 'base'],
+      ['Memo: OTA room nights — ' + p1(I.otaSharePct, 1) + ' of ' + numg(M.roomNights, 1) + ' room nights',
+       numg(M.otaRoomNights, 1), numg(N > 0 ? (M.otaRoomNights / N) : null, 1), shareOf(M, M.otaRoomRevenue), 'base'],
+      ['Memo: Direct room nights — ' + p1(M.directSharePct, 1) + ' of ' + numg(M.roomNights, 1) + ' room nights',
+       numg(M.directRoomNights, 1), numg(N > 0 ? (M.directRoomNights / N) : null, 1), shareOf(M, M.directRoomRevenue), 'base'],
+      ['Memo: Break-even revenue — ' + (M.beRoomNights != null
+         ? (numg(M.beRoomNights, 1) + ' room nights × ' + usd(I.adr, 2) + ' at ' + p1(M.beOccPct, 1) + ' occupancy')
+         : ('no break-even: each occupied night returns ' + usd(M.contributionPerNight, 2))),
+       M.beRevenue != null ? usd(M.beRevenue, 2) : '—',
+       M.beRevenue != null ? usd(M.beRevenue / N, 2) : '—',
+       M.beRevenue != null ? shareOf(M, M.beRevenue) : '—', 'base'],
+      ['Memo: Margin of safety — gross room revenue above break-even',
+       M.marginOfSafety != null ? usd(M.marginOfSafety, 2) : '—',
+       M.marginOfSafety != null ? usd(M.marginOfSafety / N, 2) : '—',
+       M.marginOfSafety != null ? shareOf(M, M.marginOfSafety) : '—', 'net'],
+      ['Memo: Annual fixed operating cost — 12 × the month',
+       usd(M.annualFixed, 2), per(M.annualFixed), shareOf(M, I.fixedMonthly), 'base'],
+      ['Memo: Annual OTA commission — 12 × the month',
+       usd(M.annualOtaCommission, 2), per(M.annualOtaCommission), shareOf(M, M.otaCommissionCost), 'base'],
+      ['Memo: Annual housekeeping — 12 × the month',
+       usd(M.annualHousekeeping, 2), per(M.annualHousekeeping), shareOf(M, M.housekeepingCost), 'base'],
+      ['Memo: Contribution per occupied room night — after channel cost, housekeeping and variable cost, plus ancillary',
+       usd(M.contributionPerNight, 2), usd(M.contributionBeforeFixed, 2),
+       I.adr > 1e-12 ? p1(M.contributionPerNight / I.adr * 100.0, 1) : '—', 'base']
+    ];
+  }
+
+  function lbl(v, fn){ return v != null ? fn(v) : 'none'; }
+
+  function leverRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    function u(v){ return usd(v, 2); }
+    function pc(v){ return p1(v, 2); }
+    return [
+      ['Min ADR at the 25% GOP margin line', lbl(M.minAdrAtMarginLine, u), u(I.adr)],
+      ['Max OTA commission at the 25% GOP margin line', lbl(M.maxOtaCommAtMarginLine, pc), pc(I.otaCommissionPct)],
+      ['Max OTA share at the 25% GOP margin line', lbl(M.maxOtaShareAtMarginLine, pc), pc(I.otaSharePct)],
+      ['Max direct channel cost at the 25% GOP margin line', lbl(M.maxDirectCostAtMarginLine, pc), pc(I.directCostPct)],
+      ['Max housekeeping per stay at the 25% GOP margin line', lbl(M.maxHkAtMarginLine, u), u(I.housekeepingPerStay)],
+      ['Max room variable cost a night at the 25% GOP margin line', lbl(M.maxVarAtMarginLine, u), u(I.variableCostNight)],
+      ['Min occupancy at the 25% GOP margin line', lbl(M.minOccAtMarginLine, pc), pc(I.occupancyPct)],
+      ['Max fixed cost a month at the 25% GOP margin line', lbl(M.maxFixedAtMarginLine, u), u(I.fixedMonthly)],
+      ['Max fixed cost a month at the 50% break-even occupancy line', lbl(M.maxFixedAtBeLine, u), u(I.fixedMonthly)],
+      ['Min ancillary margin a night at the 25% GOP margin line', lbl(M.minAncillaryAtMarginLine, u), u(I.ancillaryPerNight)]
+    ];
+  }
+
+  function unitRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    var ch = 1.0 - (I.otaSharePct / 100.0 * I.otaCommissionPct / 100.0
+      + (1.0 - I.otaSharePct / 100.0) * I.directCostPct / 100.0);
+    var r1 = ints(M.rooms) + ' ' + roomw(M.rooms) + ' × ' + num(I.daysMonth, 0) + ' days = ' +
+      ints(M.availableRoomNights) + ' available room nights; ' + p1(M.occupancyPct, 1) + ' occupancy = ' +
+      numg(M.roomNights, 1) + ' room nights (' + num(M.roomNights / M.rooms, 1) + ' a room)';
+    var r2 = 'OTA ' + p1(I.otaSharePct, 1) + ' = ' + numg(M.otaRoomNights, 1) + ' room nights, direct ' +
+      p1(M.directSharePct, 1) + ' = ' + numg(M.directRoomNights, 1) + ' room nights; OTA share gate 45.0% or less';
+    var r3 = numg(M.roomNights, 1) + ' room nights × ' + usd(I.adr, 2) + ' = ' +
+      usd(M.grossRoomRevenue, 2) + ' gross room revenue; RevPAR ' + usd(M.revpar, 2) + ' · ' +
+      usd(M.revenuePerRoom, 2) + ' a room';
+    var r4 = 'channel cost ' + usd(M.channelCostTotal, 2) + ' = OTA ' + usd(M.otaCommissionCost, 2) +
+      ' + direct ' + usd(M.directChannelCost, 2) + ' (' + p1(M.channelRatePct, 1) + ' of gross); net room revenue ' +
+      usd(M.netRoomRevenue, 2) + ' (' + usd(M.netRevenuePerOccupiedNight, 2) + ' a room night)';
+    var r5 = numg(M.stays, 1) + ' ' + stayw(M.stays) + ' (' + num(I.lengthOfStay, 1) + ' nights a stay) × ' +
+      usd(I.housekeepingPerStay, 2) + ' = ' + usd(M.housekeepingCost, 2) + ' (' + usd(M.housekeepingPerNight, 2) +
+      ' a room night); variable ' + numg(M.roomNights, 1) + ' × ' + usd(I.variableCostNight, 2) + ' = ' +
+      usd(M.variableCostTotal, 2);
+    var r6 = numg(M.roomNights, 1) + ' room nights × ' + usd(I.ancillaryPerNight, 2) + ' = ' +
+      usd(M.ancillaryMargin, 2) + ' a month of ancillary margin (parking, F&B, resort fee, net)';
+    var r7 = usd(M.netRoomRevenue, 2) + ' − ' + usd(M.housekeepingCost, 2) + ' − ' +
+      usd(M.variableCostTotal, 2) + ' + ' + usd(M.ancillaryMargin, 2) + ' − ' +
+      usd(I.fixedMonthly, 2) + ' = ' + usd(M.gop, 2) + ' GOP = ' + p1(M.gopMarginPct, 2) +
+      ' of gross room revenue; GOPPAR ' + usd(M.goppar, 2) + '; ' + usd(M.gopPerRoom, 2) + ' a room';
+    var r8 = usd(I.adr, 2) + ' × ' + p1(ch * 100.0, 1) + ' kept after channel cost − ' +
+      usd(M.housekeepingPerNight, 2) + ' housekeeping a night − ' + usd(I.variableCostNight, 2) + ' variable + ' +
+      usd(I.ancillaryPerNight, 2) + ' ancillary = ' + usd(M.contributionPerNight, 2) + ' a room night';
+    var r9;
+    if (M.beOccPct == null){
+      r9 = 'no break-even: each occupied room night returns ' + usd(M.contributionPerNight, 2) + ' against ' +
+        usd(I.fixedMonthly, 2) + ' of fixed cost a month';
+    } else {
+      r9 = 'break-even occupancy ' + p1(M.beOccPct, 2) + ' (' + numg(M.beRoomNights, 1) + ' room nights, ' +
+        usd(M.beRevenue, 2) + ' of revenue); you are at ' + p1(M.occupancyPct, 1) + ' — ' +
+        num(M.headroomPoints, 1) + ' ' + pointw(M.headroomPoints) + ' of headroom, ' +
+        usd(M.marginOfSafety, 2) + ' of revenue above break-even';
+    }
+    var r10 = 'fixed cost ' + usd(I.fixedMonthly, 2) + ' a month = ' + usd(M.annualFixed, 2) +
+      ' a year; GOP a year ' + usd(M.annualGop, 2) + '; OTA commission a year ' +
+      usd(M.annualOtaCommission, 2) + '; cost per occupied room night ' + usd(M.costPerOccupiedNight, 2);
+    var r11 = 'occupancy ' + p1(M.occupancyPct, 1) + ' vs 65% · direct share ' + p1(M.directSharePct, 1) +
+      ' vs 55% · OTA commission ' + p1(I.otaCommissionPct, 1) + ' vs 18% · GOP margin ' +
+      p1(M.gopMarginPct, 2) + ' vs 25% · break-even occupancy ' + p1(M.beOccPct, 2) + ' vs 50%';
+    return [
+      ['Rooms & room nights', r1],
+      ['Channel mix', r2],
+      ['Gross room revenue & RevPAR', r3],
+      ['Channel cost & net room revenue', r4],
+      ['Housekeeping & variable cost', r5],
+      ['Ancillary margin', r6],
+      ['GOP a month & GOPPAR', r7],
+      ['Contribution per occupied room night', r8],
+      ['Break-even occupancy & headroom', r9],
+      ['Year, fixed cost & cost a night', r10],
+      ['The five gates', r11]
+    ];
+  }
+
+  // ------------------------------------------------------------------ verdict, fix, checklist
+  function classify(M){
+    if (!M.ok){
+      M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var I = M.inp, v;
+    if (!M.g1){
+      v = {pill: 'OCCUPANCY TOO LOW — ' + p1(M.occupancyPct, 1) + ' vs THE 65% LINE · ' +
+                 num(M.occGapPoints, 1) + ' ' + pointw(M.occGapPoints).toUpperCase() + ' SHORT', cls: 'pill--bad', key: 'lowOccupancy'};
+    } else if (!M.g2){
+      v = {pill: 'OTA SHARE TOO HIGH — DIRECT ' + p1(M.directSharePct, 1) + ' vs THE 55% LINE · ' +
+                 num(M.directGapPoints, 1) + ' ' + pointw(M.directGapPoints).toUpperCase() + ' SHORT', cls: 'pill--bad', key: 'otaHeavy'};
+    } else if (!M.g3){
+      v = {pill: 'OTA COMMISSION TOO HIGH — ' + p1(I.otaCommissionPct, 1) + ' vs THE 18% LINE · ' +
+                 num(M.commGapPoints, 1) + ' ' + pointw(M.commGapPoints).toUpperCase() + ' OVER', cls: 'pill--bad', key: 'highCommission'};
+    } else if (!M.g4){
+      v = {pill: 'MARGIN TOO THIN — ' + p1(M.gopMarginPct, 1) + ' OF GROSS ROOM REVENUE vs THE 25% LINE · ' +
+                 num(M.marginGapPoints, 1) + ' ' + pointw(M.marginGapPoints).toUpperCase() + ' SHORT', cls: 'pill--bad', key: 'marginThin'};
+    } else if (!M.g5){
+      v = {pill: 'BREAK-EVEN OCCUPANCY TOO HIGH — ' + p1(M.beOccPct, 1) + ' vs THE 50% LINE · ' +
+                 num(M.beOccGapPoints, 1) + ' ' + pointw(M.beOccGapPoints).toUpperCase() + ' OVER', cls: 'pill--warn', key: 'thinHeadroom'};
+    } else {
+      v = {pill: 'CLEARS THE LINE — ' + usd(M.gop, 0) + ' GOP A MONTH · ' +
+                 p1(M.gopMarginPct, 2) + ' MARGIN · ' + p1(M.beOccPct, 1) + ' BREAK-EVEN OCCUPANCY',
+           cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v;
+    M.classKey = v.key;
+    return v;
+  }
+
+  function oPct(v, d){ if (d == null) d = 2; return v != null ? p1(v, d) : 'none'; }
+  function oUsd(v, d){ if (d == null) d = 2; return v != null ? usd(v, d) : 'none'; }
+  function oNum(v, d){ if (d == null) d = 2; return v != null ? num(v, d) : 'none'; }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the twelve inputs — rooms, days, ADR, occupancy, OTA share, OTA commission, direct channel cost, length of stay, housekeeping, variable cost, ancillary margin and fixed cost',
+        text: 'Enter the rooms or keys available to sell (whole), the days in the month, the average daily rate ($), the occupancy rate (%) of available room nights sold, the share of booked room nights through OTAs (%), the OTA commission on OTA room revenue (%), the direct channel cost on direct room revenue (%) for payment fees, website and metasearch, the average length of stay in nights, the housekeeping cost per occupied stay ($), the room variable cost per occupied room night ($) for breakfast, amenities, utilities and linen, the ancillary margin per occupied room night ($) for parking, F&B and resort fees after their own cost, and the fixed operating cost a month ($).',
+        watch: WATCH};
+    }
+    var ch = 1.0 - (I.otaSharePct / 100.0 * I.otaCommissionPct / 100.0
+      + (1.0 - I.otaSharePct / 100.0) * I.directCostPct / 100.0);
+    if (k === 'lowOccupancy'){
+      return {tag: 'FIX #1 · GET OCCUPANCY FROM ' + p1(I.occupancyPct, 1) + ' TO 65% — ' +
+                   num(M.occGapPoints, 1) + ' ' + pointw(M.occGapPoints) + ' SHORT OF THE LINE',
+        pillCls: 'pill--bad',
+        title: 'Occupancy is ' + p1(I.occupancyPct, 1) + ' of available room nights — ' +
+               num(M.occGapPoints, 1) + ' ' + pointw(M.occGapPoints) + ' short of the 65% line',
+        text: 'At ' + p1(M.occupancyPct, 1) + ' occupancy the ' + ints(M.rooms) + ' rooms sell ' +
+              numg(M.roomNights, 1) + ' room nights for ' + usd(M.grossRoomRevenue, 2) + ' of gross room revenue, ' +
+              'leaving ' + usd(M.gop, 2) + ' of GOP after ' + usd(M.channelCostTotal, 2) + ' of channel cost, ' +
+              usd(M.housekeepingCost, 2) + ' of housekeeping, ' + usd(M.variableCostTotal, 2) +
+              ' of variable cost, ' + usd(M.ancillaryMargin, 2) + ' of ancillary margin and ' +
+              usd(I.fixedMonthly, 2) + ' of fixed cost — ' + p1(M.gopMarginPct, 2) + ' margin. Each point of ' +
+              'occupancy is ' + num(M.availableRoomNights / 100.0, 2) + ' room nights and ' +
+              usd(M.availableRoomNights / 100.0 * M.contributionPerNight, 2) + ' of contribution. At the 65% line ' +
+              'the property sells ' + numg(M.availableRoomNights * 0.65, 1) + ' room nights and the GOP is ' +
+              oUsd(M.atOccGop, 2) + ' — ' + oPct(M.atOccMarginPct) + ' margin. Weekday packages, a minimum stay over ' +
+              'weekends and a direct-booking offer are the levers before a rate cut.',
+        watch: WATCH};
+    }
+    if (k === 'otaHeavy'){
+      return {tag: 'FIX #1 · SHIFT OTA SHARE FROM ' + p1(I.otaSharePct, 1) + ' TO 45% OR LESS — DIRECT ' +
+                   p1(M.directSharePct, 1) + ' vs THE 55% LINE',
+        pillCls: 'pill--bad',
+        title: 'Direct share is ' + p1(M.directSharePct, 1) + ' of room nights — ' +
+               num(M.directGapPoints, 1) + ' ' + pointw(M.directGapPoints) + ' short of the 55% line',
+        text: 'At a ' + p1(I.otaSharePct, 1) + ' OTA share, ' + numg(M.otaRoomNights, 1) + ' of ' +
+              numg(M.roomNights, 1) + ' room nights pay ' + p1(I.otaCommissionPct, 1) + ' commission: ' +
+              usd(M.otaCommissionCost, 2) + ' a month of OTA commission against ' +
+              usd(M.directChannelCost, 2) + ' to run the direct channel. The OTA commission alone is ' +
+              p1(M.otaCommissionCost / M.grossRoomRevenue * 100.0, 1) + ' of gross room revenue. At a 45% OTA share ' +
+              'and 55% direct the same room nights keep ' + usd(M.atDirectGop, 2) + ' of GOP (' +
+              p1(M.atDirectMarginPct, 2) + ' margin) — ' + usd(M.atDirectGop - M.gop, 2) + ' more a month ' +
+              '(' + usd((M.atDirectGop - M.gop) * 12.0, 2) + ' a year). Redirect repeat guests, add a best-rate ' +
+              'guarantee and collect an email at check-in are the levers.',
+        watch: WATCH};
+    }
+    if (k === 'highCommission'){
+      return {tag: 'FIX #1 · NEGOTIATE OTA COMMISSION FROM ' + p1(I.otaCommissionPct, 1) + ' TO 18% OR LESS — ' +
+                   num(M.commGapPoints, 1) + ' ' + pointw(M.commGapPoints) + ' OVER THE LINE',
+        pillCls: 'pill--bad',
+        title: 'OTA commission is ' + p1(I.otaCommissionPct, 1) + ' of OTA room revenue — ' +
+               num(M.commGapPoints, 1) + ' ' + pointw(M.commGapPoints) + ' over the 18% line',
+        text: 'At ' + p1(I.otaCommissionPct, 1) + ' commission the ' + usd(M.otaRoomRevenue, 2) + ' of OTA room ' +
+              'revenue costs ' + usd(M.otaCommissionCost, 2) + ' a month (' + usd(M.annualOtaCommission, 2) +
+              ' a year); every point of commission is ' + usd(M.otaRoomRevenue / 100.0 * 12.0, 2) + ' a year. At 18% the ' +
+              'same room nights keep ' + usd(M.atCommGop, 2) + ' of GOP (' + p1(M.atCommMarginPct, 2) + ' margin). ' +
+              'Put the commission on the renewal agenda, measure the net rate after commission, and move the rooms that ' +
+              'book direct.',
+        watch: WATCH};
+    }
+    if (k === 'marginThin'){
+      return {tag: 'FIX #1 · GET GOP MARGIN FROM ' + p1(M.gopMarginPct, 1) +
+                   ' TO 25% OF GROSS ROOM REVENUE — ' + num(M.marginGapPoints, 1) + ' ' + pointw(M.marginGapPoints) + ' SHORT',
+        pillCls: 'pill--bad',
+        title: 'GOP is ' + usd(M.gop, 2) + ' a month on ' + usd(M.grossRoomRevenue, 2) +
+               ' of gross room revenue = ' + p1(M.gopMarginPct, 2) + ' margin against the 25% line',
+        text: 'Channel cost ' + usd(M.channelCostTotal, 2) + ', housekeeping ' + usd(M.housekeepingCost, 2) +
+              ', room variable cost ' + usd(M.variableCostTotal, 2) + ' and fixed cost ' + usd(I.fixedMonthly, 2) +
+              ' together take ' + p1((M.channelCostTotal + M.housekeepingCost + M.variableCostTotal + I.fixedMonthly) / M.grossRoomRevenue * 100.0, 1) +
+              ' of gross room revenue. The 25% line leaves ' + usd(M.contributionBeforeFixed - M.marginGapPoints / 100.0 * M.grossRoomRevenue, 2) +
+              ' of contribution before fixed cost at this revenue. Three ways to close ' + num(M.marginGapPoints, 2) +
+              ' points: charge ' + oUsd(M.minAdrAtMarginLine, 0) + ' ADR (GOP ' + oUsd(M.atMarginAdrGop, 2) +
+              '), get occupancy to ' + oPct(M.minOccAtMarginLine) + ', or hold fixed cost at or under ' +
+              oUsd(M.maxFixedAtMarginLine, 0) + '.',
+        watch: WATCH};
+    }
+    if (k === 'thinHeadroom'){
+      return {tag: 'FIX #1 · GET BREAK-EVEN OCCUPANCY FROM ' + p1(M.beOccPct, 1) +
+                   ' TO 50% OR LESS — ' + num(M.beOccGapPoints, 1) + ' ' + pointw(M.beOccGapPoints) + ' OVER',
+        pillCls: 'pill--warn',
+        title: 'Break-even occupancy is ' + p1(M.beOccPct, 2) + ' of available room nights — ' +
+               num(M.beOccGapPoints, 1) + ' ' + pointw(M.beOccGapPoints) + ' over the 50% line, leaving ' +
+               num(M.headroomPoints, 1) + ' ' + pointw(M.headroomPoints) + ' of headroom',
+        text: 'Fixed cost of ' + usd(I.fixedMonthly, 2) + ' a month breaks even at ' + p1(M.beOccPct, 2) +
+              ' occupancy = ' + numg(M.beRoomNights, 1) + ' room nights = ' + usd(M.beRevenue, 2) +
+              ' of revenue at an ADR of ' + usd(I.adr, 2) + '. You are at ' + p1(M.occupancyPct, 1) + ', so ' +
+              num(M.headroomPoints, 1) + ' ' + pointw(M.headroomPoints) + ' of occupancy is the entire cushion. The 50% ' +
+              'line allows fixed cost of ' + usd(M.maxFixedAtBeLine, 2) + ' a month — ' + usd(M.fixedCostGapAtBeLine, 2) +
+              ' less than it carries — or a contribution per occupied room night of ' + usd(I.fixedMonthly / (M.availableRoomNights * 0.50), 2) +
+              ' (you run ' + usd(M.contributionPerNight, 2) + ').',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP IT — RE-RUN WHEN ADR, OCCUPANCY, CHANNEL MIX OR COST MOVES',
+      pillCls: 'pill--good',
+      title: 'Clears all five gates: ' + p1(M.occupancyPct, 1) + ' occupancy, ' + p1(M.directSharePct, 1) +
+             ' direct share, ' + p1(I.otaCommissionPct, 1) + ' OTA commission, ' + p1(M.gopMarginPct, 2) +
+             ' GOP margin, ' + p1(M.beOccPct, 2) + ' break-even occupancy',
+      text: 'The property sells ' + numg(M.roomNights, 1) + ' room nights at ' + usd(I.adr, 2) + ' = ' +
+            usd(M.grossRoomRevenue, 2) + ' of gross room revenue and ' + usd(M.revpar, 2) + ' RevPAR. After ' +
+            usd(M.channelCostTotal, 2) + ' of channel cost, ' + usd(M.housekeepingCost, 2) + ' of housekeeping, ' +
+            usd(M.variableCostTotal, 2) + ' of variable cost and ' + usd(I.fixedMonthly, 2) + ' of fixed cost, plus ' +
+            usd(M.ancillaryMargin, 2) + ' of ancillary margin, GOP is ' + usd(M.gop, 2) + ' a month (' +
+            p1(M.gopMarginPct, 2) + '), ' + usd(M.gopPerRoom, 2) + ' a room. Break-even occupancy is ' +
+            p1(M.beOccPct, 2) + ' (' + usd(M.beRevenue, 2) + ' of revenue), ' + num(M.headroomPoints, 1) + ' ' +
+            pointw(M.headroomPoints) + ' below your occupancy, with ' + usd(M.marginOfSafety, 2) + ' of revenue above it. ' +
+            'Each occupied room night adds ' + usd(M.contributionPerNight, 2) + '; the 25% line holds down to ADR ' +
+            oUsd(M.minAdrAtMarginLine, 0) + ', occupancy ' + oPct(M.minOccAtMarginLine) + ' or fixed cost ' +
+            oUsd(M.maxFixedAtMarginLine, 0) + '.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    function op(v){ return v != null ? p1(v, 2) : 'none'; }
+    function on(v){ return v != null ? num(v, 2) : 'none'; }
+    if (k === 'invalid'){
+      return [
+        {tag: 'ROOMS', text: 'Rooms 1–5,000 (whole); days 1–31; ADR $1–$100,000; occupancy 0–100%; OTA share 0–100%; OTA commission 0–100%; direct channel cost 0–100%.'},
+        {tag: 'STAYS', text: 'Length of stay 1–365 nights; housekeeping per stay $0–$100,000; room variable cost a night $0–$100,000; ancillary margin a night $0–$100,000.'},
+        {tag: 'COSTS', text: 'Fixed operating cost $0–$100,000,000 a month. If a value is blank or outside its range the month does not compute.'}
+      ];
+    }
+    if (k === 'lowOccupancy'){
+      return [
+        {tag: 'OCCUPANCY', text: p1(M.occupancyPct, 1) + ' of ' + ints(M.availableRoomNights) + ' available room nights = ' +
+          numg(M.roomNights, 1) + ' room nights — the 65% line is ' + num(M.occGapPoints, 1) + ' ' + pointw(M.occGapPoints) + ' away.'},
+        {tag: 'ROOM', text: 'At 65% → ' + oUsd(M.atOccGop, 2) + ' GOP a month (' + op(M.atOccMarginPct) +
+          ' margin, from ' + usd(M.gop, 2) + ' and ' + p1(M.gopMarginPct, 2) + ').'},
+        {tag: 'FIX', text: 'Build weekday packages, a two-night weekend minimum, a direct-booking rate and a look-to-book audit of the OTA listing; every point of occupancy is ' +
+          num(M.availableRoomNights / 100.0, 2) + ' room nights.'}
+      ];
+    }
+    if (k === 'otaHeavy'){
+      return [
+        {tag: 'DIRECT SHARE', text: p1(M.directSharePct, 1) + ' direct vs 55% — ' + num(M.directGapPoints, 1) +
+          ' ' + pointw(M.directGapPoints) + ' short; OTA commission ' + usd(M.otaCommissionCost, 2) + ' a month, ' +
+          p1(M.otaCommissionCost / M.grossRoomRevenue * 100.0, 1) + ' of gross room revenue.'},
+        {tag: 'ROOM', text: 'At a 45% OTA share → ' + oUsd(M.atDirectGop, 2) + ' GOP a month (' + op(M.atDirectMarginPct) +
+          ' margin), ' + usd(M.atDirectGop - M.gop, 2) + ' more than today.'},
+        {tag: 'FIX', text: 'Add a best-rate guarantee, capture email at booking, push repeat guests and corporate accounts to the direct site and stop paying commission on rooms you already own. Every point shifted from OTA to direct is ' +
+          usd(M.roomNights * I.adr * (I.otaCommissionPct - I.directCostPct) / 100.0 / 100.0 / 12.0, 2) + ' a year.'}
+      ];
+    }
+    if (k === 'highCommission'){
+      return [
+        {tag: 'COMMISSION', text: p1(I.otaCommissionPct, 1) + ' of ' + usd(M.otaRoomRevenue, 2) + ' OTA room revenue = ' +
+          usd(M.otaCommissionCost, 2) + ' a month — ' + num(M.commGapPoints, 1) + ' ' + pointw(M.commGapPoints) +
+          ' over the 18% line.'},
+        {tag: 'ROOM', text: 'At 18% → ' + oUsd(M.atCommGop, 2) + ' GOP a month (' + op(M.atCommMarginPct) +
+          ' margin); each point of commission is ' + usd(M.otaRoomRevenue / 100.0, 2) + ' a month.'},
+        {tag: 'FIX', text: 'Ask for a 15–18% corporate rate, compare the net rate after commission with the direct rate and move the rooms that book direct; put the commission on the renewal agenda.'}
+      ];
+    }
+    if (k === 'marginThin'){
+      return [
+        {tag: 'MARGIN', text: usd(M.gop, 2) + ' GOP on ' + usd(M.grossRoomRevenue, 2) + ' of gross room revenue = ' +
+          p1(M.gopMarginPct, 2) + ' — the 25% line needs ' + num(M.marginGapPoints, 2) + ' more points of margin.'},
+        {tag: 'ROOM', text: 'At 25% → ' + oUsd(M.minAdrAtMarginLine, 0) + ' ADR (from ' + usd(I.adr, 0) +
+          '), or ' + op(M.minOccAtMarginLine) + ' occupancy (from ' + p1(I.occupancyPct, 1) + '), or fixed cost at or under ' +
+          oUsd(M.maxFixedAtMarginLine, 0) + ' a month.'},
+        {tag: 'FIX', text: 'Price the room at or above the ADR floor, keep housekeeping at or under ' + oUsd(M.maxHkAtMarginLine, 2) +
+          ' a stay and variable cost at or under ' + oUsd(M.maxVarAtMarginLine, 2) + ' a night.'}
+      ];
+    }
+    if (k === 'thinHeadroom'){
+      return [
+        {tag: 'BREAK-EVEN', text: p1(M.beOccPct, 2) + ' occupancy covers ' + usd(I.fixedMonthly, 2) + ' of fixed cost — ' +
+          num(M.beOccGapPoints, 1) + ' ' + pointw(M.beOccGapPoints) + ' over the 50% line; headroom ' +
+          num(M.headroomPoints, 1) + ' ' + pointw(M.headroomPoints) + '.'},
+        {tag: 'ROOM', text: 'At 50% → fixed cost at or under ' + oUsd(M.maxFixedAtBeLine, 0) + ' a month (from ' +
+          usd(I.fixedMonthly, 0) + '), or contribution per occupied room night of ' + usd(I.fixedMonthly / (M.availableRoomNights * 0.50), 2) +
+          ' (you run ' + usd(M.contributionPerNight, 2) + ').'},
+        {tag: 'FIX', text: 'Take fixed cost down, lift ADR and direct share, and watch the break-even line: two weak weeks of occupancy can erase the headroom.'}
+      ];
+    }
+    return [
+      {tag: 'CEILING', text: 'occupancy ' + p1(M.occupancyPct, 1) + ' vs 65% · direct share ' + p1(M.directSharePct, 1) +
+        ' vs 55% · OTA commission ' + p1(I.otaCommissionPct, 1) + ' vs 18% · GOP margin ' + p1(M.gopMarginPct, 2) +
+        ' vs 25% · break-even occupancy ' + p1(M.beOccPct, 2) + ' vs 50%.'},
+      {tag: 'LEVERS', text: 'the gates hold at ADR ' + oUsd(M.minAdrAtMarginLine, 0) + ' · occupancy ' +
+        op(M.minOccAtMarginLine) + ' · OTA share at or under ' + op(M.maxOtaShareAtMarginLine) + ' · commission at or under ' +
+        op(M.maxOtaCommAtMarginLine) + ' · fixed cost at or under ' + oUsd(M.maxFixedAtMarginLine, 0) + ' a month.'},
+      {tag: 'WATCH', text: 'GOP ' + usd(M.gop, 2) + ' a month (' + usd(M.gopPerRoom, 2) + ' a room) · break-even occupancy ' +
+        p1(M.beOccPct, 2) + ' · margin of safety ' + usd(M.marginOfSafety, 2) + '. Re-run when ADR, occupancy, channel mix or cost moves.'}
+    ];
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: ' + GATE_ALL + '.';
+    var fails = [], I = M.inp;
+    if (!M.g1) fails.push('occupancy (' + p1(M.occupancyPct, 1) + ' vs the 65% line)');
+    if (!M.g2) fails.push('direct share (' + p1(M.directSharePct, 1) + ' vs the 55% line)');
+    if (!M.g3) fails.push('OTA commission (' + p1(I.otaCommissionPct, 1) + ' vs the 18% line)');
+    if (!M.g4) fails.push('GOP margin (' + p1(M.gopMarginPct, 2) + ' vs the 25% line)');
+    if (!M.g5) fails.push('break-even occupancy (' + (M.beOccPct != null ? p1(M.beOccPct, 2) : 'never') + ' vs the 50% line)');
+    if (fails.length) return 'Fails ' + fails.length + ' of 5 gates: ' + fails.join('; ') + '.';
+    return 'All five gates pass: occupancy ' + p1(M.occupancyPct, 1) + ' (line 65%), direct share ' +
+      p1(M.directSharePct, 1) + ' (line 55%), OTA commission ' + p1(I.otaCommissionPct, 1) + ' (line 18%), GOP margin ' +
+      p1(M.gopMarginPct, 2) + ' of gross room revenue (line 25%) and break-even occupancy ' + p1(M.beOccPct, 2) + ' (line 50%).';
+  }
+
+  function verdictHtml(M){
+    if (!M.ok) return 'One of the twelve inputs is out of range or missing. Every field shows the range it accepts; fix the value and the month re-computes.';
+    var I = M.inp;
+    var out = 'The ' + ints(M.rooms) + ' ' + roomw(M.rooms) + ' sell ' + numg(M.roomNights, 1) + ' room nights at ' +
+      p1(M.occupancyPct, 1) + ' occupancy and ' + usd(I.adr, 2) + ' ADR = ' + usd(M.grossRoomRevenue, 2) +
+      ' of gross room revenue (' + usd(M.revpar, 2) + ' RevPAR). After ' + usd(M.channelCostTotal, 2) +
+      ' of channel cost, ' + usd(M.housekeepingCost, 2) + ' of housekeeping, ' + usd(M.variableCostTotal, 2) +
+      ' of variable cost, ' + usd(M.ancillaryMargin, 2) + ' of ancillary margin and ' + usd(I.fixedMonthly, 2) +
+      ' of fixed cost, GOP is ' + usd(M.gop, 2) + ' — ' + oPct(M.gopMarginPct) + ' margin, break-even occupancy ' +
+      oPct(M.beOccPct) + '.';
+    if (M.classKey === 'healthy'){
+      return out + ' The month keeps ' + usd(M.gopPerRoom, 2) + ' a room at ' + usd(M.revpar, 2) + ' RevPAR, with ' +
+        num(M.headroomPoints, 1) + ' ' + pointw(M.headroomPoints) + ' of occupancy headroom to break-even.';
+    }
+    return out + ' ' + gateText(M);
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Occupancy</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var I = M.inp;
+    var r1 = clamp(M.occupancyPct / OCC_LINE, 0, 1);
+    var r2 = clamp(M.directSharePct / DIRECT_LINE, 0, 1);
+    var r3 = I.otaCommissionPct <= 1e-9 ? 1 : clamp(COMM_LINE / I.otaCommissionPct, 0, 1);
+    var r4 = M.gopMarginPct == null ? 0 : (M.gopMarginPct <= 1e-9 ? 1 : clamp(MARGIN_LINE / M.gopMarginPct, 0, 1));
+    var r5 = M.beOccPct == null ? 0 : (M.beOccPct <= 1e-9 ? 1 : clamp(BE_OCC_LINE / M.beOccPct, 0, 1));
+    var rows = [
+      ['Occupancy', M.g1, r1, p1(M.occupancyPct, 1) + ' vs 65%'],
+      ['Direct share', M.g2, r2, p1(M.directSharePct, 1) + ' vs 55%'],
+      ['OTA commission', M.g3, r3, p1(I.otaCommissionPct, 1) + ' vs 18%'],
+      ['GOP margin', M.g4, r4, (M.gopMarginPct != null ? p1(M.gopMarginPct, 2) : 'none') + ' vs 25%'],
+      ['Break-even occupancy', M.g5, r5, (M.beOccPct != null ? p1(M.beOccPct, 2) : 'none') + ' vs 50%']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  // ------------------------------------------------------------------ notes
+  function moneyNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see how room nights turn into gross room revenue and GOP.';
+    var I = M.inp;
+    return 'Per month the ' + ints(M.rooms) + ' rooms sell ' + numg(M.roomNights, 1) + ' room nights at ' + usd(I.adr, 2) +
+      ' = ' + usd(M.grossRoomRevenue, 2) + ' of gross room revenue. Channel cost is OTA commission ' +
+      usd(M.otaCommissionCost, 2) + ' (OTA room revenue ' + usd(M.otaRoomRevenue, 2) + ' × ' + p1(I.otaCommissionPct, 1) +
+      ') + direct channel cost ' + usd(M.directChannelCost, 2) + ' = ' + usd(M.channelCostTotal, 2) +
+      ' (' + p1(M.channelRatePct, 1) + ' of gross). Housekeeping ' + usd(M.housekeepingCost, 2) + ' (' +
+      numg(M.stays, 1) + ' stays × ' + usd(I.housekeepingPerStay, 2) + '), room variable cost ' +
+      usd(M.variableCostTotal, 2) + ' and fixed cost ' + usd(I.fixedMonthly, 2) + ' are added, and ancillary margin ' +
+      usd(M.ancillaryMargin, 2) + ' is added back: GOP is ' + usd(M.gop, 2) + ' — ' + p1(M.gopMarginPct, 2) +
+      ' of gross room revenue.';
+  }
+
+  function seqNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see GOP margin at each occupancy level.';
+    var bits = [];
+    M.ladder.forEach(function(r){
+      bits.push(num(r.v, 1) + '% → ' + p1(r.marginPct, 2) + ' margin' + (r.yours ? ' (yours)' : ''));
+    });
+    return 'GOP margin at each occupancy level, holding every other input as entered: ' +
+      bits.join('; ') + '. Each occupancy point adds ' + num(M.availableRoomNights / 100.0, 2) + ' room nights and ' +
+      usd(M.availableRoomNights / 100.0 * M.contributionPerNight, 2) + ' of contribution; green bars clear all five ' +
+      'gates, red bars fall short, the amber bar is your ' + num(M.inp.occupancyPct, 1) + '% occupancy, and the 25% ' +
+      'margin gate is the line each bar is read against.';
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the occupancy ladder.';
+    var yours = null;
+    M.ladder.forEach(function(r){ if (r.yours) yours = r; });
+    if (!yours) return '';
+    return 'The same property month at every occupancy level from 50% to 80%, plus the ' + num(M.inp.occupancyPct, 1) +
+      '% you entered. Room nights = rooms × days × occupancy; gross room revenue = room nights × ADR; GOP = gross room revenue − ' +
+      'channel cost − housekeeping − variable cost − fixed cost + ancillary margin. A row is CLEAR while occupancy is 65% or more, ' +
+      'direct share 55% or more, OTA commission 18% or less, GOP margin 25% or more and break-even occupancy 50% or less. YOURS is ' +
+      'the ' + num(M.inp.occupancyPct, 1) + '% occupancy you entered: ' + usd(yours.gop, 2) + ' of GOP a month (' +
+      p1(yours.marginPct, 2) + ' margin) at ' + usd(yours.revenue, 2) + ' of gross room revenue.';
+  }
+
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the property ledger.';
+    return 'One month of ' + ints(M.rooms) + ' rooms, as a month and per room, with every line read against gross room revenue (' +
+      usd(M.grossRoomRevenue, 2) + '). Channel cost, housekeeping, room variable cost and fixed cost build operating cost; ' +
+      'ancillary margin is added back; memo rows show the annual run-rate, net room revenue, room-night split, break-even ' +
+      'revenue, the margin of safety and contribution per occupied room night.';
+  }
+
+  function unitNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the property economics.';
+    return 'Everything above is plain arithmetic on the twelve inputs: room nights = rooms × days × occupancy; channel rate = OTA share × ' +
+      'OTA commission + direct share × direct channel cost; contribution per occupied room night = ADR × (1 − channel rate) − ' +
+      'housekeeping ÷ length of stay − room variable cost + ancillary margin; GOP = room nights × contribution per occupied room ' +
+      'night − fixed cost. Housekeeping is paid per occupied stay, so a longer stay spreads the same cleaning cost over more nights.';
+  }
+
+  function leverNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see what each gate allows.';
+    return 'Each lever is the value one input would need to sit exactly on the gate line named in its row, with every other input as entered. ' +
+      'The 25% GOP margin line sets ADR, OTA commission, OTA share, direct channel cost, housekeeping per stay, room variable cost, ' +
+      'occupancy, fixed cost and ancillary margin; the 50% break-even occupancy line sets fixed cost. A limit of $0 or 0% means the ' +
+      'gate cannot be met even with that cost at zero.';
+  }
+
+  // ------------------------------------------------------------------ SVG charts
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    var f = fitFs(msg, fs || 11, W - 16);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + f.toFixed(1) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73', C_BLUE = '#4a6b8a', C_TEAL = '#3f6f6a', C_SLATE = '#5a5a66';
+
+  function stackBars(M){
+    var base = M.grossRoomRevenue;
+    function sh(v){ return base > 1e-12 ? v / base * 100 : 0; }
+    var opCost = M.otaCommissionCost + M.directChannelCost + M.housekeepingCost + M.variableCostTotal + M.fixedMonthly;
+    return [
+      {label: 'OTA commission', v: M.otaCommissionCost, share: sh(M.otaCommissionCost), col: C_BLUE},
+      {label: 'Direct channel cost', v: M.directChannelCost, share: sh(M.directChannelCost), col: C_TEAL},
+      {label: 'Housekeeping', v: M.housekeepingCost, share: sh(M.housekeepingCost), col: C_SLATE},
+      {label: 'Room variable cost', v: M.variableCostTotal, share: sh(M.variableCostTotal), col: C_GREY},
+      {label: 'Fixed operating cost', v: M.fixedMonthly, share: sh(M.fixedMonthly), col: C_GREY},
+      {label: 'Operating cost', v: opCost, share: sh(opCost), col: C_DARK},
+      {label: 'Gross room revenue', v: M.grossRoomRevenue, share: sh(M.grossRoomRevenue), col: C_GREEN},
+      {label: 'GOP', v: M.gop, share: sh(M.gop), col: C_GREEN},
+      {label: 'Memo: Ancillary margin', v: M.ancillaryMargin, share: sh(M.ancillaryMargin), col: C_AMBER}
+    ];
+  }
+
+  function stackSvg(M, opt){
+    opt = opt || {};
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 250 : 320;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see how room nights turn into gross room revenue and GOP.', compact ? 10 : 11);
+    var bars = stackBars(M);
+    var fsT = compact ? 6.8 : 9.6, fsL = compact ? 6.6 : 9.4, fsV = compact ? 6.2 : 8.8;
+    var title = compact ? ('FROM ' + usdAbbrev(M.fixedMonthly) + ' FIXED COST TO ' + usdAbbrev(M.grossRoomRevenue) + ' GROSS ROOM REVENUE')
+      : ('FROM THE ' + usd(M.fixedMonthly, 2) + ' FIXED COST TO ' + usd(M.grossRoomRevenue, 2) + ' OF GROSS ROOM REVENUE — OTA COMMISSION, DIRECT CHANNEL COST, HOUSEKEEPING, VARIABLE COST, FIXED COST, OPERATING COST, GROSS ROOM REVENUE, GOP, ANCILLARY MARGIN');
+    var y0 = compact ? 24 : 32, y1 = H - (compact ? 6 : 8);
+    var rowH = (y1 - y0) / bars.length;
+    var labelX = compact ? 5 : 6;
+    var barL = compact ? 124 : 186;
+    var barR = compact ? 262 : 472;
+    var valR = compact ? 336 : 616;
+    var maxAbs = 0;
+    bars.forEach(function(b){ var a = Math.abs(b.v == null ? 0 : b.v); if (a > maxAbs) maxAbs = a; });
+    if (maxAbs < 1e-12) maxAbs = 1;
+    var s = svgOpen(W, H, title + ' — ' + bars.map(function(b){ return b.label + ' ' + usd(b.v, 2); }).join('; '));
+    s += txt(labelX, compact ? 13 : 16, title, fitFs(title, fsT, (W - 12) * 0.93), '#8e8981');
+    bars.forEach(function(b, i){
+      var bh = Math.max(compact ? 5 : 8, rowH * (compact ? 0.46 : 0.42));
+      var by = y0 + rowH * i + (rowH - bh) / 2;
+      var lfs = fitFs(b.label, fsL, barL - labelX - 4);
+      s += txt(labelX, by + bh / 2 + lfs * 0.35, b.label, lfs, C_DARK);
+      s += '<rect x="' + barL + '" y="' + by.toFixed(1) + '" width="' + (barR - barL) + '" height="' + bh.toFixed(1) + '" fill="#f3f1ec" stroke="#e3ded5" stroke-width="0.5"></rect>';
+      var w = Math.abs(b.v == null ? 0 : b.v) / maxAbs * (barR - barL);
+      if (w > 0.1){
+        s += '<rect x="' + barL + '" y="' + by.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + (b.v < 0 ? C_RED : b.col) + '"></rect>';
+      }
+      var vlab = usd(b.v, 2) + ' · ' + p1(b.share, 1);
+      var fv = fitFs(vlab, fsV, valR - barR - 2);
+      if (tw(vlab, fv) > valR - barR - 2 + 0.01){
+        vlab = usdAbbrev(b.v) + ' · ' + p1(b.share, 1);
+        fv = fitFs(vlab, fsV, valR - barR - 2);
+      }
+      s += txt(valR, by + bh / 2 + fv * 0.35, vlab, fv, '#2d2d33', 'end');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function ladderSvg(M, opt){
+    opt = opt || {};
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 196 : 240;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see GOP margin at each occupancy level.', compact ? 10 : 11);
+    var rows = M.ladder;
+    var maxV = MARGIN_LINE;
+    rows.forEach(function(r){ if (r.marginPct != null && r.marginPct > maxV) maxV = r.marginPct; });
+    if (maxV < 1e-12) maxV = 1;
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 5.8 : 8.4, fsN = compact ? 6.4 : 9, fsD = compact ? 5.6 : 7.8;
+    var pad = compact ? 4 : 8;
+    var colW = (W - pad * 2) / rows.length;
+    var bw = Math.min(colW * 0.56, compact ? 26 : 54);
+    var yTop = compact ? 30 : 38;
+    var yBase = H - (compact ? 34 : 40);
+    var title = 'GOP MARGIN AT EACH OCCUPANCY LEVEL — YOUR ' + num(M.inp.occupancyPct, 1) + '% IS AMBER';
+    var aria = 'GOP margin at each occupancy level: ';
+    rows.forEach(function(r){
+      aria += num(r.v, 1) + '% ' + (r.marginPct != null ? p1(r.marginPct, 2) : 'none') + (r.yours ? ' (yours)' : '') + '; ';
+    });
+    var s = svgOpen(W, H, aria);
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, (W - 12) * 0.93), '#8e8981');
+    s += '<line x1="' + pad + '" y1="' + yBase + '" x2="' + (W - pad) + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var lineY = yBase - (MARGIN_LINE / maxV) * (yBase - yTop);
+    s += '<line x1="' + pad + '" y1="' + lineY.toFixed(1) + '" x2="' + (W - pad) + '" y2="' + lineY.toFixed(1) + '" stroke="' + C_DARK + '" stroke-width="1" stroke-dasharray="3 3"></line>';
+    rows.forEach(function(r, i){
+      var cx = pad + colW * (i + 0.5);
+      var bx = cx - bw / 2;
+      var sh = r.marginPct == null ? 0 : r.marginPct;
+      var h = clamp(sh / maxV, 0, 1) * (yBase - yTop);
+      s += '<rect x="' + bx.toFixed(1) + '" y="' + yTop + '" width="' + bw.toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#f3f1ec" stroke="#e3ded5" stroke-width="0.5"></rect>';
+      var col = r.yours ? C_AMBER : (r.clear ? C_GREEN : C_RED);
+      if (h > 0.1){
+        s += '<rect x="' + bx.toFixed(1) + '" y="' + (yBase - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + col + '"></rect>';
+      }
+      var vlabStr = p1(sh, 2);
+      var fv = fitFs(vlabStr, fsV, colW - 4);
+      if (tw(vlabStr, fv) > colW - 4 + 0.01){ vlabStr = num(sh, 1) + '%'; fv = fitFs(vlabStr, fsV, colW - 4); }
+      var ny = sh <= 0 ? (yBase - 3) : Math.max(yTop - 2, yBase - h - (compact ? 3 : 4));
+      s += txt(cx, ny, vlabStr, fv, '#2d2d33', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 10 : 13), num(r.v, 0) + '%', fsN, '#2d2d33', 'middle');
+      var rlab2 = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var fd = fitFs(rlab2, fsD, colW - 3);
+      s += txt(cx, yBase + (compact ? 20 : 25), rlab2, fd, '#8e8981', 'middle');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  // ------------------------------------------------------------------ table html
+  function signLabel(s){
+    if (s === 'minus') return '−';
+    if (s === 'plus') return '+';
+    if (s === 'net') return 'net';
+    if (s === 'cut') return '−';
+    return 'base';
+  }
+
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ledger.forEach(function(r, i){
+      out += '<tr' + (i === 8 ? ' class="is-now"' : '') + '><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) +
+        '</td><td>' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + esc(signLabel(r[4])) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + (r.yours ? '<b>' + esc(num(r.v, 1)) + '%</b>' : esc(num(r.v, 1)) + '%') +
+        '</td><td class="hide-sm">' + esc(p1(r.occupancyPct, 1)) +
+        '</td><td class="hide-sm">' + esc(usd(r.gop, 2)) +
+        '</td><td>' + esc(r.marginPct != null ? p1(r.marginPct, 2) : '—') + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+
+  function unitHtml(M){
+    if (!M.ok) return '<tr><td colspan="2">—</td></tr>';
+    var out = '';
+    M.unitRows.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td class="wrap">' + esc(r[1]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    M.levers.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  // ------------------------------------------------------------------ exports
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'hotel-ota-channel-mix-revpar-break-even-occupancy-calculator', version: '2026-12-29',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {occupancyLinePct: OCC_LINE, directShareLinePct: DIRECT_LINE, commissionLinePct: COMM_LINE,
+      marginLinePct: MARGIN_LINE, breakEvenOccupancyLinePct: BE_OCC_LINE};
+    o.outputs = {
+      rooms: M.rooms, daysMonth: r2(M.daysMonth), adr: r2(M.adr), occupancyPct: r4(M.occupancyPct),
+      otaSharePct: r4(M.otaSharePct), otaCommissionPct: r4(M.otaCommissionPct), directCostPct: r4(M.directCostPct),
+      lengthOfStay: r2(M.lengthOfStay), housekeepingPerStay: r2(M.housekeepingPerStay),
+      variableCostNight: r2(M.variableCostNight), ancillaryPerNight: r2(M.ancillaryPerNight), fixedMonthly: r2(M.fixedMonthly),
+      availableRoomNights: r2(M.availableRoomNights), roomNights: r2(M.roomNights), otaRoomNights: r2(M.otaRoomNights),
+      directRoomNights: r2(M.directRoomNights), directSharePct: r4(M.directSharePct),
+      grossRoomRevenue: r2(M.grossRoomRevenue), otaRoomRevenue: r2(M.otaRoomRevenue),
+      directRoomRevenue: r2(M.directRoomRevenue), otaCommissionCost: r2(M.otaCommissionCost),
+      directChannelCost: r2(M.directChannelCost), channelCostTotal: r2(M.channelCostTotal),
+      channelRatePct: r4(M.channelRatePct), netRoomRevenue: r2(M.netRoomRevenue), stays: r2(M.stays),
+      housekeepingCost: r2(M.housekeepingCost), housekeepingPerNight: r2(M.housekeepingPerNight),
+      variableCostTotal: r2(M.variableCostTotal), ancillaryMargin: r2(M.ancillaryMargin),
+      contributionBeforeFixed: r2(M.contributionBeforeFixed), fixedCost: r2(M.fixedCost), gop: r2(M.gop),
+      gopMarginPct: r4(M.gopMarginPct), contributionPerNight: r2(M.contributionPerNight),
+      costPerOccupiedNight: r2(M.costPerOccupiedNight), channelCostPerOccupiedNight: r2(M.channelCostPerOccupiedNight),
+      netRevenuePerOccupiedNight: r2(M.netRevenuePerOccupiedNight), revpar: r2(M.revpar), goppar: r2(M.goppar),
+      gopPerRoom: r2(M.gopPerRoom), revenuePerRoom: r2(M.revenuePerRoom), beRoomNights: r2(M.beRoomNights),
+      beOccPct: r4(M.beOccPct), beRevenue: r2(M.beRevenue), headroomPoints: r4(M.headroomPoints),
+      marginOfSafety: r2(M.marginOfSafety), marginOfSafetyPct: r4(M.marginOfSafetyPct),
+      annualGop: r2(M.annualGop), annualRevenue: r2(M.annualRevenue), annualFixed: r2(M.annualFixed),
+      annualHousekeeping: r2(M.annualHousekeeping), annualOtaCommission: r2(M.annualOtaCommission),
+      annualDirectCost: r2(M.annualDirectCost), annualAncillary: r2(M.annualAncillary),
+      minAdrAtMarginLine: r2(M.minAdrAtMarginLine), maxOtaCommAtMarginLine: r4(M.maxOtaCommAtMarginLine),
+      maxOtaShareAtMarginLine: r4(M.maxOtaShareAtMarginLine), maxDirectCostAtMarginLine: r4(M.maxDirectCostAtMarginLine),
+      maxHkAtMarginLine: r2(M.maxHkAtMarginLine), maxVarAtMarginLine: r2(M.maxVarAtMarginLine),
+      minOccAtMarginLine: r4(M.minOccAtMarginLine), maxFixedAtMarginLine: r2(M.maxFixedAtMarginLine),
+      maxFixedAtBeLine: r2(M.maxFixedAtBeLine), minAncillaryAtMarginLine: r2(M.minAncillaryAtMarginLine),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {occupancy: M.g1, directShare: M.g2, otaCommission: M.g3, margin: M.g4, breakEvenOccupancy: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {occupancyPct: r4(r.v), gop: r2(r.gop), marginPct: r4(r.marginPct), revenue: r2(r.revenue),
+        beOccPct: r4(r.beOccPct), clear: r.clear, yours: r.yours, gates: r.gates};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST || !LAST.ok) return 'section,metric,value\n';
+    var M = LAST, L = [];
+    L.push('section,metric,value');
+    FIELD_IDS.forEach(function(id){ L.push('input,' + id + ',' + M.inp[id]); });
+    L.push('output,available_room_nights,' + r2(M.availableRoomNights));
+    L.push('output,room_nights,' + r2(M.roomNights));
+    L.push('output,occupancy_pct,' + r4(M.occupancyPct));
+    L.push('output,gross_room_revenue,' + r2(M.grossRoomRevenue));
+    L.push('output,revpar,' + r2(M.revpar));
+    L.push('output,channel_cost_total,' + r2(M.channelCostTotal));
+    L.push('output,net_room_revenue,' + r2(M.netRoomRevenue));
+    L.push('output,housekeeping_cost,' + r2(M.housekeepingCost));
+    L.push('output,variable_cost_total,' + r2(M.variableCostTotal));
+    L.push('output,ancillary_margin,' + r2(M.ancillaryMargin));
+    L.push('output,gop,' + r2(M.gop));
+    L.push('output,gop_margin_pct,' + r4(M.gopMarginPct));
+    L.push('output,goppar,' + r2(M.goppar));
+    L.push('output,contribution_per_night,' + r2(M.contributionPerNight));
+    L.push('output,break_even_occupancy_pct,' + r4(M.beOccPct));
+    L.push('output,headroom_points,' + r4(M.headroomPoints));
+    L.push('output,margin_of_safety,' + r2(M.marginOfSafety));
+    L.push('output,gates_passed,' + M.gates);
+    L.push('output,primary_issue,' + M.classKey);
+    L.push('');
+    L.push('occupancy_pct,gop,margin_pct,be_occ_pct,read');
+    M.ladder.forEach(function(r){
+      L.push([r.v, r2(r.gop), r4(r.marginPct), r4(r.beOccPct), r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')].join(','));
+    });
+    L.push('');
+    L.push('line,month,per_room,pct_of_gross_room_revenue,sign');
+    M.ledger.forEach(function(r){
+      L.push(['"' + String(r[0]).replace(/"/g, '""') + '"', r[1], r[2], r[3], r[4]].join(','));
+    });
+    L.push('');
+    L.push('lever,limit,you_are_at');
+    M.levers.forEach(function(r){
+      L.push(['"' + String(r[0]).replace(/"/g, '""') + '"', r[1], r[2]].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST || !LAST.ok) return '# Hotel & short-term rental OTA channel mix, RevPAR & break-even occupancy calculator\n\nInputs are out of range.';
+    var M = LAST, I = M.inp;
+    var L = [];
+    L.push('# Hotel OTA channel mix, RevPAR & break-even occupancy calculator — ' + ints(M.rooms) + ' ' + roomw(M.rooms));
+    L.push('');
+    L.push('- Inputs: ' + ints(M.rooms) + ' ' + roomw(M.rooms) + ' · ' + num(I.daysMonth, 0) + ' days · ' + usd(I.adr, 2) +
+      ' ADR · ' + p1(I.occupancyPct, 1) + ' occupancy · ' + p1(I.otaSharePct, 1) + ' OTA share · ' +
+      p1(I.otaCommissionPct, 1) + ' OTA commission · ' + p1(I.directCostPct, 2) + ' direct channel cost · ' +
+      num(I.lengthOfStay, 1) + ' nights a stay · ' + usd(I.housekeepingPerStay, 2) + ' housekeeping a stay · ' +
+      usd(I.variableCostNight, 2) + ' variable a night · ' + usd(I.ancillaryPerNight, 2) + ' ancillary margin a night · ' +
+      usd(I.fixedMonthly, 0) + ' fixed cost a month');
+    L.push('- Rooms: ' + numg(M.roomNights, 1) + ' room nights of ' + ints(M.availableRoomNights) + ' · ' + p1(M.occupancyPct, 1) +
+      ' occupancy · ' + usd(M.revpar, 2) + ' RevPAR · direct share ' + p1(M.directSharePct, 1));
+    L.push('- Gross room revenue: ' + usd(M.grossRoomRevenue, 2) + ' a month · channel cost ' + usd(M.channelCostTotal, 2) +
+      ' · housekeeping ' + usd(M.housekeepingCost, 2) + ' · variable cost ' + usd(M.variableCostTotal, 2) +
+      ' · fixed cost ' + usd(I.fixedMonthly, 2) + ' · ancillary margin ' + usd(M.ancillaryMargin, 2));
+    L.push('- GOP: ' + usd(M.gop, 2) + ' a month (' + p1(M.gopMarginPct, 2) + ' margin) · GOPPAR ' + usd(M.goppar, 2) +
+      ' · contribution per occupied room night ' + usd(M.contributionPerNight, 2));
+    L.push('- Break-even occupancy: ' + p1(M.beOccPct, 2) + ' · headroom ' + num(M.headroomPoints, 1) + ' points · margin of safety ' +
+      usd(M.marginOfSafety, 2));
+    L.push('- Gates: ' + M.gates + ' of 5 pass — ' + M.verdict.pill);
+    L.push('- Fix #1: ' + M.fix.title);
+    L.push('- Checklist: ' + (M.checklist || []).map(function(c){ return c.tag + ' — ' + c.text; }).join(' | '));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    return L.join('\n');
+  }
+
+  // ------------------------------------------------------------------ DOM
+  var LAST = null;
+  var _toastTimer = null;
+
+  function toast(msg){
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'toast is-on';
+    if (_toastTimer) clearTimeout(_toastTimer);
+    _toastTimer = setTimeout(function(){ el.className = 'toast'; }, 3200);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', 'readonly'); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy is not allowed here — select the text and copy it.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.className = 'preset is-on';
+      else b.className = 'preset';
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (el && c[id] != null) el.value = String(c[id]);
+    });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  function renderStat(key, v, s, cls){
+    setText('st-' + key, v); setText('st-' + key + '-s', s);
+    setCls('stat-' + key, 'stat' + (cls ? ' ' + cls : ''));
+  }
+
+  function renderAllEmpty(){
+    ['margin', 'gop', 'occ', 'be', 'rev', 'cost', 'cpn', 'revpar'].forEach(function(k){
+      renderStat(k, '—', '—', '');
+    });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var I = M.inp;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setCls('verdict-pill', 'pill pill--warn');
+      setText('verdict-pill', M.verdict.pill);
+      setHtml('verdict-text', verdictHtml(M));
+      setCls('gate-pill', 'pill pill--warn');
+      setText('gate-pill', 'THE FIVE GATES');
+      setHtml('gate-rows', gateRowsHtml(M));
+      setText('gate-text', gateText(M));
+      setHtml('stack-chart', stackSvg(M, {}));
+      setHtml('seq-chart', ladderSvg(M, {}));
+      setText('stack-note', moneyNote(M));
+      setText('seq-note', seqNote(M));
+      setHtml('ledger-body', ledgerHtml(M));
+      setText('ledger-note', ledgerNote(M));
+      setHtml('ladder-body', ladderHtml(M));
+      setText('ladder-note', ladderNote(M));
+      setHtml('unit-body', unitHtml(M));
+      setText('unit-note', unitNote(M));
+      setHtml('lever-body', leverHtml(M));
+      setText('lever-note', leverNote(M));
+      setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-pill', M.fix.tag);
+      setText('fix-title', M.fix.title);
+      setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M));
+      setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, stackSvg(M, {compact: true}), ladderSvg(M, {compact: true}));
+      return M;
+    }
+
+    renderStat('margin', p1(M.gopMarginPct, 2), 'vs the 25% line', M.g4 ? 'is-good' : 'is-bad');
+    renderStat('gop', usd(M.gop, 2), usd(M.gopPerRoom, 2) + ' a room — after all operating cost', M.gop >= 0 ? 'is-good' : 'is-bad');
+    renderStat('occ', p1(M.occupancyPct, 1), numg(M.roomNights, 1) + ' of ' + ints(M.availableRoomNights) + ' room nights sold', M.g1 ? 'is-good' : 'is-bad');
+    renderStat('be', M.beOccPct != null ? p1(M.beOccPct, 2) : 'never', M.headroomPoints != null ? (num(M.headroomPoints, 1) + ' points of headroom') : 'no break-even', M.g5 ? 'is-good' : 'is-bad');
+    renderStat('rev', usd(M.grossRoomRevenue, 2), numg(M.roomNights, 1) + ' room nights × ' + usd(I.adr, 2), '');
+    renderStat('cost', usd(M.channelCostTotal, 2), p1(M.channelRatePct, 1) + ' of gross room revenue · direct ' + p1(M.directSharePct, 1), M.g2 ? 'is-good' : 'is-bad');
+    renderStat('cpn', usd(M.contributionPerNight, 2), 'contribution per occupied room night', '');
+    renderStat('revpar', usd(M.revpar, 2), 'RevPAR · GOPPAR ' + usd(M.goppar, 2), '');
+
+    setCls('verdict-pill', 'pill ' + M.verdict.cls);
+    setText('verdict-pill', M.verdict.pill);
+    setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setCls('gate-pill', 'pill ' + gp.cls);
+    setText('gate-pill', gp.txt);
+    setHtml('gate-rows', gateRowsHtml(M));
+    setText('gate-text', gateText(M));
+
+    setHtml('stack-chart', stackSvg(M, {}));
+    setText('stack-note', moneyNote(M));
+    setHtml('seq-chart', ladderSvg(M, {}));
+    setText('seq-note', seqNote(M));
+
+    setHtml('ledger-body', ledgerHtml(M));
+    setText('ledger-note', ledgerNote(M));
+    setHtml('ladder-body', ladderHtml(M));
+    setText('ladder-note', ladderNote(M));
+    setHtml('unit-body', unitHtml(M));
+    setText('unit-note', unitNote(M));
+    setHtml('lever-body', leverHtml(M));
+    setText('lever-note', leverNote(M));
+
+    setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-pill', M.fix.tag);
+    setText('fix-title', M.fix.title);
+    setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, stackSvg(M, {compact: true}), ladderSvg(M, {compact: true}));
+    return M;
+  }
+
+  function printInputRows(M){
+    var I = M.inp;
+    return [
+      ['Rooms', ints(M.rooms)], ['Days in month', num(I.daysMonth, 0)], ['ADR', usd(I.adr, 2)],
+      ['Occupancy', p1(I.occupancyPct, 1)], ['OTA share', p1(I.otaSharePct, 1)], ['OTA commission', p1(I.otaCommissionPct, 1)],
+      ['Direct channel cost', p1(I.directCostPct, 2)], ['Length of stay', num(I.lengthOfStay, 1) + ' nights'],
+      ['Housekeeping a stay', usd(I.housekeepingPerStay, 2)], ['Variable cost a night', usd(I.variableCostNight, 2)],
+      ['Ancillary margin a night', usd(I.ancillaryPerNight, 2)], ['Fixed cost a month', usd(I.fixedMonthly, 0)]
+    ];
+  }
+
+  function printOutputRows(M){
+    return [
+      ['Room nights', numg(M.roomNights, 1)], ['Occupancy', p1(M.occupancyPct, 1)],
+      ['ADR', usd(M.inp.adr, 2)], ['RevPAR', usd(M.revpar, 2)],
+      ['Gross room revenue', usd(M.grossRoomRevenue, 2)], ['Channel cost', usd(M.channelCostTotal, 2)],
+      ['Housekeeping + variable', usd(M.housekeepingCost + M.variableCostTotal, 2)],
+      ['Ancillary margin', usd(M.ancillaryMargin, 2)], ['GOP a month', usd(M.gop, 2)],
+      ['GOP margin', p1(M.gopMarginPct, 2)], ['Contribution a room night', usd(M.contributionPerNight, 2)],
+      ['Break-even occupancy', p1(M.beOccPct, 2)]
+    ];
+  }
+
+  function printLedgerRows(M){
+    return M.ledger.slice(0, 13).map(function(r){
+      var t = String(r[0]), k = t.indexOf(' — ');
+      var short = k > 0 ? t.slice(0, k) : t;
+      if (short.indexOf('Memo: ') === 0) short = short.slice(6);
+      return [short, r[1], r[2], r[3]];
+    });
+  }
+
+  function renderPrint(M, stackHtml, ladderHtmlStr){
+    if (!$('pr-meta')) return;
+    if (!M.ok){
+      setText('pr-meta', 'Check the inputs'); return;
+    }
+    setText('pr-meta', ints(M.rooms) + ' ' + roomw(M.rooms) + ' · ' + p1(M.occupancyPct, 1) + ' occupancy · ' +
+      usd(M.inp.adr, 2) + ' ADR · ' + usd(M.revpar, 2) + ' RevPAR · ' + p1(M.gopMarginPct, 2) + ' GOP margin · ' + M.verdict.pill);
+    function rowsToHtml(rows){
+      return rows.map(function(r){ return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+    }
+    setHtml('pr-in', rowsToHtml(printInputRows(M)));
+    setHtml('pr-out', rowsToHtml(printOutputRows(M)));
+    setText('pr-verdict', M.verdict.pill + ' — ' + gateText(M));
+    setHtml('pr-stack', stackHtml);
+    setHtml('pr-seq', ladderHtmlStr);
+    var led = '', lad = '', unit = '', lev = '', chk = '';
+    printLedgerRows(M).forEach(function(r){ led += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; });
+    M.ladder.forEach(function(r){
+      lad += '<tr><td>' + esc(num(r.v, 1)) + '%</td><td>' + esc(p1(r.occupancyPct, 1)) + '</td><td>' + esc(usd(r.gop, 2)) +
+        '</td><td>' + esc(r.marginPct != null ? p1(r.marginPct, 2) : '—') + '</td><td>' +
+        (r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')) + '</td></tr>';
+    });
+    M.unitRows.slice(0, 8).forEach(function(r){ unit += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; });
+    M.levers.forEach(function(r){ lev += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; });
+    (M.checklist || []).forEach(function(c, i){ chk += '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c.tag) + '</b> — ' + esc(c.text) + '</td></tr>'; });
+    setHtml('pr-ledger', led); setHtml('pr-ladder', lad); setHtml('pr-unit', unit); setHtml('pr-lever', lev);
+    setText('pr-fix', M.fix.tag + ' — ' + M.fix.title + ' ' + M.fix.text);
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    if ($('copy-share')) $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    if ($('copy-csv')) $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the occupancy ladder and the outputs.'); });
+    if ($('copy-json')) $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    if ($('copy-summary')) $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    if ($('print-summary')) $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__hotel = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+</script>
+</body>
+</html>
