@@ -1,0 +1,2184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field service contract rate, utilization &amp; truck-roll calculator</title>
+<meta name="description" content="Free field service calculator: 8 techs at 62.5% utilization bill $119,000 and keep $25,976 — 21.83% margin, 43.92% break-even utilization. Five gates.">
+<link rel="canonical" href="https://hmadae.github.io/tools/field-service-contract-rate-utilization-truck-roll-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Field service contract rate, utilization &amp; truck-roll calculator">
+<meta property="og:description" content="Free field service calculator: 8 techs at 62.5% utilization bill $119,000 and keep $25,976 — 21.83% margin, 43.92% break-even utilization. Five gates.">
+<meta property="og:url" content="https://hmadae.github.io/tools/field-service-contract-rate-utilization-truck-roll-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-field-service-contract-rate-utilization-truck-roll-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Field service contract rate, utilization &amp; truck-roll calculator">
+<meta name="twitter:description" content="Free, no login: technicians, working days, paid hours, on-site hours, visit hours, first-visit fix, contract rate, loaded tech cost, truck cost, trip cost, parts share and fixed overhead become utilization, billable hours, truck rolls, billable revenue, delivery cost, contribution margin, break-even utilization, the on-site-hours ladder, ten levers and five gates with Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-field-service-contract-rate-utilization-truck-roll-calculator.png">
+<meta name="theme-color" content="#141316">
+<meta name="theme-color" content="#141316">
+<meta name="theme-color" content="#141316">
+<meta name="theme-color" content="#141316">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- Field service contract rate, utilization & truck-roll calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:normal}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:14px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:7.8px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:8.2px;color:#6e6a63;margin:0 0 3px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:6.2px;margin:0 0 2px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.2px 3px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:6.8px;letter-spacing:.05em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:7.3px;line-height:1.28;border:1px solid #dcd9d3;padding:2px 6px;margin:0 0 3px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 3px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:3px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:66px}
+  #print-summary .pr-fine{font-size:7px;color:#6e6a63;line-height:1.35;margin:2px 0 0}
+  @page{margin:8mm}
+}
+</style>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Field Service Contract Rate, Technician Utilization & Truck-Roll Calculator: What a Service Contract Earns a Truck Roll", "url": "https://hmadae.github.io/tools/field-service-contract-rate-utilization-truck-roll-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "browserRequirements": "Any modern browser. JavaScript only; nothing is sent to a server.", "description": "A free browser calculator for a field service contract: enter technicians, working days, paid hours a day, on-site hours a day, average on-site hours per truck roll, first-visit fix rate, contract rate per billable hour, loaded technician cost, truck and dispatch cost, trip cost, parts share and fixed overhead. Get utilization, billable hours, truck rolls, billable revenue, delivery cost, contribution, contribution margin, bill-rate multiple, contribution per on-site hour, break-even utilization, the on-site-hours ladder, ten gate levers, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "validFrom": "2026-12-28", "availability": "https://schema.org/InStock"}, "featureList": ["Inputs: technicians, working days a month, paid hours a day, on-site hours a day, visit hours per truck roll, first-visit fix rate, contract rate per billable hour, loaded tech cost per paid hour, truck and dispatch cost per tech, trip cost per truck roll, parts share and fixed overhead", "On-site hours = techs x days x on-site hours a day; utilization % = on-site hours a day / paid hours a day x 100; billable factor = 1 / (2 - first-visit fix)", "Billable hours = on-site hours / (2 - first-visit fix); re-visit hours = on-site hours - billable hours; truck rolls = on-site hours / visit hours", "Billable revenue = billable hours x contract rate; parts = billable revenue x parts %; labor = paid hours x loaded tech cost; trips = truck rolls x trip cost", "Delivery cost = labor + truck + trips + parts + overhead; contribution = billable revenue - delivery cost; margin % = contribution / billable revenue x 100", "Bill-rate multiple = contract rate / loaded tech cost; contribution per on-site hour = rate x (1 - parts %) / (2 - first-visit fix) - trip cost / visit hours", "Break-even utilization % = (labor + truck + overhead) / (paid hours x contribution per on-site hour) x 100", "Ten levers at the gate lines: min contract rate, max loaded tech cost, min on-site hours a day, min first-visit fix, max truck and dispatch cost, max trip cost and max parts share at the 20% margin line; rate and tech cost at the 3.5x multiple line; truck and dispatch cost at the 45% break-even line", "Five gates: utilization >= 60% of paid hours, first-visit fix >= 75%, bill-rate multiple >= 3.5x loaded tech cost, contribution margin >= 20% of billable revenue, break-even utilization <= 45% of paid hours", "Seven verdicts (utilization too low, first-visit fix too low, contract rate too low, margin too thin, break-even utilization too high, clears the line, check the inputs), Fix #1 and three checks", "Two SVG charts: from delivery cost to billable revenue per month, and contribution margin at each on-site-hours-a-tech-day level from 3.0 to 6.6 h", "Monthly contract ledger, on-site-hours ladder, contract economics and gate lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (12 inputs in the URL) and a printable one-page summary", "Six presets: a contract that clears all five gates, 45% utilization, 60% first-visit fix, a $50 loaded tech cost, a $145 contract rate and a 70%-utilization contract with thin break-even headroom", "Runs entirely in the browser — no login, no upload, no cookie"], "publisher": {"@type": "Organization", "name": "Madae Studio", "url": "https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hmadae.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://hmadae.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Field service contract rate, utilization & truck-roll calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you work out what a field service contract earns a month?","acceptedAnswer":{"@type":"Answer","text":"Multiply the crew and the calendar into paid hours: techs × days × paid hours a day. On the default 8 × 21 × 8.0 = 1,344.0 paid hours, paid at $36.00 loaded cost = $48,384.00 of labor. On-site hours are 8 × 21 × 5.00 = 840.0, and at 80.0% first-visit fix they bill 700.0 hours × $170.00 = $119,000.00 of billable revenue. Delivery cost adds truck $8,000.00, truck-roll consumables 700.0 × $18.00 = $12,600.00, parts 16.00% = $19,040.00 and overhead $5,000.00 to the labor: $93,024.00 all in, and $25,976.00 of contribution — 21.83% of billable revenue."}},{"@type":"Question","name":"What counts as billable hours, and why divide on-site hours by (2 − first-visit fix)?","acceptedAnswer":{"@type":"Answer","text":"Every truck roll costs one visit's worth of on-site time. A job that is not fixed on the first trip needs one return trip, so with a first-visit fix rate f, every billable visit drags (1 − f) of a return visit behind it: 840.0 on-site hours ÷ (2 − 0.80) = 700.0 billable hours, and 140.0 hours are unbilled return-trip time. At 60% first-visit fix the same 840.0 on-site hours bill only 600.0 hours; at 90% they bill 763.6. Drive time is not on-site time and is never billable — it is paid out of the 1,344.0 paid hours."}},{"@type":"Question","name":"What is utilization, and why the 60% line?","acceptedAnswer":{"@type":"Answer","text":"Utilization is the share of paid hours spent on site: 5.00 ÷ 8.0 = 62.5%. The other 37.5% — 504.0 hours a month, $18,144.00 of paid time — is driving, loading and admin. Under 60% the drive time starts to dominate: at 45.0% (3.60 h a day) the same crew bills 504.0 hours for $85,680.00 and contribution falls to $1,515.20, a 1.77% margin. At the 60% line contribution is $22,481.60 — still short of the 20% margin line, which needs 4.83 on-site hours a day. The 60% line is the floor on dispatch discipline, not the target."}},{"@type":"Question","name":"What is a good bill-rate multiple, and why 3.5× the loaded tech cost?","acceptedAnswer":{"@type":"Answer","text":"A paid hour is not a billable hour: at 62.5% utilization and 80.0% first-visit fix one billable hour carries 1.92 paid hours. The 3.5× line keeps the rate far enough above the loaded cost that the non-billable hours, the truck and the overhead can be carried by the billable ones. At $170.00 against $36.00 the multiple is 4.72× (max loaded cost $48.57); at a $50.00 loaded cost it is 3.40× — $5.00 an hour short of the line, or a loaded cost of $48.57 at the current rate."}},{"@type":"Question","name":"What is break-even utilization, and why the 45% line?","acceptedAnswer":{"@type":"Answer","text":"Contribution per on-site hour is rate × (1 − parts%) ÷ (2 − first-visit fix) − trip cost ÷ visit hours — $104.00 on the default. Fixed cost (labor $48,384.00 + truck $8,000.00 + overhead $5,000.00 = $61,384.00) breaks even at $61,384.00 ÷ (1,344.0 × $104.00) = 43.92% utilization, 491.9 billable hours, $83,616.03 of revenue. The 45% line leaves room for a slow month: at 70% utilization with a $42.00 loaded cost the margin clears 20% (21.30%) but break-even utilization is 49.69% — 4.69 points over — and only a $181 truck cost or a rate of $167 an hour brings it back to 45%."}},{"@type":"Question","name":"What does one truck roll cost?","acceptedAnswer":{"@type":"Answer","text":"Delivery cost of $93,024.00 ÷ 700.0 rolls = $132.89 a roll, against $170.00 of revenue a roll; the roll earns $37.11 of contribution. Part of that cost is the roll itself — $18.00 of fuel, restock and consumables — and part is the paid hour behind it: 1.92 paid hours a billable hour at $36.00. That is why the 20% margin line allows at most $21.11 a truck roll or $1,272.00 a tech a month of truck and dispatch cost (you run $18.00 and $1,000.00)."}},{"@type":"Question","name":"Why does first-visit fix change the answer so much?","acceptedAnswer":{"@type":"Answer","text":"Because a return trip is a truck roll nobody pays for. Each point of first-visit fix is worth $840.00 a month on this contract: at 81% contribution rises to $26,816.00 (22.35% margin) and at 90% to $35,063.27 (27.01%), with re-visit cost falling from $7,140.00 to $3,894.55. The 20% margin line needs 76.47%; all five gates together need 77.42%."}},{"@type":"Question","name":"Where do parts, truck cost and overhead go?","acceptedAnswer":{"@type":"Answer","text":"Parts and materials are a share of billable revenue: 16.00% of $119,000.00 = $19,040.00. Truck, tools and dispatch are per technician: $1,000.00 × 8 = $8,000.00. Fixed contract overhead — the dispatch office, the service manager, the software and the insurance — is $5,000.00 a month across the whole contract, $625.00 a tech. Overhead is also what makes crew size matter: at 12 techs it is $416.67 a tech and break-even utilization falls to 42.72%; at 7 techs it is $714.29 and break-even utilization rises to 44.43%; at 6 techs it is $833.33 and break-even utilization is 45.11%, over the line."}},{"@type":"Question","name":"What does the calculator not model?","acceptedAnswer":{"@type":"Answer","text":"It runs one contract, one month in steady state, one average truck roll and one average parts share. It does not model overtime, on-call rotas, warranty callbacks beyond the first-visit fix rate, travel between regions, price escalation at renewal, subcontractors or the margin a second agreement with the same vans would carry. It does not read your dispatch system or your accounting system; every number is one you type. It is planning arithmetic, not an audit."}},{"@type":"Question","name":"Is the calculator free, and does it send my numbers anywhere?","acceptedAnswer":{"@type":"Answer","text":"It is free, needs no account and runs entirely in your browser. Nothing you type leaves the page. Copy share link puts all 12 inputs in the URL so you can send a contract to a CFO or a client; Copy CSV, Copy JSON and Copy Markdown take the ledger, the ladder and the checklist with you; Print summary prints one A4 page."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Field service contract rate, utilization &amp; truck-roll calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · Field service contract rate, technician utilization &amp; truck-roll economics · no login · runs in your browser</p>
+    <h1>8 techs at 62.5% utilization: $119,000.00 of billable revenue, $25,976.00 of contribution and a 43.92% break-even utilization</h1>
+    <p class="lede"><strong>8</strong> technicians on <strong>21</strong> days × <strong>8.0</strong> paid hours = <strong>1,344.0</strong> paid hours a month. <strong>5.00</strong> on-site hours a tech-day is <strong>62.5%</strong> utilization; at <strong>80.0%</strong> first-visit fix that bills <strong>700.0</strong> hours × <strong>$170.00</strong> = <strong>$119,000.00</strong>. Delivery cost <strong>$93,024.00</strong> leaves <strong>$25,976.00</strong> — <strong>21.83%</strong> margin, break-even at <strong>43.92%</strong>.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">8 techs × 5.0 h on site — 21.83% margin · 43.92% break-even · clears all five gates</button>
+      <button class="preset" type="button" data-preset="lowUtilization">45.0% utilization — 3.60 on-site h a day, 1.20 h short</button>
+      <button class="preset" type="button" data-preset="callbackHeavy">60% first-visit fix — 600 billable hours, margin 11.47%</button>
+      <button class="preset" type="button" data-preset="highTechCost">$50 loaded tech cost — 3.40× multiple vs 3.5×</button>
+      <button class="preset" type="button" data-preset="rateCut">$145 contract rate — margin 11.11%, break-even 52.80%</button>
+      <button class="preset" type="button" data-preset="thinHeadroom">70% utilization at $42 loaded cost — break-even 49.69%</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The crew and the calendar</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="techs">Field technicians on the contract <span>whole techs — dispatched</span></label>
+            <input id="techs" type="number" min="1" max="5000" step="1" value="8" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="daysMonth">Working days a month <span>days — Mon to Fri</span></label>
+            <input id="daysMonth" type="number" min="1" max="31" step="1" value="21" inputmode="decimal">
+          </div>
+        </div>
+        <h2 class="grp">The on-site hours and the truck rolls</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="paidHoursDay">Paid hours per tech a day <span>h — paid, drive time included</span></label>
+            <input id="paidHoursDay" type="number" min="1" max="24" step="0.5" value="8" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="onsiteHoursDay">On-site hours a tech a day <span>h — wrench time, return trips included</span></label>
+            <input id="onsiteHoursDay" type="number" min="0" max="24" step="0.25" value="5" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="visitHours">On-site hours per truck roll <span>h — average per visit</span></label>
+            <input id="visitHours" type="number" min="0.1" max="24" step="0.1" value="1.2" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="fixFirstVisitPct">First-visit fix rate <span>% of jobs closed on the first trip</span></label>
+            <input id="fixFirstVisitPct" type="number" min="0" max="100" step="1" value="80" inputmode="decimal">
+          </div>
+        </div>
+        <h2 class="grp">The rate, the cost and the overhead</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="ratePerHour">Contract rate per billable hour <span>$ an hour — invoiced</span></label>
+            <input id="ratePerHour" type="number" min="1" max="5000" step="5" value="170" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="techCostHour">Loaded tech cost per paid hour <span>$ a paid hour — wage + burden</span></label>
+            <input id="techCostHour" type="number" min="1" max="1000" step="1" value="36" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="truckCostMonth">Truck, tools &amp; dispatch per tech <span>$ a tech a month</span></label>
+            <input id="truckCostMonth" type="number" min="0" max="200000" step="100" value="1000" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="tripCost">Cost of one truck roll <span>$ a roll — fuel, restock, consumables</span></label>
+            <input id="tripCost" type="number" min="0" max="50000" step="1" value="18" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="partsPct">Parts &amp; materials share <span>% of billable revenue</span></label>
+            <input id="partsPct" type="number" min="0" max="100" step="1" value="16" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="overheadMonth">Fixed contract overhead <span>$ a month — dispatch office, service manager, software, insurance</span></label>
+            <input id="overheadMonth" type="number" min="0" max="2000000" step="100" value="5000" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>On-site hours</b> = techs × days × on-site hours a day; <b>utilization</b> = on-site hours a day ÷ paid hours a day; <b>billable hours</b> = on-site hours ÷ (2 − first-visit fix); <b>billable revenue</b> = billable hours × contract rate; <b>delivery cost</b> = labor on paid hours + truck + truck rolls + parts + overhead; <b>contribution</b> = billable revenue − delivery cost; <b>break-even utilization</b> = (labor + truck + overhead) ÷ (paid hours × contribution per on-site hour). A gate passes while utilization is 60% of paid hours or more, first-visit fix is 75% or more, the bill-rate multiple is 3.5× loaded tech cost or more, contribution margin is 20% of billable revenue or more and break-even utilization is 45% or less.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-net"><div class="k">Contribution margin</div><div class="v" id="st-net">—</div><div class="s" id="st-net-s">—</div></div>
+          <div class="stat" id="stat-res"><div class="k">Contribution a month</div><div class="v" id="st-res">—</div><div class="s" id="st-res-s">—</div></div>
+          <div class="stat" id="stat-cov"><div class="k">Utilization (on-site ÷ paid)</div><div class="v" id="st-cov">—</div><div class="s" id="st-cov-s">—</div></div>
+          <div class="stat" id="stat-pay"><div class="k">Break-even utilization</div><div class="v" id="st-pay">—</div><div class="s" id="st-pay-s">—</div></div>
+          <div class="stat" id="stat-cost"><div class="k">Billable revenue a month</div><div class="v" id="st-cost">—</div><div class="s" id="st-cost-s">—</div></div>
+          <div class="stat" id="stat-fygp"><div class="k">Delivery cost a month</div><div class="v" id="st-fygp">—</div><div class="s" id="st-fygp-s">—</div></div>
+          <div class="stat" id="stat-share"><div class="k">Contribution per on-site hour</div><div class="v" id="st-share">—</div><div class="s" id="st-share-s">—</div></div>
+          <div class="stat" id="stat-act"><div class="k">Bill-rate multiple</div><div class="v" id="st-act">—</div><div class="s" id="st-act-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">From the $93,024.00 delivery cost to $119,000.00 of billable revenue a month — labor, truck, truck rolls, parts, overhead, contribution</h2>
+        <div class="chart" id="stack-chart">—</div>
+        <p class="calc-note" id="stack-note">—</p>
+
+        <h2 style="margin-top:20px">Contribution margin at each on-site-hours level — 3.0 to 6.6 h a tech a day, 5.00 is yours</h2>
+        <div class="chart" id="seq-chart">—</div>
+        <p class="calc-note" id="seq-note">—</p>
+
+        <h2 style="margin-top:20px">The contract ledger — one month and per technician</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Month</th><th>Per tech</th><th class="hide-sm">% of billable revenue</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The on-site-hours ladder — 3.0 to 6.6 h a tech a day</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>On-site h a day</th><th class="hide-sm">Utilization</th><th class="hide-sm">Contribution a month</th><th>Margin</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The contract economics of the month</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="unit-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="unit-body"><tr><td colspan="2">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="unit-note">—</p>
+
+        <h2 style="margin-top:20px">What each gate allows — the ten levers</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month&rsquo;s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">The contract bills <b>$119,000.00</b> a month against <b>$93,024.00</b> of delivery cost — a <b>$25,976.00</b> contribution, <b>21.83%</b> margin and <b>18.6</b> points of utilization headroom above break-even, earned <b>$104.00</b> at a time on every on-site hour. <b>Ad Profit OS</b> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row and judges every campaign and creative <b>SCALE / KEEP / CUT</b>, with an 8:00 digest in your inbox. If the same vans already carry a service brand’s name, the workbook prices what a spare truck-roll slot is worth as local ads: a <b>$25,976.00</b> monthly contribution is the fixed cost per on-site hour the ads have to beat. <b>$29 Solo / $49 Agency</b>, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&amp;utm_medium=tool&amp;utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What&rsquo;s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&amp;utm_medium=tool&amp;utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter, in US dollars. Technicians, working days, paid hours, on-site hours, visit hours, first-visit fix, contract rate, loaded tech cost, truck and dispatch cost, trip cost, parts share and fixed overhead are your own read of one field service contract and one month in steady state. The calculator does not read your dispatch system or your accounting system; it runs one contract at one first-visit fix rate and one mix. Press a preset to see a worked contract, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A field service contract is payroll that starts before the first invoice: eight technicians are paid for every hour of the month, and only the hours they spend on site — at the right address, with the right part, fixed on the first trip — ever turn into an invoice. This page works out what one month of that contract earns, what a truck roll costs, and how far utilization can fall before the contract stops paying for itself.</p>
+
+    <p>The numbers below come from one fictional field service contract — the calculator’s default — and the five presets beside it, each built around a different way a service contract stops paying for itself. Every figure is printed on the page, so you can argue with it.</p>
+
+    <h2>A month of 8 technicians: $119,000.00 of billable revenue, $93,024.00 of delivery cost, $25,976.00 of contribution</h2>
+    <p>Start with the paid hours. <b>8</b> technicians × <b>21</b> working days × <b>8.0</b> paid hours a day = <b>1,344.0</b> paid hours a month, every one of them paid at <b>$36.00</b> loaded cost — <b>$48,384.00</b> of labor before a single invoice goes out. The truck, tools and dispatch cost <b>$1,000.00</b> a tech a month, <b>$8,000.00</b> in total, and the dispatch office, service manager, software and insurance add <b>$5,000.00</b> of fixed overhead.</p>
+    <p>The technicians spend <b>5.00</b> of their <b>8.0</b> paid hours on site — <b>62.5%</b> utilization — and <b>504.0</b> hours a month driving or between jobs. One failed first visit costs a return trip, so at an <b>80.0%</b> first-visit fix rate the <b>840.0</b> on-site hours yield <b>700.0</b> billable hours and <b>140.0</b> unbilled return-trip hours. At <b>$170.00</b> a billable hour that is <b>$119,000.00</b> of billable revenue.</p>
+    <p>Delivery cost: labor <b>$48,384.00</b>, truck <b>$8,000.00</b>, truck-roll consumables <b>700.0</b> rolls × <b>$18.00</b> = <b>$12,600.00</b>, parts <b>16.00%</b> of revenue = <b>$19,040.00</b> and overhead <b>$5,000.00</b> — <b>$93,024.00</b> in all. What is left is <b>$25,976.00</b> of contribution: <b>21.83%</b> of billable revenue, or <b>$3,247.00</b> a technician.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">on-site hours = techs × days × on-site hours a day · billable hours = on-site hours ÷ (2 − first-visit fix)<br>billable revenue = billable hours × contract rate · delivery cost = labor on paid hours + truck + truck rolls + parts + overhead<br>contribution = billable revenue − delivery cost · contribution per on-site hour = rate × (1 − parts%) ÷ (2 − first-visit fix) − trip cost ÷ visit hours</p>
+
+    <h2>Every on-site hour adds $104.00 — and one billable hour carries 1.92 paid hours</h2>
+    <p>The number that explains the rest is the contribution of an on-site hour: <b>$170.00 × 84% ÷ (2 − 0.80) − $18.00 ÷ 1.20 = $104.00</b>. Each hour a technician spends on site adds <b>$104.00</b> of contribution, whether it is the first hour of the day or the last; the <b>504.0</b> drive and admin hours add nothing and cost <b>$18,144.00</b> a month. Ten minutes more on site a tech-day is <b>16.8</b> more on-site hours and <b>$1,747.20</b> more contribution.</p>
+    <p>It also shows why the bill-rate multiple matters. One billable hour carries <b>1.92</b> paid hours (1,344.0 ÷ 700.0), so the contract rate has to carry more than the technician’s cost: at <b>$170.00</b> against <b>$36.00</b> loaded cost the multiple is <b>4.72×</b>, and a paid hour earns <b>$88.54</b> of revenue against <b>$69.21</b> of delivery cost — <b>$19.33</b> of contribution a paid hour.</p>
+    <p>And it shows what a return trip costs. At <b>80.0%</b> first-visit fix <b>116.7</b> of the <b>700.0</b> truck rolls are returns — <b>140.0</b> unpaid hours at <b>$36.00</b> plus <b>116.7</b> extra rolls at <b>$18.00</b> = <b>$7,140.00</b> a month, <b>$85,680.00</b> a year. Each point of first-visit fix is worth <b>$840.00</b> a month to this contract.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">bill-rate multiple = contract rate ÷ loaded tech cost ÷ paid hours · break-even utilization = (labor + truck + overhead) ÷ (paid hours × contribution per on-site hour)<br>truck rolls = on-site hours ÷ visit hours · return rolls = truck rolls − first-attempt rolls · cost per truck roll = delivery cost ÷ truck rolls</p>
+
+    <h2>The five gates, in the order they bite</h2>
+    <p>The page passes or fails the month on five checks: <b>utilization ≥ 60% of paid hours · first-visit fix ≥ 75% · bill-rate multiple ≥ 3.5× loaded tech cost · contribution margin ≥ 20% of billable revenue · break-even utilization ≤ 45% of paid hours</b>.</p>
+    <p>The order matters. Utilization comes first because it is the dispatch schedule you run this week. Then first-visit fix — the share of truck rolls that turn into an invoice. Then the bill-rate multiple, which is the contract you signed. Then the margin, which is what is left after the truck, the parts and the overhead. Break-even utilization closes the list because it is the cushion: how much utilization could fall before the month stops covering its fixed cost.</p>
+    <p>Why those lines: 60% is about where drive time stops eating the schedule; 75% first-visit fix is where the return trips stop being a second full-time job; 3.5× loaded cost is the lowest multiple that carries non-billable hours, truck and overhead; 20% of billable revenue is the margin a service contract needs to absorb callbacks, warranty and parts creep; 45% break-even utilization leaves about twenty points of cushion at a normal utilization of 60–65%.</p>
+    <p>Utilization is the schedule. On the 45%-utilization preset the crew spends <b>3.60</b> of <b>8.0</b> paid hours on site — <b>45.0%</b> against the 60% line, <b>1.20</b> h a tech-day short — bills <b>504.0</b> hours for <b>$85,680.00</b> and keeps <b>$1,515.20</b>, a <b>1.77%</b> margin. At the line, <b>$22,481.60</b> and <b>19.68%</b>.</p>
+    <p>First-visit fix is the part and the script. On the 60%-first-visit preset <b>600.0</b> billable hours replace 700.0, revenue is <b>$102,000.00</b>, <b>200.0</b> of the truck rolls are returns and cost <b>$12,240.00</b> a month; contribution is <b>$11,696.00</b> and margin <b>11.47%</b>. At the 75% line the same on-site hours bill <b>672.0</b> hours for <b>$114,240.00</b> — <b>$21,977.60</b>, <b>19.24%</b>.</p>
+    <p>The multiple is the rate card. On the $50-loaded-cost preset the multiple is <b>3.40×</b> against the 3.5× line — <b>$5</b> an hour short at <b>$170.00</b>, or a loaded cost of <b>$48.57</b>. At <b>$175.00</b> the same month earns <b>$10,100.00</b> (8.24%); at a <b>$48.57</b> loaded cost <b>$9,080.00</b> (7.63%). A rate card is cheaper to fix than a payroll is.</p>
+    <p>The margin is the P&amp;L. On the $145-rate preset billable revenue falls to <b>$101,500.00</b> while delivery cost holds at <b>$90,224.00</b>: contribution <b>$11,276.00</b>, <b>11.11%</b> margin — <b>8.9</b> points short of the 20% line. The rate floor is <b>$165.14</b> for the margin alone and <b>$166.42</b> for all five gates; at <b>$167</b> the contract clears every gate.</p>
+    <p>Break-even utilization is the cushion. On the 70%-utilization, $42-loaded-cost preset the margin clears — <b>21.30%</b> — but <b>$69,448.00</b> of fixed cost breaks even at <b>49.69%</b> utilization, <b>4.7</b> points over the line, leaving <b>20.3</b> points of headroom. The 45% line allows <b>$62,899.20</b> of fixed cost a month — <b>$6,548.80</b> less than it carries — or truck and dispatch at or under <b>$181</b> a tech.</p>
+
+    <h2>Six contracts, six verdicts — side by side</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Contract</th><th>Contribution a month</th><th>Margin</th><th>Break-even util.</th><th>Headroom</th><th>Gates</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">8 techs · 5.00 on-site h · 80% first-visit fix · $170 an hour</td><td>$25,976.00</td><td>21.83%</td><td>43.92%</td><td>18.6 pts</td><td>5 / 5</td></tr>
+          <tr><td class="wrap">3.60 on-site h a day · 45% utilization</td><td>$1,515.20</td><td>1.77%</td><td>43.92%</td><td>1.1 pts</td><td>3 / 5</td></tr>
+          <tr><td class="wrap">60% first-visit fix · 1,000 truck rolls</td><td>$11,696.00</td><td>11.47%</td><td>52.50%</td><td>10.0 pts</td><td>2 / 5</td></tr>
+          <tr><td class="wrap">$50 loaded tech cost · 3.40× multiple</td><td>$7,160.00</td><td>6.02%</td><td>57.38%</td><td>5.1 pts</td><td>2 / 5</td></tr>
+          <tr><td class="wrap">$145 contract rate</td><td>$11,276.00</td><td>11.11%</td><td>52.80%</td><td>9.7 pts</td><td>3 / 5</td></tr>
+          <tr><td class="wrap">5.60 on-site h · $42 loaded cost · 70% utilization</td><td>$28,395.20</td><td>21.30%</td><td>49.69%</td><td>20.3 pts</td><td>4 / 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The default clears all five gates. The 45%-utilization preset fails utilization and margin together, because at 45% the fixed cost is not covered; the 60%-first-visit preset fails fix, margin and break-even together for the same reason; the $50-loaded-cost preset fails the multiple first, then margin and break-even; the $145-rate preset fails margin and break-even; and the 70%-utilization preset fails break-even utilization alone. In the order the verdict reads them, the first failing gate is the one to fix first.</p>
+
+    <h2>Where the contract month goes</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Line</th><th>Month</th><th>Per tech</th><th class="hide-sm">% of billable revenue</th><th>Sign</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">Technician labor — 1,344.0 paid hours × $36.00</td><td>$48,384.00</td><td>$6,048.00</td><td class="hide-sm">40.7%</td><td>−</td></tr>
+          <tr><td class="wrap">Truck, tools &amp; dispatch — $1,000.00 × 8 techs</td><td>$8,000.00</td><td>$1,000.00</td><td class="hide-sm">6.7%</td><td>−</td></tr>
+          <tr><td class="wrap">Truck-roll consumables — 700.0 rolls × $18.00</td><td>$12,600.00</td><td>$1,575.00</td><td class="hide-sm">10.6%</td><td>−</td></tr>
+          <tr><td class="wrap">Parts &amp; materials — 16.00% of billable revenue</td><td>$19,040.00</td><td>$2,380.00</td><td class="hide-sm">16.0%</td><td>−</td></tr>
+          <tr><td class="wrap">Fixed contract overhead — dispatch office, service manager, software, insurance</td><td>$5,000.00</td><td>$625.00</td><td class="hide-sm">4.2%</td><td>−</td></tr>
+          <tr><td class="wrap">Delivery cost — labor + truck + trips + parts + overhead</td><td>$93,024.00</td><td>$11,628.00</td><td class="hide-sm">78.2%</td><td>base</td></tr>
+          <tr><td class="wrap">Billable revenue — 700.0 billable hours × $170.00</td><td>$119,000.00</td><td>$14,875.00</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr class="is-now"><td class="wrap">Contribution a month — billable revenue less delivery cost</td><td>$25,976.00</td><td>$3,247.00</td><td class="hide-sm">21.8%</td><td>net</td></tr>
+          <tr><td class="wrap">Memo: Contribution a year — 12 × the month</td><td>$311,712.00</td><td>$38,964.00</td><td class="hide-sm">21.8%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Non-billable paid time — 644.0 h: 504.0 drive + 140.0 re-visit</td><td>$23,184.00</td><td>$2,898.00</td><td class="hide-sm">19.5%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Return-trip cost — 116.7 rolls × $18.00 + 140.0 h × $36.00</td><td>$7,140.00</td><td>$892.50</td><td class="hide-sm">6.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Fixed contract overhead a year — 12 × the month</td><td>$60,000.00</td><td>$7,500.00</td><td class="hide-sm">4.2%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Break-even revenue — 491.9 billable hours × $170.00 at 43.9% utilization</td><td>$83,616.03</td><td>$10,452.00</td><td class="hide-sm">70.3%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Margin of safety — billable revenue above break-even</td><td>$35,383.97</td><td>$4,423.00</td><td class="hide-sm">29.7%</td><td>net</td></tr>
+          <tr><td class="wrap">Memo: Unbilled drive time — 504.0 h × $36.00</td><td>$18,144.00</td><td>$2,268.00</td><td class="hide-sm">15.2%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Billable revenue a year — 12 × billable revenue</td><td>$1,428,000.00</td><td>$178,500.00</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Return-trip cost a year — 12 × the month</td><td>$85,680.00</td><td>$10,710.00</td><td class="hide-sm">6.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Contribution before fixed costs — 840.0 on-site hours × $104.00</td><td>$87,360.00</td><td>$10,920.00</td><td class="hide-sm">73.4%</td><td>base</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read it in three blocks. First the cost: labor <b>$48,384.00</b>, truck <b>$8,000.00</b>, truck-roll consumables <b>$12,600.00</b>, parts <b>$19,040.00</b> and overhead <b>$5,000.00</b> → <b>$93,024.00</b> of delivery cost, 78.2% of billable revenue. Then the invoice: <b>700.0</b> billable hours × <b>$170.00</b> = <b>$119,000.00</b>. Then what is left: <b>$25,976.00</b> a month, <b>$311,712.00</b> a year — of which <b>$60,000.00</b> a year is overhead and <b>$85,680.00</b> a year is the return-trip cost alone.</p>
+
+    <h2>The on-site-hours ladder — contribution turns positive at 3.51 h a day and the gates clear at 5.00</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>On-site h a day</th><th class="hide-sm">Utilization</th><th class="hide-sm">Contribution a month</th><th>Margin</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>3.00</td><td class="hide-sm">37.5%</td><td class="hide-sm">−$8,968.00</td><td>−12.56%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>3.60</td><td class="hide-sm">45.0%</td><td class="hide-sm">$1,515.20</td><td>1.77%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>4.20</td><td class="hide-sm">52.5%</td><td class="hide-sm">$11,998.40</td><td>12.00%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>4.80</td><td class="hide-sm">60.0%</td><td class="hide-sm">$22,481.60</td><td>19.68%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr class="is-now"><td><b>5.00</b></td><td class="hide-sm">62.5%</td><td class="hide-sm">$25,976.00</td><td>21.83%</td><td><span class="read read--mid">YOURS</span></td></tr>
+          <tr><td>5.40</td><td class="hide-sm">67.5%</td><td class="hide-sm">$32,964.80</td><td>25.65%</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>6.00</td><td class="hide-sm">75.0%</td><td class="hide-sm">$43,448.00</td><td>30.43%</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>6.60</td><td class="hide-sm">82.5%</td><td class="hide-sm">$53,931.20</td><td>34.33%</td><td><span class="read read--open">CLEAR</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The ladder holds everything except the on-site hours. Each 0.1 h a tech-day is <b>16.8</b> on-site hours and <b>$1,747.20</b> of contribution. At 3.00 h a day the contract loses <b>$8,968.00</b> a month (−12.56% margin); at 3.60 h it is <b>$1,515.20</b> (1.77%); at 4.20 h <b>$11,998.40</b> (12.00%); at 4.80 h — the 60% utilization line — <b>$22,481.60</b> (19.68%), still under the margin line. Break-even is at <b>3.51 h</b> a day (43.92% utilization); the 20% margin line at <b>4.83 h</b>; your <b>5.00 h</b> day is the first CLEAR row.</p>
+
+    <h2>The levers: a $166.42 rate floor, 4.83 on-site hours a day, a 77.42% first-visit fix</h2>
+    <p>Each lever is the same arithmetic solved for one number with everything else as entered, at the gate line named in its row. The 20% margin line needs a contract rate of at least <b>$165.14</b> (you charge $170.00), a loaded tech cost of at most <b>$37.62</b> (you run $36.00), on-site hours of at least <b>4.83</b> a tech-day (you run 5.00) and a first-visit fix of at least <b>76.47%</b> (you run 80.00%).</p>
+    <p>The 3.5× multiple line needs <b>$126.00</b> an hour or a loaded cost at or under <b>$48.57</b>. The 20% margin line also caps the truck and dispatch cost at <b>$1,272.00</b> a tech and the cost of a truck roll at <b>$21.11</b> (you run $1,000.00 and $18.00), and holds parts at or under <b>17.83%</b> of billable revenue (you run 16.00%). The 45% break-even line caps truck and dispatch at <b>$1,189.40</b> a tech.</p>
+    <p>One at a time, those levers are not the whole story: the five gates have to pass together. Reading the same model for the smallest change that clears all five at once: a contract rate of <b>$166.42</b>, a first-visit fix of <b>77.42%</b>, <b>4.83</b> on-site hours a tech-day, a loaded tech cost of at most <b>$37.13</b>, truck and dispatch at or under <b>$1,189.40</b> a tech, a truck roll at or under <b>$21.01</b>, parts at or under <b>17.77%</b>, overhead at or under <b>$6,515.20</b> a month, a truck roll of at least <b>1.03</b> h, and at least <b>18.8</b> working days a month. The 45% break-even line is the stricter of the pricing lines: $165.14 clears the 20% margin gate alone, but at that rate break-even utilization is 45.40%.</p>
+
+    <h2>How the two charts read</h2>
+    <p>The first chart turns one month into nine bars: technician labor $48,384.00 (blue), truck and dispatch $8,000.00 (teal), truck-roll consumables $12,600.00 (slate), parts $19,040.00 (grey), fixed overhead $5,000.00 (grey), delivery cost $93,024.00 (dark), billable revenue $119,000.00 (green), contribution $25,976.00 (green) and, as a memo, the cost of non-billable paid time $23,184.00 (amber). Each value is printed with its share of billable revenue, so the costs sit on the same scale as the revenue they come out of.</p>
+    <p>The second chart is the on-site-hours ladder as bars: contribution margin at 3.0, 3.6, 4.2, 4.8, 5.0, 5.4, 6.0 and 6.6 h a tech a day. The dashed line is the 20% margin gate. Green bars clear all five gates, red bars fall short, and the amber bar is your 5.00 h a day. The slope is the $104.00 an on-site hour; the line is where the answer stops being comfortable.</p>
+
+    <h2>Three stress tests before you sign the rate card</h2>
+    <p><b>1. Drop the rate to the 20% floor.</b> At <b>$166.42</b> an hour the contract still clears all five gates — margin <b>20.49%</b>, break-even utilization <b>45.00%</b>, contribution <b>$23,871.56</b>. At the margin-only floor of <b>$165.14</b> margin is exactly 20.00% but break-even utilization is 45.40% — one gate short. That $1.28 an hour is the difference between a contract that clears everything and one that only looks like it does.</p>
+    <p><b>2. Give the rate card a $180 price and the crew three more techs.</b> At <b>$180.00</b> an hour contribution rises to <b>$31,856.00</b> (25.28%) and break-even utilization falls to <b>41.15%</b>. At <b>12</b> techs the same contract contributes <b>$41,464.00</b> — the overhead thins to <b>$416.67</b> a tech and break-even utilization is <b>42.72%</b> — but every extra tech is a $1,000.00 truck and 168.0 paid hours before anything is billed.</p>
+    <p><b>3. Move the crew to the edge: seven techs, or no overhead.</b> At <b>7</b> techs the <b>$5,000.00</b> overhead is <b>$714.29</b> a tech and break-even utilization rises to <b>44.43%</b> — still clear, 0.57 points under the line. At <b>6</b> techs it is <b>45.11%</b> and the contract fails the break-even gate without anything else moving. A contract that only clears at 8 techs is a contract that cannot lose a technician.</p>
+
+    <h2>Four questions to put to your service manager before you bid the contract</h2>
+    <ul>
+      <li><b>What share of jobs close on the first truck roll, measured by job, not by invoice?</b> The calculator divides on-site hours by (2 − first-visit fix) because one failed first visit costs one return trip. If your dispatch system records callbacks as new work orders, the rate you enter is too high: every point of first-visit fix is worth <b>$840.00</b> a month here.</li>
+      <li><b>How much of the paid day is drive time, and where does it come from?</b> The <b>504.0</b> non-billable hours are <b>$18,144.00</b> a month on this contract. Route density, the dispatch window and whether the van is stocked decide whether on-site hours are 3.6 h a day or 5.4 h: at 5.4 h contribution is <b>$32,964.80</b>, at 3.6 h it is <b>$1,515.20</b>.</li>
+      <li><b>Which parts sit on the truck, and what share of the invoice do they take?</b> Parts are <b>16.00%</b> of billable revenue — <b>$19,040.00</b> a month — and each point of parts share is <b>$1,190.00</b> of contribution. A stocked van cuts both the parts share and the return trips: at a 1.0 h average truck roll instead of 1.2 h, <b>840.0</b> rolls are dispatched with the same on-site hours and the same revenue, but <b>$18.00</b> is paid 840 times instead of 700: contribution falls to <b>$23,456.00</b>, margin <b>19.71%</b>. A 1.5 h roll is the opposite trade: <b>560.0</b> rolls, <b>$28,496.00</b> and <b>23.95%</b>.</li>
+      <li><b>What happens to the contract if a technician leaves, or if the truck cost goes up 50%?</b> Truck and dispatch at <b>$1,500.00</b> a tech takes contribution to <b>$21,976.00</b> (18.47%); a $25.00 truck roll takes it to <b>$21,076.00</b> (17.71%); overhead at <b>$10,000.00</b> to <b>$20,976.00</b> (17.63%). If a 50% truck-cost rise breaks the contract, the rate was never a 3.5× rate.</li>
+    </ul>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not know your crew, calendar, paid hours, on-site hours, visit hours, first-visit fix rate, contract rate, loaded tech cost, truck cost, trip cost, parts share or overhead. Every number is one you type.</li>
+      <li>It runs one contract, one month in steady state and one average truck roll. Overtime, on-call rotas, warranty callbacks beyond the first-visit fix rate, travel between regions, price escalation at renewal and subcontractors are not modelled.</li>
+      <li>It does not read your dispatch system or your accounting system, and it counts no revenue beyond the billable hours and no cost beyond the twelve inputs.</li>
+      <li>It treats the average as the truth: a parts share of 16.00% and a 1.20 h truck roll are averages, and the jobs that miss both are where the margin goes.</li>
+      <li>It is planning arithmetic, not an audit report: the five gate lines are heuristics exposed on the page so you can argue with them.</li>
+    </ul>
+
+    <h2>Run it on your own numbers</h2>
+    <p>The calculator is free and runs in the browser: type the technicians, working days, paid hours a day, on-site hours a day, visit hours per truck roll, first-visit fix rate, contract rate, loaded tech cost, truck and dispatch cost, trip cost, parts share and fixed overhead — and read utilization, billable hours, truck rolls, billable revenue, delivery cost, contribution, margin, bill-rate multiple, contribution per on-site hour, break-even utilization, the on-site-hours ladder, ten gate levers, five gates and Fix #1. Copy share link puts all 12 inputs in the URL so you can send a contract to a CFO or a client; Copy CSV, Copy JSON and Copy Markdown take the ledger, the ladder and the checklist with you; Print summary prints one A4 page.</p>
+
+</div>
+</div>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — fifty-five free calculators, builders and checkers plus five Apify actors</a>
+    <a href="saas-onboarding-implementation-payback-calculator.html"><span>Free calculator</span>SaaS onboarding, implementation &amp; payback calculator — what 20 new logos at $14,000 ACV cost to get live</a>
+    <a href="agency-client-profit-calculator.html"><span>Free calculator</span>Agency client profit &amp; retainer margin calculator — what a $5,000 retainer keeps</a>
+    <a href="support-cost-per-ticket-ai-deflection-csat-calculator.html"><span>Free calculator</span>Customer-support cost per ticket, AI deflection &amp; CSAT retention calculator — what 960 tickets cost a month</a>
+    <a href="third-party-delivery-commission-menu-markup-profit-calculator.html"><span>Free calculator</span>Third-party delivery commission, menu-markup &amp; order-profit calculator — what 900 delivery orders keep</a>
+    <a href="b2b-sdr-outbound-economics-quota-capacity-calculator.html"><span>Free calculator</span>B2B SDR outbound economics &amp; quota capacity calculator — what 4 SDRs and 50 dials a day return</a>
+    <a href="pop-up-shop-trade-show-booth-roi-calculator.html"><span>Free calculator</span>Pop-up shop &amp; trade-show booth ROI calculator — what 15,000 passers-by return</a>
+    <a href="gift-card-breakage-redemption-liability-calculator.html"><span>Free calculator</span>Gift card breakage, redemption &amp; liability calculator — what $100,000 of cards keeps</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel</p>
+    <h2>A $119,000.00 month of billable revenue is earned $104.00 at a time on-site. The workbook is the check on what every visit is worth.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row: SCALE, KEEP or CUT on 7, 14 and 30 days per campaign and creative, a fatigue date, a test planner, and an HTML digest in your inbox at 8:00 every morning. For a service brand whose vans already carry its name, the same workbook prices a spare truck-roll slot as local ads: a <strong>$25,976.00</strong> monthly contribution and a <strong>43.92%</strong> break-even utilization are the fixed cost per on-site hour the ads have to beat.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (one store) or $49 Agency (up to 5 client accounts, white-label Looker Studio setup guide). The checkout always shows the current price; 30-day refund.</p>
+  </div>
+</div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How do you work out what a field service contract earns a month?</summary><div class="a"><p>Multiply the crew and the calendar into paid hours: techs × days × paid hours a day. On the default 8 × 21 × 8.0 = 1,344.0 paid hours, paid at $36.00 loaded cost = $48,384.00 of labor. On-site hours are 8 × 21 × 5.00 = 840.0, and at 80.0% first-visit fix they bill 700.0 hours × $170.00 = $119,000.00 of billable revenue. Delivery cost adds truck $8,000.00, truck-roll consumables 700.0 × $18.00 = $12,600.00, parts 16.00% = $19,040.00 and overhead $5,000.00 to the labor: $93,024.00 all in, and $25,976.00 of contribution — 21.83% of billable revenue.</p></div></details>
+      <details><summary>What counts as billable hours, and why divide on-site hours by (2 − first-visit fix)?</summary><div class="a"><p>Every truck roll costs one visit's worth of on-site time. A job that is not fixed on the first trip needs one return trip, so with a first-visit fix rate f, every billable visit drags (1 − f) of a return visit behind it: 840.0 on-site hours ÷ (2 − 0.80) = 700.0 billable hours, and 140.0 hours are unbilled return-trip time. At 60% first-visit fix the same 840.0 on-site hours bill only 600.0 hours; at 90% they bill 763.6. Drive time is not on-site time and is never billable — it is paid out of the 1,344.0 paid hours.</p></div></details>
+      <details><summary>What is utilization, and why the 60% line?</summary><div class="a"><p>Utilization is the share of paid hours spent on site: 5.00 ÷ 8.0 = 62.5%. The other 37.5% — 504.0 hours a month, $18,144.00 of paid time — is driving, loading and admin. Under 60% the drive time starts to dominate: at 45.0% (3.60 h a day) the same crew bills 504.0 hours for $85,680.00 and contribution falls to $1,515.20, a 1.77% margin. At the 60% line contribution is $22,481.60 — still short of the 20% margin line, which needs 4.83 on-site hours a day. The 60% line is the floor on dispatch discipline, not the target.</p></div></details>
+      <details><summary>What is a good bill-rate multiple, and why 3.5× the loaded tech cost?</summary><div class="a"><p>A paid hour is not a billable hour: at 62.5% utilization and 80.0% first-visit fix one billable hour carries 1.92 paid hours. The 3.5× line keeps the rate far enough above the loaded cost that the non-billable hours, the truck and the overhead can be carried by the billable ones. At $170.00 against $36.00 the multiple is 4.72× (max loaded cost $48.57); at a $50.00 loaded cost it is 3.40× — $5.00 an hour short of the line, or a loaded cost of $48.57 at the current rate.</p></div></details>
+      <details><summary>What is break-even utilization, and why the 45% line?</summary><div class="a"><p>Contribution per on-site hour is rate × (1 − parts%) ÷ (2 − first-visit fix) − trip cost ÷ visit hours — $104.00 on the default. Fixed cost (labor $48,384.00 + truck $8,000.00 + overhead $5,000.00 = $61,384.00) breaks even at $61,384.00 ÷ (1,344.0 × $104.00) = 43.92% utilization, 491.9 billable hours, $83,616.03 of revenue. The 45% line leaves room for a slow month: at 70% utilization with a $42.00 loaded cost the margin clears 20% (21.30%) but break-even utilization is 49.69% — 4.69 points over — and only a $181 truck cost or a rate of $167 an hour brings it back to 45%.</p></div></details>
+      <details><summary>What does one truck roll cost?</summary><div class="a"><p>Delivery cost of $93,024.00 ÷ 700.0 rolls = $132.89 a roll, against $170.00 of revenue a roll; the roll earns $37.11 of contribution. Part of that cost is the roll itself — $18.00 of fuel, restock and consumables — and part is the paid hour behind it: 1.92 paid hours a billable hour at $36.00. That is why the 20% margin line allows at most $21.11 a truck roll or $1,272.00 a tech a month of truck and dispatch cost (you run $18.00 and $1,000.00).</p></div></details>
+      <details><summary>Why does first-visit fix change the answer so much?</summary><div class="a"><p>Because a return trip is a truck roll nobody pays for. Each point of first-visit fix is worth $840.00 a month on this contract: at 81% contribution rises to $26,816.00 (22.35% margin) and at 90% to $35,063.27 (27.01%), with re-visit cost falling from $7,140.00 to $3,894.55. The 20% margin line needs 76.47%; all five gates together need 77.42%.</p></div></details>
+      <details><summary>Where do parts, truck cost and overhead go?</summary><div class="a"><p>Parts and materials are a share of billable revenue: 16.00% of $119,000.00 = $19,040.00. Truck, tools and dispatch are per technician: $1,000.00 × 8 = $8,000.00. Fixed contract overhead — the dispatch office, the service manager, the software and the insurance — is $5,000.00 a month across the whole contract, $625.00 a tech. Overhead is also what makes crew size matter: at 12 techs it is $416.67 a tech and break-even utilization falls to 42.72%; at 7 techs it is $714.29 and break-even utilization rises to 44.43%; at 6 techs it is $833.33 and break-even utilization is 45.11%, over the line.</p></div></details>
+      <details><summary>What does the calculator not model?</summary><div class="a"><p>It runs one contract, one month in steady state, one average truck roll and one average parts share. It does not model overtime, on-call rotas, warranty callbacks beyond the first-visit fix rate, travel between regions, price escalation at renewal, subcontractors or the margin a second agreement with the same vans would carry. It does not read your dispatch system or your accounting system; every number is one you type. It is planning arithmetic, not an audit.</p></div></details>
+      <details><summary>Is the calculator free, and does it send my numbers anywhere?</summary><div class="a"><p>It is free, needs no account and runs entirely in your browser. Nothing you type leaves the page. Copy share link puts all 12 inputs in the URL so you can send a contract to a CFO or a client; Copy CSV, Copy JSON and Copy Markdown take the ledger, the ladder and the checklist with you; Print summary prints one A4 page.</p></div></details>
+    </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 55 free tools + 5 actors</a></li>
+          <li><a href="field-service-contract-rate-utilization-truck-roll-calculator.html">Field service contract rate, utilization &amp; truck-roll calculator (free)</a></li>
+          <li><a href="saas-onboarding-implementation-payback-calculator.html">SaaS onboarding, implementation &amp; payback calculator (free)</a></li>
+          <li><a href="third-party-delivery-commission-menu-markup-profit-calculator.html">Third-party delivery commission, menu-markup &amp; order-profit calculator (free)</a></li>
+          <li><a href="franchise-royalty-ad-fund-franchisee-payback-calculator.html">Franchise royalty, ad-fund &amp; franchisee payback calculator (free)</a></li>
+          <li><a href="billboard-ooh-campaign-roi-calculator.html">Billboard &amp; out-of-home (OOH) campaign ROI calculator (free)</a></li>
+          <li><a href="gift-card-breakage-redemption-liability-calculator.html">Gift card breakage, redemption &amp; liability calculator (free)</a></li>
+          <li><a href="retail-slotting-fee-shelf-velocity-payback-calculator.html">Retail slotting-fee, shelf-velocity &amp; payback calculator (free)</a></li>
+          <li><a href="direct-mail-catalog-postcard-drop-roi-calculator.html">Direct-mail catalog &amp; postcard drop ROI calculator (free)</a></li>
+          <li><a href="saas-usage-commit-overage-breakage-margin-calculator.html">SaaS usage-based pricing: commit, overage &amp; breakage margin calculator (free)</a></li>
+          <li><a href="channel-partner-rebate-mdf-co-op-fund-roi-calculator.html">Channel partner rebate, MDF &amp; co-op fund ROI calculator (free)</a></li>
+          <li><a href="extended-warranty-plan-attachment-claim-reserve-calculator.html">Extended warranty plan attachment, claim rate &amp; reserve calculator (free)</a></li>
+          <li><a href="product-sampling-trial-to-paid-cac-payback-calculator.html">Product sampling &amp; trial-to-paid CAC payback calculator (free)</a></li>
+          <li><a href="sms-whatsapp-abandoned-cart-recovery-calculator.html">SMS &amp; WhatsApp abandoned-cart recovery calculator (free)</a></li>
+          <li><a href="b2b-sdr-outbound-economics-quota-capacity-calculator.html">B2B SDR outbound economics &amp; quota capacity calculator (free)</a></li>
+          <li><a href="loyalty-points-liability-breakage-redemption-margin-calculator.html">Loyalty points liability, breakage &amp; redemption margin calculator (free)</a></li>
+          <li><a href="support-cost-per-ticket-ai-deflection-csat-calculator.html">Support cost per ticket, AI deflection &amp; CSAT retention calculator (free)</a></li>
+          <li><a href="pod-apparel-size-curve-returns-liquidation-calculator.html">Print-on-demand size-curve, return &amp; liquidation margin calculator (free)</a></li>
+          <li><a href="pop-up-shop-trade-show-booth-roi-calculator.html">Pop-up shop &amp; trade-show booth ROI calculator (free)</a></li>
+          <li><a href="podcast-youtube-sponsorship-cpm-brand-deal-calculator.html">Podcast &amp; YouTube sponsorship CPM &amp; brand-deal calculator (free)</a></li>
+          <li><a href="webinar-live-shopping-product-drop-funnel-calculator.html">Webinar, live-shopping &amp; product-drop funnel economics calculator (free)</a></li>
+          <li><a href="packaging-dim-weight-freight-cube-calculator.html">Packaging, DIM weight &amp; freight cube utilization calculator (free)</a></li>
+          <li><a href="wholesale-linesheet-distributor-margin-msrp-calculator.html">Wholesale line-sheet, distributor margin &amp; MSRP stack calculator (free)</a></li>
+          <li><a href="crowdfunding-preorder-fulfilment-cash-flow-calculator.html">Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator (free)</a></li>
+          <li><a href="email-sms-send-cadence-fatigue-calculator.html">Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator (free)</a></li>
+          <li><a href="google-ads-search-waste-negative-keyword-calculator.html">Google Ads search waste, negative-keyword savings &amp; blended CPA calculator (free)</a></li>
+          <li><a href="amazon-fba-fee-tacos-margin-calculator.html">Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator (free)</a></li>
+          <li><a href="referral-program-cac-calculator.html">Referral program, reward cost &amp; referred-customer CAC calculator (free)</a></li>
+          <li><a href="failed-payment-recovery-dunning-calculator.html">Failed payment recovery, dunning &amp; involuntary churn calculator (free)</a></li>
+          <li><a href="wholesale-net-terms-factoring-calculator.html">Wholesale net-terms, early-pay discount &amp; factoring calculator (free)</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail cost calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · FIELD SERVICE CONTRACT RATE, UTILIZATION &amp; TRUCK-ROLL CALCULATOR</p>
+  <p class="pr-title">The contract ledger, the on-site-hours ladder and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The contract month</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-stack"></div>
+    <div class="chart" id="pr-seq"></div>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Line</th><th>Month</th><th>Per tech</th><th>%</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+    <table><thead><tr><th>On-site h</th><th>Util.</th><th>Contribution</th><th>Margin</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="pr-unit"></tbody></table>
+    <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This board’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. One field service contract, one month. hmadae.github.io/tools/field-service-contract-rate-utilization-truck-roll-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (parseFloat(v) === 0) neg = false;
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function p1(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−') + '%';
+  }
+  function num(x, d){
+    if (d == null) d = 0;
+    if (x == null || !isFinite(x)) return '—';
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−');
+  }
+  function numg(x, d){
+    if (d == null) d = 2;
+    if (x == null || !isFinite(x)) return '—';
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (parseFloat(v) === 0) neg = false;
+    return (neg ? '−' : '') + p.join('.');
+  }
+  function mult(x, d){
+    if (d == null) d = 2;
+    if (x == null || !isFinite(x)) return '—';
+    return num(x, d) + '×';
+  }
+  function ints(x){ return grp(Math.round(x)); }
+  function techw(n){ return Math.abs(n - 1) < 1e-9 ? 'tech' : 'techs'; }
+  function rollw(n){ return Math.abs(n - 1) < 1e-9 ? 'roll' : 'rolls'; }
+  function hourw(n){ return Math.abs(n - 1) < 1e-9 ? 'hour' : 'hours'; }
+  function dayw(n){ return Math.abs(n - 1) < 1e-9 ? 'day' : 'days'; }
+  function monthw(n){ return Math.abs(n - 1) < 1e-9 ? 'month' : 'months'; }
+  function pointw(n){ return Math.abs(n - 1) < 1e-9 ? 'point' : 'points'; }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(4.4, fs * maxW / w);
+  }
+  function usdAbbrev(x){
+    if (x == null || !isFinite(x)) return '—';
+    var a = Math.abs(x), neg = x < 0, s;
+    if (a >= 1e15) s = (a / 1e15).toFixed(1) + 'Q';
+    else if (a >= 1e12) s = (a / 1e12).toFixed(1) + 'T';
+    else if (a >= 1e9) s = (a / 1e9).toFixed(1) + 'B';
+    else if (a >= 1e6) s = (a / 1e6).toFixed(1) + 'M';
+    else s = (a / 1e3).toFixed(1) + 'K';
+    return (neg ? '−' : '') + '$' + s;
+  }
+
+  var FIELD_IDS = ['techs', 'daysMonth', 'paidHoursDay', 'onsiteHoursDay', 'visitHours', 'fixFirstVisitPct',
+                   'ratePerHour', 'techCostHour', 'truckCostMonth', 'tripCost', 'partsPct', 'overheadMonth'];
+  var MAXV = {techs: 5000, daysMonth: 31, paidHoursDay: 24, onsiteHoursDay: 24, visitHours: 24,
+              fixFirstVisitPct: 100, ratePerHour: 5000, techCostHour: 1000, truckCostMonth: 200000,
+              tripCost: 50000, partsPct: 100, overheadMonth: 2000000};
+  var MINV = {techs: 1, daysMonth: 1, paidHoursDay: 1, onsiteHoursDay: 0, visitHours: 0.1,
+              fixFirstVisitPct: 0, ratePerHour: 1, techCostHour: 1, truckCostMonth: 0,
+              tripCost: 0, partsPct: 0, overheadMonth: 0};
+  var UTIL_LINE = 60.0;
+  var FVF_LINE = 75.0;
+  var MULTIPLE_LINE = 3.5;
+  var MARGIN_LINE = 20.0;
+  var BE_UTIL_LINE = 45.0;
+  var EPS = 1e-9;
+  var LADDER_ONSITE = [3.0, 3.6, 4.2, 4.8, 5.4, 6.0, 6.6];
+
+  var WATCH = 'utilization ≥ 60% of paid hours · first-visit fix ≥ 75% · bill-rate multiple ≥ 3.5× loaded tech cost · ' +
+              'contribution margin ≥ 20% of billable revenue · break-even utilization ≤ 45% of paid hours';
+  var GATE_ALL = WATCH;
+
+  var PRESETS = {
+    healthy: {techs: 8, daysMonth: 21, paidHoursDay: 8, onsiteHoursDay: 5.0, visitHours: 1.2,
+              fixFirstVisitPct: 80, ratePerHour: 170, techCostHour: 36, truckCostMonth: 1000,
+              tripCost: 18, partsPct: 16, overheadMonth: 5000},
+    lowUtilization: {techs: 8, daysMonth: 21, paidHoursDay: 8, onsiteHoursDay: 3.6, visitHours: 1.2,
+                     fixFirstVisitPct: 80, ratePerHour: 170, techCostHour: 36, truckCostMonth: 1000,
+                     tripCost: 18, partsPct: 16, overheadMonth: 5000},
+    callbackHeavy: {techs: 8, daysMonth: 21, paidHoursDay: 8, onsiteHoursDay: 5.0, visitHours: 1.2,
+                    fixFirstVisitPct: 60, ratePerHour: 170, techCostHour: 36, truckCostMonth: 1000,
+                    tripCost: 18, partsPct: 16, overheadMonth: 5000},
+    highTechCost: {techs: 8, daysMonth: 21, paidHoursDay: 8, onsiteHoursDay: 5.0, visitHours: 1.2,
+                   fixFirstVisitPct: 80, ratePerHour: 170, techCostHour: 50, truckCostMonth: 1000,
+                   tripCost: 18, partsPct: 16, overheadMonth: 5000},
+    rateCut: {techs: 8, daysMonth: 21, paidHoursDay: 8, onsiteHoursDay: 5.0, visitHours: 1.2,
+              fixFirstVisitPct: 80, ratePerHour: 145, techCostHour: 36, truckCostMonth: 1000,
+              tripCost: 18, partsPct: 16, overheadMonth: 5000},
+    thinHeadroom: {techs: 8, daysMonth: 21, paidHoursDay: 8, onsiteHoursDay: 5.6, visitHours: 1.2,
+                   fixFirstVisitPct: 80, ratePerHour: 170, techCostHour: 42, truckCostMonth: 1000,
+                   tripCost: 18, partsPct: 16, overheadMonth: 5000}
+  };
+
+  function readInputs(){
+    var inp = {};
+    for (var i = 0; i < FIELD_IDS.length; i++){
+      var id = FIELD_IDS[i], el = $(id);
+      var v = el ? parseFloat(el.value) : NaN;
+      inp[id] = v;
+    }
+    return inp;
+  }
+
+  function core(I, o){
+    o = o || {};
+    var N = o.techs != null ? o.techs : I.techs;
+    var DAYS = I.daysMonth;
+    var PH = I.paidHoursDay;
+    var OS = o.onsite != null ? o.onsite : I.onsiteHoursDay;
+    var VH = I.visitHours;
+    var F = (o.fvf != null ? o.fvf : I.fixFirstVisitPct) / 100.0;
+    var RATE = o.rate != null ? o.rate : I.ratePerHour;
+    var TC = o.techCost != null ? o.techCost : I.techCostHour;
+    var TRUCK = o.truckCost != null ? o.truckCost : I.truckCostMonth;
+    var TRIP = o.tripCost != null ? o.tripCost : I.tripCost;
+    var PP = (o.parts != null ? o.parts : I.partsPct) / 100.0;
+    var OVH = o.overhead != null ? o.overhead : I.overheadMonth;
+
+    var paidHours = N * DAYS * PH;
+    var onsiteHours = N * DAYS * OS;
+    var driveHours = paidHours - onsiteHours;
+    var utilizationPct = OS / PH * 100.0;
+    var billableFactor = 1.0 / (2.0 - F);
+    var billableHours = onsiteHours * billableFactor;
+    var revisitHours = onsiteHours - billableHours;
+    var truckRolls = onsiteHours / VH;
+    var firstAttemptRolls = truckRolls * billableFactor;
+    var returnRolls = truckRolls - firstAttemptRolls;
+    var billableRevenue = billableHours * RATE;
+    var partsCost = billableRevenue * PP;
+    var laborCost = paidHours * TC;
+    var truckCostTotal = N * TRUCK;
+    var tripCostTotal = truckRolls * TRIP;
+    var fixedCost = laborCost + truckCostTotal + OVH;
+    var deliveryCost = fixedCost + tripCostTotal + partsCost;
+    var contribution = billableRevenue - deliveryCost;
+    var marginPct = billableRevenue > 1e-12 ? (contribution / billableRevenue * 100.0) : null;
+    var multiple = TC > 1e-12 ? (RATE / TC) : null;
+    var contribPerOnsiteHour = RATE * (1.0 - PP) / (2.0 - F) - TRIP / VH;
+    var beUtilPct = (paidHours > 1e-12 && contribPerOnsiteHour > 1e-12)
+      ? (fixedCost / (paidHours * contribPerOnsiteHour) * 100.0) : null;
+    var beBillableHours = beUtilPct != null ? (beUtilPct / 100.0 * paidHours * billableFactor) : null;
+    var beRevenue = beBillableHours != null ? (beBillableHours * RATE) : null;
+    var headroomPoints = beUtilPct != null ? (utilizationPct - beUtilPct) : null;
+    var marginOfSafety = beRevenue != null ? (billableRevenue - beRevenue) : null;
+    var marginOfSafetyPct = (marginOfSafety != null && billableRevenue > 1e-12)
+      ? (marginOfSafety / billableRevenue * 100.0) : null;
+    var nonBillableHours = paidHours - billableHours;
+    var nonBillableCost = nonBillableHours * TC;
+    var nonBillableSharePct = paidHours > 1e-12 ? (nonBillableHours / paidHours * 100.0) : null;
+    var revisitCost = revisitHours * TC + returnRolls * TRIP;
+    var driveCost = driveHours * TC;
+    return {paidHoursMonth: paidHours, onsiteHoursMonth: onsiteHours, driveHoursMonth: driveHours,
+            utilizationPct: utilizationPct, billableFactor: billableFactor, billableHoursMonth: billableHours,
+            revisitHoursMonth: revisitHours, truckRollsMonth: truckRolls, firstAttemptRolls: firstAttemptRolls,
+            returnRollsMonth: returnRolls, rollsPerTechDay: N > 0 ? (truckRolls / (N * DAYS)) : null,
+            billableRevenue: billableRevenue, partsCost: partsCost, laborCost: laborCost,
+            truckCostTotal: truckCostTotal, tripCostTotal: tripCostTotal, fixedCost: fixedCost,
+            deliveryCost: deliveryCost, contribution: contribution, marginPct: marginPct, multiple: multiple,
+            contribPerOnsiteHour: contribPerOnsiteHour, beUtilPct: beUtilPct, beBillableHours: beBillableHours,
+            beRevenue: beRevenue, headroomPoints: headroomPoints, marginOfSafety: marginOfSafety,
+            marginOfSafetyPct: marginOfSafetyPct, nonBillableHours: nonBillableHours,
+            nonBillableCost: nonBillableCost, nonBillableSharePct: nonBillableSharePct,
+            revisitCost: revisitCost, driveCost: driveCost,
+            revenuePerTech: billableRevenue / N, contributionPerTech: contribution / N,
+            revenuePerRoll: truckRolls > 1e-12 ? (billableRevenue / truckRolls) : null,
+            costPerRoll: truckRolls > 1e-12 ? (deliveryCost / truckRolls) : null,
+            contributionPerRoll: truckRolls > 1e-12 ? (contribution / truckRolls) : null,
+            revenuePerPaidHour: paidHours > 1e-12 ? (billableRevenue / paidHours) : null,
+            costPerPaidHour: paidHours > 1e-12 ? (deliveryCost / paidHours) : null,
+            contributionPerPaidHour: paidHours > 1e-12 ? (contribution / paidHours) : null,
+            annualContribution: contribution * 12.0, annualRevenue: billableRevenue * 12.0,
+            annualRevisitCost: revisitCost * 12.0, annualOverhead: OVH * 12.0, annualTruck: truckCostTotal * 12.0,
+            overheadPerTech: N > 0 ? (OVH / N) : null,
+            contributionBeforeFixed: onsiteHours * contribPerOnsiteHour,
+            billableSharePct: billableFactor * 100.0};
+  }
+
+  function ladderAt(M, onsite){
+    var I = M.inp;
+    var A = core(I, {onsite: onsite});
+    var g1 = A.utilizationPct >= UTIL_LINE - EPS;
+    var g2 = I.fixFirstVisitPct >= FVF_LINE - EPS;
+    var g3 = A.multiple != null && A.multiple >= MULTIPLE_LINE - EPS;
+    var g4 = A.marginPct != null && A.marginPct >= MARGIN_LINE - EPS;
+    var g5 = A.beUtilPct != null && A.beUtilPct <= BE_UTIL_LINE + EPS;
+    var clear = !!(g1 && g2 && g3 && g4 && g5);
+    var yours = Math.abs(onsite - I.onsiteHoursDay) < 1e-9;
+    var gates = (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0);
+    return {v: onsite, utilizationPct: A.utilizationPct, contribution: A.contribution,
+            marginPct: A.marginPct, revenue: A.billableRevenue, beUtilPct: A.beUtilPct,
+            g1: g1, g2: g2, g3: g3, g4: g4, g5: g5, clear: clear, yours: yours, gates: gates};
+  }
+
+  function ladderOf(M){
+    if (!M.ok) return [];
+    var n = M.inp.onsiteHoursDay;
+    var ph = M.inp.paidHoursDay;
+    var cap = Math.min(ph, MAXV.onsiteHoursDay);
+    var vals = LADDER_ONSITE.concat([n]);
+    vals = vals.filter(function(v){ return v >= 0.0 && v <= cap; });
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    for (var i = 0; i < vals.length; i++){
+      if (out.length && Math.abs(vals[i] - out[out.length - 1].v) < 1e-9) continue;
+      out.push(ladderAt(M, vals[i]));
+    }
+    return out;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M);
+      M.ladder = []; M.ledger = []; M.levers = []; M.unitRows = [];
+      return M;
+    }
+    for (var i = 0; i < FIELD_IDS.length; i++){
+      var k = FIELD_IDS[i], v = inp[k];
+      if (typeof v !== 'number' || !isFinite(v)) return bad();
+    }
+    for (var j = 0; j < FIELD_IDS.length; j++){
+      var k2 = FIELD_IDS[j], v2 = inp[k2];
+      if (v2 > MAXV[k2] + 1e-9 || v2 < MINV[k2] - 1e-9) return bad();
+    }
+    if (Math.abs(inp.techs - Math.round(inp.techs)) > 1e-9) return bad();
+    if (inp.onsiteHoursDay > inp.paidHoursDay + 1e-9) return bad();
+
+    var I = {};
+    for (var m = 0; m < FIELD_IDS.length; m++) I[FIELD_IDS[m]] = inp[FIELD_IDS[m]];
+    M.inp = I;
+
+    var techs = Math.round(I.techs);
+    var daysMonth = I.daysMonth, paidHoursDay = I.paidHoursDay, onsiteHoursDay = I.onsiteHoursDay;
+    var visitHours = I.visitHours, fixFirstVisitPct = I.fixFirstVisitPct, ratePerHour = I.ratePerHour;
+    var techCostHour = I.techCostHour, truckCostMonth = I.truckCostMonth, tripCost = I.tripCost;
+    var partsPct = I.partsPct, overheadMonth = I.overheadMonth;
+
+    var A = core(I, {});
+    var paidHoursMonth = A.paidHoursMonth, onsiteHoursMonth = A.onsiteHoursMonth, driveHoursMonth = A.driveHoursMonth;
+    var utilizationPct = A.utilizationPct, billableFactor = A.billableFactor, billableHoursMonth = A.billableHoursMonth;
+    var revisitHoursMonth = A.revisitHoursMonth, truckRollsMonth = A.truckRollsMonth;
+    var firstAttemptRolls = A.firstAttemptRolls, returnRollsMonth = A.returnRollsMonth;
+    var rollsPerTechDay = A.rollsPerTechDay;
+    var billableRevenue = A.billableRevenue, partsCost = A.partsCost, laborCost = A.laborCost;
+    var truckCostTotal = A.truckCostTotal, tripCostTotal = A.tripCostTotal, fixedCost = A.fixedCost;
+    var deliveryCost = A.deliveryCost, contribution = A.contribution, marginPct = A.marginPct;
+    var multiple = A.multiple, contribPerOnsiteHour = A.contribPerOnsiteHour;
+    var beUtilPct = A.beUtilPct, beBillableHours = A.beBillableHours, beRevenue = A.beRevenue;
+    var headroomPoints = A.headroomPoints, marginOfSafety = A.marginOfSafety;
+    var marginOfSafetyPct = A.marginOfSafetyPct;
+    var nonBillableHours = A.nonBillableHours, nonBillableCost = A.nonBillableCost;
+    var nonBillableSharePct = A.nonBillableSharePct, revisitCost = A.revisitCost, driveCost = A.driveCost;
+
+    var utilGapHours = Math.max(0.0, UTIL_LINE / 100.0 * paidHoursDay - onsiteHoursDay);
+    var utilGapPoints = Math.max(0.0, UTIL_LINE - utilizationPct);
+    var onsiteAtUtilLine = UTIL_LINE / 100.0 * paidHoursDay;
+    var AT_UTIL = utilizationPct < UTIL_LINE - EPS ? core(I, {onsite: onsiteAtUtilLine}) : null;
+
+    var fvfGapPoints = Math.max(0.0, FVF_LINE - fixFirstVisitPct);
+    var AT_FVF = fixFirstVisitPct < FVF_LINE - EPS ? core(I, {fvf: FVF_LINE}) : null;
+
+    var rateAtMultipleLine = MULTIPLE_LINE * techCostHour;
+    var techCostAtMultipleLine = ratePerHour / MULTIPLE_LINE;
+    var multipleGapDollars = Math.max(0.0, rateAtMultipleLine - ratePerHour);
+    var multipleGapX = multiple == null ? 0.0 : Math.max(0.0, MULTIPLE_LINE - multiple);
+    var AT_MULT_RATE = (multiple != null && multiple < MULTIPLE_LINE - EPS) ? core(I, {rate: rateAtMultipleLine}) : null;
+    var AT_MULT_COST = (multiple != null && multiple < MULTIPLE_LINE - EPS) ? core(I, {techCost: techCostAtMultipleLine}) : null;
+
+    var marginGapPoints = marginPct == null ? 0.0 : Math.max(0.0, MARGIN_LINE - marginPct);
+    var denom_rate = (1.0 - partsPct / 100.0 - MARGIN_LINE / 100.0);
+    var minRateAtMarginLine = null;
+    if (denom_rate > 1e-12 && onsiteHoursMonth > 1e-12){
+      minRateAtMarginLine = (fixedCost / onsiteHoursMonth + tripCost / visitHours) * (2.0 - fixFirstVisitPct / 100.0) / denom_rate;
+    }
+    var K_fvf = onsiteHoursMonth > 1e-12 ? (fixedCost / onsiteHoursMonth + tripCost / visitHours) : null;
+    var minFvfAtMarginLine = null;
+    if (K_fvf != null && K_fvf > 1e-12){
+      var twoMinusF = ratePerHour * (1.0 - partsPct / 100.0 - MARGIN_LINE / 100.0) / K_fvf;
+      var f_solved = 2.0 - twoMinusF;
+      if (f_solved >= 0.0 && f_solved <= 1.0 + 1e-9){
+        minFvfAtMarginLine = Math.max(0.0, f_solved * 100.0);
+      }
+    }
+    var D_margin = ratePerHour * (1.0 - partsPct / 100.0) / (2.0 - fixFirstVisitPct / 100.0)
+      - MARGIN_LINE / 100.0 * ratePerHour / (2.0 - fixFirstVisitPct / 100.0) - tripCost / visitHours;
+    var minUtilAtMarginLine = null, minOnsiteAtMarginLine = null;
+    if (D_margin > 1e-12 && paidHoursMonth > 1e-12){
+      minUtilAtMarginLine = fixedCost / (paidHoursMonth * D_margin) * 100.0;
+      minOnsiteAtMarginLine = fixedCost / (paidHoursMonth * D_margin) * paidHoursDay;
+    }
+    var maxTechCostAtMarginLine = paidHoursMonth > 1e-12
+      ? (onsiteHoursMonth * contribPerOnsiteHour - MARGIN_LINE / 100.0 * billableRevenue - truckCostTotal - overheadMonth) / paidHoursMonth
+      : null;
+    if (maxTechCostAtMarginLine != null) maxTechCostAtMarginLine = Math.max(0.0, maxTechCostAtMarginLine);
+    var maxTruckCostAtMarginLine = techs > 0
+      ? (onsiteHoursMonth * contribPerOnsiteHour - MARGIN_LINE / 100.0 * billableRevenue - laborCost - overheadMonth) / techs
+      : null;
+    if (maxTruckCostAtMarginLine != null) maxTruckCostAtMarginLine = Math.max(0.0, maxTruckCostAtMarginLine);
+    var maxTruckCostAtBeLine = techs > 0
+      ? (BE_UTIL_LINE / 100.0 * paidHoursMonth * contribPerOnsiteHour - laborCost - overheadMonth) / techs
+      : null;
+    if (maxTruckCostAtBeLine != null) maxTruckCostAtBeLine = Math.max(0.0, maxTruckCostAtBeLine);
+    var maxTripCostAtMarginLine = null;
+    if (onsiteHoursMonth > 1e-12){
+      maxTripCostAtMarginLine = visitHours * (ratePerHour * (1.0 - partsPct / 100.0) / (2.0 - fixFirstVisitPct / 100.0)
+        - (MARGIN_LINE / 100.0 * billableRevenue + fixedCost) / onsiteHoursMonth);
+      maxTripCostAtMarginLine = Math.max(0.0, maxTripCostAtMarginLine);
+    }
+    var maxPartsAtMarginLine = null;
+    if (onsiteHoursMonth > 1e-12){
+      var p_solved = 1.0 - (2.0 - fixFirstVisitPct / 100.0) / ratePerHour * (
+        (fixedCost + MARGIN_LINE / 100.0 * billableRevenue) / onsiteHoursMonth + tripCost / visitHours);
+      maxPartsAtMarginLine = p_solved <= 1.0 + 1e-9 ? Math.max(0.0, p_solved * 100.0) : null;
+    }
+    var AT_MARGIN_RATE = (marginPct != null && marginPct < MARGIN_LINE - EPS && minRateAtMarginLine != null)
+      ? core(I, {rate: minRateAtMarginLine}) : null;
+
+    var beUtilGapPoints = beUtilPct == null ? 0.0 : Math.max(0.0, beUtilPct - BE_UTIL_LINE);
+    var fixedCostAtBeLine = BE_UTIL_LINE / 100.0 * paidHoursMonth * contribPerOnsiteHour;
+    var fixedCostGapAtBeLine = Math.max(0.0, fixedCost - fixedCostAtBeLine);
+
+    var g1 = utilizationPct >= UTIL_LINE - EPS;
+    var g2 = fixFirstVisitPct >= FVF_LINE - EPS;
+    var g3 = multiple != null && multiple >= MULTIPLE_LINE - EPS;
+    var g4 = marginPct != null && marginPct >= MARGIN_LINE - EPS;
+    var g5 = beUtilPct != null && beUtilPct <= BE_UTIL_LINE + EPS;
+
+    M.techs = techs; M.daysMonth = daysMonth; M.paidHoursDay = paidHoursDay; M.onsiteHoursDay = onsiteHoursDay;
+    M.visitHours = visitHours; M.fixFirstVisitPct = fixFirstVisitPct; M.ratePerHour = ratePerHour;
+    M.techCostHour = techCostHour; M.truckCostMonth = truckCostMonth; M.tripCost = tripCost;
+    M.partsPct = partsPct; M.overheadMonth = overheadMonth;
+    M.paidHoursMonth = paidHoursMonth; M.onsiteHoursMonth = onsiteHoursMonth; M.driveHoursMonth = driveHoursMonth;
+    M.utilizationPct = utilizationPct; M.billableFactor = billableFactor; M.billableHoursMonth = billableHoursMonth;
+    M.revisitHoursMonth = revisitHoursMonth; M.truckRollsMonth = truckRollsMonth; M.firstAttemptRolls = firstAttemptRolls;
+    M.returnRollsMonth = returnRollsMonth; M.rollsPerTechDay = rollsPerTechDay; M.billableRevenue = billableRevenue;
+    M.partsCost = partsCost; M.laborCost = laborCost; M.truckCostTotal = truckCostTotal; M.tripCostTotal = tripCostTotal;
+    M.fixedCost = fixedCost; M.deliveryCost = deliveryCost; M.contribution = contribution; M.marginPct = marginPct;
+    M.multiple = multiple; M.contribPerOnsiteHour = contribPerOnsiteHour; M.beUtilPct = beUtilPct;
+    M.beBillableHours = beBillableHours; M.beRevenue = beRevenue; M.headroomPoints = headroomPoints;
+    M.marginOfSafety = marginOfSafety; M.marginOfSafetyPct = marginOfSafetyPct; M.nonBillableHours = nonBillableHours;
+    M.nonBillableCost = nonBillableCost; M.nonBillableSharePct = nonBillableSharePct; M.revisitCost = revisitCost;
+    M.driveCost = driveCost; M.revenuePerTech = A.revenuePerTech; M.contributionPerTech = A.contributionPerTech;
+    M.revenuePerRoll = A.revenuePerRoll; M.costPerRoll = A.costPerRoll; M.contributionPerRoll = A.contributionPerRoll;
+    M.revenuePerPaidHour = A.revenuePerPaidHour; M.costPerPaidHour = A.costPerPaidHour;
+    M.contributionPerPaidHour = A.contributionPerPaidHour; M.annualContribution = A.annualContribution;
+    M.annualRevenue = A.annualRevenue; M.annualRevisitCost = A.annualRevisitCost; M.annualOverhead = A.annualOverhead;
+    M.annualTruck = A.annualTruck; M.overheadPerTech = A.overheadPerTech;
+    M.contributionBeforeFixed = A.contributionBeforeFixed; M.billableSharePct = A.billableSharePct;
+    M.utilGapHours = utilGapHours; M.utilGapPoints = utilGapPoints; M.onsiteAtUtilLine = onsiteAtUtilLine;
+    M.atUtilContribution = AT_UTIL ? AT_UTIL.contribution : null;
+    M.atUtilMarginPct = AT_UTIL ? AT_UTIL.marginPct : null;
+    M.fvfGapPoints = fvfGapPoints;
+    M.atFvfContribution = AT_FVF ? AT_FVF.contribution : null;
+    M.atFvfMarginPct = AT_FVF ? AT_FVF.marginPct : null;
+    M.atFvfBillableHours = AT_FVF ? AT_FVF.billableHoursMonth : null;
+    M.atFvfRevenue = AT_FVF ? AT_FVF.billableRevenue : null;
+    M.rateAtMultipleLine = rateAtMultipleLine; M.techCostAtMultipleLine = techCostAtMultipleLine;
+    M.multipleGapDollars = multipleGapDollars; M.multipleGapX = multipleGapX;
+    M.atMultRateContribution = AT_MULT_RATE ? AT_MULT_RATE.contribution : null;
+    M.atMultRateMarginPct = AT_MULT_RATE ? AT_MULT_RATE.marginPct : null;
+    M.atMultCostContribution = AT_MULT_COST ? AT_MULT_COST.contribution : null;
+    M.atMultCostMarginPct = AT_MULT_COST ? AT_MULT_COST.marginPct : null;
+    M.marginGapPoints = marginGapPoints;
+    M.minRateAtMarginLine = minRateAtMarginLine; M.minFvfAtMarginLine = minFvfAtMarginLine;
+    M.minUtilAtMarginLine = minUtilAtMarginLine; M.minOnsiteAtMarginLine = minOnsiteAtMarginLine;
+    M.maxTechCostAtMarginLine = maxTechCostAtMarginLine; M.maxTruckCostAtMarginLine = maxTruckCostAtMarginLine;
+    M.maxTruckCostAtBeLine = maxTruckCostAtBeLine; M.maxTripCostAtMarginLine = maxTripCostAtMarginLine;
+    M.maxPartsAtMarginLine = maxPartsAtMarginLine;
+    M.atMarginRate = AT_MARGIN_RATE ? minRateAtMarginLine : null;
+    M.atMarginRateContribution = AT_MARGIN_RATE ? AT_MARGIN_RATE.contribution : null;
+    M.atMarginRateMarginPct = AT_MARGIN_RATE ? AT_MARGIN_RATE.marginPct : null;
+    M.beUtilGapPoints = beUtilGapPoints;
+    M.fixedCostAtBeLine = fixedCostAtBeLine; M.fixedCostGapAtBeLine = fixedCostGapAtBeLine;
+    M.g1 = g1; M.g2 = g2; M.g3 = g3; M.g4 = g4; M.g5 = g5;
+    M.gates = (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0);
+    M.ladder = ladderOf(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    M.ledger = ledgerRows(M);
+    M.levers = leverRows(M);
+    M.unitRows = unitRows(M);
+    return M;
+  }
+
+  // ------------------------------------------------------------------ tables
+  function shareOf(M, x){
+    var base = M.billableRevenue;
+    if (x == null || base == null || base <= 1e-12) return '—';
+    return p1(x / base * 100.0, 1);
+  }
+  function shareAnnualOf(M, x){
+    var base = M.billableRevenue;
+    if (x == null || base == null || base <= 1e-12) return '—';
+    return p1((x / 12.0) / base * 100.0, 1);
+  }
+
+  function ledgerRows(M){
+    if (!M.ok) return [];
+    var I = M.inp, N = M.techs;
+    function per(v){ return N > 1e-12 ? usd(v / N, 2) : '—'; }
+    return [
+      ['Technician labor — ' + numg(M.paidHoursMonth, 1) + ' paid ' + hourw(M.paidHoursMonth) + ' × ' + usd(I.techCostHour, 2),
+       usd(M.laborCost, 2), per(M.laborCost), shareOf(M, M.laborCost), 'cut'],
+      ['Truck, tools & dispatch — ' + usd(I.truckCostMonth, 2) + ' × ' + ints(N) + ' ' + techw(N),
+       usd(M.truckCostTotal, 2), per(M.truckCostTotal), shareOf(M, M.truckCostTotal), 'cut'],
+      ['Truck-roll consumables — ' + numg(M.truckRollsMonth, 1) + ' ' + rollw(M.truckRollsMonth) + ' × ' + usd(I.tripCost, 2),
+       usd(M.tripCostTotal, 2), per(M.tripCostTotal), shareOf(M, M.tripCostTotal), 'cut'],
+      ['Parts & materials — ' + p1(I.partsPct, 2) + ' of billable revenue',
+       usd(M.partsCost, 2), per(M.partsCost), shareOf(M, M.partsCost), 'cut'],
+      ['Fixed contract overhead — dispatch office, service manager, software, insurance',
+       usd(I.overheadMonth, 2), per(I.overheadMonth), shareOf(M, I.overheadMonth), 'cut'],
+      ['Delivery cost — labor + truck + trips + parts + overhead',
+       usd(M.deliveryCost, 2), per(M.deliveryCost), shareOf(M, M.deliveryCost), 'base'],
+      ['Billable revenue — ' + numg(M.billableHoursMonth, 1) + ' billable ' + hourw(M.billableHoursMonth) + ' × ' + usd(I.ratePerHour, 2),
+       usd(M.billableRevenue, 2), per(M.billableRevenue), shareOf(M, M.billableRevenue), 'base'],
+      ['Contribution a month — billable revenue less delivery cost',
+       usd(M.contribution, 2), per(M.contribution), shareOf(M, M.contribution), 'net'],
+      ['Memo: Contribution a year — 12 × the month',
+       usd(M.annualContribution, 2), per(M.annualContribution), shareOf(M, M.contribution), 'base'],
+      ['Memo: Non-billable paid time — ' + numg(M.nonBillableHours, 1) + ' h: ' + numg(M.driveHoursMonth, 1) + ' drive + ' +
+       numg(M.revisitHoursMonth, 1) + ' re-visit',
+       usd(M.nonBillableCost, 2), per(M.nonBillableCost), shareOf(M, M.nonBillableCost), 'base'],
+      ['Memo: Return-trip cost — ' + numg(M.returnRollsMonth, 1) + ' ' + rollw(M.returnRollsMonth) + ' × ' + usd(I.tripCost, 2) +
+       ' + ' + numg(M.revisitHoursMonth, 1) + ' h × ' + usd(I.techCostHour, 2),
+       usd(M.revisitCost, 2), per(M.revisitCost), shareOf(M, M.revisitCost), 'base'],
+      ['Memo: Fixed contract overhead a year — 12 × the month',
+       usd(M.annualOverhead, 2), per(M.annualOverhead), shareOf(M, I.overheadMonth), 'base'],
+      ['Memo: Break-even revenue — ' + (M.beBillableHours != null
+         ? (numg(M.beBillableHours, 1) + ' billable ' + hourw(M.beBillableHours) + ' × ' + usd(I.ratePerHour, 2) + ' at ' + p1(M.beUtilPct, 1) + ' utilization')
+         : ('no break-even: each on-site hour returns ' + usd(M.contribPerOnsiteHour, 2))),
+       M.beRevenue != null ? usd(M.beRevenue, 2) : '—',
+       M.beRevenue != null ? usd(M.beRevenue / N, 2) : '—',
+       M.beRevenue != null ? shareOf(M, M.beRevenue) : '—', 'base'],
+      ['Memo: Margin of safety — billable revenue above break-even',
+       M.marginOfSafety != null ? usd(M.marginOfSafety, 2) : '—',
+       M.marginOfSafety != null ? usd(M.marginOfSafety / N, 2) : '—',
+       M.marginOfSafety != null ? shareOf(M, M.marginOfSafety) : '—', 'net'],
+      ['Memo: Unbilled drive time — ' + numg(M.driveHoursMonth, 1) + ' h × ' + usd(I.techCostHour, 2),
+       usd(M.driveCost, 2), per(M.driveCost), shareOf(M, M.driveCost), 'base'],
+      ['Memo: Billable revenue a year — 12 × billable revenue',
+       usd(M.annualRevenue, 2), per(M.annualRevenue), shareAnnualOf(M, M.annualRevenue), 'base'],
+      ['Memo: Return-trip cost a year — 12 × the month',
+       usd(M.annualRevisitCost, 2), per(M.annualRevisitCost), shareOf(M, M.revisitCost), 'base'],
+      ['Memo: Contribution before fixed costs — ' + numg(M.onsiteHoursMonth, 1) + ' on-site ' + hourw(M.onsiteHoursMonth) + ' × ' +
+       usd(M.contribPerOnsiteHour, 2),
+       usd(M.contributionBeforeFixed, 2), per(M.contributionBeforeFixed), shareOf(M, M.contributionBeforeFixed), 'base']
+    ];
+  }
+
+  function lbl(v, fn){ return v != null ? fn(v) : 'none'; }
+
+  function leverRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    function u(v){ return usd(v, 2); }
+    function pc(v){ return p1(v, 2); }
+    return [
+      ['Min contract rate at the 20% margin line', lbl(M.minRateAtMarginLine, u), u(I.ratePerHour)],
+      ['Min contract rate at the 3.5× bill-rate multiple line', u(M.rateAtMultipleLine), u(I.ratePerHour)],
+      ['Max loaded tech cost at the 3.5× bill-rate multiple line', u(M.techCostAtMultipleLine), u(I.techCostHour)],
+      ['Max loaded tech cost at the 20% margin line', lbl(M.maxTechCostAtMarginLine, u), u(I.techCostHour)],
+      ['Min on-site hours a tech a day at the 20% margin line', lbl(M.minOnsiteAtMarginLine, function(v){ return num(v, 2) + ' h'; }),
+       num(I.onsiteHoursDay, 2) + ' h'],
+      ['Min first-visit fix rate at the 20% margin line', lbl(M.minFvfAtMarginLine, pc), pc(I.fixFirstVisitPct)],
+      ['Max truck & dispatch cost per tech at the 20% margin line', lbl(M.maxTruckCostAtMarginLine, u), u(I.truckCostMonth)],
+      ['Max truck & dispatch cost per tech at the 45% break-even line', lbl(M.maxTruckCostAtBeLine, u), u(I.truckCostMonth)],
+      ['Max cost per truck roll at the 20% margin line', lbl(M.maxTripCostAtMarginLine, u), u(I.tripCost)],
+      ['Max parts & materials share at the 20% margin line', lbl(M.maxPartsAtMarginLine, pc), pc(I.partsPct)]
+    ];
+  }
+
+  function unitRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    var r1 = ints(M.techs) + ' ' + techw(M.techs) + ' × ' + num(I.daysMonth, 0) + ' days × ' + num(I.paidHoursDay, 1) +
+      ' paid h = ' + numg(M.paidHoursMonth, 1) + ' paid ' + hourw(M.paidHoursMonth) + ' a month (' +
+      numg(I.daysMonth * I.paidHoursDay, 1) + ' a tech)';
+    var r2 = num(I.onsiteHoursDay, 2) + ' on-site h a tech-day = ' + p1(M.utilizationPct, 1) + ' of ' +
+      num(I.paidHoursDay, 1) + ' paid h → ' + numg(M.onsiteHoursMonth, 1) + ' on-site ' +
+      hourw(M.onsiteHoursMonth) + '; ' + numg(M.driveHoursMonth, 1) + ' drive & admin h (' +
+      p1(100.0 - M.utilizationPct, 1) + ')';
+    var r3 = numg(M.onsiteHoursMonth, 1) + ' on-site h ÷ ' + num(I.visitHours, 2) + ' h a roll = ' +
+      numg(M.truckRollsMonth, 1) + ' ' + rollw(M.truckRollsMonth) + ' a month (' + num(M.rollsPerTechDay, 2) +
+      ' a tech-day); first-visit fix ' + p1(I.fixFirstVisitPct, 1) + ' → ' + numg(M.firstAttemptRolls, 1) +
+      ' first-attempt ' + rollw(M.firstAttemptRolls) + ' + ' + numg(M.returnRollsMonth, 1) + ' return ' +
+      rollw(M.returnRollsMonth);
+    var r4 = numg(M.onsiteHoursMonth, 1) + ' on-site h ÷ (2 − ' + num(I.fixFirstVisitPct / 100.0, 2) + ') = ' +
+      numg(M.billableHoursMonth, 1) + ' billable ' + hourw(M.billableHoursMonth) + '; ' +
+      numg(M.revisitHoursMonth, 1) + ' re-visit h unbilled (' + p1((1.0 - M.billableFactor) * 100.0, 1) + ' of on-site time)';
+    var r5 = numg(M.billableHoursMonth, 1) + ' billable h × ' + usd(I.ratePerHour, 2) + ' = ' +
+      usd(M.billableRevenue, 2) + ' a month; ' + usd(M.revenuePerRoll, 2) + ' a truck roll; ' +
+      usd(M.revenuePerTech, 2) + ' a tech';
+    var r6 = 'labor ' + usd(M.laborCost, 2) + ' + truck ' + usd(M.truckCostTotal, 2) + ' + trips ' +
+      usd(M.tripCostTotal, 2) + ' + parts ' + usd(M.partsCost, 2) + ' + overhead ' +
+      usd(I.overheadMonth, 2) + ' = ' + usd(M.deliveryCost, 2) + '; ' + usd(M.costPerRoll, 2) +
+      ' a truck roll';
+    var r7 = usd(M.billableRevenue, 2) + ' − ' + usd(M.deliveryCost, 2) + ' = ' + usd(M.contribution, 2) +
+      ' a month = ' + p1(M.marginPct, 2) + ' of billable revenue; ' + usd(M.contributionPerTech, 2) +
+      ' a tech; each on-site hour adds ' + usd(M.contribPerOnsiteHour, 2);
+    var r8 = usd(I.ratePerHour, 2) + ' ÷ ' + usd(I.techCostHour, 2) + ' loaded cost = ' + mult(M.multiple, 2) +
+      '; revenue per paid hour ' + usd(M.revenuePerPaidHour, 2) + ' − cost per paid hour ' +
+      usd(M.costPerPaidHour, 2) + ' = ' + usd(M.contributionPerPaidHour, 2) + ' a paid hour';
+    var r9;
+    if (M.beUtilPct == null){
+      r9 = 'no break-even: each on-site hour returns ' + usd(M.contribPerOnsiteHour, 2) + ' after parts and truck rolls against ' +
+        usd(M.fixedCost, 2) + ' of fixed cost a month';
+    } else {
+      r9 = 'break-even utilization ' + p1(M.beUtilPct, 2) + ' (' + numg(M.beBillableHours, 1) + ' billable h, ' +
+        usd(M.beRevenue, 2) + ' of revenue); you are at ' + p1(M.utilizationPct, 1) + ' — ' +
+        num(M.headroomPoints, 1) + ' ' + pointw(M.headroomPoints) + ' of headroom, ' + usd(M.marginOfSafety, 2) +
+        ' of revenue above break-even';
+    }
+    var r10 = 'overhead ' + usd(I.overheadMonth, 2) + ' a month = ' + usd(M.overheadPerTech, 2) + ' a tech; ' +
+      'contribution a year ' + usd(M.annualContribution, 2) + '; non-billable paid time costs ' +
+      usd(M.nonBillableCost, 2) + ' a month (' + p1(M.nonBillableSharePct, 1) + ' of paid hours)';
+    var r11 = 'utilization ' + p1(M.utilizationPct, 1) + ' vs 60% · first-visit fix ' + p1(I.fixFirstVisitPct, 1) +
+      ' vs 75% · bill-rate multiple ' + mult(M.multiple, 2) + ' vs 3.5× · margin ' + p1(M.marginPct, 2) +
+      ' vs 20% · break-even utilization ' + p1(M.beUtilPct, 2) + ' vs 45%';
+    return [
+      ['Technicians & paid hours', r1],
+      ['On-site & drive time', r2],
+      ['Truck rolls & first-visit fix', r3],
+      ['Billable & re-visit hours', r4],
+      ['Billable revenue', r5],
+      ['Delivery cost & cost a truck roll', r6],
+      ['Contribution a month', r7],
+      ['Bill-rate multiple & paid hour', r8],
+      ['Break-even utilization & headroom', r9],
+      ['Overhead, year & non-billable time', r10],
+      ['The five gates', r11]
+    ];
+  }
+
+  // ------------------------------------------------------------------ verdict, fix, checklist
+  function classify(M){
+    if (!M.ok){
+      M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var I = M.inp, v;
+    if (!M.g1){
+      v = {pill: 'UTILIZATION TOO LOW — ' + p1(M.utilizationPct, 1) + ' OF PAID HOURS vs THE 60% LINE · ' +
+                 num(M.utilGapHours, 2) + ' h A TECH-DAY SHORT', cls: 'pill--bad', key: 'lowUtilization'};
+    } else if (!M.g2){
+      v = {pill: 'FIRST-VISIT FIX TOO LOW — ' + p1(I.fixFirstVisitPct, 1) + ' CLOSED ON THE FIRST TRIP vs THE 75% LINE · ' +
+                 num(M.fvfGapPoints, 1) + ' ' + pointw(M.fvfGapPoints).toUpperCase() + ' SHORT', cls: 'pill--bad', key: 'lowFirstVisit'};
+    } else if (!M.g3){
+      v = {pill: 'CONTRACT RATE TOO LOW — ' + mult(M.multiple, 2) + ' LOADED COST vs THE 3.5× LINE · ' +
+                 usd(M.multipleGapDollars, 0) + ' AN HOUR SHORT', cls: 'pill--bad', key: 'lowMultiple'};
+    } else if (!M.g4){
+      v = {pill: 'MARGIN TOO THIN — ' + p1(M.marginPct, 1) + ' OF BILLABLE REVENUE vs THE 20% LINE · ' +
+                 num(M.marginGapPoints, 1) + ' ' + pointw(M.marginGapPoints).toUpperCase() + ' SHORT', cls: 'pill--bad', key: 'marginThin'};
+    } else if (!M.g5){
+      v = {pill: 'BREAK-EVEN UTILIZATION TOO HIGH — ' + p1(M.beUtilPct, 1) + ' OF PAID HOURS vs THE 45% LINE · ' +
+                 num(M.beUtilGapPoints, 1) + ' ' + pointw(M.beUtilGapPoints).toUpperCase() + ' OVER', cls: 'pill--warn', key: 'thinHeadroom'};
+    } else {
+      v = {pill: 'CLEARS THE LINE — ' + usd(M.contribution, 0) + ' CONTRIBUTION A MONTH · ' +
+                 p1(M.marginPct, 2) + ' MARGIN · ' + p1(M.beUtilPct, 1) + ' BREAK-EVEN UTILIZATION',
+           cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v;
+    M.classKey = v.key;
+    return v;
+  }
+
+  function oPct(v, d){ if (d == null) d = 2; return v != null ? p1(v, d) : 'none'; }
+  function oUsd(v, d){ if (d == null) d = 2; return v != null ? usd(v, d) : 'none'; }
+  function oNum(v, d){ if (d == null) d = 2; return v != null ? num(v, d) : 'none'; }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the twelve inputs — technicians, working days, paid hours, on-site hours, visit hours, first-visit fix, contract rate, tech cost, truck cost, trip cost, parts share and fixed overhead',
+        text: 'Enter the field technicians on the contract (whole), the working days in a month, the paid hours per technician a day, the hours a technician spends on site a day (no more than the paid hours), the average on-site hours per truck roll, the share of jobs closed on the first truck roll (%), the contract rate per billable hour ($), the loaded technician cost per paid hour ($), the truck, tools and dispatch cost per technician a month ($), the cost of one truck roll ($), parts and materials as a share of billable revenue (%) and the fixed contract overhead a month ($).',
+        watch: WATCH};
+    }
+    if (k === 'lowUtilization'){
+      return {tag: 'FIX #1 · GET ON-SITE HOURS FROM ' + num(I.onsiteHoursDay, 2) + ' TO ' + num(M.onsiteAtUtilLine, 2) +
+                   ' A TECH-DAY — ' + num(M.utilGapHours, 2) + ' h SHORT OF THE 60% LINE',
+        pillCls: 'pill--bad',
+        title: 'Technicians spend ' + num(I.onsiteHoursDay, 2) + ' of their ' + num(I.paidHoursDay, 1) +
+               ' paid hours on site a day — ' + p1(M.utilizationPct, 1) + ' utilization, ' +
+               num(M.utilGapPoints, 1) + ' points short of the 60% line',
+        text: 'At ' + p1(M.utilizationPct, 1) + ' utilization the ' + ints(M.techs) + ' ' + techw(M.techs) +
+              ' produce ' + numg(M.billableHoursMonth, 1) + ' billable hours a month and ' + usd(M.billableRevenue, 2) +
+              ' of billable revenue against ' + usd(M.deliveryCost, 2) + ' of delivery cost — ' +
+              usd(M.contribution, 2) + ' a month (' + p1(M.marginPct, 2) + ' of revenue). Each on-site hour a ' +
+              'tech-day adds ' + ints(M.techs * I.daysMonth) + ' on-site hours a month and ' +
+              usd(M.techs * I.daysMonth * M.contribPerOnsiteHour, 2) + ' of contribution. At the 60% line (' +
+              num(M.onsiteAtUtilLine, 2) + ' h a day) utilization is 60.0%, contribution ' + oUsd(M.atUtilContribution, 2) +
+              ' a month and margin ' + oPct(M.atUtilMarginPct) + '. The hours are already paid: ' +
+              numg(M.driveHoursMonth, 1) + ' drive and admin hours a month cost ' + usd(M.driveCost, 2) +
+              '. Route density, a tighter dispatch window, a stocked van and a booked-not-dispatched schedule are the levers.',
+        watch: WATCH};
+    }
+    if (k === 'lowFirstVisit'){
+      return {tag: 'FIX #1 · GET FIRST-VISIT FIX FROM ' + p1(I.fixFirstVisitPct, 1) + ' TO 75% OR MORE — ' +
+                   num(M.fvfGapPoints, 1) + ' ' + pointw(M.fvfGapPoints) + ' SHORT OF THE LINE',
+        pillCls: 'pill--bad',
+        title: 'Only ' + p1(I.fixFirstVisitPct, 1) + ' of jobs close on the first truck roll — ' +
+               num(M.fvfGapPoints, 1) + ' ' + pointw(M.fvfGapPoints) + ' short of the 75% line',
+        text: 'One failed first visit costs a return trip, and the return trip is on-site time that cannot be billed. At ' +
+              p1(I.fixFirstVisitPct, 1) + ' first-visit fix the ' + numg(M.onsiteHoursMonth, 1) + ' on-site hours a month ' +
+              'yield ' + numg(M.billableHoursMonth, 1) + ' billable hours and ' + numg(M.revisitHoursMonth, 1) +
+              ' unbilled re-visit hours; ' + numg(M.returnRollsMonth, 1) + ' of the ' + numg(M.truckRollsMonth, 1) +
+              ' truck rolls are returns and cost ' + usd(M.revisitCost, 2) + ' a month (' +
+              usd(M.annualRevisitCost, 2) + ' a year). At the 75% line the same on-site hours bill ' +
+              (M.atFvfBillableHours != null ? numg(M.atFvfBillableHours, 1) : 'none') + ' hours for ' + oUsd(M.atFvfRevenue, 2) + ' of revenue: contribution ' +
+              oUsd(M.atFvfContribution, 2) + ' a month and margin ' + oPct(M.atFvfMarginPct) + '. A diagnostic script ' +
+              'in the tech\'s hand, a stocked van, the parts on the first truck and a photo before dispatch are the usual fixes.',
+        watch: WATCH};
+    }
+    if (k === 'lowMultiple'){
+      return {tag: 'FIX #1 · LIFT THE CONTRACT RATE FROM ' + usd(I.ratePerHour, 0) + ' TO ' + usd(M.rateAtMultipleLine, 0) +
+                   ' AN HOUR — ' + usd(M.multipleGapDollars, 0) + ' SHORT OF THE 3.5× LINE',
+        pillCls: 'pill--bad',
+        title: 'The contract rate is ' + mult(M.multiple, 2) + ' the loaded technician cost — ' +
+               num(M.multipleGapX, 2) + '× short of the 3.5× line at ' + usd(I.techCostHour, 2) + ' a paid hour',
+        text: 'At ' + usd(I.ratePerHour, 2) + ' a billable hour against ' + usd(I.techCostHour, 2) +
+              ' of loaded cost a paid hour the multiple is ' + mult(M.multiple, 2) + '; the 3.5× line needs ' +
+              usd(M.rateAtMultipleLine, 2) + ' a billable hour or a loaded cost at or under ' +
+              usd(M.techCostAtMultipleLine, 2) + '. The multiple matters because a paid hour is not a billable hour: at ' +
+              p1(M.utilizationPct, 1) + ' utilization and ' + p1(I.fixFirstVisitPct, 1) + ' first-visit fix, one billable ' +
+              'hour carries ' + mult(M.paidHoursMonth / M.billableHoursMonth, 2) + ' paid hours. At ' +
+              usd(M.rateAtMultipleLine, 2) + ' the same month earns ' + oUsd(M.atMultRateContribution, 2) +
+              ' of contribution (' + oPct(M.atMultRateMarginPct) + ' margin); at a loaded cost of ' +
+              usd(M.techCostAtMultipleLine, 2) + ' it earns ' + oUsd(M.atMultCostContribution, 2) +
+              ' (' + oPct(M.atMultCostMarginPct) + ').',
+        watch: WATCH};
+    }
+    if (k === 'marginThin'){
+      return {tag: 'FIX #1 · GET CONTRIBUTION MARGIN FROM ' + p1(M.marginPct, 1) +
+                   ' TO 20% OF BILLABLE REVENUE OR MORE — ' + num(M.marginGapPoints, 1) + ' ' + pointw(M.marginGapPoints) + ' SHORT',
+        pillCls: 'pill--bad',
+        title: 'Contribution is ' + usd(M.contribution, 2) + ' a month on ' + usd(M.billableRevenue, 2) +
+               ' of billable revenue = ' + p1(M.marginPct, 2) + ' margin against the 20% line',
+        text: 'Delivery cost of ' + usd(M.deliveryCost, 2) + ' eats ' + p1(M.deliveryCost / M.billableRevenue * 100.0, 1) +
+              ' of billable revenue: labor ' + usd(M.laborCost, 2) + ', truck ' + usd(M.truckCostTotal, 2) +
+              ', truck rolls ' + usd(M.tripCostTotal, 2) + ', parts ' + usd(M.partsCost, 2) + ' and overhead ' +
+              usd(I.overheadMonth, 2) + '. The 20% line allows ' + usd(M.deliveryCost - (M.marginGapPoints / 100.0 * M.billableRevenue), 2) +
+              ' of delivery cost at this revenue. Three ways to close ' + num(M.marginGapPoints, 2) + ' points: charge ' +
+              oUsd(M.minRateAtMarginLine, 0) + ' a billable hour (contribution ' + oUsd(M.atMarginRateContribution, 2) +
+              ' a month), get on-site hours to ' + oNum(M.minOnsiteAtMarginLine, 2) + ' a tech-day, or hold first-visit fix at ' +
+              oPct(M.minFvfAtMarginLine) + '. Run the contract at a thin margin and the overruns, callbacks and parts creep ' +
+              'come straight out of the business.',
+        watch: WATCH};
+    }
+    if (k === 'thinHeadroom'){
+      return {tag: 'FIX #1 · GET BREAK-EVEN UTILIZATION FROM ' + p1(M.beUtilPct, 1) +
+                   ' TO 45% OF PAID HOURS OR LESS — ' + num(M.beUtilGapPoints, 1) + ' ' + pointw(M.beUtilGapPoints) + ' OVER',
+        pillCls: 'pill--warn',
+        title: 'Break-even utilization is ' + p1(M.beUtilPct, 2) + ' of paid hours — ' +
+               num(M.beUtilGapPoints, 1) + ' ' + pointw(M.beUtilGapPoints) + ' over the 45% line, leaving ' +
+               num(M.headroomPoints, 1) + ' ' + pointw(M.headroomPoints) + ' of headroom',
+        text: 'Fixed delivery cost of ' + usd(M.fixedCost, 2) + ' a month (labor ' + usd(M.laborCost, 2) +
+              ', truck ' + usd(M.truckCostTotal, 2) + ', overhead ' + usd(I.overheadMonth, 2) + ') breaks even at ' +
+              p1(M.beUtilPct, 2) + ' utilization = ' + numg(M.beBillableHours, 1) + ' billable hours = ' +
+              usd(M.beRevenue, 2) + ' of revenue. You are at ' + p1(M.utilizationPct, 1) + ', so ' +
+              num(M.headroomPoints, 1) + ' ' + pointw(M.headroomPoints) + ' of utilization is the entire cushion. The 45% line ' +
+              'allows fixed cost of ' + usd(M.fixedCostAtBeLine, 2) + ' a month — ' + usd(M.fixedCostGapAtBeLine, 2) +
+              ' less than you carry. Holding truck and dispatch to ' + oUsd(M.maxTruckCostAtBeLine, 0) + ' a tech brings break-even ' +
+              'to 45.0%; so does a rate of ' + oUsd(M.minRateAtMarginLine, 0) + ' an hour, or more techs sharing the ' +
+              usd(I.overheadMonth, 2) + ' overhead.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP IT — RE-RUN WHEN THE RATE, UTILIZATION, FIRST-VISIT FIX OR TECH COST MOVES',
+      pillCls: 'pill--good',
+      title: 'Clears all five gates: ' + p1(M.utilizationPct, 1) + ' utilization, ' + p1(I.fixFirstVisitPct, 1) +
+             ' first-visit fix, ' + mult(M.multiple, 2) + ' bill-rate multiple, ' + p1(M.marginPct, 2) +
+             ' margin, ' + p1(M.beUtilPct, 2) + ' break-even utilization',
+      text: 'The contract bills ' + numg(M.billableHoursMonth, 1) + ' of ' + numg(M.onsiteHoursMonth, 1) +
+            ' on-site hours a month at ' + usd(I.ratePerHour, 2) + ' = ' + usd(M.billableRevenue, 2) +
+            ' of billable revenue against ' + usd(M.deliveryCost, 2) + ' of delivery cost: ' +
+            usd(M.contribution, 2) + ' of contribution a month (' + p1(M.marginPct, 2) + '), ' +
+            usd(M.contributionPerTech, 2) + ' a tech. Break-even utilization is ' + p1(M.beUtilPct, 2) +
+            ' (' + usd(M.beRevenue, 2) + ' of revenue), so ' + num(M.headroomPoints, 1) + ' ' +
+            pointw(M.headroomPoints) + ' of utilization sits between you and break-even and ' +
+            usd(M.marginOfSafety, 2) + ' a month sits above it. Each on-site hour adds ' +
+            usd(M.contribPerOnsiteHour, 2) + '; the 20% line holds down to ' + oUsd(M.minRateAtMarginLine, 0) +
+            ' an hour, ' + oNum(M.minOnsiteAtMarginLine, 2) + ' on-site h a tech-day or ' + oPct(M.minFvfAtMarginLine) +
+            ' first-visit fix.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    function op(v){ return v != null ? p1(v, 2) : 'none'; }
+    function on(v){ return v != null ? num(v, 2) : 'none'; }
+    if (k === 'invalid'){
+      return [
+        {tag: 'CREW', text: 'Technicians 1–5,000 (whole); working days 1–31; paid hours a day 1–24; on-site hours a day 0–24 and no more than the paid hours.'},
+        {tag: 'ROLLS', text: 'Average on-site hours per truck roll 0.1–24; first-visit fix 0–100%; contract rate $1–$5,000 an hour; loaded tech cost $1–$1,000 a paid hour.'},
+        {tag: 'COSTS', text: 'Truck & dispatch $0–$200,000 a tech a month; trip cost $0–$50,000 a roll; parts 0–100% of billable revenue; fixed overhead $0–$2,000,000 a month.'}
+      ];
+    }
+    if (k === 'lowUtilization'){
+      return [
+        {tag: 'UTILIZATION', text: num(I.onsiteHoursDay, 2) + ' on-site h of ' + num(I.paidHoursDay, 1) + ' paid = ' +
+          p1(M.utilizationPct, 1) + ' — the 60% line is ' + num(M.utilGapHours, 2) + ' h a tech-day away (' +
+          num(M.utilGapPoints, 1) + ' ' + pointw(M.utilGapPoints) + ').'},
+        {tag: 'ROOM', text: 'At 60% → ' + oUsd(M.atUtilContribution, 2) + ' contribution a month (' +
+          op(M.atUtilMarginPct) + ' margin, from ' + usd(M.contribution, 2) + ' and ' + p1(M.marginPct, 2) + ').'},
+        {tag: 'FIX', text: 'Rebuild the dispatch schedule around route density, book the next visit before the tech leaves, stock the van for the top 20 call types, and track on-site hours a tech-day daily.'}
+      ];
+    }
+    if (k === 'lowFirstVisit'){
+      return [
+        {tag: 'FIX RATE', text: p1(I.fixFirstVisitPct, 1) + ' of jobs close on the first trip — ' +
+          numg(M.returnRollsMonth, 1) + ' return rolls and ' + numg(M.revisitHoursMonth, 1) + ' unbilled hours cost ' +
+          usd(M.revisitCost, 2) + ' a month (' + usd(M.annualRevisitCost, 2) + ' a year).'},
+        {tag: 'ROOM', text: 'At 75% → ' + oUsd(M.atFvfRevenue, 2) + ' revenue, ' + oUsd(M.atFvfContribution, 2) +
+          ' contribution a month (' + op(M.atFvfMarginPct) + ' margin); the 20% margin line needs ' +
+          op(M.minFvfAtMarginLine) + '.'},
+        {tag: 'FIX', text: 'Diagnostic script in the tech\'s hand, the top parts stocked on the first truck, a photo and model number captured at booking, and return trips booked inside 24 hours.'}
+      ];
+    }
+    if (k === 'lowMultiple'){
+      return [
+        {tag: 'MULTIPLE', text: usd(I.ratePerHour, 2) + ' ÷ ' + usd(I.techCostHour, 2) + ' = ' +
+          mult(M.multiple, 2) + ' — the 3.5× line needs ' + usd(M.rateAtMultipleLine, 2) + ' an hour (' +
+          usd(M.multipleGapDollars, 2) + ' more) or a loaded cost at or under ' + usd(M.techCostAtMultipleLine, 2) + '.'},
+        {tag: 'ROOM', text: 'At ' + usd(M.rateAtMultipleLine, 2) + ' → ' + oUsd(M.atMultRateContribution, 2) +
+          ' contribution a month (' + op(M.atMultRateMarginPct) + ' margin); at a ' + usd(M.techCostAtMultipleLine, 2) +
+          ' loaded cost → ' + oUsd(M.atMultCostContribution, 2) + ' (' + op(M.atMultCostMarginPct) + ').'},
+        {tag: 'FIX', text: 'Reprice the contract on a bill-rate multiple, not on the competitor\'s hourly card, and put the multiple in writing before the renewal.'}
+      ];
+    }
+    if (k === 'marginThin'){
+      return [
+        {tag: 'MARGIN', text: usd(M.contribution, 2) + ' on ' + usd(M.billableRevenue, 2) + ' of billable revenue = ' +
+          p1(M.marginPct, 2) + ' — the 20% line needs ' + num(M.marginGapPoints, 2) + ' more points of margin.'},
+        {tag: 'ROOM', text: 'At 20% → ' + oUsd(M.minRateAtMarginLine, 0) + ' an hour (from ' + usd(I.ratePerHour, 0) +
+          '), or ' + oNum(M.minOnsiteAtMarginLine, 2) + ' on-site h a tech-day (from ' + num(I.onsiteHoursDay, 2) +
+          '), or first-visit fix at ' + op(M.minFvfAtMarginLine) + ' (from ' + p1(I.fixFirstVisitPct, 1) + ').'},
+        {tag: 'FIX', text: 'Bid the rate at or above the floor, cap the parts share at ' + op(M.maxPartsAtMarginLine) +
+          ', and put truck-roll cost at or under ' + oUsd(M.maxTripCostAtMarginLine, 2) + ' a roll.'}
+      ];
+    }
+    if (k === 'thinHeadroom'){
+      return [
+        {tag: 'BREAK-EVEN', text: p1(M.beUtilPct, 2) + ' utilization covers ' + usd(M.fixedCost, 2) + ' of fixed cost — ' +
+          num(M.beUtilGapPoints, 1) + ' ' + pointw(M.beUtilGapPoints) + ' over the 45% line; headroom ' +
+          num(M.headroomPoints, 1) + ' ' + pointw(M.headroomPoints) + '.'},
+        {tag: 'ROOM', text: 'At 45% → truck & dispatch at or under ' + oUsd(M.maxTruckCostAtBeLine, 0) + ' a tech a month (from ' +
+          usd(I.truckCostMonth, 0) + '), or a higher rate, or more techs so the ' + usd(I.overheadMonth, 0) +
+          ' overhead spreads wider.'},
+        {tag: 'FIX', text: 'Trim truck and dispatch cost, lift the rate at renewal, and watch the break-even line: two weak weeks of utilization can erase the headroom.'}
+      ];
+    }
+    return [
+      {tag: 'CEILING', text: 'utilization ' + p1(M.utilizationPct, 1) + ' vs 60% · first-visit fix ' + p1(I.fixFirstVisitPct, 1) +
+        ' vs 75% · bill-rate multiple ' + mult(M.multiple, 2) + ' vs 3.5× · margin ' + p1(M.marginPct, 2) +
+        ' vs 20% · break-even utilization ' + p1(M.beUtilPct, 2) + ' vs 45%.'},
+      {tag: 'LEVERS', text: 'the gates hold down to ' + oUsd(M.minRateAtMarginLine, 0) + ' an hour · ' +
+        oNum(M.minOnsiteAtMarginLine, 2) + ' on-site h a tech-day · ' + op(M.minFvfAtMarginLine) + ' first-visit fix · ' +
+        oUsd(M.maxTechCostAtMarginLine, 2) + ' loaded tech cost · ' + oUsd(M.maxTruckCostAtMarginLine, 0) + ' truck a tech.'},
+      {tag: 'WATCH', text: 'contribution ' + usd(M.contribution, 2) + ' a month (' + usd(M.contributionPerTech, 2) +
+        ' a tech) · break-even utilization ' + p1(M.beUtilPct, 2) + ' · margin of safety ' + usd(M.marginOfSafety, 2) +
+        '. Re-run when the rate, utilization, first-visit fix or tech cost moves.'}
+    ];
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: ' + GATE_ALL + '.';
+    var fails = [], I = M.inp;
+    if (!M.g1) fails.push('utilization (' + p1(M.utilizationPct, 1) + ' vs the 60% line)');
+    if (!M.g2) fails.push('first-visit fix (' + p1(I.fixFirstVisitPct, 1) + ' vs the 75% line)');
+    if (!M.g3) fails.push('bill-rate multiple (' + mult(M.multiple, 2) + ' vs the 3.5× line)');
+    if (!M.g4) fails.push('contribution margin (' + p1(M.marginPct, 2) + ' vs the 20% line)');
+    if (!M.g5) fails.push('break-even utilization (' + (M.beUtilPct != null ? p1(M.beUtilPct, 2) : 'never') + ' vs the 45% line)');
+    if (fails.length) return 'Fails ' + fails.length + ' of 5 gates: ' + fails.join('; ') + '.';
+    return 'All five gates pass: utilization ' + p1(M.utilizationPct, 1) + ' (line 60%), first-visit fix ' +
+      p1(I.fixFirstVisitPct, 1) + ' (line 75%), bill-rate multiple ' + mult(M.multiple, 2) + ' (line 3.5×), margin ' +
+      p1(M.marginPct, 2) + ' of billable revenue (line 20%) and break-even utilization ' + p1(M.beUtilPct, 2) + ' (line 45%).';
+  }
+
+  function verdictHtml(M){
+    if (!M.ok) return 'One of the twelve inputs is out of range or missing. Every field shows the range it accepts; fix the value and the month re-computes.';
+    var I = M.inp;
+    var out = 'The ' + ints(M.techs) + ' ' + techw(M.techs) + ' spend ' + num(I.onsiteHoursDay, 2) + ' of their ' +
+      num(I.paidHoursDay, 1) + ' paid hours on site a day — ' + p1(M.utilizationPct, 1) + ' utilization — and turn ' +
+      numg(M.onsiteHoursMonth, 1) + ' on-site hours into ' + numg(M.billableHoursMonth, 1) + ' billable hours at ' +
+      p1(I.fixFirstVisitPct, 1) + ' first-visit fix. At ' + usd(I.ratePerHour, 2) + ' an hour that is ' +
+      usd(M.billableRevenue, 2) + ' of billable revenue against ' + usd(M.deliveryCost, 2) + ' of delivery cost: ' +
+      usd(M.contribution, 2) + ' of contribution, ' + oPct(M.marginPct) + ' margin, break-even utilization ' +
+      oPct(M.beUtilPct) + '.';
+    if (M.classKey === 'healthy'){
+      return out + ' The month bills ' + usd(M.contributionPerTech, 2) + ' of contribution a tech at ' +
+        mult(M.multiple, 2) + ' the loaded tech cost, with ' + num(M.headroomPoints, 1) + ' ' + pointw(M.headroomPoints) +
+        ' of utilization headroom to break-even.';
+    }
+    return out + ' ' + gateText(M);
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Utilization</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var I = M.inp;
+    var r1 = I.onsiteHoursDay <= 1e-9 ? 0 : clamp(M.utilizationPct / UTIL_LINE, 0, 1);
+    var r2 = I.fixFirstVisitPct <= 1e-9 ? 0 : clamp(I.fixFirstVisitPct / FVF_LINE, 0, 1);
+    var r3 = M.multiple == null ? 0 : clamp(M.multiple / MULTIPLE_LINE, 0, 1);
+    var r4 = M.marginPct == null ? 0 : (M.marginPct <= 1e-9 ? 1 : clamp(MARGIN_LINE / M.marginPct, 0, 1));
+    var r5 = M.beUtilPct == null ? 0 : (M.beUtilPct <= 1e-9 ? 1 : clamp(BE_UTIL_LINE / M.beUtilPct, 0, 1));
+    var rows = [
+      ['Utilization', M.g1, r1, p1(M.utilizationPct, 1) + ' of paid vs 60%'],
+      ['First-visit fix', M.g2, r2, p1(I.fixFirstVisitPct, 1) + ' vs 75%'],
+      ['Bill-rate multiple', M.g3, r3, mult(M.multiple, 2) + ' vs 3.5×'],
+      ['Contribution margin', M.g4, r4, (M.marginPct != null ? p1(M.marginPct, 2) : 'none') + ' vs 20%'],
+      ['Break-even utilization', M.g5, r5, (M.beUtilPct != null ? p1(M.beUtilPct, 2) : 'none') + ' vs 45%']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  // ------------------------------------------------------------------ notes
+  function moneyNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see how on-site hours turn into billable revenue and contribution.';
+    var I = M.inp;
+    return 'Per month the ' + ints(M.techs) + ' ' + techw(M.techs) + ' are paid for ' + numg(M.paidHoursMonth, 1) + ' hours: ' +
+      numg(M.onsiteHoursMonth, 1) + ' on site (' + usd(M.laborCost, 2) + ' of labor in total) and ' +
+      numg(M.driveHoursMonth, 1) + ' driving or between jobs. At ' + p1(I.fixFirstVisitPct, 1) + ' first-visit fix, ' +
+      numg(M.revisitHoursMonth, 1) + ' of the on-site hours are return trips that cannot be billed, leaving ' +
+      numg(M.billableHoursMonth, 1) + ' billable hours × ' + usd(I.ratePerHour, 2) + ' = ' + usd(M.billableRevenue, 2) +
+      ' of billable revenue. Delivery cost is labor ' + usd(M.laborCost, 2) + ' + truck ' + usd(M.truckCostTotal, 2) +
+      ' + truck rolls ' + usd(M.tripCostTotal, 2) + ' + parts ' + usd(M.partsCost, 2) + ' + overhead ' +
+      usd(I.overheadMonth, 2) + ' = ' + usd(M.deliveryCost, 2) + ', so contribution is ' +
+      usd(M.contribution, 2) + ' — ' + p1(M.marginPct, 2) + ' of billable revenue.';
+  }
+
+  function seqNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see contribution margin at each on-site-hours level.';
+    var bits = [];
+    M.ladder.forEach(function(r){
+      bits.push(num(r.v, 2) + ' h → ' + p1(r.marginPct, 2) + ' margin' + (r.yours ? ' (yours)' : ''));
+    });
+    return 'Contribution margin at each on-site-hours-a-tech-day level, holding every other input as entered: ' +
+      bits.join('; ') + '. Each on-site hour a tech-day adds ' + ints(M.techs * M.inp.daysMonth) + ' on-site hours a month and ' +
+      usd(M.techs * M.inp.daysMonth * M.contribPerOnsiteHour, 2) + ' of contribution; green bars clear all five gates, red bars fall ' +
+      'short, the amber bar is your ' + num(M.inp.onsiteHoursDay, 2) + ' h a day, and the 20% margin gate is the line each bar is read against.';
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the on-site-hours ladder.';
+    var yours = null;
+    M.ladder.forEach(function(r){ if (r.yours) yours = r; });
+    if (!yours) return '';
+    return 'The same contract month at every on-site-hours level from 3.0 to 6.6 h a tech a day, plus the ' + num(M.inp.onsiteHoursDay, 2) +
+      ' you entered. On-site hours = techs × days × on-site hours a day; billable hours = on-site hours ÷ (2 − first-visit fix); ' +
+      'contribution = billable revenue − labor − truck − truck rolls − parts − overhead. A row is CLEAR while utilization is 60% or more, ' +
+      'first-visit fix 75% or more, the bill-rate multiple 3.5× or more, margin 20% or more and break-even utilization 45% or less. YOURS is the ' +
+      num(M.inp.onsiteHoursDay, 2) + '-hour day you entered: ' + usd(yours.contribution, 2) + ' of contribution a month (' +
+      p1(yours.marginPct, 2) + ' margin) at ' + p1(yours.utilizationPct, 1) + ' utilization.';
+  }
+
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the contract ledger.';
+    return 'One month of ' + ints(M.techs) + ' ' + techw(M.techs) + ', as a month and per technician, with every line read against ' +
+      'billable revenue (' + usd(M.billableRevenue, 2) + '). Labor, truck, truck rolls, parts and overhead build delivery cost; memo rows show ' +
+      'the annual run-rate, the cost of non-billable paid time, the return-trip cost, the break-even revenue, the margin of safety and the ' +
+      'contribution the on-site hours earn before fixed cost.';
+  }
+
+  function unitNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the contract economics.';
+    return 'Everything above is plain arithmetic on the twelve inputs: billable hours = on-site hours ÷ (2 − first-visit fix); billable revenue = ' +
+      'billable hours × contract rate; delivery cost = labor on paid hours + truck + truck rolls + parts + overhead; contribution per on-site ' +
+      'hour = rate × (1 − parts%) ÷ (2 − first-visit fix) − trip cost ÷ visit hours. Labor is paid on every paid hour, billed or not, and the ' +
+      'fixed overhead is divided across the contract, not across the month\'s truck rolls.';
+  }
+
+  function leverNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see what each gate allows.';
+    return 'Each lever is the value one input would need to sit exactly on the gate line named in its row, with every other input as entered. The 20% ' +
+      'margin line sets the contract rate, the loaded tech cost, the on-site hours, the first-visit fix rate, the truck and dispatch cost, the ' +
+      'trip cost and the parts share; the 3.5× multiple line sets the rate and the tech cost; the 45% break-even line sets the truck and dispatch ' +
+      'cost. A limit of $0 means the gate cannot be met even with that cost at zero.';
+  }
+
+  // ------------------------------------------------------------------ SVG charts
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    var f = fitFs(msg, fs || 11, W - 16);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + f.toFixed(1) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73', C_BLUE = '#4a6b8a', C_TEAL = '#3f6f6a', C_SLATE = '#5a5a66';
+
+  function stackBars(M){
+    var base = M.billableRevenue;
+    function sh(v){ return base > 1e-12 ? v / base * 100 : 0; }
+    return [
+      {label: 'Technician labor', v: M.laborCost, share: sh(M.laborCost), col: C_BLUE},
+      {label: 'Truck, tools & dispatch', v: M.truckCostTotal, share: sh(M.truckCostTotal), col: C_TEAL},
+      {label: 'Truck-roll consumables', v: M.tripCostTotal, share: sh(M.tripCostTotal), col: C_SLATE},
+      {label: 'Parts & materials', v: M.partsCost, share: sh(M.partsCost), col: C_GREY},
+      {label: 'Fixed contract overhead', v: M.overheadMonth, share: sh(M.overheadMonth), col: C_GREY},
+      {label: 'Delivery cost', v: M.deliveryCost, share: sh(M.deliveryCost), col: C_DARK},
+      {label: 'Billable revenue', v: M.billableRevenue, share: sh(M.billableRevenue), col: C_GREEN},
+      {label: 'Contribution', v: M.contribution, share: sh(M.contribution), col: C_GREEN},
+      {label: 'Memo: Non-billable paid time', v: M.nonBillableCost, share: sh(M.nonBillableCost), col: C_AMBER}
+    ];
+  }
+
+  function stackSvg(M, opt){
+    opt = opt || {};
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 250 : 320;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see how on-site hours turn into billable revenue and contribution.', compact ? 10 : 11);
+    var bars = stackBars(M);
+    var fsT = compact ? 6.8 : 9.6, fsL = compact ? 6.6 : 9.4, fsV = compact ? 6.2 : 8.8;
+    var title = compact ? ('FROM ' + usdAbbrev(M.deliveryCost) + ' DELIVERY COST TO ' + usdAbbrev(M.billableRevenue) + ' BILLABLE REVENUE')
+      : ('FROM THE ' + usd(M.deliveryCost, 2) + ' DELIVERY COST TO ' + usd(M.billableRevenue, 2) + ' OF BILLABLE REVENUE — LABOR, TRUCK, TRUCK ROLLS, PARTS, OVERHEAD, DELIVERY COST, BILLABLE REVENUE, CONTRIBUTION, NON-BILLABLE PAID TIME');
+    var y0 = compact ? 24 : 32, y1 = H - (compact ? 6 : 8);
+    var rowH = (y1 - y0) / bars.length;
+    var labelX = compact ? 5 : 6;
+    var barL = compact ? 124 : 186;
+    var barR = compact ? 262 : 472;
+    var valR = compact ? 336 : 616;
+    var maxAbs = 0;
+    bars.forEach(function(b){ var a = Math.abs(b.v == null ? 0 : b.v); if (a > maxAbs) maxAbs = a; });
+    if (maxAbs < 1e-12) maxAbs = 1;
+    var s = svgOpen(W, H, title + ' — ' + bars.map(function(b){ return b.label + ' ' + usd(b.v, 2); }).join('; '));
+    s += txt(labelX, compact ? 13 : 16, title, fitFs(title, fsT, (W - 12) * 0.93), '#8e8981');
+    bars.forEach(function(b, i){
+      var bh = Math.max(compact ? 5 : 8, rowH * (compact ? 0.46 : 0.42));
+      var by = y0 + rowH * i + (rowH - bh) / 2;
+      var lfs = fitFs(b.label, fsL, barL - labelX - 4);
+      s += txt(labelX, by + bh / 2 + lfs * 0.35, b.label, lfs, C_DARK);
+      s += '<rect x="' + barL + '" y="' + by.toFixed(1) + '" width="' + (barR - barL) + '" height="' + bh.toFixed(1) + '" fill="#f3f1ec" stroke="#e3ded5" stroke-width="0.5"></rect>';
+      var w = Math.abs(b.v == null ? 0 : b.v) / maxAbs * (barR - barL);
+      if (w > 0.1){
+        s += '<rect x="' + barL + '" y="' + by.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + (b.v < 0 ? C_RED : b.col) + '"></rect>';
+      }
+      var vlab = usd(b.v, 2) + ' · ' + p1(b.share, 1);
+      var fv = fitFs(vlab, fsV, valR - barR - 2);
+      if (tw(vlab, fv) > valR - barR - 2 + 0.01){
+        vlab = usdAbbrev(b.v) + ' · ' + p1(b.share, 1);
+        fv = fitFs(vlab, fsV, valR - barR - 2);
+      }
+      s += txt(valR, by + bh / 2 + fv * 0.35, vlab, fv, '#2d2d33', 'end');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function ladderSvg(M, opt){
+    opt = opt || {};
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 196 : 240;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see contribution margin at each on-site-hours level.', compact ? 10 : 11);
+    var rows = M.ladder;
+    var maxV = MARGIN_LINE;
+    rows.forEach(function(r){ if (r.marginPct != null && r.marginPct > maxV) maxV = r.marginPct; });
+    if (maxV < 1e-12) maxV = 1;
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 5.8 : 8.4, fsN = compact ? 6.4 : 9, fsD = compact ? 5.6 : 7.8;
+    var pad = compact ? 4 : 8;
+    var colW = (W - pad * 2) / rows.length;
+    var bw = Math.min(colW * 0.56, compact ? 26 : 54);
+    var yTop = compact ? 30 : 38;
+    var yBase = H - (compact ? 34 : 40);
+    var title = 'CONTRIBUTION MARGIN AT EACH ON-SITE HOUR LEVEL — YOUR ' + num(M.inp.onsiteHoursDay, 2) + ' IS AMBER';
+    var aria = 'Contribution margin at each on-site-hours-a-tech-day level: ';
+    rows.forEach(function(r){
+      aria += num(r.v, 1) + ' h ' + (r.marginPct != null ? p1(r.marginPct, 2) : 'none') + (r.yours ? ' (yours)' : '') + '; ';
+    });
+    var s = svgOpen(W, H, aria);
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, (W - 12) * 0.93), '#8e8981');
+    s += '<line x1="' + pad + '" y1="' + yBase + '" x2="' + (W - pad) + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var lineY = yBase - (MARGIN_LINE / maxV) * (yBase - yTop);
+    s += '<line x1="' + pad + '" y1="' + lineY.toFixed(1) + '" x2="' + (W - pad) + '" y2="' + lineY.toFixed(1) + '" stroke="' + C_DARK + '" stroke-width="1" stroke-dasharray="3 3"></line>';
+    rows.forEach(function(r, i){
+      var cx = pad + colW * (i + 0.5);
+      var bx = cx - bw / 2;
+      var sh = r.marginPct == null ? 0 : r.marginPct;
+      var h = clamp(sh / maxV, 0, 1) * (yBase - yTop);
+      s += '<rect x="' + bx.toFixed(1) + '" y="' + yTop + '" width="' + bw.toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#f3f1ec" stroke="#e3ded5" stroke-width="0.5"></rect>';
+      var col = r.yours ? C_AMBER : (r.clear ? C_GREEN : C_RED);
+      if (h > 0.1){
+        s += '<rect x="' + bx.toFixed(1) + '" y="' + (yBase - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + col + '"></rect>';
+      }
+      var vlabStr = p1(sh, 2);
+      var fv = fitFs(vlabStr, fsV, colW - 4);
+      if (tw(vlabStr, fv) > colW - 4 + 0.01){ vlabStr = num(sh, 1) + '%'; fv = fitFs(vlabStr, fsV, colW - 4); }
+      var ny = sh <= 0 ? (yBase - 3) : Math.max(yTop - 2, yBase - h - (compact ? 3 : 4));
+      s += txt(cx, ny, vlabStr, fv, '#2d2d33', 'middle', '600');
+      s += txt(cx, yBase + (compact ? 10 : 13), num(r.v, 1), fsN, '#2d2d33', 'middle');
+      var rlab2 = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var fd = fitFs(rlab2, fsD, colW - 3);
+      s += txt(cx, yBase + (compact ? 20 : 25), rlab2, fd, '#8e8981', 'middle');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  // ------------------------------------------------------------------ table html
+  function signLabel(s){
+    if (s === 'minus') return '−';
+    if (s === 'plus') return '+';
+    if (s === 'net') return 'net';
+    if (s === 'cut') return '−';
+    return 'base';
+  }
+
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ledger.forEach(function(r, i){
+      out += '<tr' + (i === 7 ? ' class="is-now"' : '') + '><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) +
+        '</td><td>' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + esc(signLabel(r[4])) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + (r.yours ? '<b>' + esc(num(r.v, 2)) + '</b>' : esc(num(r.v, 2))) +
+        '</td><td class="hide-sm">' + esc(p1(r.utilizationPct, 1)) +
+        '</td><td class="hide-sm">' + esc(usd(r.contribution, 2)) +
+        '</td><td>' + esc(r.marginPct != null ? p1(r.marginPct, 2) : '—') + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+
+  function unitHtml(M){
+    if (!M.ok) return '<tr><td colspan="2">—</td></tr>';
+    var out = '';
+    M.unitRows.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td class="wrap">' + esc(r[1]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    M.levers.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  // ------------------------------------------------------------------ exports
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'field-service-contract-rate-utilization-truck-roll-calculator', version: '2026-12-28',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {utilizationLinePct: UTIL_LINE, firstVisitFixLinePct: FVF_LINE, multipleLine: MULTIPLE_LINE,
+      marginLinePct: MARGIN_LINE, breakEvenUtilLinePct: BE_UTIL_LINE};
+    o.outputs = {
+      techs: M.techs, daysMonth: r2(M.daysMonth), paidHoursDay: r2(M.paidHoursDay), onsiteHoursDay: r2(M.onsiteHoursDay),
+      visitHours: r2(M.visitHours), fixFirstVisitPct: r4(M.fixFirstVisitPct), ratePerHour: r2(M.ratePerHour),
+      techCostHour: r2(M.techCostHour), truckCostMonth: r2(M.truckCostMonth), tripCost: r2(M.tripCost),
+      partsPct: r4(M.partsPct), overheadMonth: r2(M.overheadMonth),
+      paidHoursMonth: r2(M.paidHoursMonth), onsiteHoursMonth: r2(M.onsiteHoursMonth), driveHoursMonth: r2(M.driveHoursMonth),
+      utilizationPct: r4(M.utilizationPct), billableFactor: r4(M.billableFactor), billableHoursMonth: r2(M.billableHoursMonth),
+      revisitHoursMonth: r2(M.revisitHoursMonth), truckRollsMonth: r2(M.truckRollsMonth), firstAttemptRolls: r2(M.firstAttemptRolls),
+      returnRollsMonth: r2(M.returnRollsMonth), rollsPerTechDay: r4(M.rollsPerTechDay), billableRevenue: r2(M.billableRevenue),
+      partsCost: r2(M.partsCost), laborCost: r2(M.laborCost), truckCostTotal: r2(M.truckCostTotal),
+      tripCostTotal: r2(M.tripCostTotal), fixedCost: r2(M.fixedCost), deliveryCost: r2(M.deliveryCost),
+      contribution: r2(M.contribution), marginPct: r4(M.marginPct), multiple: r4(M.multiple),
+      contribPerOnsiteHour: r2(M.contribPerOnsiteHour), beUtilPct: r4(M.beUtilPct), beBillableHours: r2(M.beBillableHours),
+      beRevenue: r2(M.beRevenue), headroomPoints: r4(M.headroomPoints), marginOfSafety: r2(M.marginOfSafety),
+      marginOfSafetyPct: r4(M.marginOfSafetyPct), nonBillableHours: r2(M.nonBillableHours), nonBillableCost: r2(M.nonBillableCost),
+      nonBillableSharePct: r4(M.nonBillableSharePct), revisitCost: r2(M.revisitCost), driveCost: r2(M.driveCost),
+      revenuePerTech: r2(M.revenuePerTech), contributionPerTech: r2(M.contributionPerTech), revenuePerRoll: r2(M.revenuePerRoll),
+      costPerRoll: r2(M.costPerRoll), contributionPerRoll: r2(M.contributionPerRoll), revenuePerPaidHour: r2(M.revenuePerPaidHour),
+      costPerPaidHour: r2(M.costPerPaidHour), contributionPerPaidHour: r2(M.contributionPerPaidHour),
+      annualContribution: r2(M.annualContribution), annualRevenue: r2(M.annualRevenue), annualRevisitCost: r2(M.annualRevisitCost),
+      annualOverhead: r2(M.annualOverhead), overheadPerTech: r2(M.overheadPerTech),
+      contributionBeforeFixed: r2(M.contributionBeforeFixed),
+      minRateAtMarginLine: r2(M.minRateAtMarginLine), minFvfAtMarginLine: r4(M.minFvfAtMarginLine),
+      minUtilAtMarginLine: r4(M.minUtilAtMarginLine), minOnsiteAtMarginLine: r4(M.minOnsiteAtMarginLine),
+      maxTechCostAtMarginLine: r2(M.maxTechCostAtMarginLine), maxTruckCostAtMarginLine: r2(M.maxTruckCostAtMarginLine),
+      maxTruckCostAtBeLine: r2(M.maxTruckCostAtBeLine), maxTripCostAtMarginLine: r2(M.maxTripCostAtMarginLine),
+      maxPartsAtMarginLine: r4(M.maxPartsAtMarginLine),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {utilization: M.g1, firstVisitFix: M.g2, billRateMultiple: M.g3, margin: M.g4, breakEvenUtil: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {onsiteHoursDay: r4(r.v), utilizationPct: r4(r.utilizationPct), contribution: r2(r.contribution),
+        marginPct: r4(r.marginPct), revenue: r2(r.revenue), clear: r.clear, yours: r.yours, gates: r.gates};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST || !LAST.ok) return 'section,metric,value\n';
+    var M = LAST, L = [];
+    L.push('section,metric,value');
+    FIELD_IDS.forEach(function(id){ L.push('input,' + id + ',' + M.inp[id]); });
+    L.push('output,paid_hours_month,' + r2(M.paidHoursMonth));
+    L.push('output,onsite_hours_month,' + r2(M.onsiteHoursMonth));
+    L.push('output,utilization_pct,' + r4(M.utilizationPct));
+    L.push('output,billable_hours_month,' + r2(M.billableHoursMonth));
+    L.push('output,truck_rolls_month,' + r2(M.truckRollsMonth));
+    L.push('output,billable_revenue,' + r2(M.billableRevenue));
+    L.push('output,delivery_cost,' + r2(M.deliveryCost));
+    L.push('output,contribution,' + r2(M.contribution));
+    L.push('output,margin_pct,' + r4(M.marginPct));
+    L.push('output,multiple,' + r4(M.multiple));
+    L.push('output,contrib_per_onsite_hour,' + r2(M.contribPerOnsiteHour));
+    L.push('output,break_even_utilization_pct,' + r4(M.beUtilPct));
+    L.push('output,headroom_points,' + r4(M.headroomPoints));
+    L.push('output,margin_of_safety,' + r2(M.marginOfSafety));
+    L.push('output,contribution_per_tech,' + r2(M.contributionPerTech));
+    L.push('output,cost_per_roll,' + r2(M.costPerRoll));
+    L.push('output,gates_passed,' + M.gates);
+    L.push('output,primary_issue,' + M.classKey);
+    L.push('');
+    L.push('onsite_hours_day,utilization_pct,contribution,margin_pct,read');
+    M.ladder.forEach(function(r){
+      L.push([r.v, r4(r.utilizationPct), r2(r.contribution), r4(r.marginPct), r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')].join(','));
+    });
+    L.push('');
+    L.push('line,month,per_tech,pct_of_billable_revenue,sign');
+    M.ledger.forEach(function(r){
+      L.push(['"' + String(r[0]).replace(/"/g, '""') + '"', r[1], r[2], r[3], r[4]].join(','));
+    });
+    L.push('');
+    L.push('lever,limit,you_are_at');
+    M.levers.forEach(function(r){
+      L.push(['"' + String(r[0]).replace(/"/g, '""') + '"', r[1], r[2]].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST || !LAST.ok) return '# Field service contract rate, technician utilization & truck-roll calculator\n\nInputs are out of range.';
+    var M = LAST, I = M.inp;
+    var L = [];
+    L.push('# Field service contract rate, utilization & truck-roll calculator — ' + ints(M.techs) + ' ' + techw(M.techs));
+    L.push('');
+    L.push('- Inputs: ' + ints(M.techs) + ' ' + techw(M.techs) + ' · ' + num(I.daysMonth, 0) + ' days · ' + num(I.paidHoursDay, 1) +
+      ' paid h a day · ' + num(I.onsiteHoursDay, 2) + ' on-site h a day · ' + num(I.visitHours, 2) + ' h a truck roll · ' +
+      p1(I.fixFirstVisitPct, 1) + ' first-visit fix · ' + usd(I.ratePerHour, 2) + ' a billable hour · ' + usd(I.techCostHour, 2) +
+      ' loaded tech cost · ' + usd(I.truckCostMonth, 0) + ' truck a tech · ' + usd(I.tripCost, 2) + ' a truck roll · ' +
+      p1(I.partsPct, 1) + ' parts · ' + usd(I.overheadMonth, 0) + ' overhead');
+    L.push('- Utilization: ' + p1(M.utilizationPct, 1) + ' · ' + numg(M.billableHoursMonth, 1) + ' billable h of ' + numg(M.onsiteHoursMonth, 1) +
+      ' on-site h · ' + numg(M.truckRollsMonth, 1) + ' truck rolls a month · first-visit fix ' + p1(I.fixFirstVisitPct, 1));
+    L.push('- Billable revenue: ' + usd(M.billableRevenue, 2) + ' a month · delivery cost ' + usd(M.deliveryCost, 2) +
+      ' · contribution ' + usd(M.contribution, 2) + ' (' + p1(M.marginPct, 2) + ' margin)');
+    L.push('- Break-even utilization: ' + p1(M.beUtilPct, 2) + ' · headroom ' + num(M.headroomPoints, 1) + ' points · margin of safety ' +
+      usd(M.marginOfSafety, 2));
+    L.push('- Bill-rate multiple: ' + mult(M.multiple, 2) + ' · contribution a tech ' + usd(M.contributionPerTech, 2) +
+      ' · each on-site hour adds ' + usd(M.contribPerOnsiteHour, 2));
+    L.push('- Gates: ' + M.gates + ' of 5 pass — ' + M.verdict.pill);
+    L.push('- Fix #1: ' + M.fix.title);
+    L.push('- Checklist: ' + (M.checklist || []).map(function(c){ return c.tag + ' — ' + c.text; }).join(' | '));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    return L.join('\n');
+  }
+
+  // ------------------------------------------------------------------ DOM
+  var LAST = null;
+  var _toastTimer = null;
+
+  function toast(msg){
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'toast is-on';
+    if (_toastTimer) clearTimeout(_toastTimer);
+    _toastTimer = setTimeout(function(){ el.className = 'toast'; }, 3200);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', 'readonly'); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy is not allowed here — select the text and copy it.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.className = 'preset is-on';
+      else b.className = 'preset';
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (el && c[id] != null) el.value = String(c[id]);
+    });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  function renderStat(key, v, s, cls){
+    setText('st-' + key, v); setText('st-' + key + '-s', s);
+    setCls('stat-' + key, 'stat' + (cls ? ' ' + cls : ''));
+  }
+
+  function renderAllEmpty(){
+    ['net', 'res', 'cov', 'pay', 'cost', 'fygp', 'share', 'act'].forEach(function(k){
+      renderStat(k, '—', '—', '');
+    });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var I = M.inp;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setCls('verdict-pill', 'pill pill--warn');
+      setText('verdict-pill', M.verdict.pill);
+      setHtml('verdict-text', verdictHtml(M));
+      setCls('gate-pill', 'pill pill--warn');
+      setText('gate-pill', 'THE FIVE GATES');
+      setHtml('gate-rows', gateRowsHtml(M));
+      setText('gate-text', gateText(M));
+      setHtml('stack-chart', stackSvg(M, {}));
+      setHtml('seq-chart', ladderSvg(M, {}));
+      setText('stack-note', moneyNote(M));
+      setText('seq-note', seqNote(M));
+      setHtml('ledger-body', ledgerHtml(M));
+      setText('ledger-note', ledgerNote(M));
+      setHtml('ladder-body', ladderHtml(M));
+      setText('ladder-note', ladderNote(M));
+      setHtml('unit-body', unitHtml(M));
+      setText('unit-note', unitNote(M));
+      setHtml('lever-body', leverHtml(M));
+      setText('lever-note', leverNote(M));
+      setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-pill', M.fix.tag);
+      setText('fix-title', M.fix.title);
+      setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M));
+      setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, stackSvg(M, {compact: true}), ladderSvg(M, {compact: true}));
+      return M;
+    }
+
+    renderStat('net', p1(M.marginPct, 2), 'vs the 20% line', M.g4 ? 'is-good' : 'is-bad');
+    renderStat('res', usd(M.contribution, 2), usd(M.contributionPerTech, 2) + ' a tech — billable revenue less delivery cost', M.contribution >= 0 ? 'is-good' : 'is-warn');
+    renderStat('cov', p1(M.utilizationPct, 1), num(I.onsiteHoursDay, 2) + ' of ' + num(I.paidHoursDay, 1) + ' paid h a tech-day on site', M.g1 ? 'is-good' : 'is-bad');
+    renderStat('pay', M.beUtilPct != null ? p1(M.beUtilPct, 2) : 'never', M.headroomPoints != null ? (num(M.headroomPoints, 1) + ' points of headroom') : 'no break-even', M.g5 ? 'is-good' : 'is-bad');
+    renderStat('cost', usd(M.billableRevenue, 2), numg(M.billableHoursMonth, 1) + ' billable h × ' + usd(I.ratePerHour, 2), '');
+    renderStat('fygp', usd(M.deliveryCost, 2), usd(M.costPerRoll, 2) + ' a truck roll · ' + numg(M.truckRollsMonth, 1) + ' rolls', '');
+    renderStat('share', usd(M.contribPerOnsiteHour, 2), 'contribution per on-site hour', '');
+    renderStat('act', mult(M.multiple, 2), usd(I.ratePerHour, 2) + ' ÷ ' + usd(I.techCostHour, 2) + ' loaded cost', M.g3 ? 'is-good' : 'is-bad');
+
+    setCls('verdict-pill', 'pill ' + M.verdict.cls);
+    setText('verdict-pill', M.verdict.pill);
+    setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setCls('gate-pill', 'pill ' + gp.cls);
+    setText('gate-pill', gp.txt);
+    setHtml('gate-rows', gateRowsHtml(M));
+    setText('gate-text', gateText(M));
+
+    setHtml('stack-chart', stackSvg(M, {}));
+    setText('stack-note', moneyNote(M));
+    setHtml('seq-chart', ladderSvg(M, {}));
+    setText('seq-note', seqNote(M));
+
+    setHtml('ledger-body', ledgerHtml(M));
+    setText('ledger-note', ledgerNote(M));
+    setHtml('ladder-body', ladderHtml(M));
+    setText('ladder-note', ladderNote(M));
+    setHtml('unit-body', unitHtml(M));
+    setText('unit-note', unitNote(M));
+    setHtml('lever-body', leverHtml(M));
+    setText('lever-note', leverNote(M));
+
+    setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-pill', M.fix.tag);
+    setText('fix-title', M.fix.title);
+    setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, stackSvg(M, {compact: true}), ladderSvg(M, {compact: true}));
+    return M;
+  }
+
+  function printInputRows(M){
+    var I = M.inp;
+    return [
+      ['Technicians', ints(M.techs)], ['Working days a month', num(I.daysMonth, 0)], ['Paid hours a day', num(I.paidHoursDay, 1) + ' h'],
+      ['On-site hours a day', num(I.onsiteHoursDay, 2) + ' h'], ['Visit hours a truck roll', num(I.visitHours, 2) + ' h'],
+      ['First-visit fix', p1(I.fixFirstVisitPct, 1)], ['Contract rate', usd(I.ratePerHour, 2) + ' an hour'],
+      ['Loaded tech cost', usd(I.techCostHour, 2) + ' a paid hour'], ['Truck & dispatch', usd(I.truckCostMonth, 0) + ' a tech'],
+      ['Cost a truck roll', usd(I.tripCost, 2)], ['Parts share', p1(I.partsPct, 1)], ['Fixed overhead', usd(I.overheadMonth, 0) + ' a month']
+    ];
+  }
+
+  function printOutputRows(M){
+    return [
+      ['Utilization', p1(M.utilizationPct, 1)], ['Billable hours', numg(M.billableHoursMonth, 1) + ' h'],
+      ['Truck rolls', numg(M.truckRollsMonth, 1)], ['Billable revenue', usd(M.billableRevenue, 2)],
+      ['Delivery cost', usd(M.deliveryCost, 2)], ['Contribution a month', usd(M.contribution, 2)],
+      ['Contribution margin', p1(M.marginPct, 2)], ['Bill-rate multiple', mult(M.multiple, 2)],
+      ['Break-even utilization', p1(M.beUtilPct, 2)], ['Margin of safety', usd(M.marginOfSafety, 2)]
+    ];
+  }
+
+  function printLedgerRows(M){
+    return M.ledger.slice(0, 13).map(function(r){
+      var t = String(r[0]), k = t.indexOf(' — ');
+      var short = k > 0 ? t.slice(0, k) : t;
+      if (short.indexOf('Memo: ') === 0) short = short.slice(6);
+      return [short, r[1], r[2], r[3]];
+    });
+  }
+
+  function renderPrint(M, stackHtml, ladderHtmlStr){
+    if (!$('pr-meta')) return;
+    if (!M.ok){
+      setText('pr-meta', 'Check the inputs'); return;
+    }
+    setText('pr-meta', ints(M.techs) + ' ' + techw(M.techs) + ' · ' + num(M.inp.onsiteHoursDay, 2) + ' on-site h a day · ' +
+      p1(M.utilizationPct, 1) + ' utilization · ' + p1(M.inp.fixFirstVisitPct, 1) + ' first-visit fix · ' +
+      usd(M.inp.ratePerHour, 2) + ' an hour · ' + p1(M.marginPct, 2) + ' margin · ' + M.verdict.pill);
+    function rowsToHtml(rows){
+      return rows.map(function(r){ return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+    }
+    setHtml('pr-in', rowsToHtml(printInputRows(M)));
+    setHtml('pr-out', rowsToHtml(printOutputRows(M)));
+    setText('pr-verdict', M.verdict.pill + ' — ' + gateText(M));
+    setHtml('pr-stack', stackHtml);
+    setHtml('pr-seq', ladderHtmlStr);
+    var led = '', lad = '', unit = '', lev = '', chk = '';
+    printLedgerRows(M).forEach(function(r){ led += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; });
+    M.ladder.forEach(function(r){
+      lad += '<tr><td>' + esc(num(r.v, 2)) + '</td><td>' + esc(p1(r.utilizationPct, 1)) + '</td><td>' + esc(usd(r.contribution, 2)) +
+        '</td><td>' + esc(r.marginPct != null ? p1(r.marginPct, 2) : '—') + '</td><td>' +
+        (r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')) + '</td></tr>';
+    });
+    M.unitRows.slice(0, 8).forEach(function(r){ unit += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; });
+    M.levers.forEach(function(r){ lev += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; });
+    (M.checklist || []).forEach(function(c, i){ chk += '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c.tag) + '</b> — ' + esc(c.text) + '</td></tr>'; });
+    setHtml('pr-ledger', led); setHtml('pr-ladder', lad); setHtml('pr-unit', unit); setHtml('pr-lever', lev);
+    setText('pr-fix', M.fix.tag + ' — ' + M.fix.title + ' ' + M.fix.text);
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    if ($('copy-share')) $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    if ($('copy-csv')) $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the on-site-hours ladder and the outputs.'); });
+    if ($('copy-json')) $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    if ($('copy-summary')) $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    if ($('print-summary')) $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__fieldservice = {loadPreset: loadPreset, render: render, state: function(){ return LAST; }, compute: compute,
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadFromQuery: loadFromQuery};
+
+  init();
+})();
+</script>
+</body>
+</html>
