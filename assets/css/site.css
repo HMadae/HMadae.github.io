@@ -79,10 +79,13 @@ p{margin:0 0 1.05em}
 .hero .kicker{color:var(--night-dim)}
 .hero .lede{color:#c9c4bb;max-width:46ch;margin-top:26px}
 .hero .accent-bar{margin:30px 0 0}
-.hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:56px;align-items:end}
-.hero-meta{border-top:1px solid #2e2b29;padding-top:18px;margin-top:34px}
-.hero-meta dl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0}
-.hero-meta dt{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--night-dim);margin-bottom:6px}
+/* 2026-12-28: hero meta sits at the top right as a 3-row spec table (was bottom-aligned, leaving the right half empty) */
+.hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:56px;align-items:start}
+.hero-meta{border-top:1px solid #2e2b29;padding-top:2px;margin-top:8px}
+.hero-meta dl{display:grid;grid-template-columns:1fr;gap:0;margin:0}
+.hero-meta dl>div{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid #2e2b29}
+.hero-meta dl>div:last-child{border-bottom:0;padding-bottom:0}
+.hero-meta dt{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--night-dim);margin:0}
 .hero-meta dd{margin:0;font-size:14.5px;color:#c9c4bb;line-height:1.5}
 
 /* ---------- sections ---------- */
@@ -105,6 +108,9 @@ section.night .lede,section.night .small{color:#b8b3aa}
 .grid-kits>.card{min-width:0}
 /* Keep the price and the link on one line each instead of breaking mid-label. */
 .grid-kits .card .foot{flex-wrap:wrap;gap:8px 12px}
+/* 2026-12-28: tiered cards ("$29 Solo · $49 Agency") wrapped their link to a second line while single-price cards did not —
+   every card now puts the price on its own line and the link right-aligned below it. */
+.grid-kits .card .foot{flex-direction:column;align-items:flex-start;gap:6px}
 .grid-kits .card .price{font-size:18px;white-space:nowrap}
 .grid-kits .card .more{margin-left:auto;white-space:nowrap}
 /* 4-across cards are ~242px per card at 1080: slightly tighter padding and price so the foot fits. */
@@ -400,7 +406,7 @@ code.inline{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fon
   .hero-shot figcaption a{white-space:normal}
   .specs{grid-template-columns:1fr;gap:14px}
   .foot-grid{grid-template-columns:1fr;gap:28px}
-  .hero-meta dl{grid-template-columns:1fr;gap:12px}
+  .hero-meta dl{grid-template-columns:1fr;gap:0}
   section{padding:56px 0}
   .card h3{font-size:23px}
 }
@@ -420,3 +426,20 @@ code.inline{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fon
 .faq .a ul.faq-list li{margin:0 0 8px;line-height:1.5}
 .faq .a ul.faq-list li b{color:var(--ink)}
 @media (max-width:520px){.faq .a{font-size:15px}.faq .a ul.faq-list{padding-left:18px}}
+
+/* ---------- mobile sticky buy bar (2026-12-28) ----------
+   On a phone the hero buy rail (cover, price, Buy on Gumroad) sits two screens down; this keeps the
+   buy button on screen. Desktop and print never see it. */
+.buybar{display:none}
+@media (max-width:860px){
+  body:has(.buybar){padding-bottom:78px}
+  .buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;align-items:center;justify-content:space-between;gap:12px;
+          background:var(--night);color:var(--night-txt);border-top:1px solid #3a3733;
+          padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));}
+  .buybar__meta{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.2}
+  .buybar__name{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#b8b3aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .buybar__price{font-family:var(--serif);font-size:23px;color:var(--night-txt)}
+  .buybar__price span{font-family:var(--sans);font-size:11.5px;color:#b8b3aa;margin-left:5px}
+  .buybar .btn{flex:0 0 auto;padding:12px 16px;font-size:14px;white-space:nowrap;text-align:center}
+}
+@media print{.buybar{display:none !important}}
