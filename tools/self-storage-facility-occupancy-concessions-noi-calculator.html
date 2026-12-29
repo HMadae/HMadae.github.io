@@ -1,0 +1,2349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-storage facility occupancy, concessions &amp; NOI calculator</title>
+<meta name="description" content="Free self-storage calculator: 400 units at 88% occupancy, $135 rent and 6% concessions keep $31,564 — 64.56% margin, 82.72% economic occupancy.">
+<link rel="canonical" href="https://hmadae.github.io/tools/self-storage-facility-occupancy-concessions-noi-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Self-storage facility occupancy, concessions &amp; NOI calculator">
+<meta property="og:description" content="Free self-storage calculator: 400 units at 88% occupancy, $135 rent and 6% concessions keep $31,564 — 64.56% margin, 82.72% economic occupancy.">
+<meta property="og:url" content="https://hmadae.github.io/tools/self-storage-facility-occupancy-concessions-noi-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-self-storage-facility-occupancy-concessions-noi-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Self-storage facility occupancy, concessions &amp; NOI calculator">
+<meta name="twitter:description" content="Free, no login: units, occupancy, average rent, concessions, ancillary a unit, card fee, move-ins, cost a move-in, payroll, payroll load, property cost and other fixed cost become occupied units, economic occupancy, rent revenue, ancillary revenue, card fees, marketing, payroll, fixed cost, operating profit, operating margin, break-even occupancy, the occupancy ladder, twelve levers and five gates with Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-self-storage-facility-occupancy-concessions-noi-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- Self-storage facility occupancy, concessions & NOI calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:normal}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:14px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:7.8px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:8.2px;color:#6e6a63;margin:0 0 3px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:6.2px;margin:0 0 2px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.2px 3px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:6.8px;letter-spacing:.05em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:7.3px;line-height:1.28;border:1px solid #dcd9d3;padding:2px 6px;margin:0 0 3px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 3px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:3px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:66px}
+  #print-summary .pr-fine{font-size:7px;color:#6e6a63;line-height:1.35;margin:2px 0 0}
+  @page{margin:8mm}
+}
+</style>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Self-Storage Facility Occupancy, Concessions & NOI Calculator", "url": "https://hmadae.github.io/tools/self-storage-facility-occupancy-concessions-noi-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "browserRequirements": "Any modern browser. JavaScript only; nothing is sent to a server.", "description": "A free browser calculator for a self-storage facility: enter the units, the share of units occupied, the in-place average rent, the average concession, the ancillary revenue an occupied unit, the card fee, move-ins a month, the cost a move-in, facility payroll, the payroll load, property tax, insurance, utilities and repairs, and other fixed cost. Get occupied units, gross potential rent, in-place gross rent, concessions, rent revenue, effective rent, ancillary revenue, revenue, economic occupancy, card fees, marketing, payroll, fixed cost, operating cost, operating profit (NOI), operating margin, cost ratio, contribution an occupied unit, break-even revenue, break-even occupied units and occupancy, the occupancy ladder, twelve levers, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "validFrom": "2026-12-29", "availability": "https://schema.org/InStock"}, "featureList": ["Inputs: units, occupancy, average rent a unit, concessions, ancillary revenue an occupied unit, card fee, move-ins a month, cost a move-in, facility payroll, payroll load, property cost, other fixed cost", "Occupied units = units x occupancy %; gross potential rent = units x average rent; in-place gross rent = occupied units x average rent; rent revenue = in-place gross rent x (1 - concessions %)", "Ancillary revenue = occupied units x ancillary a unit; revenue = rent revenue + ancillary revenue; economic occupancy = rent revenue / gross potential rent x 100", "Card fees = revenue x card fee %; marketing = move-ins x cost a move-in; payroll = facility payroll x (1 + load %); fixed cost = payroll + property cost + other fixed + marketing", "Operating profit (NOI) = revenue - card fees - fixed cost; operating margin = operating profit / revenue x 100; cost ratio = operating cost / revenue x 100", "Break-even revenue = fixed cost / (1 - card fee %); break-even occupancy = break-even revenue / revenue an occupied unit / units x 100; contribution an occupied unit = revenue an occupied unit x (1 - card fee %)", "Twelve levers at the gate lines: min average rent, min effective rent, min occupancy, max concessions, max loaded payroll, max cost a move-in, max property cost and max fixed cost at the 50% margin line; min average rent and max fixed cost at the 85% occupancy line and at the 8% concession line", "Five gates: occupancy >= 85% of units, concessions <= 8% of in-place gross rent, payroll <= 12% of revenue, cost a move-in <= $100, operating margin >= 50% of revenue", "Six verdicts (occupancy below the line, concessions too deep, payroll too high, cost a move-in too high, margin too thin, clears the line), Fix #1 and three checks", "Two SVG charts: from fixed cost to revenue per month, and operating margin at each occupancy level from 70% to 94%", "Monthly self-storage ledger, occupancy ladder, facility economics and gate lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (12 inputs in the URL) and a printable one-page summary", "Six presets: a facility that clears all five gates, 76% occupied, 14% concessions, $7,500 payroll, $160 a move-in and a thin 48.20% margin", "Runs entirely in the browser — no login, no upload, no cookie"], "publisher": {"@type": "Organization", "name": "Madae Studio", "url": "https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hmadae.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://hmadae.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Self-storage facility occupancy, concessions & NOI calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you work out a self-storage facility's operating profit for a month?","acceptedAnswer":{"@type":"Answer","text":"Start with the units: 400 units at 88.00% occupancy = 352.0 occupied units. In-place gross rent is 352.0 × $135.00 = $47,520.00; 6.00% concessions take $2,851.20, leaving $44,668.80 of rent revenue and a $126.90 effective rent. Ancillary revenue of $12.00 an occupied unit adds $4,224.00, so revenue is $48,892.80. Card fees at 2.50% are $1,222.32; marketing is 14 move-ins × $75.00 = $1,050.00; facility payroll of $4,200.00 plus an 18.0% load is $4,956.00; property tax, insurance, utilities and repairs are $9,000.00 and other fixed is $1,100.00. Operating profit = $48,892.80 − $1,222.32 − $1,050.00 − $4,956.00 − $9,000.00 − $1,100.00 = $31,564.48 — 64.56% of revenue."}},{"@type":"Question","name":"What is economic occupancy, and why is it lower than physical occupancy?","acceptedAnswer":{"@type":"Answer","text":"Physical occupancy counts units rented: 352.0 of 400 = 88.00%. Economic occupancy counts the rent actually collected against the $54,000.00 gross potential rent at 100% occupied: $44,668.80 of rent revenue = 82.72%. The 5.28-point gap is the 6.00% concession. The 48.0 vacant units at the $126.90 effective rent cost $6,091.20 of rent a month, $73,094.40 a year and $5,938.92 of operating profit after card fees; the concessions cost $2,851.20 a month and $2,779.92 of operating profit."}},{"@type":"Question","name":"What is the cost a move-in, and why is $100 the line?","acceptedAnswer":{"@type":"Answer","text":"It is advertising and referral spend divided by new rentals: 14 move-ins × $75.00 = $1,050.00 a month, 2.15% of revenue, and one move-in costs 4.93% of the $1,522.80 first-year rent of a unit. At $160 a move-in marketing is $2,240.00 and operating profit falls to $30,374.48 (62.12% margin) — the move-in gate fails. At the $100 line marketing is $1,400.00 and operating profit is $31,214.48 (63.84% margin). A hundred dollars is about what a listing-site lead and a referral credit cost together in a market where the free Google Business Profile listing and the facility website still bring the cheapest rentals."}},{"@type":"Question","name":"Why cap payroll at 12% of revenue and require a 50% operating margin?","acceptedAnswer":{"@type":"Answer","text":"They are heuristics printed on the page so you can argue with them. Facility payroll of $4,200.00 plus an 18.0% load is $4,956.00, 10.14% of revenue here. Twelve percent of revenue is about the ceiling a facility carries while the units are below 85% occupied and the manager is paid for every hour whether the phone rings or not. A 50% operating margin (NOI margin) is what a stabilized self-storage facility keeps after card fees, marketing, payroll and the property bill — before debt service, depreciation and tax. Every line is a gate, not a promise: replace it if your market works differently."}},{"@type":"Question","name":"What is contribution an occupied unit, and how does it set break-even occupancy?","acceptedAnswer":{"@type":"Answer","text":"Revenue an occupied unit is $138.90 ($126.90 of rent plus $12.00 of ancillary). Card fees take 2.50%, leaving $135.43 of contribution an occupied unit. Fixed cost is $16,106.00 a month (payroll $4,956.00 + marketing $1,050.00 + property $9,000.00 + other $1,100.00), so break-even revenue = $16,106.00 ÷ (1 − 2.5%) = $16,518.97, and $16,518.97 ÷ $138.90 = 118.9 occupied units = 29.73% occupancy. You run 88.00%, so the cushion is 58.3 points of occupancy, 233.1 occupied units and $32,373.83 of revenue. At 352.0 occupied units a $37.16 average rent is break-even."}},{"@type":"Question","name":"What happens when occupancy or concessions move?","acceptedAnswer":{"@type":"Answer","text":"Every point of occupancy is 4.0 units = $555.60 of revenue and $541.71 of contribution. At 76% occupied operating profit is $25,063.96 (59.36% margin) — the margin clears but the occupancy gate fails; at 85% $29,939.35 (63.40%) and all five gates clear; at 94% $34,814.74 (66.66%). Every point of concessions is $475.20 of in-place gross rent: at 10.00% off operating profit is $29,711.20 (63.23% margin) and the concession gate fails; at 14.00% $27,857.92 (61.78%); at 18.00% $26,004.64 (60.21%)."}},{"@type":"Question","name":"What happens when payroll, cost a move-in or property cost changes?","acceptedAnswer":{"@type":"Answer","text":"Payroll at $5,500 a month is $6,490.00 loaded — 13.27% of revenue — and operating profit $30,030.48 (61.42% margin); at $6,000, $29,440.48 (60.21%); at $7,500, $27,670.48 (56.59%) with payroll at 18.10% of revenue. A cost a move-in of $125 gives $30,864.48 (63.13% margin) and the move-in gate fails; $160 gives $30,374.48 (62.12%); $200 gives $29,814.48 (60.98%). Property cost at $13,000 leaves $27,564.48 (56.38%); at $17,000 $23,564.48 (48.20%) and the margin gate fails; at $20,000 $20,564.48 (42.06%)."}},{"@type":"Question","name":"What does it take to clear the 50% line, and where is the floor?","acceptedAnswer":{"@type":"Answer","text":"The 50% line holds down to an $89.71 average rent (from $135.00), an $84.33 effective rent, 61.03% occupancy, 37.53% concessions, $12,074.08 of loaded payroll, $583.43 a move-in, $16,118.08 of property cost or $23,224.08 of fixed cost a month. The 85% occupancy line needs a $93.33 average rent and the 8% concession line $91.66. The occupancy gate is the floor most facilities hit first: at 85.00% occupied operating profit is $29,939.35 (63.40% margin) and at 84.99% the occupancy gate fails."}},{"@type":"Question","name":"How does ancillary revenue change the result?","acceptedAnswer":{"@type":"Answer","text":"Ancillary revenue is tenant insurance, admin fees and locks: $12.00 × 352.0 occupied units = $4,224.00 a month, 8.64% of revenue. At $20.00 an occupied unit revenue is $51,708.80 and operating profit $34,310.08 (66.35% margin); at $5.00 it is $46,428.80 and $29,162.08 (62.81%). Every dollar an occupied unit a month is $352.00 of revenue and $343.20 of operating profit."}},{"@type":"Question","name":"What does the calculator not model?","acceptedAnswer":{"@type":"Answer","text":"It runs one facility, one month in steady state, one average rent and one concession. It does not model unit size mix and climate-control premiums, insurance claims, late fees and lien sales, expansion or conversion capex, debt service, depreciation, income tax, owner pay, land lease escalators, or the difference between a January and an August. It does not read your property-management system, rent roll or bank statements; every number is one you type. It is planning arithmetic, not an appraisal."}},{"@type":"Question","name":"Is the calculator free, and does it send my numbers anywhere?","acceptedAnswer":{"@type":"Answer","text":"It is free, needs no account and runs entirely in your browser. Nothing you type leaves the page. Copy share link puts all 12 inputs in the URL so you can send a scenario to a partner, a lender or a broker; Copy CSV, Copy JSON and Copy Markdown take the ledger, the ladder and the checklist with you; Print summary prints one A4 page."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Self-storage facility occupancy, concessions &amp; NOI calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · Self-storage facility occupancy, concessions &amp; NOI · no login · runs in your browser</p>
+    <h1>Four hundred units at 88% occupancy and $135 rent bill $48,892.80 and keep $31,564.48 — 64.56% operating margin, 29.73% break-even occupancy</h1>
+    <p class="lede"><strong>400</strong> units at <strong>88.00%</strong> occupancy = <strong>352.0</strong> occupied units × <strong>$135.00</strong> rent less <strong>6.00%</strong> concessions = <strong>$126.90</strong> effective rent: <strong>$44,668.80</strong> rent revenue + <strong>$4,224.00</strong> ancillary = <strong>$48,892.80</strong> revenue. Card fees <strong>$1,222.32</strong>, payroll <strong>$4,956.00</strong>, marketing <strong>$1,050.00</strong> and <strong>$10,100.00</strong> property and other fixed leave <strong>$31,564.48</strong> — <strong>64.56%</strong> margin, <strong>82.72%</strong> economic occupancy, break-even at <strong>29.73%</strong>.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">400 units × 88% occupied — 64.56% operating margin · 29.73% break-even occupancy · clears all five gates</button>
+      <button class="preset" type="button" data-preset="lowOcc">76% occupied — 9.00 points short of the 85% line</button>
+      <button class="preset" type="button" data-preset="highDiscount">14% concessions — 6.00 points over the 8% line</button>
+      <button class="preset" type="button" data-preset="highPayroll">$7,500 payroll a month — 18.10% of revenue, 6.10 points over the 12% line</button>
+      <button class="preset" type="button" data-preset="highMarketing">$160 a move-in — $60.00 over the $100 line</button>
+      <button class="preset" type="button" data-preset="thinMargin">$17,000 property cost a month — 48.20% margin, 1.80 points short</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The units and the occupancy</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="units">Storage units <span>rentable units at the facility</span></label>
+            <input id="units" type="number" min="10" max="5000" step="1" value="400" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="occupiedPct">Occupancy <span>% of units rented — 88% of 400 = 352.0 occupied units</span></label>
+            <input id="occupiedPct" type="number" min="20" max="100" step="0.5" value="88" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="avgRent">Average rent <span>$ a unit a month, in place, before concessions</span></label>
+            <input id="avgRent" type="number" min="30" max="1000" step="5" value="135" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="discountPct">Concessions &amp; discounts <span>% off in-place rent — first month free, street-to-in-place</span></label>
+            <input id="discountPct" type="number" min="0" max="40" step="0.5" value="6" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="ancillaryPerUnit">Ancillary a unit <span>$ a month an occupied unit — tenant insurance, admin fee, locks</span></label>
+            <input id="ancillaryPerUnit" type="number" min="0" max="100" step="1" value="12" inputmode="decimal">
+          </div>
+        </div>
+        <h2 class="grp">The revenue and the fees</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="cardFeePct">Card fee <span>% of revenue — payment processing</span></label>
+            <input id="cardFeePct" type="number" min="0" max="6" step="0.25" value="2.5" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="moveInsPerMonth">Move-ins a month <span>new rentals a month</span></label>
+            <input id="moveInsPerMonth" type="number" min="0" max="200" step="1" value="14" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="costPerMoveIn">Cost a move-in <span>$ advertising and referral cost per new rental</span></label>
+            <input id="costPerMoveIn" type="number" min="0" max="500" step="5" value="75" inputmode="decimal">
+          </div>
+        </div>
+        <h2 class="grp">The payroll</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="payrollPerMonth">Facility payroll <span>$ a month — on-site manager and staff</span></label>
+            <input id="payrollPerMonth" type="number" min="0" max="60000" step="100" value="4200" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="payrollLoadPct">Payroll load <span>% of payroll — employer taxes and benefits</span></label>
+            <input id="payrollLoadPct" type="number" min="0" max="60" step="1" value="18" inputmode="decimal">
+          </div>
+        </div>
+        <h2 class="grp">The fixed base a month</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="propertyPerMonth">Property cost <span>$ a month — property tax, insurance, utilities, repairs</span></label>
+            <input id="propertyPerMonth" type="number" min="0" max="200000" step="100" value="9000" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="otherPerMonth">Other fixed cost <span>$ a month — admin, software, security, land lease</span></label>
+            <input id="otherPerMonth" type="number" min="0" max="200000" step="100" value="1100" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Occupied units</b> = units × occupancy %; <b>in-place gross rent</b> = occupied units × average rent; <b>rent revenue</b> = in-place gross rent × (1 − concessions %); <b>effective rent</b> = average rent × (1 − concessions %); <b>ancillary revenue</b> = occupied units × ancillary a unit; <b>revenue</b> = rent revenue + ancillary revenue; <b>economic occupancy</b> = rent revenue ÷ gross potential rent; <b>card fees</b> = revenue × card fee %; <b>marketing</b> = move-ins × cost a move-in; <b>payroll</b> = facility payroll × (1 + load %); <b>fixed cost</b> = payroll + property cost + other fixed + marketing; <b>operating profit</b> = revenue − card fees − fixed cost; <b>break-even revenue</b> = fixed cost ÷ (1 − card fee %); <b>break-even occupancy</b> = break-even occupied units ÷ units. A gate passes while occupancy is 85% of units or more, concessions are 8% of in-place gross rent or less, payroll is 12% of revenue or less, a move-in costs $100 or less and operating margin is 50% of revenue or more.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-margin"><div class="k">Operating margin</div><div class="v" id="st-margin">—</div><div class="s" id="st-margin-s">—</div></div>
+          <div class="stat" id="stat-profit"><div class="k">Operating profit (NOI) a month</div><div class="v" id="st-profit">—</div><div class="s" id="st-profit-s">—</div></div>
+          <div class="stat" id="stat-occ"><div class="k">Occupancy (occupied ÷ units)</div><div class="v" id="st-occ">—</div><div class="s" id="st-occ-s">—</div></div>
+          <div class="stat" id="stat-beocc"><div class="k">Break-even occupancy</div><div class="v" id="st-beocc">—</div><div class="s" id="st-beocc-s">—</div></div>
+          <div class="stat" id="stat-rev"><div class="k">Revenue a month</div><div class="v" id="st-rev">—</div><div class="s" id="st-rev-s">—</div></div>
+          <div class="stat" id="stat-econ"><div class="k">Economic occupancy</div><div class="v" id="st-econ">—</div><div class="s" id="st-econ-s">—</div></div>
+          <div class="stat" id="stat-cpm"><div class="k">Operating cost a unit a month</div><div class="v" id="st-cpm">—</div><div class="s" id="st-cpm-s">—</div></div>
+          <div class="stat" id="stat-rpt"><div class="k">Revenue a unit a month</div><div class="v" id="st-rpt">—</div><div class="s" id="st-rpt-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">From $16,106.00 of fixed cost to $48,892.80 of revenue — card fees, marketing, payroll, property cost, other fixed, operating cost, operating profit</h2>
+        <div class="chart" id="stack-chart">—</div>
+        <p class="calc-note" id="stack-note">—</p>
+
+        <h2 style="margin-top:20px">Operating margin at each occupancy level — 70% to 94%, 88% is yours</h2>
+        <div class="chart" id="seq-chart">—</div>
+        <p class="calc-note" id="seq-note">—</p>
+
+        <h2 style="margin-top:20px">The self-storage facility ledger — one month and per unit</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Month</th><th>Per unit</th><th class="hide-sm">% of revenue</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The occupancy ladder — 70% to 94% of units occupied</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Occupancy</th><th class="hide-sm">Occupied units</th><th class="hide-sm">Operating profit a month</th><th>Margin</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The self-storage facility economics of the month</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="unit-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="unit-body"><tr><td colspan="2">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="unit-note">—</p>
+
+        <h2 style="margin-top:20px">What each gate allows — the twelve levers</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month&rsquo;s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">The facility turns <b>352.0</b> occupied units a month into <b>$48,892.80</b> of revenue and keeps <b>$31,564.48</b> of operating profit — a <b>64.56%</b> margin, <b>82.72%</b> economic occupancy and <b>$135.43</b> of contribution an occupied unit. <b>Ad Profit OS</b> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row and judges every campaign and creative <b>SCALE / KEEP / CUT</b>, with an 8:00 digest in your inbox. If the facility already pays for Google Ads, local search, a listing directory or direct mail to fill units, the workbook prices what one more new rental can afford to cost against a <b>$135.43</b> contribution an occupied unit and a <b>$75.00</b> cost a move-in. <b>$29 Solo / $49 Agency</b>, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&amp;utm_medium=tool&amp;utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What&rsquo;s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&amp;utm_medium=tool&amp;utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter, in US dollars. Units, occupancy, average rent, concessions, ancillary a unit, card fee, move-ins, cost a move-in, payroll, payroll load, property cost and other fixed cost are your own read of one facility and one month in steady state. The calculator does not read your property-management system, rent roll or bank statements; it runs one facility at one average rent and one concession. Press a preset to see a worked facility, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A self-storage facility sells one product — a unit by the month — at three prices at once: the street rate a new tenant pays, the in-place rent a renewing tenant keeps, and the zero an empty unit earns while property tax, insurance and the manager's pay arrive on the first of every month. This page works out what one month of a 400-unit facility collects and keeps after concessions, card fees, marketing, payroll and property cost — and how full the units have to be before the fixed base is covered.</p>
+
+    <p>The numbers below come from one fictional 400-unit facility — the calculator’s default — and the five presets beside it, each built around a different way a facility month stops paying its own way. Every figure is printed on the page, so you can argue with it.</p>
+
+    <h2>A month of 400 units: $48,892.80 of revenue, $44,668.80 of rent, $31,564.48 of operating profit</h2>
+    <p>Start with the units. <b>400</b> units at <b>88.00%</b> occupancy = <b>352.0</b> occupied units. In-place gross rent is 352.0 × <b>$135.00</b> = <b>$47,520.00</b>. Concessions take <b>6.00%</b> of that = $2,851.20, leaving <b>$44,668.80</b> of rent revenue and a <b>$126.90</b> effective rent a unit.</p>
+    <p>Ancillary revenue — tenant insurance, admin fees, locks — adds <b>$12.00</b> an occupied unit = <b>$4,224.00</b>. Revenue is therefore $44,668.80 + $4,224.00 = <b>$48,892.80</b>, and economic occupancy is $44,668.80 ÷ $54,000.00 of gross potential rent = <b>82.72%</b> — 5.28 points below the 88.00% physical occupancy, because the concessions are real money.</p>
+    <p>Then the costs of collecting it. Card fees at <b>2.50%</b> of revenue are <b>$1,222.32</b>. Marketing is 14 move-ins a month × <b>$75.00</b> = <b>$1,050.00</b>. Facility payroll of <b>$4,200.00</b> a month plus an <b>18.0%</b> load is <b>$4,956.00</b> — <b>10.14%</b> of revenue.</p>
+    <p>And the fixed base: property tax, insurance, utilities and repairs <b>$9,000.00</b> plus other fixed — admin, software, security, land lease — <b>$1,100.00</b> = <b>$10,100.00</b>.</p>
+    <p>Put it together: $48,892.80 of revenue − $1,222.32 of card fees − $1,050.00 of marketing − $4,956.00 of payroll − $9,000.00 of property cost − $1,100.00 of other fixed = <b>$31,564.48</b> of operating profit — <b>64.56%</b> of revenue, a cost ratio of <b>35.44%</b>, or <b>$78.91</b> a unit.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">occupied units = units × occupancy % · in-place gross rent = occupied units × average rent · rent revenue = in-place gross rent × (1 − concessions %)<br>ancillary revenue = occupied units × ancillary a unit · revenue = rent revenue + ancillary · economic occupancy = rent revenue ÷ gross potential rent<br>card fees = revenue × card fee % · marketing = move-ins × cost a move-in · payroll = facility payroll × (1 + load %) · fixed cost = payroll + marketing + property + other<br>operating profit = revenue − card fees − fixed cost · break-even revenue = fixed cost ÷ (1 − card fee %)</p>
+
+    <h2>Every point of occupancy adds $541.71 — and break-even sits at 29.73% occupancy</h2>
+    <p>Revenue an occupied unit is <b>$138.90</b>: $126.90 of effective rent and $12.00 of ancillary. Card fees take 2.50%, leaving <b>$135.43</b> of contribution an occupied unit — the number the whole facility hangs on. Fixed cost of $16,106.00 ÷ (1 − 2.5%) = <b>$16,518.97</b> of break-even revenue; ÷ $138.90 = <b>118.9</b> occupied units = <b>29.73%</b> occupancy. At 352.0 occupied units a <b>$37.16</b> average rent is break-even.</p>
+    <p>Every point of occupancy is <b>4.0</b> units = <b>$555.60</b> of revenue and <b>$541.71</b> of contribution. At break-even the facility makes zero; at the default 88.00% occupancy it keeps <b>$31,564.48</b>; at 94.00% it keeps <b>$34,814.74</b> (66.66% margin). The margin of safety is <b>$32,373.83</b> of revenue, <b>58.3</b> points of occupancy.</p>
+    <p>The same arithmetic shows why the concession matters as much as the street rate. At 14.00% off in-place rent, rent revenue falls to $40,867.20, revenue to $45,091.20 and operating profit to <b>$27,857.92</b> (61.78% margin) — the concession gate fails; every point of concessions is <b>$475.20</b> of in-place gross rent a month.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">effective rent = average rent × (1 − concessions %) · rent revenue = occupied units × effective rent · revenue an occupied unit = effective rent + ancillary a unit<br>contribution an occupied unit = revenue an occupied unit × (1 − card fee %) · break-even revenue = fixed cost ÷ (1 − card fee %)<br>break-even occupied units = break-even revenue ÷ revenue an occupied unit · break-even occupancy = break-even occupied units ÷ units × 100<br>cost ratio = operating cost ÷ revenue × 100 · margin of safety = revenue − break-even revenue</p>
+
+    <h2>The five gates, in the order they bite</h2>
+    <p>The page passes or fails the month on five checks: <b>occupancy at 85% of units or more · concessions at 8% of in-place gross rent or less · payroll at 12% of revenue or less · cost a move-in at $100 or less · operating margin at 50% of revenue or more</b>.</p>
+    <p>The order matters. Occupancy comes first because it is the demand you actually captured — an empty unit still pays property tax and the manager's salary. Then concessions, the price given back after the street rate was quoted. Then payroll, the largest cost you set a month at a time. Then the cost of winning a new rental. Operating margin closes the list because it is what remains after every fee, every wage and every property bill has been paid.</p>
+    <p>Why those lines: 85% occupancy is about where a facility with its listing-site presence, phone answered and waitlist worked holds the street rate; 8% concessions is what a dated move-in special averages out to over a year of tenancies; 12% of revenue is the ceiling for on-site payroll while the units are under-filled; $100 a move-in is what a listing-site lead and a referral credit cost together before the free channels are exhausted; a 50% operating margin is what a stabilized facility keeps before debt service and tax.</p>
+    <p>Occupancy is the demand. On the 76.00%-occupied preset the facility holds <b>304.0</b> occupied units for <b>$42,225.60</b> of revenue, keeps <b>$25,063.96</b> of operating profit — <b>59.36%</b> margin, <b>9.00</b> points short of the 85% line. At 85.00% occupancy the facility keeps <b>$29,939.35</b> — <b>63.40%</b> margin.</p>
+    <p>Concessions are the leak. On the 14.00%-off preset the <b>$6,652.80</b> given away — <b>6.00</b> points over the 8% line — pulls the effective rent to $116.10 while the margin still clears at <b>61.78%</b>. At the 8% line the same occupied units keep <b>$3,801.60</b> of concessions and operating profit is <b>$30,637.84</b> (63.91% margin).</p>
+    <p>Payroll is the cost you set. On the $7,500-payroll preset loaded payroll is <b>$8,850.00</b> — <b>6.10</b> points over the 12% line — while operating profit still clears at <b>$27,670.48</b> (56.59% margin). At the 12% line payroll is <b>$5,867.14</b> loaded and operating profit is <b>$30,653.34</b>.</p>
+    <p>The cost a move-in is where advertising meets retention. On the $160-a-move-in preset marketing is <b>$2,240.00</b> — <b>$60.00</b> a move-in over the $100 line — while operating profit still clears at <b>$30,374.48</b> (62.12% margin). At $100 a move-in marketing falls to <b>$1,400.00</b> and operating profit is <b>$31,214.48</b>.</p>
+    <p>The margin is the P&amp;L. On the $17,000-property-cost preset operating profit falls to <b>$23,564.48</b> — <b>48.20%</b> margin, <b>1.80</b> points short of the 50% line — while every other gate still clears. The average-rent floor is <b>$140.61</b>; the occupancy floor is <b>91.34%</b>; fixed cost at or under <b>$23,224</b> a month clears it.</p>
+
+    <h2>Six facilities, six verdicts — side by side</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Facility</th><th>Operating profit</th><th>Margin</th><th>Break-even occupancy</th><th>Gates</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">400 units · 88% occupied · $135 rent · 6% concessions · $12 ancillary · $4,200 payroll</td><td>$31,564.48</td><td>64.56%</td><td>29.73%</td><td>5 / 5</td></tr>
+          <tr><td class="wrap">76% occupied · 9.00 points short of 85%</td><td>$25,063.96</td><td>59.36%</td><td>29.73%</td><td>4 / 5</td></tr>
+          <tr><td class="wrap">14% concessions · $116.10 effective rent</td><td>$27,857.92</td><td>61.78%</td><td>32.24%</td><td>4 / 5</td></tr>
+          <tr><td class="wrap">$7,500 payroll a month · $8,850 loaded</td><td>$27,670.48</td><td>56.59%</td><td>36.92%</td><td>4 / 5</td></tr>
+          <tr><td class="wrap">$160 a move-in · $2,240 of marketing</td><td>$30,374.48</td><td>62.12%</td><td>31.93%</td><td>4 / 5</td></tr>
+          <tr><td class="wrap">$17,000 property cost a month</td><td>$23,564.48</td><td>48.20%</td><td>44.50%</td><td>4 / 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The default clears all five gates. The 76%-occupied preset fails occupancy alone; the 14%-concession preset fails concessions alone; the $7,500-payroll preset fails payroll alone; the $160-a-move-in preset fails the move-in cost alone; and the $17,000-property preset fails margin alone. In the order the verdict reads them, the first failing gate is the one to fix first.</p>
+
+    <h2>Where the facility month goes</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Line</th><th>Month</th><th>Per unit</th><th class="hide-sm">% of revenue</th><th>Sign</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">Card fees — 2.5% of $48,892.80 of revenue</td><td>$1,222.32</td><td>$3.06</td><td class="hide-sm">2.5%</td><td>−</td></tr>
+          <tr><td class="wrap">Marketing — 14 move-ins × $75.00 a move-in</td><td>$1,050.00</td><td>$2.63</td><td class="hide-sm">2.1%</td><td>−</td></tr>
+          <tr><td class="wrap">Payroll — $4,200.00 a month + 18.0% load</td><td>$4,956.00</td><td>$12.39</td><td class="hide-sm">10.1%</td><td>−</td></tr>
+          <tr><td class="wrap">Property tax, insurance, utilities &amp; repairs — fixed a month</td><td>$9,000.00</td><td>$22.50</td><td class="hide-sm">18.4%</td><td>−</td></tr>
+          <tr><td class="wrap">Other fixed — admin, software, security, land lease</td><td>$1,100.00</td><td>$2.75</td><td class="hide-sm">2.2%</td><td>−</td></tr>
+          <tr><td class="wrap">Operating cost — card fees + marketing + payroll + property + other fixed</td><td>$17,328.32</td><td>$43.32</td><td class="hide-sm">35.4%</td><td>−</td></tr>
+          <tr><td class="wrap">Revenue — rent revenue $44,668.80 + ancillary $4,224.00</td><td>$48,892.80</td><td>$122.23</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr class="is-now"><td class="wrap">Operating profit a month — revenue − operating cost</td><td>$31,564.48</td><td>$78.91</td><td class="hide-sm">64.6%</td><td>net</td></tr>
+          <tr><td class="wrap">Memo: Operating profit a year — 12 × the month</td><td>$378,773.76</td><td>$946.93</td><td class="hide-sm">64.6%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Rent revenue — 352.0 occupied units × $126.90 effective rent</td><td>$44,668.80</td><td>$111.67</td><td class="hide-sm">91.4%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: In-place gross rent — 352.0 occupied units × $135.00 average rent</td><td>$47,520.00</td><td>$118.80</td><td class="hide-sm">97.2%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Concessions &amp; discounts — 6.0% of in-place gross rent</td><td>$2,851.20</td><td>$7.13</td><td class="hide-sm">5.8%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Ancillary revenue — $12.00 × 352.0 occupied units</td><td>$4,224.00</td><td>$10.56</td><td class="hide-sm">8.6%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Gross potential rent — 400 units × $135.00 at 100% occupied</td><td>$54,000.00</td><td>$135.00</td><td class="hide-sm">110.4%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Vacant units at street rent — 48.0 vacant units × $126.90</td><td>$6,091.20</td><td>$15.23</td><td class="hide-sm">12.5%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Break-even revenue — 118.9 occupied units at 29.7% occupancy</td><td>$16,518.97</td><td>$41.30</td><td class="hide-sm">33.8%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Margin of safety — revenue above break-even</td><td>$32,373.83</td><td>$80.93</td><td class="hide-sm">66.2%</td><td>net</td></tr>
+          <tr><td class="wrap">Memo: Annual revenue — 12 × the month</td><td>$586,713.60</td><td>$1,466.78</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Annual operating cost — 12 × the month</td><td>$207,939.84</td><td>$519.85</td><td class="hide-sm">35.4%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Annual payroll — 12 × the month</td><td>$59,472.00</td><td>$148.68</td><td class="hide-sm">10.1%</td><td>base</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read it in three blocks. First the cost: card fees <b>$1,222.32</b>, marketing <b>$1,050.00</b>, payroll <b>$4,956.00</b>, property cost <b>$9,000.00</b> and other fixed <b>$1,100.00</b> → <b>$17,328.32</b> of operating cost, 35.4% of revenue. Then the invoice: <b>352.0</b> occupied units × $126.90 effective rent = <b>$44,668.80</b> of rent revenue, plus <b>$4,224.00</b> of ancillary revenue = <b>$48,892.80</b> of revenue. What is left is <b>$31,564.48</b> a month, <b>$378,773.76</b> a year — of which <b>$207,939.84</b> a year is operating cost, <b>$59,472.00</b> payroll, <b>$34,214.40</b> concessions given away and <b>$73,094.40</b> is the rent the vacant units did not collect.</p>
+
+    <h2>The occupancy ladder: margin clears 50% at 61.03% occupied, the gates need 85%</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Occupancy</th><th class="hide-sm">Occupied units</th><th class="hide-sm">Operating profit</th><th>Margin</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>70%</td><td class="hide-sm">280.0</td><td class="hide-sm">$21,813.70</td><td>56.09%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>73%</td><td class="hide-sm">292.0</td><td class="hide-sm">$23,438.83</td><td>57.79%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>76%</td><td class="hide-sm">304.0</td><td class="hide-sm">$25,063.96</td><td>59.36%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>79%</td><td class="hide-sm">316.0</td><td class="hide-sm">$26,689.09</td><td>60.81%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>82%</td><td class="hide-sm">328.0</td><td class="hide-sm">$28,314.22</td><td>62.15%</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>85%</td><td class="hide-sm">340.0</td><td class="hide-sm">$29,939.35</td><td>63.40%</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr class="is-now"><td><b>88%</b></td><td class="hide-sm">352.0</td><td class="hide-sm">$31,564.48</td><td>64.56%</td><td><span class="read read--mid">YOURS</span></td></tr>
+          <tr><td>91%</td><td class="hide-sm">364.0</td><td class="hide-sm">$33,189.61</td><td>65.64%</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>94%</td><td class="hide-sm">376.0</td><td class="hide-sm">$34,814.74</td><td>66.66%</td><td><span class="read read--open">CLEAR</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The ladder holds everything except occupancy. Each point is <b>$541.71</b> of contribution. At 70% occupied the facility keeps <b>$21,813.70</b> (56.09% margin) but payroll climbs past 12% of revenue and the occupancy gate fails; at 76% $25,063.96 (59.36%); at 82% $28,314.22 (62.15%) — still short of the 85% gate; at 85% $29,939.35 (63.40%) and all five gates clear. Your <b>88%</b> occupancy is the row you entered; the model finds the 50% margin line at <b>61.03%</b> occupancy.</p>
+
+    <h2>The levers: $89.71 average rent, 37.53% concessions, $23,224 fixed a month</h2>
+    <p>Each lever is the same arithmetic solved for one number with everything else as entered, at the gate line named in its row. The 50% operating margin line needs an average rent of at least <b>$89.71</b> a unit (you charge $135.00), an effective rent of at least <b>$84.33</b> (you collect $126.90), an occupancy of at least <b>61.03%</b> (you run 88.00%), concessions of at most <b>37.53%</b> (you run 6.00%), loaded payroll of at most <b>$12,074.08</b> a month (you carry $4,956.00), a cost a move-in of at most <b>$583.43</b> (you pay $75.00), property cost of at most <b>$16,118.08</b> a month (you carry $9,000.00) and fixed cost of at most <b>$23,224.08</b> a month (you carry $16,106.00).</p>
+    <p>The 85% occupancy line needs an average rent of at least <b>$93.33</b>; the 8% concession line needs <b>$91.66</b>. The 85% occupancy line caps fixed cost at <b>$22,432.35</b> a month and the 8% concession line at <b>$22,772.64</b> — the stricter of those two is the 85% occupancy line at $22,432.35.</p>
+    <p>One at a time, those levers are not the whole story: the five gates have to pass together. Reading the same model for the smallest change that clears all five at once: occupancy at or above <b>85.00%</b>, concessions at or under <b>8.00%</b>, loaded payroll at or under <b>$12,074.08</b> a month, a move-in at or under <b>$100.00</b>, property cost at or under <b>$16,118.08</b> a month and an average rent at or above <b>$89.71</b>. The gap between the 61.03% margin line and the 85% occupancy gate is the point: the margin line accepts a half-empty facility if the rent is high enough, the gate says a facility that is only 76% occupied has already given up <b>$4,875.39</b> of operating profit a month against the 85% line.</p>
+
+    <h2>How the two charts read</h2>
+    <p>The first chart turns one month into nine bars: card fees $1,222.32 (blue), marketing $1,050.00 (blue), payroll $4,956.00 (teal), property cost $9,000.00 (slate), other fixed $1,100.00 (slate), operating cost $17,328.32 (dark), revenue $48,892.80 (green), operating profit $31,564.48 (green) and, as a memo, the concessions given away $2,851.20 (amber). Each value is printed with its share of revenue.</p>
+    <p>The second chart is the occupancy ladder as bars: operating margin at 70%, 73%, 76%, 79%, 82%, 85%, your 88%, 91% and 94% occupancy. The dashed line is the 50% margin gate. Green bars clear all five gates, red bars fall short, and the amber bar is your 88% occupancy. The slope is the $541.71 per point of occupancy; the line is where the gates stop passing, not where the margin does.</p>
+
+    <h2>Three stress tests before you cut the street rate or sign a new management fee</h2>
+    <p><b>1. Take the average rent to the all-gates floor.</b> At <b>$112.06</b> a unit the facility still clears all five gates: operating profit <b>$24,163.85</b>, margin <b>58.50%</b>, payroll <b>12.00%</b> of revenue. At $112.05 the payroll gate fails. The 50% margin line alone holds down to <b>$89.71</b> a unit (operating profit <b>$16,953.68</b>, margin <b>50.00%</b> at $89.71; at $89.70 the margin gate fails and payroll is already 14.62% of revenue). The gap between the all-gates floor and your $135.00 rent is $22.94 a unit — <b>$7,590.39</b> a month of rent revenue and <b>$7,400.63</b> of operating profit. That is the whole 12-month rent roll in one number.</p>
+    <p><b>2. Give the concession away, or let the property bill drift.</b> At 10.00% concessions operating profit is <b>$29,711.20</b> (63.23%); at 12.00% <b>$28,784.56</b> (62.52%); at 18.00% <b>$26,004.64</b> (60.21%). Property cost at $13,000 leaves <b>$27,564.48</b> (56.38%); at $20,000 <b>$20,564.48</b> (42.06%) and the margin gate fails.</p>
+    <p><b>3. Change the manager, the fee or the size of the facility.</b> At $5,500 payroll profit is <b>$30,030.48</b> (61.42%, payroll 13.27% of revenue and the payroll gate fails); at $6,000 <b>$29,440.48</b> (60.21%). A card fee of 4.00% gives <b>$30,831.09</b> (63.06%); 0% gives <b>$32,786.80</b> (67.06%). Five hundred units instead of four hundred: <b>$43,482.10</b> (71.15%); three hundred: <b>$19,646.86</b> (53.58%). Twenty move-ins a month: <b>$31,114.48</b> (63.64%); eight: <b>$32,014.48</b> (65.48%).</p>
+
+    <h2>Four questions to put to your property manager and leasing site before you reprice</h2>
+    <ul>
+      <li><b>What did the last 30 days of occupancy actually look like, unit type by unit type?</b> 88.00% occupancy is 352.0 occupied units across 400. At 85% occupancy the facility keeps <b>$29,939.35</b> (63.40%) — <b>−$1,625.13</b> a month worse than today; at 94% it keeps <b>$34,814.74</b> (66.66%).</li>
+      <li><b>What rent does a new tenant actually pay, and what does the in-place tenant pay?</b> The facility needs <b>$84.33</b> an effective rent to clear the 50% line. A $150 street rate takes operating profit to <b>$36,403.60</b> (67.59%) and break-even occupancy to <b>26.99%</b>.</li>
+      <li><b>Does the property bill hold, and where did the $9,000 go?</b> Every $1,000 of property cost is $1,000 of operating profit a month. At $13,000 property cost operating profit is <b>$27,564.48</b> (56.38%); at the $16,118.08 lever it is <b>$23,224.08</b> at the 50% line.</li>
+      <li><b>Is the move-in paid for by the first year of rent?</b> $75.00 a move-in plus a 18.0% load on payroll: 14 move-ins at $125 a move-in is <b>$30,864.48</b> (63.13%, the gate fails); at $160, <b>$30,374.48</b> (62.12%).</li>
+    </ul>
+
+    <h2>One point of occupancy, one point of concessions, one dollar of rent: what each is worth</h2>
+    <p>One point of occupancy is <b>$555.60</b> of revenue a month and $541.71 of contribution; one point of concessions is <b>$475.20</b> of in-place gross rent ($463.32 after card fees); one dollar of average rent is <b>$3.52</b> of revenue and <b>$3.43</b> of operating profit a month; one dollar of ancillary a unit is <b>$3.52</b> of revenue and <b>$3.43</b> of operating profit. Every dollar of payroll is <b>$1.18</b> loaded a month ($14.16 a year). Every $1,000 a month of fixed cost is <b>7.4</b> occupied units of break-even, <b>1.85</b> points of occupancy.</p>
+    <p>Read it as a budget order. Occupancy and the street rate move contribution faster than any honest cut to the property bill; the concession is the quietest leak on the page because it never appears on a cost report; and fixed cost is what makes a good month fail the week the move-outs outrun the move-ins.</p>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not know your units, occupancy, average rent, concessions, ancillary a unit, card fee, move-ins, cost a move-in, payroll, payroll load, property cost or other fixed cost. Every number is one you type.</li>
+      <li>It runs one facility, one month in steady state, one average rent and one concession. Unit size mix and climate-control premiums, insurance claims, late fees and lien sales, expansion or conversion capex, debt service, depreciation, income tax, owner pay and land lease escalators are not modelled.</li>
+      <li>It does not read your property-management system, rent roll or bank statements, and it counts no revenue beyond the rent, ancillary and fees you type and no cost beyond the twelve inputs.</li>
+      <li>It treats the average as the truth: 352.0 occupied units is a good month and a slow month, and the slow month is where the margin goes.</li>
+      <li>It is planning arithmetic, not an appraisal report: the five gate lines are heuristics exposed on the page so you can argue with them.</li>
+    </ul>
+
+    <h2>Run it on your own numbers</h2>
+    <p>The calculator is free and runs in the browser: type the units, occupancy, average rent, concessions, ancillary a unit, card fee, move-ins, cost a move-in, payroll, payroll load, property cost and other fixed cost — and read occupied units, economic occupancy, in-place gross rent, rent revenue, effective rent, ancillary revenue, revenue, card fees, marketing, payroll, fixed cost, operating profit, operating margin, cost ratio, contribution an occupied unit, break-even revenue, break-even occupied units and occupancy, the occupancy ladder, twelve levers, five gates and Fix #1. Copy share link puts all 12 inputs in the URL; Copy CSV, Copy JSON and Copy Markdown take the ledger, the ladder and the checklist with you; Print summary prints one A4 page.</p>
+
+</div>
+</div>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — sixty-one free calculators, builders and checkers plus five Apify actors</a>
+    <a href="auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator.html"><span>Free calculator</span>Auto repair shop labor rate, hours sold &amp; parts margin calculator — what 6 bays at 72% hours sold keep</a>
+    <a href="dental-chair-utilization-no-show-ppo-write-off-calculator.html"><span>Free calculator</span>Dental chair utilization, no-show &amp; PPO write-off calculator — what 6 chairs at 86% booked keep</a>
+    <a href="trucking-cost-per-mile-deadhead-break-even-rate-calculator.html"><span>Free calculator</span>Trucking cost per mile, deadhead &amp; break-even rate calculator — what 6 trucks at 10,500 miles keep</a>
+    <a href="restaurant-prime-cost-seat-turn-break-even-covers-calculator.html"><span>Free calculator</span>Restaurant prime cost, seat-turn &amp; break-even covers calculator — what 64 seats at 2.60 turns keep</a>
+    <a href="hotel-ota-channel-mix-revpar-break-even-occupancy-calculator.html"><span>Free calculator</span>Hotel OTA channel mix, RevPAR &amp; break-even occupancy calculator — what 24 rooms at 72% occupancy keep</a>
+    <a href="field-service-contract-rate-utilization-truck-roll-calculator.html"><span>Free calculator</span>Field service contract rate, utilization &amp; truck-roll calculator — what 8 techs at 62.5% utilization keep</a>
+    <a href="third-party-delivery-commission-menu-markup-profit-calculator.html"><span>Free calculator</span>Third-party delivery commission, menu-markup &amp; order-profit calculator — what 900 delivery orders keep</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel</p>
+    <h2>A $48,892.80 revenue month is earned one $135.43 occupied unit at a time. The workbook is the check on what one more new rental can afford to cost.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row: SCALE, KEEP or CUT on 7, 14 and 30 days per campaign and creative, a fatigue date, a test planner, and an HTML digest in your inbox at 8:00 every morning. For a facility already buying Google Ads, local search, a listing directory or direct mail to fill units, the same workbook prices what one more new rental can afford to cost against a <strong>$135.43</strong> contribution an occupied unit and a <strong>$75.00</strong> cost a move-in.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (one store) or $49 Agency (up to 5 client accounts, white-label Looker Studio setup guide). The checkout always shows the current price; 30-day refund.</p>
+  </div>
+</div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How do you work out a self-storage facility's operating profit for a month?</summary><div class="a"><p>Start with the units: 400 units at 88.00% occupancy = 352.0 occupied units. In-place gross rent is 352.0 × $135.00 = $47,520.00; 6.00% concessions take $2,851.20, leaving $44,668.80 of rent revenue and a $126.90 effective rent. Ancillary revenue of $12.00 an occupied unit adds $4,224.00, so revenue is $48,892.80. Card fees at 2.50% are $1,222.32; marketing is 14 move-ins × $75.00 = $1,050.00; facility payroll of $4,200.00 plus an 18.0% load is $4,956.00; property tax, insurance, utilities and repairs are $9,000.00 and other fixed is $1,100.00. Operating profit = $48,892.80 − $1,222.32 − $1,050.00 − $4,956.00 − $9,000.00 − $1,100.00 = $31,564.48 — 64.56% of revenue.</p></div></details>
+      <details><summary>What is economic occupancy, and why is it lower than physical occupancy?</summary><div class="a"><p>Physical occupancy counts units rented: 352.0 of 400 = 88.00%. Economic occupancy counts the rent actually collected against the $54,000.00 gross potential rent at 100% occupied: $44,668.80 of rent revenue = 82.72%. The 5.28-point gap is the 6.00% concession. The 48.0 vacant units at the $126.90 effective rent cost $6,091.20 of rent a month, $73,094.40 a year and $5,938.92 of operating profit after card fees; the concessions cost $2,851.20 a month and $2,779.92 of operating profit.</p></div></details>
+      <details><summary>What is the cost a move-in, and why is $100 the line?</summary><div class="a"><p>It is advertising and referral spend divided by new rentals: 14 move-ins × $75.00 = $1,050.00 a month, 2.15% of revenue, and one move-in costs 4.93% of the $1,522.80 first-year rent of a unit. At $160 a move-in marketing is $2,240.00 and operating profit falls to $30,374.48 (62.12% margin) — the move-in gate fails. At the $100 line marketing is $1,400.00 and operating profit is $31,214.48 (63.84% margin). A hundred dollars is about what a listing-site lead and a referral credit cost together in a market where the free Google Business Profile listing and the facility website still bring the cheapest rentals.</p></div></details>
+      <details><summary>Why cap payroll at 12% of revenue and require a 50% operating margin?</summary><div class="a"><p>They are heuristics printed on the page so you can argue with them. Facility payroll of $4,200.00 plus an 18.0% load is $4,956.00, 10.14% of revenue here. Twelve percent of revenue is about the ceiling a facility carries while the units are below 85% occupied and the manager is paid for every hour whether the phone rings or not. A 50% operating margin (NOI margin) is what a stabilized self-storage facility keeps after card fees, marketing, payroll and the property bill — before debt service, depreciation and tax. Every line is a gate, not a promise: replace it if your market works differently.</p></div></details>
+      <details><summary>What is contribution an occupied unit, and how does it set break-even occupancy?</summary><div class="a"><p>Revenue an occupied unit is $138.90 ($126.90 of rent plus $12.00 of ancillary). Card fees take 2.50%, leaving $135.43 of contribution an occupied unit. Fixed cost is $16,106.00 a month (payroll $4,956.00 + marketing $1,050.00 + property $9,000.00 + other $1,100.00), so break-even revenue = $16,106.00 ÷ (1 − 2.5%) = $16,518.97, and $16,518.97 ÷ $138.90 = 118.9 occupied units = 29.73% occupancy. You run 88.00%, so the cushion is 58.3 points of occupancy, 233.1 occupied units and $32,373.83 of revenue. At 352.0 occupied units a $37.16 average rent is break-even.</p></div></details>
+      <details><summary>What happens when occupancy or concessions move?</summary><div class="a"><p>Every point of occupancy is 4.0 units = $555.60 of revenue and $541.71 of contribution. At 76% occupied operating profit is $25,063.96 (59.36% margin) — the margin clears but the occupancy gate fails; at 85% $29,939.35 (63.40%) and all five gates clear; at 94% $34,814.74 (66.66%). Every point of concessions is $475.20 of in-place gross rent: at 10.00% off operating profit is $29,711.20 (63.23% margin) and the concession gate fails; at 14.00% $27,857.92 (61.78%); at 18.00% $26,004.64 (60.21%).</p></div></details>
+      <details><summary>What happens when payroll, cost a move-in or property cost changes?</summary><div class="a"><p>Payroll at $5,500 a month is $6,490.00 loaded — 13.27% of revenue — and operating profit $30,030.48 (61.42% margin); at $6,000, $29,440.48 (60.21%); at $7,500, $27,670.48 (56.59%) with payroll at 18.10% of revenue. A cost a move-in of $125 gives $30,864.48 (63.13% margin) and the move-in gate fails; $160 gives $30,374.48 (62.12%); $200 gives $29,814.48 (60.98%). Property cost at $13,000 leaves $27,564.48 (56.38%); at $17,000 $23,564.48 (48.20%) and the margin gate fails; at $20,000 $20,564.48 (42.06%).</p></div></details>
+      <details><summary>What does it take to clear the 50% line, and where is the floor?</summary><div class="a"><p>The 50% line holds down to an $89.71 average rent (from $135.00), an $84.33 effective rent, 61.03% occupancy, 37.53% concessions, $12,074.08 of loaded payroll, $583.43 a move-in, $16,118.08 of property cost or $23,224.08 of fixed cost a month. The 85% occupancy line needs a $93.33 average rent and the 8% concession line $91.66. The occupancy gate is the floor most facilities hit first: at 85.00% occupied operating profit is $29,939.35 (63.40% margin) and at 84.99% the occupancy gate fails.</p></div></details>
+      <details><summary>How does ancillary revenue change the result?</summary><div class="a"><p>Ancillary revenue is tenant insurance, admin fees and locks: $12.00 × 352.0 occupied units = $4,224.00 a month, 8.64% of revenue. At $20.00 an occupied unit revenue is $51,708.80 and operating profit $34,310.08 (66.35% margin); at $5.00 it is $46,428.80 and $29,162.08 (62.81%). Every dollar an occupied unit a month is $352.00 of revenue and $343.20 of operating profit.</p></div></details>
+      <details><summary>What does the calculator not model?</summary><div class="a"><p>It runs one facility, one month in steady state, one average rent and one concession. It does not model unit size mix and climate-control premiums, insurance claims, late fees and lien sales, expansion or conversion capex, debt service, depreciation, income tax, owner pay, land lease escalators, or the difference between a January and an August. It does not read your property-management system, rent roll or bank statements; every number is one you type. It is planning arithmetic, not an appraisal.</p></div></details>
+      <details><summary>Is the calculator free, and does it send my numbers anywhere?</summary><div class="a"><p>It is free, needs no account and runs entirely in your browser. Nothing you type leaves the page. Copy share link puts all 12 inputs in the URL so you can send a scenario to a partner, a lender or a broker; Copy CSV, Copy JSON and Copy Markdown take the ledger, the ladder and the checklist with you; Print summary prints one A4 page.</p></div></details>
+    </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 61 free tools + 5 actors</a></li>
+          <li><a href="self-storage-facility-occupancy-concessions-noi-calculator.html">Self-storage facility occupancy, concessions &amp; NOI calculator (free)</a></li>
+          <li><a href="auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator.html">Auto repair shop labor rate, hours sold &amp; parts margin calculator (free)</a></li>
+          <li><a href="dental-chair-utilization-no-show-ppo-write-off-calculator.html">Dental chair utilization, no-show &amp; PPO write-off calculator (free)</a></li>
+          <li><a href="trucking-cost-per-mile-deadhead-break-even-rate-calculator.html">Trucking cost per mile, deadhead &amp; break-even rate calculator (free)</a></li>
+          <li><a href="restaurant-prime-cost-seat-turn-break-even-covers-calculator.html">Restaurant prime cost, seat-turn &amp; break-even covers calculator (free)</a></li>
+          <li><a href="hotel-ota-channel-mix-revpar-break-even-occupancy-calculator.html">Hotel OTA channel mix, RevPAR &amp; break-even occupancy calculator (free)</a></li>
+          <li><a href="field-service-contract-rate-utilization-truck-roll-calculator.html">Field service contract rate, utilization &amp; truck-roll calculator (free)</a></li>
+          <li><a href="saas-onboarding-implementation-payback-calculator.html">SaaS onboarding, implementation &amp; payback calculator (free)</a></li>
+          <li><a href="third-party-delivery-commission-menu-markup-profit-calculator.html">Third-party delivery commission, menu-markup &amp; order-profit calculator (free)</a></li>
+          <li><a href="franchise-royalty-ad-fund-franchisee-payback-calculator.html">Franchise royalty, ad-fund &amp; franchisee payback calculator (free)</a></li>
+          <li><a href="billboard-ooh-campaign-roi-calculator.html">Billboard &amp; out-of-home (OOH) campaign ROI calculator (free)</a></li>
+          <li><a href="gift-card-breakage-redemption-liability-calculator.html">Gift card breakage, redemption &amp; liability calculator (free)</a></li>
+          <li><a href="retail-slotting-fee-shelf-velocity-payback-calculator.html">Retail slotting-fee, shelf-velocity &amp; payback calculator (free)</a></li>
+          <li><a href="direct-mail-catalog-postcard-drop-roi-calculator.html">Direct-mail catalog &amp; postcard drop ROI calculator (free)</a></li>
+          <li><a href="saas-usage-commit-overage-breakage-margin-calculator.html">SaaS usage-based pricing: commit, overage &amp; breakage margin calculator (free)</a></li>
+          <li><a href="channel-partner-rebate-mdf-co-op-fund-roi-calculator.html">Channel partner rebate, MDF &amp; co-op fund ROI calculator (free)</a></li>
+          <li><a href="extended-warranty-plan-attachment-claim-reserve-calculator.html">Extended warranty plan attachment, claim rate &amp; reserve calculator (free)</a></li>
+          <li><a href="product-sampling-trial-to-paid-cac-payback-calculator.html">Product sampling &amp; trial-to-paid CAC payback calculator (free)</a></li>
+          <li><a href="sms-whatsapp-abandoned-cart-recovery-calculator.html">SMS &amp; WhatsApp abandoned-cart recovery calculator (free)</a></li>
+          <li><a href="b2b-sdr-outbound-economics-quota-capacity-calculator.html">B2B SDR outbound economics &amp; quota capacity calculator (free)</a></li>
+          <li><a href="loyalty-points-liability-breakage-redemption-margin-calculator.html">Loyalty points liability, breakage &amp; redemption margin calculator (free)</a></li>
+          <li><a href="support-cost-per-ticket-ai-deflection-csat-calculator.html">Support cost per ticket, AI deflection &amp; CSAT retention calculator (free)</a></li>
+          <li><a href="pod-apparel-size-curve-returns-liquidation-calculator.html">Print-on-demand size-curve, return &amp; liquidation margin calculator (free)</a></li>
+          <li><a href="pop-up-shop-trade-show-booth-roi-calculator.html">Pop-up shop &amp; trade-show booth ROI calculator (free)</a></li>
+          <li><a href="podcast-youtube-sponsorship-cpm-brand-deal-calculator.html">Podcast &amp; YouTube sponsorship CPM &amp; brand-deal calculator (free)</a></li>
+          <li><a href="webinar-live-shopping-product-drop-funnel-calculator.html">Webinar, live-shopping &amp; product-drop funnel economics calculator (free)</a></li>
+          <li><a href="packaging-dim-weight-freight-cube-calculator.html">Packaging, DIM weight &amp; freight cube utilization calculator (free)</a></li>
+          <li><a href="wholesale-linesheet-distributor-margin-msrp-calculator.html">Wholesale line-sheet, distributor margin &amp; MSRP stack calculator (free)</a></li>
+          <li><a href="crowdfunding-preorder-fulfilment-cash-flow-calculator.html">Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator (free)</a></li>
+          <li><a href="email-sms-send-cadence-fatigue-calculator.html">Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator (free)</a></li>
+          <li><a href="google-ads-search-waste-negative-keyword-calculator.html">Google Ads search waste, negative-keyword savings &amp; blended CPA calculator (free)</a></li>
+          <li><a href="amazon-fba-fee-tacos-margin-calculator.html">Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator (free)</a></li>
+          <li><a href="referral-program-cac-calculator.html">Referral program, reward cost &amp; referred-customer CAC calculator (free)</a></li>
+          <li><a href="failed-payment-recovery-dunning-calculator.html">Failed payment recovery, dunning &amp; involuntary churn calculator (free)</a></li>
+          <li><a href="wholesale-net-terms-factoring-calculator.html">Wholesale net-terms, early-pay discount &amp; factoring calculator (free)</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail cost calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · SELF-STORAGE FACILITY OCCUPANCY, CONCESSIONS &amp; NOI CALCULATOR</p>
+  <p class="pr-title">The facility ledger, the occupancy ladder and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The facility month</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-stack"></div>
+    <div class="chart" id="pr-seq"></div>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Line</th><th>Month</th><th>Per unit</th><th>%</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+    <table><thead><tr><th>Occupancy</th><th>Occupied units</th><th>Profit</th><th>Margin</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="pr-unit"></tbody></table>
+    <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This board’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. One facility, one month. hmadae.github.io/tools/self-storage-facility-occupancy-concessions-noi-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (parseFloat(v) === 0) neg = false;
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function p1(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−') + '%';
+  }
+  function num(x, d){
+    if (d == null) d = 0;
+    if (x == null || !isFinite(x)) return '—';
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−');
+  }
+  function numg(x, d){
+    if (d == null) d = 2;
+    if (x == null || !isFinite(x)) return '—';
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (parseFloat(v) === 0) neg = false;
+    return (neg ? '−' : '') + p.join('.');
+  }
+  function mult(x, d){
+    if (d == null) d = 2;
+    if (x == null || !isFinite(x)) return '—';
+    return num(x, d) + '×';
+  }
+  function ints(x){ return grp(Math.round(x)); }
+  function unitw(n){ return Math.abs(n - 1) < 1e-9 ? 'unit' : 'units'; }
+  function pointw(n){ return Math.abs(n - 1) < 1e-9 ? 'point' : 'points'; }
+  function uw(v){ return unitw(v == null ? 0 : v); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(4.4, fs * maxW / w);
+  }
+  function usdAbbrev(x){
+    if (x == null || !isFinite(x)) return '—';
+    var a = Math.abs(x), neg = x < 0, s;
+    if (a >= 1e15) s = (a / 1e15).toFixed(1) + 'Q';
+    else if (a >= 1e12) s = (a / 1e12).toFixed(1) + 'T';
+    else if (a >= 1e9) s = (a / 1e9).toFixed(1) + 'B';
+    else if (a >= 1e6) s = (a / 1e6).toFixed(1) + 'M';
+    else s = (a / 1e3).toFixed(1) + 'K';
+    return (neg ? '−' : '') + '$' + s;
+  }
+
+  var FIELD_IDS = ['units', 'occupiedPct', 'avgRent', 'discountPct', 'ancillaryPerUnit', 'cardFeePct',
+                   'moveInsPerMonth', 'costPerMoveIn', 'payrollPerMonth', 'payrollLoadPct',
+                   'propertyPerMonth', 'otherPerMonth'];
+  var MAXV = {units: 5000, occupiedPct: 100, avgRent: 1000, discountPct: 40, ancillaryPerUnit: 100,
+              cardFeePct: 6, moveInsPerMonth: 200, costPerMoveIn: 500, payrollPerMonth: 60000,
+              payrollLoadPct: 60, propertyPerMonth: 200000, otherPerMonth: 200000};
+  var MINV = {units: 10, occupiedPct: 20, avgRent: 30, discountPct: 0, ancillaryPerUnit: 0,
+              cardFeePct: 0, moveInsPerMonth: 0, costPerMoveIn: 0, payrollPerMonth: 0,
+              payrollLoadPct: 0, propertyPerMonth: 0, otherPerMonth: 0};
+  var OCC_LINE = 85.0;
+  var DISC_LINE = 8.0;
+  var PAY_LINE = 12.0;
+  var MOVEIN_LINE = 100.0;
+  var MARGIN_LINE = 50.0;
+  var EPS = 1e-9;
+  var LADDER_OCC = [70, 73, 76, 79, 82, 85, 88, 91, 94];
+
+  var WATCH = 'occupancy ≥ 85% of units · concessions ≤ 8% of in-place gross rent · ' +
+              'payroll ≤ 12% of revenue · cost a move-in ≤ $100 · operating margin ≥ 50% of revenue';
+  var GATE_ALL = WATCH;
+
+  var PRESETS = {
+    healthy: {units: 400, occupiedPct: 88, avgRent: 135, discountPct: 6, ancillaryPerUnit: 12,
+              cardFeePct: 2.5, moveInsPerMonth: 14, costPerMoveIn: 75, payrollPerMonth: 4200,
+              payrollLoadPct: 18, propertyPerMonth: 9000, otherPerMonth: 1100},
+    lowOcc: {units: 400, occupiedPct: 76, avgRent: 135, discountPct: 6, ancillaryPerUnit: 12,
+             cardFeePct: 2.5, moveInsPerMonth: 14, costPerMoveIn: 75, payrollPerMonth: 4200,
+             payrollLoadPct: 18, propertyPerMonth: 9000, otherPerMonth: 1100},
+    highDiscount: {units: 400, occupiedPct: 88, avgRent: 135, discountPct: 14, ancillaryPerUnit: 12,
+                   cardFeePct: 2.5, moveInsPerMonth: 14, costPerMoveIn: 75, payrollPerMonth: 4200,
+                   payrollLoadPct: 18, propertyPerMonth: 9000, otherPerMonth: 1100},
+    highPayroll: {units: 400, occupiedPct: 88, avgRent: 135, discountPct: 6, ancillaryPerUnit: 12,
+                  cardFeePct: 2.5, moveInsPerMonth: 14, costPerMoveIn: 75, payrollPerMonth: 7500,
+                  payrollLoadPct: 18, propertyPerMonth: 9000, otherPerMonth: 1100},
+    highMarketing: {units: 400, occupiedPct: 88, avgRent: 135, discountPct: 6, ancillaryPerUnit: 12,
+                    cardFeePct: 2.5, moveInsPerMonth: 14, costPerMoveIn: 160, payrollPerMonth: 4200,
+                    payrollLoadPct: 18, propertyPerMonth: 9000, otherPerMonth: 1100},
+    thinMargin: {units: 400, occupiedPct: 88, avgRent: 135, discountPct: 6, ancillaryPerUnit: 12,
+                 cardFeePct: 2.5, moveInsPerMonth: 14, costPerMoveIn: 75, payrollPerMonth: 4200,
+                 payrollLoadPct: 18, propertyPerMonth: 17000, otherPerMonth: 1100}
+  };
+
+  function readInputs(){
+    var inp = {};
+    for (var i = 0; i < FIELD_IDS.length; i++){
+      var id = FIELD_IDS[i], el = $(id);
+      var v = el ? parseFloat(el.value) : NaN;
+      inp[id] = v;
+    }
+    return inp;
+  }
+
+  function core(I, o){
+    o = o || {};
+    var N = o.units != null ? o.units : I.units;
+    var S = o.occ != null ? o.occ : I.occupiedPct;
+    var R = o.rent != null ? o.rent : I.avgRent;
+    var Dc = o.disc != null ? o.disc : I.discountPct;
+    var A = o.anc != null ? o.anc : I.ancillaryPerUnit;
+    var C = o.card != null ? o.card : I.cardFeePct;
+    var M = o.moves != null ? o.moves : I.moveInsPerMonth;
+    var CM = o.cpm != null ? o.cpm : I.costPerMoveIn;
+    var P = o.pay != null ? o.pay : I.payrollPerMonth;
+    var L = o.load != null ? o.load : I.payrollLoadPct;
+    var Pr = o.prop != null ? o.prop : I.propertyPerMonth;
+    var O = o.oth != null ? o.oth : I.otherPerMonth;
+
+    var occShare = S / 100.0;
+    var discShare = Dc / 100.0;
+    var cardShare = C / 100.0;
+    var occupiedUnits = N * occShare;
+    var vacantUnits = N - occupiedUnits;
+    var grossPotentialRent = N * R;
+    var inPlaceGross = occupiedUnits * R;
+    var discountDollars = inPlaceGross * discShare;
+    var rentRevenue = inPlaceGross - discountDollars;
+    var effectiveRent = R * (1.0 - discShare);
+    var ancillaryRevenue = occupiedUnits * A;
+    var revenue = rentRevenue + ancillaryRevenue;
+    var revenuePerOccupiedUnit = occupiedUnits > 1e-12 ? (revenue / occupiedUnits) : null;
+    var revenuePerUnit = N > 0 ? (revenue / N) : null;
+    var economicOccupancyPct = grossPotentialRent > 1e-12 ? (rentRevenue / grossPotentialRent * 100.0) : null;
+    var cardFees = revenue * cardShare;
+    var marketingSpend = M * CM;
+    var loadedPayrollRate = P * (1.0 + L / 100.0);
+    var payroll = loadedPayrollRate;
+    var fixedCost = payroll + Pr + O + marketingSpend;
+    var totalCost = cardFees + fixedCost;
+    var operatingProfit = revenue - totalCost;
+    var operatingMarginPct = revenue > 1e-12 ? (operatingProfit / revenue * 100.0) : null;
+    var costRatioPct = revenue > 1e-12 ? (totalCost / revenue * 100.0) : null;
+    var payrollShareRevPct = revenue > 1e-12 ? (payroll / revenue * 100.0) : null;
+    var contributionPerOccupiedUnit = revenuePerOccupiedUnit != null ? (revenuePerOccupiedUnit * (1.0 - cardShare)) : null;
+    var breakEvenRevenue = (1.0 - cardShare) > 1e-12 ? (fixedCost / (1.0 - cardShare)) : null;
+    var breakEvenOccupiedUnits = (breakEvenRevenue != null && revenuePerOccupiedUnit != null && revenuePerOccupiedUnit > 1e-12) ? (breakEvenRevenue / revenuePerOccupiedUnit) : null;
+    var breakEvenOccupancyPct = (breakEvenOccupiedUnits != null && N > 0) ? (breakEvenOccupiedUnits / N * 100.0) : null;
+    var breakEvenRent = (breakEvenRevenue != null && occupiedUnits > 1e-12 && (1.0 - discShare) > 1e-12) ? ((breakEvenRevenue / occupiedUnits - A) / (1.0 - discShare)) : null;
+    var headroomOccupiedPct = breakEvenOccupancyPct != null ? (S - breakEvenOccupancyPct) : null;
+    var headroomUnits = breakEvenOccupiedUnits != null ? (occupiedUnits - breakEvenOccupiedUnits) : null;
+    var marginOfSafety = breakEvenRevenue != null ? (revenue - breakEvenRevenue) : null;
+    var marginOfSafetyPct = (marginOfSafety != null && revenue > 1e-12) ? (marginOfSafety / revenue * 100.0) : null;
+    var discountLostNOI = discountDollars * (1.0 - cardShare);
+    var vacancyRentLoss = vacantUnits * effectiveRent;
+    var vacancyNOILoss = vacancyRentLoss * (1.0 - cardShare);
+    var turnoverPct = occupiedUnits > 1e-12 ? (M / occupiedUnits * 100.0) : null;
+    var moveInYear1RentPct = effectiveRent * 12.0 > 1e-12 ? (CM / (effectiveRent * 12.0) * 100.0) : null;
+    return {units: N, occupiedPct: S, avgRent: R, discountPct: Dc, ancillaryPerUnit: A,
+            cardFeePct: C, moveInsPerMonth: M, costPerMoveIn: CM, payrollPerMonth: P,
+            payrollLoadPct: L, propertyPerMonth: Pr, otherPerMonth: O,
+            occShare: occShare, discShare: discShare, cardShare: cardShare,
+            occupiedUnits: occupiedUnits, vacantUnits: vacantUnits,
+            grossPotentialRent: grossPotentialRent, inPlaceGross: inPlaceGross,
+            discountDollars: discountDollars, rentRevenue: rentRevenue, effectiveRent: effectiveRent,
+            ancillaryRevenue: ancillaryRevenue, revenue: revenue,
+            revenuePerOccupiedUnit: revenuePerOccupiedUnit, revenuePerUnit: revenuePerUnit,
+            economicOccupancyPct: economicOccupancyPct,
+            cardFees: cardFees, marketingSpend: marketingSpend,
+            loadedPayrollRate: loadedPayrollRate, payroll: payroll,
+            fixedCost: fixedCost, totalCost: totalCost,
+            operatingProfit: operatingProfit, operatingMarginPct: operatingMarginPct,
+            costRatioPct: costRatioPct, payrollShareRevPct: payrollShareRevPct,
+            contributionPerOccupiedUnit: contributionPerOccupiedUnit,
+            breakEvenRevenue: breakEvenRevenue, breakEvenOccupiedUnits: breakEvenOccupiedUnits,
+            breakEvenOccupancyPct: breakEvenOccupancyPct, breakEvenRent: breakEvenRent,
+            headroomOccupiedPct: headroomOccupiedPct, headroomUnits: headroomUnits,
+            marginOfSafety: marginOfSafety, marginOfSafetyPct: marginOfSafetyPct,
+            discountLostNOI: discountLostNOI, vacancyRentLoss: vacancyRentLoss,
+            vacancyNOILoss: vacancyNOILoss, turnoverPct: turnoverPct,
+            moveInYear1RentPct: moveInYear1RentPct,
+            profitPerUnit: N > 0 ? operatingProfit / N : null,
+            profitPerOccupiedUnit: occupiedUnits > 1e-12 ? operatingProfit / occupiedUnits : null,
+            totalCostPerUnit: N > 0 ? totalCost / N : null,
+            fixedPerUnit: N > 0 ? fixedCost / N : null,
+            payrollPerUnit: N > 0 ? payroll / N : null,
+            marketingPerUnit: N > 0 ? marketingSpend / N : null,
+            cardFeesPerUnit: N > 0 ? cardFees / N : null,
+            propertyPerUnit: N > 0 ? Pr / N : null,
+            otherPerUnit: N > 0 ? O / N : null,
+            contributionPerUnit: contributionPerOccupiedUnit != null ? (contributionPerOccupiedUnit * occShare) : null,
+            cardSharePct: cardShare * 100.0,
+            marketingSharePct: revenue > 1e-12 ? marketingSpend / revenue * 100.0 : null,
+            rentSharePct: revenue > 1e-12 ? rentRevenue / revenue * 100.0 : null,
+            ancSharePct: revenue > 1e-12 ? ancillaryRevenue / revenue * 100.0 : null,
+            propertySharePct: revenue > 1e-12 ? Pr / revenue * 100.0 : null,
+            otherSharePct: revenue > 1e-12 ? O / revenue * 100.0 : null,
+            fixedSharePct: revenue > 1e-12 ? fixedCost / revenue * 100.0 : null,
+            totalCostSharePct: revenue > 1e-12 ? totalCost / revenue * 100.0 : null,
+            annualRevenue: revenue * 12.0, annualProfit: operatingProfit * 12.0,
+            annualDiscount: discountDollars * 12.0, annualPayroll: payroll * 12.0,
+            annualFixed: fixedCost * 12.0, annualCardFees: cardFees * 12.0,
+            annualMarketing: marketingSpend * 12.0, annualProperty: Pr * 12.0,
+            annualOther: O * 12.0, annualTotalCost: totalCost * 12.0,
+            annualVacancyLoss: vacancyRentLoss * 12.0, annualAncillary: ancillaryRevenue * 12.0,
+            annualRentRevenue: rentRevenue * 12.0};
+  }
+
+  function ladderAt(M, occ){
+    var I = M.inp;
+    var A = core(I, {occ: occ});
+    var g1 = A.occupiedPct >= OCC_LINE - EPS;
+    var g2 = A.discountPct <= DISC_LINE + EPS;
+    var g3 = A.payrollShareRevPct != null && A.payrollShareRevPct <= PAY_LINE + EPS;
+    var g4 = A.costPerMoveIn <= MOVEIN_LINE + EPS;
+    var g5 = A.operatingMarginPct != null && A.operatingMarginPct >= MARGIN_LINE - EPS;
+    var clear = !!(g1 && g2 && g3 && g4 && g5);
+    var yours = Math.abs(occ - I.occupiedPct) < 1e-9;
+    var gates = (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0);
+    return {v: occ, covers: A.occupiedUnits, profit: A.operatingProfit,
+            marginPct: A.operatingMarginPct, revenue: A.revenue,
+            beTurns: A.breakEvenOccupancyPct, coversPerDay: A.occupiedUnits,
+            clear: clear, yours: yours, gates: gates, g1: g1, g2: g2, g3: g3, g4: g4, g5: g5};
+  }
+
+  function ladderOf(M){
+    if (!M.ok) return [];
+    var n = M.inp.occupiedPct;
+    var vals = LADDER_OCC.concat([n]);
+    vals = vals.filter(function(v){ return v >= 20.0 && v <= 100.0; });
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    for (var i = 0; i < vals.length; i++){
+      if (out.length && Math.abs(vals[i] - out[out.length - 1].v) < 1e-9) continue;
+      out.push(ladderAt(M, vals[i]));
+    }
+    return out;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M);
+      M.ladder = []; M.ledger = []; M.levers = []; M.unitRows = [];
+      return M;
+    }
+    for (var i = 0; i < FIELD_IDS.length; i++){
+      var k = FIELD_IDS[i], v = inp[k];
+      if (typeof v !== 'number' || !isFinite(v)) return bad();
+    }
+    for (var j = 0; j < FIELD_IDS.length; j++){
+      var k2 = FIELD_IDS[j], v2 = inp[k2];
+      if (v2 > MAXV[k2] + 1e-9 || v2 < MINV[k2] - 1e-9) return bad();
+    }
+    if (Math.abs(inp.units - Math.round(inp.units)) > 1e-9) return bad();
+
+    var I = {};
+    for (var m = 0; m < FIELD_IDS.length; m++) I[FIELD_IDS[m]] = inp[FIELD_IDS[m]];
+    M.inp = I;
+
+    var units = Math.round(I.units);
+    var occupiedPct = I.occupiedPct, avgRent = I.avgRent, discountPct = I.discountPct;
+    var ancillaryPerUnit = I.ancillaryPerUnit, cardFeePct = I.cardFeePct;
+    var moveInsPerMonth = I.moveInsPerMonth, costPerMoveIn = I.costPerMoveIn;
+    var payrollPerMonth = I.payrollPerMonth, payrollLoadPct = I.payrollLoadPct;
+    var propertyPerMonth = I.propertyPerMonth, otherPerMonth = I.otherPerMonth;
+
+    var A = core(I, {});
+    var occupiedUnits = A.occupiedUnits, revenue = A.revenue, fixedCost = A.fixedCost;
+    var totalCost = A.totalCost, operatingProfit = A.operatingProfit;
+    var operatingMarginPct = A.operatingMarginPct, costRatioPct = A.costRatioPct;
+    var payrollShareRevPct = A.payrollShareRevPct, breakEvenRevenue = A.breakEvenRevenue;
+    var breakEvenOccupiedUnits = A.breakEvenOccupiedUnits, breakEvenOccupancyPct = A.breakEvenOccupancyPct;
+    var marginOfSafety = A.marginOfSafety, marketingSpend = A.marketingSpend;
+    var payroll = A.payroll, cardFees = A.cardFees;
+
+    var d = discountPct / 100.0, m_frac = MARGIN_LINE / 100.0, c = cardFeePct / 100.0;
+    var k_margin = 1.0 - c - m_frac;
+
+    // gate 1: occupancy >= 85%
+    var occGapPoints = Math.max(0.0, OCC_LINE - occupiedPct);
+    var AT_OCC = occupiedPct < OCC_LINE - EPS ? core(I, {occ: OCC_LINE}) : null;
+
+    // gate 2: concessions <= 8%
+    var discountGapPoints = Math.max(0.0, discountPct - DISC_LINE);
+    var AT_DISCOUNT = discountPct > DISC_LINE + EPS ? core(I, {disc: DISC_LINE}) : null;
+
+    // gate 3: payroll <= 12% of revenue
+    var payrollGapPoints = payrollShareRevPct == null ? 0.0 : Math.max(0.0, payrollShareRevPct - PAY_LINE);
+    var payrollAtPayrollLine = null, AT_PAYROLL = null;
+    if (payrollShareRevPct != null && payrollShareRevPct > PAY_LINE + EPS && revenue > 1e-12){
+      payrollAtPayrollLine = revenue * PAY_LINE / 100.0;
+      AT_PAYROLL = core(I, {pay: payrollAtPayrollLine / (1.0 + payrollLoadPct / 100.0)});
+    }
+
+    // gate 4: cost a move-in <= $100
+    var moveInGapDollars = Math.max(0.0, costPerMoveIn - MOVEIN_LINE);
+    var AT_MOVEIN = costPerMoveIn > MOVEIN_LINE + EPS ? core(I, {cpm: MOVEIN_LINE}) : null;
+
+    // gate 5: operating margin >= 50%
+    var marginGapPoints = operatingMarginPct == null ? 0.0 : Math.max(0.0, MARGIN_LINE - operatingMarginPct);
+
+    // levers at the 50% operating margin line
+    var allowedFixed = revenue * k_margin;
+    var requiredRevenue = k_margin > 1e-12 ? (fixedCost / k_margin) : null;
+    var minRentAtMarginLine = null, minEffectiveRentAtMarginLine = null, maxDiscountAtMarginLine = null;
+    if (requiredRevenue != null && occupiedUnits > 1e-12){
+      var per_occ_req = requiredRevenue / occupiedUnits;
+      minRentAtMarginLine = (1.0 - d) > 1e-12 ? ((per_occ_req - ancillaryPerUnit) / (1.0 - d)) : null;
+      if (minRentAtMarginLine != null){
+        minEffectiveRentAtMarginLine = minRentAtMarginLine * (1.0 - d);
+        if (avgRent > 1e-12){
+          maxDiscountAtMarginLine = (1.0 - (per_occ_req - ancillaryPerUnit) / avgRent) * 100.0;
+          maxDiscountAtMarginLine = Math.max(0.0, Math.min(40.0, maxDiscountAtMarginLine));
+        }
+      }
+    }
+    var minOccupancyAtMarginLine = null;
+    var rev_per_occ_as_entered = avgRent * (1.0 - d) + ancillaryPerUnit;
+    if (requiredRevenue != null && rev_per_occ_as_entered > 1e-12 && units > 0){
+      minOccupancyAtMarginLine = Math.max(0.0, Math.min(100.0, requiredRevenue / rev_per_occ_as_entered / units * 100.0));
+    }
+    var maxPayrollAtMarginLine = Math.max(0.0, allowedFixed - propertyPerMonth - otherPerMonth - marketingSpend);
+    var maxCostPerMoveInAtMarginLine = null;
+    if (moveInsPerMonth > 1e-12){
+      maxCostPerMoveInAtMarginLine = Math.max(0.0, (allowedFixed - payroll - propertyPerMonth - otherPerMonth) / moveInsPerMonth);
+    }
+    var maxPropertyAtMarginLine = Math.max(0.0, allowedFixed - payroll - otherPerMonth - marketingSpend);
+    var maxFixedAtMarginLine = Math.max(0.0, allowedFixed);
+
+    var occ85 = units * OCC_LINE / 100.0;
+    var minRentAtOccLine = null;
+    if (requiredRevenue != null && occ85 > 1e-12){
+      minRentAtOccLine = (1.0 - d) > 1e-12 ? ((requiredRevenue / occ85 - ancillaryPerUnit) / (1.0 - d)) : null;
+    }
+    var rev85 = occ85 * rev_per_occ_as_entered;
+    var maxFixedAtOccLine = Math.max(0.0, rev85 * k_margin);
+    var minRentAtDiscountLine = null;
+    if (requiredRevenue != null && occupiedUnits > 1e-12){
+      minRentAtDiscountLine = (requiredRevenue / occupiedUnits - ancillaryPerUnit) / (1.0 - DISC_LINE / 100.0);
+    }
+    var revDisc = occupiedUnits * (avgRent * (1.0 - DISC_LINE / 100.0) + ancillaryPerUnit);
+    var maxFixedAtDiscountLine = Math.max(0.0, revDisc * k_margin);
+
+    var g1 = occupiedPct >= OCC_LINE - EPS;
+    var g2 = discountPct <= DISC_LINE + EPS;
+    var g3 = payrollShareRevPct != null && payrollShareRevPct <= PAY_LINE + EPS;
+    var g4 = costPerMoveIn <= MOVEIN_LINE + EPS;
+    var g5 = operatingMarginPct != null && operatingMarginPct >= MARGIN_LINE - EPS;
+
+    var AT_MARGIN = null;
+    if (operatingMarginPct != null && operatingMarginPct < MARGIN_LINE - EPS && minRentAtMarginLine != null){
+      AT_MARGIN = core(I, {rent: minRentAtMarginLine});
+    }
+
+    M.units = units; M.occupiedPct = occupiedPct; M.avgRent = avgRent; M.discountPct = discountPct;
+    M.ancillaryPerUnit = ancillaryPerUnit; M.cardFeePct = cardFeePct;
+    M.moveInsPerMonth = moveInsPerMonth; M.costPerMoveIn = costPerMoveIn;
+    M.payrollPerMonth = payrollPerMonth; M.payrollLoadPct = payrollLoadPct;
+    M.propertyPerMonth = propertyPerMonth; M.otherPerMonth = otherPerMonth;
+    M.occShare = A.occShare; M.discShare = A.discShare; M.cardShare = A.cardShare;
+    M.occupiedUnits = occupiedUnits; M.vacantUnits = A.vacantUnits;
+    M.grossPotentialRent = A.grossPotentialRent; M.inPlaceGross = A.inPlaceGross;
+    M.discountDollars = A.discountDollars; M.rentRevenue = A.rentRevenue;
+    M.effectiveRent = A.effectiveRent; M.ancillaryRevenue = A.ancillaryRevenue;
+    M.revenue = revenue; M.revenuePerOccupiedUnit = A.revenuePerOccupiedUnit;
+    M.revenuePerUnit = A.revenuePerUnit; M.economicOccupancyPct = A.economicOccupancyPct;
+    M.cardFees = cardFees; M.marketingSpend = marketingSpend;
+    M.loadedPayrollRate = A.loadedPayrollRate; M.payroll = payroll;
+    M.fixedCost = fixedCost; M.totalCost = totalCost;
+    M.operatingProfit = operatingProfit; M.operatingMarginPct = operatingMarginPct;
+    M.costRatioPct = costRatioPct; M.payrollShareRevPct = payrollShareRevPct;
+    M.contributionPerOccupiedUnit = A.contributionPerOccupiedUnit;
+    M.breakEvenRevenue = breakEvenRevenue; M.breakEvenOccupiedUnits = breakEvenOccupiedUnits;
+    M.breakEvenOccupancyPct = breakEvenOccupancyPct; M.breakEvenRent = A.breakEvenRent;
+    M.headroomOccupiedPct = A.headroomOccupiedPct; M.headroomUnits = A.headroomUnits;
+    M.marginOfSafety = marginOfSafety; M.marginOfSafetyPct = A.marginOfSafetyPct;
+    M.discountLostNOI = A.discountLostNOI; M.vacancyRentLoss = A.vacancyRentLoss;
+    M.vacancyNOILoss = A.vacancyNOILoss; M.turnoverPct = A.turnoverPct;
+    M.moveInYear1RentPct = A.moveInYear1RentPct;
+    M.profitPerUnit = A.profitPerUnit; M.profitPerOccupiedUnit = A.profitPerOccupiedUnit;
+    M.totalCostPerUnit = A.totalCostPerUnit; M.fixedPerUnit = A.fixedPerUnit;
+    M.payrollPerUnit = A.payrollPerUnit; M.marketingPerUnit = A.marketingPerUnit;
+    M.cardFeesPerUnit = A.cardFeesPerUnit; M.propertyPerUnit = A.propertyPerUnit;
+    M.otherPerUnit = A.otherPerUnit; M.contributionPerUnit = A.contributionPerUnit;
+    M.cardSharePct = A.cardSharePct; M.marketingSharePct = A.marketingSharePct;
+    M.rentSharePct = A.rentSharePct; M.ancSharePct = A.ancSharePct;
+    M.propertySharePct = A.propertySharePct; M.otherSharePct = A.otherSharePct;
+    M.fixedSharePct = A.fixedSharePct; M.totalCostSharePct = A.totalCostSharePct;
+    M.annualRevenue = A.annualRevenue; M.annualProfit = A.annualProfit;
+    M.annualDiscount = A.annualDiscount; M.annualPayroll = A.annualPayroll;
+    M.annualFixed = A.annualFixed; M.annualCardFees = A.annualCardFees;
+    M.annualMarketing = A.annualMarketing; M.annualProperty = A.annualProperty;
+    M.annualOther = A.annualOther; M.annualTotalCost = A.annualTotalCost;
+    M.annualVacancyLoss = A.annualVacancyLoss; M.annualAncillary = A.annualAncillary;
+    M.annualRentRevenue = A.annualRentRevenue;
+    M.occGapPoints = occGapPoints; M.discountGapPoints = discountGapPoints;
+    M.payrollGapPoints = payrollGapPoints; M.moveInGapDollars = moveInGapDollars;
+    M.marginGapPoints = marginGapPoints;
+    M.atOccProfit = AT_OCC ? AT_OCC.operatingProfit : null;
+    M.atOccMarginPct = AT_OCC ? AT_OCC.operatingMarginPct : null;
+    M.atOccRevenue = AT_OCC ? AT_OCC.revenue : null;
+    M.atOccUnits = AT_OCC ? AT_OCC.occupiedUnits : null;
+    M.atDiscountProfit = AT_DISCOUNT ? AT_DISCOUNT.operatingProfit : null;
+    M.atDiscountMarginPct = AT_DISCOUNT ? AT_DISCOUNT.operatingMarginPct : null;
+    M.atDiscountRevenue = AT_DISCOUNT ? AT_DISCOUNT.revenue : null;
+    M.atDiscountDollars = AT_DISCOUNT ? AT_DISCOUNT.discountDollars : null;
+    M.payrollAtPayrollLine = payrollAtPayrollLine;
+    M.atPayrollProfit = AT_PAYROLL ? AT_PAYROLL.operatingProfit : null;
+    M.atPayrollMarginPct = AT_PAYROLL ? AT_PAYROLL.operatingMarginPct : null;
+    M.atMoveInProfit = AT_MOVEIN ? AT_MOVEIN.operatingProfit : null;
+    M.atMoveInMarginPct = AT_MOVEIN ? AT_MOVEIN.operatingMarginPct : null;
+    M.atMoveInMarketing = AT_MOVEIN ? AT_MOVEIN.marketingSpend : null;
+    M.minRentAtMarginLine = minRentAtMarginLine;
+    M.minEffectiveRentAtMarginLine = minEffectiveRentAtMarginLine;
+    M.minOccupancyAtMarginLine = minOccupancyAtMarginLine;
+    M.maxDiscountAtMarginLine = maxDiscountAtMarginLine;
+    M.maxPayrollAtMarginLine = maxPayrollAtMarginLine;
+    M.maxCostPerMoveInAtMarginLine = maxCostPerMoveInAtMarginLine;
+    M.maxPropertyAtMarginLine = maxPropertyAtMarginLine;
+    M.maxFixedAtMarginLine = maxFixedAtMarginLine;
+    M.minRentAtOccLine = minRentAtOccLine;
+    M.maxFixedAtOccLine = maxFixedAtOccLine;
+    M.minRentAtDiscountLine = minRentAtDiscountLine;
+    M.maxFixedAtDiscountLine = maxFixedAtDiscountLine;
+    M.atMarginRentProfit = AT_MARGIN ? AT_MARGIN.operatingProfit : null;
+    M.atMarginRentMarginPct = AT_MARGIN ? AT_MARGIN.operatingMarginPct : null;
+    M.g1 = g1; M.g2 = g2; M.g3 = g3; M.g4 = g4; M.g5 = g5;
+    M.gates = (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0);
+    M.ladder = ladderOf(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    M.ledger = ledgerRows(M);
+    M.levers = leverRows(M);
+    M.unitRows = unitRows(M);
+    return M;
+  }
+
+  // ------------------------------------------------------------------ tables
+  function shareOf(M, x){
+    var base = M.revenue;
+    if (x == null || base == null || base <= 1e-12) return '—';
+    return p1(x / base * 100.0, 1);
+  }
+
+  function ledgerRows(M){
+    if (!M.ok) return [];
+    var I = M.inp, N = M.units;
+    function per(v){ return N > 1e-12 && v != null ? usd(v / N, 2) : '—'; }
+    var opCost = M.totalCost;
+    return [
+      ['Card fees — ' + p1(I.cardFeePct, 1) + ' of ' + usd(M.revenue, 2) + ' of revenue',
+       usd(M.cardFees, 2), per(M.cardFees), shareOf(M, M.cardFees), 'cut'],
+      ['Marketing — ' + numg(I.moveInsPerMonth, 0) + ' move-ins × ' + usd(I.costPerMoveIn, 2) + ' a move-in',
+       usd(M.marketingSpend, 2), per(M.marketingSpend), shareOf(M, M.marketingSpend), 'cut'],
+      ['Payroll — ' + usd(I.payrollPerMonth, 2) + ' a month + ' + p1(I.payrollLoadPct, 1) + ' load',
+       usd(M.payroll, 2), per(M.payroll), shareOf(M, M.payroll), 'cut'],
+      ['Property tax, insurance, utilities & repairs — fixed a month',
+       usd(I.propertyPerMonth, 2), per(I.propertyPerMonth), shareOf(M, I.propertyPerMonth), 'cut'],
+      ['Other fixed — admin, software, security, land lease',
+       usd(I.otherPerMonth, 2), per(I.otherPerMonth), shareOf(M, I.otherPerMonth), 'cut'],
+      ['Operating cost — card fees + marketing + payroll + property + other fixed',
+       usd(opCost, 2), per(opCost), shareOf(M, opCost), 'cut'],
+      ['Revenue — rent revenue ' + usd(M.rentRevenue, 2) + ' + ancillary ' + usd(M.ancillaryRevenue, 2),
+       usd(M.revenue, 2), per(M.revenue), shareOf(M, M.revenue), 'base'],
+      ['Operating profit a month — revenue − operating cost',
+       usd(M.operatingProfit, 2), per(M.operatingProfit), shareOf(M, M.operatingProfit), 'net'],
+      ['Memo: Operating profit a year — 12 × the month',
+       usd(M.annualProfit, 2), per(M.annualProfit), shareOf(M, M.operatingProfit), 'base'],
+      ['Memo: Rent revenue — ' + numg(M.occupiedUnits, 1) + ' occupied units × ' +
+       usd(M.effectiveRent, 2) + ' effective rent',
+       usd(M.rentRevenue, 2), per(M.rentRevenue), shareOf(M, M.rentRevenue), 'base'],
+      ['Memo: In-place gross rent — ' + numg(M.occupiedUnits, 1) + ' occupied units × ' +
+       usd(I.avgRent, 2) + ' average rent',
+       usd(M.inPlaceGross, 2), per(M.inPlaceGross), shareOf(M, M.inPlaceGross), 'base'],
+      ['Memo: Concessions & discounts — ' + p1(I.discountPct, 1) + ' of in-place gross rent',
+       usd(M.discountDollars, 2), per(M.discountDollars), shareOf(M, M.discountDollars), 'base'],
+      ['Memo: Ancillary revenue — ' + usd(I.ancillaryPerUnit, 2) + ' × ' + numg(M.occupiedUnits, 1) +
+       ' occupied units',
+       usd(M.ancillaryRevenue, 2), per(M.ancillaryRevenue), shareOf(M, M.ancillaryRevenue), 'base'],
+      ['Memo: Gross potential rent — ' + ints(N) + ' ' + unitw(N) + ' × ' + usd(I.avgRent, 2) +
+       ' at 100% occupied',
+       usd(M.grossPotentialRent, 2), per(M.grossPotentialRent), shareOf(M, M.grossPotentialRent), 'base'],
+      ['Memo: Vacant units at street rent — ' + numg(M.vacantUnits, 1) + ' vacant units × ' +
+       usd(M.effectiveRent, 2),
+       usd(M.vacancyRentLoss, 2), per(M.vacancyRentLoss), shareOf(M, M.vacancyRentLoss), 'base'],
+      ['Memo: Break-even revenue — ' + (M.breakEvenOccupiedUnits != null
+         ? (numg(M.breakEvenOccupiedUnits, 1) + ' occupied units at ' + p1(M.breakEvenOccupancyPct, 1) + ' occupancy')
+         : 'no break-even: card fees take the whole contribution'),
+       M.breakEvenRevenue != null ? usd(M.breakEvenRevenue, 2) : '—',
+       M.breakEvenRevenue != null ? usd(M.breakEvenRevenue / N, 2) : '—',
+       M.breakEvenRevenue != null ? shareOf(M, M.breakEvenRevenue) : '—', 'base'],
+      ['Memo: Margin of safety — revenue above break-even',
+       M.marginOfSafety != null ? usd(M.marginOfSafety, 2) : '—',
+       M.marginOfSafety != null ? usd(M.marginOfSafety / N, 2) : '—',
+       M.marginOfSafety != null ? shareOf(M, M.marginOfSafety) : '—', 'net'],
+      ['Memo: Annual revenue — 12 × the month',
+       usd(M.annualRevenue, 2), per(M.annualRevenue), shareOf(M, M.revenue), 'base'],
+      ['Memo: Annual operating cost — 12 × the month',
+       usd(M.annualTotalCost, 2), per(M.annualTotalCost), shareOf(M, M.totalCost), 'base'],
+      ['Memo: Annual payroll — 12 × the month',
+       usd(M.annualPayroll, 2), per(M.annualPayroll), shareOf(M, M.payroll), 'base']
+    ];
+  }
+
+  function lbl(v, fn){ return v != null ? fn(v) : 'none'; }
+
+  function leverRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    function u(v){ return usd(v, 2); }
+    function pc(v){ return p1(v, 2); }
+    return [
+      ['Min average rent at the 50% margin line', lbl(M.minRentAtMarginLine, u), u(I.avgRent)],
+      ['Min effective rent at the 50% margin line', lbl(M.minEffectiveRentAtMarginLine, u), u(M.effectiveRent)],
+      ['Min occupancy at the 50% margin line', lbl(M.minOccupancyAtMarginLine, pc), pc(I.occupiedPct)],
+      ['Max concessions at the 50% margin line', lbl(M.maxDiscountAtMarginLine, pc), pc(I.discountPct)],
+      ['Max loaded payroll a month at the 50% margin line', lbl(M.maxPayrollAtMarginLine, u), u(M.payroll)],
+      ['Max cost a move-in at the 50% margin line', lbl(M.maxCostPerMoveInAtMarginLine, u), u(I.costPerMoveIn)],
+      ['Max property cost a month at the 50% margin line', lbl(M.maxPropertyAtMarginLine, u), u(I.propertyPerMonth)],
+      ['Max fixed cost a month at the 50% margin line', lbl(M.maxFixedAtMarginLine, u), u(M.fixedCost)],
+      ['Min average rent at the 85% occupancy line', lbl(M.minRentAtOccLine, u), u(I.avgRent)],
+      ['Max fixed cost a month at the 85% occupancy line', lbl(M.maxFixedAtOccLine, u), u(M.fixedCost)],
+      ['Min average rent at the 8% concession line', lbl(M.minRentAtDiscountLine, u), u(I.avgRent)],
+      ['Max fixed cost a month at the 8% concession line', lbl(M.maxFixedAtDiscountLine, u), u(M.fixedCost)]
+    ];
+  }
+
+  function unitRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    var r1 = numg(M.occupiedUnits, 1) + ' of ' + ints(M.units) + ' ' + unitw(M.units) + ' occupied (' +
+      p1(I.occupiedPct, 2) + ' — ' + numg(M.vacantUnits, 1) + ' vacant); economic occupancy ' +
+      p1(M.economicOccupancyPct, 2) + ' of ' + usd(M.grossPotentialRent, 2) +
+      ' gross potential rent; in-place gross rent ' + usd(M.inPlaceGross, 2) + ' − ' +
+      usd(M.discountDollars, 2) + ' concessions = ' + usd(M.rentRevenue, 2) + ' rent revenue';
+    var r2 = 'average rent ' + usd(I.avgRent, 2) + ' × (1 − ' + p1(I.discountPct, 2) + ') = ' +
+      usd(M.effectiveRent, 2) + ' effective rent; ' + numg(M.occupiedUnits, 1) +
+      ' occupied units × ' + usd(I.avgRent, 2) + ' = ' + usd(M.inPlaceGross, 2) +
+      ' in-place gross rent; concessions ' + p1(I.discountPct, 2) + ' = ' + usd(M.discountDollars, 2) +
+      ' a month (' + usd(M.annualDiscount, 2) + ' a year)';
+    var r3 = numg(M.occupiedUnits, 1) + ' occupied units × ' + usd(I.ancillaryPerUnit, 2) + ' = ' +
+      usd(M.ancillaryRevenue, 2) + ' ancillary revenue (' + p1(M.ancSharePct, 2) + ' of revenue); rent ' +
+      usd(M.rentRevenue, 2) + ' + ancillary ' + usd(M.ancillaryRevenue, 2) + ' = ' +
+      usd(M.revenue, 2) + ' revenue; card fees ' + p1(I.cardFeePct, 1) + ' = ' +
+      usd(M.cardFees, 2) + '; revenue ' + usd(M.revenuePerUnit, 2) + ' a unit, ' +
+      usd(M.revenuePerOccupiedUnit, 2) + ' an occupied unit';
+    var r4 = usd(I.payrollPerMonth, 2) + ' a month + ' + p1(I.payrollLoadPct, 1) + ' load = ' +
+      usd(M.payroll, 2) + ' loaded payroll; ' + p1(M.payrollShareRevPct, 2) + ' of revenue, ' +
+      usd(M.payrollPerUnit, 2) + ' a unit, ' +
+      usd(M.payroll / M.occupiedUnits, 2) + ' an occupied unit; payroll is fixed — it stays at ' +
+      usd(M.payroll, 2) + ' a month whether the units are full or empty';
+    var r5 = numg(I.moveInsPerMonth, 0) + ' move-ins a month × ' + usd(I.costPerMoveIn, 2) + ' = ' +
+      usd(M.marketingSpend, 2) + ' marketing (' + p1(M.marketingSharePct, 2) + ' of revenue); turnover ' +
+      p1(M.turnoverPct, 2) + ' of occupied units a month; a move-in costs ' + usd(I.costPerMoveIn, 2) +
+      ' = ' + p1(M.moveInYear1RentPct, 2) + ' of the ' + usd(M.effectiveRent * 12.0, 2) +
+      ' first-year rent of one unit';
+    var r6 = 'property tax, insurance, utilities & repairs ' + usd(I.propertyPerMonth, 2) + ' + other fixed ' +
+      usd(I.otherPerMonth, 2) + ' = ' + usd(M.propertyPerMonth + M.otherPerMonth, 2) + ' (' +
+      p1(M.propertySharePct + M.otherSharePct, 2) + ' of revenue, ' +
+      usd(M.propertyPerUnit + M.otherPerUnit, 2) + ' a unit)';
+    var r7 = usd(M.payroll, 2) + ' payroll + ' + usd(M.marketingSpend, 2) + ' marketing + ' +
+      usd(I.propertyPerMonth, 2) + ' property + ' + usd(I.otherPerMonth, 2) + ' other = ' +
+      usd(M.fixedCost, 2) + ' fixed cost; + ' + usd(M.cardFees, 2) + ' card fees = ' +
+      usd(M.totalCost, 2) + ' operating cost; ' + usd(M.revenue, 2) + ' revenue − ' +
+      usd(M.totalCost, 2) + ' = ' + usd(M.operatingProfit, 2) + ' operating profit = ' +
+      p1(M.operatingMarginPct, 2) + ' of revenue (cost ratio ' + p1(M.costRatioPct, 2) + '); ' +
+      usd(M.profitPerUnit, 2) + ' a unit, ' + usd(M.profitPerOccupiedUnit, 2) + ' an occupied unit; ' +
+      usd(M.annualProfit, 2) + ' a year';
+    var r8;
+    if (M.breakEvenOccupiedUnits == null){
+      r8 = 'no break-even: card fees take the whole contribution against ' + usd(M.fixedCost, 2) +
+        ' of fixed cost a month';
+    } else {
+      r8 = 'break-even revenue ' + usd(M.breakEvenRevenue, 2) + ' = ' + numg(M.breakEvenOccupiedUnits, 1) +
+        ' occupied units at ' + p1(M.breakEvenOccupancyPct, 2) + ' occupancy; a ' +
+        usd(M.breakEvenRent, 2) + ' average rent at ' + numg(M.occupiedUnits, 1) +
+        ' occupied units is break-even; you run ' + p1(I.occupiedPct, 2) + ' — ' +
+        numg(M.headroomOccupiedPct, 1) + ' points of headroom, ' + numg(M.headroomUnits, 1) +
+        ' occupied units, ' + usd(M.marginOfSafety, 2) + ' of revenue above break-even';
+    }
+    var r9 = 'revenue ' + usd(M.revenuePerOccupiedUnit, 2) + ' an occupied unit less ' +
+      p1(I.cardFeePct, 1) + ' card fees = ' + usd(M.contributionPerOccupiedUnit, 2) +
+      ' contribution an occupied unit (' + usd(M.contributionPerUnit, 2) + ' a unit); ' +
+      usd(M.breakEvenRevenue, 2) + ' break-even revenue ÷ ' + usd(M.revenuePerOccupiedUnit, 2) +
+      ' = ' + numg(M.breakEvenOccupiedUnits, 1) + ' occupied units; a ' + usd(M.breakEvenRent, 2) +
+      ' average rent at ' + numg(M.occupiedUnits, 1) + ' occupied units is break-even at ' +
+      p1(I.discountPct, 1) + ' concessions (you charge ' + usd(I.avgRent, 2) + ')';
+    var r10 = 'revenue a year ' + usd(M.annualRevenue, 2) + '; operating profit a year ' +
+      usd(M.annualProfit, 2) + '; concessions a year ' + usd(M.annualDiscount, 2) +
+      '; payroll a year ' + usd(M.annualPayroll, 2) + '; card fees a year ' +
+      usd(M.annualCardFees, 2) + '; marketing a year ' + usd(M.annualMarketing, 2) +
+      '; vacant-unit rent at street rates a year ' + usd(M.annualVacancyLoss, 2);
+    var r11 = 'occupancy ' + p1(M.occupiedPct, 2) + ' vs 85% · concessions ' + p1(M.discountPct, 2) +
+      ' vs 8% · payroll ' + p1(M.payrollShareRevPct, 2) + ' of revenue vs 12% · cost a move-in ' +
+      usd(M.costPerMoveIn, 2) + ' vs $100 · operating margin ' + p1(M.operatingMarginPct, 2) + ' vs 50%';
+    return [
+      ['Units, occupancy & occupied units', r1],
+      ['Average rent, concessions & effective rent', r2],
+      ['Ancillary revenue, card fees & revenue', r3],
+      ['Payroll & load', r4],
+      ['Marketing, move-ins & turnover', r5],
+      ['Property cost & other fixed', r6],
+      ['Fixed cost, operating cost & margin', r7],
+      ['Break-even revenue, occupied units & occupancy', r8],
+      ['Contribution an occupied unit & break-even rent', r9],
+      ['The year: revenue, profit, concessions, payroll', r10],
+      ['The five gates', r11]
+    ];
+  }
+
+  // ------------------------------------------------------------------ verdict, fix, checklist
+  function classify(M){
+    if (!M.ok){
+      M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var v;
+    if (!M.g1){
+      v = {pill: 'OCCUPANCY BELOW THE LINE — ' + p1(M.occupiedPct, 2) + ' OF UNITS OCCUPIED vs THE 85% LINE · ' +
+                 num(M.occGapPoints, 2) + ' ' + pointw(M.occGapPoints).toUpperCase() + ' SHORT',
+           cls: 'pill--bad', key: 'lowOcc'};
+    } else if (!M.g2){
+      v = {pill: 'CONCESSIONS TOO DEEP — ' + p1(M.discountPct, 2) + ' OFF IN-PLACE RENT vs THE 8% LINE · ' +
+                 num(M.discountGapPoints, 2) + ' ' + pointw(M.discountGapPoints).toUpperCase() + ' OVER',
+           cls: 'pill--bad', key: 'highDiscount'};
+    } else if (!M.g3){
+      v = {pill: 'PAYROLL TOO HIGH — ' + p1(M.payrollShareRevPct, 2) + ' OF REVENUE vs THE 12% LINE · ' +
+                 num(M.payrollGapPoints, 2) + ' ' + pointw(M.payrollGapPoints).toUpperCase() + ' OVER',
+           cls: 'pill--bad', key: 'highPayroll'};
+    } else if (!M.g4){
+      v = {pill: 'COST A MOVE-IN TOO HIGH — ' + usd(M.costPerMoveIn, 2) + ' A MOVE-IN vs THE $100 LINE · ' +
+                 usd(M.moveInGapDollars, 2) + ' OVER',
+           cls: 'pill--bad', key: 'highMarketing'};
+    } else if (!M.g5){
+      v = {pill: 'MARGIN TOO THIN — ' + p1(M.operatingMarginPct, 2) + ' OF REVENUE vs THE 50% LINE · ' +
+                 num(M.marginGapPoints, 2) + ' ' + pointw(M.marginGapPoints).toUpperCase() + ' SHORT',
+           cls: 'pill--bad', key: 'thinMargin'};
+    } else {
+      v = {pill: 'CLEARS THE LINE — ' + usd(M.operatingProfit, 0) + ' PROFIT A MONTH · ' +
+                 p1(M.operatingMarginPct, 2) + ' MARGIN · ' + p1(M.breakEvenOccupancyPct, 2) +
+                 ' BREAK-EVEN OCCUPANCY',
+           cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v;
+    M.classKey = v.key;
+    return v;
+  }
+
+  function oPct(v, d){ if (d == null) d = 2; return v != null ? p1(v, d) : 'none'; }
+  function oUsd(v, d){ if (d == null) d = 2; return v != null ? usd(v, d) : 'none'; }
+  function oNum(v, d){ if (d == null) d = 2; return v != null ? num(v, d) : 'none'; }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the twelve inputs — units, occupancy, average rent, concessions, ancillary a unit, card fee, move-ins, cost a move-in, payroll, payroll load, property cost and other fixed cost',
+        text: 'Enter the rentable units at the facility (whole), the share of units occupied (%), the in-place average rent a unit a month ($), the average concession, first-month-free and street-to-in-place discount off in-place rent (%), tenant insurance, admin fees and locks a month an occupied unit ($), payment processing as a share of revenue (%), new rentals (move-ins) a month, advertising and referral cost per new rental ($), on-site facility payroll a month ($), employer payroll load (%), property tax, insurance, utilities and repairs a month ($) and other fixed cost a month ($).',
+        watch: WATCH};
+    }
+    if (k === 'lowOcc'){
+      return {tag: 'FIX #1 · GET OCCUPANCY FROM ' + p1(I.occupiedPct, 2) + ' TO 85% OF UNITS OR MORE — ' +
+                   num(M.occGapPoints, 2) + ' ' + pointw(M.occGapPoints) + ' SHORT',
+        pillCls: 'pill--bad',
+        title: 'Occupancy is ' + p1(I.occupiedPct, 2) + ' — ' +
+               num(M.occGapPoints, 2) + ' ' + pointw(M.occGapPoints) + ' short of the 85% line',
+        text: 'The facility runs ' + numg(M.occupiedUnits, 1) + ' occupied ' + unitw(M.occupiedUnits) +
+              ' of ' + ints(M.units) + ' at ' + p1(I.occupiedPct, 2) + ' occupancy: ' +
+              usd(M.rentRevenue, 2) + ' of rent revenue plus ' + usd(M.ancillaryRevenue, 2) +
+              ' of ancillary revenue = ' + usd(M.revenue, 2) + ', leaving ' +
+              usd(M.operatingProfit, 2) + ' of operating profit (' + p1(M.operatingMarginPct, 2) +
+              ' margin). At the 85% line the facility holds ' + numg(M.atOccUnits, 1) + ' occupied ' +
+              unitw(M.atOccUnits) + ' and collects ' + oUsd(M.atOccRevenue, 2) + ', keeping ' +
+              oUsd(M.atOccProfit, 2) + ' — ' + oPct(M.atOccMarginPct) + ' margin. Physical ' +
+              'occupancy is the demand you actually captured: every point is ' + numg(M.units * 0.01, 1) +
+              ' ' + unitw(M.units * 0.01) + ' = ' +
+              usd(M.units * 0.01 * (I.avgRent * (1.0 - I.discountPct / 100.0) + I.ancillaryPerUnit), 2) +
+              ' of revenue a month. Street-rate pricing on the next 15 units, a move-in special that expires ' +
+              'rather than a standing discount, and a waitlist on Google Business Profile, the facility website ' +
+              'and the listing sites close the gap before any new build does.',
+        watch: WATCH};
+    }
+    if (k === 'highDiscount'){
+      return {tag: 'FIX #1 · GET CONCESSIONS FROM ' + p1(I.discountPct, 2) + ' TO 8% OF IN-PLACE GROSS RENT OR LESS — ' +
+                   num(M.discountGapPoints, 2) + ' ' + pointw(M.discountGapPoints) + ' OVER THE LINE',
+        pillCls: 'pill--bad',
+        title: 'Concessions take ' + p1(I.discountPct, 2) + ' off in-place rent — ' +
+               num(M.discountGapPoints, 2) + ' ' + pointw(M.discountGapPoints) + ' over the 8% line',
+        text: 'In-place gross rent of ' + usd(M.inPlaceGross, 2) + ' on ' + numg(M.occupiedUnits, 1) +
+              ' occupied ' + unitw(M.occupiedUnits) + ' × ' + usd(I.avgRent, 2) + ' loses ' +
+              usd(M.discountDollars, 2) + ' to concessions — ' + usd(M.discountDollars * 12.0, 2) +
+              ' a year, and ' + usd(M.discountLostNOI, 2) + ' of operating profit after card fees — ' +
+              'and the effective rent falls to ' + usd(M.effectiveRent, 2) + '. Revenue is ' +
+              usd(M.revenue, 2) + ' and operating profit is ' + usd(M.operatingProfit, 2) +
+              ' (' + p1(M.operatingMarginPct, 2) + ' margin). At 8% the same occupied units keep ' +
+              oUsd(M.atDiscountDollars, 2) + ' of concessions and operating profit is ' +
+              oUsd(M.atDiscountProfit, 2) + ' — ' + oPct(M.atDiscountMarginPct) + ' margin. ' +
+              'Mail the street rate on every new rental and make a first-month-free move-in special a dated ' +
+              'acquisition cost that steps to street when the lease starts, not a standing rate; raise the ' +
+              'in-place rent every year and track effective rent and economic occupancy as reports of their own, ' +
+              'not the street rate on the sign.',
+        watch: WATCH};
+    }
+    if (k === 'highPayroll'){
+      return {tag: 'FIX #1 · GET PAYROLL FROM ' + p1(M.payrollShareRevPct, 2) + ' TO 12% OF REVENUE OR LESS — ' +
+                   num(M.payrollGapPoints, 2) + ' ' + pointw(M.payrollGapPoints) + ' OVER THE LINE',
+        pillCls: 'pill--bad',
+        title: 'Payroll is ' + p1(M.payrollShareRevPct, 2) + ' of revenue — ' +
+               num(M.payrollGapPoints, 2) + ' ' + pointw(M.payrollGapPoints) + ' over the 12% line',
+        text: 'Facility payroll of ' + usd(I.payrollPerMonth, 2) + ' a month plus a ' +
+              p1(I.payrollLoadPct, 1) + ' load is ' + usd(M.loadedPayrollRate, 2) +
+              ' loaded, paid every month whether the units are rented or not = ' +
+              usd(M.payroll, 2) + ' a month (' + usd(M.payrollPerUnit, 2) + ' a unit, ' +
+              p1(M.payrollShareRevPct, 2) + ' of revenue). Operating profit is ' +
+              usd(M.operatingProfit, 2) + ' (' + p1(M.operatingMarginPct, 2) + ' margin). At the ' +
+              '12% line payroll is ' + oUsd(M.payrollAtPayrollLine, 2) + ' loaded — ' +
+              usd(M.payrollAtPayrollLine / (1.0 + I.payrollLoadPct / 100.0), 2) + ' of base pay — and operating profit is ' +
+              oUsd(M.atPayrollProfit, 2) + ' (' + oPct(M.atPayrollMarginPct) + ' margin). Put ' +
+              'the OTAs and the payment line on the phone and the portal, cut the on-site hours to the traffic ' +
+              'the facility actually has, and tie the manager bonus to economic occupancy rather than gross rent.',
+        watch: WATCH};
+    }
+    if (k === 'highMarketing'){
+      return {tag: 'FIX #1 · GET THE COST A MOVE-IN FROM ' + usd(I.costPerMoveIn, 2) + ' TO $100 OR LESS — ' +
+                   usd(M.moveInGapDollars, 2) + ' OVER THE LINE',
+        pillCls: 'pill--bad',
+        title: 'A new rental costs ' + usd(I.costPerMoveIn, 2) + ' to win — ' +
+               usd(M.moveInGapDollars, 2) + ' over the $100 line',
+        text: 'Marketing of ' + usd(M.marketingSpend, 2) + ' a month on ' + numg(I.moveInsPerMonth, 0) +
+              ' move-ins × ' + usd(I.costPerMoveIn, 2) + ' = ' + p1(M.marketingSharePct, 2) +
+              ' of revenue; turnover runs ' + p1(M.turnoverPct, 2) + ' of occupied ' +
+              unitw(M.occupiedUnits) + ' a month and a move-in costs ' + p1(M.moveInYear1RentPct, 2) +
+              ' of the ' + usd(M.effectiveRent * 12.0, 2) + ' first-year rent of one unit. Operating ' +
+              'profit is ' + usd(M.operatingProfit, 2) + ' (' + p1(M.operatingMarginPct, 2) +
+              ' margin). At the $100 line marketing is ' + oUsd(M.atMoveInMarketing, 2) +
+              ' a month and operating profit is ' + oUsd(M.atMoveInProfit, 2) + ' (' +
+              oPct(M.atMoveInMarginPct) + ' margin). Rank the sources by move-ins that stayed six ' +
+              'months or more, not by clicks: the free Google Business Profile listing, the facility\'s own ' +
+              'site, referral credits and the drive-by sign should carry the cheapest move-ins first.',
+        watch: WATCH};
+    }
+    if (k === 'thinMargin'){
+      return {tag: 'FIX #1 · GET OPERATING MARGIN FROM ' + p1(M.operatingMarginPct, 2) +
+                   ' TO 50% OF REVENUE — ' + num(M.marginGapPoints, 2) + ' ' + pointw(M.marginGapPoints) + ' SHORT',
+        pillCls: 'pill--bad',
+        title: 'Operating profit is ' + usd(M.operatingProfit, 2) + ' a month on ' +
+               usd(M.revenue, 2) + ' of revenue = ' + p1(M.operatingMarginPct, 2) +
+               ' margin against the 50% line',
+        text: 'Card fees ' + usd(M.cardFees, 2) + ', payroll ' + usd(M.payroll, 2) +
+              ', marketing ' + usd(M.marketingSpend, 2) + ' and the ' +
+              usd(I.propertyPerMonth + I.otherPerMonth, 2) + ' of property and other fixed cost ' +
+              'together take ' + p1(M.costRatioPct, 2) + ' of revenue as a cost ratio. The 50% line needs ' +
+              usd(M.revenue * MARGIN_LINE / 100.0, 2) + ' of operating profit. Three ways to close ' +
+              num(M.marginGapPoints, 2) + ' points: charge ' + oUsd(M.minRentAtMarginLine, 2) +
+              ' average rent (profit ' + oUsd(M.atMarginRentProfit, 2) + '), fill ' +
+              oPct(M.minOccupancyAtMarginLine) + ' of the units, or hold fixed cost at or under ' +
+              oUsd(M.maxFixedAtMarginLine, 0) + ' a month.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP IT — RE-RUN WHEN OCCUPANCY, CONCESSIONS, PAYROLL OR PROPERTY COST MOVE',
+      pillCls: 'pill--good',
+      title: 'Clears all five gates: ' + p1(M.occupiedPct, 2) + ' occupancy, ' + p1(M.discountPct, 2) +
+             ' concessions, ' + p1(M.payrollShareRevPct, 2) + ' payroll of revenue, ' +
+             usd(M.costPerMoveIn, 2) + ' a move-in, ' + p1(M.operatingMarginPct, 2) + ' operating margin',
+      text: 'The ' + ints(M.units) + ' ' + unitw(M.units) + ' run ' + p1(M.occupiedPct, 2) +
+            ' occupied = ' + numg(M.occupiedUnits, 1) + ' ' + unitw(M.occupiedUnits) + ' at ' +
+            usd(I.avgRent, 2) + ' less ' + p1(M.discountPct, 2) + ' = ' + usd(M.effectiveRent, 2) +
+            ' effective rent: ' + usd(M.rentRevenue, 2) + ' of rent revenue plus ' +
+            usd(M.ancillaryRevenue, 2) + ' of ancillary revenue = ' + usd(M.revenue, 2) +
+            ' of revenue. After ' + usd(M.cardFees, 2) + ' of card fees, ' + usd(M.marketingSpend, 2) +
+            ' of marketing, ' + usd(M.payroll, 2) + ' of payroll and ' +
+            usd(I.propertyPerMonth + I.otherPerMonth, 2) + ' of property and other fixed cost, ' +
+            'operating profit is ' + usd(M.operatingProfit, 2) + ' a month (' +
+            p1(M.operatingMarginPct, 2) + '), ' + usd(M.profitPerUnit, 2) + ' a unit. Break-even is ' +
+            usd(M.breakEvenRevenue, 2) + ' of revenue = ' + numg(M.breakEvenOccupiedUnits, 1) +
+            ' occupied ' + unitw(M.breakEvenOccupiedUnits) + ' (' + p1(M.breakEvenOccupancyPct, 2) +
+            ' occupancy), ' + numg(M.headroomOccupiedPct, 1) + ' points below your occupancy, with ' +
+            usd(M.marginOfSafety, 2) + ' of revenue above it. The 50% line holds down to an average rent of ' +
+            oUsd(M.minRentAtMarginLine, 2) + ', ' + oPct(M.minOccupancyAtMarginLine) +
+            ' occupancy, ' + oPct(M.maxDiscountAtMarginLine) + ' concessions or fixed cost of ' +
+            oUsd(M.maxFixedAtMarginLine, 0) + ' a month. Economic occupancy is ' +
+            p1(M.economicOccupancyPct, 2) + ' against ' + p1(M.occupiedPct, 2) +
+            ' physical occupancy — the gap is the concessions.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return [
+        {tag: 'UNITS', text: 'Units 10–5,000 (whole); occupancy 20–100% of units; average rent $30–$1,000 a unit a month; concessions 0–40% of in-place rent; ancillary $0–$100 an occupied unit a month.'},
+        {tag: 'COSTS', text: 'Card fee 0–6% of revenue; 0–200 move-ins a month at $0–$500 each; facility payroll $0–$60,000 a month plus 0–60% load; property cost and other fixed $0–$200,000 a month each.'},
+        {tag: 'CHECK', text: 'If a value is blank or outside its range the month does not compute. Occupied units is the share of units rented: 400 units at 88% occupancy = 352.0 occupied units.'}
+      ];
+    }
+    if (k === 'lowOcc'){
+      return [
+        {tag: 'OCCUPANCY', text: p1(M.occupiedPct, 2) + ' of ' + ints(M.units) + ' ' +
+          unitw(M.units) + ' = ' + numg(M.occupiedUnits, 1) + ' occupied ' + unitw(M.occupiedUnits) +
+          ' (' + numg(M.vacantUnits, 1) + ' vacant) — the 85% line is ' + num(M.occGapPoints, 2) +
+          ' points away.'},
+        {tag: 'ROOM', text: 'At 85% occupancy → ' + oUsd(M.atOccProfit, 2) + ' operating profit a month (' +
+          oPct(M.atOccMarginPct) + ' margin, from ' + usd(M.operatingProfit, 2) + ' and ' +
+          p1(M.operatingMarginPct, 2) + ').'},
+        {tag: 'FIX', text: 'Street-rate pricing on the next 15 units, a dated move-in special, and a waitlist ' +
+          'on Google Business Profile, the facility website and the listing sites; every 1 point of occupancy is ' +
+          numg(M.units * 0.01, 1) + ' ' + unitw(M.units * 0.01) + ' and ' +
+          usd(M.units * 0.01 * (I.avgRent * (1.0 - I.discountPct / 100.0) + I.ancillaryPerUnit), 2) +
+          ' of revenue a month.'}
+      ];
+    }
+    if (k === 'highDiscount'){
+      return [
+        {tag: 'CONCESSIONS', text: p1(M.discountPct, 2) + ' off ' + usd(M.inPlaceGross, 2) +
+          ' of in-place gross rent = ' + usd(M.discountDollars, 2) + ' given away — ' +
+          num(M.discountGapPoints, 2) + ' points over the 8% line.'},
+        {tag: 'ROOM', text: 'At 8% → ' + oUsd(M.atDiscountProfit, 2) + ' operating profit a month (' +
+          oPct(M.atDiscountMarginPct) + ' margin); revenue rises to ' + oUsd(M.atDiscountRevenue, 2) +
+          ' and the concessions fall to ' + oUsd(M.atDiscountDollars, 2) + '.'},
+        {tag: 'FIX', text: 'Mail the street rate and make first-month-free a dated acquisition cost, raise in-place rent every year, and track effective rent and economic occupancy as a report of its own.'}
+      ];
+    }
+    if (k === 'highPayroll'){
+      return [
+        {tag: 'PAYROLL', text: usd(M.payroll, 2) + ' on ' + usd(M.revenue, 2) +
+          ' of revenue = ' + p1(M.payrollShareRevPct, 2) + ' — ' + num(M.payrollGapPoints, 2) +
+          ' points over the 12% line (' + usd(M.loadedPayrollRate, 2) + ' loaded a month).'},
+        {tag: 'ROOM', text: 'At 12% → ' + oUsd(M.atPayrollProfit, 2) + ' operating profit a month (' +
+          oPct(M.atPayrollMarginPct) + ' margin); payroll falls to ' + oUsd(M.payrollAtPayrollLine, 2) +
+          ' loaded.'},
+        {tag: 'FIX', text: 'Move the OTAs and the payment line to the phone and the portal, cut on-site hours to the traffic the facility has, and tie the manager bonus to economic occupancy.'}
+      ];
+    }
+    if (k === 'highMarketing'){
+      return [
+        {tag: 'COST A MOVE-IN', text: usd(M.marketingSpend, 2) + ' of marketing on ' +
+          numg(I.moveInsPerMonth, 0) + ' move-ins = ' + usd(M.costPerMoveIn, 2) + ' a move-in — ' +
+          usd(M.moveInGapDollars, 2) + ' over the $100 line.'},
+        {tag: 'ROOM', text: 'At $100 a move-in → ' + oUsd(M.atMoveInProfit, 2) + ' operating profit a month (' +
+          oPct(M.atMoveInMarginPct) + ' margin); marketing falls to ' + oUsd(M.atMoveInMarketing, 2) + '.'},
+        {tag: 'FIX', text: 'Rank sources by move-ins that stayed six months or more; the Google Business Profile listing, the facility site, referral credits and the drive-by sign should carry the cheapest move-ins first.'}
+      ];
+    }
+    if (k === 'thinMargin'){
+      return [
+        {tag: 'MARGIN', text: usd(M.operatingProfit, 2) + ' operating profit on ' + usd(M.revenue, 2) +
+          ' of revenue = ' + p1(M.operatingMarginPct, 2) + ' (cost ratio ' + p1(M.costRatioPct, 2) +
+          ') — the 50% line needs ' + num(M.marginGapPoints, 2) + ' more points, ' +
+          usd(M.revenue * MARGIN_LINE / 100.0, 2) + ' a month.'},
+        {tag: 'ROOM', text: 'At 50% → average rent ' + oUsd(M.minRentAtMarginLine, 2) + ' (from ' +
+          usd(I.avgRent, 2) + '), or ' + oPct(M.minOccupancyAtMarginLine) + ' occupancy (from ' +
+          p1(M.occupiedPct, 2) + '), or fixed cost at or under ' + oUsd(M.maxFixedAtMarginLine, 0) +
+          ' a month.'},
+        {tag: 'FIX', text: 'Raise the average rent to the floor, keep payroll at or under ' +
+          oUsd(M.maxPayrollAtMarginLine, 2) + ' a month and property cost at or under ' +
+          oUsd(M.maxPropertyAtMarginLine, 2) + ' a month.'}
+      ];
+    }
+    return [
+      {tag: 'CEILING', text: 'occupancy ' + p1(M.occupiedPct, 2) + ' vs 85% · concessions ' +
+        p1(M.discountPct, 2) + ' vs 8% · payroll ' + p1(M.payrollShareRevPct, 2) +
+        ' of revenue vs 12% · cost a move-in ' + usd(M.costPerMoveIn, 2) + ' vs $100 · operating margin ' +
+        p1(M.operatingMarginPct, 2) + ' vs 50%.'},
+      {tag: 'LEVERS', text: 'the gates hold at an average rent of ' + oUsd(M.minRentAtMarginLine, 2) +
+        ' · ' + oPct(M.minOccupancyAtMarginLine) + ' occupancy · ' + oPct(M.maxDiscountAtMarginLine) +
+        ' concessions · ' + oUsd(M.maxCostPerMoveInAtMarginLine, 2) + ' a move-in · property cost at or under ' +
+        oUsd(M.maxPropertyAtMarginLine, 2) + ' a month · fixed cost at or under ' +
+        oUsd(M.maxFixedAtMarginLine, 0) + ' a month.'},
+      {tag: 'WATCH', text: 'operating profit ' + usd(M.operatingProfit, 2) + ' a month (' +
+        usd(M.profitPerUnit, 2) + ' a unit) · break-even ' + p1(M.breakEvenOccupancyPct, 2) +
+        ' occupancy · margin of safety ' + usd(M.marginOfSafety, 2) +
+        '. Re-run when occupancy, concessions, payroll or property cost move.'}
+    ];
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: ' + GATE_ALL + '.';
+    var fails = [];
+    if (!M.g1) fails.push('occupancy (' + p1(M.occupiedPct, 2) + ' vs the 85% line)');
+    if (!M.g2) fails.push('concessions (' + p1(M.discountPct, 2) + ' vs the 8% line)');
+    if (!M.g3) fails.push('payroll (' + (M.payrollShareRevPct != null ? p1(M.payrollShareRevPct, 2) : 'none') + ' of revenue vs the 12% line)');
+    if (!M.g4) fails.push('cost a move-in (' + usd(M.costPerMoveIn, 2) + ' vs the $100 line)');
+    if (!M.g5) fails.push('operating margin (' + (M.operatingMarginPct != null ? p1(M.operatingMarginPct, 2) : 'none') + ' vs the 50% line)');
+    if (fails.length) return 'Fails ' + fails.length + ' of 5 gates: ' + fails.join('; ') + '.';
+    return 'All five gates pass: occupancy ' + p1(M.occupiedPct, 2) + ' (line 85%), concessions ' +
+      p1(M.discountPct, 2) + ' (line 8%), payroll ' + p1(M.payrollShareRevPct, 2) +
+      ' of revenue (line 12%), cost a move-in ' + usd(M.costPerMoveIn, 2) +
+      ' (line $100) and operating margin ' + p1(M.operatingMarginPct, 2) + ' of revenue (line 50%).';
+  }
+
+  function verdictHtml(M){
+    if (!M.ok) return 'One of the twelve inputs is out of range or missing. Every field shows the range it accepts; fix the value and the month re-computes.';
+    var I = M.inp;
+    var out = 'The ' + ints(M.units) + ' ' + unitw(M.units) + ' run ' + numg(M.occupiedUnits, 1) +
+      ' occupied at ' + p1(M.occupiedPct, 2) + ' = ' + usd(M.rentRevenue, 2) +
+      ' of rent revenue plus ' + usd(M.ancillaryRevenue, 2) + ' of ancillary revenue = ' +
+      usd(M.revenue, 2) + ' of revenue. After ' + usd(M.cardFees, 2) + ' of card fees and ' +
+      usd(M.fixedCost, 2) + ' of payroll, marketing, property and other fixed cost (operating cost ' +
+      usd(M.totalCost, 2) + '), operating profit is ' + usd(M.operatingProfit, 2) + ' — ' +
+      oPct(M.operatingMarginPct) + ' margin, economic occupancy ' + oPct(M.economicOccupancyPct) +
+      ', break-even at ' + oPct(M.breakEvenOccupancyPct) + ' occupancy.';
+    if (M.classKey === 'healthy'){
+      return out + ' The month keeps ' + usd(M.profitPerUnit, 2) + ' a unit at ' +
+        usd(M.revenuePerUnit, 2) + ' of revenue a unit, with ' + numg(M.headroomOccupiedPct, 1) +
+        ' points of occupancy above break-even.';
+    }
+    return out + ' ' + gateText(M);
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Occupancy</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var r1 = clamp(M.occupiedPct / OCC_LINE, 0, 1);
+    var r2 = M.discountPct <= 1e-9 ? 1 : clamp(DISC_LINE / M.discountPct, 0, 1);
+    var r3 = (M.payrollShareRevPct == null || M.payrollShareRevPct <= 1e-9) ? 1 : clamp(PAY_LINE / M.payrollShareRevPct, 0, 1);
+    var r4 = M.costPerMoveIn <= 1e-9 ? 1 : clamp(MOVEIN_LINE / M.costPerMoveIn, 0, 1);
+    var r5 = M.operatingMarginPct == null ? 0 : (M.operatingMarginPct <= 1e-9 ? 0 : clamp(M.operatingMarginPct / MARGIN_LINE, 0, 1));
+    var rows = [
+      ['Occupancy', M.g1, r1, p1(M.occupiedPct, 2) + ' vs 85%'],
+      ['Concessions', M.g2, r2, p1(M.discountPct, 2) + ' vs 8%'],
+      ['Payroll', M.g3, r3, (M.payrollShareRevPct != null ? p1(M.payrollShareRevPct, 2) : 'none') + ' of revenue vs 12%'],
+      ['Cost a move-in', M.g4, r4, usd(M.costPerMoveIn, 2) + ' vs $100'],
+      ['Operating margin', M.g5, r5, (M.operatingMarginPct != null ? p1(M.operatingMarginPct, 2) : 'none') + ' vs 50%']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  // ------------------------------------------------------------------ notes
+  function moneyNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see how units turn into revenue and operating profit.';
+    var I = M.inp;
+    return 'Per month the ' + ints(M.units) + ' ' + unitw(M.units) + ' at ' + p1(I.occupiedPct, 1) +
+      ' occupancy → ' + numg(M.occupiedUnits, 1) + ' occupied ' + unitw(M.occupiedUnits) + ' × ' +
+      usd(I.avgRent, 2) + ' less ' + p1(I.discountPct, 1) + ' concessions = ' +
+      usd(M.rentRevenue, 2) + ' of rent revenue + ' + usd(M.ancillaryRevenue, 2) +
+      ' of ancillary revenue = ' + usd(M.revenue, 2) + ' of revenue. Card fees ' +
+      usd(M.cardFees, 2) + ' + payroll ' + usd(M.payroll, 2) + ' + marketing ' +
+      usd(M.marketingSpend, 2) + ' + property and other fixed ' +
+      usd(I.propertyPerMonth + I.otherPerMonth, 2) + ': operating profit is ' +
+      usd(M.operatingProfit, 2) + ' — ' + p1(M.operatingMarginPct, 2) + ' of revenue.';
+  }
+
+  function seqNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see operating margin at each occupancy level.';
+    var bits = [];
+    M.ladder.forEach(function(r){
+      bits.push(numg(r.v, 0) + '% → ' + p1(r.marginPct, 2) + ' margin' + (r.yours ? ' (yours)' : ''));
+    });
+    return 'Operating margin at each occupancy level, holding every other input as entered: ' + bits.join('; ') +
+      '. Each point of occupancy adds ' +
+      usd(M.units * 0.01 * (M.inp.avgRent * (1.0 - M.inp.discountPct / 100.0) +
+      M.inp.ancillaryPerUnit) * (1.0 - M.inp.cardFeePct / 100.0), 0) +
+      ' of contribution; green bars clear all five gates, red bars fall short, the amber bar is your ' +
+      p1(M.inp.occupiedPct, 0) + ' occupancy, and the 50% margin gate is the line each bar is read against.';
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the occupancy ladder.';
+    var yours = null;
+    M.ladder.forEach(function(r){ if (r.yours) yours = r; });
+    if (!yours) return '';
+    return 'The same facility month at every occupancy level from 70% to 94%, plus the ' +
+      p1(M.inp.occupiedPct, 0) + ' you entered. Rent revenue = occupied units × average rent × ' +
+      '(1 − concessions); ancillary = occupied units × ancillary a unit; operating profit = revenue − card fees ' +
+      '− payroll − marketing − property − other fixed. A row is CLEAR while occupancy is 85% or more, concessions ' +
+      '8% or less, payroll 12% of revenue or less, cost a move-in $100 or less and operating margin 50% or more. ' +
+      'YOURS is the ' + p1(M.inp.occupiedPct, 0) + ' you entered: ' +
+      usd(yours.profit, 2) + ' of operating profit a month (' + p1(yours.marginPct, 2) +
+      ' margin) at ' + usd(yours.revenue, 2) + ' of revenue.';
+  }
+
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the self-storage facility ledger.';
+    return 'One month of ' + ints(M.units) + ' ' + unitw(M.units) + ', as a month and per unit, with every line ' +
+      'read against revenue (' + usd(M.revenue, 2) + '). Card fees, marketing, payroll, property cost and ' +
+      'other fixed cost build operating cost; memo rows show the annual run-rate, rent revenue, in-place gross ' +
+      'rent, concessions, ancillary revenue, gross potential rent, vacant units at street rent, break-even ' +
+      'revenue, the margin of safety and the yearly payroll and concessions.';
+  }
+
+  function unitNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the self-storage facility economics.';
+    return 'Everything above is plain arithmetic on the twelve inputs: occupied units = units × occupancy %; ' +
+      'in-place gross rent = occupied units × average rent; rent revenue = in-place gross rent × ' +
+      '(1 − concessions %); ancillary revenue = occupied units × ancillary a unit; revenue = rent revenue + ' +
+      'ancillary revenue; card fees = revenue × card fee %; marketing = move-ins × cost a move-in; payroll = ' +
+      'facility payroll × (1 + load %); operating profit = revenue − card fees − payroll − marketing − property ' +
+      '− other fixed. Break-even revenue = fixed cost ÷ (1 − card fee %); break-even occupancy = break-even ' +
+      'revenue ÷ revenue an occupied unit ÷ units × 100.';
+  }
+
+  function leverNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see what each gate allows.';
+    return 'Each lever is the value one input would need to sit exactly on the gate line named in its row, with every ' +
+      'other input as entered. The 50% operating margin line sets the average rent, the effective rent, the ' +
+      'occupancy, the concessions, the loaded payroll, the cost a move-in, the property cost and the fixed cost; ' +
+      'the 85% occupancy line and the 8% concession line set the average rent and the fixed cost. A limit of $0 or ' +
+      '0% means the gate cannot be met even with that cost at zero. Payroll is compared loaded — divide the lever ' +
+      'by (1 + load %) to get the base pay input.';
+  }
+
+  // ------------------------------------------------------------------ SVG charts
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    var f = fitFs(msg, fs || 11, W - 16);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + f.toFixed(1) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73', C_BLUE = '#4a6b8a', C_TEAL = '#3f6f6a', C_SLATE = '#5a5a66';
+
+  function stackBars(M){
+    var base = M.revenue;
+    function sh(v){ return base > 1e-12 ? v / base * 100 : 0; }
+    return [
+      {label: 'Card fees', v: M.cardFees, share: sh(M.cardFees), col: C_BLUE},
+      {label: 'Marketing', v: M.marketingSpend, share: sh(M.marketingSpend), col: C_BLUE},
+      {label: 'Payroll', v: M.payroll, share: sh(M.payroll), col: C_TEAL},
+      {label: 'Property cost', v: M.inp.propertyPerMonth, share: sh(M.inp.propertyPerMonth), col: C_SLATE},
+      {label: 'Other fixed', v: M.inp.otherPerMonth, share: sh(M.inp.otherPerMonth), col: C_SLATE},
+      {label: 'Operating cost', v: M.totalCost, share: sh(M.totalCost), col: C_DARK},
+      {label: 'Revenue', v: M.revenue, share: sh(M.revenue), col: C_GREEN},
+      {label: 'Operating profit', v: M.operatingProfit, share: sh(M.operatingProfit), col: C_GREEN},
+      {label: 'Memo: Concessions', v: M.discountDollars, share: sh(M.discountDollars), col: C_AMBER}
+    ];
+  }
+
+  function stackSvg(M, opt){
+    opt = opt || {};
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 230 : 290;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see how units turn into revenue and operating profit.', compact ? 10 : 11);
+    var bars = stackBars(M);
+    var fsT = compact ? 6.8 : 9.6, fsL = compact ? 6.6 : 9.4, fsV = compact ? 6.2 : 8.8;
+    var title = compact ? ('FROM ' + usdAbbrev(M.fixedCost) + ' FIXED COST TO ' + usdAbbrev(M.revenue) + ' REVENUE')
+      : ('FROM THE ' + usd(M.fixedCost, 2) + ' OF FIXED COST TO ' + usd(M.revenue, 2) + ' OF REVENUE — CARD FEES, MARKETING, PAYROLL, PROPERTY COST, OTHER FIXED, OPERATING COST, OPERATING PROFIT, CONCESSIONS');
+    var y0 = compact ? 24 : 32, y1 = H - (compact ? 6 : 8);
+    var rowH = (y1 - y0) / bars.length;
+    var labelX = compact ? 5 : 6;
+    var barL = compact ? 124 : 186;
+    var barR = compact ? 262 : 472;
+    var valR = compact ? 336 : 616;
+    var maxAbs = 0;
+    bars.forEach(function(b){ var a = Math.abs(b.v == null ? 0 : b.v); if (a > maxAbs) maxAbs = a; });
+    if (maxAbs < 1e-12) maxAbs = 1;
+    var s = svgOpen(W, H, title + ' — ' + bars.map(function(b){ return b.label + ' ' + usd(b.v, 2); }).join('; '));
+    s += txt(labelX, compact ? 13 : 16, title, fitFs(title, fsT, (W - 12) * 0.80), '#8e8981');
+    bars.forEach(function(b, i){
+      var bh = Math.max(compact ? 4 : 7, rowH * (compact ? 0.46 : 0.42));
+      var by = y0 + rowH * i + (rowH - bh) / 2;
+      var lfs = fitFs(b.label, fsL, barL - labelX - 4);
+      s += txt(labelX, by + bh / 2 + lfs * 0.35, b.label, lfs, C_DARK);
+      s += '<rect x="' + barL + '" y="' + by.toFixed(1) + '" width="' + (barR - barL) + '" height="' + bh.toFixed(1) + '" fill="#f3f1ec" stroke="#e3ded5" stroke-width="0.5"></rect>';
+      var w = Math.abs(b.v == null ? 0 : b.v) / maxAbs * (barR - barL);
+      if (w > 0.1){
+        s += '<rect x="' + barL + '" y="' + by.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + (b.v < 0 ? C_RED : b.col) + '"></rect>';
+      }
+      var vlab = usd(b.v, 2) + ' · ' + p1(b.share, 1);
+      var fv = fitFs(vlab, fsV, valR - barR - 2);
+      if (tw(vlab, fv) > valR - barR - 2 + 0.01){
+        vlab = usdAbbrev(b.v) + ' · ' + p1(b.share, 1);
+        fv = fitFs(vlab, fsV, valR - barR - 2);
+      }
+      s += txt(valR, by + bh / 2 + fv * 0.35, vlab, fv, '#2d2d33', 'end');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function ladderSvg(M, opt){
+    opt = opt || {};
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 196 : 240;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see operating margin at each occupancy level.', compact ? 10 : 11);
+    var rows = M.ladder;
+    var maxV = MARGIN_LINE;
+    rows.forEach(function(r){ if (r.marginPct != null && r.marginPct > maxV) maxV = r.marginPct; });
+    if (maxV < 1e-12) maxV = 1;
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 5.8 : 8.4, fsN = compact ? 6.4 : 9, fsD = compact ? 5.6 : 7.8;
+    var pad = compact ? 4 : 8;
+    var colW = (W - pad * 2) / rows.length;
+    var bw = Math.min(colW * 0.56, compact ? 26 : 54);
+    var yTop = compact ? 30 : 38;
+    var yBase = H - (compact ? 34 : 40);
+    var title = 'OPERATING MARGIN AT EACH OCCUPANCY LEVEL — YOUR ' + numg(M.inp.occupiedPct, 0) + '% IS AMBER';
+    var aria = 'Operating margin at each occupancy level: ';
+    rows.forEach(function(r){
+      aria += numg(r.v, 0) + '% ' + (r.marginPct != null ? p1(r.marginPct, 2) : 'none') + (r.yours ? ' (yours)' : '') + '; ';
+    });
+    var s = svgOpen(W, H, aria);
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, (W - 12) * 0.80), '#8e8981');
+    s += '<line x1="' + pad + '" y1="' + yBase + '" x2="' + (W - pad) + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var lineY = yBase - (MARGIN_LINE / maxV) * (yBase - yTop);
+    s += '<line x1="' + pad + '" y1="' + lineY.toFixed(1) + '" x2="' + (W - pad) + '" y2="' + lineY.toFixed(1) + '" stroke="' + C_DARK + '" stroke-width="1" stroke-dasharray="3 3"></line>';
+    rows.forEach(function(r, i){
+      var cx = pad + colW * (i + 0.5);
+      var bx = cx - bw / 2;
+      var sh = r.marginPct == null ? 0 : r.marginPct;
+      var h = clamp(sh / maxV, 0, 1) * (yBase - yTop);
+      s += '<rect x="' + bx.toFixed(1) + '" y="' + yTop + '" width="' + bw.toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#f3f1ec" stroke="#e3ded5" stroke-width="0.5"></rect>';
+      var col = r.yours ? C_AMBER : (r.clear ? C_GREEN : C_RED);
+      if (h > 0.1){
+        s += '<rect x="' + bx.toFixed(1) + '" y="' + (yBase - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + col + '"></rect>';
+      }
+      var vlabStr = p1(sh, 2);
+      var fv = fitFs(vlabStr, fsV, colW - 4);
+      if (tw(vlabStr, fv) > colW - 4 + 0.01){ vlabStr = num(sh, 1) + '%'; fv = fitFs(vlabStr, fsV, colW - 4); }
+      var ny = sh <= 0 ? (yBase - 3) : Math.max(yTop - 2, yBase - h - (compact ? 3 : 4));
+      s += txt(cx, ny, vlabStr, fv, '#2d2d33', 'middle', '600');
+      var xlab = numg(r.v, 0) + '%';
+      var fx = fitFs(xlab, fsN, colW - 2);
+      s += txt(cx, yBase + (compact ? 10 : 13), xlab, fx, '#2d2d33', 'middle');
+      var rlab2 = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var fd = fitFs(rlab2, fsD, colW - 3);
+      s += txt(cx, yBase + (compact ? 20 : 25), rlab2, fd, '#8e8981', 'middle');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  // ------------------------------------------------------------------ table html
+  function signLabel(s){
+    if (s === 'minus') return '−';
+    if (s === 'plus') return '+';
+    if (s === 'net') return 'net';
+    if (s === 'cut') return '−';
+    return 'base';
+  }
+
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ledger.forEach(function(r, i){
+      out += '<tr' + (i === 7 ? ' class="is-now"' : '') + '><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) +
+        '</td><td>' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + esc(signLabel(r[4])) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + (r.yours ? '<b>' + esc(numg(r.v, 0)) + '%</b>' : esc(numg(r.v, 0)) + '%') +
+        '</td><td class="hide-sm">' + esc(numg(r.covers, 1)) +
+        '</td><td class="hide-sm">' + esc(usd(r.profit, 2)) +
+        '</td><td>' + esc(r.marginPct != null ? p1(r.marginPct, 2) : '—') + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+
+  function unitHtml(M){
+    if (!M.ok) return '<tr><td colspan="2">—</td></tr>';
+    var out = '';
+    M.unitRows.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td class="wrap">' + esc(r[1]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    M.levers.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  // ------------------------------------------------------------------ exports
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'self-storage-facility-occupancy-concessions-noi-calculator', version: '2026-12-29',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {occupancyLinePct: OCC_LINE, concessionsLinePct: DISC_LINE, payrollLinePct: PAY_LINE,
+      costPerMoveInLine: MOVEIN_LINE, marginLinePct: MARGIN_LINE};
+    o.outputs = {
+      units: M.units, occupiedPct: r2(M.occupiedPct), avgRent: r2(M.avgRent), discountPct: r4(M.discountPct),
+      ancillaryPerUnit: r2(M.ancillaryPerUnit), cardFeePct: r4(M.cardFeePct),
+      moveInsPerMonth: r2(M.moveInsPerMonth), costPerMoveIn: r2(M.costPerMoveIn),
+      payrollPerMonth: r2(M.payrollPerMonth), payrollLoadPct: r4(M.payrollLoadPct),
+      propertyPerMonth: r2(M.propertyPerMonth), otherPerMonth: r2(M.otherPerMonth),
+      occupiedUnits: r2(M.occupiedUnits), vacantUnits: r2(M.vacantUnits),
+      grossPotentialRent: r2(M.grossPotentialRent), inPlaceGross: r2(M.inPlaceGross),
+      discountDollars: r2(M.discountDollars), rentRevenue: r2(M.rentRevenue),
+      effectiveRent: r4(M.effectiveRent), ancillaryRevenue: r2(M.ancillaryRevenue),
+      revenue: r2(M.revenue), revenuePerOccupiedUnit: r4(M.revenuePerOccupiedUnit),
+      revenuePerUnit: r4(M.revenuePerUnit), economicOccupancyPct: r4(M.economicOccupancyPct),
+      cardFees: r2(M.cardFees), marketingSpend: r2(M.marketingSpend),
+      payroll: r2(M.payroll), fixedCost: r2(M.fixedCost), totalCost: r2(M.totalCost),
+      operatingProfit: r2(M.operatingProfit), operatingMarginPct: r4(M.operatingMarginPct),
+      costRatioPct: r4(M.costRatioPct), payrollShareRevPct: r4(M.payrollShareRevPct),
+      contributionPerOccupiedUnit: r4(M.contributionPerOccupiedUnit),
+      breakEvenRevenue: r2(M.breakEvenRevenue), breakEvenOccupiedUnits: r2(M.breakEvenOccupiedUnits),
+      breakEvenOccupancyPct: r4(M.breakEvenOccupancyPct), breakEvenRent: r4(M.breakEvenRent),
+      headroomOccupiedPct: r4(M.headroomOccupiedPct), headroomUnits: r2(M.headroomUnits),
+      marginOfSafety: r2(M.marginOfSafety), marginOfSafetyPct: r4(M.marginOfSafetyPct),
+      discountLostNOI: r2(M.discountLostNOI), vacancyRentLoss: r2(M.vacancyRentLoss),
+      turnoverPct: r4(M.turnoverPct), moveInYear1RentPct: r4(M.moveInYear1RentPct),
+      profitPerUnit: r2(M.profitPerUnit),
+      annualRevenue: r2(M.annualRevenue), annualProfit: r2(M.annualProfit),
+      annualDiscount: r2(M.annualDiscount), annualPayroll: r2(M.annualPayroll),
+      annualFixed: r2(M.annualFixed), annualCardFees: r2(M.annualCardFees),
+      annualMarketing: r2(M.annualMarketing), annualVacancyLoss: r2(M.annualVacancyLoss),
+      occGapPoints: r4(M.occGapPoints), discountGapPoints: r4(M.discountGapPoints),
+      payrollGapPoints: r4(M.payrollGapPoints), moveInGapDollars: r4(M.moveInGapDollars),
+      marginGapPoints: r4(M.marginGapPoints),
+      minRentAtMarginLine: r4(M.minRentAtMarginLine),
+      minEffectiveRentAtMarginLine: r4(M.minEffectiveRentAtMarginLine),
+      minOccupancyAtMarginLine: r4(M.minOccupancyAtMarginLine),
+      maxDiscountAtMarginLine: r4(M.maxDiscountAtMarginLine),
+      maxPayrollAtMarginLine: r2(M.maxPayrollAtMarginLine),
+      maxCostPerMoveInAtMarginLine: r4(M.maxCostPerMoveInAtMarginLine),
+      maxPropertyAtMarginLine: r2(M.maxPropertyAtMarginLine),
+      maxFixedAtMarginLine: r2(M.maxFixedAtMarginLine),
+      minRentAtOccLine: r4(M.minRentAtOccLine), maxFixedAtOccLine: r2(M.maxFixedAtOccLine),
+      minRentAtDiscountLine: r4(M.minRentAtDiscountLine), maxFixedAtDiscountLine: r2(M.maxFixedAtDiscountLine),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {occupancy: M.g1, concessions: M.g2, payroll: M.g3, costPerMoveIn: M.g4, margin: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {occupancyPct: r4(r.v), occupiedUnits: r2(r.covers), profit: r2(r.profit), marginPct: r4(r.marginPct),
+        revenue: r2(r.revenue), breakEvenOccupancyPct: r4(r.beTurns), clear: r.clear, yours: r.yours, gates: r.gates};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST || !LAST.ok) return 'section,metric,value\n';
+    var M = LAST, L = [];
+    L.push('section,metric,value');
+    FIELD_IDS.forEach(function(id){ L.push('input,' + id + ',' + M.inp[id]); });
+    L.push('output,occupied_units,' + r2(M.occupiedUnits));
+    L.push('output,economic_occupancy_pct,' + r4(M.economicOccupancyPct));
+    L.push('output,in_place_gross_rent,' + r2(M.inPlaceGross));
+    L.push('output,discount_dollars,' + r2(M.discountDollars));
+    L.push('output,rent_revenue,' + r2(M.rentRevenue));
+    L.push('output,effective_rent,' + r4(M.effectiveRent));
+    L.push('output,ancillary_revenue,' + r2(M.ancillaryRevenue));
+    L.push('output,revenue,' + r2(M.revenue));
+    L.push('output,card_fees,' + r2(M.cardFees));
+    L.push('output,marketing_spend,' + r2(M.marketingSpend));
+    L.push('output,payroll,' + r2(M.payroll));
+    L.push('output,fixed_cost,' + r2(M.fixedCost));
+    L.push('output,total_cost,' + r2(M.totalCost));
+    L.push('output,operating_profit,' + r2(M.operatingProfit));
+    L.push('output,operating_margin_pct,' + r4(M.operatingMarginPct));
+    L.push('output,cost_ratio_pct,' + r4(M.costRatioPct));
+    L.push('output,payroll_share_rev_pct,' + r4(M.payrollShareRevPct));
+    L.push('output,contribution_per_occupied_unit,' + r4(M.contributionPerOccupiedUnit));
+    L.push('output,break_even_revenue,' + r2(M.breakEvenRevenue));
+    L.push('output,break_even_occupancy_pct,' + r4(M.breakEvenOccupancyPct));
+    L.push('output,headroom_occupied_pct,' + r4(M.headroomOccupiedPct));
+    L.push('output,margin_of_safety,' + r2(M.marginOfSafety));
+    L.push('output,gates_passed,' + M.gates);
+    L.push('output,primary_issue,' + M.classKey);
+    L.push('');
+    L.push('occupancy_pct,occupied_units,profit,margin_pct,break_even_occupancy_pct,read');
+    M.ladder.forEach(function(r){
+      L.push([r.v, r2(r.covers), r2(r.profit), r4(r.marginPct), r4(r.beTurns), r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')].join(','));
+    });
+    L.push('');
+    L.push('line,month,per_unit,pct_of_revenue,sign');
+    M.ledger.forEach(function(r){
+      L.push(['"' + String(r[0]).replace(/"/g, '""') + '"', r[1], r[2], r[3], r[4]].join(','));
+    });
+    L.push('');
+    L.push('lever,limit,you_are_at');
+    M.levers.forEach(function(r){
+      L.push(['"' + String(r[0]).replace(/"/g, '""') + '"', r[1], r[2]].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST || !LAST.ok) return '# Self-storage facility occupancy, concessions & NOI calculator\n\nInputs are out of range.';
+    var M = LAST, I = M.inp;
+    var L = [];
+    L.push('# Self-storage facility occupancy, concessions & NOI calculator — ' + ints(M.units) + ' ' + unitw(M.units));
+    L.push('');
+    L.push('- Inputs: ' + ints(M.units) + ' ' + unitw(M.units) + ' · ' + p1(I.occupiedPct, 2) + ' occupied · ' +
+      usd(I.avgRent, 2) + ' average rent · ' + p1(I.discountPct, 2) + ' concessions · ' +
+      usd(I.ancillaryPerUnit, 2) + ' ancillary a unit · ' + p1(I.cardFeePct, 2) + ' card fee · ' +
+      num(I.moveInsPerMonth, 0) + ' move-ins at ' + usd(I.costPerMoveIn, 2) + ' · ' + usd(I.payrollPerMonth, 0) +
+      ' payroll + ' + p1(I.payrollLoadPct, 2) + ' load · ' + usd(I.propertyPerMonth, 0) + ' property cost · ' +
+      usd(I.otherPerMonth, 0) + ' other fixed');
+    L.push('- Occupancy: ' + numg(M.occupiedUnits, 1) + ' occupied units · economic occupancy ' +
+      p1(M.economicOccupancyPct, 2) + ' · in-place gross rent ' + usd(M.inPlaceGross, 2) + ' − ' +
+      usd(M.discountDollars, 2) + ' concessions = ' + usd(M.rentRevenue, 2) + ' rent revenue · ' +
+      usd(M.effectiveRent, 2) + ' effective rent · ' + usd(M.ancillaryRevenue, 2) + ' ancillary revenue');
+    L.push('- Revenue: ' + usd(M.revenue, 2) + ' · card fees ' + usd(M.cardFees, 2) + ' · marketing ' +
+      usd(M.marketingSpend, 2) + ' · payroll ' + usd(M.payroll, 2) + ' (' + p1(M.payrollShareRevPct, 2) + ' of revenue) · ' +
+      'fixed ' + usd(M.fixedCost, 2) + ' · operating profit ' + usd(M.operatingProfit, 2) + ' (' +
+      p1(M.operatingMarginPct, 2) + ' margin) · ' + usd(M.profitPerUnit, 2) + ' a unit');
+    L.push('- Break-even: ' + usd(M.breakEvenRevenue, 2) + ' of revenue (' + numg(M.breakEvenOccupiedUnits, 1) +
+      ' occupied units, ' + p1(M.breakEvenOccupancyPct, 2) + ' occupancy) · headroom ' +
+      numg(M.headroomOccupiedPct, 1) + ' points · margin of safety ' + usd(M.marginOfSafety, 2));
+    L.push('- Gates: ' + M.gates + ' of 5 pass — ' + M.verdict.pill);
+    L.push('- Fix #1: ' + M.fix.title);
+    L.push('- Checklist: ' + (M.checklist || []).map(function(c){ return c.tag + ' — ' + c.text; }).join(' | '));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    return L.join('\n');
+  }
+
+  // ------------------------------------------------------------------ DOM
+  var LAST = null;
+  var _toastTimer = null;
+
+  function toast(msg){
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'toast is-on';
+    if (_toastTimer) clearTimeout(_toastTimer);
+    _toastTimer = setTimeout(function(){ el.className = 'toast'; }, 3200);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', 'readonly'); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy is not allowed here — select the text and copy it.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.className = 'preset is-on';
+      else b.className = 'preset';
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (el && c[id] != null) el.value = String(c[id]);
+    });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  function renderStat(key, v, s, cls){
+    setText('st-' + key, v); setText('st-' + key + '-s', s);
+    setCls('stat-' + key, 'stat' + (cls ? ' ' + cls : ''));
+  }
+
+  function renderAllEmpty(){
+    ['margin', 'profit', 'occ', 'beocc', 'rev', 'econ', 'cpm', 'rpt'].forEach(function(k){
+      renderStat(k, '—', '—', '');
+    });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    var I = M.inp;
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setCls('verdict-pill', 'pill pill--warn');
+      setText('verdict-pill', M.verdict.pill);
+      setHtml('verdict-text', verdictHtml(M));
+      setCls('gate-pill', 'pill pill--warn');
+      setText('gate-pill', 'THE FIVE GATES');
+      setHtml('gate-rows', gateRowsHtml(M));
+      setText('gate-text', gateText(M));
+      setHtml('stack-chart', stackSvg(M, {}));
+      setHtml('seq-chart', ladderSvg(M, {}));
+      setText('stack-note', moneyNote(M));
+      setText('seq-note', seqNote(M));
+      setHtml('ledger-body', ledgerHtml(M));
+      setText('ledger-note', ledgerNote(M));
+      setHtml('ladder-body', ladderHtml(M));
+      setText('ladder-note', ladderNote(M));
+      setHtml('unit-body', unitHtml(M));
+      setText('unit-note', unitNote(M));
+      setHtml('lever-body', leverHtml(M));
+      setText('lever-note', leverNote(M));
+      setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-pill', M.fix.tag);
+      setText('fix-title', M.fix.title);
+      setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M));
+      setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, stackSvg(M, {compact: true}), ladderSvg(M, {compact: true}));
+      return M;
+    }
+
+    renderStat('margin', p1(M.operatingMarginPct, 2), 'vs the 50% line · cost ratio ' + p1(M.costRatioPct, 2), M.g5 ? 'is-good' : 'is-bad');
+    renderStat('profit', usd(M.operatingProfit, 2), usd(M.profitPerUnit, 2) + ' a unit — after fixed cost', M.operatingProfit >= 0 ? 'is-good' : 'is-bad');
+    renderStat('occ', p1(M.occupiedPct, 2), numg(M.occupiedUnits, 1) + ' of ' + ints(M.units) + ' units occupied', M.g1 ? 'is-good' : 'is-bad');
+    renderStat('beocc', M.breakEvenOccupancyPct != null ? p1(M.breakEvenOccupancyPct, 2) : 'never', M.headroomOccupiedPct != null ? (numg(M.headroomOccupiedPct, 1) + ' points of headroom') : 'no break-even', (M.breakEvenOccupancyPct != null && M.headroomOccupiedPct >= 0) ? 'is-good' : 'is-bad');
+    renderStat('rev', usd(M.revenue, 2), numg(M.occupiedUnits, 1) + ' occupied units × ' + usd(M.revenuePerOccupiedUnit, 2) + ' an occupied unit', '');
+    renderStat('econ', p1(M.economicOccupancyPct, 2), 'economic occupancy — ' + p1(M.discountPct, 2) + ' concessions off ' + p1(M.occupiedPct, 2) + ' occupancy', M.g2 ? 'is-good' : 'is-bad');
+    renderStat('cpm', usd(M.totalCostPerUnit, 2), 'operating cost a unit a month · break-even ' + usd(M.breakEvenRent, 2) + ' rent', '');
+    renderStat('rpt', usd(M.revenuePerUnit, 2), 'revenue a unit a month · ' + p1(M.payrollShareRevPct, 2) + ' payroll', '');
+
+    setCls('verdict-pill', 'pill ' + M.verdict.cls);
+    setText('verdict-pill', M.verdict.pill);
+    setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setCls('gate-pill', 'pill ' + gp.cls);
+    setText('gate-pill', gp.txt);
+    setHtml('gate-rows', gateRowsHtml(M));
+    setText('gate-text', gateText(M));
+
+    setHtml('stack-chart', stackSvg(M, {}));
+    setText('stack-note', moneyNote(M));
+    setHtml('seq-chart', ladderSvg(M, {}));
+    setText('seq-note', seqNote(M));
+
+    setHtml('ledger-body', ledgerHtml(M));
+    setText('ledger-note', ledgerNote(M));
+    setHtml('ladder-body', ladderHtml(M));
+    setText('ladder-note', ladderNote(M));
+    setHtml('unit-body', unitHtml(M));
+    setText('unit-note', unitNote(M));
+    setHtml('lever-body', leverHtml(M));
+    setText('lever-note', leverNote(M));
+
+    setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-pill', M.fix.tag);
+    setText('fix-title', M.fix.title);
+    setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, stackSvg(M, {compact: true}), ladderSvg(M, {compact: true}));
+    return M;
+  }
+
+  function printInputRows(M){
+    var I = M.inp;
+    return [
+      ['Units', ints(M.units)], ['Occupancy', p1(I.occupiedPct, 2)], ['Average rent', usd(I.avgRent, 2)],
+      ['Concessions', p1(I.discountPct, 2)], ['Ancillary a unit', usd(I.ancillaryPerUnit, 2)],
+      ['Card fee', p1(I.cardFeePct, 2)], ['Move-ins a month', num(I.moveInsPerMonth, 0)],
+      ['Cost a move-in', usd(I.costPerMoveIn, 2)], ['Payroll a month', usd(I.payrollPerMonth, 2)],
+      ['Payroll load', p1(I.payrollLoadPct, 2)], ['Property cost a month', usd(I.propertyPerMonth, 0)],
+      ['Other fixed a month', usd(I.otherPerMonth, 0)]
+    ];
+  }
+
+  function printOutputRows(M){
+    return [
+      ['Occupied units', numg(M.occupiedUnits, 1)], ['Economic occupancy', p1(M.economicOccupancyPct, 2)],
+      ['Rent revenue', usd(M.rentRevenue, 2)], ['Ancillary revenue', usd(M.ancillaryRevenue, 2)],
+      ['Revenue', usd(M.revenue, 2)], ['Card fees', usd(M.cardFees, 2)],
+      ['Payroll', usd(M.payroll, 2)], ['Marketing', usd(M.marketingSpend, 2)],
+      ['Fixed cost a month', usd(M.fixedCost, 2)], ['Operating cost a month', usd(M.totalCost, 2)],
+      ['Operating profit a month', usd(M.operatingProfit, 2)], ['Operating margin', p1(M.operatingMarginPct, 2)],
+      ['Cost ratio', p1(M.costRatioPct, 2)], ['Break-even occupancy', p1(M.breakEvenOccupancyPct, 2)]
+    ];
+  }
+
+  function printLedgerRows(M){
+    return M.ledger.slice(0, 16).map(function(r){
+      var t = String(r[0]), k = t.indexOf(' — ');
+      var short = k > 0 ? t.slice(0, k) : t;
+      if (short.indexOf('Memo: ') === 0) short = short.slice(6);
+      return [short, r[1], r[2], r[3]];
+    });
+  }
+
+  function renderPrint(M, stackHtml, ladderHtmlStr){
+    if (!$('pr-meta')) return;
+    if (!M.ok){
+      setText('pr-meta', 'Check the inputs'); return;
+    }
+    setText('pr-meta', ints(M.units) + ' ' + unitw(M.units) + ' · ' + p1(M.occupiedPct, 2) + ' occupied · ' +
+      p1(M.discountPct, 2) + ' concessions · ' + usd(M.inp.avgRent, 2) + ' average rent · ' +
+      usd(M.revenue, 2) + ' revenue · ' + p1(M.operatingMarginPct, 2) + ' operating margin · ' + M.verdict.pill);
+    function rowsToHtml(rows){
+      return rows.map(function(r){ return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+    }
+    setHtml('pr-in', rowsToHtml(printInputRows(M)));
+    setHtml('pr-out', rowsToHtml(printOutputRows(M)));
+    setText('pr-verdict', M.verdict.pill + ' — ' + gateText(M));
+    setHtml('pr-stack', stackHtml);
+    setHtml('pr-seq', ladderHtmlStr);
+    var led = '', lad = '', unit = '', lev = '', chk = '';
+    printLedgerRows(M).forEach(function(r){ led += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; });
+    M.ladder.forEach(function(r){
+      lad += '<tr><td>' + esc(numg(r.v, 0) + '%') + '</td><td>' + esc(numg(r.covers, 1)) + '</td><td>' + esc(usd(r.profit, 2)) +
+        '</td><td>' + esc(r.marginPct != null ? p1(r.marginPct, 2) : '—') + '</td><td>' +
+        (r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')) + '</td></tr>';
+    });
+    M.unitRows.slice(0, 8).forEach(function(r){ unit += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; });
+    M.levers.forEach(function(r){ lev += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; });
+    (M.checklist || []).forEach(function(c, i){ chk += '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c.tag) + '</b> — ' + esc(c.text) + '</td></tr>'; });
+    setHtml('pr-ledger', led); setHtml('pr-ladder', lad); setHtml('pr-unit', unit); setHtml('pr-lever', lev);
+    setText('pr-fix', M.fix.tag + ' — ' + M.fix.title + ' ' + M.fix.text);
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    if ($('copy-share')) $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    if ($('copy-csv')) $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the occupancy ladder and the outputs.'); });
+    if ($('copy-json')) $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    if ($('copy-summary')) $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    if ($('print-summary')) $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__auto = {compute: compute, render: render, state: function(){ return LAST; },
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadPreset: loadPreset};
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
