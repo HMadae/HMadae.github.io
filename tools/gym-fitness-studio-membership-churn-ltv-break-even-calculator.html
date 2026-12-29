@@ -1,0 +1,2313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym membership churn, LTV &amp; break-even members calculator</title>
+<meta name="description" content="Free gym membership calculator: 600 members at $69 dues and 3% churn keep $16,417 a month — 33.79% margin, 1.97-month CAC payback, $2,632 LTV.">
+<link rel="canonical" href="https://hmadae.github.io/tools/gym-fitness-studio-membership-churn-ltv-break-even-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Gym membership churn, LTV &amp; break-even members calculator">
+<meta property="og:description" content="Free gym membership calculator: 600 members at $69 dues and 3% churn keep $16,417 a month — 33.79% margin, 1.97-month CAC payback, $2,632 LTV.">
+<meta property="og:url" content="https://hmadae.github.io/tools/gym-fitness-studio-membership-churn-ltv-break-even-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-gym-fitness-studio-membership-churn-ltv-break-even-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gym membership churn, LTV &amp; break-even members calculator">
+<meta name="twitter:description" content="Free, no login: members, dues, ancillary a member, join fee, churn, new members, cost per new member, card fee, payroll, payroll load, facility cost and other fixed cost become churned members, lifetime, LTV, CAC payback, break-even members, the churn ladder, twelve levers and five gates with Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-gym-fitness-studio-membership-churn-ltv-break-even-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- Gym & fitness studio membership churn, LTV, CAC payback & break-even members calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:normal}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:14px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:7.8px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:8.2px;color:#6e6a63;margin:0 0 3px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:6.2px;margin:0 0 2px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.2px 3px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:6.8px;letter-spacing:.05em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:7.3px;line-height:1.28;border:1px solid #dcd9d3;padding:2px 6px;margin:0 0 3px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 3px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:3px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:66px}
+  #print-summary .pr-fine{font-size:7px;color:#6e6a63;line-height:1.35;margin:2px 0 0}
+  @page{margin:8mm}
+}
+</style>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gym & Fitness Studio Membership Churn, LTV, CAC Payback & Break-Even Members Calculator", "url": "https://hmadae.github.io/tools/gym-fitness-studio-membership-churn-ltv-break-even-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "browserRequirements": "Any modern browser. JavaScript only; nothing is sent to a server.", "description": "A free browser calculator for a gym or fitness studio membership: enter the active members, the average monthly dues, the ancillary revenue a member, the join fee, the monthly churn, new members a month, the cost per new member, the card fee, payroll, payroll load, facility cost and other fixed cost. Get churned members, net adds, equilibrium membership, lifetime, dues revenue, ancillary revenue, join fees, revenue, card fees, acquisition, payroll, fixed cost, operating cost, operating profit, operating margin, member contribution, member LTV, LTV:CAC, CAC payback, break-even members and revenue, the churn ladder, twelve levers, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "validFrom": "2026-12-29", "availability": "https://schema.org/InStock"}, "featureList": ["Inputs: members, monthly dues, ancillary a member, join fee, churn, new members a month, cost per new member, card fee, payroll, payroll load, facility cost, other fixed cost", "Churned members = members x churn %; net adds = new members - churned members; lifetime = 100 / churn %; members after 12 months = members x (1 - churn)^12 + new members x (1 - (1 - churn)^12) / churn", "Dues revenue = members x monthly dues; ancillary revenue = members x ancillary a member; join fees = new members x join fee; revenue = dues + ancillary + join fees", "Card fees = revenue x card fee %; acquisition = new members x cost per new member; payroll = payroll x (1 + load %); fixed cost = payroll + acquisition + facility cost + other fixed", "Operating profit = revenue - card fees - fixed cost; operating margin = operating profit / revenue x 100; member contribution = (dues + ancillary) x (1 - card fee %)", "Member LTV = member contribution x 100 / churn % + join fee x (1 - card fee %); LTV:CAC = LTV / cost per new member; CAC payback = cost per new member / member contribution", "Break-even revenue = fixed cost / (1 - card fee %); break-even members = (fixed cost - new members x join fee x (1 - card fee %)) / member contribution", "Twelve levers at the gate lines: min dues, min active members, max loaded payroll, max cost per new member, max facility cost, max other fixed and max fixed cost at the 20% margin line; min dues and max loaded payroll at the 45% payroll line; min dues at the 20% facility line; max cost per new member at the 6-month payback line; max churn at the 3.0x LTV:CAC line", "Five gates: churn <= 4% of members a month, CAC payback <= 6 months, payroll <= 45% of revenue, facility cost <= 20% of revenue, operating margin >= 20% of revenue", "Six verdicts (high churn, CAC payback too long, payroll too high, facility cost too high, margin too thin, clears the line), Fix #1 and three checks", "Two SVG charts: from fixed cost to revenue per month, and membership after 12 months at each monthly churn level from 2.0% to 6.0%", "Monthly gym ledger, churn ladder, gym economics and gate lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (12 inputs in the URL) and a printable one-page summary", "Six presets: a studio that clears all five gates, 6.0% churn, $460 cost per new member, $20,000 payroll, $11,500 facility cost and a thin 19.38% margin", "Runs entirely in the browser — no login, no upload, no cookie"], "publisher": {"@type": "Organization", "name": "Madae Studio", "url": "https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hmadae.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://hmadae.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Gym & fitness studio membership churn, LTV, CAC payback & break-even members calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you work out a gym or fitness studio's operating profit for a month?","acceptedAnswer":{"@type":"Answer","text":"Start with the members: 600 members pay $69.00 a month in dues = $41,400.00, plus $9.00 of ancillary = $5,400.00, and 18 new members pay the $99.00 join fee = $1,782.00, so revenue is $48,582.00. Card fees at 2.50% are $1,214.55; acquisition is 18 × $150.00 = $2,700.00; payroll of $15,000.00 plus a 15.0% load is $17,250.00; facility cost is $9,000.00 and other fixed $2,000.00. Operating profit = $48,582.00 − $1,214.55 − $2,700.00 − $17,250.00 − $9,000.00 − $2,000.00 = $16,417.45 — 33.79% of revenue."}},{"@type":"Question","name":"What is member LTV, and how does churn set it?","acceptedAnswer":{"@type":"Answer","text":"Member contribution is (dues + ancillary) × (1 − card fee %) = $78.00 × 0.975 = $76.05 a month. Average lifetime is 100 ÷ churn %: at 3.00% that is 33.33 months. LTV = $76.05 × 33.33 + $99.00 × 0.975 = $2,631.53, and LTV:CAC is $2,631.53 ÷ $150.00 = 17.54×. At 6.00% churn the member stays 16.67 months and LTV falls to $1,364.03; at 4.00% it is 25.0 months and $1,997.78; at 2.00% it is 50.0 months and $3,899.03. Every point of churn is $633.75 of LTV a member."}},{"@type":"Question","name":"What is CAC payback, and why is 6 months the line?","acceptedAnswer":{"@type":"Answer","text":"CAC payback = cost per new member ÷ member contribution = $150.00 ÷ $76.05 = 1.97 months. At the 6-month line a new member can cost $456.30. At $460 payback is 6.05 months, acquisition rises to $8,280.00 and operating profit falls to $10,837.45 (22.31% margin) — the payback gate fails. The gate asks that a member return what it cost to win inside six months, before churn has had a season to take them."}},{"@type":"Question","name":"Why cap payroll at 45% of revenue and facility cost at 20%?","acceptedAnswer":{"@type":"Answer","text":"They are heuristics printed on the page so you can argue with them. Payroll of $15,000.00 plus a 15.0% load is $17,250.00, 35.51% of revenue here. Forty-five percent is a common ceiling for coaches and front desk once class hours are covered; facility cost of $9,000.00 is 18.53% of revenue against a 20% line — rent, utilities and the equipment lease are the bill a lease fixes for years. A 20% operating margin is what a studio keeps after every cost before owner pay, debt service and tax. Every line is a gate, not a promise: replace it if your market works differently."}},{"@type":"Question","name":"What is member contribution, and how does it set break-even members?","acceptedAnswer":{"@type":"Answer","text":"Member contribution is $76.05 a month. Fixed cost is $30,950.00 (payroll $17,250.00 + acquisition $2,700.00 + facility $9,000.00 + other $2,000.00). Break-even revenue = $30,950.00 ÷ (1 − 2.5%) = $31,743.59. Less the $1,737.45 of net join fees = $29,212.55 ÷ $76.05 = 384.1 members = 64.02% of the 600. You run 600, so the cushion is 215.9 members and $16,838.41 of revenue."}},{"@type":"Question","name":"What happens when churn or dues move?","acceptedAnswer":{"@type":"Answer","text":"At 6.00% churn this month's profit does not change — the P&L never sees churn — but LTV falls to $1,364.03, LTV:CAC to 9.09×, and 12 months on the base is 442.8 members instead of 600.0. At 2.00% churn LTV is $3,899.03 and 12 months on is 664.6 members. At $59.00 dues revenue is $42,582.00 and operating profit $10,567.45 (24.82% margin) with facility cost 21.14% of revenue — the facility gate fails; at $79.00 dues operating profit is $22,267.45 (40.80%) and at $89.00 $28,117.45 (46.41%)."}},{"@type":"Question","name":"What happens when cost per new member, payroll or facility cost changes?","acceptedAnswer":{"@type":"Answer","text":"Cost per new member at $200 gives $15,517.45 (31.94% margin, 2.63-month payback); $300 gives $13,717.45 (28.24%); $400 gives $11,917.45 (24.53%, 5.26 months); $460 gives $10,837.45 (22.31%) and the payback gate fails at 6.05 months. Payroll at $12,000 leaves $19,867.45 (40.89%); at $20,000 $10,667.45 (21.96%) with payroll 47.34% of revenue. Facility cost at $6,000 leaves $19,417.45 (39.97%); at $11,500 $13,917.45 (28.65%) with facility at 23.67%; at $12,000 $13,417.45 (27.62%). Other fixed at $5,000 leaves $13,417.45 (27.62%); at $9,000 $9,417.45 (19.38%) and the margin gate fails."}},{"@type":"Question","name":"What does it take to clear the 20% line, and where is the floor?","acceptedAnswer":{"@type":"Answer","text":"The 20% line holds down to $54.59 monthly dues (from $69.00), 489.1 active members, $23,951.05 of loaded payroll, $522.28 a cost per new member, $15,701.05 of facility cost, $8,701.05 of other fixed or $37,651.05 of fixed cost a month. The dues floor that clears every gate at once is $63.03: facility cost is exactly 20% of revenue and operating profit is $12,925.00 (28.72% margin); at $63.02 the facility gate fails. The member floor is 555 members: at 555 facility cost is 19.97% of revenue and all five gates clear; at 554 it fails."}},{"@type":"Question","name":"How does ancillary revenue change the result?","acceptedAnswer":{"@type":"Answer","text":"Ancillary revenue — drinks, retail, guest passes, paid classes — adds $9.00 a member = $5,400.00 a month, 11.12% of revenue. At $20.00 a member revenue is $55,182.00 and operating profit $22,852.45 (41.41% margin); at $0 it is $43,182.00 and $11,152.45 (25.83%) — and facility cost is 20.84% of revenue, so that gate fails. Every dollar a member a month is $600.00 of revenue and $585.00 of operating profit."}},{"@type":"Question","name":"What does the calculator not model?","acceptedAnswer":{"@type":"Answer","text":"It runs one studio, one month in steady state, one average dues and one churn rate. It does not model class capacity and peak-hour utilization, personal-training and contract members, annual fees paid upfront, prepaid multi-month memberships and the deferred revenue they carry, founding-member pricing, or the difference between a January and an August. It does not read your billing system, member app or bank statements; every number is one you type. It is planning arithmetic, not a valuation."}},{"@type":"Question","name":"Is the calculator free, and does it send my numbers anywhere?","acceptedAnswer":{"@type":"Answer","text":"It is free, needs no account and runs entirely in your browser. Nothing you type leaves the page. Copy share link puts all 12 inputs in the URL so you can send a scenario to a partner, a coach or a lender; Copy CSV, Copy JSON and Copy Markdown take the ledger, the ladder and the checklist with you; Print summary prints one A4 page."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Gym &amp; fitness studio membership churn, LTV, CAC payback &amp; break-even members calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · Gym &amp; fitness studio membership churn, LTV, CAC payback &amp; break-even · no login · runs in your browser</p>
+    <h1>Six hundred members at $69 dues and 3.0% churn bill $48,582 and keep $16,417 — 33.79% operating margin, 1.97-month CAC payback</h1>
+    <p class="lede"><strong>600</strong> members pay <strong>$69.00</strong> dues + <strong>$9.00</strong> ancillary and <strong>18</strong> new members pay <strong>$99.00</strong> join fees: <strong>$48,582.00</strong> revenue. After <strong>$1,214.55</strong> card fees, <strong>$2,700.00</strong> acquisition, <strong>$17,250.00</strong> payroll and <strong>$11,000.00</strong> facility and other fixed cost, operating profit is <strong>$16,417.45</strong> — <strong>33.79%</strong> margin, <strong>1.97</strong>-month CAC payback, <strong>384.1</strong> break-even members.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">600 members × $69 dues · 3.0% churn — 33.79% margin · 1.97-month CAC payback · clears all five gates</button>
+      <button class="preset" type="button" data-preset="highChurn">6.0% churn a month — 2.00 points over the 4% line</button>
+      <button class="preset" type="button" data-preset="highCAC">$460 cost per new member — 6.05-month CAC payback, 0.05 over the 6-month line</button>
+      <button class="preset" type="button" data-preset="highPayroll">$20,000 payroll a month — 47.34% of revenue, 2.34 points over the 45% line</button>
+      <button class="preset" type="button" data-preset="highFacility">$11,500 facility cost a month — 23.67% of revenue, 3.67 points over the 20% line</button>
+      <button class="preset" type="button" data-preset="thinMargin">$9,000 other fixed a month — 19.38% margin, 0.62 points short</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The members and the price</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="members">Members <span>active members at the start of the month</span></label>
+            <input id="members" type="number" min="10" max="5000" step="1" value="600" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="monthlyDues">Monthly dues <span>$ a member a month — average</span></label>
+            <input id="monthlyDues" type="number" min="10" max="400" step="1" value="69" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="ancillaryPerMember">Ancillary a member <span>$ a month — drinks, retail, guest passes, paid classes</span></label>
+            <input id="ancillaryPerMember" type="number" min="0" max="100" step="1" value="9" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="joinFee">Join fee <span>$ a new member pays once — enrollment fee</span></label>
+            <input id="joinFee" type="number" min="0" max="500" step="5" value="99" inputmode="decimal">
+          </div>
+        </div>
+        <h2 class="grp">Retention and acquisition</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="churnPct">Monthly churn <span>% of members who cancel each month</span></label>
+            <input id="churnPct" type="number" min="0.5" max="20" step="0.1" value="3" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="newMembers">New members a month <span>new members signed a month</span></label>
+            <input id="newMembers" type="number" min="0" max="200" step="1" value="18" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="costPerNewMember">Cost per new member <span>$ acquisition cost a new member — ads, promos, referral credits</span></label>
+            <input id="costPerNewMember" type="number" min="0" max="1000" step="5" value="150" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="cardFeePct">Card fee <span>% of revenue — payment processing</span></label>
+            <input id="cardFeePct" type="number" min="0" max="6" step="0.25" value="2.5" inputmode="decimal">
+          </div>
+        </div>
+        <h2 class="grp">The payroll</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="payrollPerMonth">Payroll <span>$ a month — coaches and front desk</span></label>
+            <input id="payrollPerMonth" type="number" min="0" max="200000" step="100" value="15000" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="payrollLoadPct">Payroll load <span>% of payroll — employer taxes and benefits</span></label>
+            <input id="payrollLoadPct" type="number" min="0" max="60" step="1" value="15" inputmode="decimal">
+          </div>
+        </div>
+        <h2 class="grp">The fixed base a month</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="facilityPerMonth">Facility cost <span>$ a month — rent, utilities, equipment lease</span></label>
+            <input id="facilityPerMonth" type="number" min="0" max="200000" step="100" value="9000" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="otherPerMonth">Other fixed cost <span>$ a month — insurance, cleaning, software, admin</span></label>
+            <input id="otherPerMonth" type="number" min="0" max="200000" step="100" value="2000" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Churned members</b> = members × churn %; <b>dues revenue</b> = members × monthly dues; <b>ancillary revenue</b> = members × ancillary a member; <b>join fees</b> = new members × join fee; <b>revenue</b> = dues + ancillary + join fees; <b>card fees</b> = revenue × card fee %; <b>acquisition</b> = new members × cost per new member; <b>payroll</b> = payroll × (1 + load %); <b>fixed cost</b> = payroll + acquisition + facility + other fixed; <b>operating profit</b> = revenue − card fees − fixed cost; <b>member contribution</b> = (dues + ancillary) × (1 − card fee %); <b>lifetime</b> = 100 ÷ churn %; <b>LTV</b> = member contribution × lifetime + join fee × (1 − card fee %); <b>CAC payback</b> = cost per new member ÷ member contribution; <b>break-even members</b> = (fixed cost − new members × join fee × (1 − card fee %)) ÷ member contribution. A gate passes while churn is 4% of members a month or less, CAC payback is 6 months or less, payroll is 45% of revenue or less, facility cost is 20% of revenue or less and operating margin is 20% of revenue or more.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-margin"><div class="k">Operating margin</div><div class="v" id="st-margin">—</div><div class="s" id="st-margin-s">—</div></div>
+          <div class="stat" id="stat-profit"><div class="k">Operating profit a month</div><div class="v" id="st-profit">—</div><div class="s" id="st-profit-s">—</div></div>
+          <div class="stat" id="stat-churn"><div class="k">Monthly churn</div><div class="v" id="st-churn">—</div><div class="s" id="st-churn-s">—</div></div>
+          <div class="stat" id="stat-payback"><div class="k">CAC payback</div><div class="v" id="st-payback">—</div><div class="s" id="st-payback-s">—</div></div>
+          <div class="stat" id="stat-rev"><div class="k">Revenue a month</div><div class="v" id="st-rev">—</div><div class="s" id="st-rev-s">—</div></div>
+          <div class="stat" id="stat-ltv"><div class="k">Member LTV</div><div class="v" id="st-ltv">—</div><div class="s" id="st-ltv-s">—</div></div>
+          <div class="stat" id="stat-be"><div class="k">Break-even members</div><div class="v" id="st-be">—</div><div class="s" id="st-be-s">—</div></div>
+          <div class="stat" id="stat-ltvcac"><div class="k">LTV : CAC</div><div class="v" id="st-ltvcac">—</div><div class="s" id="st-ltvcac-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">From $30,950.00 of fixed cost to $48,582.00 of revenue — card fees, acquisition, payroll, facility cost, other fixed, operating cost, operating profit, member contribution</h2>
+        <div class="chart" id="stack-chart">—</div>
+        <p class="calc-note" id="stack-note">—</p>
+
+        <h2 style="margin-top:20px">Members after 12 months at each monthly churn level — 2.0% to 6.0%, 3.0% is yours</h2>
+        <div class="chart" id="seq-chart">—</div>
+        <p class="calc-note" id="seq-note">—</p>
+
+        <h2 style="margin-top:20px">The gym ledger — one month and per member</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Month</th><th>Per member</th><th class="hide-sm">% of revenue</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The churn ladder — 2.0% to 6.0% of members a month</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Monthly churn</th><th class="hide-sm">Avg lifetime (mo)</th><th class="hide-sm">Member LTV</th><th>LTV : CAC</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The gym economics of the month</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="unit-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="unit-body"><tr><td colspan="2">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="unit-note">—</p>
+
+        <h2 style="margin-top:20px">What each gate allows — the twelve levers</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month&rsquo;s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">The studio turns <b>18</b> new members a month at a <b>$150.00</b> cost per new member into <b>$48,582.00</b> of revenue and keeps <b>$16,417.45</b> of operating profit — a <b>33.79%</b> margin, <b>$76.05</b> of member contribution a month and a <b>1.97</b>-month CAC payback. <b>Ad Profit OS</b> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row and judges every campaign and creative <b>SCALE / KEEP / CUT</b>, with an 8:00 digest in your inbox. If the studio already pays for Meta ads, Google Ads, local search or referral credits to fill classes, the workbook prices what one more new member can afford to cost against a <b>$76.05</b> member contribution and a <b>$456.30</b> 6-month-payback cost per new member. <b>$29 Solo / $49 Agency</b>, instant download, 30-day refund.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&amp;utm_medium=tool&amp;utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What&rsquo;s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&amp;utm_medium=tool&amp;utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter, in US dollars. Members, dues, ancillary, join fee, churn, new members, cost per new member, card fee, payroll, payroll load, facility cost and other fixed cost are your own read of one studio and one month in steady state. The calculator does not read your billing system, member app or bank statements; it runs one membership at one average dues. Press a preset to see a worked studio, then replace every number with your own.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">A gym sells one product — a month of membership — and prints two numbers that disagree: the member count on the door and the churn rate in the billing system. A member who pays $69.00 a month is worth $2,631.53 over a 33.3-month life at 3.0% churn, and $1,364.03 at 6.0%. This page works out what 600 members pay and keep, what a member costs to win, how long the acquisition takes to pay back, and how many members cover the fixed base.</p>
+
+    <p>The numbers below come from one fictional 600-member studio — the calculator’s default — and the five presets beside it, each built around a different way a studio month stops paying its own way. Every figure is printed on the page, so you can argue with it.</p>
+
+    <h2>A month of 600 members: $48,582.00 of revenue, $41,400.00 of dues, $16,417.45 of operating profit</h2>
+    <p>Start with the members. <b>600</b> members pay <b>$69.00</b> a month in dues = <b>$41,400.00</b>, plus <b>$9.00</b> of ancillary — drinks, retail, guest passes — = <b>$5,400.00</b>. <b>18</b> new members pay the <b>$99.00</b> join fee = <b>$1,782.00</b>. Revenue is therefore $41,400.00 + $5,400.00 + $1,782.00 = <b>$48,582.00</b>, or <b>$80.97</b> a member a month: $78.00 recurring and $2.97 of join fee.</p>
+    <p>Then the costs of collecting it. Card fees at <b>2.50%</b> of revenue are <b>$1,214.55</b>. Acquisition is 18 new members × <b>$150.00</b> cost per new member = <b>$2,700.00</b>. Payroll of <b>$15,000.00</b> a month plus a <b>15.0%</b> load is <b>$17,250.00</b> — <b>35.51%</b> of revenue.</p>
+    <p>And the fixed base: facility cost — rent, utilities, the equipment lease — <b>$9,000.00</b> plus other fixed — insurance, cleaning, software, admin — <b>$2,000.00</b> = <b>$11,000.00</b>.</p>
+    <p>Put it together: $48,582.00 of revenue − $1,214.55 of card fees − $2,700.00 of acquisition − $17,250.00 of payroll − $9,000.00 of facility cost − $2,000.00 of other fixed = <b>$16,417.45</b> of operating profit — <b>33.79%</b> of revenue, a cost ratio of <b>66.21%</b>, or <b>$27.36</b> a member.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">churned members = members × churn % · dues revenue = members × monthly dues · ancillary revenue = members × ancillary a member<br>join fees = new members × join fee · revenue = dues + ancillary + join fees · card fees = revenue × card fee %<br>acquisition = new members × cost per new member · payroll = payroll × (1 + load %) · fixed cost = payroll + acquisition + facility + other<br>operating profit = revenue − card fees − fixed cost · member contribution = (dues + ancillary) × (1 − card fee %)</p>
+
+    <h2>Every member is worth $2,631.53 — and break-even sits at 384.1 members</h2>
+    <p>A member pays $69.00 of dues and $9.00 of ancillary = <b>$78.00</b> a month. Card fees take 2.50%, leaving <b>$76.05</b> of member contribution — the number the whole studio hangs on. At <b>3.00%</b> churn a member stays 33.33 months on average (100 ÷ 3.00), so LTV = $76.05 × 33.33 + $99.00 × 0.975 = <b>$2,631.53</b>. LTV:CAC is $2,631.53 ÷ $150.00 = <b>17.54×</b>; CAC payback is $150.00 ÷ $76.05 = <b>1.97 months</b>.</p>
+    <p>Fixed cost of $30,950.00 (payroll $17,250.00 + acquisition $2,700.00 + facility $9,000.00 + other $2,000.00) ÷ (1 − 2.5%) = <b>$31,743.59</b> of break-even revenue; less the $1,737.45 of net join fees = $29,212.55 ÷ $76.05 = <b>384.1</b> members = <b>64.02%</b> of the base. At 600 members the cushion is <b>215.9</b> members and <b>$16,838.41</b> of revenue.</p>
+    <p>Churn is the number the P&amp;L never sees. At 6.00% churn this month collects exactly the same $48,582.00 and keeps the same $16,417.45 — but the average member stays 16.67 months, LTV falls to <b>$1,364.03</b> and 12 months on the base is <b>442.8</b> members instead of 600.0. At 2.00% churn LTV is <b>$3,899.03</b> and 12 months on is <b>664.6</b>. Every point of churn is <b>$633.75</b> of LTV a member.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">average lifetime = 100 ÷ churn % · member contribution = (dues + ancillary) × (1 − card fee %)<br>LTV = member contribution × average lifetime + join fee × (1 − card fee %) · LTV:CAC = LTV ÷ cost per new member<br>CAC payback = cost per new member ÷ member contribution · break-even revenue = fixed cost ÷ (1 − card fee %)<br>break-even members = (fixed cost − new members × join fee × (1 − card fee %)) ÷ member contribution<br>members after 12 months = members × (1 − churn)^12 + new members × (1 − (1 − churn)^12) ÷ churn</p>
+
+    <h2>The five gates, in the order they bite</h2>
+    <p>The page passes or fails the month on five checks: <b>churn at 4% of members a month or less · CAC payback at 6 months or less · payroll at 45% of revenue or less · facility cost at 20% of revenue or less · operating margin at 20% of revenue or more</b>.</p>
+    <p>The order matters. Churn comes first because it decides what every member you already have is worth — a member who leaves takes every future month's contribution with them and costs nothing to lose. Then CAC payback, the cost of the next member measured in months of contribution. Then payroll, the largest cost you set a month at a time. Then facility cost, the lease. Operating margin closes the list because it is what remains after every fee, every wage and the rent has been paid.</p>
+    <p>Why those lines: 4% a month is about 39% a year — where a studio with an onboarding habit and a cancel-save offer keeps its member base; 6 months is the payback a monthly membership can carry before churn has had a season to take the member; 45% of revenue is the ceiling for coaches and front desk; 20% of revenue is what rent, utilities and the equipment lease can take before the lease is the business; a 20% operating margin is what a studio keeps before owner pay, debt service and tax.</p>
+    <p>Churn is the value. On the 6.00%-churn preset LTV falls to <b>$1,364.03</b> — <b>$16,417.45</b> of operating profit is unchanged this month, but LTV:CAC drops to <b>9.09×</b> and 12 months on the base is <b>442.8</b> members. At the 4% line the same member stays <b>25.0</b> months and is worth <b>$1,997.78</b>.</p>
+    <p>CAC payback is the cost of the next member. On the $460-cost preset acquisition is <b>$8,280.00</b> — <b>6.05</b> months of contribution to get back — while operating profit still clears at <b>$10,837.45</b> (22.31% margin). At the 6-month line a new member can cost <b>$456.30</b> and operating profit is <b>$10,904.05</b>.</p>
+    <p>Payroll is the cost you set. On the $20,000-payroll preset loaded payroll is <b>$23,000.00</b> — <b>2.34</b> points over the 45% line — while operating profit still clears at <b>$10,667.45</b> (21.96% margin). At the 45% line payroll is <b>$21,861.90</b> loaded and operating profit is <b>$11,805.55</b>.</p>
+    <p>Facility cost is the lease. On the $11,500-facility preset the bill is <b>$11,500.00</b> — <b>3.67</b> points over the 20% line — while operating profit still clears at <b>$13,917.45</b> (28.65% margin). At the 20% line facility cost is <b>$9,716.40</b> and operating profit is <b>$15,701.05</b>.</p>
+    <p>The margin is the P&amp;L. On the $9,000-other-fixed preset operating profit falls to <b>$9,417.45</b> — <b>19.38%</b> margin, <b>0.62</b> points short of the 20% line — while every other gate still clears. The dues floor is <b>$69.64</b>; the member floor is <b>604.9</b>; fixed cost at or under <b>$37,651</b> a month clears it.</p>
+
+    <h2>Six studios, six verdicts — side by side</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Studio</th><th>Operating profit</th><th>Margin</th><th>Member LTV</th><th>Gates</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">600 members · $69 dues · $9 ancillary · 3.0% churn · 18 new at $150</td><td>$16,417.45</td><td>33.79%</td><td>$2,631.53</td><td>none — clears all five</td></tr>
+          <tr><td class="wrap">6.0% churn a month (16.7-month lifetime)</td><td>$16,417.45</td><td>33.79%</td><td>$1,364.03</td><td>churn only (6.00% vs 4%)</td></tr>
+          <tr><td class="wrap">$460 cost per new member (6.05-month payback)</td><td>$10,837.45</td><td>22.31%</td><td>$2,631.53</td><td>CAC payback only (6.05 mo vs 6)</td></tr>
+          <tr><td class="wrap">$20,000 payroll a month ($23,000.00 loaded)</td><td>$10,667.45</td><td>21.96%</td><td>$2,631.53</td><td>payroll only (47.34% vs 45%)</td></tr>
+          <tr><td class="wrap">$11,500 facility cost a month</td><td>$13,917.45</td><td>28.65%</td><td>$2,631.53</td><td>facility cost only (23.67% vs 20%)</td></tr>
+          <tr><td class="wrap">$9,000 other fixed a month</td><td>$9,417.45</td><td>19.38%</td><td>$2,631.53</td><td>margin only (19.38% vs 20%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The default clears all five gates. The 6.00%-churn preset fails churn alone; the $460-cost preset fails CAC payback alone; the $20,000-payroll preset fails payroll alone; the $11,500-facility preset fails facility cost alone; and the $9,000-other-fixed preset fails margin alone. In the order the verdict reads them, the first failing gate is the one to fix first.</p>
+
+    <h2>Where the gym month goes</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Line</th><th>Month</th><th>Per member</th><th class="hide-sm">% of revenue</th><th>Sign</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">Card fees — 2.5% of $48,582.00 of revenue</td><td>$1,214.55</td><td>$2.02</td><td class="hide-sm">2.5%</td><td>−</td></tr>
+          <tr><td class="wrap">Acquisition — 18 new members × $150.00 cost per new member</td><td>$2,700.00</td><td>$4.50</td><td class="hide-sm">5.6%</td><td>−</td></tr>
+          <tr><td class="wrap">Payroll — $15,000.00 a month + 15.0% load</td><td>$17,250.00</td><td>$28.75</td><td class="hide-sm">35.5%</td><td>−</td></tr>
+          <tr><td class="wrap">Facility cost — rent, utilities, equipment lease — fixed a month</td><td>$9,000.00</td><td>$15.00</td><td class="hide-sm">18.5%</td><td>−</td></tr>
+          <tr><td class="wrap">Other fixed — insurance, cleaning, software, admin</td><td>$2,000.00</td><td>$3.33</td><td class="hide-sm">4.1%</td><td>−</td></tr>
+          <tr><td class="wrap">Operating cost — card fees + acquisition + payroll + facility + other fixed</td><td>$32,164.55</td><td>$53.61</td><td class="hide-sm">66.2%</td><td>−</td></tr>
+          <tr><td class="wrap">Revenue — dues $41,400.00 + ancillary $5,400.00 + join fees $1,782.00</td><td>$48,582.00</td><td>$80.97</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr class="is-now"><td class="wrap">Operating profit a month — revenue − operating cost</td><td>$16,417.45</td><td>$27.36</td><td class="hide-sm">33.8%</td><td>net</td></tr>
+          <tr><td class="wrap">Memo: Operating profit a year — 12 × the month</td><td>$197,009.40</td><td>$328.35</td><td class="hide-sm">33.8%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Dues revenue — 600 members × $69.00</td><td>$41,400.00</td><td>$69.00</td><td class="hide-sm">85.2%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Ancillary revenue — 600 members × $9.00 a month</td><td>$5,400.00</td><td>$9.00</td><td class="hide-sm">11.1%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Join fees — 18 new members × $99.00</td><td>$1,782.00</td><td>$2.97</td><td class="hide-sm">3.7%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Recurring revenue — dues + ancillary, before join fees</td><td>$46,800.00</td><td>$78.00</td><td class="hide-sm">96.3%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Member contribution — ($69.00 + $9.00) × (1 − 2.5% card fee) × 600 members</td><td>$45,630.00</td><td>$76.05</td><td class="hide-sm">93.9%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Break-even revenue — 384.1 members at 64.0% of the base</td><td>$31,743.59</td><td>$52.91</td><td class="hide-sm">65.3%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Margin of safety — revenue above break-even</td><td>$16,838.41</td><td>$28.06</td><td class="hide-sm">34.7%</td><td>net</td></tr>
+          <tr><td class="wrap">Memo: Annual revenue — 12 × the month</td><td>$582,984.00</td><td>$971.64</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Annual operating cost — 12 × the month</td><td>$385,974.60</td><td>$643.29</td><td class="hide-sm">66.2%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Annual payroll — 12 × the month</td><td>$207,000.00</td><td>$345.00</td><td class="hide-sm">35.5%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Annual dues — 12 × the month</td><td>$496,800.00</td><td>$828.00</td><td class="hide-sm">85.2%</td><td>base</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read it in three blocks. First the cost: card fees <b>$1,214.55</b>, acquisition <b>$2,700.00</b>, payroll <b>$17,250.00</b>, facility cost <b>$9,000.00</b> and other fixed <b>$2,000.00</b> → <b>$32,164.55</b> of operating cost, 66.2% of revenue. Then the invoice: <b>600</b> members × $78.00 recurring = <b>$46,800.00</b> plus <b>18</b> new members × $99.00 = <b>$1,782.00</b> join fees → <b>$48,582.00</b> of revenue. What is left is <b>$16,417.45</b> a month, <b>$197,009.40</b> a year — of which <b>$385,974.60</b> a year is operating cost, <b>$207,000.00</b> payroll, <b>$32,400.00</b> acquisition and <b>$21,384.00</b> join fees collected.</p>
+
+    <h2>The churn ladder: every point of churn is $633.75 of LTV a member</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Monthly churn</th><th class="hide-sm">Avg lifetime (mo)</th><th class="hide-sm">Member LTV</th><th>LTV : CAC</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>2.0%</td><td class="hide-sm">50.0</td><td class="hide-sm">$3,899.03</td><td>25.99×</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>2.5%</td><td class="hide-sm">40.0</td><td class="hide-sm">$3,138.53</td><td>20.92×</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr class="is-now"><td><b>3.0%</b></td><td class="hide-sm">33.3</td><td class="hide-sm">$2,631.53</td><td>17.54×</td><td><span class="read read--mid">YOURS</span></td></tr>
+          <tr><td>3.5%</td><td class="hide-sm">28.6</td><td class="hide-sm">$2,269.38</td><td>15.13×</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>4.0%</td><td class="hide-sm">25.0</td><td class="hide-sm">$1,997.78</td><td>13.32×</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>4.5%</td><td class="hide-sm">22.2</td><td class="hide-sm">$1,786.52</td><td>11.91×</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>5.0%</td><td class="hide-sm">20.0</td><td class="hide-sm">$1,617.53</td><td>10.78×</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>5.5%</td><td class="hide-sm">18.2</td><td class="hide-sm">$1,479.25</td><td>9.86×</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>6.0%</td><td class="hide-sm">16.7</td><td class="hide-sm">$1,364.03</td><td>9.09×</td><td><span class="read read--bad">SHORT</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The ladder holds everything except churn. At 2.0% a member stays <b>50.0</b> months and is worth <b>$3,899.03</b>; at 4.0% — the gate line — <b>25.0</b> months and <b>$1,997.78</b>; at 6.0% <b>16.7</b> months and <b>$1,364.03</b>. LTV:CAC falls from 25.99× to 9.09× over the same range, so the ratio never trips the 3.0× line here — churn is the gate. Your <b>3.0%</b> churn is the row you entered; the model puts the 12-month member count at 664.6 at 2.0% and 442.8 at 6.0%, against 600.0 today.</p>
+
+    <h2>The levers: $54.59 dues, 489.1 members, $37,651 fixed a month</h2>
+    <p>Each lever is the same arithmetic solved for one number with everything else as entered, at the gate line named in its row. The 20% operating margin line needs monthly dues of at least <b>$54.59</b> (you charge $69.00), 489.1 active members (you have 600), loaded payroll of at most <b>$23,951.05</b> a month (you carry $17,250.00), a cost per new member of at most <b>$522.28</b> (you pay $150.00), facility cost of at most <b>$15,701.05</b> a month (you carry $9,000.00), other fixed cost of at most <b>$8,701.05</b> (you carry $2,000.00) and fixed cost of at most <b>$37,651.05</b> a month (you carry $30,950.00).</p>
+    <p>The 45% payroll line needs monthly dues of at least <b>$51.92</b> and caps loaded payroll at <b>$21,861.90</b> a month (you carry $17,250.00). The 20% facility line needs monthly dues of at least <b>$63.03</b> — the stricter of the two dues levers. The 6-month payback line caps the cost per new member at <b>$456.30</b> (you pay $150.00), and the 3.0× LTV:CAC line would tolerate churn up to <b>21.51%</b> (you run 3.00%).</p>
+    <p>One at a time, those levers are not the whole story: the five gates have to pass together. Reading the same model for the smallest change that clears all five at once: churn at or under <b>4.00%</b>, CAC payback at or under <b>6.00</b> months, loaded payroll at or under <b>$23,951.05</b> a month, facility cost at or under <b>$15,701.05</b> a month and — because payroll share and facility share both climb as dues fall — monthly dues at or above <b>$63.03</b>. The gap between the $54.59 margin line and the $63.03 facility line is the point: a studio can run a 20% margin on low dues while the lease takes 22.5% of revenue, and the gate says the lease is the problem.</p>
+
+    <h2>How the two charts read</h2>
+    <p>The first chart turns one month into nine bars: card fees $1,214.55 (blue), acquisition $2,700.00 (blue), payroll $17,250.00 (teal), facility cost $9,000.00 (slate), other fixed $2,000.00 (slate), operating cost $32,164.55 (dark), revenue $48,582.00 (green), operating profit $16,417.45 (green) and, as a memo, the member contribution pool of 600 members × $76.05 = $45,630.00 (amber). Each value is printed with its share of revenue.</p>
+    <p>The second chart is the churn ladder as bars: membership after 12 months at 2.0%, 2.5%, 3.0%, 3.5%, 4.0%, 4.5%, 5.0%, 5.5% and 6.0% monthly churn. The dashed line is your 600 members. Green bars end above it, red bars below, and the amber bar is your 3.0% churn — the steady state where 18 new members a month replace the 18.0 who cancel.</p>
+
+    <h2>Three stress tests before you cut dues or sign a new lease</h2>
+    <p><b>1. Let churn drift from 3.0% to 6.0%.</b> This month changes nothing — $48,582.00 of revenue, $16,417.45 of operating profit. But LTV falls from <b>$2,631.53</b> to <b>$1,364.03</b> — <b>$1,267.50</b> a member, which across 18 new members a month is <b>$273,780.00</b> of lifetime value a year that never reaches the P&amp;L — and 12 months on the base is <b>442.8</b> members instead of 600.0, a gap of <b>157.2</b> members. At 4.00% churn the gate still passes: 25.0 months, <b>$1,997.78</b>; at 4.5% the churn gate fails at <b>$1,786.52</b>.</p>
+    <p><b>2. Pay $460 for a new member, or cut dues to fill the room.</b> At $460 a cost per new member acquisition is <b>$8,280.00</b>, operating profit <b>$10,837.45</b> (22.31% margin) and CAC payback <b>6.05</b> months — the payback gate fails; at the $456.30 line operating profit is <b>$10,904.05</b> (22.44%). At $200 a new member profit is <b>$15,517.45</b> (31.94%, 2.63-month payback); at $300 <b>$13,717.45</b> (28.24%); at $400 <b>$11,917.45</b> (24.53%, 5.26 months). Cut dues to $59.00 and revenue is $42,582.00, operating profit <b>$10,567.45</b> (24.82%) with facility cost at 21.14% of revenue — the facility gate fails; at $49.00 operating profit is <b>$4,717.45</b> (12.90%) and payroll fails too.</p>
+    <p><b>3. Give payroll a raise or let the lease drift.</b> Payroll at $12,000 leaves <b>$19,867.45</b> (40.89%); at $20,000 it is <b>$10,667.45</b> (21.96%) with payroll at 47.34% of revenue. A 30% load on the same $15,000 gives <b>$14,167.45</b> (29.16%, payroll 40.14% of revenue); 0% gives <b>$18,667.45</b> (38.42%). Facility cost at $12,000 leaves <b>$13,417.45</b> (27.62%, facility 24.70% and the gate fails); at $6,000 <b>$19,417.45</b> (39.97%). Other fixed at $5,000 leaves <b>$13,417.45</b> (27.62%); at $9,000 <b>$9,417.45</b> (19.38%) and the margin gate fails.</p>
+    <p><b>4. Move the member base.</b> Five hundred members: <b>$8,812.45</b> (21.61%, facility 22.07% and the gate fails); eight hundred: <b>$31,627.45</b> (49.28%); a thousand: <b>$46,837.45</b> (58.71%); four hundred: <b>$1,207.45</b> (3.66%) — payroll is 52.30% of revenue and the margin gate fails. Thirty new members a month instead of 18: <b>$15,775.75</b> (31.70%, 722.5 members after 12 months); ten a month: <b>$16,845.25</b> (35.25%, 518.4 members after 12 months).</p>
+
+    <h2>Four questions to put to your billing system and ad account before you reprice</h2>
+    <ul>
+      <li><b>What did the last 90 days of churn actually look like, month cohort by month cohort?</b> 3.00% churn is 18.0 of 600 members a month; 6.00% is 36.0. At 4.00% churn the member base after 12 months is <b>541.9</b>; at 6.00% it is <b>442.8</b>. Count the cancellations that happen before the second month — they are a sales-process leak, not a price problem.</li>
+      <li><b>What does a member pay in month 1, and what do they pay in month 13?</b> The studio needs <b>$76.05</b> of member contribution a month. A $79.00 dues takes operating profit to <b>$22,267.45</b> (40.80%) and break-even members to <b>340.5</b>; $89.00 takes it to <b>$28,117.45</b> (46.41%).</li>
+      <li><b>Is the cost per new member measured to the member, or to the lead?</b> A $150.00 cost per new member is 1.97 months of contribution; a $300 one is 3.94 months and leaves <b>$13,717.45</b>. Count the spend on the members who stayed 90 days or more, not the leads the platform reported.</li>
+      <li><b>Does the lease leave room for one more membership tier?</b> Every $1,000 of facility cost a month is $1,000 of operating profit. At $12,000 facility cost operating profit is <b>$13,417.45</b> (27.62%); at the $15,701.05 lever it sits on the 20% line.</li>
+    </ul>
+
+    <h2>One point of churn, one point of dues, one dollar of revenue: what each is worth</h2>
+    <p>One point of churn is <b>$633.75</b> of LTV a member; one point of monthly dues is <b>$6.00</b> of revenue a month across 600 members; one dollar of dues is <b>$600.00</b> of revenue and <b>$585.00</b> of operating profit a month ($7,020.00 a year); one dollar of ancillary a member is the same $600.00 and $585.00. One extra member at the default is <b>$78.00</b> of revenue and <b>$76.05</b> of contribution; ten members are <b>$780.00</b> and <b>$760.50</b>. Every dollar of payroll is <b>$1.15</b> loaded a month ($13.80 a year). Every $1,000 a month of fixed cost is <b>13.1</b> members of break-even.</p>
+    <p>Read it as a budget order. Churn and dues move contribution faster than any honest cut to the lease or the payroll line; the join fee is the quietest lever on the page because it is paid once and never shows up in a retention report; and fixed cost is what makes a good month fail the week the cancellations outrun the sign-ups.</p>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not know your members, monthly dues, ancillary a member, join fee, churn, new members, cost per new member, card fee, payroll, payroll load, facility cost or other fixed cost. Every number is one you type.</li>
+      <li>It runs one studio, one month in steady state, one average dues and one churn rate. Class capacity and peak-hour utilization, personal-training and contract members, annual fees paid upfront, prepaid multi-month memberships and the deferred revenue they carry, founding-member pricing and seasonality are not modelled.</li>
+      <li>It does not read your billing system, member app or bank statements, and it counts no revenue beyond dues, ancillary and join fees and no cost beyond the twelve inputs.</li>
+      <li>It treats the average as the truth: 600 members is a good month and a slow month, and the slow month is where the margin goes.</li>
+      <li>It is planning arithmetic, not a valuation: the five gate lines are heuristics exposed on the page so you can argue with them.</li>
+    </ul>
+
+    <h2>Run it on your own numbers</h2>
+    <p>The calculator is free and runs in the browser: type the members, monthly dues, ancillary a member, join fee, churn, new members, cost per new member, card fee, payroll, payroll load, facility cost and other fixed cost — and read churned members, net adds, equilibrium membership, average lifetime, dues revenue, ancillary revenue, join fees, revenue, card fees, acquisition, payroll, fixed cost, operating profit, operating margin, member contribution, member LTV, LTV:CAC, CAC payback, break-even members and revenue, the churn ladder, twelve levers, five gates and Fix #1. Copy share link puts all 12 inputs in the URL; Copy CSV, Copy JSON and Copy Markdown take the ledger, the ladder and the checklist with you; Print summary prints one A4 page.</p>
+
+</div>
+</div>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — sixty-two free calculators, builders and checkers plus five Apify actors</a>
+    <a href="self-storage-facility-occupancy-concessions-noi-calculator.html"><span>Free calculator</span>Self-storage facility occupancy, concessions &amp; NOI calculator — what 400 units at 88% occupancy keep</a>
+    <a href="auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator.html"><span>Free calculator</span>Auto repair shop labor rate, hours sold &amp; parts margin calculator — what 6 bays at 72% hours sold keep</a>
+    <a href="dental-chair-utilization-no-show-ppo-write-off-calculator.html"><span>Free calculator</span>Dental chair utilization, no-show &amp; PPO write-off calculator — what 6 chairs at 86% booked keep</a>
+    <a href="trucking-cost-per-mile-deadhead-break-even-rate-calculator.html"><span>Free calculator</span>Trucking cost per mile, deadhead &amp; break-even rate calculator — what 6 trucks at 10,500 miles keep</a>
+    <a href="restaurant-prime-cost-seat-turn-break-even-covers-calculator.html"><span>Free calculator</span>Restaurant prime cost, seat-turn &amp; break-even covers calculator — what 64 seats at 2.60 turns keep</a>
+    <a href="hotel-ota-channel-mix-revpar-break-even-occupancy-calculator.html"><span>Free calculator</span>Hotel OTA channel mix, RevPAR &amp; break-even occupancy calculator — what 24 rooms at 72% occupancy keep</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel</p>
+    <h2>$48,582.00 of dues is earned one $76.05 member contribution at a time. The workbook is the check on what one more new member can afford to cost.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row: SCALE, KEEP or CUT on 7, 14 and 30 days per campaign and creative, a fatigue date, a test planner, and an HTML digest in your inbox at 8:00 every morning. For a studio already buying Meta ads, Google Ads or local search to fill classes, the same workbook prices what one more new member can afford to cost against a <strong>$76.05</strong> member contribution and a <strong>$456.30</strong> 6-month-payback cost per new member.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (one store) or $49 Agency (up to 5 client accounts, white-label Looker Studio setup guide). The checkout always shows the current price; 30-day refund.</p>
+  </div>
+</div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How do you work out a gym or fitness studio's operating profit for a month?</summary><div class="a"><p>Start with the members: 600 members pay $69.00 a month in dues = $41,400.00, plus $9.00 of ancillary = $5,400.00, and 18 new members pay the $99.00 join fee = $1,782.00, so revenue is $48,582.00. Card fees at 2.50% are $1,214.55; acquisition is 18 × $150.00 = $2,700.00; payroll of $15,000.00 plus a 15.0% load is $17,250.00; facility cost is $9,000.00 and other fixed $2,000.00. Operating profit = $48,582.00 − $1,214.55 − $2,700.00 − $17,250.00 − $9,000.00 − $2,000.00 = $16,417.45 — 33.79% of revenue.</p></div></details>
+      <details><summary>What is member LTV, and how does churn set it?</summary><div class="a"><p>Member contribution is (dues + ancillary) × (1 − card fee %) = $78.00 × 0.975 = $76.05 a month. Average lifetime is 100 ÷ churn %: at 3.00% that is 33.33 months. LTV = $76.05 × 33.33 + $99.00 × 0.975 = $2,631.53, and LTV:CAC is $2,631.53 ÷ $150.00 = 17.54×. At 6.00% churn the member stays 16.67 months and LTV falls to $1,364.03; at 4.00% it is 25.0 months and $1,997.78; at 2.00% it is 50.0 months and $3,899.03. Every point of churn is $633.75 of LTV a member.</p></div></details>
+      <details><summary>What is CAC payback, and why is 6 months the line?</summary><div class="a"><p>CAC payback = cost per new member ÷ member contribution = $150.00 ÷ $76.05 = 1.97 months. At the 6-month line a new member can cost $456.30. At $460 payback is 6.05 months, acquisition rises to $8,280.00 and operating profit falls to $10,837.45 (22.31% margin) — the payback gate fails. The gate asks that a member return what it cost to win inside six months, before churn has had a season to take them.</p></div></details>
+      <details><summary>Why cap payroll at 45% of revenue and facility cost at 20%?</summary><div class="a"><p>They are heuristics printed on the page so you can argue with them. Payroll of $15,000.00 plus a 15.0% load is $17,250.00, 35.51% of revenue here. Forty-five percent is a common ceiling for coaches and front desk once class hours are covered; facility cost of $9,000.00 is 18.53% of revenue against a 20% line — rent, utilities and the equipment lease are the bill a lease fixes for years. A 20% operating margin is what a studio keeps after every cost before owner pay, debt service and tax. Every line is a gate, not a promise: replace it if your market works differently.</p></div></details>
+      <details><summary>What is member contribution, and how does it set break-even members?</summary><div class="a"><p>Member contribution is $76.05 a month. Fixed cost is $30,950.00 (payroll $17,250.00 + acquisition $2,700.00 + facility $9,000.00 + other $2,000.00). Break-even revenue = $30,950.00 ÷ (1 − 2.5%) = $31,743.59. Less the $1,737.45 of net join fees = $29,212.55 ÷ $76.05 = 384.1 members = 64.02% of the 600. You run 600, so the cushion is 215.9 members and $16,838.41 of revenue.</p></div></details>
+      <details><summary>What happens when churn or dues move?</summary><div class="a"><p>At 6.00% churn this month's profit does not change — the P&amp;L never sees churn — but LTV falls to $1,364.03, LTV:CAC to 9.09×, and 12 months on the base is 442.8 members instead of 600.0. At 2.00% churn LTV is $3,899.03 and 12 months on is 664.6 members. At $59.00 dues revenue is $42,582.00 and operating profit $10,567.45 (24.82% margin) with facility cost 21.14% of revenue — the facility gate fails; at $79.00 dues operating profit is $22,267.45 (40.80%) and at $89.00 $28,117.45 (46.41%).</p></div></details>
+      <details><summary>What happens when cost per new member, payroll or facility cost changes?</summary><div class="a"><p>Cost per new member at $200 gives $15,517.45 (31.94% margin, 2.63-month payback); $300 gives $13,717.45 (28.24%); $400 gives $11,917.45 (24.53%, 5.26 months); $460 gives $10,837.45 (22.31%) and the payback gate fails at 6.05 months. Payroll at $12,000 leaves $19,867.45 (40.89%); at $20,000 $10,667.45 (21.96%) with payroll 47.34% of revenue. Facility cost at $6,000 leaves $19,417.45 (39.97%); at $11,500 $13,917.45 (28.65%) with facility at 23.67%; at $12,000 $13,417.45 (27.62%). Other fixed at $5,000 leaves $13,417.45 (27.62%); at $9,000 $9,417.45 (19.38%) and the margin gate fails.</p></div></details>
+      <details><summary>What does it take to clear the 20% line, and where is the floor?</summary><div class="a"><p>The 20% line holds down to $54.59 monthly dues (from $69.00), 489.1 active members, $23,951.05 of loaded payroll, $522.28 a cost per new member, $15,701.05 of facility cost, $8,701.05 of other fixed or $37,651.05 of fixed cost a month. The dues floor that clears every gate at once is $63.03: facility cost is exactly 20% of revenue and operating profit is $12,925.00 (28.72% margin); at $63.02 the facility gate fails. The member floor is 555 members: at 555 facility cost is 19.97% of revenue and all five gates clear; at 554 it fails.</p></div></details>
+      <details><summary>How does ancillary revenue change the result?</summary><div class="a"><p>Ancillary revenue — drinks, retail, guest passes, paid classes — adds $9.00 a member = $5,400.00 a month, 11.12% of revenue. At $20.00 a member revenue is $55,182.00 and operating profit $22,852.45 (41.41% margin); at $0 it is $43,182.00 and $11,152.45 (25.83%) — and facility cost is 20.84% of revenue, so that gate fails. Every dollar a member a month is $600.00 of revenue and $585.00 of operating profit.</p></div></details>
+      <details><summary>What does the calculator not model?</summary><div class="a"><p>It runs one studio, one month in steady state, one average dues and one churn rate. It does not model class capacity and peak-hour utilization, personal-training and contract members, annual fees paid upfront, prepaid multi-month memberships and the deferred revenue they carry, founding-member pricing, or the difference between a January and an August. It does not read your billing system, member app or bank statements; every number is one you type. It is planning arithmetic, not a valuation.</p></div></details>
+      <details><summary>Is the calculator free, and does it send my numbers anywhere?</summary><div class="a"><p>It is free, needs no account and runs entirely in your browser. Nothing you type leaves the page. Copy share link puts all 12 inputs in the URL so you can send a scenario to a partner, a coach or a lender; Copy CSV, Copy JSON and Copy Markdown take the ledger, the ladder and the checklist with you; Print summary prints one A4 page.</p></div></details>
+    </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 62 free tools + 5 actors</a></li>
+          <li><a href="gym-fitness-studio-membership-churn-ltv-break-even-calculator.html">Gym &amp; fitness studio membership churn, LTV &amp; break-even calculator (free)</a></li>
+          <li><a href="self-storage-facility-occupancy-concessions-noi-calculator.html">Self-storage facility occupancy, concessions &amp; NOI calculator (free)</a></li>
+          <li><a href="auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator.html">Auto repair shop labor rate, hours sold &amp; parts margin calculator (free)</a></li>
+          <li><a href="dental-chair-utilization-no-show-ppo-write-off-calculator.html">Dental chair utilization, no-show &amp; PPO write-off calculator (free)</a></li>
+          <li><a href="trucking-cost-per-mile-deadhead-break-even-rate-calculator.html">Trucking cost per mile, deadhead &amp; break-even rate calculator (free)</a></li>
+          <li><a href="restaurant-prime-cost-seat-turn-break-even-covers-calculator.html">Restaurant prime cost, seat-turn &amp; break-even covers calculator (free)</a></li>
+          <li><a href="hotel-ota-channel-mix-revpar-break-even-occupancy-calculator.html">Hotel OTA channel mix, RevPAR &amp; break-even occupancy calculator (free)</a></li>
+          <li><a href="field-service-contract-rate-utilization-truck-roll-calculator.html">Field service contract rate, utilization &amp; truck-roll calculator (free)</a></li>
+          <li><a href="saas-onboarding-implementation-payback-calculator.html">SaaS onboarding, implementation &amp; payback calculator (free)</a></li>
+          <li><a href="third-party-delivery-commission-menu-markup-profit-calculator.html">Third-party delivery commission, menu-markup &amp; order-profit calculator (free)</a></li>
+          <li><a href="franchise-royalty-ad-fund-franchisee-payback-calculator.html">Franchise royalty, ad-fund &amp; franchisee payback calculator (free)</a></li>
+          <li><a href="billboard-ooh-campaign-roi-calculator.html">Billboard &amp; out-of-home (OOH) campaign ROI calculator (free)</a></li>
+          <li><a href="gift-card-breakage-redemption-liability-calculator.html">Gift card breakage, redemption &amp; liability calculator (free)</a></li>
+          <li><a href="retail-slotting-fee-shelf-velocity-payback-calculator.html">Retail slotting-fee, shelf-velocity &amp; payback calculator (free)</a></li>
+          <li><a href="direct-mail-catalog-postcard-drop-roi-calculator.html">Direct-mail catalog &amp; postcard drop ROI calculator (free)</a></li>
+          <li><a href="saas-usage-commit-overage-breakage-margin-calculator.html">SaaS usage-based pricing: commit, overage &amp; breakage margin calculator (free)</a></li>
+          <li><a href="channel-partner-rebate-mdf-co-op-fund-roi-calculator.html">Channel partner rebate, MDF &amp; co-op fund ROI calculator (free)</a></li>
+          <li><a href="extended-warranty-plan-attachment-claim-reserve-calculator.html">Extended warranty plan attachment, claim rate &amp; reserve calculator (free)</a></li>
+          <li><a href="product-sampling-trial-to-paid-cac-payback-calculator.html">Product sampling &amp; trial-to-paid CAC payback calculator (free)</a></li>
+          <li><a href="sms-whatsapp-abandoned-cart-recovery-calculator.html">SMS &amp; WhatsApp abandoned-cart recovery calculator (free)</a></li>
+          <li><a href="b2b-sdr-outbound-economics-quota-capacity-calculator.html">B2B SDR outbound economics &amp; quota capacity calculator (free)</a></li>
+          <li><a href="loyalty-points-liability-breakage-redemption-margin-calculator.html">Loyalty points liability, breakage &amp; redemption margin calculator (free)</a></li>
+          <li><a href="support-cost-per-ticket-ai-deflection-csat-calculator.html">Support cost per ticket, AI deflection &amp; CSAT retention calculator (free)</a></li>
+          <li><a href="pod-apparel-size-curve-returns-liquidation-calculator.html">Print-on-demand size-curve, return &amp; liquidation margin calculator (free)</a></li>
+          <li><a href="pop-up-shop-trade-show-booth-roi-calculator.html">Pop-up shop &amp; trade-show booth ROI calculator (free)</a></li>
+          <li><a href="podcast-youtube-sponsorship-cpm-brand-deal-calculator.html">Podcast &amp; YouTube sponsorship CPM &amp; brand-deal calculator (free)</a></li>
+          <li><a href="webinar-live-shopping-product-drop-funnel-calculator.html">Webinar, live-shopping &amp; product-drop funnel economics calculator (free)</a></li>
+          <li><a href="packaging-dim-weight-freight-cube-calculator.html">Packaging, DIM weight &amp; freight cube utilization calculator (free)</a></li>
+          <li><a href="wholesale-linesheet-distributor-margin-msrp-calculator.html">Wholesale line-sheet, distributor margin &amp; MSRP stack calculator (free)</a></li>
+          <li><a href="crowdfunding-preorder-fulfilment-cash-flow-calculator.html">Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator (free)</a></li>
+          <li><a href="email-sms-send-cadence-fatigue-calculator.html">Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator (free)</a></li>
+          <li><a href="google-ads-search-waste-negative-keyword-calculator.html">Google Ads search waste, negative-keyword savings &amp; blended CPA calculator (free)</a></li>
+          <li><a href="amazon-fba-fee-tacos-margin-calculator.html">Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator (free)</a></li>
+          <li><a href="referral-program-cac-calculator.html">Referral program, reward cost &amp; referred-customer CAC calculator (free)</a></li>
+          <li><a href="failed-payment-recovery-dunning-calculator.html">Failed payment recovery, dunning &amp; involuntary churn calculator (free)</a></li>
+          <li><a href="wholesale-net-terms-factoring-calculator.html">Wholesale net-terms, early-pay discount &amp; factoring calculator (free)</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail cost calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · GYM &amp; FITNESS STUDIO MEMBERSHIP CHURN, LTV &amp; BREAK-EVEN MEMBERS CALCULATOR</p>
+  <p class="pr-title">The gym ledger, the churn ladder and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The gym month</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-stack"></div>
+    <div class="chart" id="pr-seq"></div>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Line</th><th>Month</th><th>Per member</th><th>%</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+    <table><thead><tr><th>Churn</th><th>Lifetime</th><th>LTV</th><th>LTV:CAC</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="pr-unit"></tbody></table>
+    <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This board’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. One studio, one month. hmadae.github.io/tools/gym-fitness-studio-membership-churn-ltv-break-even-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (parseFloat(v) === 0) neg = false;
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function p1(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−') + '%';
+  }
+  function num(x, d){
+    if (d == null) d = 0;
+    if (x == null || !isFinite(x)) return '—';
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−');
+  }
+  function numg(x, d){
+    if (d == null) d = 2;
+    if (x == null || !isFinite(x)) return '—';
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (parseFloat(v) === 0) neg = false;
+    return (neg ? '−' : '') + p.join('.');
+  }
+  function mult(x, d){
+    if (d == null) d = 2;
+    if (x == null || !isFinite(x)) return '—';
+    return num(x, d) + '×';
+  }
+  function ints(x){ return grp(Math.round(x)); }
+  function unitw(n){ return Math.abs(n - 1) < 1e-9 ? 'member' : 'members'; }
+  function pointw(n){ return Math.abs(n - 1) < 1e-9 ? 'point' : 'points'; }
+  function uw(v){ return unitw(v == null ? 0 : v); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(4.4, fs * maxW / w);
+  }
+  function usdAbbrev(x){
+    if (x == null || !isFinite(x)) return '—';
+    var a = Math.abs(x), neg = x < 0, s;
+    if (a >= 1e15) s = (a / 1e15).toFixed(1) + 'Q';
+    else if (a >= 1e12) s = (a / 1e12).toFixed(1) + 'T';
+    else if (a >= 1e9) s = (a / 1e9).toFixed(1) + 'B';
+    else if (a >= 1e6) s = (a / 1e6).toFixed(1) + 'M';
+    else s = (a / 1e3).toFixed(1) + 'K';
+    return (neg ? '−' : '') + '$' + s;
+  }
+
+  var FIELD_IDS = ['members', 'monthlyDues', 'ancillaryPerMember', 'joinFee', 'churnPct', 'newMembers',
+                   'costPerNewMember', 'cardFeePct', 'payrollPerMonth', 'payrollLoadPct',
+                   'facilityPerMonth', 'otherPerMonth'];
+  var MAXV = {members: 5000, monthlyDues: 400, ancillaryPerMember: 100, joinFee: 500, churnPct: 20,
+              newMembers: 200, costPerNewMember: 1000, cardFeePct: 6, payrollPerMonth: 200000,
+              payrollLoadPct: 60, facilityPerMonth: 200000, otherPerMonth: 200000};
+  var MINV = {members: 10, monthlyDues: 10, ancillaryPerMember: 0, joinFee: 0, churnPct: 0.5,
+              newMembers: 0, costPerNewMember: 0, cardFeePct: 0, payrollPerMonth: 0,
+              payrollLoadPct: 0, facilityPerMonth: 0, otherPerMonth: 0};
+  var CHURN_LINE = 4.0;
+  var PAYBACK_LINE = 6.0;
+  var PAY_LINE = 45.0;
+  var FACILITY_LINE = 20.0;
+  var MARGIN_LINE = 20.0;
+  var LTVCAC_LINE = 3.0;
+  var EPS = 1e-9;
+  var LADDER_CHURN = [2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0];
+
+  var WATCH = 'monthly churn ≤ 4% of members · CAC payback ≤ 6 months · ' +
+              'payroll ≤ 45% of revenue · facility cost ≤ 20% of revenue · operating margin ≥ 20% of revenue';
+  var GATE_ALL = WATCH;
+
+  var PRESETS = {
+    healthy: {members: 600, monthlyDues: 69, ancillaryPerMember: 9, joinFee: 99, churnPct: 3,
+              newMembers: 18, costPerNewMember: 150, cardFeePct: 2.5, payrollPerMonth: 15000,
+              payrollLoadPct: 15, facilityPerMonth: 9000, otherPerMonth: 2000},
+    highChurn: {members: 600, monthlyDues: 69, ancillaryPerMember: 9, joinFee: 99, churnPct: 6,
+                newMembers: 18, costPerNewMember: 150, cardFeePct: 2.5, payrollPerMonth: 15000,
+                payrollLoadPct: 15, facilityPerMonth: 9000, otherPerMonth: 2000},
+    highCAC: {members: 600, monthlyDues: 69, ancillaryPerMember: 9, joinFee: 99, churnPct: 3,
+              newMembers: 18, costPerNewMember: 460, cardFeePct: 2.5, payrollPerMonth: 15000,
+              payrollLoadPct: 15, facilityPerMonth: 9000, otherPerMonth: 2000},
+    highPayroll: {members: 600, monthlyDues: 69, ancillaryPerMember: 9, joinFee: 99, churnPct: 3,
+                  newMembers: 18, costPerNewMember: 150, cardFeePct: 2.5, payrollPerMonth: 20000,
+                  payrollLoadPct: 15, facilityPerMonth: 9000, otherPerMonth: 2000},
+    highFacility: {members: 600, monthlyDues: 69, ancillaryPerMember: 9, joinFee: 99, churnPct: 3,
+                   newMembers: 18, costPerNewMember: 150, cardFeePct: 2.5, payrollPerMonth: 15000,
+                   payrollLoadPct: 15, facilityPerMonth: 11500, otherPerMonth: 2000},
+    thinMargin: {members: 600, monthlyDues: 69, ancillaryPerMember: 9, joinFee: 99, churnPct: 3,
+                 newMembers: 18, costPerNewMember: 150, cardFeePct: 2.5, payrollPerMonth: 15000,
+                 payrollLoadPct: 15, facilityPerMonth: 9000, otherPerMonth: 9000}
+  };
+
+  function readInputs(){
+    var inp = {};
+    for (var i = 0; i < FIELD_IDS.length; i++){
+      var id = FIELD_IDS[i], el = $(id);
+      var v = el ? parseFloat(el.value) : NaN;
+      inp[id] = v;
+    }
+    return inp;
+  }
+
+  function core(I, o){
+    o = o || {};
+    var N = o.members != null ? o.members : I.members;
+    var D = o.dues != null ? o.dues : I.monthlyDues;
+    var A = o.anc != null ? o.anc : I.ancillaryPerMember;
+    var F = o.join != null ? o.join : I.joinFee;
+    var C = o.churn != null ? o.churn : I.churnPct;
+    var M = o.newm != null ? o.newm : I.newMembers;
+    var CAC = o.cac != null ? o.cac : I.costPerNewMember;
+    var Fc = o.card != null ? o.card : I.cardFeePct;
+    var P = o.pay != null ? o.pay : I.payrollPerMonth;
+    var L = o.load != null ? o.load : I.payrollLoadPct;
+    var R = o.fac != null ? o.fac : I.facilityPerMonth;
+    var O = o.oth != null ? o.oth : I.otherPerMonth;
+
+    var churnShare = C / 100.0;
+    var cardShare = Fc / 100.0;
+    var churnedMembers = N * churnShare;
+    var netAdds = M - churnedMembers;
+    var endMembers = N + netAdds;
+    var equilibriumMembers = churnShare > 1e-12 ? (M / churnShare) : null;
+    var lifeMonths = C > 1e-12 ? (100.0 / C) : null;
+    var r = 1.0 - churnShare;
+    var r12 = Math.pow(r, 12);
+    var membersAfter12 = N * r12 + (churnShare > 1e-12 ? (M * (1.0 - r12) / churnShare) : 12.0 * M);
+    var membersAfter12Net = membersAfter12 - N;
+    var annualChurnPct = (1.0 - r12) * 100.0;
+
+    var duesRevenue = N * D;
+    var ancillaryRevenue = N * A;
+    var joinFeeRevenue = M * F;
+    var recurringRevenue = duesRevenue + ancillaryRevenue;
+    var revenue = recurringRevenue + joinFeeRevenue;
+    var revenuePerMember = N > 0 ? (revenue / N) : null;
+    var recurringPerMember = N > 0 ? (recurringRevenue / N) : null;
+    var joinFeePerMember = N > 0 ? (joinFeeRevenue / N) : null;
+    var duesSharePct = revenue > 1e-12 ? (duesRevenue / revenue * 100.0) : null;
+    var ancSharePct = revenue > 1e-12 ? (ancillaryRevenue / revenue * 100.0) : null;
+    var joinFeeSharePct = revenue > 1e-12 ? (joinFeeRevenue / revenue * 100.0) : null;
+    var recurringSharePct = revenue > 1e-12 ? (recurringRevenue / revenue * 100.0) : null;
+
+    var cardFees = revenue * cardShare;
+    var marketingSpend = M * CAC;
+    var payroll = P * (1.0 + L / 100.0);
+    var facilityCost = R;
+    var otherFixed = O;
+    var fixedCost = payroll + marketingSpend + facilityCost + otherFixed;
+    var totalCost = cardFees + fixedCost;
+    var operatingProfit = revenue - totalCost;
+    var operatingMarginPct = revenue > 1e-12 ? (operatingProfit / revenue * 100.0) : null;
+    var costRatioPct = revenue > 1e-12 ? (totalCost / revenue * 100.0) : null;
+    var payrollShareRevPct = revenue > 1e-12 ? (payroll / revenue * 100.0) : null;
+    var facilityShareRevPct = revenue > 1e-12 ? (facilityCost / revenue * 100.0) : null;
+    var otherShareRevPct = revenue > 1e-12 ? (otherFixed / revenue * 100.0) : null;
+    var marketingShareRevPct = revenue > 1e-12 ? (marketingSpend / revenue * 100.0) : null;
+
+    var memberContribution = (D + A) * (1.0 - cardShare);
+    var joinFeeNet = F * (1.0 - cardShare);
+    var memberLTV = lifeMonths != null ? (memberContribution * lifeMonths + joinFeeNet) : null;
+    var ltvcac = (memberLTV != null && CAC > 1e-12) ? (memberLTV / CAC) : null;
+    var cacPaybackMonths = memberContribution > 1e-12 ? (CAC / memberContribution) : null;
+    var ltvPerChurnPoint = C > 1e-12 ? (100.0 * memberContribution * (1.0 / C - 1.0 / (C + 1.0))) : null;
+
+    var breakEvenRevenue = (1.0 - cardShare) > 1e-12 ? (fixedCost / (1.0 - cardShare)) : null;
+    var breakEvenMembers = memberContribution > 1e-12 ? ((fixedCost - M * joinFeeNet) / memberContribution) : null;
+    var breakEvenMembersSharePct = (breakEvenMembers != null && N > 0) ? (breakEvenMembers / N * 100.0) : null;
+    var headroomMembers = breakEvenMembers != null ? (N - breakEvenMembers) : null;
+    var headroomSharePct = (headroomMembers != null && N > 0) ? (headroomMembers / N * 100.0) : null;
+    var marginOfSafety = breakEvenRevenue != null ? (revenue - breakEvenRevenue) : null;
+    var marginOfSafetyPct = (marginOfSafety != null && revenue > 1e-12) ? (marginOfSafety / revenue * 100.0) : null;
+
+    return {members: N, monthlyDues: D, ancillaryPerMember: A, joinFee: F, churnPct: C,
+            newMembers: M, costPerNewMember: CAC, cardFeePct: Fc, payrollPerMonth: P,
+            payrollLoadPct: L, facilityPerMonth: R, otherPerMonth: O,
+            churnShare: churnShare, cardShare: cardShare, cardSharePct: cardShare * 100.0,
+            churnedMembers: churnedMembers, netAdds: netAdds, endMembers: endMembers,
+            equilibriumMembers: equilibriumMembers, lifeMonths: lifeMonths,
+            annualChurnPct: annualChurnPct, membersAfter12: membersAfter12,
+            membersAfter12Net: membersAfter12Net,
+            duesRevenue: duesRevenue, ancillaryRevenue: ancillaryRevenue, joinFeeRevenue: joinFeeRevenue,
+            recurringRevenue: recurringRevenue, revenue: revenue,
+            revenuePerMember: revenuePerMember, recurringPerMember: recurringPerMember,
+            joinFeePerMember: joinFeePerMember,
+            duesSharePct: duesSharePct, ancSharePct: ancSharePct, joinFeeSharePct: joinFeeSharePct,
+            recurringSharePct: recurringSharePct,
+            cardFees: cardFees, marketingSpend: marketingSpend, payroll: payroll,
+            facilityCost: facilityCost, otherFixed: otherFixed, fixedCost: fixedCost,
+            totalCost: totalCost, operatingProfit: operatingProfit,
+            operatingMarginPct: operatingMarginPct, costRatioPct: costRatioPct,
+            payrollShareRevPct: payrollShareRevPct, facilityShareRevPct: facilityShareRevPct,
+            otherShareRevPct: otherShareRevPct, marketingShareRevPct: marketingShareRevPct,
+            memberContribution: memberContribution, joinFeeNet: joinFeeNet,
+            memberLTV: memberLTV, ltvcac: ltvcac, cacPaybackMonths: cacPaybackMonths,
+            ltvPerChurnPoint: ltvPerChurnPoint,
+            breakEvenRevenue: breakEvenRevenue, breakEvenMembers: breakEvenMembers,
+            breakEvenMembersSharePct: breakEvenMembersSharePct, headroomMembers: headroomMembers,
+            headroomSharePct: headroomSharePct, marginOfSafety: marginOfSafety,
+            marginOfSafetyPct: marginOfSafetyPct,
+            profitPerMember: N > 0 ? operatingProfit / N : null,
+            totalCostPerMember: N > 0 ? totalCost / N : null,
+            fixedPerMember: N > 0 ? fixedCost / N : null,
+            payrollPerMember: N > 0 ? payroll / N : null,
+            marketingPerMember: N > 0 ? marketingSpend / N : null,
+            cardFeesPerMember: N > 0 ? cardFees / N : null,
+            facilityPerMember: N > 0 ? facilityCost / N : null,
+            otherPerMember: N > 0 ? otherFixed / N : null,
+            duesPerMember: N > 0 ? duesRevenue / N : null,
+            ancPerMember: N > 0 ? ancillaryRevenue / N : null,
+            annualRevenue: revenue * 12.0, annualProfit: operatingProfit * 12.0,
+            annualPayroll: payroll * 12.0, annualFacility: facilityCost * 12.0,
+            annualOther: otherFixed * 12.0, annualMarketing: marketingSpend * 12.0,
+            annualCardFees: cardFees * 12.0, annualDues: duesRevenue * 12.0,
+            annualAncillary: ancillaryRevenue * 12.0, annualJoinFees: joinFeeRevenue * 12.0,
+            annualTotalCost: totalCost * 12.0, annualRecurring: recurringRevenue * 12.0};
+  }
+
+  function ladderAt(M, ch){
+    var I = M.inp;
+    var A = core(I, {churn: ch});
+    var g1 = A.churnPct <= CHURN_LINE + EPS;
+    var g2 = A.cacPaybackMonths != null && A.cacPaybackMonths <= PAYBACK_LINE + EPS;
+    var g3 = A.payrollShareRevPct != null && A.payrollShareRevPct <= PAY_LINE + EPS;
+    var g4 = A.facilityShareRevPct != null && A.facilityShareRevPct <= FACILITY_LINE + EPS;
+    var g5 = A.operatingMarginPct != null && A.operatingMarginPct >= MARGIN_LINE - EPS;
+    var clear = !!(g1 && g2 && g3 && g4 && g5);
+    var yours = Math.abs(ch - I.churnPct) < 1e-9;
+    var gates = (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0);
+    return {v: ch, lifeMonths: A.lifeMonths, ltv: A.memberLTV, ltvcac: A.ltvcac,
+            after12: A.membersAfter12, clear: clear, yours: yours, gates: gates,
+            g1: g1, g2: g2, g3: g3, g4: g4, g5: g5};
+  }
+
+  function ladderOf(M){
+    if (!M.ok) return [];
+    var n = M.inp.churnPct;
+    var vals = LADDER_CHURN.concat([n]);
+    vals = vals.filter(function(v){ return v >= 0.5 && v <= 20.0; });
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    for (var i = 0; i < vals.length; i++){
+      if (out.length && Math.abs(vals[i] - out[out.length - 1].v) < 1e-9) continue;
+      out.push(ladderAt(M, vals[i]));
+    }
+    return out;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M);
+      M.ladder = []; M.ledger = []; M.levers = []; M.unitRows = [];
+      return M;
+    }
+    for (var i = 0; i < FIELD_IDS.length; i++){
+      var k = FIELD_IDS[i], v = inp[k];
+      if (typeof v !== 'number' || !isFinite(v)) return bad();
+    }
+    for (var j = 0; j < FIELD_IDS.length; j++){
+      var k2 = FIELD_IDS[j], v2 = inp[k2];
+      if (v2 > MAXV[k2] + 1e-9 || v2 < MINV[k2] - 1e-9) return bad();
+    }
+    if (Math.abs(inp.members - Math.round(inp.members)) > 1e-9) return bad();
+
+    var I = {};
+    for (var m = 0; m < FIELD_IDS.length; m++) I[FIELD_IDS[m]] = inp[FIELD_IDS[m]];
+    M.inp = I;
+
+    var members = Math.round(I.members);
+    var monthlyDues = I.monthlyDues, ancillaryPerMember = I.ancillaryPerMember, joinFee = I.joinFee;
+    var churnPct = I.churnPct, newMembers = I.newMembers, costPerNewMember = I.costPerNewMember;
+    var cardFeePct = I.cardFeePct, payrollPerMonth = I.payrollPerMonth, payrollLoadPct = I.payrollLoadPct;
+    var facilityPerMonth = I.facilityPerMonth, otherPerMonth = I.otherPerMonth;
+
+    var A = core(I, {});
+    var revenue = A.revenue, fixedCost = A.fixedCost, operatingProfit = A.operatingProfit;
+    var operatingMarginPct = A.operatingMarginPct, payroll = A.payroll, marketingSpend = A.marketingSpend;
+    var memberContribution = A.memberContribution, joinFeeNet = A.joinFeeNet;
+    var cacPaybackMonths = A.cacPaybackMonths, payrollShareRevPct = A.payrollShareRevPct;
+    var facilityShareRevPct = A.facilityShareRevPct;
+
+    var c = cardFeePct / 100.0, m_frac = MARGIN_LINE / 100.0;
+    var k_margin = 1.0 - c - m_frac;
+
+    // gate 1: churn <= 4% a month
+    var churnGapPoints = Math.max(0.0, churnPct - CHURN_LINE);
+    var lifeAtChurnLine = 100.0 / CHURN_LINE;
+    var ltvAtChurnLine = memberContribution * lifeAtChurnLine + joinFeeNet;
+    var ltvcacAtChurnLine = costPerNewMember > 1e-12 ? (ltvAtChurnLine / costPerNewMember) : null;
+
+    // gate 2: CAC payback <= 6 months
+    var paybackGapMonths = cacPaybackMonths == null ? 0.0 : Math.max(0.0, cacPaybackMonths - PAYBACK_LINE);
+    var maxCacAtPaybackLine = PAYBACK_LINE * memberContribution;
+    var AT_PAYBACK = core(I, {cac: maxCacAtPaybackLine});
+
+    // gate 3: payroll <= 45% of revenue
+    var payrollGapPoints = payrollShareRevPct == null ? 0.0 : Math.max(0.0, payrollShareRevPct - PAY_LINE);
+    var payrollAtPayLine = revenue * PAY_LINE / 100.0;
+    var AT_PAY = core(I, {pay: payrollAtPayLine / (1.0 + payrollLoadPct / 100.0)});
+
+    // gate 4: facility cost <= 20% of revenue
+    var facilityGapPoints = facilityShareRevPct == null ? 0.0 : Math.max(0.0, facilityShareRevPct - FACILITY_LINE);
+    var facilityAtFacilityLine = revenue * FACILITY_LINE / 100.0;
+    var AT_FAC = core(I, {fac: facilityAtFacilityLine});
+
+    // gate 5: operating margin >= 20% of revenue
+    var marginGapPoints = operatingMarginPct == null ? 0.0 : Math.max(0.0, MARGIN_LINE - operatingMarginPct);
+
+    // levers at the 20% operating margin line
+    var allowedFixed = revenue * k_margin;
+    var requiredRevenue = k_margin > 1e-12 ? (fixedCost / k_margin) : null;
+    var minDuesAtMarginLine = null, minMembersAtMarginLine = null;
+    if (requiredRevenue != null && members > 0){
+      minDuesAtMarginLine = ((requiredRevenue - A.joinFeeRevenue) / members) - ancillaryPerMember;
+      if ((monthlyDues + ancillaryPerMember) > 1e-12){
+        minMembersAtMarginLine = (requiredRevenue - A.joinFeeRevenue) / (monthlyDues + ancillaryPerMember);
+      }
+    }
+    var maxPayrollAtMarginLine = Math.max(0.0, allowedFixed - facilityPerMonth - otherPerMonth - marketingSpend);
+    var maxCacAtMarginLine = null;
+    if (newMembers > 1e-12){
+      maxCacAtMarginLine = Math.max(0.0, (allowedFixed - payroll - facilityPerMonth - otherPerMonth) / newMembers);
+    }
+    var maxFacilityAtMarginLine = Math.max(0.0, allowedFixed - payroll - otherPerMonth - marketingSpend);
+    var maxOtherAtMarginLine = Math.max(0.0, allowedFixed - payroll - facilityPerMonth - marketingSpend);
+    var maxFixedAtMarginLine = Math.max(0.0, allowedFixed);
+
+    // levers at the gate lines
+    var minDuesAtPayLine = null;
+    if (members > 0 && PAY_LINE > 1e-12){
+      minDuesAtPayLine = ((payroll / (PAY_LINE / 100.0) - A.joinFeeRevenue) / members) - ancillaryPerMember;
+    }
+    var minDuesAtFacilityLine = null;
+    if (members > 0 && FACILITY_LINE > 1e-12){
+      minDuesAtFacilityLine = ((facilityPerMonth / (FACILITY_LINE / 100.0) - A.joinFeeRevenue) / members) - ancillaryPerMember;
+    }
+    var maxChurnAtLtvCacLine = null;
+    var denom = LTVCAC_LINE * costPerNewMember - joinFeeNet;
+    if (denom > 1e-12 && memberContribution > 1e-12){
+      maxChurnAtLtvCacLine = 100.0 * memberContribution / denom;
+    }
+
+    var g1 = churnPct <= CHURN_LINE + EPS;
+    var g2 = cacPaybackMonths != null && cacPaybackMonths <= PAYBACK_LINE + EPS;
+    var g3 = payrollShareRevPct != null && payrollShareRevPct <= PAY_LINE + EPS;
+    var g4 = facilityShareRevPct != null && facilityShareRevPct <= FACILITY_LINE + EPS;
+    var g5 = operatingMarginPct != null && operatingMarginPct >= MARGIN_LINE - EPS;
+
+    var AT_MARGIN = minDuesAtMarginLine != null ? core(I, {dues: minDuesAtMarginLine}) : null;
+
+    for (var key in A) M[key] = A[key];
+    M.members = members;
+    M.churnGapPoints = churnGapPoints; M.paybackGapMonths = paybackGapMonths;
+    M.payrollGapPoints = payrollGapPoints; M.facilityGapPoints = facilityGapPoints;
+    M.marginGapPoints = marginGapPoints;
+    M.lifeAtChurnLine = lifeAtChurnLine; M.ltvAtChurnLine = ltvAtChurnLine;
+    M.ltvcacAtChurnLine = ltvcacAtChurnLine;
+    M.maxCacAtPaybackLine = maxCacAtPaybackLine;
+    M.atPaybackMarketing = AT_PAYBACK.marketingSpend;
+    M.atPaybackProfit = AT_PAYBACK.operatingProfit;
+    M.atPaybackMarginPct = AT_PAYBACK.operatingMarginPct;
+    M.payrollAtPayLine = payrollAtPayLine;
+    M.atPayProfit = AT_PAY.operatingProfit;
+    M.atPayMarginPct = AT_PAY.operatingMarginPct;
+    M.facilityAtFacilityLine = facilityAtFacilityLine;
+    M.atFacilityProfit = AT_FAC.operatingProfit;
+    M.atFacilityMarginPct = AT_FAC.operatingMarginPct;
+    M.minDuesAtMarginLine = minDuesAtMarginLine;
+    M.minMembersAtMarginLine = minMembersAtMarginLine;
+    M.maxPayrollAtMarginLine = maxPayrollAtMarginLine;
+    M.maxCacAtMarginLine = maxCacAtMarginLine;
+    M.maxFacilityAtMarginLine = maxFacilityAtMarginLine;
+    M.maxOtherAtMarginLine = maxOtherAtMarginLine;
+    M.maxFixedAtMarginLine = maxFixedAtMarginLine;
+    M.minDuesAtPayLine = minDuesAtPayLine;
+    M.minDuesAtFacilityLine = minDuesAtFacilityLine;
+    M.maxChurnAtLtvCacLine = maxChurnAtLtvCacLine;
+    M.atMarginDuesProfit = AT_MARGIN ? AT_MARGIN.operatingProfit : null;
+    M.atMarginDuesMarginPct = AT_MARGIN ? AT_MARGIN.operatingMarginPct : null;
+    M.g1 = g1; M.g2 = g2; M.g3 = g3; M.g4 = g4; M.g5 = g5;
+    M.gates = (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0);
+    M.ladder = ladderOf(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    M.ledger = ledgerRows(M);
+    M.levers = leverRows(M);
+    M.unitRows = unitRows(M);
+    return M;
+  }
+
+  // ------------------------------------------------------------------ tables
+  function shareOf(M, x){
+    var base = M.revenue;
+    if (x == null || base == null || base <= 1e-12) return '—';
+    return p1(x / base * 100.0, 1);
+  }
+
+  function ledgerRows(M){
+    if (!M.ok) return [];
+    var I = M.inp, N = M.members;
+    function per(v){ return N > 1e-12 && v != null ? usd(v / N, 2) : '—'; }
+    var opCost = M.totalCost;
+    return [
+      ['Card fees — ' + p1(I.cardFeePct, 1) + ' of ' + usd(M.revenue, 2) + ' of revenue',
+       usd(M.cardFees, 2), per(M.cardFees), shareOf(M, M.cardFees), 'cut'],
+      ['Acquisition — ' + numg(I.newMembers, 0) + ' new members × ' + usd(I.costPerNewMember, 2) + ' cost per new member',
+       usd(M.marketingSpend, 2), per(M.marketingSpend), shareOf(M, M.marketingSpend), 'cut'],
+      ['Payroll — ' + usd(I.payrollPerMonth, 2) + ' a month + ' + p1(I.payrollLoadPct, 1) + ' load',
+       usd(M.payroll, 2), per(M.payroll), shareOf(M, M.payroll), 'cut'],
+      ['Facility cost — rent, utilities, equipment lease — fixed a month',
+       usd(I.facilityPerMonth, 2), per(I.facilityPerMonth), shareOf(M, I.facilityPerMonth), 'cut'],
+      ['Other fixed — insurance, cleaning, software, admin',
+       usd(I.otherPerMonth, 2), per(I.otherPerMonth), shareOf(M, I.otherPerMonth), 'cut'],
+      ['Operating cost — card fees + acquisition + payroll + facility + other fixed',
+       usd(opCost, 2), per(opCost), shareOf(M, opCost), 'cut'],
+      ['Revenue — dues ' + usd(M.duesRevenue, 2) + ' + ancillary ' + usd(M.ancillaryRevenue, 2) +
+       ' + join fees ' + usd(M.joinFeeRevenue, 2),
+       usd(M.revenue, 2), per(M.revenue), shareOf(M, M.revenue), 'base'],
+      ['Operating profit a month — revenue − operating cost',
+       usd(M.operatingProfit, 2), per(M.operatingProfit), shareOf(M, M.operatingProfit), 'net'],
+      ['Memo: Operating profit a year — 12 × the month',
+       usd(M.annualProfit, 2), per(M.annualProfit), shareOf(M, M.operatingProfit), 'base'],
+      ['Memo: Dues revenue — ' + numg(M.members, 0) + ' members × ' + usd(I.monthlyDues, 2),
+       usd(M.duesRevenue, 2), per(M.duesRevenue), shareOf(M, M.duesRevenue), 'base'],
+      ['Memo: Ancillary revenue — ' + numg(M.members, 0) + ' members × ' + usd(I.ancillaryPerMember, 2) + ' a month',
+       usd(M.ancillaryRevenue, 2), per(M.ancillaryRevenue), shareOf(M, M.ancillaryRevenue), 'base'],
+      ['Memo: Join fees — ' + numg(I.newMembers, 0) + ' new members × ' + usd(I.joinFee, 2),
+       usd(M.joinFeeRevenue, 2), per(M.joinFeeRevenue), shareOf(M, M.joinFeeRevenue), 'base'],
+      ['Memo: Recurring revenue — dues + ancillary, before join fees',
+       usd(M.recurringRevenue, 2), per(M.recurringRevenue), shareOf(M, M.recurringRevenue), 'base'],
+      ['Memo: Member contribution — (' + usd(I.monthlyDues, 2) + ' + ' + usd(I.ancillaryPerMember, 2) +
+       ') × (1 − ' + p1(I.cardFeePct, 1) + ' card fee) × ' + numg(M.members, 0) + ' members',
+       usd(M.memberContribution * M.members, 2), per(M.memberContribution * M.members),
+       shareOf(M, M.memberContribution * M.members), 'base'],
+      ['Memo: Break-even revenue — ' + (M.breakEvenMembers != null
+         ? (numg(M.breakEvenMembers, 1) + ' members at ' + p1(M.breakEvenMembersSharePct, 1) + ' of the base')
+         : 'no break-even'),
+       M.breakEvenRevenue != null ? usd(M.breakEvenRevenue, 2) : '—',
+       M.breakEvenRevenue != null ? usd(M.breakEvenRevenue / N, 2) : '—',
+       M.breakEvenRevenue != null ? shareOf(M, M.breakEvenRevenue) : '—', 'base'],
+      ['Memo: Margin of safety — revenue above break-even',
+       M.marginOfSafety != null ? usd(M.marginOfSafety, 2) : '—',
+       M.marginOfSafety != null ? usd(M.marginOfSafety / N, 2) : '—',
+       M.marginOfSafety != null ? shareOf(M, M.marginOfSafety) : '—', 'net'],
+      ['Memo: Annual revenue — 12 × the month',
+       usd(M.annualRevenue, 2), per(M.annualRevenue), shareOf(M, M.revenue), 'base'],
+      ['Memo: Annual operating cost — 12 × the month',
+       usd(M.annualTotalCost, 2), per(M.annualTotalCost), shareOf(M, M.totalCost), 'base'],
+      ['Memo: Annual payroll — 12 × the month',
+       usd(M.annualPayroll, 2), per(M.annualPayroll), shareOf(M, M.payroll), 'base'],
+      ['Memo: Annual dues — 12 × the month',
+       usd(M.annualDues, 2), per(M.annualDues), shareOf(M, M.duesRevenue), 'base']
+    ];
+  }
+
+  function lbl(v, fn){ return v != null ? fn(v) : 'none'; }
+
+  function leverRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    function u(v){ return usd(v, 2); }
+    function pc(v){ return p1(v, 2); }
+    function nm(v){ return numg(v, 1); }
+    return [
+      ['Min monthly dues at the 20% margin line', lbl(M.minDuesAtMarginLine, u), u(I.monthlyDues)],
+      ['Min active members at the 20% margin line', lbl(M.minMembersAtMarginLine, nm), ints(M.members)],
+      ['Max loaded payroll a month at the 20% margin line', lbl(M.maxPayrollAtMarginLine, u), u(M.payroll)],
+      ['Max cost per new member at the 20% margin line', lbl(M.maxCacAtMarginLine, u), u(I.costPerNewMember)],
+      ['Max facility cost a month at the 20% margin line', lbl(M.maxFacilityAtMarginLine, u), u(I.facilityPerMonth)],
+      ['Max other fixed a month at the 20% margin line', lbl(M.maxOtherAtMarginLine, u), u(I.otherPerMonth)],
+      ['Max fixed cost a month at the 20% margin line', lbl(M.maxFixedAtMarginLine, u), u(M.fixedCost)],
+      ['Min monthly dues at the 45% payroll line', lbl(M.minDuesAtPayLine, u), u(I.monthlyDues)],
+      ['Max loaded payroll a month at the 45% payroll line', lbl(M.payrollAtPayLine, u), u(M.payroll)],
+      ['Min monthly dues at the 20% facility line', lbl(M.minDuesAtFacilityLine, u), u(I.monthlyDues)],
+      ['Max cost per new member at the 6-month payback line', lbl(M.maxCacAtPaybackLine, u), u(I.costPerNewMember)],
+      ['Max monthly churn at the 3.0× LTV:CAC line', lbl(M.maxChurnAtLtvCacLine, pc), pc(I.churnPct)]
+    ];
+  }
+
+  function unitRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    var r1 = 'churned members ' + numg(M.churnedMembers, 1) + ' a month (' + p1(I.churnPct, 2) +
+      ' of ' + ints(M.members) + ' members); ' + numg(I.newMembers, 0) + ' new members a month = ' +
+      numg(M.netAdds, 1) + ' net adds; equilibrium membership ' + numg(M.equilibriumMembers, 1) +
+      ' = new members ÷ churn %; 12 months on ' + numg(M.membersAfter12, 1) + ' members; annual churn ' +
+      p1(M.annualChurnPct, 2);
+    var r2 = ints(M.members) + ' members × ' + usd(I.monthlyDues, 2) + ' = ' +
+      usd(M.duesRevenue, 2) + ' dues revenue (' + p1(M.duesSharePct, 2) + ' of revenue); ' +
+      ints(M.members) + ' × ' + usd(I.ancillaryPerMember, 2) + ' = ' +
+      usd(M.ancillaryRevenue, 2) + ' ancillary (' + p1(M.ancSharePct, 2) + '); recurring revenue ' +
+      usd(M.recurringRevenue, 2) + ' = ' + usd(M.recurringPerMember, 2) + ' a member a month';
+    var r3 = numg(I.newMembers, 0) + ' new members × ' + usd(I.joinFee, 2) + ' = ' +
+      usd(M.joinFeeRevenue, 2) + ' join fees (' + p1(M.joinFeeSharePct, 2) + ' of revenue); revenue ' +
+      usd(M.revenue, 2) + ' = ' + usd(M.revenuePerMember, 2) + ' a member a month (' +
+      usd(M.recurringPerMember, 2) + ' recurring + ' + usd(M.joinFeePerMember, 2) +
+      ' join fee); card fees ' + p1(I.cardFeePct, 1) + ' = ' + usd(M.cardFees, 2);
+    var r4 = usd(I.payrollPerMonth, 2) + ' a month + ' + p1(I.payrollLoadPct, 1) + ' load = ' +
+      usd(M.payroll, 2) + ' loaded payroll; ' + p1(M.payrollShareRevPct, 2) +
+      ' of revenue (line 45%), ' + usd(M.payrollPerMember, 2) + ' a member; payroll is the cost you ' +
+      'set — it does not fall when a member cancels';
+    var r5 = numg(I.newMembers, 0) + ' new members × ' + usd(I.costPerNewMember, 2) + ' = ' +
+      usd(M.marketingSpend, 2) + ' acquisition (' + p1(M.marketingShareRevPct, 2) +
+      ' of revenue); CAC payback ' + num(M.cacPaybackMonths, 2) + ' months = ' +
+      usd(I.costPerNewMember, 2) + ' ÷ ' + usd(M.memberContribution, 2) +
+      ' member contribution; lifetime ' + num(M.lifeMonths, 1) + ' months at ' + p1(I.churnPct, 2) +
+      ' churn; LTV ' + usd(M.memberLTV, 2) + '; LTV:CAC ' + num(M.ltvcac, 2) + '×';
+    var r6 = 'facility cost ' + usd(I.facilityPerMonth, 2) + ' (' + p1(M.facilityShareRevPct, 2) +
+      ' of revenue, line 20%) + other fixed ' + usd(I.otherPerMonth, 2) + ' (' +
+      p1(M.otherShareRevPct, 2) + ') = ' + usd(M.facilityCost + M.otherFixed, 2) + ' (' +
+      usd(M.facilityPerMember + M.otherPerMember, 2) + ' a member)';
+    var r7 = usd(M.payroll, 2) + ' payroll + ' + usd(M.marketingSpend, 2) + ' acquisition + ' +
+      usd(I.facilityPerMonth, 2) + ' facility + ' + usd(I.otherPerMonth, 2) + ' other = ' +
+      usd(M.fixedCost, 2) + ' fixed cost; + ' + usd(M.cardFees, 2) + ' card fees = ' +
+      usd(M.totalCost, 2) + ' operating cost; ' + usd(M.revenue, 2) + ' revenue − ' +
+      usd(M.totalCost, 2) + ' = ' + usd(M.operatingProfit, 2) + ' operating profit = ' +
+      p1(M.operatingMarginPct, 2) + ' of revenue (cost ratio ' + p1(M.costRatioPct, 2) + '); ' +
+      usd(M.profitPerMember, 2) + ' a member; ' + usd(M.annualProfit, 2) + ' a year';
+    var r8;
+    if (M.breakEvenMembers == null){
+      r8 = 'no break-even: member contribution is zero or negative against ' + usd(M.fixedCost, 2) +
+        ' of fixed cost a month';
+    } else {
+      r8 = 'break-even revenue ' + usd(M.breakEvenRevenue, 2) + ' × (1 − ' + p1(I.cardFeePct, 1) +
+        ' card fee) = ' + usd(M.fixedCost, 2) + ' fixed cost; less ' +
+        usd(M.joinFeeRevenue * (1.0 - M.cardShare), 2) + ' net join fees = ' +
+        usd(M.fixedCost - M.joinFeeRevenue * (1.0 - M.cardShare), 2) + ' ÷ ' +
+        usd(M.memberContribution, 2) + ' member contribution = ' + numg(M.breakEvenMembers, 1) +
+        ' members = ' + p1(M.breakEvenMembersSharePct, 2) + ' of the base; headroom ' +
+        numg(M.headroomMembers, 1) + ' members, margin of safety ' + usd(M.marginOfSafety, 2);
+    }
+    var r9 = 'member contribution ' + usd(M.memberContribution, 2) + ' = (' + usd(I.monthlyDues, 2) + ' + ' +
+      usd(I.ancillaryPerMember, 2) + ') × (1 − ' + p1(I.cardFeePct, 2) + '); average lifetime ' +
+      num(M.lifeMonths, 2) + ' months = 100 ÷ ' + p1(I.churnPct, 2) + ' churn; LTV ' +
+      usd(M.memberLTV, 2) + ' = ' + num(M.lifeMonths, 2) + ' × ' + usd(M.memberContribution, 2) +
+      ' + ' + usd(M.joinFeeNet, 2) + ' net join fee; LTV:CAC ' + num(M.ltvcac, 2) +
+      '×; CAC payback ' + num(M.cacPaybackMonths, 2) + ' months = ' + usd(I.costPerNewMember, 2) +
+      ' ÷ ' + usd(M.memberContribution, 2);
+    var r10 = 'revenue a year ' + usd(M.annualRevenue, 2) + '; operating profit a year ' +
+      usd(M.annualProfit, 2) + '; payroll a year ' + usd(M.annualPayroll, 2) +
+      '; facility a year ' + usd(M.annualFacility, 2) + '; acquisition a year ' +
+      usd(M.annualMarketing, 2) + '; card fees a year ' + usd(M.annualCardFees, 2) +
+      '; join fees a year ' + usd(M.annualJoinFees, 2);
+    var r11 = 'churn ' + p1(M.churnPct, 2) + ' vs 4% · CAC payback ' + num(M.cacPaybackMonths, 2) +
+      ' months vs 6 · payroll ' + p1(M.payrollShareRevPct, 2) + ' of revenue vs 45% · facility ' +
+      p1(M.facilityShareRevPct, 2) + ' of revenue vs 20% · operating margin ' +
+      p1(M.operatingMarginPct, 2) + ' vs 20%';
+    return [
+      ['Members, churn & net adds', r1],
+      ['Dues, ancillary & recurring revenue', r2],
+      ['Join fees & revenue', r3],
+      ['Payroll & load', r4],
+      ['Acquisition: new members × cost per new member', r5],
+      ['Facility cost & other fixed', r6],
+      ['Fixed cost, operating cost & margin', r7],
+      ['Break-even members & revenue', r8],
+      ['Member lifetime value & CAC payback', r9],
+      ['The year: revenue, profit, payroll, acquisition', r10],
+      ['The five gates', r11]
+    ];
+  }
+
+  // ------------------------------------------------------------------ verdict, fix, checklist
+  function classify(M){
+    if (!M.ok){
+      M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var v;
+    if (!M.g1){
+      v = {pill: 'HIGH CHURN — ' + p1(M.churnPct, 2) + ' OF MEMBERS A MONTH vs THE 4% LINE · ' +
+                 num(M.churnGapPoints, 2) + ' ' + pointw(M.churnGapPoints).toUpperCase() + ' OVER',
+           cls: 'pill--bad', key: 'highChurn'};
+    } else if (!M.g2){
+      v = {pill: 'CAC PAYBACK TOO LONG — ' + num(M.cacPaybackMonths, 2) + ' MONTHS vs THE 6-MONTH LINE · ' +
+                 num(M.paybackGapMonths, 2) + ' MONTHS OVER',
+           cls: 'pill--bad', key: 'highCAC'};
+    } else if (!M.g3){
+      v = {pill: 'PAYROLL TOO HIGH — ' + p1(M.payrollShareRevPct, 2) + ' OF REVENUE vs THE 45% LINE · ' +
+                 num(M.payrollGapPoints, 2) + ' ' + pointw(M.payrollGapPoints).toUpperCase() + ' OVER',
+           cls: 'pill--bad', key: 'highPayroll'};
+    } else if (!M.g4){
+      v = {pill: 'FACILITY COST TOO HIGH — ' + p1(M.facilityShareRevPct, 2) + ' OF REVENUE vs THE 20% LINE · ' +
+                 num(M.facilityGapPoints, 2) + ' ' + pointw(M.facilityGapPoints).toUpperCase() + ' OVER',
+           cls: 'pill--bad', key: 'highFacility'};
+    } else if (!M.g5){
+      v = {pill: 'MARGIN TOO THIN — ' + p1(M.operatingMarginPct, 2) + ' OF REVENUE vs THE 20% LINE · ' +
+                 num(M.marginGapPoints, 2) + ' ' + pointw(M.marginGapPoints).toUpperCase() + ' SHORT',
+           cls: 'pill--bad', key: 'thinMargin'};
+    } else {
+      v = {pill: 'CLEARS THE LINE — ' + usd(M.operatingProfit, 0) + ' PROFIT A MONTH · ' +
+                 p1(M.operatingMarginPct, 2) + ' MARGIN · ' + num(M.cacPaybackMonths, 2) +
+                 '-MONTH CAC PAYBACK',
+           cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v;
+    M.classKey = v.key;
+    return v;
+  }
+
+  function oPct(v, d){ if (d == null) d = 2; return v != null ? p1(v, d) : 'none'; }
+  function oUsd(v, d){ if (d == null) d = 2; return v != null ? usd(v, d) : 'none'; }
+  function oNum(v, d){ if (d == null) d = 2; return v != null ? num(v, d) : 'none'; }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the twelve inputs — members, monthly dues, ancillary a member, join fee, churn, new members, cost per new member, card fee, payroll, payroll load, facility cost and other fixed cost',
+        text: 'Enter the active members (whole), the average monthly dues a member ($), the ancillary revenue a member a month — drinks, retail, guest passes, paid classes ($), the join fee a new member pays once ($), the share of members who cancel each month (%), new members a month, the acquisition cost per new member — ads, promos, referral credits ($), payment processing as a share of revenue (%), coach and front-desk payroll a month ($), employer payroll load (%), facility cost a month — rent, utilities, equipment lease ($) and other fixed cost a month ($).',
+        watch: WATCH};
+    }
+    if (k === 'highChurn'){
+      return {tag: 'FIX #1 · GET CHURN FROM ' + p1(I.churnPct, 2) + ' TO 4% OF MEMBERS A MONTH OR LESS — ' +
+                   num(M.churnGapPoints, 2) + ' ' + pointw(M.churnGapPoints) + ' OVER THE LINE',
+        pillCls: 'pill--bad',
+        title: 'Churn is ' + p1(I.churnPct, 2) + ' of members a month — ' +
+               num(M.churnGapPoints, 2) + ' ' + pointw(M.churnGapPoints) + ' over the 4% line',
+        text: 'At ' + p1(I.churnPct, 2) + ' churn, ' + numg(M.churnedMembers, 1) + ' of ' +
+              ints(M.members) + ' members cancel every month and the average member stays ' +
+              num(M.lifeMonths, 1) + ' months. Member contribution is ' +
+              usd(M.memberContribution, 2) + ' a month, so lifetime value is ' +
+              usd(M.memberLTV, 2) + ' — LTV:CAC ' + num(M.ltvcac, 2) + '× against a ' +
+              usd(I.costPerNewMember, 2) + ' cost per new member. At the 4% line the same member ' +
+              'stays ' + num(M.lifeAtChurnLine, 1) + ' months and is worth ' +
+              oUsd(M.ltvAtChurnLine, 2) + ' (LTV:CAC ' + oNum(M.ltvcacAtChurnLine, 2) +
+              '×). Every point of churn is ' + usd(M.ltvPerChurnPoint, 2) + ' of LTV a member. ' +
+              'Churn is the one cost with no line on the P&L: put a first-week onboarding session, an ' +
+              '8-visit milestone and a cancel-save offer in front of every cancellation, and count the ' +
+              'members who cancel before their second month as a leak in the sales process, not the price.',
+        watch: WATCH};
+    }
+    if (k === 'highCAC'){
+      return {tag: 'FIX #1 · GET CAC PAYBACK FROM ' + num(M.cacPaybackMonths, 2) +
+                   ' MONTHS TO 6 MONTHS OR LESS — ' + num(M.paybackGapMonths, 2) + ' MONTHS OVER THE LINE',
+        pillCls: 'pill--bad',
+        title: 'CAC payback is ' + num(M.cacPaybackMonths, 2) + ' months — ' +
+               num(M.paybackGapMonths, 2) + ' months over the 6-month line',
+        text: 'A new member costs ' + usd(I.costPerNewMember, 2) + ' to win: ' +
+              numg(I.newMembers, 0) + ' new members × ' + usd(I.costPerNewMember, 2) + ' = ' +
+              usd(M.marketingSpend, 2) + ' of acquisition a month (' +
+              p1(M.marketingShareRevPct, 2) + ' of revenue). Member contribution is ' +
+              usd(M.memberContribution, 2) + ' a month, so the acquisition is paid back in ' +
+              num(M.cacPaybackMonths, 2) + ' months. At the 6-month line a new member can cost ' +
+              oUsd(M.maxCacAtPaybackLine, 2) + ' (' + oUsd(M.atPaybackMarketing, 2) +
+              ' of acquisition a month) and operating profit is ' + oUsd(M.atPaybackProfit, 2) +
+              ' (' + oPct(M.atPaybackMarginPct) + ' margin). Cut the cost per new member, not the ' +
+              'number of new members: shift budget to the cheapest converting source — referral ' +
+              'credits, the Google Business Profile, a free trial class — cap the promo giveback, ' +
+              'and measure cost per member who stays 90 days or more, not cost per lead.',
+        watch: WATCH};
+    }
+    if (k === 'highPayroll'){
+      return {tag: 'FIX #1 · GET PAYROLL FROM ' + p1(M.payrollShareRevPct, 2) + ' TO 45% OF REVENUE OR LESS — ' +
+                   num(M.payrollGapPoints, 2) + ' ' + pointw(M.payrollGapPoints) + ' OVER THE LINE',
+        pillCls: 'pill--bad',
+        title: 'Payroll is ' + p1(M.payrollShareRevPct, 2) + ' of revenue — ' +
+               num(M.payrollGapPoints, 2) + ' ' + pointw(M.payrollGapPoints) + ' over the 45% line',
+        text: 'Payroll of ' + usd(I.payrollPerMonth, 2) + ' a month plus a ' +
+              p1(I.payrollLoadPct, 1) + ' load is ' + usd(M.payroll, 2) + ' loaded, ' +
+              p1(M.payrollShareRevPct, 2) + ' of revenue — ' + usd(M.payrollPerMember, 2) +
+              ' a member a month. Operating profit is ' + usd(M.operatingProfit, 2) + ' (' +
+              p1(M.operatingMarginPct, 2) + ' margin). At the 45% line payroll is ' +
+              oUsd(M.payrollAtPayLine, 2) + ' loaded — ' +
+              usd(M.payrollAtPayLine / (1.0 + I.payrollLoadPct / 100.0), 2) +
+              ' of base pay — and operating profit is ' + oUsd(M.atPayProfit, 2) + ' (' +
+              oPct(M.atPayMarginPct) + ' margin). Cover peak classes with shift-based coaches ' +
+              'instead of salaried staff, move the desk and billing to software, and tie the bonus to ' +
+              'retention rather than class count.',
+        watch: WATCH};
+    }
+    if (k === 'highFacility'){
+      return {tag: 'FIX #1 · GET FACILITY COST FROM ' + p1(M.facilityShareRevPct, 2) + ' TO 20% OF REVENUE OR LESS — ' +
+                   num(M.facilityGapPoints, 2) + ' ' + pointw(M.facilityGapPoints) + ' OVER THE LINE',
+        pillCls: 'pill--bad',
+        title: 'Facility cost is ' + p1(M.facilityShareRevPct, 2) + ' of revenue — ' +
+               num(M.facilityGapPoints, 2) + ' ' + pointw(M.facilityGapPoints) + ' over the 20% line',
+        text: 'Facility cost of ' + usd(I.facilityPerMonth, 2) + ' a month — rent, utilities and ' +
+              'the equipment lease — is ' + p1(M.facilityShareRevPct, 2) + ' of ' +
+              usd(M.revenue, 2) + ' of revenue, ' + usd(M.facilityPerMember, 2) +
+              ' a member. Operating profit is ' + usd(M.operatingProfit, 2) + ' (' +
+              p1(M.operatingMarginPct, 2) + ' margin). At the 20% line facility cost is ' +
+              oUsd(M.facilityAtFacilityLine, 2) + ' a month and operating profit is ' +
+              oUsd(M.atFacilityProfit, 2) + ' (' + oPct(M.atFacilityMarginPct) + ' margin). ' +
+              'Facility cost is the line a lease fixes for years: cut square feet per member or sublease ' +
+              'the studio off-peak, refinance the equipment lease, and fill the 6 a.m. and 6 p.m. ' +
+              'slots before adding space.',
+        watch: WATCH};
+    }
+    if (k === 'thinMargin'){
+      return {tag: 'FIX #1 · GET OPERATING MARGIN FROM ' + p1(M.operatingMarginPct, 2) +
+                   ' TO 20% OF REVENUE — ' + num(M.marginGapPoints, 2) + ' ' + pointw(M.marginGapPoints) + ' SHORT',
+        pillCls: 'pill--bad',
+        title: 'Operating profit is ' + usd(M.operatingProfit, 2) + ' a month on ' +
+               usd(M.revenue, 2) + ' of revenue = ' + p1(M.operatingMarginPct, 2) +
+               ' margin against the 20% line',
+        text: 'Card fees ' + usd(M.cardFees, 2) + ', payroll ' + usd(M.payroll, 2) +
+              ', acquisition ' + usd(M.marketingSpend, 2) + ' and the ' +
+              usd(I.facilityPerMonth + I.otherPerMonth, 2) + ' of facility and other fixed ' +
+              'cost together take ' + p1(M.costRatioPct, 2) + ' of revenue as a cost ratio. The 20% ' +
+              'line needs ' + usd(M.revenue * MARGIN_LINE / 100.0, 2) + ' of operating profit. ' +
+              'Three ways to close ' + num(M.marginGapPoints, 2) + ' points: charge ' +
+              oUsd(M.minDuesAtMarginLine, 2) + ' a month in dues (profit ' +
+              oUsd(M.atMarginDuesProfit, 2) + '), hold ' + numg(M.minMembersAtMarginLine, 1) +
+              ' members, or hold fixed cost at or under ' + oUsd(M.maxFixedAtMarginLine, 0) + ' a month.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP IT — RE-RUN WHEN CHURN, CAC, PAYROLL OR FACILITY COST MOVE',
+      pillCls: 'pill--good',
+      title: 'Clears all five gates: ' + p1(M.churnPct, 2) + ' churn, ' +
+             num(M.cacPaybackMonths, 2) + '-month CAC payback, ' +
+             p1(M.payrollShareRevPct, 2) + ' payroll of revenue, ' +
+             p1(M.facilityShareRevPct, 2) + ' facility of revenue, ' +
+             p1(M.operatingMarginPct, 2) + ' operating margin',
+      text: 'The ' + ints(M.members) + ' members pay ' + usd(I.monthlyDues, 2) +
+            ' dues plus ' + usd(I.ancillaryPerMember, 2) + ' ancillary a month, and ' +
+            numg(I.newMembers, 0) + ' new members pay the ' + usd(I.joinFee, 2) +
+            ' join fee: revenue is ' + usd(M.revenue, 2) + ' a month (' +
+            usd(M.duesRevenue, 2) + ' dues + ' + usd(M.ancillaryRevenue, 2) + ' ancillary + ' +
+            usd(M.joinFeeRevenue, 2) + ' join fees). After ' + usd(M.cardFees, 2) +
+            ' of card fees, ' + usd(M.marketingSpend, 2) + ' of acquisition, ' +
+            usd(M.payroll, 2) + ' of payroll and ' +
+            usd(I.facilityPerMonth + I.otherPerMonth, 2) +
+            ' of facility and other fixed cost, operating profit is ' + usd(M.operatingProfit, 2) +
+            ' a month (' + p1(M.operatingMarginPct, 2) + '), ' +
+            usd(M.profitPerMember, 2) + ' a member. Break-even is ' +
+            usd(M.breakEvenRevenue, 2) + ' of revenue = ' + numg(M.breakEvenMembers, 1) +
+            ' members (' + p1(M.breakEvenMembersSharePct, 2) + ' of the base), ' +
+            numg(M.headroomMembers, 1) + ' below your membership, with ' +
+            usd(M.marginOfSafety, 2) + ' of revenue above it. A member is worth ' +
+            usd(M.memberLTV, 2) + ' over ' + num(M.lifeMonths, 1) + ' months at ' +
+            p1(M.churnPct, 2) + ' churn — LTV:CAC ' + num(M.ltvcac, 2) + '×, payback ' +
+            num(M.cacPaybackMonths, 2) + ' months. The 20% line holds down to ' +
+            oUsd(M.minDuesAtMarginLine, 2) + ' dues, ' + numg(M.minMembersAtMarginLine, 1) +
+            ' members or fixed cost of ' + oUsd(M.maxFixedAtMarginLine, 0) + ' a month.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return [
+        {tag: 'MEMBERS', text: 'Members 10–5,000 (whole); monthly dues $10–$400 a member; ancillary $0–$100 a member a month; join fee $0–$500 a new member; churn 0.5–20% of members a month.'},
+        {tag: 'COSTS', text: 'New members 0–200 a month at $0–$1,000 cost per new member; card fee 0–6% of revenue; payroll $0–$200,000 a month plus 0–60% load; facility cost and other fixed $0–$200,000 a month each.'},
+        {tag: 'CHECK', text: 'If a value is blank or outside its range the month does not compute. Churned members = members × churn %: 600 members at 3% churn = 18.0 churned a month.'}
+      ];
+    }
+    if (k === 'highChurn'){
+      return [
+        {tag: 'CHURN', text: p1(M.churnPct, 2) + ' of ' + ints(M.members) + ' members = ' +
+          numg(M.churnedMembers, 1) + ' churned a month; average lifetime ' + num(M.lifeMonths, 1) +
+          ' months — the 4% line is ' + num(M.churnGapPoints, 2) + ' points away.'},
+        {tag: 'ROOM', text: 'At 4% churn → lifetime ' + num(M.lifeAtChurnLine, 1) + ' months, LTV ' +
+          oUsd(M.ltvAtChurnLine, 2) + ' (LTV:CAC ' + oNum(M.ltvcacAtChurnLine, 2) + '×, from ' +
+          usd(M.memberLTV, 2) + ' and ' + num(M.ltvcac, 2) + '×).'},
+        {tag: 'FIX', text: 'Put a first-week onboarding session, an 8-visit milestone and a cancel-save offer in front of every cancellation; every point of churn is ' +
+          usd(M.ltvPerChurnPoint, 2) + ' of LTV a member.'}
+      ];
+    }
+    if (k === 'highCAC'){
+      return [
+        {tag: 'CAC PAYBACK', text: 'Cost per new member ' + usd(I.costPerNewMember, 2) + ' = ' +
+          num(M.cacPaybackMonths, 2) + ' months of ' + usd(M.memberContribution, 2) +
+          ' member contribution — ' + num(M.paybackGapMonths, 2) + ' months over the 6-month line (' +
+          usd(M.marketingSpend, 2) + ' of acquisition a month).'},
+        {tag: 'ROOM', text: 'At ' + oUsd(M.maxCacAtPaybackLine, 2) + ' a new member → payback 6.00 months, acquisition ' +
+          oUsd(M.atPaybackMarketing, 2) + ', operating profit ' + oUsd(M.atPaybackProfit, 2) + ' (' +
+          oPct(M.atPaybackMarginPct) + ' margin).'},
+        {tag: 'FIX', text: 'Shift budget to the cheapest converting source — referral credits, the Google Business Profile, a free trial class — and count cost per member who stays 90 days, not cost per lead.'}
+      ];
+    }
+    if (k === 'highPayroll'){
+      return [
+        {tag: 'PAYROLL', text: usd(M.payroll, 2) + ' on ' + usd(M.revenue, 2) +
+          ' of revenue = ' + p1(M.payrollShareRevPct, 2) + ' — ' + num(M.payrollGapPoints, 2) +
+          ' points over the 45% line (' + usd(M.payroll, 2) + ' loaded a month).'},
+        {tag: 'ROOM', text: 'At 45% → ' + oUsd(M.atPayProfit, 2) + ' operating profit a month (' +
+          oPct(M.atPayMarginPct) + ' margin); payroll falls to ' + oUsd(M.payrollAtPayLine, 2) +
+          ' loaded.'},
+        {tag: 'FIX', text: 'Cover peak classes with shift-based coaches instead of salaried staff, move the desk and billing to software, and tie the bonus to retention.'}
+      ];
+    }
+    if (k === 'highFacility'){
+      return [
+        {tag: 'FACILITY', text: usd(M.facilityCost, 2) + ' on ' + usd(M.revenue, 2) +
+          ' of revenue = ' + p1(M.facilityShareRevPct, 2) + ' — ' + num(M.facilityGapPoints, 2) +
+          ' points over the 20% line.'},
+        {tag: 'ROOM', text: 'At 20% → ' + oUsd(M.atFacilityProfit, 2) + ' operating profit a month (' +
+          oPct(M.atFacilityMarginPct) + ' margin); facility cost falls to ' +
+          oUsd(M.facilityAtFacilityLine, 2) + '.'},
+        {tag: 'FIX', text: 'Cut square feet per member or sublease the studio off-peak, refinance the equipment lease, and fill the 6 a.m. and 6 p.m. slots before adding space.'}
+      ];
+    }
+    if (k === 'thinMargin'){
+      return [
+        {tag: 'MARGIN', text: usd(M.operatingProfit, 2) + ' operating profit on ' + usd(M.revenue, 2) +
+          ' of revenue = ' + p1(M.operatingMarginPct, 2) + ' (cost ratio ' + p1(M.costRatioPct, 2) +
+          ') — the 20% line needs ' + num(M.marginGapPoints, 2) + ' more points, ' +
+          usd(M.revenue * MARGIN_LINE / 100.0, 2) + ' a month.'},
+        {tag: 'ROOM', text: 'At 20% → monthly dues ' + oUsd(M.minDuesAtMarginLine, 2) + ' (from ' +
+          usd(I.monthlyDues, 2) + '), or ' + numg(M.minMembersAtMarginLine, 1) + ' members (from ' +
+          ints(M.members) + '), or fixed cost at or under ' + oUsd(M.maxFixedAtMarginLine, 0) +
+          ' a month.'},
+        {tag: 'FIX', text: 'Raise dues to the floor, keep loaded payroll at or under ' +
+          oUsd(M.maxPayrollAtMarginLine, 2) + ' a month and facility cost at or under ' +
+          oUsd(M.maxFacilityAtMarginLine, 2) + ' a month.'}
+      ];
+    }
+    return [
+      {tag: 'CEILING', text: 'churn ' + p1(M.churnPct, 2) + ' vs 4% · CAC payback ' +
+        num(M.cacPaybackMonths, 2) + ' months vs 6 · payroll ' + p1(M.payrollShareRevPct, 2) +
+        ' of revenue vs 45% · facility ' + p1(M.facilityShareRevPct, 2) + ' of revenue vs 20% · operating margin ' +
+        p1(M.operatingMarginPct, 2) + ' vs 20%.'},
+      {tag: 'LEVERS', text: 'the gates hold at monthly dues of ' + oUsd(M.minDuesAtMarginLine, 2) +
+        ' · ' + numg(M.minMembersAtMarginLine, 1) + ' members · fixed cost at or under ' +
+        oUsd(M.maxFixedAtMarginLine, 0) + ' a month · CAC at or under ' +
+        oUsd(M.maxCacAtPaybackLine, 2) + ' · churn at or under 4%.'},
+      {tag: 'WATCH', text: 'operating profit ' + usd(M.operatingProfit, 2) + ' a month (' +
+        usd(M.profitPerMember, 2) + ' a member) · break-even ' + numg(M.breakEvenMembers, 1) +
+        ' members (' + p1(M.breakEvenMembersSharePct, 2) + ') · LTV ' + usd(M.memberLTV, 2) +
+        ' · LTV:CAC ' + oNum(M.ltvcac, 2) + '×. Re-run when churn, CAC, payroll or facility cost move.'}
+    ];
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: ' + GATE_ALL + '.';
+    var fails = [];
+    if (!M.g1) fails.push('churn (' + p1(M.churnPct, 2) + ' vs the 4% line)');
+    if (!M.g2) fails.push('CAC payback (' + num(M.cacPaybackMonths, 2) + ' months vs the 6-month line)');
+    if (!M.g3) fails.push('payroll (' + (M.payrollShareRevPct != null ? p1(M.payrollShareRevPct, 2) : 'none') + ' of revenue vs the 45% line)');
+    if (!M.g4) fails.push('facility cost (' + (M.facilityShareRevPct != null ? p1(M.facilityShareRevPct, 2) : 'none') + ' of revenue vs the 20% line)');
+    if (!M.g5) fails.push('operating margin (' + (M.operatingMarginPct != null ? p1(M.operatingMarginPct, 2) : 'none') + ' vs the 20% line)');
+    if (fails.length) return 'Fails ' + fails.length + ' of 5 gates: ' + fails.join('; ') + '.';
+    return 'All five gates pass: churn ' + p1(M.churnPct, 2) + ' (line 4%), CAC payback ' +
+      num(M.cacPaybackMonths, 2) + ' months (line 6), payroll ' + p1(M.payrollShareRevPct, 2) +
+      ' of revenue (line 45%), facility cost ' + p1(M.facilityShareRevPct, 2) +
+      ' of revenue (line 20%) and operating margin ' + p1(M.operatingMarginPct, 2) + ' of revenue (line 20%).';
+  }
+
+  function verdictHtml(M){
+    if (!M.ok) return 'One of the twelve inputs is out of range or missing. Every field shows the range it accepts; fix the value and the month re-computes.';
+    var out = 'The ' + ints(M.members) + ' members pay ' + usd(M.revenue, 2) + ' a month: ' +
+      usd(M.duesRevenue, 2) + ' of dues plus ' + usd(M.ancillaryRevenue, 2) +
+      ' of ancillary plus ' + usd(M.joinFeeRevenue, 2) + ' of join fees. After ' +
+      usd(M.cardFees, 2) + ' of card fees and ' + usd(M.fixedCost, 2) +
+      ' of payroll, acquisition, facility and other fixed cost (operating cost ' +
+      usd(M.totalCost, 2) + '), operating profit is ' + usd(M.operatingProfit, 2) + ' — ' +
+      oPct(M.operatingMarginPct) + ' margin. Churn ' + p1(M.churnPct, 2) + ' a month, CAC payback ' +
+      oNum(M.cacPaybackMonths, 2) + ' months, LTV ' + oUsd(M.memberLTV, 2) + ' (' +
+      oNum(M.ltvcac, 2) + '× CAC), break-even at ' + oNum(M.breakEvenMembers, 1) + ' members.';
+    if (M.classKey === 'healthy'){
+      return out + ' The month keeps ' + usd(M.profitPerMember, 2) + ' a member at ' +
+        usd(M.revenuePerMember, 2) + ' of revenue a member, with ' + numg(M.headroomMembers, 1) +
+        ' members of headroom above break-even.';
+    }
+    return out + ' ' + gateText(M);
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Churn</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var r1 = M.churnPct <= 1e-9 ? 1 : clamp(CHURN_LINE / M.churnPct, 0, 1);
+    var r2 = (M.cacPaybackMonths == null || M.cacPaybackMonths <= 1e-9) ? 1 : clamp(PAYBACK_LINE / M.cacPaybackMonths, 0, 1);
+    var r3 = (M.payrollShareRevPct == null || M.payrollShareRevPct <= 1e-9) ? 1 : clamp(PAY_LINE / M.payrollShareRevPct, 0, 1);
+    var r4 = (M.facilityShareRevPct == null || M.facilityShareRevPct <= 1e-9) ? 1 : clamp(FACILITY_LINE / M.facilityShareRevPct, 0, 1);
+    var r5 = M.operatingMarginPct == null ? 0 : (M.operatingMarginPct <= 1e-9 ? 0 : clamp(M.operatingMarginPct / MARGIN_LINE, 0, 1));
+    var rows = [
+      ['Churn', M.g1, r1, p1(M.churnPct, 2) + ' vs 4%'],
+      ['CAC payback', M.g2, r2, (M.cacPaybackMonths != null ? num(M.cacPaybackMonths, 2) : 'none') + ' months vs 6'],
+      ['Payroll', M.g3, r3, (M.payrollShareRevPct != null ? p1(M.payrollShareRevPct, 2) : 'none') + ' of revenue vs 45%'],
+      ['Facility cost', M.g4, r4, (M.facilityShareRevPct != null ? p1(M.facilityShareRevPct, 2) : 'none') + ' of revenue vs 20%'],
+      ['Operating margin', M.g5, r5, (M.operatingMarginPct != null ? p1(M.operatingMarginPct, 2) : 'none') + ' vs 20%']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  // ------------------------------------------------------------------ notes
+  function moneyNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see how members turn into revenue and operating profit.';
+    var I = M.inp;
+    return 'Per month ' + ints(M.members) + ' members × ' + usd(I.monthlyDues, 2) +
+      ' dues + ' + usd(I.ancillaryPerMember, 2) + ' ancillary = ' +
+      usd(M.recurringRevenue, 2) + ' recurring, plus ' + numg(I.newMembers, 0) +
+      ' new members × ' + usd(I.joinFee, 2) + ' = ' + usd(M.joinFeeRevenue, 2) +
+      ' join fees → ' + usd(M.revenue, 2) + ' of revenue. Card fees ' + usd(M.cardFees, 2) +
+      ' + payroll ' + usd(M.payroll, 2) + ' + acquisition ' + usd(M.marketingSpend, 2) +
+      ' + facility and other fixed ' + usd(I.facilityPerMonth + I.otherPerMonth, 2) +
+      ': operating profit is ' + usd(M.operatingProfit, 2) + ' — ' + p1(M.operatingMarginPct, 2) +
+      ' of revenue.';
+  }
+
+  function seqNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see membership after 12 months at each churn level.';
+    var bits = [];
+    M.ladder.forEach(function(r){
+      bits.push(num(r.v, 1) + '% → ' + numg(r.after12, 1) + ' members' + (r.yours ? ' (yours)' : ''));
+    });
+    return 'Membership after 12 months at each monthly churn level, holding new members and every other input ' +
+      'as entered: ' + bits.join('; ') + '. Every point of churn is ' +
+      usd(M.ltvPerChurnPoint, 2) + ' of LTV a member; green bars end above your ' +
+      ints(M.members) + ' members, red bars below, the amber bar is your ' +
+      num(M.inp.churnPct, 1) + '% churn, and the dashed line is your ' + ints(M.members) +
+      ' members.';
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the churn ladder.';
+    var yours = null;
+    M.ladder.forEach(function(r){ if (r.yours) yours = r; });
+    if (!yours) return '';
+    return 'The same membership at every monthly churn level from 2.0% to 6.0%, plus the ' +
+      p1(M.inp.churnPct, 1) + ' you entered. Lifetime = 100 ÷ churn %; member contribution = ' +
+      '(dues + ancillary) × (1 − card fee %); LTV = member contribution × lifetime + join fee × ' +
+      '(1 − card fee %); LTV:CAC = LTV ÷ cost per new member; after 12 months = members × (1 − churn)^12 + ' +
+      'new members × (1 − (1 − churn)^12) ÷ churn. A row is CLEAR while churn is 4% or less, CAC payback ' +
+      '6 months or less, payroll 45% of revenue or less, facility cost 20% of revenue or less and ' +
+      'operating margin 20% or more. YOURS is the ' + p1(M.inp.churnPct, 1) + ' you entered: ' +
+      'lifetime ' + num(yours.lifeMonths, 1) + ' months, LTV ' + usd(yours.ltv, 2) +
+      ', LTV:CAC ' + oNum(yours.ltvcac, 2) + '×, ' + numg(yours.after12, 1) + ' members after 12 months.';
+  }
+
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the gym ledger.';
+    return 'One month of ' + ints(M.members) + ' members, as a month and per member, with every line ' +
+      'read against revenue (' + usd(M.revenue, 2) + '). Card fees, acquisition, payroll, facility ' +
+      'cost and other fixed cost build operating cost; memo rows show the annual run-rate, dues, ' +
+      'ancillary, join fees, recurring revenue, member contribution, break-even revenue, the margin of ' +
+      'safety and the yearly payroll and dues.';
+  }
+
+  function unitNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see the gym economics.';
+    return 'Everything above is plain arithmetic on the twelve inputs: churned members = members × churn %; ' +
+      'dues revenue = members × monthly dues; ancillary revenue = members × ancillary a member; join ' +
+      'fees = new members × join fee; revenue = dues + ancillary + join fees; card fees = revenue × ' +
+      'card fee %; acquisition = new members × cost per new member; payroll = payroll × (1 + load %); ' +
+      'operating profit = revenue − card fees − payroll − acquisition − facility − other fixed. Member ' +
+      'contribution = (dues + ancillary) × (1 − card fee %); LTV = member contribution × 100 ÷ churn % + ' +
+      'join fee × (1 − card fee %); CAC payback = cost per new member ÷ member contribution; break-even ' +
+      'members = (fixed cost − new members × join fee × (1 − card fee %)) ÷ member contribution.';
+  }
+
+  function leverNote(M){
+    if (!M.ok) return 'Enter the twelve inputs to see what each gate allows.';
+    return 'Each lever is the value one input would need to sit exactly on the gate line named in its row, with ' +
+      'every other input as entered. The 20% operating margin line sets dues, active members, loaded ' +
+      'payroll, cost per new member, facility cost, other fixed cost and fixed cost; the 45% payroll line ' +
+      'sets dues and loaded payroll; the 20% facility line sets dues; the 6-month payback line sets the ' +
+      'cost per new member; and the 3.0× LTV:CAC line sets the churn. A limit of $0 or 0% means the gate ' +
+      'cannot be met even with that cost at zero. Payroll is compared loaded — divide the lever by ' +
+      '(1 + load %) to get the base pay input.';
+  }
+
+  // ------------------------------------------------------------------ SVG charts
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    var f = fitFs(msg, fs || 11, W - 16);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + f.toFixed(1) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73', C_BLUE = '#4a6b8a', C_TEAL = '#3f6f6a', C_SLATE = '#5a5a66';
+
+  function stackBars(M){
+    var base = M.revenue;
+    function sh(v){ return base > 1e-12 ? v / base * 100 : 0; }
+    var contribPool = M.memberContribution * M.members;
+    return [
+      {label: 'Card fees', v: M.cardFees, share: sh(M.cardFees), col: C_BLUE},
+      {label: 'Acquisition', v: M.marketingSpend, share: sh(M.marketingSpend), col: C_BLUE},
+      {label: 'Payroll', v: M.payroll, share: sh(M.payroll), col: C_TEAL},
+      {label: 'Facility cost', v: M.facilityCost, share: sh(M.facilityCost), col: C_SLATE},
+      {label: 'Other fixed', v: M.otherFixed, share: sh(M.otherFixed), col: C_SLATE},
+      {label: 'Operating cost', v: M.totalCost, share: sh(M.totalCost), col: C_DARK},
+      {label: 'Revenue', v: M.revenue, share: sh(M.revenue), col: C_GREEN},
+      {label: 'Operating profit', v: M.operatingProfit, share: sh(M.operatingProfit), col: C_GREEN},
+      {label: 'Memo: Member contribution', v: contribPool, share: sh(contribPool), col: C_AMBER}
+    ];
+  }
+
+  function stackSvg(M, opt){
+    opt = opt || {};
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 230 : 290;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see how members turn into revenue and operating profit.', compact ? 10 : 11);
+    var bars = stackBars(M);
+    var fsT = compact ? 6.8 : 9.6, fsL = compact ? 6.6 : 9.4, fsV = compact ? 6.2 : 8.8;
+    var title = compact ? ('FROM ' + usdAbbrev(M.fixedCost) + ' FIXED COST TO ' + usdAbbrev(M.revenue) + ' REVENUE')
+      : ('FROM THE ' + usd(M.fixedCost, 2) + ' OF FIXED COST TO ' + usd(M.revenue, 2) + ' OF REVENUE — CARD FEES, ACQUISITION, PAYROLL, FACILITY COST, OTHER FIXED, OPERATING COST, OPERATING PROFIT, MEMBER CONTRIBUTION');
+    var y0 = compact ? 24 : 32, y1 = H - (compact ? 6 : 8);
+    var rowH = (y1 - y0) / bars.length;
+    var labelX = compact ? 5 : 6;
+    var barL = compact ? 124 : 186;
+    var barR = compact ? 262 : 472;
+    var valR = compact ? 336 : 616;
+    var maxAbs = 0;
+    bars.forEach(function(b){ var a = Math.abs(b.v == null ? 0 : b.v); if (a > maxAbs) maxAbs = a; });
+    if (maxAbs < 1e-12) maxAbs = 1;
+    var s = svgOpen(W, H, title + ' — ' + bars.map(function(b){ return b.label + ' ' + usd(b.v, 2); }).join('; '));
+    s += txt(labelX, compact ? 13 : 16, title, fitFs(title, fsT, (W - 12) * 0.80), '#8e8981');
+    bars.forEach(function(b, i){
+      var bh = Math.max(compact ? 4 : 7, rowH * (compact ? 0.46 : 0.42));
+      var by = y0 + rowH * i + (rowH - bh) / 2;
+      var lfs = fitFs(b.label, fsL, barL - labelX - 4);
+      s += txt(labelX, by + bh / 2 + lfs * 0.35, b.label, lfs, C_DARK);
+      s += '<rect x="' + barL + '" y="' + by.toFixed(1) + '" width="' + (barR - barL) + '" height="' + bh.toFixed(1) + '" fill="#f3f1ec" stroke="#e3ded5" stroke-width="0.5"></rect>';
+      var w = Math.abs(b.v == null ? 0 : b.v) / maxAbs * (barR - barL);
+      if (w > 0.1){
+        s += '<rect x="' + barL + '" y="' + by.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + (b.v < 0 ? C_RED : b.col) + '"></rect>';
+      }
+      var vlab = usd(b.v, 2) + ' · ' + p1(b.share, 1);
+      var fv = fitFs(vlab, fsV, valR - barR - 2);
+      if (tw(vlab, fv) > valR - barR - 2 + 0.01){
+        vlab = usdAbbrev(b.v) + ' · ' + p1(b.share, 1);
+        fv = fitFs(vlab, fsV, valR - barR - 2);
+      }
+      s += txt(valR, by + bh / 2 + fv * 0.35, vlab, fv, '#2d2d33', 'end');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function churnSvg(M, opt){
+    opt = opt || {};
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 196 : 240;
+    if (!M.ok) return msgSvg(W, H, 'Enter the twelve inputs to see membership after 12 months at each churn level.', compact ? 10 : 11);
+    var rows = M.ladder;
+    var base = M.members;
+    var maxV = base;
+    rows.forEach(function(r){ if (r.after12 != null && r.after12 > maxV) maxV = r.after12; });
+    if (maxV < 1e-12) maxV = 1;
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 5.8 : 8.4, fsN = compact ? 6.4 : 9, fsD = compact ? 5.6 : 7.8;
+    var pad = compact ? 4 : 8;
+    var colW = (W - pad * 2) / rows.length;
+    var bw = Math.min(colW * 0.56, compact ? 26 : 54);
+    var yTop = compact ? 30 : 38;
+    var yBase = H - (compact ? 34 : 40);
+    var title = 'MEMBERS AFTER 12 MONTHS AT EACH MONTHLY CHURN LEVEL — YOUR ' + num(M.inp.churnPct, 1) + '% IS AMBER';
+    var aria = 'Membership after 12 months at each monthly churn level: ';
+    rows.forEach(function(r){
+      aria += num(r.v, 1) + '% ' + (r.after12 != null ? numg(r.after12, 1) : 'none') + (r.yours ? ' (yours)' : '') + '; ';
+    });
+    var s = svgOpen(W, H, aria);
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, (W - 12) * 0.80), '#8e8981');
+    s += '<line x1="' + pad + '" y1="' + yBase + '" x2="' + (W - pad) + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var lineY = yBase - (base / maxV) * (yBase - yTop);
+    s += '<line x1="' + pad + '" y1="' + lineY.toFixed(1) + '" x2="' + (W - pad) + '" y2="' + lineY.toFixed(1) + '" stroke="' + C_DARK + '" stroke-width="1" stroke-dasharray="3 3"></line>';
+    rows.forEach(function(r, i){
+      var cx = pad + colW * (i + 0.5);
+      var bx = cx - bw / 2;
+      var sh = r.after12 == null ? 0 : r.after12;
+      var h = clamp(sh / maxV, 0, 1) * (yBase - yTop);
+      s += '<rect x="' + bx.toFixed(1) + '" y="' + yTop + '" width="' + bw.toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#f3f1ec" stroke="#e3ded5" stroke-width="0.5"></rect>';
+      var col = r.yours ? C_AMBER : (r.after12 >= M.members ? C_GREEN : C_RED);
+      if (h > 0.1){
+        s += '<rect x="' + bx.toFixed(1) + '" y="' + (yBase - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + col + '"></rect>';
+      }
+      var vlabStr = numg(sh, 1);
+      var fv = fitFs(vlabStr, fsV, colW - 4);
+      if (tw(vlabStr, fv) > colW - 4 + 0.01){ vlabStr = numg(sh, 0); fv = fitFs(vlabStr, fsV, colW - 4); }
+      var ny = sh <= 0 ? (yBase - 3) : Math.max(yTop - 2, yBase - h - (compact ? 3 : 4));
+      s += txt(cx, ny, vlabStr, fv, '#2d2d33', 'middle', '600');
+      var xlab = num(r.v, 1) + '%';
+      var fx = fitFs(xlab, fsN, colW - 2);
+      s += txt(cx, yBase + (compact ? 10 : 13), xlab, fx, '#2d2d33', 'middle');
+      var rlab2 = r.yours ? 'YOURS' : (r.after12 >= M.members ? 'GROW' : 'SHRINK');
+      var fd = fitFs(rlab2, fsD, colW - 3);
+      s += txt(cx, yBase + (compact ? 20 : 25), rlab2, fd, '#8e8981', 'middle');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  // ------------------------------------------------------------------ table html
+  function signLabel(s){
+    if (s === 'minus') return '−';
+    if (s === 'plus') return '+';
+    if (s === 'net') return 'net';
+    if (s === 'cut') return '−';
+    return 'base';
+  }
+
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ledger.forEach(function(r, i){
+      out += '<tr' + (i === 7 ? ' class="is-now"' : '') + '><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) +
+        '</td><td>' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + esc(signLabel(r[4])) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + (r.yours ? '<b>' + esc(numg(r.v, 1)) + '%</b>' : esc(numg(r.v, 1)) + '%') +
+        '</td><td class="hide-sm">' + esc(r.lifeMonths != null ? num(r.lifeMonths, 1) : '—') +
+        '</td><td class="hide-sm">' + esc(r.ltv != null ? usd(r.ltv, 2) : '—') +
+        '</td><td>' + esc(r.ltvcac != null ? num(r.ltvcac, 2) + '×' : '—') + '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+
+  function unitHtml(M){
+    if (!M.ok) return '<tr><td colspan="2">—</td></tr>';
+    var out = '';
+    M.unitRows.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td class="wrap">' + esc(r[1]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    M.levers.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  // ------------------------------------------------------------------ exports
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'gym-fitness-studio-membership-churn-ltv-break-even-calculator', version: '2026-12-29',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {churnLinePct: CHURN_LINE, paybackLineMonths: PAYBACK_LINE, payrollLinePct: PAY_LINE,
+      facilityLinePct: FACILITY_LINE, marginLinePct: MARGIN_LINE, ltvcacLine: LTVCAC_LINE};
+    o.outputs = {
+      members: M.members, monthlyDues: r2(M.monthlyDues), ancillaryPerMember: r2(M.ancillaryPerMember),
+      joinFee: r2(M.joinFee), churnPct: r4(M.churnPct), newMembers: r2(M.newMembers),
+      costPerNewMember: r2(M.costPerNewMember), cardFeePct: r4(M.cardFeePct),
+      payrollPerMonth: r2(M.payrollPerMonth), payrollLoadPct: r4(M.payrollLoadPct),
+      facilityPerMonth: r2(M.facilityPerMonth), otherPerMonth: r2(M.otherPerMonth),
+      churnedMembers: r2(M.churnedMembers), netAdds: r2(M.netAdds), endMembers: r2(M.endMembers),
+      equilibriumMembers: r2(M.equilibriumMembers), lifeMonths: r4(M.lifeMonths),
+      annualChurnPct: r4(M.annualChurnPct), membersAfter12: r2(M.membersAfter12),
+      membersAfter12Net: r2(M.membersAfter12Net),
+      duesRevenue: r2(M.duesRevenue), ancillaryRevenue: r2(M.ancillaryRevenue),
+      joinFeeRevenue: r2(M.joinFeeRevenue), recurringRevenue: r2(M.recurringRevenue),
+      revenue: r2(M.revenue), revenuePerMember: r4(M.revenuePerMember),
+      cardFees: r2(M.cardFees), marketingSpend: r2(M.marketingSpend), payroll: r2(M.payroll),
+      facilityCost: r2(M.facilityCost), otherFixed: r2(M.otherFixed), fixedCost: r2(M.fixedCost),
+      totalCost: r2(M.totalCost), operatingProfit: r2(M.operatingProfit),
+      operatingMarginPct: r4(M.operatingMarginPct), costRatioPct: r4(M.costRatioPct),
+      payrollShareRevPct: r4(M.payrollShareRevPct), facilityShareRevPct: r4(M.facilityShareRevPct),
+      memberContribution: r4(M.memberContribution), joinFeeNet: r4(M.joinFeeNet),
+      memberLTV: r2(M.memberLTV), ltvcac: r4(M.ltvcac), cacPaybackMonths: r4(M.cacPaybackMonths),
+      breakEvenRevenue: r2(M.breakEvenRevenue), breakEvenMembers: r2(M.breakEvenMembers),
+      breakEvenMembersSharePct: r4(M.breakEvenMembersSharePct), headroomMembers: r2(M.headroomMembers),
+      marginOfSafety: r2(M.marginOfSafety), marginOfSafetyPct: r4(M.marginOfSafetyPct),
+      profitPerMember: r2(M.profitPerMember),
+      annualRevenue: r2(M.annualRevenue), annualProfit: r2(M.annualProfit),
+      annualPayroll: r2(M.annualPayroll), annualFacility: r2(M.annualFacility),
+      annualMarketing: r2(M.annualMarketing), annualCardFees: r2(M.annualCardFees),
+      annualJoinFees: r2(M.annualJoinFees),
+      churnGapPoints: r4(M.churnGapPoints), paybackGapMonths: r4(M.paybackGapMonths),
+      payrollGapPoints: r4(M.payrollGapPoints), facilityGapPoints: r4(M.facilityGapPoints),
+      marginGapPoints: r4(M.marginGapPoints),
+      maxCacAtPaybackLine: r4(M.maxCacAtPaybackLine),
+      minDuesAtMarginLine: r4(M.minDuesAtMarginLine), minMembersAtMarginLine: r4(M.minMembersAtMarginLine),
+      maxPayrollAtMarginLine: r2(M.maxPayrollAtMarginLine), maxCacAtMarginLine: r4(M.maxCacAtMarginLine),
+      maxFacilityAtMarginLine: r2(M.maxFacilityAtMarginLine), maxOtherAtMarginLine: r2(M.maxOtherAtMarginLine),
+      maxFixedAtMarginLine: r2(M.maxFixedAtMarginLine), minDuesAtPayLine: r4(M.minDuesAtPayLine),
+      payrollAtPayLine: r2(M.payrollAtPayLine), minDuesAtFacilityLine: r4(M.minDuesAtFacilityLine),
+      maxChurnAtLtvCacLine: r4(M.maxChurnAtLtvCacLine),
+      gatesPassed: M.gates, verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {churn: M.g1, cacPayback: M.g2, payroll: M.g3, facility: M.g4, margin: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {churnPct: r4(r.v), lifeMonths: r4(r.lifeMonths), ltv: r2(r.ltv), ltvcac: r4(r.ltvcac),
+        after12Members: r2(r.after12), clear: r.clear, yours: r.yours, gates: r.gates};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST || !LAST.ok) return 'section,metric,value\n';
+    var M = LAST, L = [];
+    L.push('section,metric,value');
+    FIELD_IDS.forEach(function(id){ L.push('input,' + id + ',' + M.inp[id]); });
+    L.push('output,churned_members,' + r2(M.churnedMembers));
+    L.push('output,net_adds,' + r2(M.netAdds));
+    L.push('output,equilibrium_members,' + r2(M.equilibriumMembers));
+    L.push('output,life_months,' + r4(M.lifeMonths));
+    L.push('output,members_after_12_months,' + r2(M.membersAfter12));
+    L.push('output,dues_revenue,' + r2(M.duesRevenue));
+    L.push('output,ancillary_revenue,' + r2(M.ancillaryRevenue));
+    L.push('output,join_fee_revenue,' + r2(M.joinFeeRevenue));
+    L.push('output,revenue,' + r2(M.revenue));
+    L.push('output,card_fees,' + r2(M.cardFees));
+    L.push('output,acquisition_spend,' + r2(M.marketingSpend));
+    L.push('output,payroll,' + r2(M.payroll));
+    L.push('output,facility_cost,' + r2(M.facilityCost));
+    L.push('output,other_fixed,' + r2(M.otherFixed));
+    L.push('output,fixed_cost,' + r2(M.fixedCost));
+    L.push('output,total_cost,' + r2(M.totalCost));
+    L.push('output,operating_profit,' + r2(M.operatingProfit));
+    L.push('output,operating_margin_pct,' + r4(M.operatingMarginPct));
+    L.push('output,payroll_share_rev_pct,' + r4(M.payrollShareRevPct));
+    L.push('output,facility_share_rev_pct,' + r4(M.facilityShareRevPct));
+    L.push('output,member_contribution,' + r4(M.memberContribution));
+    L.push('output,member_ltv,' + r2(M.memberLTV));
+    L.push('output,ltv_cac,' + r4(M.ltvcac));
+    L.push('output,cac_payback_months,' + r4(M.cacPaybackMonths));
+    L.push('output,break_even_revenue,' + r2(M.breakEvenRevenue));
+    L.push('output,break_even_members,' + r2(M.breakEvenMembers));
+    L.push('output,break_even_members_share_pct,' + r4(M.breakEvenMembersSharePct));
+    L.push('output,headroom_members,' + r2(M.headroomMembers));
+    L.push('output,margin_of_safety,' + r2(M.marginOfSafety));
+    L.push('output,gates_passed,' + M.gates);
+    L.push('output,primary_issue,' + M.classKey);
+    L.push('');
+    L.push('churn_pct,life_months,ltv,ltvcac,after_12_months,read');
+    M.ladder.forEach(function(r){
+      L.push([r.v, r4(r.lifeMonths), r2(r.ltv), r4(r.ltvcac), r2(r.after12),
+        r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')].join(','));
+    });
+    L.push('');
+    L.push('line,month,per_member,pct_of_revenue,sign');
+    M.ledger.forEach(function(r){
+      L.push(['"' + String(r[0]).replace(/"/g, '""') + '"', r[1], r[2], r[3], r[4]].join(','));
+    });
+    L.push('');
+    L.push('lever,limit,you_are_at');
+    M.levers.forEach(function(r){
+      L.push(['"' + String(r[0]).replace(/"/g, '""') + '"', r[1], r[2]].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST || !LAST.ok) return '# Gym & fitness studio membership churn, LTV & break-even calculator\n\nInputs are out of range.';
+    var M = LAST, I = M.inp;
+    var L = [];
+    L.push('# Gym & fitness studio membership churn, LTV & break-even calculator — ' + ints(M.members) + ' ' + unitw(M.members));
+    L.push('');
+    L.push('- Inputs: ' + ints(M.members) + ' members · ' + usd(I.monthlyDues, 2) + ' dues · ' +
+      usd(I.ancillaryPerMember, 2) + ' ancillary a member · ' + usd(I.joinFee, 2) + ' join fee · ' +
+      p1(I.churnPct, 2) + ' churn · ' + num(I.newMembers, 0) + ' new members at ' + usd(I.costPerNewMember, 2) +
+      ' cost per new member · ' + p1(I.cardFeePct, 2) + ' card fee · ' + usd(I.payrollPerMonth, 0) +
+      ' payroll + ' + p1(I.payrollLoadPct, 2) + ' load · ' + usd(I.facilityPerMonth, 0) + ' facility · ' +
+      usd(I.otherPerMonth, 0) + ' other fixed');
+    L.push('- Members: ' + numg(M.churnedMembers, 1) + ' churned a month · ' + numg(M.netAdds, 1) +
+      ' net adds · lifetime ' + num(M.lifeMonths, 2) + ' months · LTV ' + usd(M.memberLTV, 2) +
+      ' · LTV:CAC ' + num(M.ltvcac, 2) + '× · CAC payback ' + num(M.cacPaybackMonths, 2) + ' months');
+    L.push('- Revenue: ' + usd(M.revenue, 2) + ' (' + usd(M.duesRevenue, 2) + ' dues + ' +
+      usd(M.ancillaryRevenue, 2) + ' ancillary + ' + usd(M.joinFeeRevenue, 2) + ' join fees) · card fees ' +
+      usd(M.cardFees, 2) + ' · acquisition ' + usd(M.marketingSpend, 2) + ' · payroll ' + usd(M.payroll, 2) +
+      ' (' + p1(M.payrollShareRevPct, 2) + ' of revenue) · facility ' + usd(M.facilityCost, 2) + ' (' +
+      p1(M.facilityShareRevPct, 2) + ') · operating profit ' + usd(M.operatingProfit, 2) + ' (' +
+      p1(M.operatingMarginPct, 2) + ' margin) · ' + usd(M.profitPerMember, 2) + ' a member');
+    L.push('- Break-even: ' + usd(M.breakEvenRevenue, 2) + ' of revenue (' + numg(M.breakEvenMembers, 1) +
+      ' members, ' + p1(M.breakEvenMembersSharePct, 2) + ' of the base) · headroom ' +
+      numg(M.headroomMembers, 1) + ' members · margin of safety ' + usd(M.marginOfSafety, 2));
+    L.push('- Gates: ' + M.gates + ' of 5 pass — ' + M.verdict.pill);
+    L.push('- Fix #1: ' + M.fix.title);
+    L.push('- Checklist: ' + (M.checklist || []).map(function(c){ return c.tag + ' — ' + c.text; }).join(' | '));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    return L.join('\n');
+  }
+
+  // ------------------------------------------------------------------ DOM
+  var LAST = null;
+  var _toastTimer = null;
+  var STAT_KEYS = ['margin', 'profit', 'churn', 'payback', 'rev', 'ltv', 'be', 'ltvcac'];
+
+  function toast(msg){
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'toast is-on';
+    if (_toastTimer) clearTimeout(_toastTimer);
+    _toastTimer = setTimeout(function(){ el.className = 'toast'; }, 3200);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', 'readonly'); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy is not allowed here — select the text and copy it.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.className = 'preset is-on';
+      else b.className = 'preset';
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (el && c[id] != null) el.value = String(c[id]);
+    });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  function renderStat(key, v, s, cls){
+    setText('st-' + key, v); setText('st-' + key + '-s', s);
+    setCls('stat-' + key, 'stat' + (cls ? ' ' + cls : ''));
+  }
+
+  function renderAllEmpty(){
+    STAT_KEYS.forEach(function(k){
+      renderStat(k, '—', '—', '');
+    });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setCls('verdict-pill', 'pill pill--warn');
+      setText('verdict-pill', M.verdict.pill);
+      setHtml('verdict-text', verdictHtml(M));
+      setCls('gate-pill', 'pill pill--warn');
+      setText('gate-pill', 'THE FIVE GATES');
+      setHtml('gate-rows', gateRowsHtml(M));
+      setText('gate-text', gateText(M));
+      setHtml('stack-chart', stackSvg(M, {}));
+      setHtml('seq-chart', churnSvg(M, {}));
+      setText('stack-note', moneyNote(M));
+      setText('seq-note', seqNote(M));
+      setHtml('ledger-body', ledgerHtml(M));
+      setText('ledger-note', ledgerNote(M));
+      setHtml('ladder-body', ladderHtml(M));
+      setText('ladder-note', ladderNote(M));
+      setHtml('unit-body', unitHtml(M));
+      setText('unit-note', unitNote(M));
+      setHtml('lever-body', leverHtml(M));
+      setText('lever-note', leverNote(M));
+      setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-pill', M.fix.tag);
+      setText('fix-title', M.fix.title);
+      setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M));
+      setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, stackSvg(M, {compact: true}), churnSvg(M, {compact: true}));
+      return M;
+    }
+
+    renderStat('margin', p1(M.operatingMarginPct, 2), 'vs the 20% line · cost ratio ' + p1(M.costRatioPct, 2), M.g5 ? 'is-good' : 'is-bad');
+    renderStat('profit', usd(M.operatingProfit, 2), usd(M.profitPerMember, 2) + ' a member — after fixed cost', M.operatingProfit >= 0 ? 'is-good' : 'is-bad');
+    renderStat('churn', p1(M.churnPct, 2), numg(M.churnedMembers, 1) + ' of ' + ints(M.members) + ' members cancel a month', M.g1 ? 'is-good' : 'is-bad');
+    renderStat('payback', M.cacPaybackMonths != null ? num(M.cacPaybackMonths, 2) + ' mo' : '—', usd(M.costPerNewMember, 2) + ' ÷ ' + usd(M.memberContribution, 2) + ' contribution a member', M.g2 ? 'is-good' : 'is-bad');
+    renderStat('rev', usd(M.revenue, 2), ints(M.members) + ' members × ' + usd(M.revenuePerMember, 2) + ' a member', '');
+    renderStat('ltv', usd(M.memberLTV, 2), num(M.lifeMonths, 1) + ' months at ' + p1(M.churnPct, 2) + ' churn', '');
+    renderStat('be', numg(M.breakEvenMembers, 1) + ' members', p1(M.breakEvenMembersSharePct, 2) + ' of the base · ' + numg(M.headroomMembers, 1) + ' headroom', (M.headroomMembers != null && M.headroomMembers >= 0) ? 'is-good' : 'is-bad');
+    renderStat('ltvcac', M.ltvcac != null ? num(M.ltvcac, 2) + '×' : '—', 'LTV ÷ cost per new member · target 3.0×', (M.ltvcac != null && M.ltvcac >= LTVCAC_LINE) ? 'is-good' : 'is-bad');
+
+    setCls('verdict-pill', 'pill ' + M.verdict.cls);
+    setText('verdict-pill', M.verdict.pill);
+    setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setCls('gate-pill', 'pill ' + gp.cls);
+    setText('gate-pill', gp.txt);
+    setHtml('gate-rows', gateRowsHtml(M));
+    setText('gate-text', gateText(M));
+
+    setHtml('stack-chart', stackSvg(M, {}));
+    setText('stack-note', moneyNote(M));
+    setHtml('seq-chart', churnSvg(M, {}));
+    setText('seq-note', seqNote(M));
+
+    setHtml('ledger-body', ledgerHtml(M));
+    setText('ledger-note', ledgerNote(M));
+    setHtml('ladder-body', ladderHtml(M));
+    setText('ladder-note', ladderNote(M));
+    setHtml('unit-body', unitHtml(M));
+    setText('unit-note', unitNote(M));
+    setHtml('lever-body', leverHtml(M));
+    setText('lever-note', leverNote(M));
+
+    setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-pill', M.fix.tag);
+    setText('fix-title', M.fix.title);
+    setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, stackSvg(M, {compact: true}), churnSvg(M, {compact: true}));
+    return M;
+  }
+
+  function printInputRows(M){
+    var I = M.inp;
+    return [
+      ['Members', ints(M.members)], ['Monthly dues', usd(I.monthlyDues, 2)],
+      ['Ancillary a member', usd(I.ancillaryPerMember, 2)], ['Join fee', usd(I.joinFee, 2)],
+      ['Churn a month', p1(I.churnPct, 2)], ['New members a month', num(I.newMembers, 0)],
+      ['Cost per new member', usd(I.costPerNewMember, 2)], ['Card fee', p1(I.cardFeePct, 2)],
+      ['Payroll a month', usd(I.payrollPerMonth, 2)], ['Payroll load', p1(I.payrollLoadPct, 2)],
+      ['Facility cost a month', usd(I.facilityPerMonth, 2)], ['Other fixed a month', usd(I.otherPerMonth, 2)]
+    ];
+  }
+
+  function printOutputRows(M){
+    return [
+      ['Churned a month', numg(M.churnedMembers, 1)], ['Net adds a month', numg(M.netAdds, 1)],
+      ['Revenue', usd(M.revenue, 2)], ['Dues revenue', usd(M.duesRevenue, 2)],
+      ['Ancillary revenue', usd(M.ancillaryRevenue, 2)], ['Join fees', usd(M.joinFeeRevenue, 2)],
+      ['Card fees', usd(M.cardFees, 2)], ['Acquisition', usd(M.marketingSpend, 2)],
+      ['Payroll', usd(M.payroll, 2)], ['Facility cost', usd(M.facilityCost, 2)],
+      ['Fixed cost a month', usd(M.fixedCost, 2)], ['Operating cost a month', usd(M.totalCost, 2)],
+      ['Operating profit a month', usd(M.operatingProfit, 2)], ['Operating margin', p1(M.operatingMarginPct, 2)],
+      ['Member LTV', usd(M.memberLTV, 2)], ['LTV:CAC', num(M.ltvcac, 2) + '×'],
+      ['CAC payback', num(M.cacPaybackMonths, 2) + ' months'], ['Break-even members', numg(M.breakEvenMembers, 1)]
+    ];
+  }
+
+  function printLedgerRows(M){
+    return M.ledger.slice(0, 16).map(function(r){
+      var t = String(r[0]), k = t.indexOf(' — ');
+      var short = k > 0 ? t.slice(0, k) : t;
+      if (short.indexOf('Memo: ') === 0) short = short.slice(6);
+      return [short, r[1], r[2], r[3]];
+    });
+  }
+
+  function renderPrint(M, stackHtml, churnHtmlStr){
+    if (!$('pr-meta')) return;
+    if (!M.ok){
+      setText('pr-meta', 'Check the inputs'); return;
+    }
+    setText('pr-meta', ints(M.members) + ' members · ' + p1(M.churnPct, 2) + ' churn · ' +
+      usd(M.inp.monthlyDues, 2) + ' dues · ' + usd(M.revenue, 2) + ' revenue · ' +
+      p1(M.operatingMarginPct, 2) + ' operating margin · ' + M.verdict.pill);
+    function rowsToHtml(rows){
+      return rows.map(function(r){ return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+    }
+    setHtml('pr-in', rowsToHtml(printInputRows(M)));
+    setHtml('pr-out', rowsToHtml(printOutputRows(M)));
+    setText('pr-verdict', M.verdict.pill + ' — ' + gateText(M));
+    setHtml('pr-stack', stackHtml);
+    setHtml('pr-seq', churnHtmlStr);
+    var led = '', lad = '', unit = '', lev = '', chk = '';
+    printLedgerRows(M).forEach(function(r){ led += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; });
+    M.ladder.forEach(function(r){
+      lad += '<tr><td>' + esc(numg(r.v, 1) + '%') + '</td><td>' + esc(r.lifeMonths != null ? num(r.lifeMonths, 1) : '—') +
+        '</td><td>' + esc(r.ltv != null ? usd(r.ltv, 2) : '—') +
+        '</td><td>' + esc(r.ltvcac != null ? num(r.ltvcac, 2) + '×' : '—') + '</td><td>' +
+        (r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')) + '</td></tr>';
+    });
+    M.unitRows.slice(0, 8).forEach(function(r){ unit += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; });
+    M.levers.forEach(function(r){ lev += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; });
+    (M.checklist || []).forEach(function(c, i){ chk += '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c.tag) + '</b> — ' + esc(c.text) + '</td></tr>'; });
+    setHtml('pr-ledger', led); setHtml('pr-ladder', lad); setHtml('pr-unit', unit); setHtml('pr-lever', lev);
+    setText('pr-fix', M.fix.tag + ' — ' + M.fix.title + ' ' + M.fix.text);
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    if ($('copy-share')) $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    if ($('copy-csv')) $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the churn ladder and the outputs.'); });
+    if ($('copy-json')) $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    if ($('copy-summary')) $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    if ($('print-summary')) $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__auto = {compute: compute, render: render, state: function(){ return LAST; },
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadPreset: loadPreset};
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
