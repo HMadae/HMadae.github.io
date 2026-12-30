@@ -1,0 +1,2384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent pharmacy reimbursement, DIR fee &amp; margin calculator</title>
+<meta name="description" content="Free pharmacy calculator: 220 scripts a day at $28.00 keep $15,678 of operating profit a month — an 8.25% margin on $190,060 of revenue, $2.74 a script.">
+<link rel="canonical" href="https://hmadae.github.io/tools/independent-pharmacy-reimbursement-dir-fee-front-end-margin-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Madae Studio">
+<meta name="toolfolio-verify" content="RR7wY5Fv0DlPM8o2ifHg-REShQ-PQiXO">
+<meta name="pushmyproject-verify" content="psm-cc3744fe427d030fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madae Studio">
+<meta property="og:title" content="Independent pharmacy reimbursement, DIR fee &amp; margin calculator">
+<meta property="og:description" content="Free pharmacy calculator: 220 scripts a day at $28.00 keep $15,678 of operating profit a month — an 8.25% margin on $190,060 of revenue, $2.74 a script.">
+<meta property="og:url" content="https://hmadae.github.io/tools/independent-pharmacy-reimbursement-dir-fee-front-end-margin-calculator.html">
+<meta property="og:image" content="https://hmadae.github.io/assets/img/og-independent-pharmacy-reimbursement-dir-fee-front-end-margin-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Independent pharmacy reimbursement, DIR fee &amp; margin calculator">
+<meta name="twitter:description" content="Free, no login: scripts a day, days open, reimbursement a script, drug cost a script, supplies a script, DIR fee %, front-end sales a day, front-end margin %, pharmacist payroll, technician payroll and overhead become scripts, Rx revenue, drug cost, supplies, Rx cost of goods, Rx gross profit, DIR fees, net Rx margin, front-end gross profit, total revenue, total gross profit, gross margin, payroll, SG&A, operating profit, operating margin, profit a script, break-even scripts, break-even reimbursement, break-even drug cost, the reimbursement ladder, fourteen levers and five gates with Fix #1.">
+<meta name="twitter:image" content="https://hmadae.github.io/assets/img/og-independent-pharmacy-reimbursement-dir-fee-front-end-margin-calculator.png">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* ---- Independent pharmacy reimbursement, DIR fee & front-end margin calculator (page-local) ---- */
+.calc-head{padding:40px 0 8px}
+.calc-head h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;max-width:25ch}
+.calc-head .lede{margin-top:20px;font-size:19px;max-width:64ch}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:6px 10px;background:#fff}
+.badge--accent{color:var(--accent);border-color:var(--accent-tint);background:var(--accent-tint)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;align-items:center}
+.presets span.lbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.preset{font:inherit;font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:0}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+.preset.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.calc-panel{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);border:1px solid var(--rule);background:#fff;margin:26px 0 10px}
+.calc-in{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.calc-out{padding:26px 26px 22px;background:var(--cream);min-width:0}
+.calc-in h2,.calc-out h2{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+.calc-in h2.grp{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.field{margin-bottom:13px;min-width:0}
+.field label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px}
+.field label span{color:var(--faint);font-size:11px;white-space:normal}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field-duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.stat{background:#fff;padding:13px 14px;min-width:0}
+.stat .k{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .v{font-family:var(--serif);font-size:26px;line-height:1.05}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stat.is-neg .v{color:#8f3823}
+.stat.is-pos .v{color:#204d33}
+.stage{border:1px solid var(--rule);background:#fff;padding:14px 16px;margin-bottom:12px}
+.stage .stats{margin-bottom:12px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:5px 9px;margin-bottom:8px;border:1px solid}
+.pill--good{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.pill--warn{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.pill--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.pill--neutral{color:#3a3a40;background:#f3f1ec;border-color:#dcd9d3}
+.stage p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.stage p b{color:var(--ink)}
+.gate-rows{display:grid;gap:8px;margin:2px 0 10px}
+.gate-row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.gate-row .gate-name{font-weight:600;color:var(--ink);font-size:12px}
+.gate-bar{height:8px;background:var(--cream);border:1px solid var(--rule);position:relative;min-width:0;overflow:hidden}
+.gate-bar i{position:absolute;left:0;top:0;bottom:0;background:#204d33;display:block;min-width:0}
+.gate-row.is-fail .gate-bar i{background:#a8432a}
+.gate-val{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chart{border:1px solid var(--rule);background:#fff;padding:10px 12px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.table-mini th,.table-mini td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.table-mini th:first-child,.table-mini td:first-child{text-align:left}
+.table-mini th{font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;line-height:1.25}
+.table-mini td:first-child,.table-mini th:first-child{padding-left:0}
+.table-mini td:last-child,.table-mini th:last-child{padding-right:0}
+.table-mini td.lft{text-align:left}
+.table-mini td.wrap{white-space:normal}
+.table-mini td.neg{color:#8f3823}
+.table-mini td.pos{color:#204d33}
+.table-mini td.warn{color:#7a521c}
+.table-mini tr.is-now td{background:#fff8f0}
+.table-mini tr.is-now td:first-child b{color:var(--accent)}
+.table-mini tr.is-new td{background:#f7f9f6}
+.read{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 6px;border:1px solid}
+.read--open{color:#204d33;background:#eef5ef;border-color:#bcd4c5}
+.read--mid{color:#7a521c;background:#fdf3e4;border-color:#e8d0aa}
+.read--bad{color:#7a2f1c;background:#fbeee9;border-color:#e8c4b8}
+.read--none{color:#6e6a63;background:#f3f1ec;border-color:#dcd9d3}
+.show-sm{display:none}
+.sub{display:block;font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;line-height:1.35;margin-top:1px}
+.fix-title{font-family:var(--serif);font-size:22px;line-height:1.18;margin:2px 0 8px;font-weight:400}
+.stage .fix-title{color:var(--ink)}
+.checklist{margin:12px 0 0;padding-left:20px}
+.checklist li{margin:0 0 9px;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.checklist li b{color:var(--ink)}
+.chk-tag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:6px}
+.btn-row--tight{gap:8px;margin-top:14px}
+.btn--sm{font-size:12px;padding:9px 13px}
+.calc-note{font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.toast{font-size:12px;color:var(--green);min-height:1.2em;margin:6px 0 0}
+.print-only{display:none}
+@media (max-width:860px){
+  .calc-panel{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--rule)}
+  .calc-in,.calc-out{min-width:0}
+  .field-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field{min-width:0}
+  .field label{flex-wrap:wrap}
+  .field label span{white-space:normal}
+  .field input,.field select{min-width:0;max-width:100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .table-mini .hide-sm{display:none}
+  .table-mini .show-sm{display:inline}
+  .table-mini .read{font-size:8.5px;padding:2px 4px;letter-spacing:.05em}
+  .table-mini th,.table-mini td{padding:6px 2px}
+  .calc-in,.calc-out{padding:20px 16px 18px}
+  .stat{padding:11px 11px}
+  .stat .v{font-size:21px}
+  .table-mini{font-size:11.5px}
+  .table-mini th,.table-mini td{padding:6px 3px}
+  .gate-row{grid-template-columns:104px minmax(0,1fr) auto;gap:7px}
+  .gate-row .gate-name{font-size:11px}
+  .gate-val{font-size:10.5px}
+  .fix-title{font-size:19px}
+}
+@media print{
+  body > *:not(#print-summary){display:none !important}
+  #print-summary{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-summary .pr-title{font-family:var(--serif);font-size:14px;line-height:1.1;margin:1px 0 2px}
+  #print-summary .pr-k{font-size:7.8px;letter-spacing:.12em;color:#6e6a63;margin:0 0 2px}
+  #print-summary .pr-meta{font-size:8.2px;color:#6e6a63;margin:0 0 3px}
+  #print-summary .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #print-summary table{width:100%;border-collapse:collapse;font-size:6.2px;margin:0 0 2px}
+  #print-summary th,#print-summary td{text-align:left;padding:0.2px 3px;border-bottom:1px solid #dcd9d3;vertical-align:top}
+  #print-summary th{font-size:6.8px;letter-spacing:.05em;text-transform:uppercase;color:#6e6a63}
+  #print-summary td.num{text-align:right;white-space:nowrap;font-weight:600}
+  #print-summary .pr-verdict{font-size:7.3px;line-height:1.28;border:1px solid #dcd9d3;padding:2px 6px;margin:0 0 3px}
+  #print-summary .pr-charts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 3px}
+  #print-summary .chart{border:1px solid #dcd9d3;padding:3px 5px 1px;margin:0;background:#fff}
+  #print-summary .chart svg{display:block;width:100%;height:auto;max-height:66px}
+  #print-summary .pr-fine{font-size:7px;color:#6e6a63;line-height:1.35;margin:2px 0 0}
+  @page{margin:8mm}
+}
+</style>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Independent Pharmacy Reimbursement, DIR Fee & Front-End Margin Calculator", "url": "https://hmadae.github.io/tools/independent-pharmacy-reimbursement-dir-fee-front-end-margin-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "browserRequirements": "Any modern browser. JavaScript only; nothing is sent to a server.", "description": "A free browser calculator for an independent community pharmacy: enter the scripts a day, the days open a month, the all-in reimbursement per prescription, the drug acquisition cost and dispensing supplies a script, the post-sale DIR fee as a share of Rx reimbursement, the walk-in front-end sales a day and their gross margin, and the pharmacist payroll, technician payroll and overhead a month. Get Rx revenue, drug cost, supplies, Rx cost of goods, Rx gross profit, DIR fees, net Rx margin per script, front-end gross profit, total revenue, total gross profit, gross margin, payroll, SG&A, operating profit, operating margin, profit a script, break-even scripts, break-even reimbursement, break-even drug cost and DIR fee, the reimbursement ladder, fourteen levers, five gates, Fix #1 with three checks, two charts and a printable summary. Nothing is uploaded.", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "validFrom": "2026-12-30", "availability": "https://schema.org/InStock"}, "featureList": ["Inputs: scripts a day, days open, reimbursement a script, drug cost a script, supplies a script, DIR fee %, front-end sales a day, front-end margin %, pharmacist payroll, technician payroll, overhead", "Scripts a month = scripts a day x days open; Rx revenue = scripts x reimbursement; drug cost = scripts x drug cost a script; supplies = scripts x supplies a script; Rx cost of goods = drug cost + supplies; Rx cost ratio = Rx cost of goods / Rx revenue x 100", "Rx gross profit = Rx revenue - Rx cost of goods; DIR fees = Rx revenue x DIR fee %; net Rx margin = Rx gross profit - DIR fees; net Rx margin a script = net Rx margin / scripts", "Front-end sales = front-end sales a day x days open; front-end gross profit = front-end sales x front-end margin %; total revenue = Rx revenue + front-end sales; total gross profit = net Rx margin + front-end gross profit; gross margin = total gross profit / total revenue x 100", "Payroll = pharmacist payroll + technician payroll; payroll share of gross profit = payroll / total gross profit x 100; SG&A = payroll + overhead; operating profit = total gross profit - SG&A; operating margin = operating profit / total revenue x 100; profit a script = operating profit / scripts", "Break-even scripts = (SG&A - front-end gross profit) / net Rx margin a script; break-even reimbursement = (SG&A - front-end gross profit + scripts x Rx cost a script) / (scripts x (1 - DIR %)); break-even drug cost; break-even DIR fee %; break-even revenue; margin of safety", "Fourteen levers at the gate lines: min reimbursement, max drug cost, max supplies, max DIR fee %, max total SG&A, max pharmacist payroll, max technician payroll and max overhead at the 4% operating margin line; max drug cost, max supplies and min reimbursement at the 75% Rx cost-of-goods line; max total payroll at the 50% payroll line; max DIR fees a month at the 3% DIR line; min front-end gross profit a month at the 30% front-end margin line", "Five gates: Rx cost of goods <= 75% of Rx reimbursement, DIR fees <= 3% of Rx reimbursement, front-end gross margin >= 30% of front-end sales, payroll <= 50% of total gross profit, operating margin >= 4% of total revenue", "Six verdicts (Rx cost of goods too high, DIR fees too high, front-end margin too thin, payroll too high, margin too thin, clears the line), Fix #1 and three checks", "Two SVG charts: from drug cost, supplies, Rx cost of goods, DIR fees, front-end gross profit and SG&A to revenue per month, and revenue at each reimbursement from $22.00 to $36.00 a script", "Monthly pharmacy ledger, reimbursement ladder, pharmacy economics and gate lever table; Copy CSV, Copy JSON, Copy Markdown, Copy share link (11 inputs in the URL) and a printable one-page summary", "Six presets: 220 scripts a day that clear all five gates, $20.95 drug cost a script (76.43% of Rx reimbursement), a 4.5% DIR fee, front-end margin 27%, pharmacist payroll $19,000 and a thin 0.88% margin", "Runs entirely in the browser — no login, no upload, no cookie"], "publisher": {"@type": "Organization", "name": "Madae Studio", "url": "https://hmadae.github.io/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hmadae.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://hmadae.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Independent pharmacy reimbursement, DIR fee & margin calculator"}]}</script>
+<!-- FAQ-LD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you work out an independent pharmacy's revenue and operating profit for a month?","acceptedAnswer":{"@type":"Answer","text":"Start with the scripts: 220 a day × 26 days = 5,720 prescriptions a month. Rx reimbursement is 5,720 × $28.00 = $160,160.00. Drug cost at $20.10 a script is $114,972.00 and supplies at $0.45 are $2,574.00 — $117,546.00 of Rx cost of goods — so Rx gross profit is $42,614.00. DIR fees at 2.5% of Rx reimbursement are $4,004.00, leaving a net Rx margin of $38,610.00 ($6.75 a script). Front-end sales of $1,150.00 a day × 26 days = $29,900.00 at 32% add $9,568.00, so total revenue is $190,060.00 and total gross profit $48,178.00 (25.35%). Pharmacist payroll $13,500.00 + technician payroll $6,000.00 + overhead $13,000.00 = $32,500.00 of SG&A leaves operating profit of $15,678.00 — 8.25% of revenue, $2.74 a script."}},{"@type":"Question","name":"What is the difference between Rx reimbursement, Rx cost of goods and net Rx margin a script?","acceptedAnswer":{"@type":"Answer","text":"Reimbursement a script is what the payer pays all-in: $28.00, ingredient cost plus dispensing fee. Rx cost of goods a script is $20.55 — drug cost $20.10 + supplies $0.45 — which is 73.39% of Rx reimbursement. Rx gross profit is $7.45 a script before the fee; DIR fees of 2.5% take $0.70, so net Rx margin is $6.75 a script (24.11% of Rx reimbursement), $38,610.00 a month. After payroll and overhead the store keeps $2.74 a script."}},{"@type":"Question","name":"What is profit a script, and how is it different from Rx revenue a script?","acceptedAnswer":{"@type":"Answer","text":"Rx revenue a script is the reimbursement: $28.00. Profit a script is operating profit ÷ scripts: $15,678.00 ÷ 5,720 = $2.74 a month. SG&A a script is $5.68 and total gross profit a script is $8.42, of which $5.68 goes to payroll and overhead. That is why one more script has to clear about $6.75 of net Rx margin before it pays for anything else: at 150 scripts a day the store keeps only $3,393.00 (2.44%) and three gates fail."}},{"@type":"Question","name":"Why a 75% Rx cost-of-goods line, a 3% DIR line, a 30% front-end margin line, a 50% payroll line and a 4% operating margin line?","acceptedAnswer":{"@type":"Answer","text":"They are heuristics printed on the page so you can argue with them. Rx cost of goods: 75% of Rx reimbursement is where a generic-heavy book lands when supplies are counted — the $20.95 drug cost preset is at 76.43% and fails that gate alone with operating profit $10,816.00. DIR fees: 3% of Rx reimbursement is about what post-sale fees cost on a clean contract — the 4.5% preset fails that gate alone. Front-end margin: 30% is what a pharmacy shelf has to clear after cost and shrink — the 27% preset is 3.00 points short. Payroll: 50% of total gross profit is what payroll can take before the store works for its staff — the $19,000 pharmacist payroll preset is at 51.89%. Operating margin: 4% of revenue is what services debt and replaces fixtures."}},{"@type":"Question","name":"What is break-even, and why does it come in four shapes?","acceptedAnswer":{"@type":"Answer","text":"Break-even is the point where total gross profit equals SG&A: $32,500.00 a month. The front end brings $9,568.00, so $22,932.00 has to come from prescriptions. At $6.75 of net Rx margin a script that is 3,397.33 scripts a month — 130.67 a day, 59.39% of the 5,720 filled. In price it is a reimbursement of $25.19 a script; in cost, drug cost of $22.84 a script; in fees, a DIR fee of 12.29% of Rx reimbursement. Break-even revenue is $125,025.33, so the margin of safety is $65,034.67 — 34.22% of revenue — and the headroom is 2,322.67 scripts, 89.33 a day."}},{"@type":"Question","name":"What happens when the reimbursement a script or the drug cost moves?","acceptedAnswer":{"@type":"Answer","text":"Reimbursement: $22.00 a script gives $155,740.00 of revenue and operating profit −$17,784.00 (−11.42%) — two gates pass; $24.00 gives $167,180.00 and −$6,630.00 (−3.97%); $25.00 gives $172,900.00 and −$1,053.00 (−0.61%); $26.00 gives $178,620.00 and $4,524.00 (2.53%, two gates pass); $27.00 gives $184,340.00 and $10,101.00 (5.48%) — the cost gate fails at 76.11%; $27.40 gives $156,728.00 of Rx reimbursement and $12,331.80 (6.61%, all five clear); $29.00 gives $195,780.00 and $21,255.00 (10.86%); $30.00 gives $201,500.00 and $26,832.00 (13.32%); $36.00 gives $235,820.00 and $60,294.00 (25.57%). Drug cost: $20.55 a script is the 75% ceiling (operating profit $13,104.00); $20.95 gives $10,816.00 (5.69%) and the cost gate fails; $21.50 gives $7,670.00 (4.04%)."}},{"@type":"Question","name":"What happens when DIR fees or the front-end margin moves?","acceptedAnswer":{"@type":"Answer","text":"DIR fees: 0% gives operating profit $19,682.00 (10.36%); 2.50% gives $15,678.00 (8.25%); 3.00% gives $14,877.20 (7.83%); 4.50% gives $12,474.80 (6.56%) and the DIR gate fails; 7.54% gives $7,605.94 (4.00%, the margin line); 10.00% gives $3,666.00 (1.93%, two gates pass). A point of DIR fee is $1,601.60 a month. Front-end margin: 20% gives $12,090.00 (6.36%); 27% gives $14,183.00 (7.46%) and the front-end gate fails; 32% gives $15,678.00 (8.25%); 40% gives $18,070.00 (9.51%). Front-end sales of $1,500.00 a day give $18,590.00 (9.33%); $800.00 a day gives $12,766.00 (7.05%); no front end leaves $6,110.00 (3.81%, three gates pass)."}},{"@type":"Question","name":"What does it take to clear the 4% line, and where is the floor?","acceptedAnswer":{"@type":"Answer","text":"The 4% line needs $7,602.40 of operating profit on today's revenue — $8,075.60 less than the book keeps. At the 4% line the reimbursement floor is $26.50 a script (from $28.00), drug cost at most $21.51 a script (from $20.10), supplies at most $1.86, DIR fee at most 7.54%, SG&A at most $40,575.60 a month (from $32,500.00), pharmacist payroll at most $21,575.60, technician payroll at most $14,075.60, overhead at most $21,075.60. But the 75% Rx cost-of-goods gate is the tighter floor: at $26.50 Rx cost of goods is 77.55% and the gate fails, so $27.40 a script is the floor to quote (operating profit $12,331.80, 6.61%). Drug cost at the 75% line is $20.55 a script, supplies $0.90."}},{"@type":"Question","name":"How do the front end and payroll change the answer?","acceptedAnswer":{"@type":"Answer","text":"No front end at all: operating profit $6,110.00 (3.81%, three gates pass) — payroll is 50.51% of gross profit. Front-end sales of $1,500.00 a day give $18,590.00 (9.33%); $800.00 a day give $12,766.00 (7.05%). Pharmacist payroll at $19,000 gives $10,178.00 (5.36%) and the payroll gate fails at 51.89%; at $18,089 payroll is 50.00% of gross profit and operating profit $11,089.00 (5.83%). Technician payroll at $9,000 gives $12,678.00 (6.67%); overhead at $16,000 gives $12,678.00 (6.67%); at $27,000 it is $1,678.00 (0.88%) and the margin gate fails. 150 scripts a day: $139,100.00 of revenue and $3,393.00 (2.44%, three gates pass). 300 scripts a day: $248,300.00 and $29,718.00 (11.97%). 22 days: $160,820.00 and $8,266.00 (5.14%); 30 days: $219,300.00 and $23,090.00 (10.53%)."}},{"@type":"Question","name":"What does the calculator not model?","acceptedAnswer":{"@type":"Answer","text":"It runs one pharmacy, one month in steady state, one average prescription, one average payer mix and one average purchase. It does not model brand versus generic mix, specialty drugs, vaccines and clinical services, 340B pricing, compounding, prescription delivery, wholesaler rebates and volume discounts, DIR true-ups that land a quarter later, clawbacks on claims paid below cost, slow-pay and PBM remittance timing, card fees on the front end, shrink by category, lease escalators, overtime and part-time hours, or seasonality. It reads no pharmacy management system, wholesaler portal or accounting ledger."}},{"@type":"Question","name":"Is the calculator free, and does it send my numbers anywhere?","acceptedAnswer":{"@type":"Answer","text":"It is free, needs no account and runs entirely in your browser. Nothing you type leaves the page. Copy share link puts all 11 inputs in the URL so you can send a scenario to a partner, a lender or your accountant; Copy CSV, Copy JSON and Copy Markdown take the ledger, the ladder and the checklist with you; Print summary prints one A4 page."}}]}</script>
+<!-- FAQ-LD:END -->
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Madae&nbsp;Studio <span>· written systems</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../products/ad-profit-suite.html">Suite</a>
+      <a href="../products/ad-profit-os.html">Profit</a>
+      <a href="../products/creative-test-autopilot.html">Creative</a>
+      <a href="../products/competitor-ad-teardown-kit.html">Teardown</a>
+      <a href="../products/white-label-client-report-kit.html">Report</a>
+      <a href="../products/ad-account-audit-report-kit.html">Audit</a>
+      <a href="../products/shopify-meta-lp-cro-kit.html">CRO</a>
+      <a href="../products/ugc-influencer-seeding-os.html">Seeding</a>
+      <a href="../products/retention-ltv-os.html">Retention</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../products/ad-math-audit-starter-pack.html">Starter</a>
+      <a href="../index.html#guides">Guides</a>
+      <a class="cta" href="https://bgbg6.gumroad.com" rel="noopener">Store ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap crumbs"><a href="../index.html">Home</a><span>/</span><a href="./">Tools</a><span>/</span>Independent pharmacy reimbursement, DIR fee &amp; margin calculator</div>
+
+<section class="calc-head">
+  <div class="wrap">
+    <p class="kicker kicker--accent">Free tool · Independent pharmacy reimbursement, DIR fee &amp; front-end margin · no login · runs in your browser</p>
+    <h1>220 scripts a day at $28.00 bill $160,160 of Rx reimbursement and keep $15,678 — 8.25% margin, $2.74 a script</h1>
+    <p class="lede"><strong>220</strong> scripts a day × <strong>26</strong> days at <strong>$28.00</strong> a script bill <strong>$160,160.00</strong> of Rx reimbursement: drug cost <strong>$114,972.00</strong>, supplies <strong>$2,574.00</strong> and a <strong>2.5%</strong> DIR fee <strong>$4,004.00</strong> leave <strong>$38,610.00</strong> on prescriptions, front-end sales add <strong>$9,568.00</strong>, and after <strong>$32,500.00</strong> of SG&amp;A the month keeps <strong>$15,678.00</strong>, 8.25%.</p>
+    <div class="badges">
+      <span class="badge badge--accent">$0 · nothing to install</span>
+      <span class="badge">No account, no email</span>
+      <span class="badge">Nothing you type is sent anywhere</span>
+    </div>
+
+    <div class="presets">
+      <span class="lbl">Presets</span>
+      <button class="preset is-on" type="button" data-preset="healthy">220 scripts a day × 26 days · $28.00 a script — 8.25% margin · $2.74 a script · clears all five gates</button>
+      <button class="preset" type="button" data-preset="highDrugCost">$20.95 drug cost a script — 76.43% of Rx reimbursement, 1.43 points over the 75% line</button>
+      <button class="preset" type="button" data-preset="highDir">4.5% DIR fee — 1.50 points over the 3% line</button>
+      <button class="preset" type="button" data-preset="thinFrontMargin">27% front-end margin — 3.00 points under the 30% line</button>
+      <button class="preset" type="button" data-preset="highPayroll">Pharmacist payroll $19,000 — payroll 51.89% of gross profit, 1.89 points over the 50% line</button>
+      <button class="preset" type="button" data-preset="thinMargin">Overhead $27,000 a month — 0.88% margin, 3.12 points short of the 4% line</button>
+    </div>
+
+    <div class="calc-panel" id="calculator">
+      <div class="calc-in">
+        <h2>The scripts and the reimbursement</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="scriptsPerDay">Scripts a day <span>prescriptions filled a day</span></label>
+            <input id="scriptsPerDay" type="number" min="10" max="1200" step="1" value="220" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="daysOpen">Days open <span>days the pharmacy is open a month</span></label>
+            <input id="daysOpen" type="number" min="10" max="31" step="1" value="26" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="reimbursementPerRx">Reimbursement a script <span>$ all-in — ingredient cost + dispensing fee</span></label>
+            <input id="reimbursementPerRx" type="number" min="3" max="500" step="0.5" value="28" inputmode="decimal">
+          </div>
+        </div>
+        <h2 class="grp">The cost of a prescription</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="drugCostPerRx">Drug cost a script <span>$ acquisition cost of the drug dispensed</span></label>
+            <input id="drugCostPerRx" type="number" min="0" max="450" step="0.05" value="20.1" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="suppliesPerRx">Supplies a script <span>$ a script — vial, label, bag, claim</span></label>
+            <input id="suppliesPerRx" type="number" min="0" max="5" step="0.05" value="0.45" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="dirFeePct">DIR fee <span>% of Rx reimbursement clawed back after the sale</span></label>
+            <input id="dirFeePct" type="number" min="0" max="15" step="0.1" value="2.5" inputmode="decimal">
+          </div>
+        </div>
+        <h2 class="grp">The front end</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="frontEndSalesPerDay">Front-end sales a day <span>$ a day — OTC, health &amp; beauty, sundries</span></label>
+            <input id="frontEndSalesPerDay" type="number" min="0" max="20000" step="50" value="1150" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="frontEndMarginPct">Front-end margin <span>% of front-end sales after cost and shrink</span></label>
+            <input id="frontEndMarginPct" type="number" min="0" max="80" step="0.5" value="32" inputmode="decimal">
+          </div>
+        </div>
+        <h2 class="grp">The store a month</h2>
+        <div class="field-duo">
+          <div class="field">
+            <label for="pharmacistPayroll">Pharmacist payroll <span>$ a month — pharmacist and relief hours</span></label>
+            <input id="pharmacistPayroll" type="number" min="0" max="150000" step="250" value="13500" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="techPayroll">Technician payroll <span>$ a month — technicians, cashiers, clerk</span></label>
+            <input id="techPayroll" type="number" min="0" max="100000" step="250" value="6000" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field-duo">
+          <div class="field">
+            <label for="overhead">Overhead <span>$ a month — rent, utilities, software, insurance, delivery</span></label>
+            <input id="overhead" type="number" min="0" max="150000" step="250" value="13000" inputmode="decimal">
+          </div>
+        </div>
+        <p class="calc-note" style="margin:10px 0 0"><b>Scripts a month</b> = scripts a day × days open; <b>Rx revenue</b> = scripts × reimbursement; <b>Rx cost of goods</b> = scripts × (drug cost a script + supplies a script); <b>Rx gross profit</b> = Rx revenue − Rx cost of goods; <b>DIR fees</b> = Rx revenue × DIR fee %; <b>net Rx margin</b> = Rx gross profit − DIR fees; <b>front-end gross profit</b> = front-end sales a day × days open × front-end margin %; <b>total gross profit</b> = net Rx margin + front-end gross profit; <b>payroll</b> = pharmacist payroll + technician payroll; <b>SG&amp;A</b> = payroll + overhead; <b>operating profit</b> = total gross profit − SG&amp;A.</p>
+      </div>
+
+      <div class="calc-out">
+        <h2>The result</h2>
+        <div class="stats">
+          <div class="stat" id="stat-margin"><div class="k">Operating margin</div><div class="v" id="st-margin">—</div><div class="s" id="st-margin-s">—</div></div>
+          <div class="stat" id="stat-profit"><div class="k">Operating profit a month</div><div class="v" id="st-profit">—</div><div class="s" id="st-profit-s">—</div></div>
+          <div class="stat" id="stat-cost"><div class="k">Rx cost of goods</div><div class="v" id="st-cost">—</div><div class="s" id="st-cost-s">—</div></div>
+          <div class="stat" id="stat-gm"><div class="k">Gross margin</div><div class="v" id="st-gm">—</div><div class="s" id="st-gm-s">—</div></div>
+          <div class="stat" id="stat-comm"><div class="k">DIR fee</div><div class="v" id="st-comm">—</div><div class="s" id="st-comm-s">—</div></div>
+          <div class="stat" id="stat-rev"><div class="k">Revenue a month</div><div class="v" id="st-rev">—</div><div class="s" id="st-rev-s">—</div></div>
+          <div class="stat" id="stat-ppj"><div class="k">Profit a script</div><div class="v" id="st-ppj">—</div><div class="s" id="st-ppj-s">—</div></div>
+          <div class="stat" id="stat-be"><div class="k">Break-even reimbursement</div><div class="v" id="st-be">—</div><div class="s" id="st-be-s">—</div></div>
+        </div>
+
+        <div class="stage" id="verdict-stage">
+          <span class="pill pill--warn" id="verdict-pill">—</span>
+          <p id="verdict-text">—</p>
+        </div>
+
+        <div class="stage" id="gates">
+          <span class="pill pill--warn" id="gate-pill">THE FIVE GATES</span>
+          <div class="gate-rows" id="gate-rows">—</div>
+          <p id="gate-text">—</p>
+        </div>
+
+        <h2 style="margin-top:20px">From $117,546.00 of Rx cost of goods and $32,500.00 of SG&amp;A to $190,060.00 of revenue — drug cost, supplies, DIR fees, front-end gross profit, total gross profit, operating profit</h2>
+        <div class="chart" id="stack-chart">—</div>
+        <p class="calc-note" id="stack-note">—</p>
+
+        <h2 style="margin-top:20px">Revenue at each reimbursement per script — $22.00 to $36.00 · the 4% margin line needs $181,422.99</h2>
+        <div class="chart" id="seq-chart">—</div>
+        <p class="calc-note" id="seq-note">—</p>
+
+        <h2 style="margin-top:20px">The pharmacy ledger — one month and per script</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ledger-table">
+            <thead><tr><th>Line</th><th>Month</th><th>Per script</th><th class="hide-sm">% of revenue</th><th>Sign</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="5">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ledger-note">—</p>
+
+        <h2 style="margin-top:20px">The reimbursement ladder — $22.00 to $36.00 a script</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="ladder-table">
+            <thead><tr><th>Reimbursement</th><th class="hide-sm">Gross profit</th><th>Revenue</th><th>Operating profit</th><th class="hide-sm">Profit / script</th><th>Read</th></tr></thead>
+            <tbody id="ladder-body"><tr><td colspan="6">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="ladder-note">—</p>
+
+        <h2 style="margin-top:20px">The pharmacy economics of the month</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="unit-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="unit-body"><tr><td colspan="2">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="unit-note">—</p>
+
+        <h2 style="margin-top:20px">What each gate allows — the fourteen levers</h2>
+        <div class="table-wrap">
+          <table class="table-mini" id="lever-table">
+            <thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead>
+            <tbody id="lever-body"><tr><td colspan="3">—</td></tr></tbody>
+          </table>
+        </div>
+        <p class="calc-note" id="lever-note">—</p>
+
+        <h2 style="margin-top:20px">Fix #1 and this month&rsquo;s three checks</h2>
+        <div class="stage" id="fixcard">
+          <span class="pill pill--bad" id="fix-pill">FIX #1</span>
+          <div class="fix-title" id="fix-title">—</div>
+          <p id="fix-text">—</p>
+          <ol class="checklist" id="checklist"></ol>
+          <p class="calc-note" id="fix-note">—</p>
+        </div>
+
+        <div class="btn-row btn-row--tight">
+          <button class="btn btn--accent btn--sm" type="button" id="copy-share">Copy share link</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-csv">Copy CSV</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-json">Copy JSON</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="copy-summary">Copy Markdown</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="print-summary">Print summary</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <noscript><p class="calc-note" style="color:#8f3823">The calculator needs JavaScript. With it off, every formula is written out in the article below and can be run by hand.</p></noscript>
+
+        <div class="res-next">
+          <p class="res-next__k">Next step · Ad Profit OS · $29 Solo / $49 Agency</p>
+          <p class="res-next__t">The month fills <b>5,720</b> scripts — <b>$160,160.00</b> of Rx reimbursement, <b>$190,060.00</b> of revenue — spends <b>$117,546.00</b> on Rx cost of goods and <b>$4,004.00</b> on DIR fees, and keeps <b>$15,678.00</b> of operating profit: an <b>8.25%</b> margin, <b>$2.74</b> a script. The workbook is the check on what one more prescription can afford to cost.</p>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn--accent btn--sm" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&amp;utm_medium=tool&amp;utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+            <a class="btn btn--ghost btn--sm" href="../products/ad-profit-os.html">What&rsquo;s inside the 12 tabs →</a>
+            <a class="btn btn--ghost btn--sm" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&amp;utm_medium=tool&amp;utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-note">All figures are plain arithmetic on the numbers you enter, in US dollars. Scripts a day, days open, reimbursement a script, drug cost a script, supplies a script, DIR fee, front-end sales a day, front-end margin, pharmacist payroll, technician payroll and overhead are your own estimates — the calculator does not fetch prices, and nothing you type leaves this page.</p>
+  </div>
+</section>
+<div class="article">
+  <div class="article-body">
+
+    <p class="lede" style="font-size:19px;margin-top:8px">An independent pharmacy fills a prescription at a reimbursement the payer sets and pays for the drug itself — then gives part of that same reimbursement back as a DIR fee after the sale. <b>220</b> scripts a day for 26 days at $28.00 a script is $160,160.00 of Rx reimbursement a month; drug cost at $20.10 a script and $0.45 of supplies make $117,546.00 of Rx cost of goods, a 2.5% DIR fee takes $4,004.00, and $1,150.00 a day of front-end sales at 32% adds $9,568.00. Total gross profit is $48,178.00; after $32,500.00 of SG&amp;A the month keeps $15,678.00 — an 8.25% margin and $2.74 a script.</p>
+
+    <p>The numbers below come from one fictional 220-script pharmacy month — the calculator’s default — and the five presets beside it, each built around a different way a pharmacy month stops paying its own way. Every figure is printed on the page, so you can argue with it.</p>
+
+    <h2>A month of 220 scripts a day: $160,160.00 of Rx reimbursement, $117,546.00 of Rx cost of goods, $15,678.00 of operating profit</h2>
+    <p>Start with the scripts. <b>220</b> a day × <b>26</b> days = <b>5,720</b> prescriptions a month — 68,640 a year. Rx reimbursement is 5,720 × <b>$28.00</b> = <b>$160,160.00</b> — $6,160.00 a day, $28.00 a script.</p>
+    <p>Then the cost of filling them. Drug cost at <b>$20.10</b> a script is $114,972.00; supplies at $0.45 (vial, label, bag, claim transmission) are $2,574.00 — <b>$117,546.00</b> of Rx cost of goods, $20.55 a script, 73.39% of Rx reimbursement. Rx gross profit is <b>$42,614.00</b>, 26.61%.</p>
+    <p>Then the DIR fee that comes off after the sale. At <b>2.5%</b> of Rx reimbursement it is $4,004.00 — $0.70 a script. Net Rx margin is <b>$38,610.00</b> — <b>$6.75</b> a script, 24.11% of Rx reimbursement.</p>
+    <p>Then the front end. <b>$1,150.00</b> a day × 26 days = $29,900.00 of OTC, health &amp; beauty and sundry sales at a 32% margin = <b>$9,568.00</b> — $368.00 a day, $1.67 a script.</p>
+    <p>Then the total. Net Rx margin $38,610.00 + front-end gross profit $9,568.00 = <b>$48,178.00</b> of total gross profit on <b>$190,060.00</b> of revenue — a <b>25.35%</b> gross margin, $8.42 a script.</p>
+    <p>Then the store. Pharmacist payroll $13,500.00 and technician payroll $6,000.00 make <b>$19,500.00</b> of payroll — <b>40.47%</b> of total gross profit — and overhead of $13,000.00 brings SG&amp;A to <b>$32,500.00</b>, 17.10% of revenue.</p>
+    <p>Put it together: $48,178.00 of total gross profit − $32,500.00 of SG&amp;A = <b>$15,678.00</b> of operating profit — <b>8.25%</b> of revenue, <b>$2.74</b> a script, $188,136.00 a year.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">scripts a month = scripts a day × days open · Rx revenue = scripts × reimbursement a script<br>Rx cost of goods = scripts × (drug cost a script + supplies a script) · Rx gross profit = Rx revenue − Rx cost of goods<br>DIR fees = Rx revenue × DIR fee % · net Rx margin = Rx gross profit − DIR fees<br>front-end gross profit = front-end sales a day × days open × front-end margin %<br>total gross profit = net Rx margin + front-end gross profit · SG&amp;A = pharmacist payroll + technician payroll + overhead<br>operating profit = total gross profit − SG&amp;A · operating margin = operating profit ÷ total revenue</p>
+
+    <h2>Every prescription carries $6.75 of net Rx margin — and break-even is $25.19 a reimbursement</h2>
+    <p>The number to remember is the net Rx margin a script: <b>$6.75</b>, not the $28.00 reimbursement. It is $28.00 less $20.55 of Rx cost of goods and $0.70 of DIR fee. On 5,720 scripts that is $38,610.00; with the front end it is $48,178.00 of total gross profit, $8.42 a script.</p>
+    <p>Break-even is SG&amp;A of $32,500.00 less the $9,568.00 the front end already brings: <b>$22,932.00</b> has to come from prescriptions. At $6.75 of net Rx margin a script that is <b>3,397.33</b> scripts a month — 130.67 a day, 59.39% of the 5,720 filled. In price it is a reimbursement of <b>$25.19</b> a script; in cost it is drug cost of <b>$22.84</b> a script; in fees it is a DIR fee of <b>12.29%</b> of Rx reimbursement. Break-even revenue is <b>$125,025.33</b>; the book runs $190,060.00, so the margin of safety is $65,034.67, 34.22% of revenue, and the headroom is 2,322.67 scripts — 89.33 a day.</p>
+    <p>The gap between those break-evens is the strategy. A store that buys the same generics at $19.60 a script breaks even on fewer fills and lives on the Rx cost line; a store that wins $29 reimbursements needs less volume; a heavy payroll needs both. The lever table below shows where each line sits on this book.</p>
+    <p style="font-family:var(--serif);font-size:20px;line-height:1.5;text-align:center;margin:18px 0">net Rx margin a script = reimbursement × (1 − DIR fee %) − drug cost a script − supplies a script<br>break-even scripts = (SG&amp;A − front-end gross profit) ÷ net Rx margin a script<br>break-even reimbursement = (SG&amp;A − front-end gross profit + scripts × Rx cost a script) ÷ (scripts × (1 − DIR fee %))</p>
+
+    <h2>The five gates, in the order they bite</h2>
+    <p>The page passes or fails the month on five checks: <b>Rx cost of goods at 75% of Rx reimbursement or less · DIR fees at 3% of Rx reimbursement or less · front-end gross margin at 30% of front-end sales or more · pharmacist and technician payroll at 50% of total gross profit or less · operating margin at 4% of total revenue or more</b>.</p>
+    <p>The order matters. Rx cost of goods comes first because a prescription reimbursed at a price the drug does not fit in is a loss the pharmacy agreed to at the counter. DIR fees next, because they are the money paid back on a claim that was already filed. Front-end margin third, because the OTC shelf is the only price the pharmacy actually sets. Payroll fourth, because it is the largest cheque the store writes and it is paid before a script is filled. Operating margin last, because it is the P&amp;L: the line that says the store is paid.</p>
+    <p>Why those lines: 75% of Rx reimbursement is where Rx cost of goods lands on a generic-heavy book bought at wholesaler pricing once supplies are counted; 3% is about what post-sale DIR fees cost on a clean contract; 30% front-end margin is what a pharmacy shelf has to clear after cost and shrink; 50% of gross profit is what payroll can take before the store works for its staff; and 4% operating margin is about what an independent needs to service debt and replace fixtures.</p>
+    <p>Rx cost of goods is the drug invoice. On the $20.95 drug cost preset it is <b>76.43%</b> of Rx reimbursement — <b>$4,862.00</b> less operating profit, 5.69% margin — while every other gate clears (payroll 45.02% of gross profit). At the 75% line drug cost is <b>$20.55</b> a script and operating profit <b>$13,104.00</b> (6.89%).</p>
+    <p>DIR fees are the clawback. On the 4.5%-DIR preset DIR fees are <b>$7,207.20</b> — 4.50% of Rx reimbursement, 1.50 points over the 3% line — and operating profit <b>$12,474.80</b> (6.56% margin). At the 3% line DIR fees are <b>$4,804.80</b> and operating profit <b>$14,877.20</b> (7.83%); the net Rx margin a script is $6.61.</p>
+    <p>Front-end margin is the shelf. On the 27%-margin preset front-end gross profit falls to <b>$8,073.00</b> — 27.00% of $29,900.00, 3.00 points under the 30% line — and operating profit <b>$14,183.00</b> (7.46% margin). At the 30% line front-end gross profit is <b>$8,970.00</b> and operating profit <b>$15,080.00</b> (7.93%).</p>
+    <p>Payroll is the cheque. On the $19,000-pharmacist-payroll preset payroll is <b>$25,000.00</b> — <b>51.89%</b> of $48,178.00 total gross profit, 1.89 points over the 50% line — and operating profit <b>$10,178.00</b> (5.36% margin). At the 50% line payroll is <b>$24,089.00</b> and operating profit <b>$11,089.00</b> (5.83%).</p>
+    <p>The margin is the P&amp;L. On the $27,000-overhead preset operating profit falls to <b>$1,678.00</b> — <b>0.88%</b> margin, 3.12 points short of the 4% line — while every other gate still clears. The 4% line needs $7,602.40 of operating profit a month. A reimbursement floor of <b>$26.49</b> a script clears it; SG&amp;A at or under <b>$40,575.60</b> clears it; drug cost at or under <b>$21.51</b> a script clears it.</p>
+
+    <h2>Six pharmacy months, six verdicts — side by side</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Book</th><th>Operating profit</th><th>Margin</th><th>Profit / script</th><th>Gates</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">220 scripts a day · 26 days · $28.00 a script · $20.10 drug · $0.45 supplies · 2.5% DIR fee</td><td>$15,678.00</td><td>8.25%</td><td>$2.74</td><td>none — clears all five</td></tr>
+          <tr><td class="wrap">$20.95 drug cost a script (76.43% of Rx reimbursement, 1.43 points over the 75% line)</td><td>$10,816.00</td><td>5.69%</td><td>$1.89</td><td>Rx cost of goods only (76.43% vs 75%)</td></tr>
+          <tr><td class="wrap">4.5% DIR fee (1.50 points over the 3% line)</td><td>$12,474.80</td><td>6.56%</td><td>$2.18</td><td>DIR fees only (4.5% vs 3%)</td></tr>
+          <tr><td class="wrap">27% front-end margin (3.00 points under the 30% line)</td><td>$14,183.00</td><td>7.46%</td><td>$2.48</td><td>front-end margin only (27% vs 30%)</td></tr>
+          <tr><td class="wrap">$19,000 pharmacist payroll (51.89% of gross profit, 1.89 points over the 50% line)</td><td>$10,178.00</td><td>5.36%</td><td>$1.78</td><td>payroll only (51.89% vs 50%)</td></tr>
+          <tr><td class="wrap">$27,000 overhead a month (0.88% margin)</td><td>$1,678.00</td><td>0.88%</td><td>$0.29</td><td>margin only (0.88% vs 4%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The default clears all five gates. The $20.95 drug cost preset fails Rx cost of goods alone; the 4.5% DIR preset fails DIR fees alone; the 27% front-end preset fails front-end margin alone; the $19,000 pharmacist payroll preset fails payroll alone; and the $27,000 overhead preset fails margin alone. In the order the verdict reads them, the first failing gate is the one to fix first.</p>
+
+    <h2>Where the pharmacy month goes</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Line</th><th>Month</th><th>Per script</th><th class="hide-sm">% of revenue</th><th>Sign</th></tr></thead>
+        <tbody>
+          <tr><td class="wrap">Drug cost — $20.10 a script × 5,720 scripts: acquisition cost of the dispensed drug</td><td>$114,972.00</td><td>$20.10</td><td class="hide-sm">60.5%</td><td>−</td></tr>
+          <tr><td class="wrap">Supplies — $0.45 a script × 5,720 scripts: vial, label, bag, claim transmission</td><td>$2,574.00</td><td>$0.45</td><td class="hide-sm">1.4%</td><td>−</td></tr>
+          <tr><td class="wrap">Rx cost of goods — drug cost + supplies</td><td>$117,546.00</td><td>$20.55</td><td class="hide-sm">61.8%</td><td>−</td></tr>
+          <tr><td class="wrap">Rx gross profit — Rx revenue − Rx cost of goods</td><td>$42,614.00</td><td>$7.45</td><td class="hide-sm">22.4%</td><td>net</td></tr>
+          <tr><td class="wrap">Rx revenue — 5,720 scripts × $28.00 per script</td><td>$160,160.00</td><td>$28.00</td><td class="hide-sm">84.3%</td><td>base</td></tr>
+          <tr><td class="wrap">DIR fees — 2.5% of Rx revenue clawed back after the sale</td><td>$4,004.00</td><td>$0.70</td><td class="hide-sm">2.1%</td><td>−</td></tr>
+          <tr><td class="wrap">Net Rx margin — Rx gross profit − DIR fees</td><td>$38,610.00</td><td>$6.75</td><td class="hide-sm">20.3%</td><td>net</td></tr>
+          <tr><td class="wrap">Front-end sales — $1,150.00 a day × 26 days: OTC, health &amp; beauty, sundries</td><td>$29,900.00</td><td>$5.23</td><td class="hide-sm">15.7%</td><td>base</td></tr>
+          <tr><td class="wrap">Front-end gross profit — 32.0% of front-end sales</td><td>$9,568.00</td><td>$1.67</td><td class="hide-sm">5.0%</td><td>net</td></tr>
+          <tr><td class="wrap">Total gross profit — net Rx margin + front-end gross profit</td><td>$48,178.00</td><td>$8.42</td><td class="hide-sm">25.3%</td><td>net</td></tr>
+          <tr><td class="wrap">Pharmacist payroll — pharmacist and relief hours</td><td>$13,500.00</td><td>$2.36</td><td class="hide-sm">7.1%</td><td>−</td></tr>
+          <tr><td class="wrap">Technician payroll — technicians, cashiers, clerk</td><td>$6,000.00</td><td>$1.05</td><td class="hide-sm">3.2%</td><td>−</td></tr>
+          <tr><td class="wrap">Overhead — rent, utilities, software, insurance, delivery</td><td>$13,000.00</td><td>$2.27</td><td class="hide-sm">6.8%</td><td>−</td></tr>
+          <tr><td class="wrap">SG&amp;A — payroll + overhead</td><td>$32,500.00</td><td>$5.68</td><td class="hide-sm">17.1%</td><td>−</td></tr>
+          <tr class="is-now"><td class="wrap">Operating profit a month — gross profit − SG&amp;A</td><td>$15,678.00</td><td>$2.74</td><td class="hide-sm">8.2%</td><td>net</td></tr>
+          <tr><td class="wrap">Memo: Revenue a month — Rx revenue + front-end sales</td><td>$190,060.00</td><td>$33.23</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Operating profit a year — 12 × the month</td><td>$188,136.00</td><td>$32.89</td><td class="hide-sm">8.2%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Revenue a year — 12 × the month</td><td>$2,280,720.00</td><td>$398.73</td><td class="hide-sm">100.0%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Break-even revenue a month — break-even scripts × reimbursement + front-end sales</td><td>$125,025.33</td><td>$21.86</td><td class="hide-sm">65.8%</td><td>base</td></tr>
+          <tr><td class="wrap">Memo: Margin of safety — revenue above break-even</td><td>$65,034.67</td><td>$11.37</td><td class="hide-sm">34.2%</td><td>net</td></tr>
+          <tr><td class="wrap">Memo: Break-even scripts — (SG&amp;A − front-end gross profit) ÷ $6.75 net Rx margin a script</td><td>3,397.33</td><td>—</td><td class="hide-sm">—</td><td>base</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read it in three blocks. First the prescription: drug cost <b>$114,972.00</b> and supplies <b>$2,574.00</b> → <b>$117,546.00</b> of Rx cost of goods on <b>$160,160.00</b> of Rx reimbursement, then DIR fees <b>$4,004.00</b> → <b>$38,610.00</b> of net Rx margin. Then the front end: $29,900.00 of sales at 32% → <b>$9,568.00</b> of gross profit, and <b>$48,178.00</b> in total. Then the store: pharmacist payroll $13,500.00, technician payroll $6,000.00, overhead $13,000.00 → <b>$32,500.00</b> of SG&amp;A. What is left is <b>$15,678.00</b> a month, $188,136.00 a year — of which $2,280,720.00 a year is revenue and $578,136.00 a year is total gross profit.</p>
+
+    <h2>The reimbursement ladder: every dollar a script is $5,720 of Rx revenue</h2>
+    <div class="table-wrap">
+      <table class="table-mini">
+        <thead><tr><th>Reimbursement</th><th class="hide-sm">Total gross profit</th><th>Revenue</th><th>Operating profit</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>$22.00</td><td class="hide-sm">$14,716.00</td><td>$155,740.00</td><td>−$17,784.00</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>$23.00</td><td class="hide-sm">$20,293.00</td><td>$161,460.00</td><td>−$12,207.00</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>$24.00</td><td class="hide-sm">$25,870.00</td><td>$167,180.00</td><td>−$6,630.00</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>$25.00</td><td class="hide-sm">$31,447.00</td><td>$172,900.00</td><td>−$1,053.00</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>$26.00</td><td class="hide-sm">$37,024.00</td><td>$178,620.00</td><td>$4,524.00</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr><td>$27.00</td><td class="hide-sm">$42,601.00</td><td>$184,340.00</td><td>$10,101.00</td><td><span class="read read--bad">SHORT</span></td></tr>
+          <tr class="is-now"><td><b>$28.00</b></td><td class="hide-sm">$48,178.00</td><td>$190,060.00</td><td>$15,678.00</td><td><span class="read read--mid">YOURS</span></td></tr>
+          <tr><td>$29.00</td><td class="hide-sm">$53,755.00</td><td>$195,780.00</td><td>$21,255.00</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>$30.00</td><td class="hide-sm">$59,332.00</td><td>$201,500.00</td><td>$26,832.00</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>$32.00</td><td class="hide-sm">$70,486.00</td><td>$212,940.00</td><td>$37,986.00</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>$34.00</td><td class="hide-sm">$81,640.00</td><td>$224,380.00</td><td>$49,140.00</td><td><span class="read read--open">CLEAR</span></td></tr>
+          <tr><td>$36.00</td><td class="hide-sm">$92,794.00</td><td>$235,820.00</td><td>$60,294.00</td><td><span class="read read--open">CLEAR</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The ladder holds everything except the reimbursement a script. At $22.00 the month bills <b>$155,740.00</b> and loses <b>−$17,784.00</b> (−11.42% margin, two gates pass); at $24.00 <b>$167,180.00</b> and <b>−$6,630.00</b> (−3.97%); at $25.00 <b>$172,900.00</b> and <b>−$1,053.00</b> (−0.61%); at $26.00 <b>$178,620.00</b> and <b>$4,524.00</b> (2.53%, two gates pass); at $27.00 <b>$184,340.00</b> and <b>$10,101.00</b> (5.48%, the Rx cost-of-goods gate fails); at $29.00 <b>$195,780.00</b> and <b>$21,255.00</b> (10.86%); at $30.00 <b>$201,500.00</b> and <b>$26,832.00</b> (13.32%); at $32.00 <b>$212,940.00</b> and <b>$37,986.00</b> (17.84%); at $34.00 <b>$224,380.00</b> and <b>$49,140.00</b> (21.90%); at $36.00 <b>$235,820.00</b> and <b>$60,294.00</b> (25.57%). Your <b>$28.00</b> reimbursement is the row you entered; the model puts revenue at $155,740.00 at $22.00 and $235,820.00 at $36.00 — a spread of <b>$80,080.00</b> on the same scripts and the same payroll.</p>
+
+    <h2>The levers: $27.40 a script, $20.55 of drug cost, $40,575.60 of SG&amp;A a month</h2>
+    <p>Each lever is the same arithmetic solved for one number with everything else as entered, at the gate line named in its row. The 4% operating margin line needs a reimbursement of at least <b>$26.49</b> a script (you receive $28.00), drug cost of at most <b>$21.51</b> a script (you pay $20.10), supplies of at most <b>$1.86</b> a script (you pay $0.45), a DIR fee of at most <b>7.54%</b> (you pay 2.50%), total SG&amp;A of at most <b>$40,575.60</b> a month (you carry $32,500.00), pharmacist payroll of at most <b>$21,575.60</b> (you pay $13,500.00), technician payroll of at most <b>$14,075.60</b> (you pay $6,000.00) and overhead of at most <b>$21,075.60</b> (you carry $13,000.00).</p>
+    <p>The 75% Rx cost-of-goods line is the tighter floor: it needs a reimbursement of <b>$27.40</b> a script, caps drug cost at <b>$20.55</b> a script and supplies at <b>$0.90</b>. At the 4% line’s $26.49 a script the operating margin is met (operating profit $7,256.92) but Rx cost of goods is 77.58% and the gate fails; at $27.40 the cost gate clears and operating profit is <b>$12,331.80</b> (6.61% margin, payroll 43.50% of gross profit). The 50% payroll line caps payroll at <b>$24,089.00</b> a month (you pay $19,500.00); the 3% DIR line caps DIR fees at <b>$4,804.80</b> a month; the 30% front-end margin line needs at least <b>$8,970.00</b> of front-end gross profit a month (you make $9,568.00).</p>
+    <p>Read as a single question — what does it take to clear all five gates at once? — the answer on this book is a reimbursement of at least $27.40 a script, drug cost at or below $20.55 a script, supplies at or below $0.90, a DIR fee at or below 3.00%, front-end margin at or above 30.00%, payroll at or below $24,089.00 and operating margin at or above 4.00%.</p>
+
+    <h2>How the two charts read</h2>
+    <p>The first chart turns one month into twelve bars: drug cost $114,972.00 (teal), supplies $2,574.00 (teal), Rx cost of goods $117,546.00 (dark), Rx gross profit $42,614.00 (green), DIR fees $4,004.00 (slate), net Rx margin $38,610.00 (green), front-end gross profit $9,568.00 (green), total gross profit $48,178.00 (green), SG&amp;A $32,500.00 (blue), operating profit $15,678.00 (green), revenue $190,060.00 (green) and, as a memo, the $125,025.33 of break-even revenue (amber). Each value is printed with its share of revenue.</p>
+    <p>The second chart is the reimbursement ladder as bars: revenue at $22.00, $23.00, $24.00, $25.00, $26.00, $27.00, $28.00, $29.00, $30.00, $32.00, $34.00 and $36.00 a script. The dashed line is the <b>$181,422.99</b> of revenue the 4% margin line needs. Green bars clear every gate, red bars fall short of one, and the amber bar is your $28.00 reimbursement.</p>
+
+    <h2>Four stress tests before you sign another PBM contract or add a pharmacist shift</h2>
+    <p><b>1. Let drug cost run $20.95 a script instead of $20.10.</b> The same scripts, the same reimbursement, the same store: Rx cost of goods rises from $117,546.00 to $122,408.00 — 76.43% of Rx reimbursement — and operating profit falls from $15,678.00 to <b>$10,816.00</b> — $4,862.00 a month, $58,344.00 a year — while the cost gate fails. At $21.50 a script profit is $7,670.00 (4.04%%); at $22.00 it is $4,810.00 (2.53%%, three gates fail). Every cent a script on 5,720 scripts is <b>$57.20</b> a month.</p>
+    <p><b>2. Pay a 4.5% DIR fee, or buy the generic at $21.00.</b> At 4.5% DIR fees are <b>$7,207.20</b> and operating profit <b>$12,474.80</b> (6.56%%) — the DIR gate fails; at 3.00% profit is <b>$14,877.20</b> (7.83%%); at 0% it is <b>$19,682.00</b> (10.36%%); at 7.54% it is $7,605.94 (4.00%% — the margin line); at 10.00% it is <b>$3,666.00</b> (1.93%%, two gates pass). A point of DIR fee is $1,601.60 of Rx reimbursement a month. Drug cost at $21.00 gives <b>$10,530.00</b> (5.54%%).</p>
+    <p><b>3. Let front-end margin slip to 27%, or let payroll run.</b> At a 27% front-end margin gross profit is <b>$8,073.00</b> and operating profit <b>$14,183.00</b> (7.46%%) — the front-end gate fails; at 30% profit is <b>$15,080.00</b> (7.93%%); at 40% <b>$18,070.00</b> (9.51%%); at 20% <b>$12,090.00</b> (6.36%%). Selling $1,500.00 a day instead of $1,150.00 adds <b>$18,590.00</b> (9.33%%); $800.00 a day leaves <b>$12,766.00</b> (7.05%%); no front end at all leaves <b>$6,110.00</b> (3.81%%, three gates pass). Pharmacist payroll at $19,000 leaves <b>$10,178.00</b> (5.36%%); technician payroll at $9,000 gives <b>$12,678.00</b> (6.67%%); overhead at $16,000 gives <b>$12,678.00</b> (6.67%%); at $27,000 it is <b>$1,678.00</b> (0.88%%) — the margin gate fails.</p>
+    <p><b>4. Fill 150 scripts a day, or 300; or open 22 days instead of 26.</b> 150 scripts a day is 3,900 scripts, <b>$139,100.00</b> of revenue and <b>$3,393.00</b> of operating profit (2.44%%, three gates pass — payroll is 54.33%% of gross profit); 300 scripts a day is 7,800 scripts, <b>$248,300.00</b> of revenue and <b>$29,718.00</b> (11.97%%). 22 days is 4,840 scripts, $160,820.00 and <b>$8,266.00</b> (5.14%%); 30 days is 6,600 scripts, $219,300.00 and <b>$23,090.00</b> (10.53%%). Payroll and overhead do not shrink with the script count, which is why volume lifts the margin.</p>
+
+    <h2>Four questions to put to your wholesaler and your PBM rep before you reprice</h2>
+    <ul>
+      <li><b>What did the last ten generic fills really cost per bottle?</b> $20.10 a script is $114,972.00 a month; $20.95 is $119,834.00 and $4,862.00 of operating profit. Pull the wholesaler invoice and the generic substitution list for the top 50 fills and divide by tablets dispensed, not by bottles ordered.</li>
+      <li><b>What was the effective DIR rate after the true-up?</b> The book assumes 2.5% — $4,004.00 a month. At 4.5% it is $7,207.20 and the gate fails; at 7.54% it is $12,076.06 and the 4% margin line is gone. Reconcile the PBM remittance file claim by claim, quarterly, before you renew.</li>
+      <li><b>What does the front end make per square foot?</b> $1,150.00 a day is $29,900.00 a month at 32% — $9,568.00 of gross profit, $1.67 a script. The 30% floor is $8,970.00. Count the top 50 OTC SKUs on the shelf; any line below 30% is paying for the shelf space twice.</li>
+      <li><b>What is payroll as a share of gross profit, today?</b> $13,500.00 of pharmacist and $6,000.00 of technician payroll is $19,500.00 — 40.47% of $48,178.00 gross profit. The 50% line is $24,089.00; the 4% margin line leaves $21,575.60 for the pharmacist and $14,075.60 for the technician. Compare both against the schedule before the next hire.</li>
+    </ul>
+
+    <h2>One cent a script, one point of DIR fee, one dollar of reimbursement: what each is worth</h2>
+    <p>One cent a script of drug cost is <b>$57.20</b> of cost a month at this book; one cent of supplies is <b>$57.20</b>; one point of DIR fee is <b>$1,601.60</b> of Rx reimbursement; one point of front-end margin is <b>$299.00</b>; $100.00 a day of front-end sales is $2,600.00 of sales and <b>$832.00</b> of gross profit a month; one point of operating margin is <b>$1,900.60</b> of revenue; one dollar of reimbursement a script is <b>$5,577.00</b> of Rx margin after DIR. One prescription is <b>$6.75</b> of net Rx margin and <b>$2.74</b> of operating profit; one script is $28.00 of Rx reimbursement.</p>
+    <p>Read it as a budget order. The reimbursement is set by the payer and the contract, so it is the lever with the least room and the highest value; drug cost is set at the wholesaler invoice and the generic substitution list; DIR fees are signed with the PBM; front-end margin is the only price you actually control; payroll is the biggest cheque in the building; and SG&amp;A is what makes a good month fail the week the pharmacist calls in sick.</p>
+
+    <h2>What the calculator will not do</h2>
+    <ul>
+      <li>It does not know your scripts a day, days open, reimbursement a script, drug cost a script, supplies a script, DIR fee, front-end sales a day, front-end margin, pharmacist payroll, technician payroll or overhead. Every number is one you type.</li>
+      <li>It runs one pharmacy, one month in steady state, one average prescription, one average payer mix and one average purchase. Brand versus generic mix, specialty drugs, vaccines and clinical services, 340B pricing, compounding, prescription delivery, wholesaler rebates and volume discounts, DIR true-ups that land a quarter later, clawbacks on claims paid below cost, slow-pay and PBM remittance timing, credit card fees on the front end, shrink by category, lease escalators, overtime and part-time hours, and seasonality are not modelled.</li>
+      <li>It does not read your pharmacy management system, wholesaler portal or accounting ledger, and it counts no revenue beyond the eleven inputs.</li>
+      <li>It treats the average as the truth: $6.75 of net Rx margin is a good payer and a thin one, and the thin one is where the margin goes.</li>
+      <li>It is planning arithmetic, not a valuation: the five gate lines are heuristics exposed on the page so you can argue with them.</li>
+    </ul>
+
+    <h2>Run it on your own numbers</h2>
+    <p>The calculator is free and runs in the browser: type the scripts a day, days open, reimbursement a script, drug cost a script, supplies a script, DIR fee, front-end sales a day, front-end margin, pharmacist payroll, technician payroll and overhead — and read scripts, Rx revenue, drug cost, supplies, Rx cost of goods, Rx gross profit, DIR fees, net Rx margin, front-end gross profit, total revenue, total gross profit, gross margin, payroll, SG&amp;A, operating profit, operating margin, profit a script, break-even scripts, break-even reimbursement, break-even drug cost, break-even DIR fee, the reimbursement ladder, fourteen levers and Fix #1. Copy share link puts all 11 inputs in the URL; Copy CSV, Copy JSON and Copy Markdown take the ledger, the ladder and the checklist with you; Print summary prints one A4 page.</p>
+
+</div>
+</div>
+
+<div class="wrap">
+  <div class="next-strip">
+    <a href="./"><span>All tools</span>Every tool on one page — sixty-eight free calculators, builders and checkers plus five Apify actors</a>
+    <a href="print-shop-price-per-thousand-spoilage-press-rate-margin-calculator.html"><span>Free calculator</span>Print shop price per 1,000 sheets, spoilage &amp; margin calculator — what 200 jobs at $265 per 1,000 and $0.095 paper keep</a>
+    <a href="solar-installer-price-per-watt-cost-per-watt-margin-calculator.html"><span>Free calculator</span>Solar installer price per watt, cost per watt &amp; margin calculator — what 10 installs at 8 kW and $3.20 a watt keep</a>
+    <a href="commercial-cleaning-contract-pricing-production-rate-margin-calculator.html"><span>Free calculator</span>Commercial cleaning contract pricing, production rate &amp; margin calculator — what 24 sites at $3,900 and 3,600 sq ft an hour keep</a>
+    <a href="staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator.html"><span>Free calculator</span>Staffing agency bill rate, pay rate &amp; gross margin calculator — what 60 contractors at a $64 bill rate and 94% deployment keep</a>
+    <a href="law-firm-utilization-realization-profit-per-partner-calculator.html"><span>Free calculator</span>Law firm billable hour utilization, realization &amp; profit-per-partner calculator — what 8 attorneys at 70% utilization and $350 an hour keep</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-box cta-box--offer">
+    <p class="kicker">Ad Profit OS · $29 Solo / $49 Agency · Google Sheets + Excel</p>
+    <h2>$190,060.00 of revenue is earned one $6.75 prescription at a time. The workbook is the check on what one more script can afford to cost.</h2>
+    <p><strong>Ad Profit OS</strong> is the 12-tab Google Sheets and Excel workbook that turns six numbers — average order value, product cost, shipping, payment fee, returns and the margin you want to keep — into your break-even ROAS, target ROAS, break-even CPA and target CPA, then reads a pasted Meta, Google Ads or TikTok export row by row: SCALE, KEEP or CUT on 7, 14 and 30 days per campaign and creative, a fatigue date, a test planner, and an HTML digest in your inbox at 8:00 every morning. The same arithmetic, for the script that pays for the shelf.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn--accent" href="https://bgbg6.gumroad.com/l/ad-profit-os?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-profit-os" rel="noopener">See Ad Profit OS — $29 →</a>
+      <a class="btn btn--ghost" href="../products/ad-profit-os.html">What’s inside the 12 tabs →</a>
+      <a class="btn btn--ghost" href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">Or the $0 cheatsheet ↗</a>
+    </div>
+    <p class="cta-fine">One-time purchase on Gumroad: $29 Solo (one store) or $49 Agency (up to 5 client accounts, white-label Looker Studio setup guide). The checkout always shows the current price; 30-day refund.</p>
+  </div>
+</div>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>How do you work out an independent pharmacy's revenue and operating profit for a month?</summary><div class="a"><p>Start with the scripts: 220 a day × 26 days = 5,720 prescriptions a month. Rx reimbursement is 5,720 × $28.00 = $160,160.00. Drug cost at $20.10 a script is $114,972.00 and supplies at $0.45 are $2,574.00 — $117,546.00 of Rx cost of goods — so Rx gross profit is $42,614.00. DIR fees at 2.5% of Rx reimbursement are $4,004.00, leaving a net Rx margin of $38,610.00 ($6.75 a script). Front-end sales of $1,150.00 a day × 26 days = $29,900.00 at 32% add $9,568.00, so total revenue is $190,060.00 and total gross profit $48,178.00 (25.35%). Pharmacist payroll $13,500.00 + technician payroll $6,000.00 + overhead $13,000.00 = $32,500.00 of SG&amp;A leaves operating profit of $15,678.00 — 8.25% of revenue, $2.74 a script.</p></div></details>
+      <details><summary>What is the difference between Rx reimbursement, Rx cost of goods and net Rx margin a script?</summary><div class="a"><p>Reimbursement a script is what the payer pays all-in: $28.00, ingredient cost plus dispensing fee. Rx cost of goods a script is $20.55 — drug cost $20.10 + supplies $0.45 — which is 73.39% of Rx reimbursement. Rx gross profit is $7.45 a script before the fee; DIR fees of 2.5% take $0.70, so net Rx margin is $6.75 a script (24.11% of Rx reimbursement), $38,610.00 a month. After payroll and overhead the store keeps $2.74 a script.</p></div></details>
+      <details><summary>What is profit a script, and how is it different from Rx revenue a script?</summary><div class="a"><p>Rx revenue a script is the reimbursement: $28.00. Profit a script is operating profit ÷ scripts: $15,678.00 ÷ 5,720 = $2.74 a month. SG&amp;A a script is $5.68 and total gross profit a script is $8.42, of which $5.68 goes to payroll and overhead. That is why one more script has to clear about $6.75 of net Rx margin before it pays for anything else: at 150 scripts a day the store keeps only $3,393.00 (2.44%) and three gates fail.</p></div></details>
+      <details><summary>Why a 75% Rx cost-of-goods line, a 3% DIR line, a 30% front-end margin line, a 50% payroll line and a 4% operating margin line?</summary><div class="a"><p>They are heuristics printed on the page so you can argue with them. Rx cost of goods: 75% of Rx reimbursement is where a generic-heavy book lands when supplies are counted — the $20.95 drug cost preset is at 76.43% and fails that gate alone with operating profit $10,816.00. DIR fees: 3% of Rx reimbursement is about what post-sale fees cost on a clean contract — the 4.5% preset fails that gate alone. Front-end margin: 30% is what a pharmacy shelf has to clear after cost and shrink — the 27% preset is 3.00 points short. Payroll: 50% of total gross profit is what payroll can take before the store works for its staff — the $19,000 pharmacist payroll preset is at 51.89%. Operating margin: 4% of revenue is what services debt and replaces fixtures.</p></div></details>
+      <details><summary>What is break-even, and why does it come in four shapes?</summary><div class="a"><p>Break-even is the point where total gross profit equals SG&amp;A: $32,500.00 a month. The front end brings $9,568.00, so $22,932.00 has to come from prescriptions. At $6.75 of net Rx margin a script that is 3,397.33 scripts a month — 130.67 a day, 59.39% of the 5,720 filled. In price it is a reimbursement of $25.19 a script; in cost, drug cost of $22.84 a script; in fees, a DIR fee of 12.29% of Rx reimbursement. Break-even revenue is $125,025.33, so the margin of safety is $65,034.67 — 34.22% of revenue — and the headroom is 2,322.67 scripts, 89.33 a day.</p></div></details>
+      <details><summary>What happens when the reimbursement a script or the drug cost moves?</summary><div class="a"><p>Reimbursement: $22.00 a script gives $155,740.00 of revenue and operating profit −$17,784.00 (−11.42%) — two gates pass; $24.00 gives $167,180.00 and −$6,630.00 (−3.97%); $25.00 gives $172,900.00 and −$1,053.00 (−0.61%); $26.00 gives $178,620.00 and $4,524.00 (2.53%, two gates pass); $27.00 gives $184,340.00 and $10,101.00 (5.48%) — the cost gate fails at 76.11%; $27.40 gives $156,728.00 of Rx reimbursement and $12,331.80 (6.61%, all five clear); $29.00 gives $195,780.00 and $21,255.00 (10.86%); $30.00 gives $201,500.00 and $26,832.00 (13.32%); $36.00 gives $235,820.00 and $60,294.00 (25.57%). Drug cost: $20.55 a script is the 75% ceiling (operating profit $13,104.00); $20.95 gives $10,816.00 (5.69%) and the cost gate fails; $21.50 gives $7,670.00 (4.04%).</p></div></details>
+      <details><summary>What happens when DIR fees or the front-end margin moves?</summary><div class="a"><p>DIR fees: 0% gives operating profit $19,682.00 (10.36%); 2.50% gives $15,678.00 (8.25%); 3.00% gives $14,877.20 (7.83%); 4.50% gives $12,474.80 (6.56%) and the DIR gate fails; 7.54% gives $7,605.94 (4.00%, the margin line); 10.00% gives $3,666.00 (1.93%, two gates pass). A point of DIR fee is $1,601.60 a month. Front-end margin: 20% gives $12,090.00 (6.36%); 27% gives $14,183.00 (7.46%) and the front-end gate fails; 32% gives $15,678.00 (8.25%); 40% gives $18,070.00 (9.51%). Front-end sales of $1,500.00 a day give $18,590.00 (9.33%); $800.00 a day gives $12,766.00 (7.05%); no front end leaves $6,110.00 (3.81%, three gates pass).</p></div></details>
+      <details><summary>What does it take to clear the 4% line, and where is the floor?</summary><div class="a"><p>The 4% line needs $7,602.40 of operating profit on today's revenue — $8,075.60 less than the book keeps. At the 4% line the reimbursement floor is $26.50 a script (from $28.00), drug cost at most $21.51 a script (from $20.10), supplies at most $1.86, DIR fee at most 7.54%, SG&amp;A at most $40,575.60 a month (from $32,500.00), pharmacist payroll at most $21,575.60, technician payroll at most $14,075.60, overhead at most $21,075.60. But the 75% Rx cost-of-goods gate is the tighter floor: at $26.50 Rx cost of goods is 77.55% and the gate fails, so $27.40 a script is the floor to quote (operating profit $12,331.80, 6.61%). Drug cost at the 75% line is $20.55 a script, supplies $0.90.</p></div></details>
+      <details><summary>How do the front end and payroll change the answer?</summary><div class="a"><p>No front end at all: operating profit $6,110.00 (3.81%, three gates pass) — payroll is 50.51% of gross profit. Front-end sales of $1,500.00 a day give $18,590.00 (9.33%); $800.00 a day give $12,766.00 (7.05%). Pharmacist payroll at $19,000 gives $10,178.00 (5.36%) and the payroll gate fails at 51.89%; at $18,089 payroll is 50.00% of gross profit and operating profit $11,089.00 (5.83%). Technician payroll at $9,000 gives $12,678.00 (6.67%); overhead at $16,000 gives $12,678.00 (6.67%); at $27,000 it is $1,678.00 (0.88%) and the margin gate fails. 150 scripts a day: $139,100.00 of revenue and $3,393.00 (2.44%, three gates pass). 300 scripts a day: $248,300.00 and $29,718.00 (11.97%). 22 days: $160,820.00 and $8,266.00 (5.14%); 30 days: $219,300.00 and $23,090.00 (10.53%).</p></div></details>
+      <details><summary>What does the calculator not model?</summary><div class="a"><p>It runs one pharmacy, one month in steady state, one average prescription, one average payer mix and one average purchase. It does not model brand versus generic mix, specialty drugs, vaccines and clinical services, 340B pricing, compounding, prescription delivery, wholesaler rebates and volume discounts, DIR true-ups that land a quarter later, clawbacks on claims paid below cost, slow-pay and PBM remittance timing, card fees on the front end, shrink by category, lease escalators, overtime and part-time hours, or seasonality. It reads no pharmacy management system, wholesaler portal or accounting ledger.</p></div></details>
+      <details><summary>Is the calculator free, and does it send my numbers anywhere?</summary><div class="a"><p>It is free, needs no account and runs entirely in your browser. Nothing you type leaves the page. Copy share link puts all 11 inputs in the URL so you can send a scenario to a partner, a lender or your accountant; Copy CSV, Copy JSON and Copy Markdown take the ledger, the ladder and the checklist with you; Print summary prints one A4 page.</p></div></details>
+    </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Madae Studio</div>
+        <p style="margin:0;max-width:34ch;color:#8e8981">Madae Studio publishes written systems — playbooks, templates and trackers — for small e-commerce brands and the small teams that run them.</p>
+      </div>
+      <div>
+        <h4>The products</h4>
+        <ul>
+          <li><a href="../products/ad-profit-os.html">Ad Profit OS · $29 Solo</a></li>
+          <li><a href="../products/creative-test-autopilot.html">Creative Test Autopilot · $29</a></li>
+          <li><a href="../products/competitor-ad-teardown-kit.html">Competitor Ad Teardown Kit · $39</a></li>
+          <li><a href="../products/white-label-client-report-kit.html">White-Label Client Report Kit · $39</a></li>
+          <li><a href="../products/ad-account-audit-report-kit.html">Ad Account Audit Report Kit · $39 Solo</a></li>
+          <li><a href="../products/shopify-meta-lp-cro-kit.html">Shopify &amp; Meta LP CRO Kit · $29 Solo</a></li>
+          <li><a href="../products/ugc-influencer-seeding-os.html">UGC &amp; Influencer Seeding OS · $29 Solo</a></li>
+          <li><a href="../products/retention-ltv-os.html">Retention &amp; LTV Email/SMS Profit OS · $29 Solo</a></li>
+          <li><a href="../products/ad-profit-suite.html">Ad Profit Suite · $89 Solo</a></li>
+          <li><a href="../products/ad-math-audit-starter-pack.html">Starter pack · $12</a></li>
+          <li><a href="../index.html#studio">2027 Finance Dashboard · $9</a></li>
+          <li><a href="https://bgbg6.gumroad.com/l/ad-math-cheatsheet?utm_source=hmadae_site&utm_medium=tool&utm_campaign=ad-math-cheatsheet" rel="noopener">$0 Cheatsheet ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="./">All tools — 68 free tools + 5 actors</a></li>
+          <li><a href="independent-pharmacy-reimbursement-dir-fee-front-end-margin-calculator.html">Independent pharmacy reimbursement, DIR fee &amp; margin calculator (free)</a></li>
+          <li><a href="print-shop-price-per-thousand-spoilage-press-rate-margin-calculator.html">Print shop price per 1,000 sheets, spoilage &amp; margin calculator (free)</a></li>
+          <li><a href="solar-installer-price-per-watt-cost-per-watt-margin-calculator.html">Solar installer price per watt, cost per watt &amp; margin calculator (free)</a></li>
+          <li><a href="commercial-cleaning-contract-pricing-production-rate-margin-calculator.html">Commercial cleaning contract pricing, production rate &amp; margin calculator (free)</a></li>
+          <li><a href="staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator.html">Staffing agency bill rate, pay rate &amp; gross margin calculator (free)</a></li>
+          <li><a href="law-firm-utilization-realization-profit-per-partner-calculator.html">Law firm billable hour utilization, realization &amp; profit-per-partner calculator (free)</a></li>
+          <li><a href="gym-fitness-studio-membership-churn-ltv-break-even-calculator.html">Gym &amp; fitness studio membership churn, LTV &amp; break-even calculator (free)</a></li>
+          <li><a href="self-storage-facility-occupancy-concessions-noi-calculator.html">Self-storage facility occupancy, concessions &amp; NOI calculator (free)</a></li>
+          <li><a href="auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator.html">Auto repair shop labor rate, hours sold &amp; parts margin calculator (free)</a></li>
+          <li><a href="dental-chair-utilization-no-show-ppo-write-off-calculator.html">Dental chair utilization, no-show &amp; PPO write-off calculator (free)</a></li>
+          <li><a href="trucking-cost-per-mile-deadhead-break-even-rate-calculator.html">Trucking cost per mile, deadhead &amp; break-even rate calculator (free)</a></li>
+          <li><a href="restaurant-prime-cost-seat-turn-break-even-covers-calculator.html">Restaurant prime cost, seat-turn &amp; break-even covers calculator (free)</a></li>
+          <li><a href="hotel-ota-channel-mix-revpar-break-even-occupancy-calculator.html">Hotel OTA channel mix, RevPAR &amp; break-even occupancy calculator (free)</a></li>
+          <li><a href="field-service-contract-rate-utilization-truck-roll-calculator.html">Field service contract rate, utilization &amp; truck-roll calculator (free)</a></li>
+          <li><a href="saas-onboarding-implementation-payback-calculator.html">SaaS onboarding, implementation &amp; payback calculator (free)</a></li>
+          <li><a href="third-party-delivery-commission-menu-markup-profit-calculator.html">Third-party delivery commission, menu-markup &amp; order-profit calculator (free)</a></li>
+          <li><a href="franchise-royalty-ad-fund-franchisee-payback-calculator.html">Franchise royalty, ad-fund &amp; franchisee payback calculator (free)</a></li>
+          <li><a href="billboard-ooh-campaign-roi-calculator.html">Billboard &amp; out-of-home (OOH) campaign ROI calculator (free)</a></li>
+          <li><a href="gift-card-breakage-redemption-liability-calculator.html">Gift card breakage, redemption &amp; liability calculator (free)</a></li>
+          <li><a href="retail-slotting-fee-shelf-velocity-payback-calculator.html">Retail slotting-fee, shelf-velocity &amp; payback calculator (free)</a></li>
+          <li><a href="direct-mail-catalog-postcard-drop-roi-calculator.html">Direct-mail catalog &amp; postcard drop ROI calculator (free)</a></li>
+          <li><a href="saas-usage-commit-overage-breakage-margin-calculator.html">SaaS usage-based pricing: commit, overage &amp; breakage margin calculator (free)</a></li>
+          <li><a href="channel-partner-rebate-mdf-co-op-fund-roi-calculator.html">Channel partner rebate, MDF &amp; co-op fund ROI calculator (free)</a></li>
+          <li><a href="extended-warranty-plan-attachment-claim-reserve-calculator.html">Extended warranty plan attachment, claim rate &amp; reserve calculator (free)</a></li>
+          <li><a href="product-sampling-trial-to-paid-cac-payback-calculator.html">Product sampling &amp; trial-to-paid CAC payback calculator (free)</a></li>
+          <li><a href="sms-whatsapp-abandoned-cart-recovery-calculator.html">SMS &amp; WhatsApp abandoned-cart recovery calculator (free)</a></li>
+          <li><a href="b2b-sdr-outbound-economics-quota-capacity-calculator.html">B2B SDR outbound economics &amp; quota capacity calculator (free)</a></li>
+          <li><a href="loyalty-points-liability-breakage-redemption-margin-calculator.html">Loyalty points liability, breakage &amp; redemption margin calculator (free)</a></li>
+          <li><a href="support-cost-per-ticket-ai-deflection-csat-calculator.html">Support cost per ticket, AI deflection &amp; CSAT retention calculator (free)</a></li>
+          <li><a href="pod-apparel-size-curve-returns-liquidation-calculator.html">Print-on-demand size-curve, return &amp; liquidation margin calculator (free)</a></li>
+          <li><a href="pop-up-shop-trade-show-booth-roi-calculator.html">Pop-up shop &amp; trade-show booth ROI calculator (free)</a></li>
+          <li><a href="podcast-youtube-sponsorship-cpm-brand-deal-calculator.html">Podcast &amp; YouTube sponsorship CPM &amp; brand-deal calculator (free)</a></li>
+          <li><a href="webinar-live-shopping-product-drop-funnel-calculator.html">Webinar, live-shopping &amp; product-drop funnel economics calculator (free)</a></li>
+          <li><a href="packaging-dim-weight-freight-cube-calculator.html">Packaging, DIM weight &amp; freight cube utilization calculator (free)</a></li>
+          <li><a href="wholesale-linesheet-distributor-margin-msrp-calculator.html">Wholesale line-sheet, distributor margin &amp; MSRP stack calculator (free)</a></li>
+          <li><a href="crowdfunding-preorder-fulfilment-cash-flow-calculator.html">Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator (free)</a></li>
+          <li><a href="email-sms-send-cadence-fatigue-calculator.html">Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator (free)</a></li>
+          <li><a href="google-ads-search-waste-negative-keyword-calculator.html">Google Ads search waste, negative-keyword savings &amp; blended CPA calculator (free)</a></li>
+          <li><a href="amazon-fba-fee-tacos-margin-calculator.html">Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator (free)</a></li>
+          <li><a href="referral-program-cac-calculator.html">Referral program, reward cost &amp; referred-customer CAC calculator (free)</a></li>
+          <li><a href="failed-payment-recovery-dunning-calculator.html">Failed payment recovery, dunning &amp; involuntary churn calculator (free)</a></li>
+          <li><a href="wholesale-net-terms-factoring-calculator.html">Wholesale net-terms, early-pay discount &amp; factoring calculator (free)</a></li>
+          <li><a href="affiliate-commission-margin-calculator.html">Affiliate commission, code discount &amp; CAC calculator (free)</a></li>
+          <li><a href="inventory-cash-cycle-calculator.html">Inventory reorder point, cash cycle &amp; ad budget cap calculator (free)</a></li>
+          <li><a href="payment-fee-chargeback-calculator.html">Payment fee, chargeback &amp; payment-rail cost calculator (free)</a></li>
+          <li><a href="brand-search-cannibalization-calculator.html">Brand vs non-brand search cannibalization calculator (free)</a></li>
+          <li><a href="return-rate-refund-calculator.html">Return rate, refund cost &amp; exchange recovery calculator (free)</a></li>
+          <li><a href="free-shipping-threshold-calculator.html">Free shipping threshold &amp; AOV lift calculator (free)</a></li>
+          <li><a href="ad-spend-allocation-optimizer.html">Ad spend allocation &amp; channel mix optimizer (free)</a></li>
+          <li><a href="agency-client-profit-calculator.html">Agency client profit &amp; retainer calculator (free)</a></li>
+          <li><a href="competitor-ad-gap-calculator.html">Competitor ad gap map &amp; weighted share calculator (free)</a></li>
+          <li><a href="retention-ltv-payback-calculator.html">Email/SMS retention &amp; LTV payback calculator (free)</a></li>
+          <li><a href="incremental-lift-holdout-calculator.html">Incremental lift &amp; holdout test calculator (free)</a></li>
+          <li><a href="creative-win-rate-hit-rate-planner.html">Creative win-rate &amp; hit-rate planner (free)</a></li>
+          <li><a href="meta-ads-scaling-pacing-calculator.html">Meta Ads scaling &amp; budget pacing calculator (free)</a></li>
+          <li><a href="cpa-spike-diagnoser.html">Meta Ads CPA spike &amp; funnel diagnoser (free)</a></li>
+          <li><a href="creative-hook-thumbstop-analyzer.html">Creative hook &amp; thumbstop rate analyzer (free)</a></li>
+          <li><a href="influencer-seeding-roi-calculator.html">UGC &amp; influencer seeding ROI calculator (free)</a></li>
+          <li><a href="attribution-discrepancy-checker.html">Attribution discrepancy checker (free)</a></li>
+          <li><a href="landing-page-cro-checker.html">Landing page CRO checker (free)</a></li>
+          <li><a href="support-escalation-brief.html">Support escalation brief (free)</a></li>
+          <li><a href="ad-utm-naming-builder.html">Ad UTM &amp; creative naming builder (free)</a></li>
+          <li><a href="subscription-runway-calculator.html">Subscription spend &amp; runway calculator (free)</a></li>
+          <li><a href="roas-breakeven-calculator.html">ROAS &amp; break-even calculator (free)</a></li>
+          <li><a href="ad-test-budget-calculator.html">Ad test budget calculator (free)</a></li>
+          <li><a href="ad-account-audit.html">Ad account audit (free)</a></li>
+          <li><a href="discount-bundle-ltv-calculator.html">Discount, bundle &amp; LTV:CAC calculator (free)</a></li>
+          <li><a href="creative-fatigue-calculator.html">Creative fatigue &amp; frequency calculator (free)</a></li>
+          <li><a href="meta-ad-library-analyzer.html">Meta Ad Library Analyzer</a></li>
+          <li><a href="shopify-store-analyzer.html">Shopify Store Analyzer</a></li>
+          <li><a href="google-ads-transparency-analyzer.html">Google Ads Transparency Analyzer</a></li>
+          <li><a href="youtube-creator-analyzer.html">YouTube Creator Analyzer</a></li>
+          <li><a href="app-store-review-analyzer.html">App Store Review Analyzer</a></li>
+          <li><a href="supportguard.html">SupportGuard — Support Chat Copilot</a></li>
+          <li><a href="../examples/">Apify examples &amp; samples</a></li>
+          <li><a href="../free-ecommerce-growth-checklist.html">Free growth checklist</a></li>
+          <li><a href="../index.html#guides">Field guides</a></li>
+          <li><a href="https://bgbg6.gumroad.com" rel="noopener">Gumroad store ↗</a></li>
+          <li><a href="https://apify.com/illuminating_variscite" rel="noopener">Apify profile ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-badges">
+      <span>Featured on</span>
+      <a href="https://startupfa.me/s/madae-studio?utm_source=hmadae.github.io" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=small&theme=light" alt="Madae Studio - Featured on Startup Fame" width="240" height="36"></a>
+      <a href="https://nicklaunches.com/products/madae-studio/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="Madae Studio on Nick Launches" width="244" height="56"></a>
+      <a href="https://hunt0.com/products/madae-studio" target="_blank" rel="noopener nofollow"><img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"></a>
+      <a href="https://fazier.com/launches/madae-ad-math-calculators" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge"></a>
+      <a href="https://pushmyproject.com/projects/madae-studio" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=dark&e=7b60ce7508e8"><img src="https://pushmyproject.com/badge/madae-studio.svg?style=sm&theme=light&e=7b60ce7508e8" referrerpolicy="no-referrer-when-downgrade" alt="Madae Studio on pushmyproject.com" width="140" height="32"></picture></a>
+      <a href="https://startup-list.org/" target="_blank" rel="noopener" title="Listed on Startup List"><img src="https://startup-list.org/badges/startup-list.svg" alt="Listed on Startup List" width="212" height="56"></a>
+      <a href="https://get-seen.live/product/madae-studio" target="_blank" rel="noopener"><img src="https://get-seen.live/badge/madae-studio.svg" alt="Madae Studio — #1134 this week on get-seen.live" width="220" height="64"></a>
+      <a href="https://openhunts.com" target="_blank" title="OpenHunts Club"><img alt="OpenHunts Club Member" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width: 195px; height: auto;" width="486"></a>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Madae Studio · sold on Gumroad and Apify</span>
+      <span>Built for small brands that write their own copy.</span>
+    </div>
+  </div>
+</footer>
+
+<section id="print-summary" class="print-only" aria-hidden="true">
+  <p class="pr-k">MADAE STUDIO · INDEPENDENT PHARMACY REIMBURSEMENT, DIR FEE &amp; FRONT-END MARGIN CALCULATOR</p>
+  <p class="pr-title">The pharmacy ledger, the reimbursement ladder and Fix #1</p>
+  <p class="pr-meta" id="pr-meta">—</p>
+  <div class="pr-grid">
+    <table><thead><tr><th colspan="2">The pharmacy month</th></tr></thead><tbody id="pr-in"></tbody></table>
+    <table><thead><tr><th colspan="2">The result</th></tr></thead><tbody id="pr-out"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-verdict">—</div>
+  <div class="pr-charts">
+    <div class="chart" id="pr-stack"></div>
+    <div class="chart" id="pr-seq"></div>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Line</th><th>Month</th><th>Per script</th><th>%</th></tr></thead><tbody id="pr-ledger"></tbody></table>
+    <table><thead><tr><th>Reimbursement</th><th>Gross profit</th><th>Revenue</th><th>Profit</th><th>Read</th></tr></thead><tbody id="pr-ladder"></tbody></table>
+  </div>
+  <div class="pr-grid">
+    <table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="pr-unit"></tbody></table>
+    <table><thead><tr><th>Lever</th><th>Limit</th><th>You are at</th></tr></thead><tbody id="pr-lever"></tbody></table>
+  </div>
+  <div class="pr-verdict" id="pr-fix">—</div>
+  <table><thead><tr><th>#</th><th>This store’s three checks</th></tr></thead><tbody id="pr-check"></tbody></table>
+  <p class="pr-fine">Planning arithmetic on the inputs above — not a promise of a result. One pharmacy, one month. hmadae.github.io/tools/independent-pharmacy-reimbursement-dir-fee-front-end-margin-calculator.html</p>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function grp(n){
+    if (n == null || !isFinite(n)) return '—';
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + s;
+  }
+  function usd(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 0;
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (parseFloat(v) === 0) neg = false;
+    return (neg ? '−' : '') + '$' + p.join('.');
+  }
+  function p1(x, d){
+    if (x == null || !isFinite(x)) return '—';
+    if (d == null) d = 1;
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−') + '%';
+  }
+  function num(x, d){
+    if (d == null) d = 0;
+    if (x == null || !isFinite(x)) return '—';
+    var s = x.toFixed(d);
+    if (parseFloat(s) === 0) s = (0).toFixed(d);
+    return s.replace('-', '−');
+  }
+  function numg(x, d){
+    if (d == null) d = 2;
+    if (x == null || !isFinite(x)) return '—';
+    var neg = x < 0;
+    var v = Math.abs(x).toFixed(d);
+    var p = v.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (parseFloat(v) === 0) neg = false;
+    return (neg ? '−' : '') + p.join('.');
+  }
+  function mult(x, d){
+    if (d == null) d = 2;
+    if (x == null || !isFinite(x)) return '—';
+    return num(x, d) + '×';
+  }
+  function ints(x){ return grp(Math.round(x)); }
+  function scriptw(n){ return Math.abs(n - 1) < 1e-9 ? 'script' : 'scripts'; }
+  function pointw(n){ return Math.abs(n - 1) < 1e-9 ? 'point' : 'points'; }
+  function gapf(x, d){ if (d == null) d = 2; if (x == null || !isFinite(x)) return '—'; if (x > 0 && x < 0.0005) return num(x, 4); return (x > 0 && x < 0.005) ? num(x, 3) : num(x, d); }
+  function gapwf(x){ if (x == null || !isFinite(x)) return '—'; if (x > 0 && x < 0.0005) return num(x, 4); return (x > 0 && x < 0.005) ? num(x, 3) : num(x, 2); }
+  function tw(s, fs){ return String(s).length * fs * 0.60; }
+  function fitFs(s, fs, maxW){
+    var w = tw(s, fs);
+    if (w <= maxW) return fs;
+    return Math.max(4.4, fs * maxW / w);
+  }
+  function usdAbbrev(x){
+    if (x == null || !isFinite(x)) return '—';
+    var a = Math.abs(x), neg = x < 0, s;
+    if (a >= 1e15) s = (a / 1e15).toFixed(1) + 'Q';
+    else if (a >= 1e12) s = (a / 1e12).toFixed(1) + 'T';
+    else if (a >= 1e9) s = (a / 1e9).toFixed(1) + 'B';
+    else if (a >= 1e6) s = (a / 1e6).toFixed(1) + 'M';
+    else s = (a / 1e3).toFixed(1) + 'K';
+    return (neg ? '−' : '') + '$' + s;
+  }
+
+  var FIELD_IDS = ['scriptsPerDay', 'daysOpen', 'reimbursementPerRx', 'drugCostPerRx', 'suppliesPerRx',
+                   'dirFeePct', 'frontEndSalesPerDay', 'frontEndMarginPct', 'pharmacistPayroll', 'techPayroll',
+                   'overhead'];
+  var INT_FIELDS = ['scriptsPerDay', 'daysOpen'];
+  var MAXV = {scriptsPerDay: 1200, daysOpen: 31, reimbursementPerRx: 500, drugCostPerRx: 450,
+              suppliesPerRx: 5, dirFeePct: 15, frontEndSalesPerDay: 20000, frontEndMarginPct: 80,
+              pharmacistPayroll: 150000, techPayroll: 100000, overhead: 150000};
+  var MINV = {scriptsPerDay: 10, daysOpen: 10, reimbursementPerRx: 3, drugCostPerRx: 0,
+              suppliesPerRx: 0, dirFeePct: 0, frontEndSalesPerDay: 0, frontEndMarginPct: 0,
+              pharmacistPayroll: 0, techPayroll: 0, overhead: 0};
+  var COST_LINE = 75.0;
+  var DIR_LINE = 3.0;
+  var FE_LINE = 30.0;
+  var PAYROLL_LINE = 50.0;
+  var MARGIN_LINE = 4.0;
+  var EPS = 1e-9;
+  var LADDER_PRICE = [22.0, 23.0, 24.0, 25.0, 26.0, 27.0, 29.0, 30.0, 32.0, 34.0, 36.0];
+
+  var WATCH = 'Rx cost of goods ≤ 75% of Rx reimbursement · DIR fees ≤ 3% of Rx reimbursement · ' +
+              'front-end gross margin ≥ 30% of front-end sales · payroll ≤ 50% of total gross profit · ' +
+              'operating margin ≥ 4% of total revenue';
+  var GATE_ALL = WATCH;
+
+  var PRESETS = {
+    healthy: {scriptsPerDay: 220, daysOpen: 26, reimbursementPerRx: 28.0, drugCostPerRx: 20.1,
+              suppliesPerRx: 0.45, dirFeePct: 2.5, frontEndSalesPerDay: 1150, frontEndMarginPct: 32.0,
+              pharmacistPayroll: 13500, techPayroll: 6000, overhead: 13000},
+    highDrugCost: {scriptsPerDay: 220, daysOpen: 26, reimbursementPerRx: 28.0, drugCostPerRx: 20.95,
+                   suppliesPerRx: 0.45, dirFeePct: 2.5, frontEndSalesPerDay: 1150, frontEndMarginPct: 32.0,
+                   pharmacistPayroll: 13500, techPayroll: 6000, overhead: 13000},
+    highDir: {scriptsPerDay: 220, daysOpen: 26, reimbursementPerRx: 28.0, drugCostPerRx: 20.1,
+              suppliesPerRx: 0.45, dirFeePct: 4.5, frontEndSalesPerDay: 1150, frontEndMarginPct: 32.0,
+              pharmacistPayroll: 13500, techPayroll: 6000, overhead: 13000},
+    thinFrontMargin: {scriptsPerDay: 220, daysOpen: 26, reimbursementPerRx: 28.0, drugCostPerRx: 20.1,
+                      suppliesPerRx: 0.45, dirFeePct: 2.5, frontEndSalesPerDay: 1150, frontEndMarginPct: 27.0,
+                      pharmacistPayroll: 13500, techPayroll: 6000, overhead: 13000},
+    highPayroll: {scriptsPerDay: 220, daysOpen: 26, reimbursementPerRx: 28.0, drugCostPerRx: 20.1,
+                  suppliesPerRx: 0.45, dirFeePct: 2.5, frontEndSalesPerDay: 1150, frontEndMarginPct: 32.0,
+                  pharmacistPayroll: 19000, techPayroll: 6000, overhead: 13000},
+    thinMargin: {scriptsPerDay: 220, daysOpen: 26, reimbursementPerRx: 28.0, drugCostPerRx: 20.1,
+                 suppliesPerRx: 0.45, dirFeePct: 2.5, frontEndSalesPerDay: 1150, frontEndMarginPct: 32.0,
+                 pharmacistPayroll: 13500, techPayroll: 6000, overhead: 27000}
+  };
+
+  function readInputs(){
+    var inp = {};
+    for (var i = 0; i < FIELD_IDS.length; i++){
+      var id = FIELD_IDS[i], el = $(id);
+      var v = el ? parseFloat(el.value) : NaN;
+      inp[id] = v;
+    }
+    return inp;
+  }
+
+  function core(I, o){
+    o = o || {};
+    var SD = o.day != null ? o.day : I.scriptsPerDay;
+    var D = o.days != null ? o.days : I.daysOpen;
+    var R = o.reimb != null ? o.reimb : I.reimbursementPerRx;
+    var DC = o.drug != null ? o.drug : I.drugCostPerRx;
+    var SP = o.sup != null ? o.sup : I.suppliesPerRx;
+    var DP = o.dirp != null ? o.dirp : I.dirFeePct;
+    var FES = o.fes != null ? o.fes : I.frontEndSalesPerDay;
+    var FEM = o.fem != null ? o.fem : I.frontEndMarginPct;
+    var PH = o.pharm != null ? o.pharm : I.pharmacistPayroll;
+    var TH = o.tech != null ? o.tech : I.techPayroll;
+    var OH = o.oh != null ? o.oh : I.overhead;
+
+    var dirShare = DP / 100.0;
+    var feMargin = FEM / 100.0;
+
+    var scripts = SD * D;
+    var scriptsYear = scripts * 12.0;
+
+    var rxRevenue = scripts * R;
+    var annualRxRevenue = rxRevenue * 12.0;
+    var rxRevenuePerDay = D > 0 ? rxRevenue / D : null;
+
+    var drugCost = scripts * DC;
+    var suppliesCost = scripts * SP;
+    var rxCost = drugCost + suppliesCost;
+    var rxCostPerRx = scripts > 1e-12 ? rxCost / scripts : null;
+    var rxCostPct = rxRevenue > 1e-12 ? rxCost / rxRevenue * 100.0 : null;
+    var costPerRx = DC + SP;
+    var annualRxCost = rxCost * 12.0;
+    var annualDrug = drugCost * 12.0;
+    var annualSupplies = suppliesCost * 12.0;
+
+    var rxGrossProfit = rxRevenue - rxCost;
+    var rxGrossMarginPct = rxRevenue > 1e-12 ? rxGrossProfit / rxRevenue * 100.0 : null;
+    var rxGrossProfitPerRx = scripts > 1e-12 ? rxGrossProfit / scripts : null;
+    var annualRxGrossProfit = rxGrossProfit * 12.0;
+
+    var dirFee = rxRevenue * dirShare;
+    var dirFeePerRx = scripts > 1e-12 ? dirFee / scripts : null;
+    var annualDirFee = dirFee * 12.0;
+
+    var rxNetMargin = rxGrossProfit - dirFee;
+    var rxNetMarginPct = rxRevenue > 1e-12 ? rxNetMargin / rxRevenue * 100.0 : null;
+    var rxNetMarginPerRx = scripts > 1e-12 ? rxNetMargin / scripts : null;
+    var annualRxNet = rxNetMargin * 12.0;
+
+    var frontEndSales = FES * D;
+    var frontEndGrossProfit = frontEndSales * feMargin;
+    var frontEndPerDay = FES;
+    var frontEndGrossProfitPerDay = D > 0 ? frontEndGrossProfit / D : null;
+    var annualFrontEndSales = frontEndSales * 12.0;
+    var annualFrontEndGP = frontEndGrossProfit * 12.0;
+    var frontEndGpPerRx = scripts > 1e-12 ? frontEndGrossProfit / scripts : null;
+
+    var totalRevenue = rxRevenue + frontEndSales;
+    var annualRevenue = totalRevenue * 12.0;
+
+    var grossProfit = rxNetMargin + frontEndGrossProfit;
+    var annualGrossProfit = grossProfit * 12.0;
+    var grossMarginPct = totalRevenue > 1e-12 ? grossProfit / totalRevenue * 100.0 : null;
+    var grossProfitPerRx = scripts > 1e-12 ? grossProfit / scripts : null;
+
+    var rxSharePct = totalRevenue > 1e-12 ? rxRevenue / totalRevenue * 100.0 : null;
+    var frontEndSharePct = totalRevenue > 1e-12 ? frontEndSales / totalRevenue * 100.0 : null;
+    var drugSharePct = totalRevenue > 1e-12 ? drugCost / totalRevenue * 100.0 : null;
+    var suppliesSharePct = totalRevenue > 1e-12 ? suppliesCost / totalRevenue * 100.0 : null;
+    var rxCostSharePct = totalRevenue > 1e-12 ? rxCost / totalRevenue * 100.0 : null;
+    var dirSharePct = totalRevenue > 1e-12 ? dirFee / totalRevenue * 100.0 : null;
+    var rxNetSharePct = totalRevenue > 1e-12 ? rxNetMargin / totalRevenue * 100.0 : null;
+    var frontEndGpSharePct = totalRevenue > 1e-12 ? frontEndGrossProfit / totalRevenue * 100.0 : null;
+    var grossSharePct = totalRevenue > 1e-12 ? grossProfit / totalRevenue * 100.0 : null;
+
+    var payroll = PH + TH;
+    var payrollShareGpPct = grossProfit > 1e-12 ? payroll / grossProfit * 100.0 : null;
+    var payrollShareRevPct = totalRevenue > 1e-12 ? payroll / totalRevenue * 100.0 : null;
+    var sgna = payroll + OH;
+    var sgnaSharePct = totalRevenue > 1e-12 ? sgna / totalRevenue * 100.0 : null;
+    var pharmSharePct = totalRevenue > 1e-12 ? PH / totalRevenue * 100.0 : null;
+    var techSharePct = totalRevenue > 1e-12 ? TH / totalRevenue * 100.0 : null;
+    var overheadSharePct = totalRevenue > 1e-12 ? OH / totalRevenue * 100.0 : null;
+    var pharmPerRx = scripts > 1e-12 ? PH / scripts : null;
+    var techPerRx = scripts > 1e-12 ? TH / scripts : null;
+    var overheadPerRx = scripts > 1e-12 ? OH / scripts : null;
+    var sgnaPerRx = scripts > 1e-12 ? sgna / scripts : null;
+
+    var operatingProfit = grossProfit - sgna;
+    var operatingMarginPct = totalRevenue > 1e-12 ? operatingProfit / totalRevenue * 100.0 : null;
+    var costRatioPct = totalRevenue > 1e-12 ? (rxCost + dirFee + sgna) / totalRevenue * 100.0 : null;
+    var profitPerRx = scripts > 1e-12 ? operatingProfit / scripts : null;
+    var profitPerRxYear = profitPerRx != null ? profitPerRx * 12.0 : null;
+    var profitPerDay = D > 0 ? operatingProfit / D : null;
+
+    var annualSgna = sgna * 12.0;
+    var annualOperatingProfit = operatingProfit * 12.0;
+    var annualPayroll = payroll * 12.0;
+    var annualPharm = PH * 12.0;
+    var annualTech = TH * 12.0;
+    var annualOverhead = OH * 12.0;
+
+    var feContribution = frontEndGrossProfit;
+    var needFromRx = sgna - feContribution;
+    var rxContributionPerRx = R * (1.0 - dirShare) - DC - SP;
+    var breakEvenScripts = rxContributionPerRx > 1e-12 ? Math.max(0.0, needFromRx / rxContributionPerRx) : null;
+    var breakEvenScriptsPerDay = (breakEvenScripts != null && D > 0) ? breakEvenScripts / D : null;
+    var breakEvenScriptsSharePct = (breakEvenScripts != null && scripts > 1e-12) ? breakEvenScripts / scripts * 100.0 : null;
+    var headroomScripts = breakEvenScripts != null ? scripts - breakEvenScripts : null;
+    var headroomScriptsPerDay = (headroomScripts != null && D > 0) ? headroomScripts / D : null;
+    var breakEvenRevenue = breakEvenScripts != null ? breakEvenScripts * R + frontEndSales : null;
+    var marginOfSafety = breakEvenRevenue != null ? totalRevenue - breakEvenRevenue : null;
+    var marginOfSafetyPct = (marginOfSafety != null && totalRevenue > 1e-12) ? marginOfSafety / totalRevenue * 100.0 : null;
+    var breakEvenReimbursement = null;
+    if (scripts > 1e-12 && (1.0 - dirShare) > 1e-12){
+      breakEvenReimbursement = (sgna - feContribution + scripts * costPerRx) / (scripts * (1.0 - dirShare));
+    }
+    var breakEvenDrugCost = null;
+    if (scripts > 1e-12){
+      breakEvenDrugCost = R * (1.0 - dirShare) - SP - (sgna - feContribution) / scripts;
+    }
+    var breakEvenDirPct = null;
+    if (R > 1e-12 && scripts > 1e-12){
+      breakEvenDirPct = (1.0 - (costPerRx + (sgna - feContribution) / scripts) / R) * 100.0;
+    }
+    var breakEvenOverhead = grossProfit - payroll;
+    var breakEvenPharm = grossProfit - TH - OH;
+    var breakEvenTech = grossProfit - PH - OH;
+    var breakEvenPayroll = grossProfit - OH;
+
+    return {
+      scriptsPerDay: SD, daysOpen: D, reimbursementPerRx: R, drugCostPerRx: DC, suppliesPerRx: SP,
+      dirFeePct: DP, frontEndSalesPerDay: FES, frontEndMarginPct: FEM, pharmacistPayroll: PH,
+      techPayroll: TH, overhead: OH, dirShare: dirShare, feMargin: feMargin,
+      scripts: scripts, scriptsYear: scriptsYear,
+      rxRevenue: rxRevenue, annualRxRevenue: annualRxRevenue, rxRevenuePerDay: rxRevenuePerDay,
+      drugCost: drugCost, suppliesCost: suppliesCost, rxCost: rxCost, rxCostPerRx: rxCostPerRx,
+      rxCostPct: rxCostPct, costPerRx: costPerRx, annualRxCost: annualRxCost, annualDrug: annualDrug,
+      annualSupplies: annualSupplies,
+      rxGrossProfit: rxGrossProfit, rxGrossMarginPct: rxGrossMarginPct,
+      rxGrossProfitPerRx: rxGrossProfitPerRx, annualRxGrossProfit: annualRxGrossProfit,
+      dirFee: dirFee, dirFeePerRx: dirFeePerRx, annualDirFee: annualDirFee,
+      rxNetMargin: rxNetMargin, rxNetMarginPct: rxNetMarginPct, rxNetMarginPerRx: rxNetMarginPerRx,
+      annualRxNet: annualRxNet,
+      frontEndSales: frontEndSales, frontEndGrossProfit: frontEndGrossProfit, frontEndPerDay: frontEndPerDay,
+      frontEndGrossProfitPerDay: frontEndGrossProfitPerDay, annualFrontEndSales: annualFrontEndSales,
+      annualFrontEndGP: annualFrontEndGP, frontEndGpPerRx: frontEndGpPerRx,
+      totalRevenue: totalRevenue, annualRevenue: annualRevenue,
+      grossProfit: grossProfit, annualGrossProfit: annualGrossProfit, grossMarginPct: grossMarginPct,
+      grossProfitPerRx: grossProfitPerRx,
+      rxSharePct: rxSharePct, frontEndSharePct: frontEndSharePct, drugSharePct: drugSharePct,
+      suppliesSharePct: suppliesSharePct, rxCostSharePct: rxCostSharePct, dirSharePct: dirSharePct,
+      rxNetSharePct: rxNetSharePct, frontEndGpSharePct: frontEndGpSharePct, grossSharePct: grossSharePct,
+      payroll: payroll, payrollShareGpPct: payrollShareGpPct, payrollShareRevPct: payrollShareRevPct,
+      sgna: sgna, sgnaSharePct: sgnaSharePct, pharmSharePct: pharmSharePct, techSharePct: techSharePct,
+      overheadSharePct: overheadSharePct, pharmPerRx: pharmPerRx, techPerRx: techPerRx,
+      overheadPerRx: overheadPerRx, sgnaPerRx: sgnaPerRx,
+      operatingProfit: operatingProfit, operatingMarginPct: operatingMarginPct, costRatioPct: costRatioPct,
+      profitPerRx: profitPerRx, profitPerRxYear: profitPerRxYear, profitPerDay: profitPerDay,
+      annualSgna: annualSgna, annualOperatingProfit: annualOperatingProfit, annualPayroll: annualPayroll,
+      annualPharm: annualPharm, annualTech: annualTech, annualOverhead: annualOverhead,
+      feContribution: feContribution, needFromRx: needFromRx, rxContributionPerRx: rxContributionPerRx,
+      breakEvenScripts: breakEvenScripts, breakEvenScriptsPerDay: breakEvenScriptsPerDay,
+      breakEvenScriptsSharePct: breakEvenScriptsSharePct, headroomScripts: headroomScripts,
+      headroomScriptsPerDay: headroomScriptsPerDay, breakEvenRevenue: breakEvenRevenue,
+      marginOfSafety: marginOfSafety, marginOfSafetyPct: marginOfSafetyPct,
+      breakEvenReimbursement: breakEvenReimbursement, breakEvenDrugCost: breakEvenDrugCost,
+      breakEvenDirPct: breakEvenDirPct, breakEvenOverhead: breakEvenOverhead,
+      breakEvenPharm: breakEvenPharm, breakEvenTech: breakEvenTech, breakEvenPayroll: breakEvenPayroll
+    };
+  }
+
+  function ladderAt(M, p){
+    var I = M.inp;
+    var A = core(I, {reimb: p});
+    var g1 = A.rxCostPct != null && A.rxCostPct <= COST_LINE + EPS;
+    var g2 = A.dirFeePct <= DIR_LINE + EPS;
+    var g3 = A.frontEndMarginPct >= FE_LINE - EPS;
+    var g4 = A.payrollShareGpPct != null && A.payrollShareGpPct <= PAYROLL_LINE + EPS;
+    var g5 = A.operatingMarginPct != null && A.operatingMarginPct >= MARGIN_LINE - EPS;
+    var clear = !!(g1 && g2 && g3 && g4 && g5);
+    var yours = Math.abs(p - I.reimbursementPerRx) < 1e-9;
+    var gates = (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0);
+    return {v: p, revenue: A.totalRevenue, grossProfit: A.grossProfit,
+            operatingProfit: A.operatingProfit, marginPct: A.operatingMarginPct,
+            grossMarginPct: A.grossMarginPct, profitPerRx: A.profitPerRx,
+            clear: clear, yours: yours, gates: gates,
+            g1: g1, g2: g2, g3: g3, g4: g4, g5: g5};
+  }
+
+  function ladderOf(M){
+    if (!M.ok) return [];
+    var n = M.inp.reimbursementPerRx;
+    var vals = LADDER_PRICE.concat([n]);
+    vals = vals.filter(function(v){ return v >= 10.0 && v <= 500.0; });
+    vals.sort(function(a, b){ return a - b; });
+    var out = [];
+    for (var i = 0; i < vals.length; i++){
+      if (out.length && Math.abs(vals[i] - out[out.length - 1].v) < 1e-9) continue;
+      out.push(ladderAt(M, vals[i]));
+    }
+    return out;
+  }
+
+  function compute(inp){
+    var M = {inp: inp, ok: true, reason: ''};
+    function bad(reason){
+      M.ok = false; M.reason = reason || 'inputs'; M.gates = 0;
+      M.g1 = M.g2 = M.g3 = M.g4 = M.g5 = false;
+      classify(M); M.fix = fixFor(M); M.checklist = buildChecklist(M);
+      M.ladder = []; M.ledger = []; M.levers = []; M.unitRows = [];
+      return M;
+    }
+    for (var i = 0; i < FIELD_IDS.length; i++){
+      var k = FIELD_IDS[i], v = inp[k];
+      if (typeof v !== 'number' || !isFinite(v)) return bad();
+    }
+    for (var j = 0; j < FIELD_IDS.length; j++){
+      var k2 = FIELD_IDS[j], v2 = inp[k2];
+      if (v2 > MAXV[k2] + 1e-9 || v2 < MINV[k2] - 1e-9) return bad();
+    }
+    for (var ii = 0; ii < INT_FIELDS.length; ii++){
+      var ik = INT_FIELDS[ii];
+      if (Math.abs(inp[ik] - Math.round(inp[ik])) > 1e-9) return bad();
+    }
+
+    var I = {};
+    for (var m = 0; m < FIELD_IDS.length; m++) I[FIELD_IDS[m]] = inp[FIELD_IDS[m]];
+    M.inp = I;
+
+    var days = Math.round(I.daysOpen);
+    var scripts = Math.round(I.scriptsPerDay) * days;
+    var reimb = I.reimbursementPerRx, drug = I.drugCostPerRx, sup = I.suppliesPerRx, dirp = I.dirFeePct;
+    var fes = I.frontEndSalesPerDay, fem = I.frontEndMarginPct;
+    var pharm = I.pharmacistPayroll, tech = I.techPayroll, oh = I.overhead;
+
+    var A = core(I, {});
+    var rxRevenue = A.rxRevenue, rxCost = A.rxCost, rxCostPct = A.rxCostPct, dirFee = A.dirFee;
+    var frontEndSales = A.frontEndSales, frontEndGrossProfit = A.frontEndGrossProfit;
+    var grossProfit = A.grossProfit, sgna = A.sgna;
+    var operatingProfit = A.operatingProfit, operatingMarginPct = A.operatingMarginPct;
+    var payroll = A.payroll, payrollShareGpPct = A.payrollShareGpPct, totalRevenue = A.totalRevenue;
+    var dshare = A.dirShare;
+
+    var costGapPct = rxCostPct == null ? 0.0 : Math.max(0.0, rxCostPct - COST_LINE);
+    var dirGapPct = Math.max(0.0, dirp - DIR_LINE);
+    var feGapPct = Math.max(0.0, FE_LINE - fem);
+    var payrollGapPct = payrollShareGpPct == null ? 0.0 : Math.max(0.0, payrollShareGpPct - PAYROLL_LINE);
+    var marginGapPct = operatingMarginPct == null ? 0.0 : Math.max(0.0, MARGIN_LINE - operatingMarginPct);
+
+    var mm = MARGIN_LINE / 100.0;
+    var perRxNeeded = scripts > 1e-12 ? (mm * totalRevenue + sgna - frontEndGrossProfit) / scripts : null;
+
+    var minReimbAtMarginLine = null;
+    var denom = 1.0 - dshare - mm;
+    if (scripts > 1e-12 && denom > 1e-12){
+      minReimbAtMarginLine = (sgna + scripts * (drug + sup) + mm * frontEndSales - frontEndGrossProfit) / (scripts * denom);
+    }
+    var maxDrugAtMarginLine = null, maxSuppliesAtMarginLine = null;
+    if (perRxNeeded != null){
+      maxDrugAtMarginLine = reimb * (1.0 - dshare) - sup - perRxNeeded;
+      maxSuppliesAtMarginLine = reimb * (1.0 - dshare) - drug - perRxNeeded;
+    }
+    var maxDirPctAtMarginLine = null;
+    if (rxRevenue > 1e-12){
+      maxDirPctAtMarginLine = (1.0 - (sgna + scripts * (drug + sup) + mm * totalRevenue - frontEndGrossProfit) / rxRevenue) * 100.0;
+    }
+    var maxSgnaAtMarginLine = grossProfit - mm * totalRevenue;
+    var maxPharmAtMarginLine = maxSgnaAtMarginLine - tech - oh;
+    var maxTechAtMarginLine = maxSgnaAtMarginLine - pharm - oh;
+    var maxOverheadAtMarginLine = maxSgnaAtMarginLine - pharm - tech;
+    var minRevAtMarginLine = minReimbAtMarginLine != null ? scripts * minReimbAtMarginLine + frontEndSales : null;
+    var requiredRevenue = minRevAtMarginLine;
+
+    var maxDrugAtCostLine = COST_LINE / 100.0 * reimb - sup;
+    var maxSuppliesAtCostLine = COST_LINE / 100.0 * reimb - drug;
+    var minReimbAtCostLine = (drug + sup) > 1e-12 ? (drug + sup) / (COST_LINE / 100.0) : null;
+    var maxPayrollAtPayrollLine = PAYROLL_LINE / 100.0 * grossProfit;
+    var maxDirFeeAtDirLine = DIR_LINE / 100.0 * rxRevenue;
+    var minFrontEndGpAtFeLine = FE_LINE / 100.0 * frontEndSales;
+
+    var g1 = rxCostPct != null && rxCostPct <= COST_LINE + EPS;
+    var g2 = dirp <= DIR_LINE + EPS;
+    var g3 = fem >= FE_LINE - EPS;
+    var g4 = payrollShareGpPct != null && payrollShareGpPct <= PAYROLL_LINE + EPS;
+    var g5 = operatingMarginPct != null && operatingMarginPct >= MARGIN_LINE - EPS;
+
+    var AT_COST = maxDrugAtCostLine != null ? core(I, {drug: maxDrugAtCostLine}) : null;
+    var AT_COST_REIMB = minReimbAtCostLine != null ? core(I, {reimb: minReimbAtCostLine}) : null;
+    var AT_DIR = core(I, {dirp: DIR_LINE});
+    var AT_FE = core(I, {fem: FE_LINE});
+    var AT_PAY = core(I, {pharm: maxPayrollAtPayrollLine - tech});
+    var AT_MARGIN_REIMB = minReimbAtMarginLine != null ? core(I, {reimb: minReimbAtMarginLine}) : null;
+    var AT_MARGIN_DRUG = maxDrugAtMarginLine != null ? core(I, {drug: maxDrugAtMarginLine}) : null;
+
+    for (var key in A) M[key] = A[key];
+    M.days = days; M.scriptsN = scripts;
+    M.costGapPct = costGapPct; M.dirGapPct = dirGapPct; M.feGapPct = feGapPct;
+    M.payrollGapPct = payrollGapPct; M.marginGapPct = marginGapPct;
+    M.atCostDrugPerRx = AT_COST ? AT_COST.drugCostPerRx : null;
+    M.atCostRxCostPerRx = AT_COST ? AT_COST.rxCostPerRx : null;
+    M.atCostRxCostPct = AT_COST ? AT_COST.rxCostPct : null;
+    M.atCostProfit = AT_COST ? AT_COST.operatingProfit : null;
+    M.atCostMarginPct = AT_COST ? AT_COST.operatingMarginPct : null;
+    M.atCostProfitPerRx = AT_COST ? AT_COST.profitPerRx : null;
+    M.atCostReimbProfit = AT_COST_REIMB ? AT_COST_REIMB.operatingProfit : null;
+    M.atCostReimbMarginPct = AT_COST_REIMB ? AT_COST_REIMB.operatingMarginPct : null;
+    M.atCostReimbRxCostPct = AT_COST_REIMB ? AT_COST_REIMB.rxCostPct : null;
+    M.atCostReimbPayrollPct = AT_COST_REIMB ? AT_COST_REIMB.payrollShareGpPct : null;
+    M.atDirDirFee = AT_DIR.dirFee; M.atDirProfit = AT_DIR.operatingProfit;
+    M.atDirMarginPct = AT_DIR.operatingMarginPct; M.atDirRxNetPerRx = AT_DIR.rxNetMarginPerRx;
+    M.atFeGrossProfit = AT_FE.frontEndGrossProfit; M.atFeProfit = AT_FE.operatingProfit;
+    M.atFeMarginPct = AT_FE.operatingMarginPct; M.atFeGpPct = AT_FE.frontEndMarginPct;
+    M.atPayPayroll = AT_PAY.payroll; M.atPaySharePct = AT_PAY.payrollShareGpPct;
+    M.atPayProfit = AT_PAY.operatingProfit; M.atPayMarginPct = AT_PAY.operatingMarginPct;
+    M.atMarginReimbProfit = AT_MARGIN_REIMB ? AT_MARGIN_REIMB.operatingProfit : null;
+    M.atMarginReimbMarginPct = AT_MARGIN_REIMB ? AT_MARGIN_REIMB.operatingMarginPct : null;
+    M.atMarginDrugProfit = AT_MARGIN_DRUG ? AT_MARGIN_DRUG.operatingProfit : null;
+    M.atMarginDrugMarginPct = AT_MARGIN_DRUG ? AT_MARGIN_DRUG.operatingMarginPct : null;
+    M.requiredRevenue = requiredRevenue;
+    M.minReimbAtMarginLine = minReimbAtMarginLine;
+    M.maxDrugAtMarginLine = maxDrugAtMarginLine;
+    M.maxSuppliesAtMarginLine = maxSuppliesAtMarginLine;
+    M.maxDirPctAtMarginLine = maxDirPctAtMarginLine;
+    M.maxSgnaAtMarginLine = maxSgnaAtMarginLine;
+    M.maxPharmAtMarginLine = maxPharmAtMarginLine;
+    M.maxTechAtMarginLine = maxTechAtMarginLine;
+    M.maxOverheadAtMarginLine = maxOverheadAtMarginLine;
+    M.maxDrugAtCostLine = maxDrugAtCostLine;
+    M.maxSuppliesAtCostLine = maxSuppliesAtCostLine;
+    M.minReimbAtCostLine = minReimbAtCostLine;
+    M.maxPayrollAtPayrollLine = maxPayrollAtPayrollLine;
+    M.maxDirFeeAtDirLine = maxDirFeeAtDirLine;
+    M.minFrontEndGpAtFeLine = minFrontEndGpAtFeLine;
+    M.g1 = g1; M.g2 = g2; M.g3 = g3; M.g4 = g4; M.g5 = g5;
+    M.gates = (g1 ? 1 : 0) + (g2 ? 1 : 0) + (g3 ? 1 : 0) + (g4 ? 1 : 0) + (g5 ? 1 : 0);
+    M.ladder = ladderOf(M);
+    classify(M);
+    M.fix = fixFor(M);
+    M.checklist = buildChecklist(M);
+    M.ledger = ledgerRows(M);
+    M.levers = leverRows(M);
+    M.unitRows = unitRows(M);
+    return M;
+  }
+
+  // ------------------------------------------------------------------ tables
+  function shareOf(M, x){
+    var base = M.totalRevenue;
+    if (x == null || base == null || base <= 1e-12) return '—';
+    return p1(x / base * 100.0, 1);
+  }
+
+  function ledgerRows(M){
+    if (!M.ok) return [];
+    var I = M.inp, N = M.scriptsN;
+    function per(v){ return N > 1e-12 && v != null ? usd(v / N, 2) : '—'; }
+    return [
+      ['Drug cost — ' + usd(I.drugCostPerRx, 2) + ' a script × ' + numg(M.scripts, 0) +
+       ' scripts: acquisition cost of the dispensed drug', usd(M.drugCost, 2),
+       per(M.drugCost), shareOf(M, M.drugCost), 'cut'],
+      ['Supplies — ' + usd(I.suppliesPerRx, 2) + ' a script × ' + numg(M.scripts, 0) +
+       ' scripts: vial, label, bag, claim transmission', usd(M.suppliesCost, 2),
+       per(M.suppliesCost), shareOf(M, M.suppliesCost), 'cut'],
+      ['Rx cost of goods — drug cost + supplies', usd(M.rxCost, 2),
+       per(M.rxCost), shareOf(M, M.rxCost), 'cut'],
+      ['Rx gross profit — Rx revenue − Rx cost of goods', usd(M.rxGrossProfit, 2),
+       per(M.rxGrossProfit), shareOf(M, M.rxGrossProfit), 'net'],
+      ['Rx revenue — ' + ints(N) + ' scripts × ' + usd(I.reimbursementPerRx, 2) + ' per script',
+       usd(M.rxRevenue, 2), per(M.rxRevenue), shareOf(M, M.rxRevenue), 'base'],
+      ['DIR fees — ' + p1(I.dirFeePct, 1) + ' of Rx revenue clawed back after the sale',
+       usd(M.dirFee, 2), per(M.dirFee), shareOf(M, M.dirFee), 'cut'],
+      ['Net Rx margin — Rx gross profit − DIR fees', usd(M.rxNetMargin, 2),
+       per(M.rxNetMargin), shareOf(M, M.rxNetMargin), 'net'],
+      ['Front-end sales — ' + usd(I.frontEndSalesPerDay, 2) + ' a day × ' + ints(M.days) +
+       ' days: OTC, health & beauty, sundries', usd(M.frontEndSales, 2),
+       per(M.frontEndSales), shareOf(M, M.frontEndSales), 'base'],
+      ['Front-end gross profit — ' + p1(I.frontEndMarginPct, 1) + ' of front-end sales',
+       usd(M.frontEndGrossProfit, 2), per(M.frontEndGrossProfit),
+       shareOf(M, M.frontEndGrossProfit), 'net'],
+      ['Total gross profit — net Rx margin + front-end gross profit', usd(M.grossProfit, 2),
+       per(M.grossProfit), shareOf(M, M.grossProfit), 'net'],
+      ['Pharmacist payroll — pharmacist and relief hours', usd(M.pharmacistPayroll, 2),
+       per(M.pharmacistPayroll), shareOf(M, M.pharmacistPayroll), 'cut'],
+      ['Technician payroll — technicians, cashiers, clerk', usd(M.techPayroll, 2),
+       per(M.techPayroll), shareOf(M, M.techPayroll), 'cut'],
+      ['Overhead — rent, utilities, software, insurance, delivery', usd(M.overhead, 2),
+       per(M.overhead), shareOf(M, M.overhead), 'cut'],
+      ['SG&A — payroll + overhead', usd(M.sgna, 2), per(M.sgna), shareOf(M, M.sgna), 'cut'],
+      ['Operating profit a month — gross profit − SG&A', usd(M.operatingProfit, 2),
+       per(M.operatingProfit), shareOf(M, M.operatingProfit), 'net'],
+      ['Memo: Revenue a month — Rx revenue + front-end sales', usd(M.totalRevenue, 2),
+       per(M.totalRevenue), shareOf(M, M.totalRevenue), 'base'],
+      ['Memo: Operating profit a year — 12 × the month', usd(M.annualOperatingProfit, 2),
+       per(M.annualOperatingProfit), shareOf(M, M.operatingProfit), 'base'],
+      ['Memo: Revenue a year — 12 × the month', usd(M.annualRevenue, 2),
+       per(M.annualRevenue), shareOf(M, M.totalRevenue), 'base'],
+      ['Memo: Break-even revenue a month — break-even scripts × reimbursement + front-end sales',
+       usd(M.breakEvenRevenue, 2), per(M.breakEvenRevenue),
+       shareOf(M, M.breakEvenRevenue), 'base'],
+      ['Memo: Margin of safety — revenue above break-even', usd(M.marginOfSafety, 2),
+       per(M.marginOfSafety), shareOf(M, M.marginOfSafety), 'net'],
+      ['Memo: Break-even scripts — (SG&A − front-end gross profit) ÷ ' +
+       usd(M.rxNetMarginPerRx, 2) + ' net Rx margin a script', numg(M.breakEvenScripts, 2),
+       '—', '—', 'base']
+    ];
+  }
+
+  function lbl(v, fn){ return v != null ? fn(v) : 'none'; }
+
+  function floorTo(x, d){
+    if (x == null || !isFinite(x)) return null;
+    var r = Math.round(x * 1e6) / 1e6, f = Math.pow(10, d), s = r < 0 ? -1 : 1;
+    return s * Math.floor(Math.abs(r) * f + 1e-7) / f;
+  }
+  function ceilTo(x, d){
+    if (x == null || !isFinite(x)) return null;
+    var r = Math.round(x * 1e6) / 1e6, f = Math.pow(10, d), s = r < 0 ? -1 : 1;
+    return s * Math.ceil(Math.abs(r) * f - 1e-7) / f;
+  }
+
+  function leverRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    function u(v){ return usd(v, 2); }
+    function pc(v){ return p1(v, 2); }
+    function uf(v){ return usd(floorTo(v, 2), 2); }
+    function uc(v){ return usd(ceilTo(v, 2), 2); }
+    function pcf(v){ return p1(floorTo(v, 2), 2); }
+    return [
+      ['Min reimbursement per script at the 4% operating margin line', lbl(M.minReimbAtMarginLine, uc), u(I.reimbursementPerRx)],
+      ['Max drug cost a script at the 4% operating margin line', lbl(M.maxDrugAtMarginLine, uf), u(I.drugCostPerRx)],
+      ['Max supplies a script at the 4% operating margin line', lbl(M.maxSuppliesAtMarginLine, uf), u(I.suppliesPerRx)],
+      ['Max DIR fee at the 4% operating margin line', lbl(M.maxDirPctAtMarginLine, pcf), pc(I.dirFeePct)],
+      ['Max total SG&A a month at the 4% operating margin line', lbl(M.maxSgnaAtMarginLine, uf), u(M.sgna)],
+      ['Max pharmacist payroll a month at the 4% operating margin line', lbl(M.maxPharmAtMarginLine, uf), u(I.pharmacistPayroll)],
+      ['Max technician payroll a month at the 4% operating margin line', lbl(M.maxTechAtMarginLine, uf), u(I.techPayroll)],
+      ['Max overhead a month at the 4% operating margin line', lbl(M.maxOverheadAtMarginLine, uf), u(I.overhead)],
+      ['Max drug cost a script at the 75% Rx cost-of-goods line', lbl(M.maxDrugAtCostLine, uf), u(I.drugCostPerRx)],
+      ['Max supplies a script at the 75% Rx cost-of-goods line', lbl(M.maxSuppliesAtCostLine, uf), u(I.suppliesPerRx)],
+      ['Min reimbursement per script at the 75% Rx cost-of-goods line', lbl(M.minReimbAtCostLine, uc), u(I.reimbursementPerRx)],
+      ['Max total payroll a month at the 50% payroll line', lbl(M.maxPayrollAtPayrollLine, uf), u(M.payroll)],
+      ['Max DIR fees a month at the 3% DIR line', lbl(M.maxDirFeeAtDirLine, uf), u(M.dirFee)],
+      ['Min front-end gross profit a month at the 30% front-end margin line', lbl(M.minFrontEndGpAtFeLine, uf), u(M.frontEndGrossProfit)]
+    ];
+  }
+
+  function unitRows(M){
+    if (!M.ok) return [];
+    var I = M.inp;
+    var r1 = ints(M.inp.scriptsPerDay) + ' scripts a day × ' + ints(M.days) + ' days = ' +
+      numg(M.scripts, 0) + ' scripts a month (' + numg(M.scriptsYear, 0) + ' a year); Rx revenue ' +
+      usd(M.rxRevenue, 2) + ' (' + usd(M.rxRevenuePerDay, 2) + ' a day; ' +
+      usd(I.reimbursementPerRx, 2) + ' a script)';
+    var r2 = 'drug cost ' + usd(M.drugCost, 2) + ' (' + usd(I.drugCostPerRx, 2) +
+      ' a script) + supplies ' + usd(M.suppliesCost, 2) + ' (' + usd(I.suppliesPerRx, 2) +
+      ' a script) = Rx cost of goods ' + usd(M.rxCost, 2) + ' (' + usd(M.rxCostPerRx, 2) +
+      ' a script, ' + mbF(M.rxCostPct, COST_LINE) + ' of Rx reimbursement); Rx gross profit ' +
+      usd(M.rxGrossProfit, 2) + ' = ' + p1(M.rxGrossMarginPct, 2) + ' (' +
+      usd(M.rxGrossProfitPerRx, 2) + ' a script)';
+    var r3 = 'DIR fees ' + usd(M.dirFee, 2) + ' (' + p1(I.dirFeePct, 2) + ' of Rx revenue, ' +
+      usd(M.dirFeePerRx, 2) + ' a script); net Rx margin ' + usd(M.rxNetMargin, 2) +
+      ' = ' + p1(M.rxNetMarginPct, 2) + ' of Rx revenue (' + usd(M.rxNetMarginPerRx, 2) +
+      ' a script)';
+    var r4 = 'front-end sales ' + usd(M.frontEndSales, 2) + ' (' + usd(I.frontEndSalesPerDay, 2) +
+      ' a day × ' + ints(M.days) + ' days) × ' + p1(I.frontEndMarginPct, 2) + ' = front-end gross profit ' +
+      usd(M.frontEndGrossProfit, 2) + ' (' + usd(M.frontEndGrossProfitPerDay, 2) +
+      ' a day, ' + usd(M.frontEndGpPerRx, 2) + ' a script)';
+    var r5 = 'total revenue ' + usd(M.totalRevenue, 2) + ' = Rx ' + p1(M.rxSharePct, 1) +
+      ' + front-end ' + p1(M.frontEndSharePct, 1) + '; total gross profit ' +
+      usd(M.grossProfit, 2) + ' = ' + p1(M.grossMarginPct, 2) + ' gross margin (' +
+      usd(M.grossProfitPerRx, 2) + ' a script)';
+    var r6 = 'pharmacist payroll ' + usd(I.pharmacistPayroll, 2) + ' (' + p1(M.pharmSharePct, 2) +
+      ' of revenue, ' + usd(M.pharmPerRx, 2) + ' a script) — pharmacist and relief hours';
+    var r7 = 'technician payroll ' + usd(I.techPayroll, 2) + ' (' + p1(M.techSharePct, 2) +
+      ' of revenue, ' + usd(M.techPerRx, 2) + ' a script) — technicians, cashiers, clerk; payroll ' +
+      usd(M.payroll, 2) + ' = ' + mbF(M.payrollShareGpPct, PAYROLL_LINE) +
+      ' of total gross profit';
+    var r8 = 'overhead ' + usd(I.overhead, 2) + ' (' + p1(M.overheadSharePct, 2) +
+      ' of revenue, ' + usd(M.overheadPerRx, 2) + ' a script) — rent, utilities, software, ' +
+      'insurance, delivery; SG&A ' + usd(M.sgna, 2) + ' = ' + p1(M.sgnaSharePct, 2) +
+      ' of revenue';
+    var r9 = 'gross profit ' + usd(M.grossProfit, 2) + ' − SG&A ' + usd(M.sgna, 2) + ' = ' +
+      usd(M.operatingProfit, 2) + ' operating profit = ' + mbF(M.operatingMarginPct, MARGIN_LINE) +
+      ' margin; ' + usd(M.profitPerRx, 2) + ' a script; ' + usd(M.annualOperatingProfit, 2) +
+      ' a year; cost ratio ' + p1(M.costRatioPct, 2);
+    var r10 = 'break-even ' + numg(M.breakEvenScripts, 2) + ' scripts a month = ' +
+      numg(M.breakEvenScriptsPerDay, 2) + ' a day (' + p1(M.breakEvenScriptsSharePct, 2) + ' of ' +
+      ints(M.scripts) + '); break-even reimbursement ' +
+      (M.breakEvenReimbursement != null ? (usd(M.breakEvenReimbursement, 2) + ' a script') : 'none') +
+      ', drug cost ' +
+      (M.breakEvenDrugCost != null ? (usd(M.breakEvenDrugCost, 2) + ' a script') : 'none') +
+      ', DIR fee ' +
+      (M.breakEvenDirPct != null ? p1(M.breakEvenDirPct, 2) : 'none') +
+      '; break-even revenue ' + usd(M.breakEvenRevenue, 2) + '; margin of safety ' +
+      usd(M.marginOfSafety, 2);
+    var r11 = 'Rx cost of goods ' + mbF(M.rxCostPct, COST_LINE) + ' vs 75% · DIR fees ' +
+      mbF(I.dirFeePct, DIR_LINE) + ' vs 3% · front-end margin ' + mbF(I.frontEndMarginPct, FE_LINE) +
+      ' vs 30% · payroll ' + mbF(M.payrollShareGpPct, PAYROLL_LINE) + ' vs 50% of gross profit · ' +
+      'operating margin ' + mbF(M.operatingMarginPct, MARGIN_LINE) + ' vs 4%';
+    return [
+      ['Scripts, Rx revenue & Rx revenue a day', r1],
+      ['Drug cost, supplies & Rx gross profit', r2],
+      ['DIR fees & net Rx margin', r3],
+      ['Front-end sales & gross profit', r4],
+      ['Total revenue, gross profit & gross margin', r5],
+      ['Pharmacist payroll', r6],
+      ['Technician payroll & the payroll line', r7],
+      ['Overhead & SG&A', r8],
+      ['SG&A, operating profit & margin', r9],
+      ['Break-even scripts, reimbursement & drug cost', r10],
+      ['The five gates', r11]
+    ];
+  }
+
+  // ------------------------------------------------------------------ verdict, fix, checklist
+  function classify(M){
+    if (!M.ok){
+      M.verdict = {pill: 'CHECK THE INPUTS — A VALUE IS OUT OF RANGE', cls: 'pill--warn', key: 'invalid'};
+      M.classKey = 'invalid';
+      return M.verdict;
+    }
+    var v;
+    if (!M.g1){
+      v = {pill: 'RX COST OF GOODS TOO HIGH — ' + mbF(M.rxCostPct, COST_LINE) + ' OF RX REIMBURSEMENT vs THE 75% LINE · ' +
+                 gapf(M.costGapPct) + ' ' + pointw(M.costGapPct).toUpperCase() + ' OVER',
+           cls: 'pill--bad', key: 'highDrugCost'};
+    } else if (!M.g2){
+      v = {pill: 'DIR FEES TOO HIGH — ' + p1(M.dirFeePct, 2) + ' OF RX REIMBURSEMENT vs THE 3% LINE · ' +
+                 gapf(M.dirGapPct) + ' ' + pointw(M.dirGapPct).toUpperCase() + ' OVER',
+           cls: 'pill--bad', key: 'highDir'};
+    } else if (!M.g3){
+      v = {pill: 'FRONT-END MARGIN TOO THIN — ' + mbF(M.frontEndMarginPct, FE_LINE) + ' OF FRONT-END SALES vs THE 30% LINE · ' +
+                 gapf(M.feGapPct) + ' ' + pointw(M.feGapPct).toUpperCase() + ' SHORT',
+           cls: 'pill--bad', key: 'thinFrontMargin'};
+    } else if (!M.g4){
+      v = {pill: 'PAYROLL TOO HIGH — ' + mbF(M.payrollShareGpPct, PAYROLL_LINE) + ' OF GROSS PROFIT vs THE 50% LINE · ' +
+                 gapf(M.payrollGapPct) + ' ' + pointw(M.payrollGapPct).toUpperCase() + ' OVER',
+           cls: 'pill--bad', key: 'highPayroll'};
+    } else if (!M.g5){
+      v = {pill: 'MARGIN TOO THIN — ' + mbF(M.operatingMarginPct, MARGIN_LINE) + ' OF REVENUE vs THE 4% LINE · ' +
+                 gapf(M.marginGapPct) + ' ' + pointw(M.marginGapPct).toUpperCase() + ' SHORT',
+           cls: 'pill--bad', key: 'thinMargin'};
+    } else {
+      v = {pill: 'CLEARS THE LINE — ' + usd(M.operatingProfit, 0) + ' PROFIT A MONTH · ' +
+                 p1(M.operatingMarginPct, 2) + ' MARGIN · ' + usd(M.profitPerRx, 2) +
+                 ' A SCRIPT',
+           cls: 'pill--good', key: 'healthy'};
+    }
+    M.verdict = v;
+    M.classKey = v.key;
+    return v;
+  }
+
+  function mbF(x, line){
+    if (x == null || !isFinite(x)) return '—';
+    if (x > line){
+      var over = x - line;
+      if (over < 0.0005) return p1(x, 4);
+      if (over < 0.005) return p1(x, 3);
+      return p1(x, 2);
+    }
+    var d = line - x;
+    if (d < 0.0005) return p1(x, 4);
+    if (d < 0.005) return p1(x, 3);
+    return p1(x, 2);
+  }
+  function oPct(v, d){ if (d == null) d = 2; return v != null ? p1(v, d) : 'none'; }
+  function oUsd(v, d){ if (d == null) d = 2; return v != null ? usd(v, d) : 'none'; }
+  function oNum(v, d){ if (d == null) d = 2; return v != null ? num(v, d) : 'none'; }
+  function oUsdC(v, d){ if (d == null) d = 2; return v != null ? usd(ceilTo(v, d), d) : 'none'; }
+  function oUsdF(v, d){ if (d == null) d = 2; return v != null ? usd(floorTo(v, d), d) : 'none'; }
+
+  function fixFor(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return {tag: 'FIX #1', pillCls: 'pill--warn',
+        title: 'Fill the eleven inputs — scripts a day, days open, reimbursement a script, drug cost a script, supplies a script, DIR fee %, front-end sales a day, front-end margin %, pharmacist payroll, technician payroll and overhead',
+        text: 'Enter the prescriptions filled a day (whole), the days open a month (whole), the all-in reimbursement in dollars per prescription (ingredient cost + dispensing fee), the drug acquisition cost in dollars a script, the dispensing supplies in dollars a script (vial, label, bag, claim transmission), the DIR fee as a percentage of Rx reimbursement (%), the walk-in front-end sales a day ($) — OTC, health and beauty, sundries —, the front-end gross margin (%), the pharmacist payroll a month ($) — pharmacist and relief hours —, the technician payroll a month ($) — technicians, cashiers, clerk — and the overhead a month ($) — rent, utilities, software, insurance, delivery.',
+        watch: WATCH};
+    }
+    if (k === 'highDrugCost'){
+      return {tag: 'FIX #1 · GET RX COST OF GOODS FROM ' + mbF(M.rxCostPct, COST_LINE) + ' TO 75% OF RX REIMBURSEMENT OR LESS — ' +
+                   gapf(M.costGapPct) + ' ' + pointw(M.costGapPct) + ' OVER THE LINE',
+        pillCls: 'pill--bad',
+        title: 'Rx cost of goods is ' + mbF(M.rxCostPct, COST_LINE) + ' of Rx reimbursement — ' +
+               gapf(M.costGapPct) + ' ' + pointw(M.costGapPct) + ' over the 75% line',
+        text: 'Drug cost ' + usd(I.drugCostPerRx, 2) + ' and supplies ' +
+              usd(I.suppliesPerRx, 2) + ' a script make ' + usd(M.rxCostPerRx, 2) +
+              ' of Rx cost of goods a script — ' + usd(M.rxCost, 2) + ' on ' +
+              usd(M.rxRevenue, 2) + ' of Rx reimbursement. Operating profit is ' +
+              usd(M.operatingProfit, 2) + ' (' + p1(M.operatingMarginPct, 2) +
+              ' margin, ' + usd(M.profitPerRx, 2) + ' a script). At the 75% line drug cost is ' +
+              oUsd(M.atCostDrugPerRx, 2) + ' a script — ' + oUsd(M.atCostProfit, 2) +
+              ' of operating profit (' + oPct(M.atCostMarginPct) + ' margin). Check the generic ' +
+              'acquisition cost per bottle against the wholesaler invoice, fill the higher-cost ' +
+              'prescriptions from the cheaper generics on the state substitution list where the law ' +
+              'allows, and take the 30-day supply to 90 days where the payer pays the same ' +
+              'ingredient cost per tablet.',
+        watch: WATCH};
+    }
+    if (k === 'highDir'){
+      return {tag: 'FIX #1 · GET DIR FEES FROM ' + p1(I.dirFeePct, 2) + ' TO 3% OF RX REIMBURSEMENT OR LESS — ' +
+                   gapf(M.dirGapPct) + ' ' + pointw(M.dirGapPct) + ' OVER THE LINE',
+        pillCls: 'pill--bad',
+        title: 'DIR fees are ' + p1(I.dirFeePct, 2) + ' of Rx reimbursement — ' +
+               gapf(M.dirGapPct) + ' ' + pointw(M.dirGapPct) + ' over the 3% line',
+        text: 'DIR fees of ' + usd(M.dirFee, 2) + ' a month on ' +
+              usd(M.rxRevenue, 2) + ' of Rx reimbursement are ' + p1(I.dirFeePct, 2) +
+              ' — ' + usd(M.dirFeePerRx, 2) + ' a script. Operating profit is ' +
+              usd(M.operatingProfit, 2) + ' (' + p1(M.operatingMarginPct, 2) +
+              ' margin, ' + usd(M.profitPerRx, 2) + ' a script). At the 3% line DIR fees are ' +
+              oUsd(M.atDirDirFee, 2) + ' and operating profit is ' +
+              oUsd(M.atDirProfit, 2) + ' (' + oPct(M.atDirMarginPct) + ' margin). Pull the ' +
+              'PBM remittance files claim by claim, compare what was filed to what was clawed back, ' +
+              'reconcile the effective rate quarterly, and bring any claim paid below acquisition ' +
+              'cost to the contract renewal — do not fill below cost to keep a PBM score.',
+        watch: WATCH};
+    }
+    if (k === 'thinFrontMargin'){
+      return {tag: 'FIX #1 · GET FRONT-END GROSS MARGIN FROM ' + mbF(I.frontEndMarginPct, FE_LINE) + ' TO 30% OF FRONT-END SALES OR MORE — ' +
+                   gapf(M.feGapPct) + ' ' + pointw(M.feGapPct) + ' SHORT OF THE LINE',
+        pillCls: 'pill--bad',
+        title: 'Front-end gross margin is ' + mbF(I.frontEndMarginPct, FE_LINE) + ' of front-end sales — ' +
+               gapf(M.feGapPct) + ' ' + pointw(M.feGapPct) + ' short of the 30% line',
+        text: 'Front-end sales of ' + usd(M.frontEndSales, 2) + ' at ' +
+              p1(I.frontEndMarginPct, 2) + ' make ' + usd(M.frontEndGrossProfit, 2) +
+              ' of gross profit — ' + usd(M.frontEndGrossProfitPerDay, 2) + ' a day, ' +
+              usd(M.frontEndGpPerRx, 2) + ' a script. Operating profit is ' +
+              usd(M.operatingProfit, 2) + ' (' + p1(M.operatingMarginPct, 2) +
+              ' margin). At the 30% line front-end gross profit is ' + oUsd(M.atFeGrossProfit, 2) +
+              ' and operating profit ' + oUsd(M.atFeProfit, 2) + ' (' +
+              oPct(M.atFeMarginPct) + ' margin). Re-price the top 50 OTC SKUs against the ' +
+              'chain across the street, put a gondola of the refill items next to the pickup ' +
+              'counter, and drop the dead lines that sit on the shelf below cost after shrink.',
+        watch: WATCH};
+    }
+    if (k === 'highPayroll'){
+      return {tag: 'FIX #1 · GET PAYROLL FROM ' + mbF(M.payrollShareGpPct, PAYROLL_LINE) + ' TO 50% OF TOTAL GROSS PROFIT OR LESS — ' +
+                   gapf(M.payrollGapPct) + ' ' + pointw(M.payrollGapPct) + ' OVER THE LINE',
+        pillCls: 'pill--bad',
+        title: 'Payroll is ' + mbF(M.payrollShareGpPct, PAYROLL_LINE) + ' of total gross profit — ' +
+               gapf(M.payrollGapPct) + ' ' + pointw(M.payrollGapPct) + ' over the 50% line',
+        text: 'Pharmacist payroll ' + usd(I.pharmacistPayroll, 2) + ' and technician payroll ' +
+              usd(I.techPayroll, 2) + ' make ' + usd(M.payroll, 2) +
+              ' of payroll against ' + usd(M.grossProfit, 2) + ' of total gross profit. ' +
+              'Operating profit is ' + usd(M.operatingProfit, 2) + ' (' +
+              p1(M.operatingMarginPct, 2) + ' margin, ' + usd(M.profitPerRx, 2) +
+              ' a script). At the 50% line payroll is ' + oUsd(M.atPayPayroll, 2) +
+              ' — operating profit ' + oUsd(M.atPayProfit, 2) + ' (' +
+              oPct(M.atPayMarginPct) + ' margin). Move technician hours out of the 10 a.m. ' +
+              'rush, cover evenings with a part-time clerk at the counter rate, and put the ' +
+              'pharmacist on clinical services (MTM, vaccines, testing) that pay a fee per service.',
+        watch: WATCH};
+    }
+    if (k === 'thinMargin'){
+      return {tag: 'FIX #1 · GET OPERATING MARGIN FROM ' + mbF(M.operatingMarginPct, MARGIN_LINE) +
+                   ' TO 4% OF REVENUE — ' + gapf(M.marginGapPct) + ' ' +
+                   pointw(M.marginGapPct) + ' SHORT',
+        pillCls: 'pill--bad',
+        title: 'Operating profit is ' + usd(M.operatingProfit, 2) + ' a month on ' +
+               usd(M.totalRevenue, 2) + ' of revenue = ' + mbF(M.operatingMarginPct, MARGIN_LINE) +
+               ' margin against the 4% line',
+        text: 'Rx cost of goods ' + usd(M.rxCost, 2) + ', DIR fees ' + usd(M.dirFee, 2) +
+              ' and SG&A ' + usd(M.sgna, 2) + ' — pharmacist payroll ' +
+              usd(I.pharmacistPayroll, 2) + ', technician payroll ' + usd(I.techPayroll, 2) +
+              ' and overhead ' + usd(I.overhead, 2) + ' — together take ' +
+              p1(M.costRatioPct, 2) + ' of revenue. The 4% line needs ' +
+              usd(M.totalRevenue * MARGIN_LINE / 100.0, 2) + ' of operating profit a month. ' +
+              'At the 4% line the reimbursement is ' + oUsdC(M.minReimbAtMarginLine, 2) +
+              ' a script (profit ' + oUsd(M.atMarginReimbProfit, 2) + '), drug cost at most ' +
+              oUsdF(M.maxDrugAtMarginLine, 2) + ' a script (profit ' +
+              oUsd(M.atMarginDrugProfit, 2) + '), or total SG&A at or under ' +
+              oUsd(M.maxSgnaAtMarginLine, 2) + ' a month — overhead at or under ' +
+              oUsd(M.maxOverheadAtMarginLine, 2) + '.',
+        watch: WATCH};
+    }
+    return {tag: 'FIX #1 · KEEP IT — RE-RUN WHEN THE REIMBURSEMENT, DRUG COST, DIR FEE, FRONT-END MARGIN OR PAYROLL MOVE',
+      pillCls: 'pill--good',
+      title: 'Clears all five gates: ' + mbF(M.rxCostPct, COST_LINE) + ' Rx cost of goods, ' +
+             p1(M.dirFeePct, 2) + ' DIR fees, ' + p1(M.frontEndMarginPct, 2) +
+             ' front-end margin, ' + mbF(M.payrollShareGpPct, PAYROLL_LINE) + ' payroll of gross profit and ' +
+             mbF(M.operatingMarginPct, MARGIN_LINE) + ' operating margin',
+      text: 'The ' + ints(M.inp.scriptsPerDay) + ' scripts a day × ' + ints(M.days) +
+            ' days run ' + numg(M.scripts, 0) + ' scripts for ' + usd(M.rxRevenue, 2) +
+            ' of Rx reimbursement at ' + usd(I.reimbursementPerRx, 2) + ' a script. Drug cost ' +
+            usd(I.drugCostPerRx, 2) + ' and supplies ' + usd(I.suppliesPerRx, 2) +
+            ' a script make ' + usd(M.rxCost, 2) + ' of Rx cost of goods (' +
+            usd(M.rxCostPerRx, 2) + ' a script); DIR fees at ' + p1(I.dirFeePct, 2) +
+            ' add ' + usd(M.dirFee, 2) + ' and leave a net Rx margin of ' +
+            usd(M.rxNetMargin, 2) + ' (' + usd(M.rxNetMarginPerRx, 2) + ' a script). ' +
+            'Front-end sales of ' + usd(M.frontEndSales, 2) + ' at ' +
+            p1(I.frontEndMarginPct, 2) + ' add ' + usd(M.frontEndGrossProfit, 2) +
+            ', so total gross profit is ' + usd(M.grossProfit, 2) + ' (' +
+            p1(M.grossMarginPct, 2) + ' of ' + usd(M.totalRevenue, 2) + ' revenue). After ' +
+            usd(M.payroll, 2) + ' of payroll and ' + usd(I.overhead, 2) +
+            ' of overhead (' + usd(M.sgna, 2) + ' SG&A), operating profit is ' +
+            usd(M.operatingProfit, 2) + ' a month (' + p1(M.operatingMarginPct, 2) +
+            ' margin) — ' + usd(M.profitPerRx, 2) + ' a script. Break-even is ' +
+            numg(M.breakEvenScripts, 2) + ' scripts a month (' + numg(M.breakEvenScriptsPerDay, 2) +
+            ' a day) = ' + usd(M.breakEvenReimbursement, 2) + ' a script, or ' +
+            usd(M.breakEvenRevenue, 2) + ' of revenue; the 4% line holds down to a ' +
+            'reimbursement of ' + oUsdC(M.minReimbAtMarginLine, 2) + ' a script, drug cost of ' +
+            oUsdF(M.maxDrugAtMarginLine, 2) + ' or SG&A of ' + oUsd(M.maxSgnaAtMarginLine, 2) +
+            ' a month.',
+      watch: WATCH};
+  }
+
+  function buildChecklist(M){
+    var k = M.classKey, I = M.inp;
+    if (k === 'invalid'){
+      return [
+        {tag: 'VOLUME', text: 'Scripts a day 10–1,200 (whole); days open 10–31 (whole); reimbursement per script $3–$500; drug cost per script $0–$450; supplies per script $0–$5.'},
+        {tag: 'FEES', text: 'DIR fee 0–15% of Rx reimbursement; front-end sales a day $0–$20,000; front-end margin 0–80%; pharmacist payroll and technician payroll $0–$150,000 / $0–$100,000 a month; overhead $0–$150,000 a month.'},
+        {tag: 'CHECK', text: 'If a value is blank or outside its range the month does not compute. Scripts a month = scripts a day × days open: 220 × 26 = 5,720. Rx revenue = 5,720 × $28.00 = $160,160.00; Rx cost of goods = 5,720 × ($20.10 + $0.45) = $117,546.00; DIR fees = 2.5% × $160,160.00 = $4,004.00; front-end gross profit = $1,150 × 26 × 32% = $9,568.00.'}
+      ];
+    }
+    if (k === 'highDrugCost'){
+      return [
+        {tag: 'RX COST OF GOODS', text: mbF(M.rxCostPct, COST_LINE) + ' of Rx reimbursement — ' +
+          usd(M.rxCostPerRx, 2) + ' a script (' + usd(I.drugCostPerRx, 2) + ' drug + ' +
+          usd(I.suppliesPerRx, 2) + ' supplies) on ' + usd(I.reimbursementPerRx, 2) +
+          ' — ' + gapf(M.costGapPct) + ' points over the 75% line.'},
+        {tag: 'ROOM', text: 'At 75% → drug cost ' + oUsd(M.atCostDrugPerRx, 2) + ' a script (from ' +
+          usd(I.drugCostPerRx, 2) + '), operating profit ' + oUsd(M.atCostProfit, 2) +
+          ' (' + oPct(M.atCostMarginPct) + ' margin, ' + oUsd(M.atCostProfitPerRx, 2) + ' a script).'},
+        {tag: 'FIX', text: 'Check the generic acquisition cost per bottle against the wholesaler invoice, fill the higher-cost prescriptions from the cheaper generics on the state substitution list where the law allows, and take the 30-day supply to 90 days where the payer pays the same ingredient cost per tablet.'}
+      ];
+    }
+    if (k === 'highDir'){
+      return [
+        {tag: 'DIR FEES', text: usd(M.dirFee, 2) + ' a month = ' + p1(M.dirFeePct, 2) +
+          ' of Rx reimbursement — ' + usd(M.dirFeePerRx, 2) + ' a script — ' +
+          gapf(M.dirGapPct) + ' points over the 3% line.'},
+        {tag: 'ROOM', text: 'At 3% → DIR fees ' + oUsd(M.atDirDirFee, 2) + ', operating profit ' +
+          oUsd(M.atDirProfit, 2) + ' (' + oPct(M.atDirMarginPct) + ' margin), net Rx margin ' +
+          oUsd(M.atDirRxNetPerRx, 2) + ' a script.'},
+        {tag: 'FIX', text: 'Pull the PBM remittance files claim by claim, compare what was filed to what was clawed back, reconcile the effective rate quarterly, and bring any claim paid below acquisition cost to the contract renewal — do not fill below cost to keep a PBM score.'}
+      ];
+    }
+    if (k === 'thinFrontMargin'){
+      return [
+        {tag: 'FRONT-END MARGIN', text: mbF(M.frontEndMarginPct, FE_LINE) + ' of ' +
+          usd(M.frontEndSales, 2) + ' front-end sales = ' + usd(M.frontEndGrossProfit, 2) +
+          ' gross profit (' + usd(M.frontEndGrossProfitPerDay, 2) + ' a day, ' +
+          usd(M.frontEndGpPerRx, 2) + ' a script) — the 30% line is ' + gapf(M.feGapPct) +
+          ' points away.'},
+        {tag: 'ROOM', text: 'At 30% → front-end gross profit ' + oUsd(M.atFeGrossProfit, 2) +
+          ' (from ' + usd(M.frontEndGrossProfit, 2) + '), operating profit ' + oUsd(M.atFeProfit, 2) +
+          ' (' + oPct(M.atFeMarginPct) + ' margin).'},
+        {tag: 'FIX', text: 'Re-price the top 50 OTC SKUs against the chain across the street, put a gondola of the refill items next to the pickup counter, and drop the dead lines that sit on the shelf below cost after shrink.'}
+      ];
+    }
+    if (k === 'highPayroll'){
+      return [
+        {tag: 'PAYROLL', text: usd(M.payroll, 2) + ' a month = ' + mbF(M.payrollShareGpPct, PAYROLL_LINE) +
+          ' of ' + usd(M.grossProfit, 2) + ' total gross profit — ' + gapf(M.payrollGapPct) +
+          ' points over the 50% line.'},
+        {tag: 'ROOM', text: 'At 50% → payroll ' + oUsd(M.atPayPayroll, 2) + ', operating profit ' +
+          oUsd(M.atPayProfit, 2) + ' (' + oPct(M.atPayMarginPct) + ' margin).'},
+        {tag: 'FIX', text: 'Move technician hours out of the 10 a.m. rush, cover evenings with a part-time clerk at the counter rate, and put the pharmacist on clinical services (MTM, vaccines, testing) that pay a fee per service.'}
+      ];
+    }
+    if (k === 'thinMargin'){
+      return [
+        {tag: 'MARGIN', text: usd(M.operatingProfit, 2) + ' operating profit on ' +
+          usd(M.totalRevenue, 2) + ' of revenue = ' + mbF(M.operatingMarginPct, MARGIN_LINE) +
+          ' (cost ratio ' + p1(M.costRatioPct, 2) + ') — the 4% line needs ' + gapf(M.marginGapPct) +
+          ' more points, ' + usd(M.totalRevenue * MARGIN_LINE / 100.0, 2) + ' a month.'},
+        {tag: 'ROOM', text: 'At 4% → reimbursement ' + oUsdC(M.minReimbAtMarginLine, 2) +
+          ' a script (from ' + usd(I.reimbursementPerRx, 2) + '), or drug cost ' +
+          oUsdF(M.maxDrugAtMarginLine, 2) + ' a script (from ' + usd(I.drugCostPerRx, 2) +
+          '), or SG&A at or under ' + oUsd(M.maxSgnaAtMarginLine, 2) + ' a month.'},
+        {tag: 'FIX', text: 'Hold overhead at or under ' + oUsd(M.maxOverheadAtMarginLine, 2) +
+          ' a month and total SG&A at or under ' + oUsd(M.maxSgnaAtMarginLine, 2) + ' a month.'}
+      ];
+    }
+    return [
+      {tag: 'CEILING', text: 'Rx cost of goods ' + mbF(M.rxCostPct, COST_LINE) + ' vs 75% · DIR fees ' +
+        p1(M.dirFeePct, 2) + ' vs 3% · front-end margin ' + p1(M.frontEndMarginPct, 2) +
+        ' vs 30% · payroll ' + mbF(M.payrollShareGpPct, PAYROLL_LINE) + ' of gross profit vs 50% · ' +
+        'operating margin ' + p1(M.operatingMarginPct, 2) + ' vs 4%.'},
+      {tag: 'LEVERS', text: 'the 4% margin line holds at a reimbursement of ' +
+        oUsdC(M.minReimbAtMarginLine, 2) + ' a script · drug cost at or under ' +
+        oUsdF(M.maxDrugAtMarginLine, 2) + ' a script · SG&A at or under ' +
+        oUsd(M.maxSgnaAtMarginLine, 2) + ' a month; the 75% Rx cost-of-goods line needs a reimbursement of ' +
+        oUsdC(M.minReimbAtCostLine, 2) + ' a script and caps drug cost at ' +
+        oUsdF(M.maxDrugAtCostLine, 2) + ' a script; the 50% payroll line caps payroll at ' +
+        oUsd(M.maxPayrollAtPayrollLine, 2) + ' a month.'},
+      {tag: 'WATCH', text: 'operating profit ' + usd(M.operatingProfit, 2) + ' a month (' +
+        usd(M.profitPerRx, 2) + ' a script) · break-even ' + usd(M.breakEvenReimbursement, 2) +
+        ' a script (' + numg(M.breakEvenScripts, 2) + ' scripts) · Rx cost of goods ' +
+        mbF(M.rxCostPct, COST_LINE) + '. Re-run when the reimbursement, drug cost, DIR fee, front-end margin or payroll move.'}
+    ];
+  }
+
+  function gateText(M){
+    if (!M.ok) return 'The five gates: ' + GATE_ALL + '.';
+    var fails = [];
+    if (!M.g1) fails.push('Rx cost of goods (' + (M.rxCostPct != null ? mbF(M.rxCostPct, COST_LINE) : 'none') + ' of Rx reimbursement vs the 75% line)');
+    if (!M.g2) fails.push('DIR fees (' + p1(M.dirFeePct, 2) + ' of Rx reimbursement vs the 3% line)');
+    if (!M.g3) fails.push('front-end margin (' + mbF(M.frontEndMarginPct, FE_LINE) + ' of front-end sales vs the 30% line)');
+    if (!M.g4) fails.push('payroll (' + (M.payrollShareGpPct != null ? mbF(M.payrollShareGpPct, PAYROLL_LINE) : 'none') + ' of gross profit vs the 50% line)');
+    if (!M.g5) fails.push('operating margin (' + (M.operatingMarginPct != null ? mbF(M.operatingMarginPct, MARGIN_LINE) : 'none') + ' of revenue vs the 4% line)');
+    if (fails.length) return 'Fails ' + fails.length + ' of 5 gates: ' + fails.join('; ') + '.';
+    return 'All five gates pass: Rx cost of goods ' + p1(M.rxCostPct, 2) + ' of Rx reimbursement (line 75%), DIR fees ' +
+      p1(M.dirFeePct, 2) + ' (line 3%), front-end margin ' + p1(M.frontEndMarginPct, 2) +
+      ' (line 30%), payroll ' + p1(M.payrollShareGpPct, 2) + ' of gross profit (line 50%) and operating margin ' +
+      p1(M.operatingMarginPct, 2) + ' of revenue (line 4%).';
+  }
+
+  function verdictHtml(M){
+    if (!M.ok) return 'One of the eleven inputs is out of range or missing. Every field shows the range it accepts; fix the value and the month re-computes.';
+    var out = 'The ' + ints(M.inp.scriptsPerDay) + ' scripts a day × ' + ints(M.days) + ' days fill ' +
+      numg(M.scripts, 0) + ' scripts for ' + usd(M.rxRevenue, 2) + ' of Rx reimbursement and ' +
+      usd(M.totalRevenue, 2) + ' of revenue. Total gross profit is ' + usd(M.grossProfit, 2) +
+      ' (' + p1(M.grossMarginPct, 2) + ' margin); SG&A is ' + usd(M.sgna, 2) +
+      ', so operating profit is ' + usd(M.operatingProfit, 2) + ' — ' +
+      (M.operatingMarginPct != null ? mbF(M.operatingMarginPct, MARGIN_LINE) : 'none') +
+      ' margin and ' + oUsd(M.profitPerRx, 2) + ' a script. Rx cost of goods ' +
+      (M.rxCostPct != null ? mbF(M.rxCostPct, COST_LINE) : 'none') + ', DIR fees ' +
+      p1(M.dirFeePct, 2) + ', front-end margin ' + p1(M.frontEndMarginPct, 2) +
+      '; break-even at ' + oUsd(M.breakEvenReimbursement, 2) + ' a script (' +
+      oNum(M.breakEvenScripts, 2) + ' scripts a month).';
+    if (M.classKey === 'healthy'){
+      return out + ' The month keeps ' + usd(M.profitPerRx, 2) + ' a script at ' +
+        usd(M.rxRevenuePerDay, 2) + ' of Rx revenue a day, with ' +
+        numg(M.headroomScriptsPerDay, 2) + ' scripts a day of headroom above break-even.';
+    }
+    return out + ' ' + gateText(M);
+  }
+
+  function gatePill(M){
+    if (!M.ok) return {txt: 'THE FIVE GATES', cls: 'pill--warn'};
+    if (M.gates === 5) return {txt: '5 OF 5 GATES PASS', cls: 'pill--good'};
+    return {txt: M.gates + ' OF 5 GATES PASS', cls: M.gates >= 3 ? 'pill--warn' : 'pill--bad'};
+  }
+
+  function gateRowsHtml(M){
+    if (!M.ok) return '<div class="gate-row is-fail"><span class="gate-name">Rx cost of goods</span><span class="gate-bar"><i style="width:0%"></i></span><span class="gate-val">—</span></div>';
+    var r1 = (M.rxCostPct == null || M.rxCostPct <= 1e-9) ? 1 : clamp(COST_LINE / M.rxCostPct, 0, 1);
+    var r2 = M.dirFeePct <= 1e-9 ? 1 : clamp(DIR_LINE / M.dirFeePct, 0, 1);
+    var r3 = (M.frontEndMarginPct == null || M.frontEndMarginPct <= 1e-9) ? 0 : clamp(M.frontEndMarginPct / FE_LINE, 0, 1);
+    var r4 = (M.payrollShareGpPct == null || M.payrollShareGpPct <= 1e-9) ? 1 : clamp(PAYROLL_LINE / M.payrollShareGpPct, 0, 1);
+    var r5 = M.operatingMarginPct == null ? 0 : (M.operatingMarginPct <= 1e-9 ? 0 : clamp(M.operatingMarginPct / MARGIN_LINE, 0, 1));
+    var rows = [
+      ['Rx cost of goods', M.g1, r1, (M.rxCostPct != null ? p1(M.rxCostPct, 2) : 'none') + ' of Rx rev vs 75%'],
+      ['DIR fees', M.g2, r2, p1(M.dirFeePct, 2) + ' of Rx rev vs 3%'],
+      ['Front-end margin', M.g3, r3, (M.frontEndMarginPct != null ? p1(M.frontEndMarginPct, 2) : 'none') + ' vs 30%'],
+      ['Payroll', M.g4, r4, (M.payrollShareGpPct != null ? p1(M.payrollShareGpPct, 2) : 'none') + ' of GP vs 50%'],
+      ['Operating margin', M.g5, r5, (M.operatingMarginPct != null ? p1(M.operatingMarginPct, 2) : 'none') + ' vs 4%']
+    ];
+    var out = '';
+    rows.forEach(function(row){
+      out += '<div class="gate-row' + (row[1] ? '' : ' is-fail') + '"><span class="gate-name">' + esc(row[0]) + '</span>'
+        + '<span class="gate-bar"><i style="width:' + Math.round(clamp(row[2], 0, 1) * 100) + '%"></i></span>'
+        + '<span class="gate-val">' + esc(row[3]) + '</span></div>';
+    });
+    return out;
+  }
+
+  function checklistHtml(M){
+    var out = '';
+    (M.checklist || []).forEach(function(c){
+      out += '<li><span class="chk-tag">' + esc(c.tag) + '</span>' + esc(c.text) + '</li>';
+    });
+    return out;
+  }
+
+  // ------------------------------------------------------------------ notes
+  function moneyNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see how Rx reimbursement and front-end sales turn into gross profit and operating profit.';
+    var I = M.inp;
+    return 'Per month ' + ints(M.inp.scriptsPerDay) + ' scripts a day × ' + ints(M.days) + ' days × ' +
+      usd(I.reimbursementPerRx, 2) + ' = ' + usd(M.rxRevenue, 2) + ' of Rx reimbursement, less ' +
+      usd(M.rxCost, 2) + ' of Rx cost of goods (drug ' + usd(M.drugCost, 2) + ' + supplies ' +
+      usd(M.suppliesCost, 2) + ') and ' + usd(M.dirFee, 2) + ' of DIR fees → net Rx margin ' +
+      usd(M.rxNetMargin, 2) + ', plus front-end gross profit ' + usd(M.frontEndGrossProfit, 2) +
+      ' → total gross profit ' + usd(M.grossProfit, 2) + ', less SG&A ' + usd(M.sgna, 2) +
+      ': operating profit is ' + usd(M.operatingProfit, 2) + ' — ' +
+      p1(M.operatingMarginPct, 2) + ' of ' + usd(M.totalRevenue, 2) + ' of revenue.';
+  }
+
+  function seqNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see revenue at each reimbursement per script.';
+    var bits = [];
+    M.ladder.forEach(function(r){
+      bits.push(usd(r.v, 2) + ' → ' + usd(r.revenue, 0) + (r.yours ? ' (yours)' : ''));
+    });
+    return 'Revenue at each reimbursement per script, holding the scripts, drug cost, supplies, DIR fee, ' +
+      'front-end sales and every cost as entered: ' + bits.join('; ') + '. The dashed line is the ' +
+      usd(M.requiredRevenue, 2) + ' of revenue the 4% margin line needs; green bars clear every gate, ' +
+      'red bars fall short, and the amber bar is your ' + usd(M.inp.reimbursementPerRx, 2) + ' reimbursement.';
+  }
+
+  function ladderNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see the reimbursement ladder.';
+    var yours = null;
+    M.ladder.forEach(function(r){ if (r.yours) yours = r; });
+    if (!yours) return '';
+    return 'The same pharmacy month at every reimbursement from $22.00 to $36.00 a script, plus the ' +
+      usd(M.inp.reimbursementPerRx, 2) + ' you entered. Rx revenue = scripts × reimbursement; ' +
+      'drug cost, supplies and front-end sales are unchanged and DIR fees follow Rx revenue at ' +
+      p1(M.dirShare * 100.0, 1) + '. A row is CLEAR while Rx cost of goods is 75% of Rx reimbursement or ' +
+      'less, DIR fees 3% or less, front-end margin 30% or more, payroll 50% of gross profit or less and ' +
+      'operating margin 4% or more. YOURS is the ' + usd(M.inp.reimbursementPerRx, 2) +
+      ' you entered: ' + usd(yours.revenue, 2) + ' of revenue, total gross profit ' +
+      usd(yours.grossProfit, 2) + ', operating profit ' + usd(yours.operatingProfit, 2) +
+      ' (' + p1(yours.marginPct, 2) + ' margin), ' + usd(yours.profitPerRx, 2) + ' a script.';
+  }
+
+  function ledgerNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see the pharmacy ledger.';
+    return 'One month of ' + ints(M.inp.scriptsPerDay) + ' scripts a day × ' + ints(M.days) +
+      ' days, as a month and per script, with every line read against total revenue (' +
+      usd(M.totalRevenue, 2) + '). Drug cost and supplies build the Rx cost of goods; DIR fees ' +
+      'come off the Rx revenue after the sale; front-end sales add their own gross profit; payroll and ' +
+      'overhead build SG&A; memo rows show the annual run-rate, break-even revenue, break-even scripts ' +
+      'and the margin of safety.';
+  }
+
+  function unitNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see the pharmacy economics.';
+    return 'Everything above is plain arithmetic on the eleven inputs: scripts = scripts a day × days open; ' +
+      'Rx revenue = scripts × reimbursement per script; drug cost = scripts × drug cost a script; supplies ' +
+      '= scripts × supplies a script; Rx cost of goods = drug cost + supplies; DIR fees = Rx revenue × DIR ' +
+      'fee %; net Rx margin = Rx revenue − Rx cost of goods − DIR fees; front-end sales = front-end sales a ' +
+      'day × days open; front-end gross profit = front-end sales × front-end margin %; total gross profit ' +
+      '= net Rx margin + front-end gross profit; payroll = pharmacist payroll + technician payroll; SG&A ' +
+      '= payroll + overhead; operating profit = total gross profit − SG&A; profit a script = operating ' +
+      'profit ÷ scripts. Break-even scripts = (SG&A − front-end gross profit) ÷ net Rx margin a script.';
+  }
+
+  function leverNote(M){
+    if (!M.ok) return 'Enter the eleven inputs to see what each gate allows.';
+    return 'Each lever is the value one input would need to sit exactly on the gate line named in its row, with ' +
+      'every other input as entered. The 4% operating margin line sets the reimbursement per script, drug ' +
+      'cost a script, supplies a script, DIR fee %, total SG&A, pharmacist payroll, technician payroll and ' +
+      'overhead; the 75% Rx cost-of-goods line sets the min reimbursement, drug cost a script and supplies a script; the 50% ' +
+      'payroll line sets total payroll a month; the 3% DIR line sets DIR fees a month; the 30% front-end ' +
+      'margin line sets front-end gross profit a month. A limit of $0 or 0% means the gate cannot be met ' +
+      'even with that cost at zero.';
+  }
+
+  // ------------------------------------------------------------------ SVG charts
+  function svgOpen(W, H, aria){
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>';
+  }
+  function txt(x, y, s, fs, fill, anchor, weight){
+    var a = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var w = weight ? ' font-weight="' + weight + '"' : '';
+    return '<text x="' + Number(x).toFixed(1) + '" y="' + Number(y).toFixed(1) + '" font-size="' + fs + '" fill="' + fill + '"' + a + w + '>' + esc(s) + '</text>';
+  }
+  function msgSvg(W, H, msg, fs){
+    var f = fitFs(msg, fs || 11, W - 16);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(msg) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"></rect>'
+      + '<text x="8" y="' + (H > 100 ? 40 : 30) + '" font-size="' + f.toFixed(1) + '" fill="#8e8981">' + esc(msg) + '</text></svg>';
+  }
+
+  var C_DARK = '#2d2d33', C_GREEN = '#2f6b4a', C_AMBER = '#b07a2a', C_RED = '#a8432a', C_GREY = '#6b6b73', C_BLUE = '#4a6b8a', C_TEAL = '#3f6f6a', C_SLATE = '#5a5a66';
+
+  function stackBars(M){
+    var base = M.totalRevenue;
+    function sh(v){ return base > 1e-12 ? v / base * 100 : 0; }
+    return [
+      {label: 'Drug cost', v: M.drugCost, share: sh(M.drugCost), col: C_TEAL},
+      {label: 'Supplies', v: M.suppliesCost, share: sh(M.suppliesCost), col: C_TEAL},
+      {label: 'Rx cost of goods', v: M.rxCost, share: sh(M.rxCost), col: C_DARK},
+      {label: 'Rx gross profit', v: M.rxGrossProfit, share: sh(M.rxGrossProfit), col: C_GREEN},
+      {label: 'DIR fees', v: M.dirFee, share: sh(M.dirFee), col: C_SLATE},
+      {label: 'Net Rx margin', v: M.rxNetMargin, share: sh(M.rxNetMargin), col: C_GREEN},
+      {label: 'Front-end gross profit', v: M.frontEndGrossProfit, share: sh(M.frontEndGrossProfit), col: C_GREEN},
+      {label: 'Total gross profit', v: M.grossProfit, share: sh(M.grossProfit), col: C_GREEN},
+      {label: 'SG&A', v: M.sgna, share: sh(M.sgna), col: C_BLUE},
+      {label: 'Operating profit', v: M.operatingProfit, share: sh(M.operatingProfit), col: C_GREEN},
+      {label: 'Revenue', v: M.totalRevenue, share: sh(M.totalRevenue), col: C_GREEN},
+      {label: 'Memo: break-even revenue', v: M.breakEvenRevenue, share: sh(M.breakEvenRevenue), col: C_AMBER}
+    ];
+  }
+
+  function stackSvg(M, opt){
+    opt = opt || {};
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 250 : 320;
+    if (!M.ok) return msgSvg(W, H, 'Enter the eleven inputs to see how Rx reimbursement and front-end sales turn into gross profit and operating profit.', compact ? 10 : 11);
+    var bars = stackBars(M);
+    var fsT = compact ? 6.8 : 9.6, fsL = compact ? 6.4 : 9.2, fsV = compact ? 6.0 : 8.6;
+    var title = compact ? ('FROM ' + usdAbbrev(M.rxCost) + ' + ' + usdAbbrev(M.sgna) + ' TO ' + usdAbbrev(M.totalRevenue) + ' REVENUE')
+      : ('FROM ' + usd(M.rxCost, 2) + ' OF RX COST OF GOODS AND ' + usd(M.sgna, 2) + ' OF SG&A TO ' + usd(M.totalRevenue, 2) + ' OF REVENUE — RX COST OF GOODS, DIR FEES, NET RX MARGIN, FRONT-END GROSS PROFIT, TOTAL GROSS PROFIT, SG&A, OPERATING PROFIT, REVENUE, BREAK-EVEN REVENUE');
+    var y0 = compact ? 24 : 32, y1 = H - (compact ? 6 : 8);
+    var rowH = (y1 - y0) / bars.length;
+    var labelX = compact ? 5 : 6;
+    var barL = compact ? 110 : 170;
+    var barR = compact ? 262 : 472;
+    var valR = compact ? 336 : 616;
+    var maxAbs = 0;
+    bars.forEach(function(b){ var a = Math.abs(b.v == null ? 0 : b.v); if (a > maxAbs) maxAbs = a; });
+    if (maxAbs < 1e-12) maxAbs = 1;
+    var s = svgOpen(W, H, title + ' — ' + bars.map(function(b){ return b.label + ' ' + usd(b.v, 2); }).join('; '));
+    s += txt(labelX, compact ? 13 : 16, title, fitFs(title, fsT, (W - 12) * 0.80), '#8e8981');
+    bars.forEach(function(b, i){
+      var bh = Math.max(compact ? 4 : 6.5, rowH * (compact ? 0.46 : 0.44));
+      var by = y0 + rowH * i + (rowH - bh) / 2;
+      var lfs = fitFs(b.label, fsL, barL - labelX - 4);
+      s += txt(labelX, by + bh / 2 + lfs * 0.35, b.label, lfs, C_DARK);
+      s += '<rect x="' + barL + '" y="' + by.toFixed(1) + '" width="' + (barR - barL) + '" height="' + bh.toFixed(1) + '" fill="#f3f1ec" stroke="#e3ded5" stroke-width="0.5"></rect>';
+      var w = Math.abs(b.v == null ? 0 : b.v) / maxAbs * (barR - barL);
+      if (w > 0.1){
+        s += '<rect x="' + barL + '" y="' + by.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + (b.v < 0 ? C_RED : b.col) + '"></rect>';
+      }
+      var vlab = usd(b.v, 2) + ' · ' + p1(b.share, 1);
+      var fv = fitFs(vlab, fsV, valR - barR - 2);
+      if (tw(vlab, fv) > valR - barR - 2 + 0.01){
+        vlab = usdAbbrev(b.v) + ' · ' + p1(b.share, 1);
+        fv = fitFs(vlab, fsV, valR - barR - 2);
+      }
+      s += txt(valR, by + bh / 2 + fv * 0.35, vlab, fv, '#2d2d33', 'end');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function utilSvg(M, opt){
+    opt = opt || {};
+    var compact = !!opt.compact;
+    var W = compact ? 340 : 620, H = compact ? 196 : 240;
+    if (!M.ok) return msgSvg(W, H, 'Enter the eleven inputs to see revenue at each reimbursement per script.', compact ? 10 : 11);
+    var rows = M.ladder;
+    var req = M.requiredRevenue == null ? 0 : M.requiredRevenue;
+    var maxV = req;
+    rows.forEach(function(r){ if (r.revenue != null && r.revenue > maxV) maxV = r.revenue; });
+    if (maxV < 1e-12) maxV = 1;
+    var fsT = compact ? 6.8 : 9.6, fsV = compact ? 5.8 : 8.4, fsN = compact ? 6.4 : 9, fsD = compact ? 5.6 : 7.8;
+    var pad = compact ? 4 : 8;
+    var colW = (W - pad * 2) / rows.length;
+    var bw = Math.min(colW * 0.56, compact ? 26 : 54);
+    var yTop = compact ? 30 : 38;
+    var yBase = H - (compact ? 34 : 40);
+    var title = 'REVENUE AT EACH REIMBURSEMENT PER SCRIPT — YOUR ' + usd(M.inp.reimbursementPerRx, 2) + ' IS AMBER · 4% MARGIN NEEDS ' + usd(req, 2);
+    var aria = 'Revenue at each reimbursement per script: ';
+    rows.forEach(function(r){
+      aria += usd(r.v, 2) + ' ' + (r.revenue != null ? usd(r.revenue, 0) : 'none') + (r.yours ? ' (yours)' : '') + '; ';
+    });
+    var s = svgOpen(W, H, aria);
+    s += txt(6, compact ? 11 : 14, title, fitFs(title, fsT, (W - 12) * 0.80), '#8e8981');
+    s += '<line x1="' + pad + '" y1="' + yBase + '" x2="' + (W - pad) + '" y2="' + yBase + '" stroke="#b9b4ab" stroke-width="1"></line>';
+    var lineY = yBase - (req / maxV) * (yBase - yTop);
+    s += '<line x1="' + pad + '" y1="' + lineY.toFixed(1) + '" x2="' + (W - pad) + '" y2="' + lineY.toFixed(1) + '" stroke="' + C_DARK + '" stroke-width="1" stroke-dasharray="3 3"></line>';
+    rows.forEach(function(r, i){
+      var cx = pad + colW * (i + 0.5);
+      var bx = cx - bw / 2;
+      var sh = r.revenue == null ? 0 : r.revenue;
+      var h = clamp(sh / maxV, 0, 1) * (yBase - yTop);
+      s += '<rect x="' + bx.toFixed(1) + '" y="' + yTop + '" width="' + bw.toFixed(1) + '" height="' + (yBase - yTop) + '" fill="#f3f1ec" stroke="#e3ded5" stroke-width="0.5"></rect>';
+      var col = r.yours ? C_AMBER : (r.clear ? C_GREEN : C_RED);
+      if (h > 0.1){
+        s += '<rect x="' + bx.toFixed(1) + '" y="' + (yBase - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + col + '"></rect>';
+      }
+      var vlabStr = usdAbbrev(sh);
+      var fv = fitFs(vlabStr, fsV, colW - 4);
+      var ny = sh <= 0 ? (yBase - 3) : Math.max(yTop - 2, yBase - h - (compact ? 3 : 4));
+      s += txt(cx, ny, vlabStr, fv, '#2d2d33', 'middle', '600');
+      var xlab = usd(r.v, 2);
+      var fx = fitFs(xlab, fsN, colW - 2);
+      s += txt(cx, yBase + (compact ? 10 : 13), xlab, fx, '#2d2d33', 'middle');
+      var rlab2 = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var fd = fitFs(rlab2, fsD, colW - 3);
+      s += txt(cx, yBase + (compact ? 20 : 25), rlab2, fd, '#8e8981', 'middle');
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  // ------------------------------------------------------------------ table html
+  function signLabel(s){
+    if (s === 'minus') return '−';
+    if (s === 'plus') return '+';
+    if (s === 'net') return 'net';
+    if (s === 'cut') return '−';
+    return 'base';
+  }
+
+  function ledgerHtml(M){
+    if (!M.ok) return '<tr><td colspan="5">—</td></tr>';
+    var out = '';
+    M.ledger.forEach(function(r, i){
+      out += '<tr' + (i === 14 ? ' class="is-now"' : '') + '><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) +
+        '</td><td>' + esc(r[2]) + '</td><td class="hide-sm">' + esc(r[3]) + '</td><td>' + esc(signLabel(r[4])) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function ladderHtml(M){
+    if (!M.ok) return '<tr><td colspan="6">—</td></tr>';
+    var out = '';
+    M.ladder.forEach(function(r){
+      var read = r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT');
+      var rd = r.yours ? 'read--mid' : (r.clear ? 'read--open' : 'read--bad');
+      out += '<tr class="' + (r.yours ? 'is-now' : '') + '"><td>' + (r.yours ? '<b>' + esc(usd(r.v, 2)) + '</b>' : esc(usd(r.v, 2))) +
+        '</td><td class="hide-sm">' + esc(r.grossProfit != null ? usd(r.grossProfit, 2) : '—') +
+        '</td><td>' + esc(r.revenue != null ? usd(r.revenue, 2) : '—') +
+        '</td><td>' + esc(r.operatingProfit != null ? usd(r.operatingProfit, 2) : '—') +
+        '</td><td class="hide-sm">' + esc(r.profitPerRx != null ? usd(r.profitPerRx, 2) : '—') +
+        '</td><td><span class="read ' + rd + '">' + esc(read) + '</span></td></tr>';
+    });
+    return out;
+  }
+
+  function unitHtml(M){
+    if (!M.ok) return '<tr><td colspan="2">—</td></tr>';
+    var out = '';
+    M.unitRows.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td class="wrap">' + esc(r[1]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  function leverHtml(M){
+    if (!M.ok) return '<tr><td colspan="3">—</td></tr>';
+    var out = '';
+    M.levers.forEach(function(r){
+      out += '<tr><td class="wrap">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    });
+    return out;
+  }
+
+  // ------------------------------------------------------------------ exports
+  function r2(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 100) / 100; }
+  function r4(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10000) / 10000; }
+
+  function shareParams(M){
+    var out = [];
+    FIELD_IDS.forEach(function(id){ out.push(id + '=' + M.inp[id]); });
+    return out.join('&');
+  }
+  function shareUrl(){
+    var base = location.href.split('?')[0].split('#')[0];
+    if (!LAST) return base;
+    return base + '?' + shareParams(LAST);
+  }
+
+  function jsonObj(M){
+    var o = {tool: 'independent-pharmacy-reimbursement-dir-fee-front-end-margin-calculator', version: '2026-12-30',
+      generated: (new Date()).toISOString().slice(0, 10), data: {}};
+    FIELD_IDS.forEach(function(id){ o.data[id] = M.inp[id]; });
+    if (!M.ok){ o.error = M.reason || 'inputs'; return o; }
+    o.assumptions = {rxCostLinePct: COST_LINE, dirLinePct: DIR_LINE, frontEndMarginLinePct: FE_LINE,
+      payrollLinePct: PAYROLL_LINE, marginLinePct: MARGIN_LINE};
+    o.outputs = {
+      scriptsPerDay: M.inp.scriptsPerDay, daysOpen: M.inp.daysOpen, reimbursementPerRx: r2(M.reimbursementPerRx),
+      drugCostPerRx: r4(M.drugCostPerRx), suppliesPerRx: r4(M.suppliesPerRx), dirFeePct: r4(M.dirFeePct),
+      frontEndSalesPerDay: r2(M.frontEndSalesPerDay), frontEndMarginPct: r4(M.frontEndMarginPct),
+      pharmacistPayroll: r2(M.pharmacistPayroll), techPayroll: r2(M.techPayroll), overhead: r2(M.overhead),
+      scripts: r2(M.scripts), scriptsYear: r2(M.scriptsYear), rxRevenue: r2(M.rxRevenue),
+      annualRxRevenue: r2(M.annualRxRevenue), rxRevenuePerDay: r2(M.rxRevenuePerDay),
+      drugCost: r2(M.drugCost), suppliesCost: r2(M.suppliesCost), rxCost: r2(M.rxCost),
+      rxCostPerRx: r4(M.rxCostPerRx), rxCostPct: r4(M.rxCostPct), rxGrossProfit: r2(M.rxGrossProfit),
+      rxGrossMarginPct: r4(M.rxGrossMarginPct), rxGrossProfitPerRx: r4(M.rxGrossProfitPerRx),
+      dirFee: r2(M.dirFee), dirFeePerRx: r4(M.dirFeePerRx), rxNetMargin: r2(M.rxNetMargin),
+      rxNetMarginPct: r4(M.rxNetMarginPct), rxNetMarginPerRx: r4(M.rxNetMarginPerRx),
+      frontEndSales: r2(M.frontEndSales), frontEndGrossProfit: r2(M.frontEndGrossProfit),
+      frontEndGpPerRx: r4(M.frontEndGpPerRx), totalRevenue: r2(M.totalRevenue), annualRevenue: r2(M.annualRevenue),
+      grossProfit: r2(M.grossProfit), annualGrossProfit: r2(M.annualGrossProfit), grossMarginPct: r4(M.grossMarginPct),
+      grossProfitPerRx: r4(M.grossProfitPerRx), rxSharePct: r4(M.rxSharePct), frontEndSharePct: r4(M.frontEndSharePct),
+      payroll: r2(M.payroll), payrollShareGpPct: r4(M.payrollShareGpPct), sgna: r2(M.sgna),
+      sgnaSharePct: r4(M.sgnaSharePct), operatingProfit: r2(M.operatingProfit),
+      operatingMarginPct: r4(M.operatingMarginPct), costRatioPct: r4(M.costRatioPct),
+      profitPerRx: r4(M.profitPerRx), annualOperatingProfit: r2(M.annualOperatingProfit),
+      breakEvenScripts: r4(M.breakEvenScripts), breakEvenScriptsPerDay: r4(M.breakEvenScriptsPerDay),
+      breakEvenRevenue: r2(M.breakEvenRevenue), marginOfSafety: r2(M.marginOfSafety),
+      breakEvenReimbursement: r4(M.breakEvenReimbursement), breakEvenDrugCost: r4(M.breakEvenDrugCost),
+      breakEvenDirPct: r4(M.breakEvenDirPct), costGapPct: r4(M.costGapPct), dirGapPct: r4(M.dirGapPct),
+      feGapPct: r4(M.feGapPct), payrollGapPct: r4(M.payrollGapPct), marginGapPct: r4(M.marginGapPct),
+      minReimbAtMarginLine: r4(M.minReimbAtMarginLine), maxDrugAtMarginLine: r4(M.maxDrugAtMarginLine),
+      maxSuppliesAtMarginLine: r4(M.maxSuppliesAtMarginLine), maxDirPctAtMarginLine: r4(M.maxDirPctAtMarginLine),
+      maxSgnaAtMarginLine: r2(M.maxSgnaAtMarginLine), maxPharmAtMarginLine: r2(M.maxPharmAtMarginLine),
+      maxTechAtMarginLine: r2(M.maxTechAtMarginLine), maxOverheadAtMarginLine: r2(M.maxOverheadAtMarginLine),
+      maxDrugAtCostLine: r4(M.maxDrugAtCostLine), maxSuppliesAtCostLine: r4(M.maxSuppliesAtCostLine),
+      minReimbAtCostLine: r4(M.minReimbAtCostLine), maxPayrollAtPayrollLine: r2(M.maxPayrollAtPayrollLine),
+      maxDirFeeAtDirLine: r2(M.maxDirFeeAtDirLine), minFrontEndGpAtFeLine: r2(M.minFrontEndGpAtFeLine),
+      requiredRevenue: r2(M.requiredRevenue), gatesPassed: M.gates,
+      verdict: M.verdict ? M.verdict.pill : null, primaryIssue: M.classKey
+    };
+    o.gates = {rxCost: M.g1, dirFee: M.g2, frontEndMargin: M.g3, payroll: M.g4, operatingMargin: M.g5};
+    o.ladder = M.ladder.map(function(r){
+      return {reimbursementPerRx: r4(r.v), revenue: r2(r.revenue), grossProfit: r2(r.grossProfit),
+        operatingProfit: r2(r.operatingProfit), marginPct: r4(r.marginPct), grossMarginPct: r4(r.grossMarginPct),
+        profitPerRx: r4(r.profitPerRx), clear: r.clear, yours: r.yours, gates: r.gates};
+    });
+    o.fix1 = M.fix ? {tag: M.fix.tag, title: M.fix.title, text: M.fix.text, watch: M.fix.watch} : null;
+    o.checklist = (M.checklist || []).map(function(c){ return c.tag + ': ' + c.text; });
+    o.shareUrl = shareUrl();
+    return o;
+  }
+  function jsonExport(){ return LAST ? JSON.stringify(jsonObj(LAST), null, 2) : '{}'; }
+
+  function csvExport(){
+    if (!LAST || !LAST.ok) return 'section,metric,value\n';
+    var M = LAST, L = [];
+    L.push('section,metric,value');
+    FIELD_IDS.forEach(function(id){ L.push('input,' + id + ',' + M.inp[id]); });
+    L.push('output,scripts,' + r2(M.scripts));
+    L.push('output,rx_revenue,' + r2(M.rxRevenue));
+    L.push('output,drug_cost,' + r2(M.drugCost));
+    L.push('output,supplies_cost,' + r2(M.suppliesCost));
+    L.push('output,rx_cost,' + r2(M.rxCost));
+    L.push('output,rx_cost_per_rx,' + r4(M.rxCostPerRx));
+    L.push('output,rx_cost_pct,' + r4(M.rxCostPct));
+    L.push('output,rx_gross_profit,' + r2(M.rxGrossProfit));
+    L.push('output,dir_fee,' + r2(M.dirFee));
+    L.push('output,rx_net_margin,' + r2(M.rxNetMargin));
+    L.push('output,rx_net_margin_per_rx,' + r4(M.rxNetMarginPerRx));
+    L.push('output,front_end_sales,' + r2(M.frontEndSales));
+    L.push('output,front_end_gross_profit,' + r2(M.frontEndGrossProfit));
+    L.push('output,total_revenue,' + r2(M.totalRevenue));
+    L.push('output,gross_profit,' + r2(M.grossProfit));
+    L.push('output,gross_margin_pct,' + r4(M.grossMarginPct));
+    L.push('output,payroll,' + r2(M.payroll));
+    L.push('output,payroll_share_of_gp_pct,' + r4(M.payrollShareGpPct));
+    L.push('output,sgna,' + r2(M.sgna));
+    L.push('output,operating_profit,' + r2(M.operatingProfit));
+    L.push('output,operating_margin_pct,' + r4(M.operatingMarginPct));
+    L.push('output,profit_per_rx,' + r4(M.profitPerRx));
+    L.push('output,break_even_reimbursement,' + r4(M.breakEvenReimbursement));
+    L.push('output,break_even_scripts,' + r4(M.breakEvenScripts));
+    L.push('output,break_even_revenue,' + r2(M.breakEvenRevenue));
+    L.push('output,gates_passed,' + M.gates);
+    L.push('output,primary_issue,' + M.classKey);
+    L.push('');
+    L.push('reimbursement_per_rx,revenue,gross_profit,operating_profit,margin_pct,read');
+    M.ladder.forEach(function(r){
+      L.push([r.v, r2(r.revenue), r2(r.grossProfit), r2(r.operatingProfit), r4(r.marginPct),
+        r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')].join(','));
+    });
+    L.push('');
+    L.push('line,month,per_rx,pct_of_revenue,sign');
+    M.ledger.forEach(function(r){
+      L.push(['"' + String(r[0]).replace(/"/g, '""') + '"', r[1], r[2], r[3], r[4]].join(','));
+    });
+    L.push('');
+    L.push('lever,limit,you_are_at');
+    M.levers.forEach(function(r){
+      L.push(['"' + String(r[0]).replace(/"/g, '""') + '"', r[1], r[2]].join(','));
+    });
+    return L.join('\n');
+  }
+
+  function summaryMarkdown(){
+    if (!LAST || !LAST.ok) return '# Independent pharmacy reimbursement, DIR fee & front-end margin calculator\n\nInputs are out of range.';
+    var M = LAST, I = M.inp;
+    var L = [];
+    L.push('# Independent pharmacy reimbursement, DIR fee & front-end margin calculator — ' + ints(M.inp.scriptsPerDay) + ' scripts a day');
+    L.push('');
+    L.push('- Inputs: ' + ints(M.inp.scriptsPerDay) + ' scripts a day · ' + ints(I.daysOpen) + ' days · ' +
+      usd(I.reimbursementPerRx, 2) + ' per script · drug ' + usd(I.drugCostPerRx, 2) + ' · supplies ' +
+      usd(I.suppliesPerRx, 2) + ' · DIR ' + p1(I.dirFeePct, 2) + ' · front-end ' + usd(I.frontEndSalesPerDay, 0) +
+      ' a day at ' + p1(I.frontEndMarginPct, 1) + ' · pharmacist ' + usd(I.pharmacistPayroll, 0) +
+      ' · tech ' + usd(I.techPayroll, 0) + ' · overhead ' + usd(I.overhead, 0));
+    L.push('- Volume: ' + numg(M.scripts, 0) + ' scripts · Rx revenue ' + usd(M.rxRevenue, 2) +
+      ' · Rx cost of goods ' + usd(M.rxCost, 2) + ' (' + p1(M.rxCostPct, 2) + ') · DIR fees ' +
+      usd(M.dirFee, 2) + ' · net Rx margin ' + usd(M.rxNetMargin, 2) + ' (' + usd(M.rxNetMarginPerRx, 2) + ' a script)');
+    L.push('- Revenue: ' + usd(M.totalRevenue, 2) + ' · total gross profit ' + usd(M.grossProfit, 2) +
+      ' (' + p1(M.grossMarginPct, 2) + ') · SG&A ' + usd(M.sgna, 2) + ' · operating profit ' +
+      usd(M.operatingProfit, 2) + ' (' + p1(M.operatingMarginPct, 2) + ' margin) · ' +
+      usd(M.profitPerRx, 2) + ' a script');
+    L.push('- Break-even: ' + numg(M.breakEvenScripts, 2) + ' scripts (' + numg(M.breakEvenScriptsPerDay, 2) +
+      ' a day) · ' + usd(M.breakEvenReimbursement, 2) + ' a script · ' + usd(M.breakEvenRevenue, 2) + ' revenue');
+    L.push('- Gates: ' + M.gates + ' of 5 pass — ' + M.verdict.pill);
+    L.push('- Fix #1: ' + M.fix.title);
+    L.push('- Checklist: ' + (M.checklist || []).map(function(c){ return c.tag + ' — ' + c.text; }).join(' | '));
+    L.push('');
+    L.push('Share link: ' + shareUrl());
+    return L.join('\n');
+  }
+
+  // ------------------------------------------------------------------ DOM
+  var LAST = null;
+  var _toastTimer = null;
+  var STAT_KEYS = ['margin', 'profit', 'cost', 'gm', 'comm', 'rev', 'ppj', 'be'];
+
+  function toast(msg){
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'toast is-on';
+    if (_toastTimer) clearTimeout(_toastTimer);
+    _toastTimer = setTimeout(function(){ el.className = 'toast'; }, 3200);
+  }
+  function fallbackCopy(t, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', 'readonly'); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : 'Copy is not allowed here — select the text and copy it.');
+  }
+  function copyText(t, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function highlightPreset(name){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      if (name && b.getAttribute('data-preset') === name) b.className = 'preset is-on';
+      else b.className = 'preset';
+    }
+  }
+  function applyConfig(c){
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (el && c[id] != null) el.value = String(c[id]);
+    });
+  }
+  function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+  function setHtml(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+  function setCls(id, s){ var el = $(id); if (el) el.className = s; }
+
+  function renderStat(key, v, s, cls){
+    setText('st-' + key, v); setText('st-' + key + '-s', s);
+    setCls('stat-' + key, 'stat' + (cls ? ' ' + cls : ''));
+  }
+
+  function renderAllEmpty(){
+    STAT_KEYS.forEach(function(k){
+      renderStat(k, '—', '—', '');
+    });
+  }
+
+  function render(){
+    var inp = readInputs();
+    var M = compute(inp);
+    LAST = M;
+
+    if (!M.ok){
+      renderAllEmpty();
+      setCls('verdict-pill', 'pill pill--warn');
+      setText('verdict-pill', M.verdict.pill);
+      setHtml('verdict-text', verdictHtml(M));
+      setCls('gate-pill', 'pill pill--warn');
+      setText('gate-pill', 'THE FIVE GATES');
+      setHtml('gate-rows', gateRowsHtml(M));
+      setText('gate-text', gateText(M));
+      setHtml('stack-chart', stackSvg(M, {}));
+      setHtml('seq-chart', utilSvg(M, {}));
+      setText('stack-note', moneyNote(M));
+      setText('seq-note', seqNote(M));
+      setHtml('ledger-body', ledgerHtml(M));
+      setText('ledger-note', ledgerNote(M));
+      setHtml('ladder-body', ladderHtml(M));
+      setText('ladder-note', ladderNote(M));
+      setHtml('unit-body', unitHtml(M));
+      setText('unit-note', unitNote(M));
+      setHtml('lever-body', leverHtml(M));
+      setText('lever-note', leverNote(M));
+      setCls('fix-pill', 'pill ' + M.fix.pillCls);
+      setText('fix-pill', M.fix.tag);
+      setText('fix-title', M.fix.title);
+      setText('fix-text', M.fix.text);
+      setHtml('checklist', checklistHtml(M));
+      setText('fix-note', 'Watch: ' + M.fix.watch);
+      renderPrint(M, stackSvg(M, {compact: true}), utilSvg(M, {compact: true}));
+      return M;
+    }
+
+    renderStat('margin', p1(M.operatingMarginPct, 2), 'vs the 4% line · cost ratio ' + p1(M.costRatioPct, 2), M.g5 ? 'is-good' : 'is-bad');
+    renderStat('profit', usd(M.operatingProfit, 2), usd(M.profitPerRx, 2) + ' a script — after SG&A', M.operatingProfit >= 0 ? 'is-good' : 'is-bad');
+    renderStat('cost', p1(M.rxCostPct, 2), 'of Rx reimbursement · ' + usd(M.rxCostPerRx, 2) + ' a script', M.g1 ? 'is-good' : 'is-bad');
+    renderStat('gm', p1(M.grossMarginPct, 2), usd(M.grossProfit, 2) + ' total GP · ' + usd(M.grossProfitPerRx, 2) + ' a script', '');
+    renderStat('comm', p1(M.dirFeePct, 2), usd(M.dirFee, 2) + ' a month · ' + usd(M.dirFeePerRx, 2) + ' a script', M.g2 ? 'is-good' : 'is-bad');
+    renderStat('rev', usd(M.totalRevenue, 2), ints(M.scripts) + ' scripts · ' + usd(M.rxRevenue, 2) + ' Rx + ' + usd(M.frontEndSales, 2) + ' front-end', '');
+    renderStat('ppj', usd(M.profitPerRx, 2), 'across ' + ints(M.scripts) + ' scripts · ' + usd(M.grossProfitPerRx, 2) + ' total GP a script', '');
+    renderStat('be', usd(M.breakEvenReimbursement, 2), usd(M.breakEvenRevenue, 2) + ' revenue · ' + numg(M.breakEvenScripts, 2) + ' scripts', (M.headroomScripts != null && M.headroomScripts >= 0) ? 'is-good' : 'is-bad');
+
+    setCls('verdict-pill', 'pill ' + M.verdict.cls);
+    setText('verdict-pill', M.verdict.pill);
+    setHtml('verdict-text', verdictHtml(M));
+
+    var gp = gatePill(M);
+    setCls('gate-pill', 'pill ' + gp.cls);
+    setText('gate-pill', gp.txt);
+    setHtml('gate-rows', gateRowsHtml(M));
+    setText('gate-text', gateText(M));
+
+    setHtml('stack-chart', stackSvg(M, {}));
+    setText('stack-note', moneyNote(M));
+    setHtml('seq-chart', utilSvg(M, {}));
+    setText('seq-note', seqNote(M));
+
+    setHtml('ledger-body', ledgerHtml(M));
+    setText('ledger-note', ledgerNote(M));
+    setHtml('ladder-body', ladderHtml(M));
+    setText('ladder-note', ladderNote(M));
+    setHtml('unit-body', unitHtml(M));
+    setText('unit-note', unitNote(M));
+    setHtml('lever-body', leverHtml(M));
+    setText('lever-note', leverNote(M));
+
+    setCls('fix-pill', 'pill ' + M.fix.pillCls);
+    setText('fix-pill', M.fix.tag);
+    setText('fix-title', M.fix.title);
+    setText('fix-text', M.fix.text);
+    setHtml('checklist', checklistHtml(M));
+    setText('fix-note', 'Watch: ' + M.fix.watch);
+
+    renderPrint(M, stackSvg(M, {compact: true}), utilSvg(M, {compact: true}));
+    return M;
+  }
+
+  function printInputRows(M){
+    var I = M.inp;
+    return [
+      ['Scripts a day', ints(I.scriptsPerDay)], ['Days open', ints(I.daysOpen)],
+      ['Reimbursement per script', usd(I.reimbursementPerRx, 2)], ['Drug cost a script', usd(I.drugCostPerRx, 2)],
+      ['Supplies a script', usd(I.suppliesPerRx, 2)], ['DIR fee', p1(I.dirFeePct, 2)],
+      ['Front-end sales a day', usd(I.frontEndSalesPerDay, 2)], ['Front-end margin', p1(I.frontEndMarginPct, 2)],
+      ['Pharmacist payroll', usd(I.pharmacistPayroll, 2)], ['Technician payroll', usd(I.techPayroll, 2)],
+      ['Overhead', usd(I.overhead, 2)]
+    ];
+  }
+
+  function printOutputRows(M){
+    return [
+      ['Scripts a month', numg(M.scripts, 0)], ['Rx revenue', usd(M.rxRevenue, 2)],
+      ['Drug cost', usd(M.drugCost, 2)], ['Supplies', usd(M.suppliesCost, 2)],
+      ['Rx cost of goods', usd(M.rxCost, 2)], ['Rx cost ratio', p1(M.rxCostPct, 2)],
+      ['DIR fees', usd(M.dirFee, 2)], ['Net Rx margin per script', usd(M.rxNetMarginPerRx, 2)],
+      ['Front-end gross profit', usd(M.frontEndGrossProfit, 2)], ['Total gross profit', usd(M.grossProfit, 2)],
+      ['SG&A', usd(M.sgna, 2)], ['Operating profit', usd(M.operatingProfit, 2)],
+      ['Operating margin', p1(M.operatingMarginPct, 2)], ['Profit a script', usd(M.profitPerRx, 2)],
+      ['Break-even scripts', numg(M.breakEvenScripts, 2)],
+      ['Break-even reimbursement', usd(M.breakEvenReimbursement, 2)],
+      ['Break-even revenue', usd(M.breakEvenRevenue, 2)]
+    ];
+  }
+
+  function printLedgerRows(M){
+    return M.ledger.slice(0, 16).map(function(r){
+      var t = String(r[0]), k = t.indexOf(' — ');
+      var short = k > 0 ? t.slice(0, k) : t;
+      if (short.indexOf('Memo: ') === 0) short = short.slice(6);
+      return [short, r[1], r[2], r[3]];
+    });
+  }
+
+  function renderPrint(M, stackHtml, utilHtmlStr){
+    if (!$('pr-meta')) return;
+    if (!M.ok){
+      setText('pr-meta', 'Check the inputs'); return;
+    }
+    setText('pr-meta', ints(M.inp.scriptsPerDay) + ' scripts a day · ' + ints(M.scripts) + ' scripts a month · ' +
+      usd(M.totalRevenue, 2) + ' revenue · ' + p1(M.operatingMarginPct, 2) + ' operating margin · ' + M.verdict.pill);
+    function rowsToHtml(rows){
+      return rows.map(function(r){ return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+    }
+    setHtml('pr-in', rowsToHtml(printInputRows(M)));
+    setHtml('pr-out', rowsToHtml(printOutputRows(M)));
+    setText('pr-verdict', M.verdict.pill + ' — ' + gateText(M));
+    setHtml('pr-stack', stackHtml);
+    setHtml('pr-seq', utilHtmlStr);
+    var led = '', lad = '', unit = '', lev = '', chk = '';
+    printLedgerRows(M).forEach(function(r){ led += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; });
+    M.ladder.forEach(function(r){
+      lad += '<tr><td>' + esc(usd(r.v, 2)) + '</td><td>' + esc(r.grossProfit != null ? usd(r.grossProfit, 2) : '—') +
+        '</td><td>' + esc(r.revenue != null ? usd(r.revenue, 2) : '—') +
+        '</td><td>' + esc(r.operatingProfit != null ? usd(r.operatingProfit, 2) : '—') + '</td><td>' +
+        (r.yours ? 'YOURS' : (r.clear ? 'CLEAR' : 'SHORT')) + '</td></tr>';
+    });
+    M.unitRows.slice(0, 9).forEach(function(r){ unit += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; });
+    M.levers.forEach(function(r){ lev += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; });
+    (M.checklist || []).forEach(function(c, i){ chk += '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c.tag) + '</b> — ' + esc(c.text) + '</td></tr>'; });
+    setHtml('pr-ledger', led); setHtml('pr-ladder', lad); setHtml('pr-unit', unit); setHtml('pr-lever', lev);
+    setText('pr-fix', M.fix.tag + ' — ' + M.fix.title + ' ' + M.fix.text);
+    setHtml('pr-check', chk);
+  }
+
+  function loadPreset(name){
+    var p = PRESETS[name];
+    if (!p) return;
+    applyConfig(p);
+    highlightPreset(name);
+    render();
+  }
+
+  function loadFromQuery(){
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var p = null, base = 'healthy', changed = false, cfg = {}, k;
+    for (k in PRESETS.healthy) cfg[k] = PRESETS.healthy[k];
+    if (params){
+      p = params.get('p');
+      if (p && PRESETS[p]) { base = p; for (k in PRESETS[base]) cfg[k] = PRESETS[base][k]; }
+      FIELD_IDS.forEach(function(id){
+        if (params.get(id) !== null){
+          var val = parseFloat(params.get(id));
+          if (isFinite(val)) { cfg[id] = val; changed = true; }
+        }
+      });
+    }
+    applyConfig(cfg);
+    highlightPreset(changed ? null : (p && PRESETS[p] ? p : (params && params.get('p') ? null : 'healthy')));
+    render();
+  }
+
+  function init(){
+    var btns = document.querySelectorAll('.preset[data-preset]');
+    for (var i = 0; i < btns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ loadPreset(b.getAttribute('data-preset')); }); })(btns[i]);
+    }
+    FIELD_IDS.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function(){ highlightPreset(null); render(); });
+      el.addEventListener('change', function(){ highlightPreset(null); render(); });
+    });
+    if ($('copy-share')) $('copy-share').addEventListener('click', function(){
+      var u = shareUrl();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', u); } catch (e) {}
+      copyText(u, 'Share link copied — every input is in the URL.');
+    });
+    if ($('copy-csv')) $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the reimbursement ladder and the outputs.'); });
+    if ($('copy-json')) $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
+    if ($('copy-summary')) $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a client note.'); });
+    if ($('print-summary')) $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
+    if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
+    loadFromQuery();
+  }
+
+  window.__auto = {compute: compute, render: render, state: function(){ return LAST; },
+    shareUrl: shareUrl, json: jsonExport, csv: csvExport, summary: summaryMarkdown, loadPreset: loadPreset};
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
