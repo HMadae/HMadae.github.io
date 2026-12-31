@@ -8,6 +8,9 @@
  *   4. Share link built from the current inputs (also for the first-generation tools)
  *   5. CSV download (when the page exposes its own csvExport through window.__tkHook)
  *   6. "Welcome back" restore of the numbers from the last visit
+ *   7. Carry my numbers — hand the shared economic inputs to the next calculator (?tk_carry=)
+ *   8. Printable A vs B Scenario Comparison Report (@media print, only while a comparison is open)
+ *   9. One quiet next-step note to a matching Madae Studio kit after Save / Goal seek / A vs B
  *
  * It never re-implements the page's maths: every number is read from the
  * .stat cards the page already renders, and every input is written into the
@@ -26,6 +29,22 @@
   var MAX_SCEN = 12;
   var HOOK = window.__tkHook || null;
 
+  // The quality-layer pages rewrite the query string on their first render (their own short
+  // field params). The navigation entry still holds the URL the visitor opened, so the carried
+  // payload (?tk_carry=) is read from there and is never lost to that rewrite.
+  function initialSearch() {
+    var live = location.search || "";
+    if (/[?&]tk_carry=/.test(live)) return live;
+    try {
+      var e = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType("navigation") : null;
+      var nm = (e && e[0] && e[0].name) ? String(e[0].name) : "";
+      var i = nm.indexOf("?");
+      if (i >= 0) { var q = nm.slice(i).split("#")[0]; if (q.length > 1) return q; }
+    } catch (err) {}
+    return live;
+  }
+  var INIT_SEARCH = initialSearch();
+
   var root = null, out = null, panel = null;
   var fields = [];
   var busy = false;
@@ -36,6 +55,7 @@
   var lastAB = null;
   var goalSig = null;
   var ADAPTER = null;          // 2차: the two tools that are not the standard #calculator layout
+  var carryInfo = null;        // set after ?tk_carry= was applied: {from, fromName, applied:[{id,before,val}], n, skipped}
   var PANEL_TEXT = {
     kicker: "Your numbers · saved scenarios · A/B · goal seek",
     h: "Save this scenario, compare two, or start from the profit you want",
@@ -333,7 +353,7 @@
     return base + "?tk=" + b64url(JSON.stringify(v)) + (sn ? "&" + sn : "");
   }
   function readTkParam() {
-    var m = /[?&]tk=([^&#]+)/.exec(location.search || "");
+    var m = /[?&]tk=([^&#]+)/.exec(INIT_SEARCH || "");
     if (!m) return null;
     var json = unb64url(m[1]);
     if (!json) return null;
@@ -345,7 +365,7 @@
     } catch (e) { return null; }
   }
   function readSnParam() {
-    var m = /[?&]sn=([^&#]*)/.exec(location.search || "");
+    var m = /[?&]sn=([^&#]*)/.exec(INIT_SEARCH || "");
     if (!m) return "";
     var s = "";
     try { s = decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { s = ""; }
@@ -440,8 +460,36 @@
       ".tk-table{font-size:11.5px}",
       ".tk-acts{white-space:normal}",
       ".tk-act{margin:0 0 0 4px}",
+      ".tk-chip{width:100%}",
       "}",
-      "@media print{.tk-panel{display:none !important}}"
+      ".tk-carry-banner{background:#eef4ef;border-color:#c4dccb;color:#1d3f2c}",
+      ".tk-carry{margin:14px 0 2px;padding-top:12px;border-top:1px solid var(--rule,#dcd9d3)}",
+      ".tk-carry-head{font-family:var(--sans,inherit);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6e6a63);margin:0 0 8px;font-weight:600}",
+      ".tk-chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0}",
+      ".tk-chip{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink,#1c1b1a);border:1px solid var(--rule,#dcd9d3);background:var(--paper,#fff);padding:7px 10px;max-width:100%;min-width:0;line-height:1.35}",
+      ".tk-chip:hover{border-color:var(--accent,#a8432a)}",
+      ".tk-chip-n{font-size:12.5px;font-weight:600;color:var(--ink,#1c1b1a)}",
+      ".tk-chip-v{font-size:11.5px;color:var(--muted,#6e6a63);overflow-wrap:anywhere}",
+      ".tk-next{font-size:11.5px;line-height:1.55;color:var(--muted,#6e6a63);margin:10px 0 0;padding-top:8px;border-top:1px dotted var(--rule,#dcd9d3)}",
+      ".tk-next a{color:var(--accent,#a8432a);text-decoration:underline;text-underline-offset:2px}",
+      ".tk-next b{color:var(--ink-soft,#3a3a40);font-weight:600}",
+      "#tk-print-report{display:none}",
+      "@media print{.tk-panel{display:none !important}",
+      "#print-summary #tk-print-report.tk-on{display:block !important;font-family:var(--sans,Helvetica,Arial,sans-serif);color:#1c1b1a;font-size:9px;line-height:1.4}",
+      "#print-summary.tk-ab-print > *:not(#tk-print-report){display:none !important}",
+      "#print-summary #tk-print-report .tkpr-k{font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:#a8432a;margin:0 0 2px}",
+      "#print-summary #tk-print-report .tkpr-title{font-family:var(--serif,Georgia,serif);font-size:17px;line-height:1.15;margin:0 0 2px;font-weight:400}",
+      "#print-summary #tk-print-report .tkpr-meta{font-size:8.6px;color:#6e6a63;margin:0 0 8px;overflow-wrap:anywhere}",
+      "#print-summary #tk-print-report table{width:100%;border-collapse:collapse;font-size:8.2px;margin:0 0 8px}",
+      "#print-summary #tk-print-report thead{display:table-header-group}",
+      "#print-summary #tk-print-report tr{page-break-inside:avoid}",
+      "#print-summary #tk-print-report th,#print-summary #tk-print-report td{text-align:left;padding:2px 5px;border-bottom:1px solid #dcd9d3;vertical-align:top;font-size:8.2px}",
+      "#print-summary #tk-print-report th{font-size:7.6px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63}",
+      "#print-summary #tk-print-report .num{text-align:right;white-space:nowrap}",
+      "#print-summary #tk-print-report .tkpr-h{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#6e6a63;margin:8px 0 3px;page-break-after:avoid}",
+      "#print-summary #tk-print-report .tkpr-chg{font-size:8.6px;line-height:1.5;margin:0 0 6px;overflow-wrap:anywhere}",
+      "#print-summary #tk-print-report .tkpr-fine{font-size:7.8px;color:#6e6a63;line-height:1.45;margin:6px 0 0}",
+      "}"
     ].join("");
     var st = document.createElement("style");
     st.id = "tk-style"; st.type = "text/css";
@@ -460,6 +508,11 @@
       '  <p class="tk-sub">' + T.sub + '</p>',
       '</div>',
       '<p class="tk-shared tk-hide" id="tk-shared"></p>',
+      '<div class="tk-shared tk-carry-banner tk-hide" id="tk-carry">',
+      '  <span id="tk-carry-txt"></span>',
+      '  <button class="btn btn--ghost btn--sm" type="button" id="tk-carry-reset">Reset to defaults</button>',
+      '  <button class="tk-act" type="button" id="tk-carry-no">Dismiss</button>',
+      '</div>',
       '<div class="tk-resume tk-hide" id="tk-resume">',
       '  <span id="tk-resume-txt"></span>',
       '  <button class="btn btn--ghost btn--sm" type="button" id="tk-resume-btn">Restore my numbers</button>',
@@ -503,6 +556,11 @@
       '  <div id="tk-goal-out"></div>',
       '</div>',
       '<div class="tk-row tk-actions" id="tk-actions"></div>',
+      '<div class="tk-carry tk-hide" id="tk-carry-next">',
+      '  <div class="tk-carry-head">Continue with these numbers →</div>',
+      '  <div class="tk-chips" id="tk-chips"></div>',
+      '</div>',
+      '<p class="tk-next tk-hide" id="tk-next"></p>',
       '<p class="tk-msg" id="tk-msg" role="status" aria-live="polite"></p>'
     ].join("\n");
   }
@@ -540,6 +598,7 @@
 
     $("tk-save").addEventListener("click", onSave);
     $("tk-name").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); onSave(); } });
+    $("tk-name").addEventListener("input", function () { renderCarry(); });
     $("tk-list").addEventListener("click", onListClick);
     $("tk-ab-run").addEventListener("click", runCompare);
     $("tk-goal-run").addEventListener("click", runGoal);
@@ -569,6 +628,11 @@
     if ($("tk-resume-no")) $("tk-resume-no").addEventListener("click", function () {
       $("tk-resume").className = "tk-resume tk-hide";
       ssSet(K_SESS, "1");
+    });
+    if ($("tk-carry-reset")) $("tk-carry-reset").addEventListener("click", onCarryReset);
+    if ($("tk-carry-no")) $("tk-carry-no").addEventListener("click", function () {
+      $("tk-carry").className = "tk-shared tk-carry-banner tk-hide";
+      carryInfo = null;
     });
     if ($("tk-share")) $("tk-share").addEventListener("click", function () {
       var nm = txt($("tk-name").value);
@@ -658,6 +722,7 @@
     renderList();
     buildAbSources();
     msg((replaced ? "Updated " : "Saved ") + "“" + name + "” — it stays in this browser and is here on your next visit." + (ex && ex.skipped ? " The pasted table was too large to keep in this browser, so only the economics were saved — paste the table again after Load." : ""));
+    showNextAsset();
   }
   function onListClick(e) {
     var t = e.target;
@@ -802,6 +867,7 @@
       '<button class="tk-act" style="margin:0" type="button" id="tk-ab-load">Load A into the ' + esc(PANEL_TEXT.noun) + '</button>' +
       '<button class="tk-act" style="margin:0" type="button" id="tk-ab-copy">Copy A/B summary</button>' +
       '<button class="tk-act" style="margin:0" type="button" id="tk-ab-csv">Download A/B CSV</button>' +
+      '<button class="tk-act" style="margin:0" type="button" id="tk-ab-clear">Clear comparison</button>' +
       '</div>' +
       '<p class="tk-note">A = ' + esc(aName) + ".</p>";
     lastAB = { name: aName, rows: abRows, changed: changedAll };
@@ -824,6 +890,15 @@
       var ok = download(SLUG + "-ab.csv", "\ufeff" + abCsv(lastAB), "text/csv;charset=utf-8");
       msg(ok ? "CSV downloaded — " + SLUG + "-ab.csv has A, Now (B) and the delta for every row." : "Download blocked by this browser.", !ok);
     });
+    var clearBtn = $("tk-ab-clear");
+    if (clearBtn) clearBtn.addEventListener("click", function () {
+      lastAB = null; lastA = null;
+      host.innerHTML = "";
+      renderPrintReport();
+      msg("Comparison cleared — printing goes back to this page's own summary.");
+    });
+    renderPrintReport();
+    showNextAsset();
   }
 
   function abSummary(ab) {
@@ -1086,6 +1161,7 @@
           '<p class="tk-res">No value of <b>' + esc(labelOf(fieldEl)) + '</b> between ' + esc(fmtStep(lo, step)) + ' and ' + esc(fmtStep(hi, step)) + ' gets <b>' + esc(sample.label) + '</b> to ' + esc(fmtMetric(target, curSample)) + '. The closest it gets is <b>' + esc(bestTxt) + '</b>.</p>' +
           (levHtml ? '<p class="tk-note">This input does not move the result enough. These do — click one to solve with it:</p>' + levHtml : '<p class="tk-note">None of the inputs on this page moves that result on its own — try another result or target.</p>');
       }
+      showNextAsset();
     } catch (e) {
       busy = false;
       try { fieldEl.value = origStr; fire(fieldEl); } catch (e2) {}
@@ -1104,6 +1180,7 @@
     var ex = readExtra();
     if (ex) o.extra = ex;
     lsSet(K_LAST, JSON.stringify(o));
+    renderCarry();
   }
   function scheduleSave() { if (busy) return; if (saveTimer) clearTimeout(saveTimer); saveTimer = setTimeout(saveLast, 500); }
 
@@ -1115,7 +1192,7 @@
       if (!qs) return;
       var parts = qs.split("&").filter(function (kv) {
         var k = kv.split("=")[0];
-        return kv && k !== "tk" && k !== "sn";
+        return kv && k !== "tk" && k !== "sn" && k !== "tk_carry";
       });
       history.replaceState(null, "", location.pathname + (parts.length ? "?" + parts.join("&") : "") + (location.hash || ""));
     } catch (e) {}
@@ -1141,6 +1218,11 @@
       stripShareParams();
       return;
     }
+    var carry = readCarryParam();
+    if (carry) {
+      if (hasFieldParams()) stripShareParams();   // a shared ?field=value link outranks a carried payload
+      else { applyCarry(carry); return; }
+    }
     if (sn) { showShared(sn); stripShareParams(); return; }   // a shared ?id=value link (quality-layer pages hydrate themselves)
     // A page that hydrated from a shared link (?id=value) or writes its own state into the
     // URL has already set the inputs; the banner below only offers the last visit when it
@@ -1159,6 +1241,202 @@
     var had = (n ? n + " different number" + (n === 1 ? "" : "s") : "") + (n && tableDiff ? " and a pasted table" : (tableDiff ? "a pasted table" : ""));
     $("tk-resume-txt").textContent = "Welcome back — on " + fmtWhen(last.at) + " you had " + had + " on this " + PANEL_TEXT.noun + ".";
     $("tk-resume").className = "tk-resume";
+  }
+
+  // ------------------------------------------------------------------ v3: carry my numbers to the next tool
+  function cLabel(c) { return (CONCEPTS[c] && CONCEPTS[c][0]) || c; }
+  function numText(v) {
+    if (!isFinite(v)) return "—";
+    var a = Math.abs(v);
+    var s = (Math.abs(a - Math.round(a)) < 1e-9) ? fmtAbs(a, 0) : fmtAbs(a, 2).replace(/0+$/, "").replace(/\.$/, "");
+    return (v < 0 ? "−" : "") + s;
+  }
+  function fmtCarry(c, raw) {
+    var p = parseNum(raw);
+    if (!p) return String(raw);
+    var kind = (CONCEPTS[c] && CONCEPTS[c][1]) || "num";
+    if (kind === "pct") return numText(p.v) + "%";
+    if (kind === "x") return numText(p.v) + "×";
+    if (kind === "count") return numText(p.v);
+    if (kind === "count_mo") return numText(p.v) + "/mo";
+    if (kind === "money_mo") return "$" + numText(p.v) + "/mo";
+    return "$" + numText(p.v);
+  }
+  function carryMap() { var t = CARRY[SLUG]; return t ? t[1] : null; }
+  function currentCarry() {
+    var map = carryMap(); if (!map) return null;
+    var outObj = {};
+    for (var c in map) {
+      if (!Object.prototype.hasOwnProperty.call(map, c)) continue;
+      var el = document.getElementById(map[c]);
+      if (!el || !isField(el)) continue;
+      if (((el.getAttribute("type") || "").toLowerCase()) !== "number") continue;
+      if (!parseNum(el.value)) continue;
+      outObj[c] = String(el.value);
+    }
+    return outObj;
+  }
+  function carryPayload(from, vals, only) {
+    var c = {};
+    for (var k in vals) if (Object.prototype.hasOwnProperty.call(vals, k) && (!only || only.indexOf(k) >= 0)) c[k] = vals[k];
+    return b64url(JSON.stringify({ v: 1, from: from, c: c }));
+  }
+  function renderCarry() {
+    var host = $("tk-chips"), wrap = $("tk-carry-next");
+    if (!host || !wrap) return;
+    var t = CARRY[SLUG];
+    if (!t) { wrap.className = "tk-carry tk-hide"; return; }
+    var mine = currentCarry() || {};
+    var sn = txt($("tk-name") ? $("tk-name").value : "");
+    var html = "", nxt = t[2] || [];
+    for (var i = 0; i < nxt.length; i++) {
+      var ns = nxt[i], nt = CARRY[ns];
+      if (!nt) continue;
+      var shared = [], bits = [];
+      for (var c in nt[1]) {
+        if (Object.prototype.hasOwnProperty.call(nt[1], c) && mine[c] !== undefined) {
+          shared.push(c); bits.push(cLabel(c) + " " + fmtCarry(c, mine[c]));
+        }
+      }
+      if (!shared.length) continue;
+      var shown = bits.length > 4 ? bits.slice(0, 4).join(" · ") + " +" + (bits.length - 4) + " more" : bits.join(" · ");
+      var url = ns + ".html?tk_carry=" + carryPayload(SLUG, mine, shared) + (sn ? "&" + snSuffix(sn) : "");
+      html += '<a class="tk-chip" data-next="' + esc(ns) + '" href="' + esc(url) + '"><span class="tk-chip-n">' + esc(nt[0]) + ' →</span><span class="tk-chip-v">' + esc(shown) + "</span></a>";
+    }
+    if (!html) { host.innerHTML = ""; wrap.className = "tk-carry tk-hide"; return; }
+    host.innerHTML = html;
+    wrap.className = "tk-carry";
+  }
+  function readCarryParam() {
+    var m = /[?&]tk_carry=([^&#]+)/.exec(INIT_SEARCH || "");
+    if (!m) return null;
+    var json = unb64url(m[1]);
+    if (!json) return null;
+    try {
+      var o = JSON.parse(json);
+      if (!o || typeof o !== "object" || !o.c || typeof o.c !== "object") return null;
+      return { from: String(o.from || ""), c: o.c };
+    } catch (e) { return null; }
+  }
+  function hasFieldParams() {
+    var qs = String(INIT_SEARCH || "").replace(/^\?/, "");
+    if (!qs) return false;
+    var parts = qs.split("&");
+    for (var i = 0; i < parts.length; i++) {
+      var k = parts[i].split("=")[0] || "";
+      try { k = decodeURIComponent(k.replace(/\+/g, " ")); } catch (e) {}
+      if (!k) continue;
+      if (k === "tk" || k === "sn" || k === "tk_carry") continue;
+      if (/^utm_/i.test(k) || /^(ref|source|fbclid|gclid)$/i.test(k)) continue;
+      return true;
+    }
+    return false;
+  }
+  function applyCarry(carry) {
+    var map = carryMap();
+    var src = CARRY[carry.from];
+    var srcName = src ? src[0] : (carry.from || "the previous calculator");
+    var applied = [], bits = [], skipped = 0;
+    if (map) {
+      for (var c in map) {
+        if (!Object.prototype.hasOwnProperty.call(map, c)) continue;
+        if (carry.c[c] === undefined) continue;
+        var el = document.getElementById(map[c]);
+        if (!el || !isField(el)) continue;
+        if (((el.getAttribute("type") || "").toLowerCase()) !== "number") continue;
+        var p = parseNum(carry.c[c]);
+        if (!p) { skipped++; continue; }
+        var lo = parseFloat(el.getAttribute("min")), hi = parseFloat(el.getAttribute("max"));
+        if ((isFinite(lo) && p.v < lo - 1e-9) || (isFinite(hi) && p.v > hi + 1e-9)) { skipped++; continue; }
+        applied.push({ id: el.id, before: String(el.value), val: String(carry.c[c]) });
+        bits.push(cLabel(c) + " " + fmtCarry(c, carry.c[c]));
+      }
+    }
+    if (!applied.length) { stripShareParams(); return; }
+    busy = true;
+    for (var i = 0; i < applied.length; i++) setValue(document.getElementById(applied[i].id), applied[i].val, true);
+    busy = false;
+    carryInfo = { from: carry.from, fromName: srcName, applied: applied, n: applied.length, skipped: skipped };
+    var banner = $("tk-carry");
+    if (banner) {
+      $("tk-carry-txt").textContent = "Carried " + applied.length + " number" + (applied.length === 1 ? "" : "s") + " from " + srcName + ": " + bits.join(" · ") + "." + (skipped ? " (" + skipped + " skipped — out of range here.)" : "");
+      banner.className = "tk-shared tk-carry-banner";
+    }
+    var sn = readSnParam();
+    if (sn) { var nEl = $("tk-name"); if (nEl && !nEl.value) nEl.value = sn; }
+    stripShareParams();
+    scheduleSave();
+    renderCarry();
+  }
+  function onCarryReset() {
+    if (!carryInfo) return;
+    busy = true;
+    for (var i = 0; i < carryInfo.applied.length; i++) {
+      var el = document.getElementById(carryInfo.applied[i].id);
+      if (el) setValue(el, carryInfo.applied[i].before, true);
+    }
+    busy = false;
+    carryInfo = null;
+    var banner = $("tk-carry");
+    if (banner) banner.className = "tk-shared tk-carry-banner tk-hide";
+    scheduleSave();
+    renderCarry();
+    msg("Reset to the calculator's defaults.");
+  }
+
+  // ------------------------------------------------------------------ v3: printable A vs B Scenario Comparison Report
+  function printSection() { return document.querySelector("section#print-summary"); }
+  function renderPrintReport() {
+    var ps = printSection();
+    if (!ps) return;
+    var el = document.getElementById("tk-print-report");
+    if (!el) {
+      el = document.createElement("section");
+      el.id = "tk-print-report";
+      el.className = "tk-print-report";
+      ps.appendChild(el);
+    }
+    if (!lastAB) {
+      el.className = "tk-print-report";
+      el.innerHTML = "";
+      ps.className = txt(String(ps.className || "").replace(/\btk-ab-print\b/g, ""));
+      return;
+    }
+    var t = CARRY[SLUG];
+    var h1 = document.querySelector("h1");
+    var name = t ? t[0] : (h1 ? txt(h1.textContent) : document.title);
+    var rows = "";
+    for (var i = 0; i < lastAB.rows.length; i++) {
+      var r = lastAB.rows[i];
+      rows += "<tr><td>" + esc(r.label) + '</td><td class="num">' + esc(r.a) + '</td><td class="num">' + esc(r.b) + '</td><td class="num">' + esc(r.d) + "</td></tr>";
+    }
+    var chg = lastAB.changed && lastAB.changed.length ? esc(lastAB.changed.join(" · ")) : "None — A and Now (B) have the same inputs.";
+    var url = location.host + location.pathname;
+    el.innerHTML =
+      '<p class="tkpr-k">Madae Studio · Scenario Comparison Report</p>' +
+      '<p class="tkpr-title">' + esc(name) + '</p>' +
+      '<p class="tkpr-meta">Scenario A: ' + esc(lastAB.name) + " · Now (B): the numbers on screen when this report was printed · " + esc(fmtWhen(new Date().toISOString())) + " · " + esc(url) + "</p>" +
+      '<table><thead><tr><th>Metric</th><th class="num">A</th><th class="num">Now (B)</th><th class="num">Δ B − A</th></tr></thead><tbody>' + rows + "</tbody></table>" +
+      '<p class="tkpr-h">Inputs changed (' + (lastAB.changed ? lastAB.changed.length : 0) + ")</p>" +
+      '<p class="tkpr-chg">' + chg + "</p>" +
+      '<p class="tkpr-fine">A = ' + esc(lastAB.name) + ". B = the numbers on screen at print time. Printed from " + esc(url) + " — Clear comparison to print the page’s own summary again. Madae Studio · hmadae.github.io</p>";
+    el.className = "tk-print-report tk-on";
+    if (!/\btk-ab-print\b/.test(ps.className)) ps.className = (String(ps.className || "") + " tk-ab-print").replace(/^\s+/, "");
+  }
+
+  // ------------------------------------------------------------------ v3: one quiet next-step note
+  var nextAssetShown = false;
+  function showNextAsset() {
+    var el = $("tk-next");
+    if (!el) return;
+    var t = CARRY[SLUG];
+    var key = t ? t[3] : null;
+    var a = key && ASSETS[key];
+    if (!a) { el.className = "tk-next tk-hide"; return; }
+    if (nextAssetShown) return;
+    nextAssetShown = true;
+    el.innerHTML = 'If you want this in one workbook: <a href="' + esc(a[0]) + '" data-asset="' + esc(key) + '"><b>' + esc(a[1]) + "</b></a> — " + esc(a[2]) + " (" + esc(a[3]) + ").";
+    el.className = "tk-next";
   }
 
   // ------------------------------------------------------------------ adapters (2차: the two tools that are not #calculator layouts)
@@ -1243,6 +1521,16 @@
     buildGoalOptions();
   }
 
+  // -------------------------------------------------------------- v3 data (generated by toolkit_v3_data.py)
+  // Concepts: same economic meaning and unit on every tool that carries them.
+  // [label, unit kind] — money | pct | x | money_mo | count | count_mo
+  var CONCEPTS = {"aov":["Order value","money"],"price":["Price","money"],"cogs_unit":["Unit cost","money"],"cac":["CAC","money"],"cpc":["CPC","money"],"margin":["Margin","pct"],"cogs_pct":["COGS","pct"],"fee_pct":["Card fee","pct"],"return_pct":["Return rate","pct"],"cvr":["CVR","pct"],"target_profit":["Target profit","pct"],"churn_mo":["Monthly churn","pct"],"food_cost":["Food cost","pct"],"roas":["ROAS","x"],"ad_spend_mo":["Ad spend","money_mo"],"orders_mo":["Orders","count_mo"],"list_size":["List size","count"]};
+  // One matching Madae Studio asset per domain: [href, name, one line, price]
+  var ASSETS = {"profitOS":["../products/ad-profit-os.html","Ad Profit OS","a 12-tab Google Sheets profit dashboard that turns these numbers into SCALE / KEEP / CUT per campaign","$29"],"creativeAuto":["../products/creative-test-autopilot.html","Creative Test Autopilot","KILL / KEEP / SCALE per creative from your Meta export, with a fatigue swap date","$29"],"lpCro":["../products/shopify-meta-lp-cro-kit.html","Shopify & Meta LP CRO Kit","a 36-point page audit, revenue-at-stake math and a 16-test A/B backlog","$49"],"auditKit":["../products/ad-account-audit-report-kit.html","Ad Account Audit Report Kit","a 36-point Meta + Google audit, waste finder and 18-action 90-day roadmap","$69"],"teardown":["../products/competitor-ad-teardown-kit.html","Competitor Ad Teardown Kit","three competitors' Meta ads, Google creatives and Shopify products scored by days live","$39"],"retentionOS":["../products/retention-ltv-os.html","Retention & LTV Email/SMS Profit OS","nine flow verdicts, 13-week list health and cohort LTV in one workbook","$29"],"ugcOS":["../products/ugc-influencer-seeding-os.html","UGC & Influencer Seeding OS","a 60-creator pipeline, usage rights and whitelisting ROAS tracker","$29"],"reportKit":["../products/white-label-client-report-kit.html","White-Label Client Report Kit","paste exports, get a 3-page white-label report and a 5-bullet client email","$39"],"starter":["../products/ad-math-audit-starter-pack.html","Ecommerce Ad Math & Audit Starter Pack","an Excel unit-economics and ROAS tracker, an ad-test planner and a 12-block store audit","$12"],"checklist":["../free-ecommerce-growth-checklist.html","E-commerce Growth Checklist","a free 9-page product-page diagnostic — score the page before the next ad dollar","free"],"actorYT":["../tools/youtube-creator-analyzer.html","YouTube Creator Analyzer","a free Apify actor that turns thirty videos of a channel into one table","free"],"actorMeta":["../tools/meta-ad-library-analyzer.html","Meta Ad Library Analyzer","a free Apify actor that turns a competitor's live ads into a table","free"],"supportguard":["../tools/supportguard.html","SupportGuard","a free Chrome extension that drafts support escalations from the chat","free"]};
+  // slug -> [display name, {concept: fieldId}, [next slugs], asset key or null]
+  var CARRY = {"roas-breakeven-calculator":["ROAS & break-even calculator",{"price":"price","cogs_unit":"cogs","fee_pct":"fee","return_pct":"ret","target_profit":"target","roas":"roas"},["discount-bundle-ltv-calculator","return-rate-refund-calculator","payment-fee-chargeback-calculator"],"profitOS"],"ad-test-budget-calculator":["Ad test budget calculator",{"ad_spend_mo":"spend","aov":"aov","margin":"margin","cvr":"cvr","cpc":"cpc"},["meta-ads-scaling-pacing-calculator","landing-page-cro-checker","creative-win-rate-hit-rate-planner"],"creativeAuto"],"ad-account-audit":["Ad account audit",{"aov":"aov","margin":"margin","return_pct":"ret"},["ad-spend-allocation-optimizer","roas-breakeven-calculator","cpa-spike-diagnoser"],"auditKit"],"discount-bundle-ltv-calculator":["Discount, bundle & LTV:CAC calculator",{"price":"price","cogs_unit":"cogs","fee_pct":"fee","return_pct":"ret","roas":"roasnow","cac":"cac","target_profit":"target"},["retention-ltv-payback-calculator","roas-breakeven-calculator","referral-program-cac-calculator"],"profitOS"],"creative-fatigue-calculator":["Creative fatigue & frequency calculator",{"aov":"aov","margin":"margin"},["creative-hook-thumbstop-analyzer","ad-test-budget-calculator","creative-win-rate-hit-rate-planner"],"creativeAuto"],"ad-utm-naming-builder":["Ad UTM & creative naming builder",{},["attribution-discrepancy-checker","landing-page-cro-checker","roas-breakeven-calculator"],"reportKit"],"subscription-runway-calculator":["Subscription spend & runway calculator",{},["yearend-tax-2026"],null],"landing-page-cro-checker":["Landing page CRO checker",{"cvr":"cvr","aov":"aov","cpc":"cpc","margin":"margin"},["creative-hook-thumbstop-analyzer","google-ads-search-waste-negative-keyword-calculator","ad-test-budget-calculator"],"lpCro"],"attribution-discrepancy-checker":["Meta vs GA4 attribution checker",{"margin":"margin","target_profit":"target"},["incremental-lift-holdout-calculator","roas-breakeven-calculator","cpa-spike-diagnoser"],"profitOS"],"influencer-seeding-roi-calculator":["UGC & influencer seeding ROI calculator",{"cogs_unit":"cogs","cvr":"cvr","aov":"aov","margin":"gm"},["creative-hook-thumbstop-analyzer","product-sampling-trial-to-paid-cac-payback-calculator","retention-ltv-payback-calculator"],"ugcOS"],"creative-hook-thumbstop-analyzer":["Creative hook & thumbstop analyzer",{"aov":"aov","margin":"gm"},["creative-fatigue-calculator","ad-test-budget-calculator","meta-ads-scaling-pacing-calculator"],"creativeAuto"],"cpa-spike-diagnoser":["CPA spike & funnel diagnoser",{},["meta-ads-scaling-pacing-calculator","creative-fatigue-calculator","landing-page-cro-checker"],"creativeAuto"],"meta-ads-scaling-pacing-calculator":["Meta Ads scaling & pacing calculator",{"aov":"aov","margin":"cmr","ad_spend_mo":"mb"},["ad-spend-allocation-optimizer","creative-hook-thumbstop-analyzer","creative-fatigue-calculator"],"profitOS"],"creative-win-rate-hit-rate-planner":["Creative win-rate & hit-rate planner",{},["creative-fatigue-calculator","ad-test-budget-calculator","creative-hook-thumbstop-analyzer"],"creativeAuto"],"incremental-lift-holdout-calculator":["Incremental lift & holdout calculator",{"aov":"aov","margin":"margin"},["attribution-discrepancy-checker","meta-ads-scaling-pacing-calculator","landing-page-cro-checker"],"profitOS"],"retention-ltv-payback-calculator":["Retention, LTV & payback calculator",{"aov":"aov","margin":"margin","cac":"cac","churn_mo":"churn","list_size":"list"},["discount-bundle-ltv-calculator","email-sms-send-cadence-fatigue-calculator","referral-program-cac-calculator"],"retentionOS"],"competitor-ad-gap-calculator":["Competitor ad gap calculator",{},["creative-hook-thumbstop-analyzer","ad-account-audit","creative-win-rate-hit-rate-planner"],"teardown"],"agency-client-profit-calculator":["Agency client profit & retainer calculator",{},["staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator","b2b-sdr-outbound-economics-quota-capacity-calculator","field-service-contract-rate-utilization-truck-roll-calculator"],"reportKit"],"ad-spend-allocation-optimizer":["Ad spend allocation optimizer",{"aov":"aov","margin":"marginPct","ad_spend_mo":"budget"},["meta-ads-scaling-pacing-calculator","creative-hook-thumbstop-analyzer","ad-test-budget-calculator"],"profitOS"],"free-shipping-threshold-calculator":["Free shipping threshold calculator",{"aov":"aov","margin":"marginPct","orders_mo":"orders"},["payment-fee-chargeback-calculator","return-rate-refund-calculator","discount-bundle-ltv-calculator"],"checklist"],"return-rate-refund-calculator":["Return rate & refund cost calculator",{"orders_mo":"orders","aov":"aov","margin":"marginPct","ad_spend_mo":"adSpend","return_pct":"returnRate"},["payment-fee-chargeback-calculator","inventory-cash-cycle-calculator","free-shipping-threshold-calculator"],"profitOS"],"brand-search-cannibalization-calculator":["Brand search cannibalization calculator",{"ad_spend_mo":"budget","aov":"aov","margin":"marginPct"},["google-ads-search-waste-negative-keyword-calculator","landing-page-cro-checker","attribution-discrepancy-checker"],"profitOS"],"payment-fee-chargeback-calculator":["Payment fee & chargeback calculator",{"orders_mo":"orders","aov":"aov","margin":"marginPct","fee_pct":"feePct"},["return-rate-refund-calculator","free-shipping-threshold-calculator","discount-bundle-ltv-calculator"],"profitOS"],"inventory-cash-cycle-calculator":["Inventory & cash cycle calculator",{"orders_mo":"orders","aov":"aov","cogs_pct":"cogsPct","ad_spend_mo":"adSpend"},["return-rate-refund-calculator","wholesale-net-terms-factoring-calculator","payment-fee-chargeback-calculator"],"profitOS"],"affiliate-commission-margin-calculator":["Affiliate commission & CAC calculator",{"aov":"aov","cogs_pct":"cogsPct","return_pct":"returnPct","cac":"paidCac"},["referral-program-cac-calculator","discount-bundle-ltv-calculator","payment-fee-chargeback-calculator"],"ugcOS"],"wholesale-net-terms-factoring-calculator":["Wholesale net-terms & factoring calculator",{"orders_mo":"orders","aov":"aov","cogs_pct":"cogsPct"},["inventory-cash-cycle-calculator","payment-fee-chargeback-calculator","wholesale-linesheet-distributor-margin-msrp-calculator"],"starter"],"failed-payment-recovery-dunning-calculator":["Failed payment recovery calculator",{"margin":"marginPct"},["retention-ltv-payback-calculator","sms-whatsapp-abandoned-cart-recovery-calculator","saas-usage-commit-overage-breakage-margin-calculator"],"retentionOS"],"referral-program-cac-calculator":["Referral program CAC calculator",{"aov":"aov","margin":"marginPct","cac":"paidCac"},["retention-ltv-payback-calculator","affiliate-commission-margin-calculator","discount-bundle-ltv-calculator"],"retentionOS"],"amazon-fba-fee-tacos-margin-calculator":["Amazon FBA fee & TACoS calculator",{"price":"price","cogs_unit":"cogs","orders_mo":"monthlyUnits","return_pct":"returnPct","ad_spend_mo":"ppcSpend"},["payment-fee-chargeback-calculator","packaging-dim-weight-freight-cube-calculator","return-rate-refund-calculator"],"profitOS"],"google-ads-search-waste-negative-keyword-calculator":["Google Ads search waste calculator",{"ad_spend_mo":"monthlySpend","cpc":"cpc","cvr":"cvrPct","aov":"aov","margin":"marginPct"},["landing-page-cro-checker","brand-search-cannibalization-calculator","ad-test-budget-calculator"],"auditKit"],"email-sms-send-cadence-fatigue-calculator":["Email & SMS cadence calculator",{"list_size":"listSize"},["retention-ltv-payback-calculator","sms-whatsapp-abandoned-cart-recovery-calculator","failed-payment-recovery-dunning-calculator"],"retentionOS"],"crowdfunding-preorder-fulfilment-cash-flow-calculator":["Crowdfunding fulfilment cash flow calculator",{"cogs_unit":"cogs","fee_pct":"paymentPct"},["packaging-dim-weight-freight-cube-calculator","payment-fee-chargeback-calculator","inventory-cash-cycle-calculator"],"starter"],"wholesale-linesheet-distributor-margin-msrp-calculator":["Wholesale line-sheet & MSRP calculator",{"cogs_unit":"cogs"},["retail-slotting-fee-shelf-velocity-payback-calculator","wholesale-net-terms-factoring-calculator","channel-partner-rebate-mdf-co-op-fund-roi-calculator"],"starter"],"packaging-dim-weight-freight-cube-calculator":["Packaging DIM weight & freight calculator",{"price":"price","cogs_unit":"unitCost","orders_mo":"orders"},["free-shipping-threshold-calculator","amazon-fba-fee-tacos-margin-calculator","payment-fee-chargeback-calculator"],"checklist"],"webinar-live-shopping-product-drop-funnel-calculator":["Webinar & product-drop funnel calculator",{"price":"listPrice"},["discount-bundle-ltv-calculator","roas-breakeven-calculator","landing-page-cro-checker"],"lpCro"],"podcast-youtube-sponsorship-cpm-brand-deal-calculator":["Podcast & YouTube sponsorship calculator",{"aov":"aov","cogs_unit":"cogs"},["influencer-seeding-roi-calculator","creative-hook-thumbstop-analyzer","billboard-ooh-campaign-roi-calculator"],"actorYT"],"pop-up-shop-trade-show-booth-roi-calculator":["Pop-up shop & trade-show ROI calculator",{"aov":"aov","cogs_pct":"cogsPct"},["direct-mail-catalog-postcard-drop-roi-calculator","billboard-ooh-campaign-roi-calculator","free-shipping-threshold-calculator"],"checklist"],"pod-apparel-size-curve-returns-liquidation-calculator":["Pod apparel size-curve calculator",{"price":"retailPrice","cogs_unit":"unitCost","return_pct":"returnRate"},["return-rate-refund-calculator","packaging-dim-weight-freight-cube-calculator","amazon-fba-fee-tacos-margin-calculator"],"checklist"],"support-cost-per-ticket-ai-deflection-csat-calculator":["Support cost per ticket calculator",{"orders_mo":"orders"},["return-rate-refund-calculator","loyalty-points-liability-breakage-redemption-margin-calculator","retention-ltv-payback-calculator"],"supportguard"],"loyalty-points-liability-breakage-redemption-margin-calculator":["Loyalty points liability calculator",{"orders_mo":"orders","aov":"aov","margin":"marginRate"},["discount-bundle-ltv-calculator","referral-program-cac-calculator","retention-ltv-payback-calculator"],"retentionOS"],"b2b-sdr-outbound-economics-quota-capacity-calculator":["B2B SDR outbound economics calculator",{"margin":"marginRate"},["saas-onboarding-implementation-payback-calculator","saas-usage-commit-overage-breakage-margin-calculator","agency-client-profit-calculator"],"starter"],"sms-whatsapp-abandoned-cart-recovery-calculator":["SMS & WhatsApp cart recovery calculator",{"aov":"aov","margin":"marginRate"},["email-sms-send-cadence-fatigue-calculator","retention-ltv-payback-calculator","return-rate-refund-calculator"],"retentionOS"],"product-sampling-trial-to-paid-cac-payback-calculator":["Product sampling CAC payback calculator",{"aov":"aov","margin":"marginRate"},["influencer-seeding-roi-calculator","retention-ltv-payback-calculator","referral-program-cac-calculator"],"ugcOS"],"extended-warranty-plan-attachment-claim-reserve-calculator":["Extended warranty plan calculator",{},["return-rate-refund-calculator","loyalty-points-liability-breakage-redemption-margin-calculator","gift-card-breakage-redemption-liability-calculator"],"starter"],"channel-partner-rebate-mdf-co-op-fund-roi-calculator":["Channel partner rebate & MDF calculator",{"margin":"grossMargin"},["wholesale-linesheet-distributor-margin-msrp-calculator","wholesale-net-terms-factoring-calculator","agency-client-profit-calculator"],"starter"],"saas-usage-commit-overage-breakage-margin-calculator":["SaaS usage commit & overage calculator",{"fee_pct":"paymentFeeRate"},["saas-onboarding-implementation-payback-calculator","failed-payment-recovery-dunning-calculator","retention-ltv-payback-calculator"],"starter"],"direct-mail-catalog-postcard-drop-roi-calculator":["Direct-mail catalog ROI calculator",{"aov":"aov","margin":"productMargin","fee_pct":"paymentFeeRate"},["billboard-ooh-campaign-roi-calculator","pop-up-shop-trade-show-booth-roi-calculator","roas-breakeven-calculator"],"checklist"],"third-party-delivery-commission-menu-markup-profit-calculator":["Third-party delivery commission calculator",{"food_cost":"foodCostPct"},["restaurant-prime-cost-seat-turn-break-even-covers-calculator","free-shipping-threshold-calculator","payment-fee-chargeback-calculator"],"starter"],"franchise-royalty-ad-fund-franchisee-payback-calculator":["Franchise royalty & payback calculator",{"aov":"avgTicket","cogs_pct":"cogsPct","fee_pct":"cardFeePct"},["restaurant-prime-cost-seat-turn-break-even-covers-calculator","payment-fee-chargeback-calculator","hair-salon-barbershop-cost-margin-calculator"],"starter"],"billboard-ooh-campaign-roi-calculator":["Billboard & OOH campaign ROI calculator",{"aov":"avgOrder","margin":"marginPct"},["direct-mail-catalog-postcard-drop-roi-calculator","pop-up-shop-trade-show-booth-roi-calculator","podcast-youtube-sponsorship-cpm-brand-deal-calculator"],"starter"],"gift-card-breakage-redemption-liability-calculator":["Gift card breakage calculator",{"margin":"marginPct","fee_pct":"payFeePct"},["loyalty-points-liability-breakage-redemption-margin-calculator","payment-fee-chargeback-calculator","discount-bundle-ltv-calculator"],"retentionOS"],"saas-onboarding-implementation-payback-calculator":["SaaS onboarding payback calculator",{"margin":"marginPct"},["b2b-sdr-outbound-economics-quota-capacity-calculator","retention-ltv-payback-calculator","saas-usage-commit-overage-breakage-margin-calculator"],"retentionOS"],"field-service-contract-rate-utilization-truck-roll-calculator":["Field service contract rate calculator",{},["auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator","commercial-cleaning-contract-pricing-production-rate-margin-calculator","staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator"],"starter"],"trucking-cost-per-mile-deadhead-break-even-rate-calculator":["Trucking cost per mile calculator",{},["field-service-contract-rate-utilization-truck-roll-calculator","auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator","vending-machine-route-product-cost-commission-margin-calculator"],"starter"],"commercial-cleaning-contract-pricing-production-rate-margin-calculator":["Commercial cleaning contract calculator",{},["field-service-contract-rate-utilization-truck-roll-calculator","staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator","auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator"],"starter"],"hair-salon-barbershop-cost-margin-calculator":["Hair salon & barbershop cost calculator",{"fee_pct":"cardFeePct"},["day-spa-massage-studio-cost-margin-calculator","pet-grooming-boarding-salon-cost-margin-calculator","tutoring-learning-center-cost-margin-calculator"],"starter"],"tutoring-learning-center-cost-margin-calculator":["Tutoring center cost calculator",{"fee_pct":"cardFeePct"},["day-spa-massage-studio-cost-margin-calculator","hair-salon-barbershop-cost-margin-calculator","pet-grooming-boarding-salon-cost-margin-calculator"],"starter"],"day-spa-massage-studio-cost-margin-calculator":["Day spa & massage studio calculator",{"fee_pct":"cardFeePct"},["hair-salon-barbershop-cost-margin-calculator","pet-grooming-boarding-salon-cost-margin-calculator","gym-fitness-studio-membership-churn-ltv-break-even-calculator"],"starter"],"pet-grooming-boarding-salon-cost-margin-calculator":["Pet grooming & boarding calculator",{"fee_pct":"cardFeePct"},["day-spa-massage-studio-cost-margin-calculator","hair-salon-barbershop-cost-margin-calculator","tutoring-learning-center-cost-margin-calculator"],"starter"],"car-wash-tunnel-unlimited-club-cost-margin-calculator":["Car wash tunnel & club calculator",{"fee_pct":"cardFeePct"},["laundromat-utility-cost-per-cycle-rent-margin-calculator","vending-machine-route-product-cost-commission-margin-calculator","self-storage-facility-occupancy-concessions-noi-calculator"],"starter"],"vending-machine-route-product-cost-commission-margin-calculator":["Vending machine route calculator",{"fee_pct":"cashlessFeePct"},["laundromat-utility-cost-per-cycle-rent-margin-calculator","car-wash-tunnel-unlimited-club-cost-margin-calculator","self-storage-facility-occupancy-concessions-noi-calculator"],"starter"],"laundromat-utility-cost-per-cycle-rent-margin-calculator":["Laundromat cost per cycle calculator",{"fee_pct":"cardFeePct"},["car-wash-tunnel-unlimited-club-cost-margin-calculator","vending-machine-route-product-cost-commission-margin-calculator","self-storage-facility-occupancy-concessions-noi-calculator"],"starter"],"independent-pharmacy-reimbursement-dir-fee-front-end-margin-calculator":["Pharmacy reimbursement & margin calculator",{},["restaurant-prime-cost-seat-turn-break-even-covers-calculator","retail-slotting-fee-shelf-velocity-payback-calculator","payment-fee-chargeback-calculator"],"starter"],"print-shop-price-per-thousand-spoilage-press-rate-margin-calculator":["Print shop price-per-1,000 calculator",{},["packaging-dim-weight-freight-cube-calculator","direct-mail-catalog-postcard-drop-roi-calculator","payment-fee-chargeback-calculator"],"starter"],"solar-installer-price-per-watt-cost-per-watt-margin-calculator":["Solar installer price-per-watt calculator",{},["auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator","field-service-contract-rate-utilization-truck-roll-calculator","print-shop-price-per-thousand-spoilage-press-rate-margin-calculator"],"starter"],"staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator":["Staffing agency bill-rate calculator",{},["law-firm-utilization-realization-profit-per-partner-calculator","field-service-contract-rate-utilization-truck-roll-calculator","agency-client-profit-calculator"],"reportKit"],"law-firm-utilization-realization-profit-per-partner-calculator":["Law firm utilization & profit calculator",{},["staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator","dental-chair-utilization-no-show-ppo-write-off-calculator","auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator"],"starter"],"gym-fitness-studio-membership-churn-ltv-break-even-calculator":["Gym & fitness studio membership calculator",{"fee_pct":"cardFeePct","churn_mo":"churnPct"},["retention-ltv-payback-calculator","self-storage-facility-occupancy-concessions-noi-calculator","hair-salon-barbershop-cost-margin-calculator"],"starter"],"self-storage-facility-occupancy-concessions-noi-calculator":["Self-storage occupancy & NOI calculator",{"fee_pct":"cardFeePct"},["gym-fitness-studio-membership-churn-ltv-break-even-calculator","hotel-ota-channel-mix-revpar-break-even-occupancy-calculator","car-wash-tunnel-unlimited-club-cost-margin-calculator"],"starter"],"auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator":["Auto repair shop labor-rate calculator",{},["dental-chair-utilization-no-show-ppo-write-off-calculator","field-service-contract-rate-utilization-truck-roll-calculator","hair-salon-barbershop-cost-margin-calculator"],"starter"],"dental-chair-utilization-no-show-ppo-write-off-calculator":["Dental chair utilization calculator",{},["auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator","law-firm-utilization-realization-profit-per-partner-calculator","hair-salon-barbershop-cost-margin-calculator"],"starter"],"restaurant-prime-cost-seat-turn-break-even-covers-calculator":["Restaurant prime-cost & seat-turn calculator",{"fee_pct":"cardFeePct","food_cost":"foodCostPct"},["third-party-delivery-commission-menu-markup-profit-calculator","franchise-royalty-ad-fund-franchisee-payback-calculator","payment-fee-chargeback-calculator"],"starter"],"hotel-ota-channel-mix-revpar-break-even-occupancy-calculator":["Hotel OTA channel-mix & RevPAR calculator",{},["self-storage-facility-occupancy-concessions-noi-calculator","restaurant-prime-cost-seat-turn-break-even-covers-calculator","car-wash-tunnel-unlimited-club-cost-margin-calculator"],"starter"],"retail-slotting-fee-shelf-velocity-payback-calculator":["Retail slotting-fee & shelf-velocity calculator",{"cogs_unit":"cogs"},["wholesale-linesheet-distributor-margin-msrp-calculator","wholesale-net-terms-factoring-calculator","pop-up-shop-trade-show-booth-roi-calculator"],"checklist"]};
+  var VERSION = "2026-12-31.3";
+
   // ------------------------------------------------------------------ boot
   function boot() {
     ADAPTER = detectAdapter();
@@ -1274,13 +1562,14 @@
     }
     if (ADAPTER && ADAPTER.observe) ADAPTER.observe(function () { if (!busy) refreshGoalOptions(); });
     hydrate();
+    renderCarry();
 
     window.__madaeToolkit = {
-      version: "2026-12-31.2", slug: SLUG, adapter: ADAPTER ? ADAPTER.kind : null,
+      version: VERSION, slug: SLUG, adapter: ADAPTER ? ADAPTER.kind : null,
       fields: function () { return fields.map(function (el) { return el.id; }); },
       getState: getState, applyState: applyState, capture: capture, extra: readExtra,
       scenarios: loadList, shareUrl: function (v, n) { return buildShareUrl(v || getState(), n); },
-      compare: runCompare, goal: runGoal
+      compare: runCompare, goal: runGoal, carry: function () { return carryInfo; }
     };
   }
 
