@@ -2133,15 +2133,15 @@
   }
 
   function summaryMarkdown(){
-    if (!LAST || !LAST.ok) return '# Pet session & student center cost, margin calculator\n\nInputs are out of range.';
+    if (!LAST || !LAST.ok) return '# Tutoring & learning center cost, margin calculator\n\nInputs are out of range.';
     var M = LAST, I = M.inp;
     var L = [];
-    L.push('# Pet session & student center cost, margin calculator — ' + ints(M.inp.sessionsPerDay) + ' tutoring sessions a day');
+    L.push('# Tutoring & learning center cost, margin calculator — ' + ints(M.inp.sessionsPerDay) + ' tutoring sessions a day');
     L.push('');
     L.push('- Inputs: ' + ints(M.inp.sessionsPerDay) + ' tutoring sessions a day · ' + ints(I.daysOpen) + ' days · ' +
       usd(I.sessionRate, 2) + ' a session · supplies ' + usd(I.supplyCostPerSession, 2) + ' a session · ' + ints(I.classrooms) +
       ' classrooms at ' + numg(I.studentsPerClassroom, 2) + ' students × ' + usd(I.monthlyTuition, 2) + ' · class materials cost ' +
-      usd(I.materialsCostPerStudent, 2) + ' a student · card ' + p1(I.cardFeePct, 2) + ' · labor ' + usd(I.tutorPayroll, 0) +
+      usd(I.materialsCostPerStudent, 2) + ' a student · card ' + p1(I.cardFeePct, 2) + ' · tutor payroll ' + usd(I.tutorPayroll, 0) +
       ' · rent ' + usd(I.rent, 0));
     L.push('- Volume: ' + numg(M.monthlySessions, 0) + ' sessions · ' + numg(M.monthlyStudents, 0) +
       ' students · ' + numg(M.totalUnits, 0) + ' paid units · session revenue ' + usd(M.sessionRevenue, 2) +
@@ -2259,7 +2259,7 @@
     renderStat('cost', p1(M.suppliesPct, 2), 'of total revenue · ' + usd(M.supplyCostPerSession, 2) + ' a session', M.g1 ? 'is-good' : 'is-bad');
     renderStat('gm', p1(M.grossMarginPct, 2), usd(M.grossProfit, 2) + ' total GP · ' + usd(M.grossProfitPerUnit, 2) + ' a unit', '');
     renderStat('card', p1(M.cardFeePct, 2), usd(M.cardFees, 2) + ' a month · ' + usd(M.cardFees / M.totalUnits, 2) + ' a unit', M.g3 ? 'is-good' : 'is-bad');
-    renderStat('rev', usd(M.totalRevenue, 2), numg(M.totalUnits, 0) + ' units · ' + usd(M.sessionRevenue, 2) + ' session + ' + usd(M.tuitionRevenue, 2) + ' student', '');
+    renderStat('rev', usd(M.totalRevenue, 2), numg(M.totalUnits, 0) + ' units · ' + usd(M.sessionRevenue, 2) + ' session + ' + usd(M.tuitionRevenue, 2) + ' tuition', '');
     renderStat('ppv', usd(M.profitPerUnit, 2), 'across ' + numg(M.totalUnits, 0) + ' units · ' + usd(M.grossProfitPerUnit, 2) + ' total GP a unit', '');
     renderStat('be', usd(M.breakEvenRate, 2), usd(M.breakEvenRevenue, 2) + ' revenue · ' + numg(M.breakEvenSessions, 2) + ' session sessions', (M.headroomSessions != null && M.headroomSessions >= 0) ? 'is-good' : 'is-bad');
 
@@ -2304,7 +2304,7 @@
       ['Tutoring sessions a day', ints(I.sessionsPerDay)], ['Days open', ints(I.daysOpen)],
       ['Session rate', usd(I.sessionRate, 2)], ['Supply cost a session', usd(I.supplyCostPerSession, 2)],
       ['Classrooms', ints(I.classrooms)], ['Students a classroom', numg(I.studentsPerClassroom, 2)],
-      ['Monthly tuition a student', usd(I.monthlyTuition, 2)], ['Materials cost a student', usd(I.materialsCostPerStudent, 2)],
+      ['Monthly tuition a student', usd(I.monthlyTuition, 2)], ['Class materials cost a student', usd(I.materialsCostPerStudent, 2)],
       ['Card fee', p1(I.cardFeePct, 2)], ['Tutor payroll a month', usd(I.tutorPayroll, 2)],
       ['Rent a month', usd(I.rent, 2)]
     ];
@@ -2412,7 +2412,7 @@
     });
     if ($('copy-csv')) $('copy-csv').addEventListener('click', function(){ copyText(csvExport(), 'CSV copied — the inputs, the ledger, the rate ladder and the outputs.'); });
     if ($('copy-json')) $('copy-json').addEventListener('click', function(){ copyText(jsonExport(), 'JSON copied — inputs, outputs, ladder, gates and checklist together.'); });
-    if ($('copy-summary')) $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a student note.'); });
+    if ($('copy-summary')) $('copy-summary').addEventListener('click', function(){ copyText(summaryMarkdown(), 'Markdown copied — paste it into Slack, Notion or a project note.'); });
     if ($('print-summary')) $('print-summary').addEventListener('click', function(){ if (window.print) window.print(); });
     if (window.addEventListener) window.addEventListener('resize', function(){ render(); });
     loadFromQuery();
