@@ -62,7 +62,7 @@
     <p class="kicker kicker--accent">Tools · $0 calculators and per-result actors</p>
     <h1>Every tool, on one page.</h1>
     <p class="lede" style="margin-top:22px;max-width:70ch">Seventy-five free browser tools for paid-ads and e-commerce arithmetic — break-even ROAS, test budgets, creative fatigue, fees, returns and payback — plus five Apify actors that return public competitor data as rows. Every tool runs on your own numbers: no login, no email, nothing you type leaves the page.</p>
-    <p class="small" style="margin:12px 0 0;max-width:70ch"><strong style="color:var(--ink)">Inside every calculator:</strong> Save a named scenario in this browser, A/B Compare two side by side and print the comparison as a report, Goal seek backwards from a result you want, Carry numbers straight into the next calculator, Share link with every input in the URL, and CSV download that opens in Excel or Google Sheets. A scenario stays in your browser; a shared link opens the page with the numbers filled in, and a carried link opens the next calculator with those numbers already set. Saved scenarios can also be exported as a JSON file and imported on another browser or sent to a colleague.</p>
+    <p class="small" style="margin:12px 0 0;max-width:70ch"><strong style="color:var(--ink)">Inside every calculator:</strong> Save a named scenario in this browser, A/B Compare two side by side and print the comparison as a report, Goal seek backwards from a result you want, Carry numbers straight into the next calculator, Share link with every input in the URL, and CSV download that opens in Excel or Google Sheets. A scenario stays in your browser; a shared link opens the page with the numbers filled in, and a carried link opens the next calculator with those numbers already set. Saved scenarios can also be exported as a JSON file and imported on another browser or sent to a colleague. On this page, tap ★ on a calculator to pin it to the top, and the last five calculators you changed show up under Recent.</p>
     <div class="next-strip" style="margin:26px 0 0">
       <a href="#calculators"><span>01 · Free</span>Seventy-five browser tools — break-even ROAS, test budgets, creative fatigue, fees, returns, payback. No login, nothing installed</a>
       <a href="#actors"><span>02 · Per result</span>Five Apify actors — public data as rows</a>
@@ -81,6 +81,17 @@
 .hub-saved-item:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .hub-saved-n{font-size:11.5px;color:var(--muted);white-space:nowrap}
 .hub-saved-more{font-size:12px;color:var(--muted)}
+.hub-mine{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;border:1px solid var(--rule);background:#fff;padding:10px 16px;margin:0 0 12px;min-width:0}
+.hub-mine-g{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0;max-width:100%}
+.hub-mine-k{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600;flex:0 0 auto}
+.hub-mine-chip{display:inline-block;font-size:12.5px;line-height:1.3;padding:5px 10px;border:1px solid var(--rule);background:var(--cream);color:var(--ink);text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.hub-mine-chip:hover{border-color:var(--accent);color:var(--accent)}
+.hub-mine-note{font-size:11.5px;color:#8f3823;flex-basis:100%;margin:0}
+.tool-tile-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.tool-tile-top .tag{margin-bottom:0}
+.hub-star{font:inherit;font-size:16px;line-height:1;padding:2px 7px 3px;border:1px solid var(--rule);background:#fff;color:#b8b3aa;cursor:pointer;border-radius:0;flex:0 0 auto;-webkit-appearance:none;appearance:none}
+.hub-star:hover{border-color:var(--accent);color:var(--accent)}
+.hub-star[aria-pressed="true"]{color:#b06d12;border-color:#b06d12;background:#fff8e8}
 .hub-finder{border:1px solid var(--rule);background:var(--cream);padding:18px 20px 16px;min-width:0}
 .hub-find-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-width:0}
 .hub-find-lbl{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600;flex:0 0 auto}
@@ -97,12 +108,13 @@
 .hub-chip span{font-size:11px;color:var(--muted);margin-left:3px}
 .hub-chip[aria-pressed="true"] span{color:#b8b3aa}
 .hub-empty{font-size:13.5px;line-height:1.55;color:var(--ink-soft);margin:10px 0 0;overflow-wrap:anywhere}
-@media (max-width:520px){.hub-find-sec{padding:18px 0 0}.hub-finder{padding:14px 14px 13px}.hub-count{margin-left:0;flex-basis:100%}.hub-kbd{display:none}.hub-q{flex-basis:100%}}
+@media (max-width:520px){.hub-find-sec{padding:18px 0 0}.hub-finder{padding:14px 14px 13px}.hub-count{margin-left:0;flex-basis:100%}.hub-kbd{display:none}.hub-q{flex-basis:100%}.hub-mine{padding:10px 12px;gap:8px 14px}}
 @media print{.hub-find-sec{display:none}}
 
 </style>
 <section class="hub-find-sec" id="hub-find" aria-label="Find a tool">
   <div class="wrap">
+    <div class="hub-mine hub-hide" id="hub-mine" role="navigation" aria-label="Pinned and recent calculators"></div>
     <div class="hub-saved hub-hide" id="hub-saved" role="status" aria-live="polite"></div>
     <div class="hub-finder" id="hub-finder" role="search">
       <div class="hub-find-row">
@@ -136,8 +148,11 @@
       <p class="lede">Every calculator answers one question in under a minute: what this order actually leaves, what the next test costs, which creative or keyword to cut, what a fee or a return does to the margin — and the one number to change first (Fix #1). Nothing you type is sent anywhere: no account, no email gate, no cookie.</p>
     </div>
     <div class="tool-grid">
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free calculator · the floor</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="roas-breakeven-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · the floor</div>
+          <button type="button" class="hub-star" data-pin="roas-breakeven-calculator" aria-pressed="false" aria-label="Pin ROAS &amp; break-even calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="roas-breakeven-calculator.html" style="border-bottom:0">ROAS &amp; break-even calculator</a></h3>
         <p class="desc" style="margin-top:12px">Order value, product cost, payment fee, shipping and return rate become contribution margin, break-even ROAS and break-even CPA. Add a profit target and a monthly budget and it returns the ROAS, the orders a month and the profit that budget has to deliver.</p>
         <p class="small tool-meta">Five inputs, three presets, a sensitivity table for returns, cost, shipping, fees and price. CSV export, shareable link.</p>
@@ -148,8 +163,11 @@
           <a class="btn btn--accent" href="roas-breakeven-calculator.html">Open the calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free calculator · the test</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="ad-test-budget-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · the test</div>
+          <button type="button" class="hub-star" data-pin="ad-test-budget-calculator" aria-pressed="false" aria-label="Pin Ad test budget calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="ad-test-budget-calculator.html" style="border-bottom:0">Ad test budget calculator</a></h3>
         <p class="desc" style="margin-top:12px">What one honest ad test costs at your budget: the impressions or clicks each variant needs at 95% confidence and 80% power, the days that takes at your traffic, and the smallest lift your monthly spend can detect at all.</p>
         <p class="small tool-meta">Sample size, duration, cost and minimum detectable effect per variant. CSV and Markdown export.</p>
@@ -160,8 +178,11 @@
           <a class="btn btn--accent" href="ad-test-budget-calculator.html">Open the calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free calculator · the account</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="ad-account-audit">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · the account</div>
+          <button type="button" class="hub-star" data-pin="ad-account-audit" aria-pressed="false" aria-label="Pin Ad account audit" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="ad-account-audit.html" style="border-bottom:0">Ad account audit</a></h3>
         <p class="desc" style="margin-top:12px">Paste an Ads Manager or Google Ads export and get cost per order and ROAS per ad against your own break-even, a cut / keep / scale verdict with the reason, and the wasted spend at the bottom.</p>
         <p class="small tool-meta">CSV or tab-separated paste, up to a few thousand rows. The data never leaves the page.</p>
@@ -172,8 +193,11 @@
           <a class="btn btn--accent" href="ad-account-audit.html">Open the calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="offer" data-cat-label="Offer &amp; checkout">
-        <div class="tag">Free calculator · the offer</div>
+      <article class="tool-tile" data-cat="offer" data-cat-label="Offer &amp; checkout" data-slug="discount-bundle-ltv-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · the offer</div>
+          <button type="button" class="hub-star" data-pin="discount-bundle-ltv-calculator" aria-pressed="false" aria-label="Pin Discount, bundle &amp; LTV:CAC calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="discount-bundle-ltv-calculator.html" style="border-bottom:0">Discount, bundle &amp; LTV:CAC calculator</a></h3>
         <p class="desc" style="margin-top:12px">What a discount, a 2- or 3-unit bundle and a repeat customer actually leave. The break-even ROAS a promotion demands, the deepest extra bundle discount your shipping can carry, the discount where contribution hits zero, and LTV:CAC with payback in months.</p>
         <p class="small tool-meta">Contribution per order and per unit, a discount × bundle matrix, three store presets. CSV export.</p>
@@ -184,8 +208,11 @@
           <a class="btn btn--accent" href="discount-bundle-ltv-calculator.html">Open the calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="creative" data-cat-label="Creative &amp; CRO">
-        <div class="tag">Free calculator · the decay</div>
+      <article class="tool-tile" data-cat="creative" data-cat-label="Creative &amp; CRO" data-slug="creative-fatigue-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · the decay</div>
+          <button type="button" class="hub-star" data-pin="creative-fatigue-calculator" aria-pressed="false" aria-label="Pin Creative fatigue &amp; frequency calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="creative-fatigue-calculator.html" style="border-bottom:0">Creative fatigue &amp; frequency calculator</a></h3>
         <p class="desc" style="margin-top:12px">Audience, daily budget, CPM, frequency and the CTR and CPA from week one against today become the rate frequency is climbing, a Healthy / Watch / Rotate Now verdict, what the decay costs a day, the day to rotate the creative and the daily budget the audience can take.</p>
         <p class="small tool-meta">Fatigue score, cost per click then and now, the rotate-by day, a budget cap and a four-week projection. CSV export, shareable link.</p>
@@ -196,8 +223,11 @@
           <a class="btn btn--accent" href="creative-fatigue-calculator.html">Open the calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support">
-        <div class="tag">Free tool · the support chat</div>
+      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support" data-slug="support-escalation-brief">
+        <div class="tool-tile-top">
+          <div class="tag">Free tool · the support chat</div>
+          <button type="button" class="hub-star" data-pin="support-escalation-brief" aria-pressed="false" aria-label="Pin Support escalation brief builder" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="support-escalation-brief.html" style="border-bottom:0">Support escalation brief builder</a></h3>
         <p class="desc" style="margin-top:12px">Meta, Google, TikTok, Amazon and Shopify support chats close before the fix lands. Pick the platform and the issue, paste the error banner, tick what you have already tried, and get a situation summary, an evidence checklist and an English and Korean escalation message to paste into chat or email.</p>
         <p class="small tool-meta">Situation summary, an evidence checklist per platform and issue, English + Korean messages, one-click copy and a downloadable Markdown re-entry brief. Nothing is uploaded.</p>
@@ -208,8 +238,11 @@
           <a class="btn btn--accent" href="support-escalation-brief.html">Open the brief builder →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free tool · the campaign build</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="ad-utm-naming-builder">
+        <div class="tool-tile-top">
+          <div class="tag">Free tool · the campaign build</div>
+          <button type="button" class="hub-star" data-pin="ad-utm-naming-builder" aria-pressed="false" aria-label="Pin Ad UTM &amp; creative naming builder" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="ad-utm-naming-builder.html" style="border-bottom:0">Ad UTM &amp; creative naming builder</a></h3>
         <p class="desc" style="margin-top:12px">Meta, Google or TikTok: the campaign, ad set or ad group and ad name from one taxonomy, cleaned of spaces, capitals and stray punctuation; every hook × format × audience variation as a UTM URL; and the columns Meta Ads Manager and Google Ads Editor expect. A live GA4 default-channel check flags the utm_medium and utm_source choices that send paid traffic to Organic Social or Paid Other.</p>
         <p class="small tool-meta">Naming plus UTM URLs, a variation matrix, three presets, Meta and Google CSV downloads and a GA4 channel check. Nothing is uploaded.</p>
@@ -220,8 +253,11 @@
           <a class="btn btn--accent" href="ad-utm-naming-builder.html">Open the naming builder →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="pf" data-cat-label="Personal finance">
-        <div class="tag">Free calculator · personal finance (not ad spend)</div>
+      <article class="tool-tile" data-cat="pf" data-cat-label="Personal finance" data-slug="subscription-runway-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · personal finance (not ad spend)</div>
+          <button type="button" class="hub-star" data-pin="subscription-runway-calculator" aria-pressed="false" aria-label="Pin Subscription spend &amp; runway calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="subscription-runway-calculator.html" style="border-bottom:0">Subscription spend &amp; runway calculator</a></h3>
         <p class="desc" style="margin-top:12px">Personal finance, not ad spend: list your household or personal subscriptions with a category and whether you would actually cancel them. Get the monthly and yearly total, the share of income they take, fixed-cost load, cash runway in months, income −30% / −50% stress tests, a cancellation order, and the break-even month for switching monthly to annual.</p>
         <p class="small tool-meta">Personal-finance planning for a household or one person: category split, runway bands, a cancellation plan with the runway each cut buys and annual-plan savings. Presets: freelancer, solo store, household budget. The other 28 free tools are the marketing and e-commerce calculators (ad spend, retention, landing pages, offers). Nothing is uploaded.</p>
@@ -232,8 +268,11 @@
           <a class="btn btn--accent" href="subscription-runway-calculator.html">Open the calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="creative" data-cat-label="Creative &amp; CRO">
-        <div class="tag">Free tool · the page</div>
+      <article class="tool-tile" data-cat="creative" data-cat-label="Creative &amp; CRO" data-slug="landing-page-cro-checker">
+        <div class="tool-tile-top">
+          <div class="tag">Free tool · the page</div>
+          <button type="button" class="hub-star" data-pin="landing-page-cro-checker" aria-pressed="false" aria-label="Pin Landing page CRO checker" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="landing-page-cro-checker.html" style="border-bottom:0">Landing page CRO checker</a></h3>
         <p class="desc" style="margin-top:12px">Enter the channel (Meta cold, Google Search, TikTok), current CVR, AOV, monthly sessions, CPC, target CPA and contribution margin, then tick the 18 checks the page passes across four categories. Get the CRO score out of 100 per category, the monthly leaked revenue, the extra gross profit, the target CVR and the CPA it falls to, the top 3 P0 fixes and a one-click Markdown summary.</p>
         <p class="small tool-meta">18 checks in 4 categories (Above the fold 13 pts · Offer, proof &amp; trust 10 · Mobile UX &amp; speed 6 · Form &amp; checkout 8), an SVG score chart, three scenarios and a Markdown summary for Slack or Notion. Three presets. Nothing is uploaded.</p>
@@ -244,8 +283,11 @@
           <a class="btn btn--accent" href="landing-page-cro-checker.html">Open the CRO checker →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free tool · the reconciliation</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="attribution-discrepancy-checker">
+        <div class="tool-tile-top">
+          <div class="tag">Free tool · the reconciliation</div>
+          <button type="button" class="hub-star" data-pin="attribution-discrepancy-checker" aria-pressed="false" aria-label="Pin Meta vs GA4 attribution discrepancy checker" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="attribution-discrepancy-checker.html" style="border-bottom:0">Meta vs GA4 attribution discrepancy checker</a></h3>
         <p class="desc" style="margin-top:12px">Meta or TikTok Ads Manager, GA4 and your Shopify backend report three different revenue numbers for the same month. Enter all three and the mix behind them — retargeting share, 1-day view share, cookie / iOS consent, returns and discount codes — and get the gap split into four causes in dollars, a waterfall from platform revenue to actual revenue, the true blended MER, the safe ROAS line and the verdict on which number to budget on.</p>
         <p class="small tool-meta">A waterfall (view-through · cross-device / cookie · UTM / Direct · cancelled / returns), a ROAS ladder against the safe line, a three-source table and a Markdown summary for Slack or Notion. Three presets. Nothing is uploaded.</p>
@@ -256,8 +298,11 @@
           <a class="btn btn--accent" href="attribution-discrepancy-checker.html">Open the checker →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free tool · the seeding program</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="influencer-seeding-roi-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free tool · the seeding program</div>
+          <button type="button" class="hub-star" data-pin="influencer-seeding-roi-calculator" aria-pressed="false" aria-label="Pin UGC &amp; influencer seeding ROI calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="influencer-seeding-roi-calculator.html" style="border-bottom:0">UGC &amp; influencer seeding ROI calculator</a></h3>
         <p class="desc" style="margin-top:12px">Product seeding, flat fee + affiliate or hybrid: enter creators shipped, COGS + shipping, flat fee, affiliate commission, whitelisting rate and paid usage fee, boosting budget and ROAS, post rate, views, CTR, CVR, AOV and gross margin. Get the effective seeding CPA, seeding MER, contribution profit, break-even CVR and break-even post rate, cash outlay vs inventory cost and a sample-size gate.</p>
         <p class="small tool-meta">A post rate × CVR contribution-profit heatmap, a gross-profit-to-contribution waterfall, cost-line and lever tables, shareable URL / JSON and a printable summary. Three presets. Nothing is uploaded.</p>
@@ -268,8 +313,11 @@
           <a class="btn btn--accent" href="influencer-seeding-roi-calculator.html">Open the seeding calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="creative" data-cat-label="Creative &amp; CRO">
-        <div class="tag">Free tool · the first 3 seconds</div>
+      <article class="tool-tile" data-cat="creative" data-cat-label="Creative &amp; CRO" data-slug="creative-hook-thumbstop-analyzer">
+        <div class="tool-tile-top">
+          <div class="tag">Free tool · the first 3 seconds</div>
+          <button type="button" class="hub-star" data-pin="creative-hook-thumbstop-analyzer" aria-pressed="false" aria-label="Pin Creative hook &amp; thumbstop rate analyzer" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="creative-hook-thumbstop-analyzer.html" style="border-bottom:0">Creative hook &amp; thumbstop rate analyzer</a></h3>
         <p class="desc" style="margin-top:12px">Meta Feed, Meta Reels or TikTok: enter impressions, spend, 3-second views, ThruPlay or 15-second views, link clicks, orders, AOV, margin and a hook CPA threshold. Get the Thumbstop Rate, Hold Rate, Hook→click and Click→order against the platform good line, an automatic diagnosis — hook problem, body/hold problem or offer/LP problem — and this week's creative test priority.</p>
         <p class="small tool-meta">A funnel waterfall per 1,000 impressions, a CPA bridge from today's CPA to every gate at its good line, a benchmark check (Meta Feed / Reels / TikTok), a sample gate (1,000 impressions) and a shareable URL / JSON. Five presets. Nothing is uploaded.</p>
@@ -280,8 +328,11 @@
           <a class="btn btn--accent" href="creative-hook-thumbstop-analyzer.html">Open the hook analyzer →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free tool · the CPA move</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="cpa-spike-diagnoser">
+        <div class="tool-tile-top">
+          <div class="tag">Free tool · the CPA move</div>
+          <button type="button" class="hub-star" data-pin="cpa-spike-diagnoser" aria-pressed="false" aria-label="Pin Meta Ads CPA spike &amp; funnel diagnoser" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="cpa-spike-diagnoser.html" style="border-bottom:0">Meta Ads CPA spike &amp; funnel diagnoser</a></h3>
         <p class="desc" style="margin-top:12px">Two periods, six numbers each — spend, impressions, link clicks, landing page views, purchases and revenue. The CPA change is split across four drivers in dollars: CPM (auction), CTR (creative / hook), LPV rate (click path) and CVR (page / offer), with normal / warning gauges, a waterfall and Fix #1.</p>
         <p class="small tool-meta">A log-weighted CPA waterfall, a ROAS bridge that adds AOV, a driver ledger with z tests, a one-driver recovery table, a sample gate (1,000 impressions, 100 clicks, 100 LPV, 10 purchases in both periods) and a shareable URL / JSON. Five presets. Nothing is uploaded.</p>
@@ -292,8 +343,11 @@
           <a class="btn btn--accent" href="cpa-spike-diagnoser.html">Open the CPA diagnoser →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free tool · the budget ladder</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="meta-ads-scaling-pacing-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free tool · the budget ladder</div>
+          <button type="button" class="hub-star" data-pin="meta-ads-scaling-pacing-calculator" aria-pressed="false" aria-label="Pin Meta Ads scaling &amp; budget pacing calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="meta-ads-scaling-pacing-calculator.html" style="border-bottom:0">Meta Ads scaling &amp; budget pacing calculator</a></h3>
         <p class="desc" style="margin-top:12px">Today's daily budget, CPA, AOV, margin and target CPA become the 20% step ladder over 30 days: the learning-phase re-entry risk of a step above 20%, the daily budget ceiling where CPA reaches your target, the max monthly revenue and contribution at that ceiling, a step-size policy table, a month pacing check and Fix #1.</p>
         <p class="small tool-meta">A 30-day ladder chart, a CPA ceiling curve, four step-size policies (hold flat, +10%, yours, +50%), orders a week against the 50-event learning gate, a month-to-date pacing check and a shareable URL / JSON. Five presets. Nothing is uploaded.</p>
@@ -304,8 +358,11 @@
           <a class="btn btn--accent" href="meta-ads-scaling-pacing-calculator.html">Open the scaling calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="creative" data-cat-label="Creative &amp; CRO">
-        <div class="tag">Free tool · the creative pipeline</div>
+      <article class="tool-tile" data-cat="creative" data-cat-label="Creative &amp; CRO" data-slug="creative-win-rate-hit-rate-planner">
+        <div class="tool-tile-top">
+          <div class="tag">Free tool · the creative pipeline</div>
+          <button type="button" class="hub-star" data-pin="creative-win-rate-hit-rate-planner" aria-pressed="false" aria-label="Pin Creative win-rate &amp; hit-rate planner" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="creative-win-rate-hit-rate-planner.html" style="border-bottom:0">Creative win-rate &amp; hit-rate planner</a></h3>
         <p class="desc" style="margin-top:12px">Creatives tested, wins and hits become your win rate and hit rate with a 95% Wilson range, the chance of at least one hit this month, the creatives a month that hold your live winners, the cost per hit, the return per $1 over a hit's life and the break-even hit rate.</p>
         <p class="small tool-meta">A chance curve, a return-by-hit-rate chart with the Wilson band, a volume table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Five presets. Nothing is uploaded.</p>
@@ -316,8 +373,11 @@
           <a class="btn btn--accent" href="creative-win-rate-hit-rate-planner.html">Open the planner →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free tool · the holdout test</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="incremental-lift-holdout-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free tool · the holdout test</div>
+          <button type="button" class="hub-star" data-pin="incremental-lift-holdout-calculator" aria-pressed="false" aria-label="Pin Incremental lift &amp; holdout test calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="incremental-lift-holdout-calculator.html" style="border-bottom:0">Incremental lift &amp; holdout test calculator</a></h3>
         <p class="desc" style="margin-top:12px">Test group vs holdout people and orders become the relative lift with a 95% confidence range, incremental orders and revenue, iROAS against the break-even iROAS, incremental profit, the smallest lift the test can detect and the days it needs.</p>
         <p class="small tool-meta">A lift chart with the confidence bar, an iROAS-by-spend chart, a holdout-share design table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Five presets. Nothing is uploaded.</p>
@@ -328,8 +388,11 @@
           <a class="btn btn--accent" href="incremental-lift-holdout-calculator.html">Open the holdout calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support">
-        <div class="tag">Free calculator · the customer after the first order</div>
+      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support" data-slug="retention-ltv-payback-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · the customer after the first order</div>
+          <button type="button" class="hub-star" data-pin="retention-ltv-payback-calculator" aria-pressed="false" aria-label="Pin Email/SMS retention &amp; LTV payback calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="retention-ltv-payback-calculator.html" style="border-bottom:0">Email/SMS retention &amp; LTV payback calculator</a></h3>
         <p class="desc" style="margin-top:12px">Monthly new customers, AOV, gross margin, monthly churn, order frequency and CAC become gross-margin LTV, LTV:CAC, the max CAC, CAC payback in months, the 90-day and 12-month cohort P&amp;L and the email/SMS revenue at risk on the list.</p>
         <p class="small tool-meta">A cohort LTV-vs-CAC chart, a churn-cut chart, a list health simulation, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Five presets. Nothing is uploaded.</p>
@@ -340,8 +403,11 @@
           <a class="btn btn--accent" href="retention-ltv-payback-calculator.html">Open the LTV calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free calculator · the competitor lane</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="competitor-ad-gap-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · the competitor lane</div>
+          <button type="button" class="hub-star" data-pin="competitor-ad-gap-calculator" aria-pressed="false" aria-label="Pin Competitor ad gap map &amp; weighted share calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="competitor-ad-gap-calculator.html" style="border-bottom:0">Competitor ad gap map &amp; weighted share calculator</a></h3>
         <p class="desc" style="margin-top:12px">Active ads and weighted days (ads × days live) for three competitors across seven angle lanes become each brand's weighted share, the lane leader, the whitespace in every lane and a gap map of open, proven lanes — with the lane to brief first.</p>
         <p class="small tool-meta">A whitespace-by-lane chart, a gap map grid, a lane ledger, a brand ledger, a brief queue, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Five presets. Nothing is uploaded.</p>
@@ -352,8 +418,11 @@
           <a class="btn btn--accent" href="competitor-ad-gap-calculator.html">Open the gap map →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free calculator · the client account</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="agency-client-profit-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · the client account</div>
+          <button type="button" class="hub-star" data-pin="agency-client-profit-calculator" aria-pressed="false" aria-label="Pin Agency client profit &amp; retainer calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="agency-client-profit-calculator.html" style="border-bottom:0">Agency client profit &amp; retainer calculator</a></h3>
         <p class="desc" style="margin-top:12px">One client account's retainer, ad-spend fee, hours, loaded hourly cost, tools and target margin become gross profit, the margin, the effective hourly rate against a target, the retainer the account needs, the hours it can take, and the hour it tips under a 20% overrun or a 30% ad-spend cut.</p>
         <p class="small tool-meta">A revenue-split chart, a margin-under-stress chart, a month ledger, an hours ledger, a stress ledger, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Five presets. Nothing is uploaded.</p>
@@ -364,8 +433,11 @@
           <a class="btn btn--accent" href="agency-client-profit-calculator.html">Open the client calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free calculator · the budget split</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="ad-spend-allocation-optimizer">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · the budget split</div>
+          <button type="button" class="hub-star" data-pin="ad-spend-allocation-optimizer" aria-pressed="false" aria-label="Pin Ad spend allocation &amp; channel mix optimizer" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="ad-spend-allocation-optimizer.html" style="border-bottom:0">Ad spend allocation &amp; channel mix optimizer</a></h3>
         <p class="desc" style="margin-top:12px">A monthly budget across Meta, Google and TikTok, with each channel's spend, CPA and saturation k, becomes the optimizer's split by equal marginal CPA — blended CPA, orders, contribution profit, the profit ceiling and the move out of the channel that is over-funded.</p>
         <p class="small tool-meta">A budget-split chart, a contribution-profit curve against budget, a channel ledger, a move ledger, a policy ledger, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -376,8 +448,11 @@
           <a class="btn btn--accent" href="ad-spend-allocation-optimizer.html">Open the allocation optimizer →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="offer" data-cat-label="Offer &amp; checkout">
-        <div class="tag">Free calculator · offer economics</div>
+      <article class="tool-tile" data-cat="offer" data-cat-label="Offer &amp; checkout" data-slug="free-shipping-threshold-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · offer economics</div>
+          <button type="button" class="hub-star" data-pin="free-shipping-threshold-calculator" aria-pressed="false" aria-label="Pin Free shipping threshold &amp; AOV lift calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="free-shipping-threshold-calculator.html" style="border-bottom:0">Free shipping threshold &amp; AOV lift calculator</a></h3>
         <p class="desc" style="margin-top:12px">A store's AOV, gross margin, shipping cost and fee, paid-order share and the threshold you are testing become the break-even threshold, the gap a crossing order needs, the AOV and contribution lift, five gates and Fix #1.</p>
         <p class="small tool-meta">A gain-vs-threshold chart, a contribution-per-order ladder, an order ledger, a threshold ladder, a money-moves ledger, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -388,8 +463,11 @@
           <a class="btn btn--accent" href="free-shipping-threshold-calculator.html">Open the threshold calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="offer" data-cat-label="Offer &amp; checkout">
-        <div class="tag">Free calculator · returns economics</div>
+      <article class="tool-tile" data-cat="offer" data-cat-label="Offer &amp; checkout" data-slug="return-rate-refund-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · returns economics</div>
+          <button type="button" class="hub-star" data-pin="return-rate-refund-calculator" aria-pressed="false" aria-label="Pin Return rate, refund cost &amp; exchange recovery calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="return-rate-refund-calculator.html" style="border-bottom:0">Return rate, refund cost &amp; exchange recovery calculator</a></h3>
         <p class="desc" style="margin-top:12px">Orders, AOV, margin, return rate, exchange share, cost per return, restock rate and ad spend become the cost per return, the returns drag on product margin, break-even ROAS after returns, the value of a point of return rate and five gates with Fix #1.</p>
         <p class="small tool-meta">A returns-drag chart, a per-order contribution chart, an order ledger, a return-rate ladder, a return-cost ledger, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -400,8 +478,11 @@
           <a class="btn btn--accent" href="return-rate-refund-calculator.html">Open the returns calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free calculator · paid search economics</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="brand-search-cannibalization-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · paid search economics</div>
+          <button type="button" class="hub-star" data-pin="brand-search-cannibalization-calculator" aria-pressed="false" aria-label="Pin Brand vs non-brand paid search cannibalization &amp; incrementality calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="brand-search-cannibalization-calculator.html" style="border-bottom:0">Brand vs non-brand paid search cannibalization &amp; incrementality calculator</a></h3>
         <p class="desc" style="margin-top:12px">Search budget, brand share, both CPCs, both conversion rates, AOV, margin and the organic overlap become brand incremental ROAS, the break-even overlap, truly incremental ROAS, overstated contribution and five gates with Fix #1.</p>
         <p class="small tool-meta">A brand iROAS vs overlap chart, a revenue-per-dollar chart, a budget ledger, a brand-share ladder, a shift ledger, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -412,8 +493,11 @@
           <a class="btn btn--accent" href="brand-search-cannibalization-calculator.html">Open the brand search calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="offer" data-cat-label="Offer &amp; checkout">
-        <div class="tag">Free calculator · checkout economics</div>
+      <article class="tool-tile" data-cat="offer" data-cat-label="Offer &amp; checkout" data-slug="payment-fee-chargeback-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · checkout economics</div>
+          <button type="button" class="hub-star" data-pin="payment-fee-chargeback-calculator" aria-pressed="false" aria-label="Pin Payment fee, chargeback &amp; payment-rail cost calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="payment-fee-chargeback-calculator.html" style="border-bottom:0">Payment fee, chargeback &amp; payment-rail cost calculator</a></h3>
         <p class="desc" style="margin-top:12px">Orders, AOV, margin, the fee % and fixed fee, the chargeback rate, fee and win rate, and a cheaper rail become the take rate, the chargeback cost, the payment drag on margin, break-even ROAS after fees and five gates with Fix #1.</p>
         <p class="small tool-meta">A take-rate vs AOV chart, a kept-revenue chart, a payment ledger, a chargeback-rate ladder, a rail-shift ledger, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -424,8 +508,11 @@
           <a class="btn btn--accent" href="payment-fee-chargeback-calculator.html">Open the payment fee calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B">
-        <div class="tag">Free calculator · inventory &amp; cash</div>
+      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B" data-slug="inventory-cash-cycle-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · inventory &amp; cash</div>
+          <button type="button" class="hub-star" data-pin="inventory-cash-cycle-calculator" aria-pressed="false" aria-label="Pin Inventory reorder point, cash cycle &amp; ad budget cap calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="inventory-cash-cycle-calculator.html" style="border-bottom:0">Inventory reorder point, cash cycle &amp; ad budget cap calculator</a></h3>
         <p class="desc" style="margin-top:12px">Orders, AOV, COGS %, units on hand, lead time, safety stock, supplier terms, payout delay, ad spend and a growth plan become days of cover, the reorder point, the cash conversion cycle, working capital, the self-funded ad budget cap and five gates with Fix #1.</p>
         <p class="small tool-meta">A cash conversion cycle vs days-of-cover chart, a days-of-cover bar chart, a cash ledger, a days-of-cover ladder, a growth-plan ledger, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -436,8 +523,11 @@
           <a class="btn btn--accent" href="inventory-cash-cycle-calculator.html">Open the inventory cash calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free calculator · affiliate &amp; creator programs</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="affiliate-commission-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · affiliate &amp; creator programs</div>
+          <button type="button" class="hub-star" data-pin="affiliate-commission-margin-calculator" aria-pressed="false" aria-label="Pin Affiliate commission, code discount &amp; CAC calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="affiliate-commission-margin-calculator.html" style="border-bottom:0">Affiliate commission, code discount &amp; CAC calculator</a></h3>
         <p class="desc" style="margin-top:12px">Tracked orders, AOV, COGS %, commission %, code discount %, platform fee %, return rate, new-customer share, paid CAC and a program cost become the effective take, the cost as a share of gross profit, incremental CAC against paid media and five gates with Fix #1.</p>
         <p class="small tool-meta">An incremental CAC vs new-customer-share chart, a $100-kept bar chart, a program ledger, a commission-rate ladder, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -448,8 +538,11 @@
           <a class="btn btn--accent" href="affiliate-commission-margin-calculator.html">Open the affiliate margin calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B">
-        <div class="tag">Free calculator · wholesale net terms &amp; factoring</div>
+      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B" data-slug="wholesale-net-terms-factoring-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · wholesale net terms &amp; factoring</div>
+          <button type="button" class="hub-star" data-pin="wholesale-net-terms-factoring-calculator" aria-pressed="false" aria-label="Pin Wholesale net-terms, early-pay discount &amp; factoring calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="wholesale-net-terms-factoring-calculator.html" style="border-bottom:0">Wholesale net-terms, early-pay discount &amp; factoring calculator</a></h3>
         <p class="desc" style="margin-top:12px">Wholesale orders, AOV, COGS %, net terms, early-pay discount and window, take-up, factoring fee and advance, retailer deductions and cost of capital become the cost of waiting, the annualized discount and factor rates, the break-even fee, the three routes and five gates with Fix #1.</p>
         <p class="small tool-meta">An annualized-discount vs cost-of-capital chart, a three-route bar chart, a route table, an invoice ledger, an early-pay discount ladder, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -460,8 +553,11 @@
           <a class="btn btn--accent" href="wholesale-net-terms-factoring-calculator.html">Open the wholesale terms calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support">
-        <div class="tag">Free calculator · failed payments &amp; dunning</div>
+      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support" data-slug="failed-payment-recovery-dunning-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · failed payments &amp; dunning</div>
+          <button type="button" class="hub-star" data-pin="failed-payment-recovery-dunning-calculator" aria-pressed="false" aria-label="Pin Failed payment recovery, dunning &amp; involuntary churn calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="failed-payment-recovery-dunning-calculator.html" style="border-bottom:0">Failed payment recovery, dunning &amp; involuntary churn calculator</a></h3>
         <p class="desc" style="margin-top:12px">Subscribers, price, margin, failure rate, recovery, grace days, message and tool cost, incentive, lifetime and winback become the failed MRR, the dunning cost, the net kept a month, the break-even recovery and five gates with Fix #1.</p>
         <p class="small tool-meta">A net-value-by-recovery-rate chart, a recovered-margin split chart, a failed-MRR ledger, a recovery ladder, a unit-cost table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -472,8 +568,11 @@
           <a class="btn btn--accent" href="failed-payment-recovery-dunning-calculator.html">Open the failed-payment calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support">
-        <div class="tag">Free calculator · referral programs &amp; CAC</div>
+      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support" data-slug="referral-program-cac-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · referral programs &amp; CAC</div>
+          <button type="button" class="hub-star" data-pin="referral-program-cac-calculator" aria-pressed="false" aria-label="Pin Referral program, reward cost &amp; referred-customer CAC calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="referral-program-cac-calculator.html" style="border-bottom:0">Referral program, reward cost &amp; referred-customer CAC calculator</a></h3>
         <p class="desc" style="margin-top:12px">New customers, order value, margin, referral share, friend and advocate rewards, redeemed share, repeat orders, organic share, paid CAC and app fee become the referred customers, the program cost, the referral CAC against paid, the break-even reward and five gates with Fix #1.</p>
         <p class="small tool-meta">A referral-CAC-by-reward chart, a referred-margin split chart, a referred-customer ledger, a reward ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -484,8 +583,11 @@
           <a class="btn btn--accent" href="referral-program-cac-calculator.html">Open the referral calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B">
-        <div class="tag">Free calculator · Amazon FBA fees &amp; TACoS</div>
+      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B" data-slug="amazon-fba-fee-tacos-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Amazon FBA fees &amp; TACoS</div>
+          <button type="button" class="hub-star" data-pin="amazon-fba-fee-tacos-margin-calculator" aria-pressed="false" aria-label="Pin Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="amazon-fba-fee-tacos-margin-calculator.html" style="border-bottom:0">Amazon FBA fee, referral, storage &amp; PPC TACoS margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Selling price, landed cost, referral fee, fulfillment fee, storage, units sold, return rate, return handling, restocked share, ad share, PPC spend and fixed costs become Amazon fees, the unit margin, TACoS and ACoS against break-even, the TACoS ceiling and five gates with Fix #1.</p>
         <p class="small tool-meta">A net-margin-by-TACoS chart, a where-the-price-goes split chart, an order ledger, a TACoS ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -496,8 +598,11 @@
           <a class="btn btn--accent" href="amazon-fba-fee-tacos-margin-calculator.html">Open the FBA &amp; TACoS calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free calculator · Google Ads search-term waste</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="google-ads-search-waste-negative-keyword-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Google Ads search-term waste</div>
+          <button type="button" class="hub-star" data-pin="google-ads-search-waste-negative-keyword-calculator" aria-pressed="false" aria-label="Pin Google Ads search waste, negative-keyword savings &amp; blended CPA calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="google-ads-search-waste-negative-keyword-calculator.html" style="border-bottom:0">Google Ads search waste, negative-keyword savings &amp; blended CPA calculator</a></h3>
         <p class="desc" style="margin-top:12px">Monthly search spend, CPC, conversion rate, AOV, margin, the Broad &amp; Phrase share of spend, the zero-value share within Broad &amp; Phrase and Exact, the share a negative list can block, the share to reallocate, the hours and the hourly cost become zero-value spend, the blended and clean CPA, break-even CPA and CPC, the negative-keyword savings and five gates with Fix #1.</p>
         <p class="small tool-meta">A net-margin-by-zero-value chart, a where-the-zero-value-spend-goes chart, a search spend ledger, a zero-value ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -508,8 +613,11 @@
           <a class="btn btn--accent" href="google-ads-search-waste-negative-keyword-calculator.html">Open the search-waste calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support">
-        <div class="tag">Free calculator · Email &amp; SMS send cadence &amp; list fatigue</div>
+      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support" data-slug="email-sms-send-cadence-fatigue-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Email &amp; SMS send cadence &amp; list fatigue</div>
+          <button type="button" class="hub-star" data-pin="email-sms-send-cadence-fatigue-calculator" aria-pressed="false" aria-label="Pin Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="email-sms-send-cadence-fatigue-calculator.html" style="border-bottom:0">Email &amp; SMS send-cadence, unsubscribe decay &amp; list-fatigue calculator</a></h3>
         <p class="desc" style="margin-top:12px">Active subscribers, sends a week, joins, revenue per recipient on the first send, the share each extra send keeps, the incremental share, the first-send unsubscribe rate, unsubscribe growth, subscriber value, send cost, production hours and hourly rate become revenue per recipient, the weekly unsubscribe rate, unsubscriber value, net contribution, the break-even cadence, list half-life and five gates with Fix #1.</p>
         <p class="small tool-meta">A net-contribution-by-cadence chart, a list-over-24-months chart, a weekly ledger, a cadence ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -520,8 +628,11 @@
           <a class="btn btn--accent" href="email-sms-send-cadence-fatigue-calculator.html">Open the send-cadence calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B">
-        <div class="tag">Free calculator · Crowdfunding &amp; pre-order fulfilment, split shipment &amp; cash-flow margin</div>
+      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B" data-slug="crowdfunding-preorder-fulfilment-cash-flow-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Crowdfunding &amp; pre-order fulfilment, split shipment &amp; cash-flow margin</div>
+          <button type="button" class="hub-star" data-pin="crowdfunding-preorder-fulfilment-cash-flow-calculator" aria-pressed="false" aria-label="Pin Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="crowdfunding-preorder-fulfilment-cash-flow-calculator.html" style="border-bottom:0">Crowdfunding &amp; pre-order fulfilment, split-shipment &amp; cash-flow margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Backers at close, the average pledge, late pre-orders, the platform fee, payment processing, landed product cost, one-time tooling, wave-1 shipping, the split share, wave-2 shipping, refunds and the production deposit become contribution, margin, the cash timeline, cash to delivery, eight levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A cash-timeline chart, a contribution-by-campaign-size chart, a campaign ledger, a backer ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -532,8 +643,11 @@
           <a class="btn btn--accent" href="crowdfunding-preorder-fulfilment-cash-flow-calculator.html">Open the pre-order fulfilment calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B">
-        <div class="tag">Free calculator · Wholesale line-sheet, distributor margin &amp; MSRP stack</div>
+      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B" data-slug="wholesale-linesheet-distributor-margin-msrp-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Wholesale line-sheet, distributor margin &amp; MSRP stack</div>
+          <button type="button" class="hub-star" data-pin="wholesale-linesheet-distributor-margin-msrp-calculator" aria-pressed="false" aria-label="Pin Wholesale line-sheet, distributor margin &amp; MSRP stack calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="wholesale-linesheet-distributor-margin-msrp-calculator.html" style="border-bottom:0">Wholesale line-sheet, distributor margin &amp; MSRP stack calculator</a></h3>
         <p class="desc" style="margin-top:12px">Landed cost, wholesale price, retailer margin, distributor margin, promo and markdown funding, the returns allowance, the opening-order discount, the MOQ, the opening order, stockists, reorders and reorder units become the MSRP, net realized wholesale, wholesale margin, the MSRP and wholesale multiples, opening-order and annual program profit, eight levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-MSRP-goes chart, a wholesale gross profit chart, an MSRP stack ledger, a wholesale multiple ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -544,8 +658,11 @@
           <a class="btn btn--accent" href="wholesale-linesheet-distributor-margin-msrp-calculator.html">Open the wholesale line-sheet calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B">
-        <div class="tag">Free calculator · Packaging, DIM weight &amp; freight cube utilization</div>
+      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B" data-slug="packaging-dim-weight-freight-cube-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Packaging, DIM weight &amp; freight cube utilization</div>
+          <button type="button" class="hub-star" data-pin="packaging-dim-weight-freight-cube-calculator" aria-pressed="false" aria-label="Pin Packaging, DIM weight &amp; freight cube utilization calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="packaging-dim-weight-freight-cube-calculator.html" style="border-bottom:0">Packaging, DIM weight &amp; freight cube utilization calculator</a></h3>
         <p class="desc" style="margin-top:12px">Product cost, selling price, product volume, carton length, width and height, actual weight, DIM divisor, carton and dunnage cost, freight rate, zone surcharge and orders a month become the DIM weight, billable weight, cube fill, landed cost, contribution margin, the carton height ladder, pallet and container cube fill, nine levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-order-goes chart, a billable-weight-by-carton-height chart, an order ledger, a carton height ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -556,8 +673,11 @@
           <a class="btn btn--accent" href="packaging-dim-weight-freight-cube-calculator.html">Open the packaging &amp; DIM weight calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free calculator · Webinar, live-shopping &amp; product-drop funnel economics</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="webinar-live-shopping-product-drop-funnel-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Webinar, live-shopping &amp; product-drop funnel economics</div>
+          <button type="button" class="hub-star" data-pin="webinar-live-shopping-product-drop-funnel-calculator" aria-pressed="false" aria-label="Pin Webinar, live-shopping &amp; product-drop funnel economics calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="webinar-live-shopping-product-drop-funnel-calculator.html" style="border-bottom:0">Webinar, live-shopping &amp; product-drop funnel economics calculator</a></h3>
         <p class="desc" style="margin-top:12px">Registrations per event, the cost per registration, the show-up rate, peak retention, evergreen conversion, the live urgency spike, the list price, the live-only discount, fulfilment and payment per order, replay conversion, host and production cost and events a month become live attendees, live and replay buyers, offer revenue, launch cost share, contribution margin, the discount ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-list-price-revenue-goes chart, a contribution-at-every-discount chart, an event ledger, a discount ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -568,8 +688,11 @@
           <a class="btn btn--accent" href="webinar-live-shopping-product-drop-funnel-calculator.html">Open the live launch funnel calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free calculator · Podcast &amp; YouTube sponsorship CPM &amp; brand-deal ROI</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="podcast-youtube-sponsorship-cpm-brand-deal-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Podcast &amp; YouTube sponsorship CPM &amp; brand-deal ROI</div>
+          <button type="button" class="hub-star" data-pin="podcast-youtube-sponsorship-cpm-brand-deal-calculator" aria-pressed="false" aria-label="Pin Podcast &amp; YouTube sponsorship CPM &amp; brand-deal ROI calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="podcast-youtube-sponsorship-cpm-brand-deal-calculator.html" style="border-bottom:0">Podcast &amp; YouTube sponsorship CPM &amp; brand-deal ROI calculator</a></h3>
         <p class="desc" style="margin-top:12px">Views or downloads per episode, the episodes in the deal, the quoted CPM, the flat fee per episode, the agency or booking fee, the promo-code redemptions per 1,000 viewers, the host-read conversion lift, the promo-code discount, the average order value, the product cost and fulfilment per order, the 12-month orders a buyer and the deals a year become the effective CPM, orders, media cost share, CPA, ROAS, contribution margin, the promo-code ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-list-price-order-value-goes chart, a contribution-at-every-effective-CPM chart, a deal ledger, a promo-code ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -580,8 +703,11 @@
           <a class="btn btn--accent" href="podcast-youtube-sponsorship-cpm-brand-deal-calculator.html">Open the sponsorship CPM calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free calculator · Pop-up shop &amp; trade-show booth ROI</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="pop-up-shop-trade-show-booth-roi-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Pop-up shop &amp; trade-show booth ROI</div>
+          <button type="button" class="hub-star" data-pin="pop-up-shop-trade-show-booth-roi-calculator" aria-pressed="false" aria-label="Pin Pop-up shop &amp; trade-show booth ROI calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="pop-up-shop-trade-show-booth-roi-calculator.html" style="border-bottom:0">Pop-up shop &amp; trade-show booth ROI calculator</a></h3>
         <p class="desc" style="margin-top:12px">Booth or space fee, travel, hotel and freight, staffing, samples, swag and booth build, the visitors passing the booth, the stop rate, the close rate, the average on-site order value, the product cost and fulfilment %, the lead capture rate, the post-event lead value and the events a year become the cost per visitor, on-site orders, on-site revenue, lead value, contribution margin, the close-rate ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-event-value-goes chart, a contribution-at-every-footfall chart, an event ledger, a close-rate ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -592,8 +718,11 @@
           <a class="btn btn--accent" href="pop-up-shop-trade-show-booth-roi-calculator.html">Open the booth ROI calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B">
-        <div class="tag">Free calculator · Print-on-demand size curve, returns &amp; overstock liquidation</div>
+      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B" data-slug="pod-apparel-size-curve-returns-liquidation-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Print-on-demand size curve, returns &amp; overstock liquidation</div>
+          <button type="button" class="hub-star" data-pin="pod-apparel-size-curve-returns-liquidation-calculator" aria-pressed="false" aria-label="Pin Print-on-demand apparel size-curve, return &amp; overstock liquidation margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="pod-apparel-size-curve-returns-liquidation-calculator.html" style="border-bottom:0">Print-on-demand apparel size-curve, return &amp; overstock liquidation margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Batch units, blank and print cost, retail price, core-size share (S–XL), core and tail sell-through, return rate, restock rate, return processing, liquidation recovery, drop and ad spend and drops a year become net units sold, net sell-through, net revenue, dead stock, contribution margin, the size-curve ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-batch-value-goes chart, a units-printed-sold-and-dead-by-size chart, a batch ledger, a size-curve ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -604,8 +733,11 @@
           <a class="btn btn--accent" href="pod-apparel-size-curve-returns-liquidation-calculator.html">Open the POD size-curve calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support">
-        <div class="tag">Free calculator · Support cost per ticket, AI deflection &amp; CSAT retention</div>
+      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support" data-slug="support-cost-per-ticket-ai-deflection-csat-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Support cost per ticket, AI deflection &amp; CSAT retention</div>
+          <button type="button" class="hub-star" data-pin="support-cost-per-ticket-ai-deflection-csat-calculator" aria-pressed="false" aria-label="Pin Customer-support cost per ticket, AI deflection &amp; CSAT retention calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="support-cost-per-ticket-ai-deflection-csat-calculator.html" style="border-bottom:0">Customer-support cost per ticket, AI deflection &amp; CSAT retention calculator</a></h3>
         <p class="desc" style="margin-top:12px">Monthly orders, contacts per 100 orders, handle time, loaded agent cost, AI deflection, platform fee, escalation rate and cost, human and AI CSAT, churn share and lost-customer margin become the all-human bill, support cost, cost per contact, saving, blended CSAT, churn at risk, net saving, the deflection ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-all-human-bill-goes chart, a cost-per-contact-at-every-deflection-rate chart, a support ledger, a deflection ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -616,8 +748,11 @@
           <a class="btn btn--accent" href="support-cost-per-ticket-ai-deflection-csat-calculator.html">Open the support cost-per-ticket calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support">
-        <div class="tag">Free calculator · Loyalty points liability, breakage &amp; redemption margin</div>
+      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support" data-slug="loyalty-points-liability-breakage-redemption-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Loyalty points liability, breakage &amp; redemption margin</div>
+          <button type="button" class="hub-star" data-pin="loyalty-points-liability-breakage-redemption-margin-calculator" aria-pressed="false" aria-label="Pin Loyalty points liability, breakage &amp; redemption margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="loyalty-points-liability-breakage-redemption-margin-calculator.html" style="border-bottom:0">Loyalty points liability, breakage &amp; redemption margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Monthly orders, average order value, member share, points per $1, point value, redemption rate, points per redemption, AOV lift, incremental share, gross margin, platform fee and months outstanding become points issued, breakage, redemption orders, attributed margin, net program margin, points liability, the redemption ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-redemption-order-margin-goes chart, a net-program-margin-at-every-redemption-rate chart, a redemption ledger, a redemption ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -628,8 +763,11 @@
           <a class="btn btn--accent" href="loyalty-points-liability-breakage-redemption-margin-calculator.html">Open the loyalty points calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B">
-        <div class="tag">Free calculator · B2B SDR outbound economics &amp; quota capacity</div>
+      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B" data-slug="b2b-sdr-outbound-economics-quota-capacity-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · B2B SDR outbound economics &amp; quota capacity</div>
+          <button type="button" class="hub-star" data-pin="b2b-sdr-outbound-economics-quota-capacity-calculator" aria-pressed="false" aria-label="Pin B2B SDR outbound economics &amp; quota capacity calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="b2b-sdr-outbound-economics-quota-capacity-calculator.html" style="border-bottom:0">B2B SDR outbound economics &amp; quota capacity calculator</a></h3>
         <p class="desc" style="margin-top:12px">SDRs, cost per SDR, tooling, dials per day, selling days, connect rate, meeting rate, show rate, close rate, ACV, gross margin and quota per SDR become dials, held demos, deals, new ARR, quota attainment, cost per held demo, CAC, payback, net outbound contribution, the dial ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-new-arr-gross-margin-goes chart, a net-outbound-contribution-at-every-dial-pace chart, an outbound P&amp;L ledger, a dial ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -640,8 +778,11 @@
           <a class="btn btn--accent" href="b2b-sdr-outbound-economics-quota-capacity-calculator.html">Open the SDR outbound calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support">
-        <div class="tag">Free calculator · SMS &amp; WhatsApp abandoned-cart recovery</div>
+      <article class="tool-tile" data-cat="retention" data-cat-label="Retention &amp; support" data-slug="sms-whatsapp-abandoned-cart-recovery-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · SMS &amp; WhatsApp abandoned-cart recovery</div>
+          <button type="button" class="hub-star" data-pin="sms-whatsapp-abandoned-cart-recovery-calculator" aria-pressed="false" aria-label="Pin SMS &amp; WhatsApp abandoned-cart recovery calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="sms-whatsapp-abandoned-cart-recovery-calculator.html" style="border-bottom:0">SMS &amp; WhatsApp abandoned-cart recovery calculator</a></h3>
         <p class="desc" style="margin-top:12px">Abandoned carts, opt-in coverage, messages a cart, delivery rate, click rate, click-to-order rate, AOV, gross margin, SMS share, SMS cost, WhatsApp cost and platform cost become reachable carts, sends, delivered messages, clicks, recovered orders, recovery rate, cost per recovered order, message cost, margin ROAS, net recovery contribution, the message ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-recovered-gross-margin-goes chart, a net-recovery-contribution-at-every-sequence-length chart, a recovery P&amp;L ledger, a message ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -652,8 +793,11 @@
           <a class="btn btn--accent" href="sms-whatsapp-abandoned-cart-recovery-calculator.html">Open the SMS &amp; WhatsApp recovery calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free calculator · product sampling &amp; trial-to-paid CAC</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="product-sampling-trial-to-paid-cac-payback-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · product sampling &amp; trial-to-paid CAC</div>
+          <button type="button" class="hub-star" data-pin="product-sampling-trial-to-paid-cac-payback-calculator" aria-pressed="false" aria-label="Pin Product sampling &amp; trial-to-paid CAC payback calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="product-sampling-trial-to-paid-cac-payback-calculator.html" style="border-bottom:0">Product sampling &amp; trial-to-paid CAC payback calculator</a></h3>
         <p class="desc" style="margin-top:12px">Samples shipped, claim rate, trial-to-paid rate, first-order AOV, gross margin, first-order incentive, 12-month repeat rate, repeat orders a repeat buyer, sample product cost, pack and print, postage and fulfilment and platform fee become claims, first paid customers, CAC, first-order contribution, repeat revenue, 12-month LTV, LTV:CAC, CAC payback, net 12-month contribution, the repeat ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-12-month-gross-margin-goes chart, a net-12-month-contribution-at-every-repeat-depth chart, a 12-month cohort P&amp;L ledger, a repeat ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -664,8 +808,11 @@
           <a class="btn btn--accent" href="product-sampling-trial-to-paid-cac-payback-calculator.html">Open the product sampling &amp; trial-to-paid CAC calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="offer" data-cat-label="Offer &amp; checkout">
-        <div class="tag">Free calculator · extended warranty plan attachment, claim rate &amp; reserve</div>
+      <article class="tool-tile" data-cat="offer" data-cat-label="Offer &amp; checkout" data-slug="extended-warranty-plan-attachment-claim-reserve-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · extended warranty plan attachment, claim rate &amp; reserve</div>
+          <button type="button" class="hub-star" data-pin="extended-warranty-plan-attachment-claim-reserve-calculator" aria-pressed="false" aria-label="Pin Extended warranty plan attachment, claim rate &amp; reserve calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="extended-warranty-plan-attachment-claim-reserve-calculator.html" style="border-bottom:0">Extended warranty plan attachment, claim rate &amp; reserve calculator</a></h3>
         <p class="desc" style="margin-top:12px">Eligible units, attachment rate, plan price, provider and admin fee, claim rate, average claim cost, claim handling cost, attachment spiff, cancellation rate, reserve % of net premium, reserve yield and months held become plans, active plans, net premium, expected claims, loss ratio, net margin, reserve held, reserve coverage, interest on reserve, net contribution, the claim-rate ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-gross-plan-premium-goes chart, a net-margin-at-every-claim-rate chart, a monthly cohort P&amp;L ledger, a claim-rate ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -676,8 +823,11 @@
           <a class="btn btn--accent" href="extended-warranty-plan-attachment-claim-reserve-calculator.html">Open the extended warranty plan calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B">
-        <div class="tag">Free calculator · channel partner rebate, MDF &amp; co-op fund ROI</div>
+      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B" data-slug="channel-partner-rebate-mdf-co-op-fund-roi-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · channel partner rebate, MDF &amp; co-op fund ROI</div>
+          <button type="button" class="hub-star" data-pin="channel-partner-rebate-mdf-co-op-fund-roi-calculator" aria-pressed="false" aria-label="Pin Channel partner rebate, MDF &amp; co-op fund ROI calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="channel-partner-rebate-mdf-co-op-fund-roi-calculator.html" style="border-bottom:0">Channel partner rebate, MDF &amp; co-op fund ROI calculator</a></h3>
         <p class="desc" style="margin-top:12px">Partner sales, gross margin, active partners, base volume rebate, accelerator share and extra rebate, deal-registration share and extra discount, MDF/co-op accrual rate, MDF claim rate, MDF revenue return per $1 claimed and program admin cost become rebates and discounts, MDF accrued, MDF claimed and MDF-funded revenue, MDF ROI, total channel revenue, program cost, net channel profit, channel net margin, the MDF claim-rate ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-channel-gross-profit-goes chart, a net-channel-profit-at-every-MDF-claim-rate chart, a monthly channel P&amp;L ledger, an MDF claim-rate ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -688,8 +838,11 @@
           <a class="btn btn--accent" href="channel-partner-rebate-mdf-co-op-fund-roi-calculator.html">Open the channel rebate & MDF ROI calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B">
-        <div class="tag">Free calculator · SaaS usage-based pricing: annual commit, overage &amp; breakage</div>
+      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B" data-slug="saas-usage-commit-overage-breakage-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · SaaS usage-based pricing: annual commit, overage &amp; breakage</div>
+          <button type="button" class="hub-star" data-pin="saas-usage-commit-overage-breakage-margin-calculator" aria-pressed="false" aria-label="Pin SaaS usage-based pricing: commit, overage, breakage &amp; gross-margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="saas-usage-commit-overage-breakage-margin-calculator.html" style="border-bottom:0">SaaS usage-based pricing: commit, overage, breakage &amp; gross-margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Accounts on usage commits, the average annual commit an account, the commit discount off list, the usage of accounts under commit, the share of accounts over commit and their usage, the overage rate and cap, the variable serving cost, the CS cost an account, payment and billing fees and the fixed platform cost become commit utilization, price realization, gross billings, net revenue, gross margin, contribution, breakage revenue, the commit-utilization ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-committed-list-value-plus-overage-goes chart, a contribution-at-every-over-commit-share chart, an annual commit P&amp;L ledger, a commit-utilization ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -700,8 +853,11 @@
           <a class="btn btn--accent" href="saas-usage-commit-overage-breakage-margin-calculator.html">Open the SaaS usage-based pricing calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free calculator · Direct-mail catalog &amp; postcard drops: print, postage, response &amp; holdout lift</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="direct-mail-catalog-postcard-drop-roi-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Direct-mail catalog &amp; postcard drops: print, postage, response &amp; holdout lift</div>
+          <button type="button" class="hub-star" data-pin="direct-mail-catalog-postcard-drop-roi-calculator" aria-pressed="false" aria-label="Pin Direct-mail catalog &amp; postcard drop ROI calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="direct-mail-catalog-postcard-drop-roi-calculator.html" style="border-bottom:0">Direct-mail catalog &amp; postcard drop ROI calculator</a></h3>
         <p class="desc" style="margin-top:12px">Pieces mailed, deliverable rate, response rate, average order value, repeat revenue, product margin, print, postage and list cost a piece, the fixed creative and setup cost, the holdout-incremental share and payment fees become orders, 12-month revenue, mail cost, ROAS, incremental ROAS, gross margin, contribution, the response-rate ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-12-month-revenue-goes chart, a contribution-at-every-response-rate chart, a drop P&amp;L ledger, a response-rate ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -712,8 +868,11 @@
           <a class="btn btn--accent" href="direct-mail-catalog-postcard-drop-roi-calculator.html">Open the direct-mail drop ROI calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B">
-        <div class="tag">Free calculator · Delivery-app commission, menu markup &amp; order margin</div>
+      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B" data-slug="third-party-delivery-commission-menu-markup-profit-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Delivery-app commission, menu markup &amp; order margin</div>
+          <button type="button" class="hub-star" data-pin="third-party-delivery-commission-menu-markup-profit-calculator" aria-pressed="false" aria-label="Pin Third-party delivery commission, menu-markup &amp; order-profit calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="third-party-delivery-commission-menu-markup-profit-calculator.html" style="border-bottom:0">Third-party delivery commission, menu-markup &amp; order-profit calculator</a></h3>
         <p class="desc" style="margin-top:12px">Monthly orders, items an order, in-store item price, delivery-menu markup, marketplace commission, deals, sponsored placement, refunded orders, dispute fee, food cost, packaging and the program fee become the delivery ticket, delivery subtotal, net marketplace payout, monthly contribution, order contribution margin, the markup ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-delivery-subtotal-goes chart, a monthly-contribution-at-every-delivery-menu-markup chart, a monthly delivery P&amp;amp;L ledger, a delivery-menu markup ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -724,8 +883,11 @@
           <a class="btn btn--accent" href="third-party-delivery-commission-menu-markup-profit-calculator.html">Open the delivery order-profit calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Franchise royalty, ad fund, rent &amp; payback</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="franchise-royalty-ad-fund-franchisee-payback-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Franchise royalty, ad fund, rent &amp; payback</div>
+          <button type="button" class="hub-star" data-pin="franchise-royalty-ad-fund-franchisee-payback-calculator" aria-pressed="false" aria-label="Pin Franchise royalty, ad-fund &amp; franchisee payback calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="franchise-royalty-ad-fund-franchisee-payback-calculator.html" style="border-bottom:0">Franchise royalty, ad-fund &amp; franchisee payback calculator</a></h3>
         <p class="desc" style="margin-top:12px">Average ticket, transactions a day, days open, continuing royalty, ad fund, local marketing, cost of goods, labor, card fees, rent, other fixed costs and the initial investment become gross sales, monthly franchisee EBITDA, EBITDA margin, payback months, the transactions-a-day ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-gross-sales-goes chart, a monthly-EBITDA-at-every-transactions-a-day chart, a monthly franchise P&amp;amp;L ledger, a transactions-a-day ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -736,8 +898,11 @@
           <a class="btn btn--accent" href="franchise-royalty-ad-fund-franchisee-payback-calculator.html">Open the franchisee payback calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media">
-        <div class="tag">Free calculator · Billboard CPM, notice rate, response &amp; campaign ROI</div>
+      <article class="tool-tile" data-cat="ads" data-cat-label="Ads &amp; media" data-slug="billboard-ooh-campaign-roi-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Billboard CPM, notice rate, response &amp; campaign ROI</div>
+          <button type="button" class="hub-star" data-pin="billboard-ooh-campaign-roi-calculator" aria-pressed="false" aria-label="Pin Billboard &amp; out-of-home (OOH) campaign ROI calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="billboard-ooh-campaign-roi-calculator.html" style="border-bottom:0">Billboard &amp; out-of-home (OOH) campaign ROI calculator</a></h3>
         <p class="desc" style="margin-top:12px">Vehicles a day, occupants a vehicle, days in flight, notice rate, response rate, conversion rate, average order, gross margin, media rent, production &amp; install, campaign months and orders per buyer become monthly impressions, media CPM, gross profit, campaign net profit, ROI, payback months, the traffic ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A from-gross-sales-to-net-profit chart, a monthly-net-profit-at-every-traffic-level chart, a monthly campaign P&amp;amp;L ledger, a traffic ladder, a campaign-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -748,8 +913,11 @@
           <a class="btn btn--accent" href="billboard-ooh-campaign-roi-calculator.html">Open the billboard campaign ROI calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="offer" data-cat-label="Offer &amp; checkout">
-        <div class="tag">Free calculator · Gift card breakage, escheat, float &amp; program cost</div>
+      <article class="tool-tile" data-cat="offer" data-cat-label="Offer &amp; checkout" data-slug="gift-card-breakage-redemption-liability-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Gift card breakage, escheat, float &amp; program cost</div>
+          <button type="button" class="hub-star" data-pin="gift-card-breakage-redemption-liability-calculator" aria-pressed="false" aria-label="Pin Gift card breakage, redemption &amp; liability calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="gift-card-breakage-redemption-liability-calculator.html" style="border-bottom:0">Gift card breakage, redemption &amp; liability calculator</a></h3>
         <p class="desc" style="margin-top:12px">Cards sold a month, face value, sale discount, redemption share, redemption lag, basket lift, gross margin, escheat share, card cost, payment fee, platform fee and float yield become face issued, cash collected, breakage kept, redemption sales, gross profit, program cost, float income, net contribution, the cards-a-month ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A face-issued-to-net-contribution chart, a net-contribution-at-every-cards-a-month chart, a monthly gift-card ledger, a cards-a-month ladder, a program-economics table, a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -760,8 +928,11 @@
           <a class="btn btn--accent" href="gift-card-breakage-redemption-liability-calculator.html">Open the gift card profitability calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B">
-        <div class="tag">Free calculator · SaaS onboarding cost, implementation fee, payback &amp; activation</div>
+      <article class="tool-tile" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B" data-slug="saas-onboarding-implementation-payback-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · SaaS onboarding cost, implementation fee, payback &amp; activation</div>
+          <button type="button" class="hub-star" data-pin="saas-onboarding-implementation-payback-calculator" aria-pressed="false" aria-label="Pin SaaS onboarding, implementation &amp; payback calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="saas-onboarding-implementation-payback-calculator.html" style="border-bottom:0">SaaS onboarding, implementation &amp; payback calculator</a></h3>
         <p class="desc" style="margin-top:12px">New logos a month, ACV, implementation fee, implementation hours, training hours, hour cost, tooling cost, activation rate, time-to-live, gross margin, monthly churn and the fixed onboarding stack become onboarding cost, fee coverage, uncovered cost, payback months, first-year gross profit, net onboarding cost, the logos-a-month ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">An onboarding-cost-to-first-year-gross-profit chart, a net-cost-at-every-logos-a-month chart, a monthly onboarding ledger, a logos-a-month ladder, an onboarding-economics table, a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -772,8 +943,11 @@
           <a class="btn btn--accent" href="saas-onboarding-implementation-payback-calculator.html">Open the SaaS onboarding payback calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Field service contract rate, technician utilization &amp; truck-roll economics</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="field-service-contract-rate-utilization-truck-roll-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Field service contract rate, technician utilization &amp; truck-roll economics</div>
+          <button type="button" class="hub-star" data-pin="field-service-contract-rate-utilization-truck-roll-calculator" aria-pressed="false" aria-label="Pin Field service contract rate, utilization &amp; truck-roll calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="field-service-contract-rate-utilization-truck-roll-calculator.html" style="border-bottom:0">Field service contract rate, utilization &amp; truck-roll calculator</a></h3>
         <p class="desc" style="margin-top:12px">Technicians, working days, paid hours, on-site hours, visit hours, first-visit fix, contract rate, loaded tech cost, truck cost, trip cost, parts share and fixed overhead become utilization, billable hours, truck rolls, billable revenue, delivery cost, contribution, margin, bill-rate multiple, break-even utilization, the on-site-hours ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A delivery-cost-to-billable-revenue chart, a contribution-margin-at-every-on-site-hour chart, a monthly contract ledger, an on-site-hours ladder, a contract-economics table, a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -784,8 +958,11 @@
           <a class="btn btn--accent" href="field-service-contract-rate-utilization-truck-roll-calculator.html">Open the field service contract calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Trucking cost per mile, deadhead &amp; break-even rate</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="trucking-cost-per-mile-deadhead-break-even-rate-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Trucking cost per mile, deadhead &amp; break-even rate</div>
+          <button type="button" class="hub-star" data-pin="trucking-cost-per-mile-deadhead-break-even-rate-calculator" aria-pressed="false" aria-label="Pin Trucking cost per mile, deadhead &amp; break-even rate calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="trucking-cost-per-mile-deadhead-break-even-rate-calculator.html" style="border-bottom:0">Trucking cost per mile, deadhead &amp; break-even rate calculator</a></h3>
         <p class="desc" style="margin-top:12px">Trucks, miles a truck a month, deadhead share, linehaul rate, fuel surcharge, mpg, diesel price, driver pay, maintenance, insurance, truck payment and overhead become total miles, loaded miles, fuel cost, variable cost a loaded mile, operating profit, operating margin, operating ratio, cost a loaded mile, break-even miles, the miles ladder, twelve levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A fixed-cost-to-revenue chart, an operating-margin-at-every-miles-a-truck chart, a monthly trucking ledger, a miles ladder, a trucking-economics table, a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -796,8 +973,11 @@
           <a class="btn btn--accent" href="trucking-cost-per-mile-deadhead-break-even-rate-calculator.html">Open the trucking cost per mile calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Commercial cleaning contract pricing, production rate &amp; margin</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="commercial-cleaning-contract-pricing-production-rate-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Commercial cleaning contract pricing, production rate &amp; margin</div>
+          <button type="button" class="hub-star" data-pin="commercial-cleaning-contract-pricing-production-rate-margin-calculator" aria-pressed="false" aria-label="Pin Commercial cleaning contract pricing, production rate &amp; margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="commercial-cleaning-contract-pricing-production-rate-margin-calculator.html" style="border-bottom:0">Commercial cleaning contract pricing, production rate &amp; margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Sites, square feet a site, visits a week, production rate, travel minutes, wage, payroll burden, supplies, contract price, field supervisor, sales &amp; accounts and overhead become visits, hours, revenue, wages, labor cost, supplies, direct cost, gross profit, gross margin, loaded wage, SG&amp;A, operating profit, operating margin, profit a site, price a square foot, break-even revenue, break-even sites, break-even contract price, break-even production, the contract price ladder, twelve levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A direct-cost-to-revenue chart, a revenue-at-every-contract-price chart, a monthly cleaning book ledger, a contract price ladder, cleaning economics and a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -808,8 +988,11 @@
           <a class="btn btn--accent" href="commercial-cleaning-contract-pricing-production-rate-margin-calculator.html">Open the commercial cleaning pricing &amp; margin calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Hair salon &amp; barbershop cost and margin</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="hair-salon-barbershop-cost-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Hair salon &amp; barbershop cost and margin</div>
+          <button type="button" class="hub-star" data-pin="hair-salon-barbershop-cost-margin-calculator" aria-pressed="false" aria-label="Pin Hair salon &amp; barbershop cost and margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="hair-salon-barbershop-cost-margin-calculator.html" style="border-bottom:0">Hair salon &amp; barbershop cost and margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Haircuts a day, days open, haircut rate, supply cost a haircut, chairs, color services a chair, color service price, product cost a color service, card fee %, stylist payroll and rent become haircuts, color services, total units, haircut revenue, color revenue, haircut supplies, color product cost, card fees, haircut contribution, color contribution, total revenue, total gross profit, gross margin, fixed cost, rent %, operating profit, operating margin, profit a unit, break-even haircuts, break-even rate, break-even supply cost, the rate ladder, fourteen levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A cost-to-revenue chart, a revenue-at-every-price chart, a monthly hair salon ledger, a rate ladder, hair salon economics and a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -820,8 +1003,11 @@
           <a class="btn btn--accent" href="hair-salon-barbershop-cost-margin-calculator.html">Open the hair salon &amp; barbershop cost and margin calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Tutoring &amp; learning center cost and margin</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="tutoring-learning-center-cost-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Tutoring &amp; learning center cost and margin</div>
+          <button type="button" class="hub-star" data-pin="tutoring-learning-center-cost-margin-calculator" aria-pressed="false" aria-label="Pin Tutoring &amp; learning center cost and margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="tutoring-learning-center-cost-margin-calculator.html" style="border-bottom:0">Tutoring &amp; learning center cost and margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Tutoring sessions a day, days open, session rate, supply cost a session, classrooms, students a classroom, monthly tuition, materials cost a student, card fee %, tutor payroll and rent become sessions, students, total units, session revenue, tuition revenue, session supplies, class materials cost, card fees, session contribution, tuition contribution, total revenue, total gross profit, gross margin, fixed cost, rent %, operating profit, operating margin, profit a unit, break-even sessions, break-even rate, break-even supply cost, the rate ladder, fourteen levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A cost-to-revenue chart, a revenue-at-every-rate chart, a monthly tutoring center ledger, a rate ladder, tutoring center economics and a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -832,8 +1018,11 @@
           <a class="btn btn--accent" href="tutoring-learning-center-cost-margin-calculator.html">Open the tutoring &amp; learning center cost and margin calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Day spa &amp; massage studio cost and margin</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="day-spa-massage-studio-cost-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Day spa &amp; massage studio cost and margin</div>
+          <button type="button" class="hub-star" data-pin="day-spa-massage-studio-cost-margin-calculator" aria-pressed="false" aria-label="Pin Day spa &amp; massage studio cost and margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="day-spa-massage-studio-cost-margin-calculator.html" style="border-bottom:0">Day spa &amp; massage studio cost and margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Massage clients a day, days open, massage rate, supply cost a massage, treatment rooms, facials a room, facial rate, facial cost a treatment, card fee %, labor payroll and rent become massages, facials, total visits, massage revenue, facial revenue, massage supplies, facial cost, card fees, massage contribution, facial contribution, total revenue, total gross profit, gross margin, fixed cost, rent %, operating profit, operating margin, profit a visit, break-even massages, break-even rate, break-even supply cost, the rate ladder, fourteen levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A cost-to-revenue chart, a revenue-at-every-rate chart, a monthly day spa ledger, a rate ladder, day spa economics and a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -844,8 +1033,11 @@
           <a class="btn btn--accent" href="day-spa-massage-studio-cost-margin-calculator.html">Open the day spa &amp; massage studio cost and margin calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Pet grooming &amp; boarding salon cost and margin</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="pet-grooming-boarding-salon-cost-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Pet grooming &amp; boarding salon cost and margin</div>
+          <button type="button" class="hub-star" data-pin="pet-grooming-boarding-salon-cost-margin-calculator" aria-pressed="false" aria-label="Pin Pet grooming &amp; boarding salon cost and margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="pet-grooming-boarding-salon-cost-margin-calculator.html" style="border-bottom:0">Pet grooming &amp; boarding salon cost and margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Grooming pets a day, days open, grooming ticket, supply cost a pet, boarding kennels, boarding nights a kennel, boarding rate a night, boarding cost a night, card fee %, labor payroll and rent become grooms, boarding nights, total visits, grooming revenue, boarding revenue, grooming supplies, boarding cost, card fees, grooming contribution, boarding contribution, total revenue, total gross profit, gross margin, fixed cost, rent %, operating profit, operating margin, profit a visit, break-even grooming pets, break-even ticket, break-even supply cost, the ticket ladder, fourteen levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A cost-to-revenue chart, a revenue-at-every-ticket chart, a monthly pet salon ledger, a ticket ladder, pet salon economics and a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -856,8 +1048,11 @@
           <a class="btn btn--accent" href="pet-grooming-boarding-salon-cost-margin-calculator.html">Open the pet grooming &amp; boarding salon cost and margin calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Car wash tunnel &amp; unlimited club cost and margin</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="car-wash-tunnel-unlimited-club-cost-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Car wash tunnel &amp; unlimited club cost and margin</div>
+          <button type="button" class="hub-star" data-pin="car-wash-tunnel-unlimited-club-cost-margin-calculator" aria-pressed="false" aria-label="Pin Car wash tunnel &amp; unlimited club cost and margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="car-wash-tunnel-unlimited-club-cost-margin-calculator.html" style="border-bottom:0">Car wash tunnel &amp; unlimited club cost and margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Retail cars a day, days open, retail ticket, chemical cost a car, club members, member price, washes a member a month, card fee %, labor payroll, rent and equipment lease become retail cars, member washes, total cars, retail revenue, club revenue, chemical cost, card fees, retail contribution, club contribution, total revenue, total gross profit, gross margin, fixed cost, rent %, equipment lease %, operating profit, operating margin, profit a car, break-even retail cars, break-even ticket, break-even chemical cost, the ticket ladder, fourteen levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A cost-to-revenue chart, a revenue-at-every-ticket chart, a monthly car wash ledger, a ticket ladder, car wash economics and a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -868,8 +1063,11 @@
           <a class="btn btn--accent" href="car-wash-tunnel-unlimited-club-cost-margin-calculator.html">Open the car wash tunnel &amp; unlimited club cost and margin calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Vending machine route cost, commission &amp; margin</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="vending-machine-route-product-cost-commission-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Vending machine route cost, commission &amp; margin</div>
+          <button type="button" class="hub-star" data-pin="vending-machine-route-product-cost-commission-margin-calculator" aria-pressed="false" aria-label="Pin Vending machine route cost, commission &amp; margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="vending-machine-route-product-cost-commission-margin-calculator.html" style="border-bottom:0">Vending machine route cost, commission &amp; margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Machines, vends a machine a day, days open, price a vend, product cost a vend, cashless fee %, host commission %, micro-market revenue, micro-market margin %, route rent and driver payroll become vends, vending revenue, product cost, cashless fees, host commission, micro-market gross profit, vending contribution, total revenue, total gross profit, gross margin, fixed cost, route rent %, operating profit, operating margin, profit a vend, break-even vends, break-even price, break-even product cost, the price ladder, fourteen levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A cost-to-revenue chart, a revenue-at-every-price chart, a monthly route ledger, a price ladder, route economics and a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -880,8 +1078,11 @@
           <a class="btn btn--accent" href="vending-machine-route-product-cost-commission-margin-calculator.html">Open the vending machine route cost &amp; margin calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Coin laundry utility cost, rent &amp; margin</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="laundromat-utility-cost-per-cycle-rent-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Coin laundry utility cost, rent &amp; margin</div>
+          <button type="button" class="hub-star" data-pin="laundromat-utility-cost-per-cycle-rent-margin-calculator" aria-pressed="false" aria-label="Pin Coin laundromat utility cost, rent &amp; margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="laundromat-utility-cost-per-cycle-rent-margin-calculator.html" style="border-bottom:0">Coin laundromat utility cost, rent &amp; margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Washers, cycles a washer a day, days open, price a cycle, utility cost a cycle, card fee %, drop-off revenue, drop-off margin %, rent, attendant payroll and other overhead become cycles, wash revenue, utility cost, card fees, wash contribution, drop-off gross profit, total revenue, total gross profit, gross margin, fixed cost, rent %, operating profit, operating margin, profit a cycle, break-even cycles, break-even price, break-even utility cost, the price ladder, fourteen levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A cost-to-revenue chart, a revenue-at-every-price chart, a monthly laundromat ledger, a price ladder, laundromat economics and a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -892,8 +1093,11 @@
           <a class="btn btn--accent" href="laundromat-utility-cost-per-cycle-rent-margin-calculator.html">Open the laundromat utility cost &amp; margin calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Independent pharmacy reimbursement, DIR fee &amp; front-end margin</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="independent-pharmacy-reimbursement-dir-fee-front-end-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Independent pharmacy reimbursement, DIR fee &amp; front-end margin</div>
+          <button type="button" class="hub-star" data-pin="independent-pharmacy-reimbursement-dir-fee-front-end-margin-calculator" aria-pressed="false" aria-label="Pin Independent pharmacy reimbursement, DIR fee &amp; margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="independent-pharmacy-reimbursement-dir-fee-front-end-margin-calculator.html" style="border-bottom:0">Independent pharmacy reimbursement, DIR fee &amp; margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Scripts a day, days open, reimbursement a script, drug cost a script, supplies a script, DIR fee %, front-end sales a day, front-end margin %, pharmacist payroll, technician payroll and overhead become scripts, Rx revenue, drug cost, supplies, Rx cost of goods, Rx gross profit, DIR fees, net Rx margin, front-end gross profit, total revenue, total gross profit, gross margin, payroll, SG&amp;A, operating profit, operating margin, profit a script, break-even scripts, break-even reimbursement, break-even drug cost, the reimbursement ladder, fourteen levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A cost-to-revenue chart, a revenue-at-every-reimbursement chart, a monthly pharmacy ledger, a reimbursement ladder, pharmacy economics and a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -904,8 +1108,11 @@
           <a class="btn btn--accent" href="independent-pharmacy-reimbursement-dir-fee-front-end-margin-calculator.html">Open the pharmacy reimbursement &amp; DIR fee calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Print shop price per 1,000 sheets, spoilage &amp; margin</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="print-shop-price-per-thousand-spoilage-press-rate-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Print shop price per 1,000 sheets, spoilage &amp; margin</div>
+          <button type="button" class="hub-star" data-pin="print-shop-price-per-thousand-spoilage-press-rate-margin-calculator" aria-pressed="false" aria-label="Pin Print shop price per 1,000 sheets, spoilage &amp; margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="print-shop-price-per-thousand-spoilage-press-rate-margin-calculator.html" style="border-bottom:0">Print shop price per 1,000 sheets, spoilage &amp; margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Jobs a month, run length, price per 1,000 sheets, paper a sheet, ink and plates a sheet, makeready and spoilage sheets a job, press speed, press hour cost, sales commission, sales &amp; marketing, admin payroll and overhead become good sheets, spoilage, printed sheets, press hours, revenue, paper, ink and plates, press time, print cost, direct cost per 1,000 sheets, gross profit, gross margin, SG&amp;A, operating profit, operating margin, profit a job, break-even revenue, break-even jobs, break-even price per 1,000, break-even paper, ink and press rate, the price ladder, thirteen levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A paper-to-revenue chart, a revenue-at-every-price-per-1,000 chart, a monthly print shop ledger, a price ladder, print economics and a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -916,8 +1123,11 @@
           <a class="btn btn--accent" href="print-shop-price-per-thousand-spoilage-press-rate-margin-calculator.html">Open the print shop price per 1,000 &amp; margin calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Solar installer price per watt, cost per watt &amp; margin</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="solar-installer-price-per-watt-cost-per-watt-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Solar installer price per watt, cost per watt &amp; margin</div>
+          <button type="button" class="hub-star" data-pin="solar-installer-price-per-watt-cost-per-watt-margin-calculator" aria-pressed="false" aria-label="Pin Solar installer price per watt, cost per watt &amp; margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="solar-installer-price-per-watt-cost-per-watt-margin-calculator.html" style="border-bottom:0">Solar installer price per watt, cost per watt &amp; margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Installs a month, system size, price a watt, equipment a watt, install labor a watt, permits a job, warranty reserve, sales commission, financing fee, sales &amp; marketing, admin payroll and overhead become watts, revenue, equipment, install labor, permits, build cost, warranty reserve, commission, financing fee, direct cost a watt, gross profit, gross margin, SG&amp;A, operating profit, operating margin, profit a job, break-even revenue, break-even jobs, break-even price a watt, the price ladder, twelve levers and five gates with Fix #1.</p>
         <p class="small tool-meta">An equipment-to-revenue chart, a revenue-at-every-price-per-watt chart, a monthly solar book ledger, a price ladder, solar economics and a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -928,8 +1138,11 @@
           <a class="btn btn--accent" href="solar-installer-price-per-watt-cost-per-watt-margin-calculator.html">Open the solar installer price per watt &amp; margin calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Staffing agency bill rate, pay rate &amp; gross margin</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Staffing agency bill rate, pay rate &amp; gross margin</div>
+          <button type="button" class="hub-star" data-pin="staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator" aria-pressed="false" aria-label="Pin Staffing agency bill rate, pay rate &amp; gross margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator.html" style="border-bottom:0">Staffing agency bill rate, pay rate &amp; gross margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Contractors, hours a week, weeks a year, bill rate, pay rate, payroll burden, benefits an hour, deployment, recruiter cost, sales cost, overhead and tech &amp; marketing become capacity hours, billed hours, the bench, billings, contractor cost, gross profit, gross margin, spread, markup, loaded cost, SG&amp;A, operating profit, operating margin, profit per contractor, recruiting cost a contractor, break-even billings, break-even billed hours, break-even deployment, break-even contractors, the deployment ladder, twelve levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A contractor-cost-to-billings chart, a billings-at-every-deployment-level chart, a monthly staffing agency ledger, a deployment ladder, staffing economics and a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -940,8 +1153,11 @@
           <a class="btn btn--accent" href="staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator.html">Open the staffing agency bill rate &amp; gross margin calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Law firm utilization, realization &amp; profit per partner</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="law-firm-utilization-realization-profit-per-partner-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Law firm utilization, realization &amp; profit per partner</div>
+          <button type="button" class="hub-star" data-pin="law-firm-utilization-realization-profit-per-partner-calculator" aria-pressed="false" aria-label="Pin Law firm billable hour utilization, realization &amp; profit-per-partner calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="law-firm-utilization-realization-profit-per-partner-calculator.html" style="border-bottom:0">Law firm billable hour utilization, realization &amp; profit-per-partner calculator</a></h3>
         <p class="desc" style="margin-top:12px">Attorneys, partners, available hours, utilization, standard rate, realization, collection, loaded attorney cost, support staff, overhead, marketing and other fixed cost become capacity hours, billable hours, standard value, write-downs, billed value, write-offs, collected revenue, the effective rate, attorney compensation, operating profit, operating margin, profit per partner, profit per attorney, break-even billable hours, break-even utilization, break-even attorneys, the utilization ladder, twelve levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A cost-to-collected-revenue chart, a collected-revenue-at-every-utilization-level chart, a monthly law firm ledger, a utilization ladder, law firm economics and a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -952,8 +1168,11 @@
           <a class="btn btn--accent" href="law-firm-utilization-realization-profit-per-partner-calculator.html">Open the law firm utilization & profit-per-partner calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Gym &amp; fitness studio membership churn, LTV &amp; break-even</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="gym-fitness-studio-membership-churn-ltv-break-even-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Gym &amp; fitness studio membership churn, LTV &amp; break-even</div>
+          <button type="button" class="hub-star" data-pin="gym-fitness-studio-membership-churn-ltv-break-even-calculator" aria-pressed="false" aria-label="Pin Gym &amp; fitness studio membership churn, LTV, CAC payback &amp; break-even members calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="gym-fitness-studio-membership-churn-ltv-break-even-calculator.html" style="border-bottom:0">Gym &amp; fitness studio membership churn, LTV, CAC payback &amp; break-even members calculator</a></h3>
         <p class="desc" style="margin-top:12px">Members, monthly dues, ancillary a member, join fee, monthly churn, new members a month, cost per new member, card fee, payroll, payroll load, facility cost and other fixed cost become churned members, net adds, equilibrium membership, lifetime, dues revenue, ancillary revenue, join fees, revenue, card fees, acquisition, payroll, fixed cost, operating profit, operating margin, member contribution, member LTV, LTV:CAC, CAC payback, break-even members and revenue, the churn ladder, twelve levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A fixed-cost-to-revenue chart, a members-after-12-months-at-every-churn-level chart, a monthly gym ledger, a churn ladder, gym economics and a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -964,8 +1183,11 @@
           <a class="btn btn--accent" href="gym-fitness-studio-membership-churn-ltv-break-even-calculator.html">Open the gym membership churn & LTV calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Self-storage facility occupancy, concessions &amp; NOI</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="self-storage-facility-occupancy-concessions-noi-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Self-storage facility occupancy, concessions &amp; NOI</div>
+          <button type="button" class="hub-star" data-pin="self-storage-facility-occupancy-concessions-noi-calculator" aria-pressed="false" aria-label="Pin Self-storage facility occupancy, concessions &amp; NOI calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="self-storage-facility-occupancy-concessions-noi-calculator.html" style="border-bottom:0">Self-storage facility occupancy, concessions &amp; NOI calculator</a></h3>
         <p class="desc" style="margin-top:12px">Units, occupancy, average rent, concessions, ancillary a unit, card fee, move-ins, cost a move-in, facility payroll, payroll load, property cost and other fixed cost become occupied units, in-place gross rent, rent revenue, effective rent, ancillary revenue, revenue, economic occupancy, card fees, marketing, payroll, fixed cost, operating profit (NOI), operating margin, cost ratio, contribution an occupied unit, break-even revenue, break-even occupied units and occupancy, the occupancy ladder, twelve levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A fixed-cost-to-revenue chart, an operating-margin-at-every-occupancy-level chart, a monthly self-storage ledger, an occupancy ladder, facility economics and a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -976,8 +1198,11 @@
           <a class="btn btn--accent" href="self-storage-facility-occupancy-concessions-noi-calculator.html">Open the self-storage facility occupancy calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Auto repair shop labor rate, hours sold &amp; parts margin</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Auto repair shop labor rate, hours sold &amp; parts margin</div>
+          <button type="button" class="hub-star" data-pin="auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator" aria-pressed="false" aria-label="Pin Auto repair shop labor rate, hours sold &amp; parts margin calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator.html" style="border-bottom:0">Auto repair shop labor rate, hours sold &amp; parts margin calculator</a></h3>
         <p class="desc" style="margin-top:12px">Bays, open days, hours a day, billable hours sold, posted labor rate, service discount, parts-to-labor, parts cost, technician pay, payroll load, rent and other fixed cost become sold hours, effective labor rate, labor sales, parts sales, gross profit, technician payroll, revenue, operating profit, operating margin, cost ratio, contribution a sold hour, break-even hours sold, the hours-sold ladder, twelve levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A fixed-cost-to-revenue chart, an operating-margin-at-every-hours-sold-level chart, a monthly auto repair shop ledger, an hours-sold ladder, a shop-economics table, a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -988,8 +1213,11 @@
           <a class="btn btn--accent" href="auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator.html">Open the auto repair shop labor rate calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Dental chair utilization, no-show &amp; PPO write-off</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="dental-chair-utilization-no-show-ppo-write-off-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Dental chair utilization, no-show &amp; PPO write-off</div>
+          <button type="button" class="hub-star" data-pin="dental-chair-utilization-no-show-ppo-write-off-calculator" aria-pressed="false" aria-label="Pin Dental chair utilization, no-show &amp; PPO write-off calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="dental-chair-utilization-no-show-ppo-write-off-calculator.html" style="border-bottom:0">Dental chair utilization, no-show &amp; PPO write-off calculator</a></h3>
         <p class="desc" style="margin-top:12px">Chairs, clinical days, chair hours a day, booked utilization, no-show share, fee a kept chair-hour, PPO write-off, lab &amp; supplies, clinical pay, staff, occupancy and other overhead become open, booked and kept chair-hours, production, collections, operating profit, operating margin, overhead ratio, contribution a kept chair-hour, break-even utilization, the utilization ladder, twelve levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A fixed-cost-to-collections chart, an operating-margin-at-every-booked-utilization-level chart, a monthly dental practice ledger, a utilization ladder, a dental-economics table, a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -1000,8 +1228,11 @@
           <a class="btn btn--accent" href="dental-chair-utilization-no-show-ppo-write-off-calculator.html">Open the dental chair utilization calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Restaurant prime cost, seat turns &amp; break-even covers</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="restaurant-prime-cost-seat-turn-break-even-covers-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Restaurant prime cost, seat turns &amp; break-even covers</div>
+          <button type="button" class="hub-star" data-pin="restaurant-prime-cost-seat-turn-break-even-covers-calculator" aria-pressed="false" aria-label="Pin Restaurant prime cost, seat-turn &amp; break-even covers calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="restaurant-prime-cost-seat-turn-break-even-covers-calculator.html" style="border-bottom:0">Restaurant prime cost, seat-turn &amp; break-even covers calculator</a></h3>
         <p class="desc" style="margin-top:12px">Seats, open days, seat turns a day, average check, food cost, waste, hourly labor, comps, card fees, other variable cost a cover, rent and fixed cost become covers, revenue, food cost incl. waste, prime cost, contribution a cover, operating profit, operating margin, revenue per seat, break-even turns, the seat-turn ladder, twelve levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A rent-and-fixed-cost-to-revenue chart, an operating-margin-at-every-seat-turn chart, a monthly restaurant ledger, a seat-turn ladder, a restaurant-economics table, a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -1012,8 +1243,11 @@
           <a class="btn btn--accent" href="restaurant-prime-cost-seat-turn-break-even-covers-calculator.html">Open the restaurant prime cost calculator →</a>
         </div>
       </article>
-      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry">
-        <div class="tag">Free calculator · Hotel &amp; short-term rental OTA channel mix, RevPAR &amp; break-even occupancy</div>
+      <article class="tool-tile" data-cat="industry" data-cat-label="Local &amp; industry" data-slug="hotel-ota-channel-mix-revpar-break-even-occupancy-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Hotel &amp; short-term rental OTA channel mix, RevPAR &amp; break-even occupancy</div>
+          <button type="button" class="hub-star" data-pin="hotel-ota-channel-mix-revpar-break-even-occupancy-calculator" aria-pressed="false" aria-label="Pin Hotel &amp; short-term rental OTA channel mix, RevPAR &amp; break-even occupancy calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="hotel-ota-channel-mix-revpar-break-even-occupancy-calculator.html" style="border-bottom:0">Hotel &amp; short-term rental OTA channel mix, RevPAR &amp; break-even occupancy calculator</a></h3>
         <p class="desc" style="margin-top:12px">Rooms, days, ADR, occupancy, OTA share, OTA commission, direct channel cost, length of stay, housekeeping per stay, room variable cost, ancillary margin and fixed cost become room nights, gross room revenue, RevPAR, channel cost, net room revenue, housekeeping, GOP, GOP margin, GOPPAR, contribution per occupied room night, break-even occupancy, the occupancy ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A fixed-cost-to-gross-room-revenue chart, a GOP-margin-at-every-occupancy chart, a monthly property ledger, an occupancy ladder, a property-economics table, a gate lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -1024,8 +1258,11 @@
           <a class="btn btn--accent" href="hotel-ota-channel-mix-revpar-break-even-occupancy-calculator.html">Open the hotel OTA channel calculator →</a>
         </div>
       </article>
-      <article class="tool-tile tool-tile--wide" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B">
-        <div class="tag">Free calculator · Retail slotting fees, shelf velocity &amp; launch payback</div>
+      <article class="tool-tile tool-tile--wide" data-cat="ecom" data-cat-label="Ecommerce &amp; B2B" data-slug="retail-slotting-fee-shelf-velocity-payback-calculator">
+        <div class="tool-tile-top">
+          <div class="tag">Free calculator · Retail slotting fees, shelf velocity &amp; launch payback</div>
+          <button type="button" class="hub-star" data-pin="retail-slotting-fee-shelf-velocity-payback-calculator" aria-pressed="false" aria-label="Pin Retail slotting-fee, shelf-velocity &amp; payback calculator" title="Pin this calculator">★</button>
+        </div>
         <h3><a href="retail-slotting-fee-shelf-velocity-payback-calculator.html" style="border-bottom:0">Retail slotting-fee, shelf-velocity &amp; payback calculator</a></h3>
         <p class="desc" style="margin-top:12px">Stores, SKUs, slotting fee a store per SKU, shelf velocity, month-1 ramp, retail shelf price, wholesale price, landed cost, trade promo, deductions, free-fill units and the fixed launch cost become year-1 units, gross wholesale, net revenue, gross profit, year-1 contribution, launch payback, unit margin, the shelf-velocity ladder, ten levers and five gates with Fix #1.</p>
         <p class="small tool-meta">A where-the-gross-wholesale-goes chart, a year-1-contribution-at-every-shelf-velocity chart, a launch P&amp;L ledger, a shelf-velocity ladder, a unit-economics table, a break-even lever table, five gates, Fix #1, Copy CSV / JSON / Markdown and a printable summary. Six presets. Nothing is uploaded.</p>
@@ -1291,7 +1528,7 @@
       var slug = href.split('/').pop().replace(/\.html.*$/i, '');
       var name = a ? String(a.textContent || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '') : slug;
       var cat = el.getAttribute('data-cat') || (kind === 'actor' ? 'actors' : 'all');
-      var hay = norm(el.textContent + ' ' + (catLabels[cat] || '') + ' ' + slug + ' ' + href);
+      var hay = norm(el.textContent.replace(/\u2605/g, '') + ' ' + (catLabels[cat] || '') + ' ' + slug + ' ' + href);
       tiles.push({ el: el, sec: sec, slug: slug, name: name, cat: cat, hay: hay });
     }
   }
@@ -1381,7 +1618,68 @@
   window.addEventListener('pageshow', renderSaved);
   window.addEventListener('storage', renderSaved);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) renderSaved(); });
-  window.__hubFinder = { total: total, apply: apply, reset: reset, saved: renderSaved, active: function () { return active; }, shown: function () { return document.querySelectorAll('.tool-tile:not(.hub-hide)').length; } };
+  // ---- Wave 7: Pinned (★ on each calculator card) + Recent (the last 5 calculators where a number was changed)
+  var K_PIN = 'madae.tk.v1.pinned', K_REC = 'madae.tk.v1.recent';
+  var mineEl = document.getElementById('hub-mine');
+  var starEls = document.querySelectorAll('.hub-star[data-pin]');
+  function readArr(k) {
+    try { var a = JSON.parse(window.localStorage.getItem(k) || '[]'); return (a && a.length !== undefined) ? a : []; } catch (e) { return []; }
+  }
+  function readPinned() {
+    var a = readArr(K_PIN), out = [];
+    for (var i = 0; i < a.length && out.length < 12; i++) if (typeof a[i] === 'string' && bySlug[a[i]] && out.indexOf(a[i]) < 0) out.push(a[i]);
+    return out;
+  }
+  function writePinned(list) { try { window.localStorage.setItem(K_PIN, JSON.stringify(list)); } catch (e) {} }
+  function readRecent() {
+    var a = readArr(K_REC), out = [];
+    for (var i = 0; i < a.length && out.length < 5; i++) { var s = a[i] && a[i].slug; if (typeof s === 'string' && bySlug[s] && out.indexOf(s) < 0) out.push(s); }
+    return out;
+  }
+  function paintStars(pinned) {
+    for (var i = 0; i < starEls.length; i++) {
+      var b = starEls[i], slug = b.getAttribute('data-pin'), on = pinned.indexOf(slug) >= 0;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.title = on ? 'Unpin this calculator' : 'Pin this calculator';
+      b.setAttribute('aria-label', (on ? 'Unpin ' : 'Pin ') + (bySlug[slug] || slug));
+    }
+  }
+  function renderMine(note) {
+    if (!mineEl) return;
+    var pinned = readPinned(), recent = readRecent();
+    paintStars(pinned);
+    if (!pinned.length && !recent.length) { mineEl.innerHTML = ''; mineEl.classList.add('hub-hide'); return; }
+    var html = '';
+    if (pinned.length) {
+      html += '<div class="hub-mine-g"><span class="hub-mine-k">Pinned</span>';
+      for (var i = 0; i < pinned.length; i++) html += '<a class="hub-mine-chip" href="' + esc(pinned[i]) + '.html" data-slug="' + esc(pinned[i]) + '">' + esc(bySlug[pinned[i]]) + '</a>';
+      html += '</div>';
+    }
+    if (recent.length) {
+      html += '<div class="hub-mine-g"><span class="hub-mine-k">Recent</span>';
+      for (var j = 0; j < recent.length; j++) html += '<a class="hub-mine-chip" href="' + esc(recent[j]) + '.html" data-slug="' + esc(recent[j]) + '">' + esc(bySlug[recent[j]]) + '</a>';
+      html += '</div>';
+    }
+    if (note) html += '<p class="hub-mine-note" role="status">' + esc(note) + '</p>';
+    mineEl.innerHTML = html;
+    mineEl.classList.remove('hub-hide');
+  }
+  for (var st = 0; st < starEls.length; st++) {
+    starEls[st].addEventListener('click', function (ev) {
+      var b = ev.currentTarget, slug = b.getAttribute('data-pin');
+      var pinned = readPinned(), idx = pinned.indexOf(slug), note = '';
+      if (idx >= 0) pinned.splice(idx, 1);
+      else if (pinned.length >= 12) note = 'Pinned is full — 12 is the limit. Unpin one first.';
+      else pinned.unshift(slug);
+      if (!note) writePinned(pinned);
+      renderMine(note);
+    });
+  }
+  renderMine();
+  window.addEventListener('pageshow', function () { renderMine(); });
+  window.addEventListener('storage', function () { renderMine(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) renderMine(); });
+  window.__hubFinder = { total: total, apply: apply, reset: reset, saved: renderSaved, mine: renderMine, pinned: readPinned, recent: readRecent, active: function () { return active; }, shown: function () { return document.querySelectorAll('.tool-tile:not(.hub-hide)').length; } };
 })();
 </script>
 </main>
