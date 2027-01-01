@@ -123,6 +123,12 @@
  *      (aPick.t === "preset" && bPick.t === "now") adds "Save pair as scenarios": one click saves both the preset A
  *      "Preset: <name>" and the numbers on screen "Now YYYY-MM-DD" as two saved scenarios (numbered " (2)" when taken,
  *      48 cut, one 5-step Undo snapshot, needs 2 free slots — a clear error and no change otherwise)
+ *  27. Wave 21 — the saved scenario list gains a compact "Select all" checkbox in its header (2+ saved scenarios):
+ *      one click ticks or clears only the rows on screen (Sort + name filter applied), a partly ticked list shows
+ *      the indeterminate state, and a filter, Sort, re-render, row tick or Undo keeps it in step. "Save pair as
+ *      scenarios" now also stands while A and B are both presets (aPick.t === "preset" && bPick.t === "preset"):
+ *      one click saves "Preset: <A>" and "Preset: <B>" (numbered " (2)" when taken — the same preset twice safely
+ *      numbered too — 48 cut, 2 free slots, one 5-step Undo snapshot)
  *
 
  * It never re-implements the page's maths: every number is read from the
@@ -588,6 +594,9 @@
       ".tk-ab-hist-cb:focus-visible{outline:2px solid var(--accent,#a8432a);outline-offset:2px}",
       ".tk-scen-cb{width:14px;height:14px;min-height:0;margin:0 6px 0 0;padding:0;vertical-align:-2px;accent-color:var(--accent,#a8432a);cursor:pointer}",
       ".tk-scen-cb:focus-visible{outline:2px solid var(--accent,#a8432a);outline-offset:2px}",
+      ".tk-scen-all{width:14px;height:14px;min-height:0;margin:0 6px 0 0;padding:0;vertical-align:-2px;accent-color:var(--accent,#a8432a);cursor:pointer}",
+      ".tk-scen-all:focus-visible{outline:2px solid var(--accent,#a8432a);outline-offset:2px}",
+      ".tk-scen-all:disabled{opacity:.45;cursor:default}",
       ".tk-scen-selbar{margin:0 0 6px}",
       ".tk-scen-selbar .tk-act{margin:0}",
       ".tk-scen-confirm{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-width:0}",
@@ -741,7 +750,7 @@
       '    <button class="tk-act" type="button" id="tk-scen-delno">Cancel</button></span>',
       '  </div>',
       '  <table class="table-mini tk-table" id="tk-list-table">',
-      '    <thead><tr><th>Saved scenario</th><th class="tk-num-c">Saved</th><th class="tk-num-c">Use</th></tr></thead>',
+      '    <thead><tr><th><input class="tk-scen-all tk-hide" id="tk-scen-all" type="checkbox" aria-label="Select all visible scenarios" title="Select all visible scenarios">Saved scenario</th><th class="tk-num-c">Saved</th><th class="tk-num-c">Use</th></tr></thead>',
       '    <tbody id="tk-list"></tbody>',
       '  </table>',
       '  <p class="tk-scen-none tk-hide" id="tk-scen-none"><span id="tk-scen-none-txt"></span><button class="tk-act" type="button" id="tk-scen-clear">Clear filter</button></p>',
@@ -866,6 +875,7 @@
     $("tk-list").addEventListener("click", onListClick);
     $("tk-list").addEventListener("keydown", onListKey);
     $("tk-list").addEventListener("change", onScenChange);   // Wave 20: ticked scenario selection
+    if ($("tk-scen-all")) $("tk-scen-all").addEventListener("change", onScenAllChange);   // Wave 21: Select all visible scenarios
     if ($("tk-export")) $("tk-export").addEventListener("click", onExport);
     if ($("tk-import")) $("tk-import").addEventListener("click", function () {
       var fi = $("tk-import-file"); if (fi) { fi.value = ""; fi.click(); }
@@ -1170,8 +1180,48 @@
     scenSel.sort(function (a, b) { return a - b; });
     updateScenSelUI();
   }
+  // Wave 21: the saved-list indexes drawn on screen right now (Sort + name filter applied), in display order
+  function scenVisibleIdx() {
+    var list = loadList(), order = scenOrder(list), qLow = scenQuery.toLowerCase(), out = [];
+    for (var k = 0; k < order.length; k++) {
+      var i = order[k], s = list[i];
+      if (qLow && String(s.name).toLowerCase().indexOf(qLow) < 0) continue;
+      out.push(i);
+    }
+    return out;
+  }
+  // Wave 21: "Select all" in the saved scenario header — ticks or clears only the rows on screen (filter applied).
+  // Ticking a partly ticked box selects every visible row; un-ticking clears the visible rows only.
+  function onScenAllChange(e) {
+    var t = e.target;
+    if (!t || t.id !== "tk-scen-all") return;
+    var list = loadList();
+    if (list.length < 2) { scenSelReset(); updateScenSelUI(); return; }
+    scenDelAsk = false;
+    var vis = scenVisibleIdx(), i;
+    if (t.checked) {
+      for (i = 0; i < vis.length; i++) if (scenSel.indexOf(vis[i]) < 0) scenSel.push(vis[i]);
+    } else {
+      var keep = [];
+      for (i = 0; i < scenSel.length; i++) if (vis.indexOf(scenSel[i]) < 0) keep.push(scenSel[i]);
+      scenSel = keep;
+    }
+    scenSel.sort(function (a, b) { return a - b; });
+    updateScenSelUI();
+  }
   function updateScenSelUI() {
-    var n = scenSelClean(loadList()).length;
+    var list = loadList(), n = scenSelClean(list).length;
+    var vis = scenVisibleIdx(), onVis = 0;
+    for (var v = 0; v < vis.length; v++) if (scenSel.indexOf(vis[v]) >= 0) onVis++;
+    var allCb = $("tk-scen-all");
+    if (allCb) {
+      allCb.className = "tk-scen-all" + (list.length >= 2 ? "" : " tk-hide");   // Wave 21: Select all visible
+      allCb.disabled = list.length < 2 || !vis.length;
+      allCb.checked = vis.length > 0 && onVis === vis.length;
+      allCb.indeterminate = onVis > 0 && onVis < vis.length;
+    }
+    var cbs = document.querySelectorAll("#tk-list input.tk-scen-cb");
+    for (var c = 0; c < cbs.length; c++) cbs[c].checked = scenSel.indexOf(parseInt(cbs[c].getAttribute("data-i"), 10)) >= 0;
     var bar = $("tk-scen-selbar"), exp = $("tk-scen-expsel"), del = $("tk-scen-delsel");
     var cfm = $("tk-scen-delconfirm"), ask = $("tk-scen-delask");
     if (bar) bar.className = "tk-row tk-scen-selbar" + (n >= 1 ? "" : " tk-hide");
@@ -2241,13 +2291,17 @@
     if (printMode === "scn") { printMode = null; lastSCN = null; renderPrintReport(); }
     msg("Saved “" + nm + "” — the numbers on screen are now a saved scenario. Pick it as B to compare again.");
   }
-  // Wave 20: "Save pair as scenarios" — stands inside an open comparison table only while Compare A is a preset and
-  // B is Now (lastAB.aPick.t === "preset" && lastAB.bPick.t === "now"). One click saves both at once: the preset A as
-  // "Preset: <name>" and the numbers on screen as "Now YYYY-MM-DD" (each " (2)", " (3)" … when the name is taken,
-  // 48 cut). Two free scenario slots are needed (11 saved or fewer) — otherwise a clear error and nothing changes.
-  // One 5-step Undo snapshot puts both names back; the screen numbers, the preset highlight and the open table stay.
+  // Wave 20: "Save pair as scenarios" — stands inside an open comparison table while Compare A is a preset and B is
+  // Now (aPick.t === "preset" && bPick.t === "now"). Wave 21: also while A and B are both presets
+  // (aPick.t === "preset" && bPick.t === "preset"). One click saves both at once: A as "Preset: <name>" and the
+  // second side as "Now YYYY-MM-DD" (the numbers on screen) or "Preset: <name>" (a preset B); each " (2)", " (3)" …
+  // when the name is taken — the same preset twice or a shared label is safely numbered too — 48 cut. Two free
+  // scenario slots are needed (11 saved or fewer) — otherwise a clear error and nothing changes. One 5-step Undo
+  // snapshot puts both names back; the screen numbers, the preset highlight and the open table stay.
   function onSavePairScns() {
-    if (!lastAB || !lastAB.aPick || lastAB.aPick.t !== "preset" || !lastAB.bPick || lastAB.bPick.t !== "now") return;
+    if (!lastAB || !lastAB.aPick || lastAB.aPick.t !== "preset" || !lastAB.bPick) return;   // the button only stands while A is a preset
+    var bIsNow2 = lastAB.bPick.t === "now", bIsPreset2 = lastAB.bPick.t === "preset";
+    if (!bIsNow2 && !bIsPreset2) return;
     var list = loadList();
     if (MAX_SCEN - list.length < 2) {
       msg("Saving the pair needs 2 free scenario slots — you have " + list.length + " of " + MAX_SCEN + " saved. Delete a scenario first.", true);
@@ -2255,29 +2309,43 @@
     }
     var pbtn = abPresetBtn(lastAB.aPick.key);
     if (!pbtn) return;
-    var nowState = getState(), nowExtra = readExtra();
     var pr = abReadPreset(lastAB.aPick.key);
     if (!pr) return;
     var pBase = cleanTxt("Preset: " + txt(pbtn.textContent), 48) || "Preset";
     var pName = nameTaken(list, pBase, null) ? nextCopyName(list, pBase) : pBase;
-    var nName = nowScnName(list.concat([{ id: "__pair", name: pName }]));
+    var takenAfterP = list.concat([{ id: "__pair", name: pName }]);   // the second name sees A's new name too
+    var secondName, secondValues, secondExtra = null;
+    if (bIsNow2) {
+      secondName = nowScnName(takenAfterP);
+      secondValues = getState();
+      secondExtra = readExtra();
+    } else {
+      var bbtn = abPresetBtn(lastAB.bPick.key);
+      if (!bbtn) return;
+      var prB = abReadPreset(lastAB.bPick.key);
+      if (!prB) return;
+      var bBase = cleanTxt("Preset: " + txt(bbtn.textContent), 48) || "Preset";
+      secondName = nameTaken(takenAfterP, bBase, null) ? nextCopyName(takenAfterP, bBase) : bBase;
+      secondValues = prB.values;
+      secondExtra = prB.extra || null;
+    }
     var at = new Date().toISOString();
     var pEntry = { id: newId(), name: pName, at: at, values: pr.values };
     if (pr.extra) pEntry.extra = cloneData(pr.extra);
-    var nEntry = { id: newId(), name: nName, at: at, values: nowState };
-    if (nowExtra) nEntry.extra = cloneData(nowExtra);
+    var nEntry = { id: newId(), name: secondName, at: at, values: secondValues };
+    if (secondExtra) nEntry.extra = cloneData(secondExtra);
     var beforePair = cloneData(list);
-    abSyncPicksFromSelects();   // A stays on the preset and B on Now while the two new rows shift the list
+    abSyncPicksFromSelects();   // A and B stay on the same picks while the two new rows shift the list
     list.unshift(nEntry);
     list.unshift(pEntry);
     if (!persist(list)) { msg("This browser is blocking local storage — the pair could not be saved here.", true); return; }
-    pushUndoScen("you saved the pair “" + pName + "” and “" + nName + "”", beforePair);
+    pushUndoScen("you saved the pair “" + pName + "” and “" + secondName + "”", beforePair);
     scenSelReset();
     renaming = -1;
     renderList();
     buildAbSources();
     if (printMode === "scn") { printMode = null; lastSCN = null; renderPrintReport(); }
-    msg("Saved “" + pName + "” and “" + nName + "” — the pair is now two saved scenarios.");
+    msg("Saved “" + pName + "” and “" + secondName + "” — the pair is now two saved scenarios.");
   }
   function changedInputs(aState, nowState) {
     var L = [];
@@ -2395,7 +2463,7 @@
       '<div class="tk-row" style="margin:6px 0 0">' +
       '<button class="tk-act" style="margin:0" type="button" id="tk-ab-load">Load A into the ' + esc(PANEL_TEXT.noun) + '</button>' +
       (bIsNow ? '<button class="tk-act" style="margin:0" type="button" id="tk-ab-savenow">Save Now as scenario</button>' : '') +
-      (bIsNow && value.indexOf("preset:") === 0 ? '<button class="tk-act" style="margin:0" type="button" id="tk-ab-savepair">Save pair as scenarios</button>' : '') +
+      (value.indexOf("preset:") === 0 && (bIsNow || bValue.indexOf("preset:") === 0) ? '<button class="tk-act" style="margin:0" type="button" id="tk-ab-savepair">Save pair as scenarios</button>' : '') +
       '<button class="tk-act" style="margin:0" type="button" id="tk-ab-copy">Copy A/B summary</button>' +
       '<button class="tk-act" style="margin:0" type="button" id="tk-ab-copy-vs">Copy A vs B</button>' +
       '<button class="tk-act" style="margin:0" type="button" id="tk-ab-csv">Download A/B CSV</button>' +
@@ -2452,7 +2520,7 @@
     var saveNowBtn = $("tk-ab-savenow");
     if (saveNowBtn) saveNowBtn.addEventListener("click", onSaveNowScn);   // Wave 19: only while B is Now
     var savePairBtn = $("tk-ab-savepair");
-    if (savePairBtn) savePairBtn.addEventListener("click", onSavePairScns);   // Wave 20: only while A is a preset and B is Now
+    if (savePairBtn) savePairBtn.addEventListener("click", onSavePairScns);   // Wave 21: only while A is a preset and B is Now or a preset
     printMode = "ab";
     renderPrintReport();
     updatePrintControls();
@@ -3980,7 +4048,7 @@
   var CARRY = {"roas-breakeven-calculator":["ROAS & break-even calculator",{"price":"price","cogs_unit":"cogs","fee_pct":"fee","return_pct":"ret","target_profit":"target","roas":"roas"},["discount-bundle-ltv-calculator","return-rate-refund-calculator","payment-fee-chargeback-calculator"],"profitOS"],"ad-test-budget-calculator":["Ad test budget calculator",{"ad_spend_mo":"spend","aov":"aov","margin":"margin","cvr":"cvr","cpc":"cpc","creative_cost":"prod"},["meta-ads-scaling-pacing-calculator","landing-page-cro-checker","creative-win-rate-hit-rate-planner"],"creativeAuto"],"ad-account-audit":["Ad account audit",{"aov":"aov","margin":"margin","return_pct":"ret"},["ad-spend-allocation-optimizer","roas-breakeven-calculator","cpa-spike-diagnoser"],"auditKit"],"discount-bundle-ltv-calculator":["Discount, bundle & LTV:CAC calculator",{"price":"price","cogs_unit":"cogs","fee_pct":"fee","return_pct":"ret","roas":"roasnow","cac":"cac","target_profit":"target"},["retention-ltv-payback-calculator","roas-breakeven-calculator","referral-program-cac-calculator"],"profitOS"],"creative-fatigue-calculator":["Creative fatigue & frequency calculator",{"aov":"aov","margin":"margin"},["creative-hook-thumbstop-analyzer","ad-test-budget-calculator","creative-win-rate-hit-rate-planner"],"creativeAuto"],"ad-utm-naming-builder":["Ad UTM & creative naming builder",{},["attribution-discrepancy-checker","landing-page-cro-checker","roas-breakeven-calculator"],"reportKit"],"subscription-runway-calculator":["Subscription spend & runway calculator",{},["yearend-tax-2026"],null],"landing-page-cro-checker":["Landing page CRO checker",{"cvr":"cvr","aov":"aov","cpc":"cpc","margin":"margin","target_cpa":"tcpa"},["creative-hook-thumbstop-analyzer","google-ads-search-waste-negative-keyword-calculator","ad-test-budget-calculator"],"lpCro"],"attribution-discrepancy-checker":["Meta vs GA4 attribution checker",{"margin":"margin","target_profit":"target"},["incremental-lift-holdout-calculator","roas-breakeven-calculator","cpa-spike-diagnoser"],"profitOS"],"influencer-seeding-roi-calculator":["UGC & influencer seeding ROI calculator",{"cogs_unit":"cogs","cvr":"cvr","aov":"aov","margin":"gm"},["creative-hook-thumbstop-analyzer","product-sampling-trial-to-paid-cac-payback-calculator","retention-ltv-payback-calculator"],"ugcOS"],"creative-hook-thumbstop-analyzer":["Creative hook & thumbstop analyzer",{"aov":"aov","margin":"gm"},["creative-fatigue-calculator","ad-test-budget-calculator","meta-ads-scaling-pacing-calculator"],"creativeAuto"],"cpa-spike-diagnoser":["CPA spike & funnel diagnoser",{"target_cpa":"thr","aov":"=rev0/ord0","cpc":"=sp1/cl1"},["meta-ads-scaling-pacing-calculator","creative-fatigue-calculator","landing-page-cro-checker"],"creativeAuto"],"meta-ads-scaling-pacing-calculator":["Meta Ads scaling & pacing calculator",{"aov":"aov","margin":"cmr","ad_spend_mo":"mb","target_cpa":"target"},["ad-spend-allocation-optimizer","creative-hook-thumbstop-analyzer","creative-fatigue-calculator"],"profitOS"],"creative-win-rate-hit-rate-planner":["Creative win-rate & hit-rate planner",{"creative_cost":"prod"},["creative-fatigue-calculator","ad-test-budget-calculator","creative-hook-thumbstop-analyzer"],"creativeAuto"],"incremental-lift-holdout-calculator":["Incremental lift & holdout calculator",{"aov":"aov","margin":"margin"},["attribution-discrepancy-checker","meta-ads-scaling-pacing-calculator","landing-page-cro-checker"],"profitOS"],"retention-ltv-payback-calculator":["Retention, LTV & payback calculator",{"aov":"aov","margin":"margin","cac":"cac","churn_mo":"churn","list_size":"list"},["discount-bundle-ltv-calculator","email-sms-send-cadence-fatigue-calculator","referral-program-cac-calculator"],"retentionOS"],"competitor-ad-gap-calculator":["Competitor ad gap calculator",{},["creative-hook-thumbstop-analyzer","ad-account-audit","creative-win-rate-hit-rate-planner"],"teardown"],"agency-client-profit-calculator":["Agency client profit & retainer calculator",{"loaded_cost_hr":"hourlyCost"},["staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator","b2b-sdr-outbound-economics-quota-capacity-calculator","field-service-contract-rate-utilization-truck-roll-calculator"],"reportKit"],"ad-spend-allocation-optimizer":["Ad spend allocation optimizer",{"aov":"aov","margin":"marginPct","ad_spend_mo":"budget"},["meta-ads-scaling-pacing-calculator","creative-hook-thumbstop-analyzer","ad-test-budget-calculator"],"profitOS"],"free-shipping-threshold-calculator":["Free shipping threshold calculator",{"aov":"aov","margin":"marginPct","orders_mo":"orders"},["payment-fee-chargeback-calculator","return-rate-refund-calculator","discount-bundle-ltv-calculator"],"checklist"],"return-rate-refund-calculator":["Return rate & refund cost calculator",{"orders_mo":"orders","aov":"aov","margin":"marginPct","ad_spend_mo":"adSpend","return_pct":"returnRate"},["payment-fee-chargeback-calculator","inventory-cash-cycle-calculator","free-shipping-threshold-calculator"],"profitOS"],"brand-search-cannibalization-calculator":["Brand search cannibalization calculator",{"ad_spend_mo":"budget","aov":"aov","margin":"marginPct"},["google-ads-search-waste-negative-keyword-calculator","landing-page-cro-checker","attribution-discrepancy-checker"],"profitOS"],"payment-fee-chargeback-calculator":["Payment fee & chargeback calculator",{"orders_mo":"orders","aov":"aov","margin":"marginPct","fee_pct":"feePct"},["return-rate-refund-calculator","free-shipping-threshold-calculator","discount-bundle-ltv-calculator"],"profitOS"],"inventory-cash-cycle-calculator":["Inventory & cash cycle calculator",{"orders_mo":"orders","aov":"aov","cogs_pct":"cogsPct","ad_spend_mo":"adSpend"},["return-rate-refund-calculator","wholesale-net-terms-factoring-calculator","payment-fee-chargeback-calculator"],"profitOS"],"affiliate-commission-margin-calculator":["Affiliate commission & CAC calculator",{"aov":"aov","cogs_pct":"cogsPct","return_pct":"returnPct","cac":"paidCac"},["referral-program-cac-calculator","discount-bundle-ltv-calculator","payment-fee-chargeback-calculator"],"ugcOS"],"wholesale-net-terms-factoring-calculator":["Wholesale net-terms & factoring calculator",{"orders_mo":"orders","aov":"aov","cogs_pct":"cogsPct"},["inventory-cash-cycle-calculator","payment-fee-chargeback-calculator","wholesale-linesheet-distributor-margin-msrp-calculator"],"starter"],"failed-payment-recovery-dunning-calculator":["Failed payment recovery calculator",{"margin":"marginPct"},["retention-ltv-payback-calculator","sms-whatsapp-abandoned-cart-recovery-calculator","saas-usage-commit-overage-breakage-margin-calculator"],"retentionOS"],"referral-program-cac-calculator":["Referral program CAC calculator",{"aov":"aov","margin":"marginPct","cac":"paidCac"},["retention-ltv-payback-calculator","affiliate-commission-margin-calculator","discount-bundle-ltv-calculator"],"retentionOS"],"amazon-fba-fee-tacos-margin-calculator":["Amazon FBA fee & TACoS calculator",{"price":"price","cogs_unit":"cogs","orders_mo":"monthlyUnits","return_pct":"returnPct","ad_spend_mo":"ppcSpend"},["payment-fee-chargeback-calculator","packaging-dim-weight-freight-cube-calculator","return-rate-refund-calculator"],"profitOS"],"google-ads-search-waste-negative-keyword-calculator":["Google Ads search waste calculator",{"ad_spend_mo":"monthlySpend","cpc":"cpc","cvr":"cvrPct","aov":"aov","margin":"marginPct"},["landing-page-cro-checker","brand-search-cannibalization-calculator","ad-test-budget-calculator"],"auditKit"],"email-sms-send-cadence-fatigue-calculator":["Email & SMS cadence calculator",{"list_size":"listSize"},["retention-ltv-payback-calculator","sms-whatsapp-abandoned-cart-recovery-calculator","failed-payment-recovery-dunning-calculator"],"retentionOS"],"crowdfunding-preorder-fulfilment-cash-flow-calculator":["Crowdfunding fulfilment cash flow calculator",{"cogs_unit":"cogs","fee_pct":"paymentPct"},["packaging-dim-weight-freight-cube-calculator","payment-fee-chargeback-calculator","inventory-cash-cycle-calculator"],"starter"],"wholesale-linesheet-distributor-margin-msrp-calculator":["Wholesale line-sheet & MSRP calculator",{"cogs_unit":"cogs"},["retail-slotting-fee-shelf-velocity-payback-calculator","wholesale-net-terms-factoring-calculator","channel-partner-rebate-mdf-co-op-fund-roi-calculator"],"starter"],"packaging-dim-weight-freight-cube-calculator":["Packaging DIM weight & freight calculator",{"price":"price","cogs_unit":"unitCost","orders_mo":"orders"},["free-shipping-threshold-calculator","amazon-fba-fee-tacos-margin-calculator","payment-fee-chargeback-calculator"],"checklist"],"webinar-live-shopping-product-drop-funnel-calculator":["Webinar & product-drop funnel calculator",{"price":"listPrice"},["discount-bundle-ltv-calculator","roas-breakeven-calculator","landing-page-cro-checker"],"lpCro"],"podcast-youtube-sponsorship-cpm-brand-deal-calculator":["Podcast & YouTube sponsorship calculator",{"aov":"aov","cogs_unit":"cogs"},["influencer-seeding-roi-calculator","creative-hook-thumbstop-analyzer","billboard-ooh-campaign-roi-calculator"],"actorYT"],"pop-up-shop-trade-show-booth-roi-calculator":["Pop-up shop & trade-show ROI calculator",{"aov":"aov","cogs_pct":"cogsPct"},["direct-mail-catalog-postcard-drop-roi-calculator","billboard-ooh-campaign-roi-calculator","free-shipping-threshold-calculator"],"checklist"],"pod-apparel-size-curve-returns-liquidation-calculator":["Pod apparel size-curve calculator",{"price":"retailPrice","cogs_unit":"unitCost","return_pct":"returnRate"},["return-rate-refund-calculator","packaging-dim-weight-freight-cube-calculator","amazon-fba-fee-tacos-margin-calculator"],"checklist"],"support-cost-per-ticket-ai-deflection-csat-calculator":["Support cost per ticket calculator",{"orders_mo":"orders"},["return-rate-refund-calculator","loyalty-points-liability-breakage-redemption-margin-calculator","retention-ltv-payback-calculator"],"supportguard"],"loyalty-points-liability-breakage-redemption-margin-calculator":["Loyalty points liability calculator",{"orders_mo":"orders","aov":"aov","margin":"marginRate"},["discount-bundle-ltv-calculator","referral-program-cac-calculator","retention-ltv-payback-calculator"],"retentionOS"],"b2b-sdr-outbound-economics-quota-capacity-calculator":["B2B SDR outbound economics calculator",{"margin":"marginRate","days_open":"workdays"},["saas-onboarding-implementation-payback-calculator","saas-usage-commit-overage-breakage-margin-calculator","agency-client-profit-calculator"],"starter"],"sms-whatsapp-abandoned-cart-recovery-calculator":["SMS & WhatsApp cart recovery calculator",{"aov":"aov","margin":"marginRate"},["email-sms-send-cadence-fatigue-calculator","retention-ltv-payback-calculator","return-rate-refund-calculator"],"retentionOS"],"product-sampling-trial-to-paid-cac-payback-calculator":["Product sampling CAC payback calculator",{"aov":"aov","margin":"marginRate"},["influencer-seeding-roi-calculator","retention-ltv-payback-calculator","referral-program-cac-calculator"],"ugcOS"],"extended-warranty-plan-attachment-claim-reserve-calculator":["Extended warranty plan calculator",{"orders_mo":"units"},["return-rate-refund-calculator","loyalty-points-liability-breakage-redemption-margin-calculator","gift-card-breakage-redemption-liability-calculator"],"starter"],"channel-partner-rebate-mdf-co-op-fund-roi-calculator":["Channel partner rebate & MDF calculator",{"margin":"grossMargin"},["wholesale-linesheet-distributor-margin-msrp-calculator","wholesale-net-terms-factoring-calculator","agency-client-profit-calculator"],"starter"],"saas-usage-commit-overage-breakage-margin-calculator":["SaaS usage commit & overage calculator",{"fee_pct":"paymentFeeRate"},["saas-onboarding-implementation-payback-calculator","failed-payment-recovery-dunning-calculator","retention-ltv-payback-calculator"],"starter"],"direct-mail-catalog-postcard-drop-roi-calculator":["Direct-mail catalog ROI calculator",{"aov":"aov","margin":"productMargin","fee_pct":"paymentFeeRate"},["billboard-ooh-campaign-roi-calculator","pop-up-shop-trade-show-booth-roi-calculator","roas-breakeven-calculator"],"checklist"],"third-party-delivery-commission-menu-markup-profit-calculator":["Third-party delivery commission calculator",{"food_cost":"foodCostPct"},["restaurant-prime-cost-seat-turn-break-even-covers-calculator","free-shipping-threshold-calculator","payment-fee-chargeback-calculator"],"starter"],"franchise-royalty-ad-fund-franchisee-payback-calculator":["Franchise royalty & payback calculator",{"aov":"avgTicket","cogs_pct":"cogsPct","fee_pct":"cardFeePct","rent_mo":"rentMonthly","days_open":"openDays"},["restaurant-prime-cost-seat-turn-break-even-covers-calculator","payment-fee-chargeback-calculator","hair-salon-barbershop-cost-margin-calculator"],"starter"],"billboard-ooh-campaign-roi-calculator":["Billboard & OOH campaign ROI calculator",{"aov":"avgOrder","margin":"marginPct"},["direct-mail-catalog-postcard-drop-roi-calculator","pop-up-shop-trade-show-booth-roi-calculator","podcast-youtube-sponsorship-cpm-brand-deal-calculator"],"starter"],"gift-card-breakage-redemption-liability-calculator":["Gift card breakage calculator",{"margin":"marginPct","fee_pct":"payFeePct"},["loyalty-points-liability-breakage-redemption-margin-calculator","payment-fee-chargeback-calculator","discount-bundle-ltv-calculator"],"retentionOS"],"saas-onboarding-implementation-payback-calculator":["SaaS onboarding payback calculator",{"margin":"marginPct","loaded_cost_hr":"hourCost"},["b2b-sdr-outbound-economics-quota-capacity-calculator","retention-ltv-payback-calculator","saas-usage-commit-overage-breakage-margin-calculator"],"retentionOS"],"field-service-contract-rate-utilization-truck-roll-calculator":["Field service contract rate calculator",{"labor_rate":"ratePerHour","loaded_cost_hr":"techCostHour","overhead_mo":"overheadMonth","days_open":"daysMonth"},["auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator","commercial-cleaning-contract-pricing-production-rate-margin-calculator","staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator"],"starter"],"trucking-cost-per-mile-deadhead-break-even-rate-calculator":["Trucking cost per mile calculator",{},["field-service-contract-rate-utilization-truck-roll-calculator","auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator","vending-machine-route-product-cost-commission-margin-calculator"],"starter"],"commercial-cleaning-contract-pricing-production-rate-margin-calculator":["Commercial cleaning contract calculator",{"pay_rate":"wage","payroll_load_pct":"burdenPct","overhead_mo":"overhead"},["field-service-contract-rate-utilization-truck-roll-calculator","staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator","auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator"],"starter"],"hair-salon-barbershop-cost-margin-calculator":["Hair salon & barbershop cost calculator",{"fee_pct":"cardFeePct","rent_mo":"rent","days_open":"daysOpen","avg_ticket":"haircutRate"},["day-spa-massage-studio-cost-margin-calculator","pet-grooming-boarding-salon-cost-margin-calculator","tutoring-learning-center-cost-margin-calculator"],"starter"],"tutoring-learning-center-cost-margin-calculator":["Tutoring center cost calculator",{"fee_pct":"cardFeePct","rent_mo":"rent","days_open":"daysOpen","avg_ticket":"sessionRate"},["day-spa-massage-studio-cost-margin-calculator","hair-salon-barbershop-cost-margin-calculator","pet-grooming-boarding-salon-cost-margin-calculator"],"starter"],"day-spa-massage-studio-cost-margin-calculator":["Day spa & massage studio calculator",{"fee_pct":"cardFeePct","rent_mo":"rent","days_open":"daysOpen","avg_ticket":"massageRate"},["hair-salon-barbershop-cost-margin-calculator","pet-grooming-boarding-salon-cost-margin-calculator","gym-fitness-studio-membership-churn-ltv-break-even-calculator"],"starter"],"pet-grooming-boarding-salon-cost-margin-calculator":["Pet grooming & boarding calculator",{"fee_pct":"cardFeePct","rent_mo":"rent","days_open":"daysOpen","avg_ticket":"groomTicket"},["day-spa-massage-studio-cost-margin-calculator","hair-salon-barbershop-cost-margin-calculator","tutoring-learning-center-cost-margin-calculator"],"starter"],"car-wash-tunnel-unlimited-club-cost-margin-calculator":["Car wash tunnel & club calculator",{"fee_pct":"cardFeePct","rent_mo":"rent","days_open":"daysOpen","avg_ticket":"ticket"},["laundromat-utility-cost-per-cycle-rent-margin-calculator","vending-machine-route-product-cost-commission-margin-calculator","self-storage-facility-occupancy-concessions-noi-calculator"],"starter"],"vending-machine-route-product-cost-commission-margin-calculator":["Vending machine route calculator",{"fee_pct":"cashlessFeePct","rent_mo":"routeRent","days_open":"daysOpen"},["laundromat-utility-cost-per-cycle-rent-margin-calculator","car-wash-tunnel-unlimited-club-cost-margin-calculator","self-storage-facility-occupancy-concessions-noi-calculator"],"starter"],"laundromat-utility-cost-per-cycle-rent-margin-calculator":["Laundromat cost per cycle calculator",{"fee_pct":"cardFeePct","rent_mo":"rent","days_open":"daysOpen"},["car-wash-tunnel-unlimited-club-cost-margin-calculator","vending-machine-route-product-cost-commission-margin-calculator","self-storage-facility-occupancy-concessions-noi-calculator"],"starter"],"independent-pharmacy-reimbursement-dir-fee-front-end-margin-calculator":["Pharmacy reimbursement & margin calculator",{"margin":"frontEndMarginPct","days_open":"daysOpen","overhead_mo":"overhead"},["restaurant-prime-cost-seat-turn-break-even-covers-calculator","retail-slotting-fee-shelf-velocity-payback-calculator","payment-fee-chargeback-calculator"],"starter"],"print-shop-price-per-thousand-spoilage-press-rate-margin-calculator":["Print shop price-per-1,000 calculator",{"commission_pct":"commissionPct","sales_marketing_mo":"salesMarketing","overhead_mo":"overhead"},["packaging-dim-weight-freight-cube-calculator","direct-mail-catalog-postcard-drop-roi-calculator","payment-fee-chargeback-calculator","solar-installer-price-per-watt-cost-per-watt-margin-calculator"],"starter"],"solar-installer-price-per-watt-cost-per-watt-margin-calculator":["Solar installer price-per-watt calculator",{"commission_pct":"commissionPct","sales_marketing_mo":"salesMarketing","overhead_mo":"overhead"},["auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator","field-service-contract-rate-utilization-truck-roll-calculator","print-shop-price-per-thousand-spoilage-press-rate-margin-calculator"],"starter"],"staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator":["Staffing agency bill-rate calculator",{"utilization_pct":"deploymentPct","labor_rate":"billRate","pay_rate":"payRate","payroll_load_pct":"burdenPct","overhead_mo":"overhead"},["law-firm-utilization-realization-profit-per-partner-calculator","field-service-contract-rate-utilization-truck-roll-calculator","agency-client-profit-calculator"],"reportKit"],"law-firm-utilization-realization-profit-per-partner-calculator":["Law firm utilization & profit calculator",{"utilization_pct":"utilizationPct","labor_rate":"standardRate","overhead_mo":"overhead"},["staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator","dental-chair-utilization-no-show-ppo-write-off-calculator","auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator"],"starter"],"gym-fitness-studio-membership-churn-ltv-break-even-calculator":["Gym & fitness studio membership calculator",{"fee_pct":"cardFeePct","churn_mo":"churnPct","rent_mo":"facilityPerMonth","payroll_load_pct":"payrollLoadPct"},["retention-ltv-payback-calculator","self-storage-facility-occupancy-concessions-noi-calculator","hair-salon-barbershop-cost-margin-calculator"],"starter"],"self-storage-facility-occupancy-concessions-noi-calculator":["Self-storage occupancy & NOI calculator",{"fee_pct":"cardFeePct","occupancy_pct":"occupiedPct","payroll_load_pct":"payrollLoadPct"},["gym-fitness-studio-membership-churn-ltv-break-even-calculator","hotel-ota-channel-mix-revpar-break-even-occupancy-calculator","car-wash-tunnel-unlimited-club-cost-margin-calculator"],"starter"],"auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator":["Auto repair shop labor-rate calculator",{"utilization_pct":"hoursSoldPct","labor_rate":"postedRate","pay_rate":"techPayPerHour","payroll_load_pct":"techLoadPct","rent_mo":"rentPerMonth","days_open":"daysPerMonth"},["dental-chair-utilization-no-show-ppo-write-off-calculator","field-service-contract-rate-utilization-truck-roll-calculator","hair-salon-barbershop-cost-margin-calculator"],"starter"],"dental-chair-utilization-no-show-ppo-write-off-calculator":["Dental chair utilization calculator",{"utilization_pct":"bookedPct","rent_mo":"spacePerMonth","days_open":"daysPerMonth"},["auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator","law-firm-utilization-realization-profit-per-partner-calculator","hair-salon-barbershop-cost-margin-calculator"],"starter"],"restaurant-prime-cost-seat-turn-break-even-covers-calculator":["Restaurant prime-cost & seat-turn calculator",{"fee_pct":"cardFeePct","food_cost":"foodCostPct","rent_mo":"rentMonthly","days_open":"daysMonth","avg_ticket":"avgCheck"},["third-party-delivery-commission-menu-markup-profit-calculator","franchise-royalty-ad-fund-franchisee-payback-calculator","payment-fee-chargeback-calculator"],"starter"],"hotel-ota-channel-mix-revpar-break-even-occupancy-calculator":["Hotel OTA channel-mix & RevPAR calculator",{"occupancy_pct":"occupancyPct"},["self-storage-facility-occupancy-concessions-noi-calculator","restaurant-prime-cost-seat-turn-break-even-covers-calculator","car-wash-tunnel-unlimited-club-cost-margin-calculator"],"starter"],"retail-slotting-fee-shelf-velocity-payback-calculator":["Retail slotting-fee & shelf-velocity calculator",{"cogs_unit":"cogs"},["wholesale-linesheet-distributor-margin-msrp-calculator","wholesale-net-terms-factoring-calculator","pop-up-shop-trade-show-booth-roi-calculator"],"checklist"]};
   // Wave 5: 6 calculators with no value-carry neighbour — slug -> [1-2 relevant next calculators], plain links only
   var NEXT_TOOL = {"trucking-cost-per-mile-deadhead-break-even-rate-calculator":["field-service-contract-rate-utilization-truck-roll-calculator"],"ad-utm-naming-builder":["attribution-discrepancy-checker","landing-page-cro-checker"],"competitor-ad-gap-calculator":["creative-hook-thumbstop-analyzer","creative-win-rate-hit-rate-planner"],"subscription-runway-calculator":["roas-breakeven-calculator","ad-account-audit"],"channel-partner-rebate-mdf-co-op-fund-roi-calculator":["wholesale-linesheet-distributor-margin-msrp-calculator","wholesale-net-terms-factoring-calculator"],"saas-usage-commit-overage-breakage-margin-calculator":["saas-onboarding-implementation-payback-calculator","retention-ltv-payback-calculator"]};
-  var VERSION = "2027-01-02.20";
+  var VERSION = "2027-01-02.21";
 
   // ------------------------------------------------------------------ boot
   function boot() {

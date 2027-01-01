@@ -85,6 +85,9 @@
 .hub-saved-comps{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0;max-width:100%}
 .hub-saved-chip{display:inline-block;font-size:11.5px;line-height:1.3;padding:2px 8px;border:1px solid var(--rule);background:var(--cream);color:var(--ink);text-decoration:none;max-width:100%;overflow-wrap:anywhere}
 .hub-saved-chip:hover{border-color:var(--accent);color:var(--accent)}
+.hub-saved-morebtn{font:inherit;font-size:12px;line-height:1.3;padding:2px 8px;border:1px solid var(--rule);background:var(--cream);color:var(--muted);cursor:pointer;border-radius:0;-webkit-appearance:none;appearance:none;max-width:100%;text-decoration:none}
+.hub-saved-morebtn:hover{border-color:var(--accent);color:var(--accent)}
+.hub-saved-morebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hub-mine{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;border:1px solid var(--rule);background:#fff;padding:10px 16px;margin:0 0 12px;min-width:0}
 .hub-mine-g{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0;max-width:100%}
 .hub-mine-k{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600;flex:0 0 auto}
@@ -1723,6 +1726,7 @@
     }
     return s || String(name == null ? '' : name);
   }
+  var chipsOpen = false;   // Wave 21: the comparison chips are expanded past the first 6 ("Show less")
   function renderSaved() {
     if (!savedEl) return;
     var rows = [], cmpRows = [], cmpTotal = 0;
@@ -1757,6 +1761,7 @@
     } catch (e) {}
     rows.sort(function (a, b) { return a.updated < b.updated ? 1 : (a.updated > b.updated ? -1 : 0); });
     cmpRows.sort(function (a, b) { return a.at < b.at ? 1 : (a.at > b.at ? -1 : (b.n - a.n || (a.slug < b.slug ? -1 : (a.slug > b.slug ? 1 : 0)))); });
+    if (cmpRows.length <= 6) chipsOpen = false;   // Wave 21: nothing left to fold — the next overflow starts closed
     if (!rows.length && !cmpTotal) {
       savedEl.innerHTML = ''; savedEl.classList.add('hub-hide');
       if (allEl) {
@@ -1774,11 +1779,12 @@
     if (rows.length > 12) html += '<span class="hub-saved-more">+' + (rows.length - 12) + ' more</span>';
     if (cmpTotal > 0) html += '<span class="hub-saved-cmp" id="hub-saved-cmp">' + (rows.length ? '' : 'No saved scenarios · ') + cmpTotal + ' recent comparison' + (cmpTotal === 1 ? '' : 's') + '</span>';
     if (cmpRows.length) {
+      var chipLimit = (chipsOpen && cmpRows.length > 6) ? cmpRows.length : 6;   // Wave 21: +M more -> every chip inline
       html += '<span class="hub-saved-comps" id="hub-saved-comps">';
-      for (var cr = 0; cr < cmpRows.length && cr < 6; cr++) {
+      for (var cr = 0; cr < cmpRows.length && cr < chipLimit; cr++) {
         html += '<a class="hub-saved-chip" href="' + esc(cmpRows[cr].slug) + '.html" data-slug="' + esc(cmpRows[cr].slug) + '" title="' + esc(cmpRows[cr].name) + '">' + esc(shortToolName(cmpRows[cr].name)) + ' (' + cmpRows[cr].n + ')</a>';
       }
-      if (cmpRows.length > 6) html += '<span class="hub-saved-more" id="hub-saved-chips-more">+' + (cmpRows.length - 6) + ' more</span>';
+      if (cmpRows.length > 6) html += '<button class="hub-saved-more hub-saved-morebtn" type="button" id="hub-saved-chips-more" aria-expanded="' + (chipsOpen ? 'true' : 'false') + '">' + (chipsOpen ? 'Show less' : '+' + (cmpRows.length - 6) + ' more') + '</button>';
       html += '</span>';
     }
     html += '<span class="hub-saved-tools">'
@@ -2097,6 +2103,13 @@
       if (!t) return;
       if (t.id === 'hub-saved-export') exportAll();
       else if (t.id === 'hub-saved-import') { var fi = document.getElementById('hub-saved-import-file'); if (fi) { fi.value = ''; fi.click(); } }
+      else if (t.id === 'hub-saved-chips-more') {
+        // Wave 21: +M more expands every remaining comparison chip inline (Show less); a second click folds back to 6
+        chipsOpen = !chipsOpen;
+        renderSaved();
+        var mb = document.getElementById('hub-saved-chips-more');
+        if (mb && mb.focus) { try { mb.focus(); } catch (e0) {} }
+      }
     });
   }
   var importFileEl = document.getElementById('hub-saved-import-file');
