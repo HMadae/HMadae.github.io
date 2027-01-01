@@ -1730,12 +1730,12 @@
     rows.sort(function (a, b) { return a.updated < b.updated ? 1 : (a.updated > b.updated ? -1 : 0); });
     if (!rows.length) {
       savedEl.innerHTML = ''; savedEl.classList.add('hub-hide');
-      if (savedMsg && !savedMsgErr) { savedMsg = ''; savedMsgErr = false; }
       if (allEl) {
         allEl.classList.remove('hub-hide');
         var am = document.getElementById('hub-all-msg');
         if (am) { am.textContent = savedMsg || ''; am.className = 'hub-all-msg' + (savedMsgErr ? ' is-err' : ''); }
       }
+      if (savedMsg && !savedMsgErr) { savedMsg = ''; savedMsgErr = false; }   // Wave 12: show a success note once in the zero state too (a comparisons-only import)
       return;
     }
     var html = '<span class="hub-saved-k">My saved scenarios</span>';
@@ -1757,6 +1757,7 @@
   // (madae-all-scenarios-YYYY-MM-DD.json: safe merge, identical skipped, same name numbered,
   //  12 per calculator, 512 KB limit, NaN / Infinity / control characters / markup never stored as code)
   var ALL_KIND = 'all-saved-scenarios', ALL_MAX_BYTES = 524288, ALL_MAX_SCN = 12, ALL_MAX_VAL = 300, ALL_MAX_CSV = 120000, ALL_MAX_KEYS = 64, ALL_MAX_TOOLS = 100, ALL_MAX_ROWS = 120;
+  var ALL_MAX_CMP = 8, ALL_NOTE_MAX = 80;   // Wave 12: recent comparisons per calculator, one-line note length
   var savedMsg = '', savedMsgErr = false;
   function setSavedMsg(text, isErr) { savedMsg = text || ''; savedMsgErr = !!isErr; renderSaved(); }
   function stripCtl(s, keepWs) {
@@ -1824,16 +1825,99 @@
     }
     return e;
   }
+  // ---- Wave 12: recent comparisons (madae.tk.v1.<slug>.abhist) ride along in Export all / Import all JSON
+  function compKey(slug) { return 'madae.tk.v1.' + slug + '.abhist'; }
+  function hubPick(o) {
+    if (!o || typeof o !== 'object' || Object.prototype.toString.call(o) === '[object Array]') return null;
+    if (o.t === 'now') return { t: 'now' };
+    if (o.t === 'scn' && typeof o.id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(o.id)) return { t: 'scn', id: o.id };
+    if (o.t === 'preset' && typeof o.key === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(o.key)) return { t: 'preset', key: o.key };
+    return null;
+  }
+  function hubPickKey(p) {
+    if (!p) return '';
+    if (p.t === 'now') return 'now';
+    if (p.t === 'scn') return 'scn:' + p.id;
+    if (p.t === 'preset') return 'preset:' + p.key;
+    return '';
+  }
+  // the same checks toolkit.js makes when it reads abhist: only known keys are copied into a fresh object
+  function normComp(h) {
+    if (!h || typeof h !== 'object' || Object.prototype.toString.call(h) === '[object Array]') return null;
+    var aPick = hubPick(h.aPick), bPick = hubPick(h.bPick) || { t: 'now' };
+    if (!aPick || aPick.t === 'now') return null;
+    if (hubPickKey(aPick) === hubPickKey(bPick)) return null;
+    var d0 = new Date(typeof h.at === 'string' ? h.at : '');
+    if (isNaN(d0.getTime())) return null;
+    var dl = [];
+    if (Object.prototype.toString.call(h.deltas) === '[object Array]') {
+      for (var j = 0; j < h.deltas.length && dl.length < 3; j++) {
+        var d = h.deltas[j];
+        if (!d || typeof d !== 'object' || Object.prototype.toString.call(d) === '[object Array]') continue;
+        if (typeof d.label !== 'string' || typeof d.d !== 'string') continue;
+        var lb = cleanTxt(d.label, 60), dt = cleanTxt(d.d, 48);
+        if (lb && dt) dl.push({ label: lb, d: dt });
+      }
+    }
+    return {
+      at: d0.toISOString(),
+      aName: cleanTxt(typeof h.aName === 'string' ? h.aName : '', 64) || 'Saved scenario',
+      bName: cleanTxt(typeof h.bName === 'string' ? h.bName : '', 64) || 'Saved scenario',
+      bIsNow: bPick.t === 'now',
+      aPick: aPick, bPick: bPick, deltas: dl,
+      gate: typeof h.gate === 'string' ? cleanTxt(h.gate, 12) : '',
+      note: typeof h.note === 'string' ? cleanTxt(h.note, ALL_NOTE_MAX) : ''
+    };
+  }
+  function readToolComps(slug) {
+    var out = [];
+    try {
+      var o = JSON.parse(window.localStorage.getItem(compKey(slug)) || 'null');
+      var arr = (o && Object.prototype.toString.call(o.items) === '[object Array]') ? o.items : null;
+      if (!arr) return [];
+      for (var i = 0; i < arr.length && out.length < ALL_MAX_CMP; i++) { var c = normComp(arr[i]); if (c) out.push(c); }
+    } catch (e) { return []; }
+    return out;
+  }
+  // merge: same A/B pair keeps the newer entry, newest first, at most ALL_MAX_CMP kept
+  function hubMergeComp(local, incoming) {
+    var inc = [], rejected = 0, i;
+    for (i = 0; i < incoming.length && i < ALL_MAX_ROWS; i++) { var c = normComp(incoming[i]); if (c) inc.push(c); else rejected++; }
+    function when(h) { var v = Date.parse(h.at); return isNaN(v) ? 0 : v; }
+    var map = {}, order = [], updated = 0, skipped = 0;
+    for (i = 0; i < local.length; i++) {
+      var lk = hubPickKey(local[i].aPick) + '|' + hubPickKey(local[i].bPick);
+      if (!map[lk]) { map[lk] = { h: local[i], from: false, had: true }; order.push(lk); }
+    }
+    for (i = 0; i < inc.length; i++) {
+      var k = hubPickKey(inc[i].aPick) + '|' + hubPickKey(inc[i].bPick);
+      if (map[k]) {
+        if (when(inc[i]) > when(map[k].h)) { map[k].h = inc[i]; map[k].from = true; }
+        else skipped++;
+      } else { map[k] = { h: inc[i], from: true, had: false }; order.push(k); }
+    }
+    var all = [];
+    for (i = 0; i < order.length; i++) all.push(map[order[i]]);
+    all.sort(function (a, b) { return when(b.h) - when(a.h); });
+    var items = [], added = 0, capped = Math.max(0, all.length - ALL_MAX_CMP);
+    for (i = 0; i < all.length && i < ALL_MAX_CMP; i++) {
+      items.push(all[i].h);
+      if (all[i].from) { if (all[i].had) updated++; else added++; }
+    }
+    return { items: items, added: added, updated: updated, skipped: skipped, capped: capped, rejected: rejected };
+  }
   function scanToolKeys() {
     var out = [];
     try {
-      var ls = window.localStorage, pre = 'madae.tk.v1.', suf = '.scenarios';
+      var ls = window.localStorage, pre = 'madae.tk.v1.', suf = '.scenarios', suf2 = '.abhist';
       for (var i = 0; i < ls.length; i++) {
         var k = ls.key(i) || '';
-        if (k.indexOf(pre) !== 0 || k.slice(-suf.length) !== suf) continue;
-        var slug = k.slice(pre.length, k.length - suf.length);
-        if (!/^[a-z0-9_-]+$/.test(slug) || !bySlug[slug]) continue;
-        out.push(slug);
+        if (k.indexOf(pre) !== 0) continue;
+        var slug = null;
+        if (k.slice(-suf.length) === suf) slug = k.slice(pre.length, k.length - suf.length);
+        else if (k.slice(-suf2.length) === suf2) slug = k.slice(pre.length, k.length - suf2.length);
+        if (!slug || !/^[a-z0-9_-]+$/.test(slug) || !bySlug[slug]) continue;
+        if (out.indexOf(slug) < 0) out.push(slug);
       }
     } catch (e) {}
     out.sort();
@@ -1841,13 +1925,19 @@
   }
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
   function exportAll() {
-    var tools = [], count = 0, slugs = scanToolKeys();
+    var tools = [], count = 0, compCount = 0, slugs = scanToolKeys();
     for (var i = 0; i < slugs.length; i++) {
       var list = readToolList(slugs[i]), out = [];
       for (var j = 0; j < list.length && j < ALL_MAX_SCN; j++) { var e0 = normScn(list[j], j); if (e0) out.push(e0); }
-      if (out.length) { tools.push({ slug: slugs[i], tool: bySlug[slugs[i]], scenarios: out }); count += out.length; }
+      var cmps = readToolComps(slugs[i]);   // Wave 12: the calculator's Recent comparisons travel with it
+      if (out.length || cmps.length) {
+        var tr0 = { slug: slugs[i], tool: bySlug[slugs[i]], scenarios: out };
+        if (cmps.length) { tr0.comparisons = cmps; compCount += cmps.length; }
+        tools.push(tr0);
+        count += out.length;
+      }
     }
-    if (!count) { savedMsg = 'Nothing to export yet — save a scenario in any calculator first.'; savedMsgErr = true; renderSaved(); return; }
+    if (!count && !compCount) { savedMsg = 'Nothing to export yet — save a scenario in any calculator first.'; savedMsgErr = true; renderSaved(); return; }
     var d = new Date();
     var fname = 'madae-all-scenarios-' + d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + '.json';
     var payload = { app: 'madae-toolkit', kind: ALL_KIND, v: 1, exported: new Date().toISOString(), count: count, tools: tools };
@@ -1857,7 +1947,10 @@
       a.href = url; a.download = fname; a.style.display = 'none';
       document.body.appendChild(a); a.click();
       setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); URL.revokeObjectURL(url); }, 1500);
-      setSavedMsg('Exported ' + count + ' saved scenario' + (count === 1 ? '' : 's') + ' from ' + tools.length + ' calculator' + (tools.length === 1 ? '' : 's') + ' — ' + fname + '.', false);
+      var exParts = [];
+      if (count) exParts.push(count + ' saved scenario' + (count === 1 ? '' : 's'));
+      if (compCount) exParts.push(compCount + ' recent comparison' + (compCount === 1 ? '' : 's'));
+      setSavedMsg('Exported ' + exParts.join(' and ') + ' from ' + tools.length + ' calculator' + (tools.length === 1 ? '' : 's') + ' — ' + fname + '.', false);
     } catch (e) { setSavedMsg('Export failed in this browser.', true); }
   }
   function sameVals(a, b) {
@@ -1877,49 +1970,66 @@
     var rows = o.tools;
     if (!rows || Object.prototype.toString.call(rows) !== '[object Array]') return { error: 'That JSON has no tools list — nothing was imported.' };
     var added = 0, skipped = 0, renamed = 0, capped = 0, rejected = 0, toolCount = 0, seen = {};
+    var cAdded = 0, cUpdated = 0, cSkipped = 0, cCapped = 0;   // Wave 12: recent comparisons
     for (var i = 0; i < rows.length && i < ALL_MAX_TOOLS; i++) {
       var tr = rows[i];
       if (!tr || typeof tr !== 'object') { rejected++; continue; }
       var slug = String(tr.slug == null ? '' : tr.slug);
       if (!/^[a-z0-9_-]{1,80}$/.test(slug) || !bySlug[slug] || seen[slug]) { rejected++; continue; }
       seen[slug] = true;
-      var inc = tr.scenarios;
-      if (!inc || Object.prototype.toString.call(inc) !== '[object Array]') { rejected++; continue; }
+      var inc = tr.scenarios, incOk = (inc && Object.prototype.toString.call(inc) === '[object Array]');
+      var incC = tr.comparisons, incCOk = (incC && Object.prototype.toString.call(incC) === '[object Array]');
+      if (!incOk && !incCOk) { rejected++; continue; }
       var list = readToolList(slug).slice(), changed = false;
-      for (var j = 0; j < inc.length && j < ALL_MAX_ROWS; j++) {
-        var s = normScn(inc[j], j);
-        if (!s) { rejected++; continue; }
-        if (list.length >= ALL_MAX_SCN) { capped++; continue; }
-        var dup = false, clash = false;
-        for (var q2 = 0; q2 < list.length; q2++) {
-          var ex2 = list[q2];
-          if (!ex2 || typeof ex2 !== 'object' || String(ex2.name).toLowerCase() !== s.name.toLowerCase()) continue;
-          if (sameVals(ex2.values, s.values)) { dup = true; break; }
-          clash = true;
-        }
-        if (dup) { skipped++; continue; }
-        var nm = s.name;
-        if (clash) {
-          for (var n = 2; n < 100; n++) {
-            var cand = cleanTxt(s.name + ' (' + n + ')', 48), used = false;
-            for (var q3 = 0; q3 < list.length; q3++) if (list[q3] && typeof list[q3] === 'object' && String(list[q3].name).toLowerCase() === cand.toLowerCase()) { used = true; break; }
-            if (!used) { nm = cand; break; }
+      if (incOk) {
+        for (var j = 0; j < inc.length && j < ALL_MAX_ROWS; j++) {
+          var s = normScn(inc[j], j);
+          if (!s) { rejected++; continue; }
+          if (list.length >= ALL_MAX_SCN) { capped++; continue; }
+          var dup = false, clash = false;
+          for (var q2 = 0; q2 < list.length; q2++) {
+            var ex2 = list[q2];
+            if (!ex2 || typeof ex2 !== 'object' || String(ex2.name).toLowerCase() !== s.name.toLowerCase()) continue;
+            if (sameVals(ex2.values, s.values)) { dup = true; break; }
+            clash = true;
           }
-          renamed++;
+          if (dup) { skipped++; continue; }
+          var nm = s.name;
+          if (clash) {
+            for (var n = 2; n < 100; n++) {
+              var cand = cleanTxt(s.name + ' (' + n + ')', 48), used = false;
+              for (var q3 = 0; q3 < list.length; q3++) if (list[q3] && typeof list[q3] === 'object' && String(list[q3].name).toLowerCase() === cand.toLowerCase()) { used = true; break; }
+              if (!used) { nm = cand; break; }
+            }
+            renamed++;
+          }
+          var entry = { id: s.id, name: nm, at: s.at, values: s.values };
+          if (s.extra) entry.extra = s.extra;
+          list.unshift(entry);
+          added++; changed = true;
         }
-        var entry = { id: s.id, name: nm, at: s.at, values: s.values };
-        if (s.extra) entry.extra = s.extra;
-        list.unshift(entry);
-        added++; changed = true;
       }
+      var wroteScn = false, wroteCmp = false;
       if (changed) {
         try {
           window.localStorage.setItem(toolKey(slug), JSON.stringify({ v: 1, slug: slug, updated: new Date().toISOString(), scenarios: list.slice(0, ALL_MAX_SCN) }));
-          toolCount++;
+          wroteScn = true;
         } catch (e) {}
       }
+      if (incCOk) {
+        var mc = hubMergeComp(readToolComps(slug), incC);
+        cAdded += mc.added; cUpdated += mc.updated; cSkipped += mc.skipped; cCapped += mc.capped; rejected += mc.rejected;
+        if (mc.added || mc.updated) {
+          try {
+            window.localStorage.setItem(compKey(slug), JSON.stringify({ v: 1, items: mc.items }));
+            wroteCmp = true;
+          } catch (e2) {}
+        }
+      }
+      if (wroteScn || wroteCmp) toolCount++;
     }
-    return { added: added, skipped: skipped, renamed: renamed, capped: capped, rejected: rejected, toolCount: toolCount };
+    return { added: added, skipped: skipped, renamed: renamed, capped: capped, rejected: rejected, toolCount: toolCount,
+             cAdded: cAdded, cUpdated: cUpdated, cSkipped: cSkipped, cCapped: cCapped };
   }
   function importAllFile(file) {
     if (!file) return;
@@ -1935,6 +2045,10 @@
       if (r.renamed) parts.push(r.renamed + ' added under a new number (same name, different numbers)');
       if (r.capped) parts.push(r.capped + ' left out (the 12-scenario-per-calculator limit)');
       if (r.rejected) parts.push(r.rejected + ' unreadable entr' + (r.rejected === 1 ? 'y' : 'ies') + ' left out');
+      if (r.cAdded) parts.push(r.cAdded + ' recent comparison' + (r.cAdded === 1 ? '' : 's') + ' added');
+      if (r.cUpdated) parts.push(r.cUpdated + ' recent comparison' + (r.cUpdated === 1 ? '' : 's') + ' updated');
+      if (r.cSkipped) parts.push(r.cSkipped + ' recent comparison' + (r.cSkipped === 1 ? '' : 's') + ' already saved (skipped)');
+      if (r.cCapped) parts.push(r.cCapped + ' recent comparison' + (r.cCapped === 1 ? '' : 's') + ' left out (the 8-comparison limit)');
       setSavedMsg(parts.join(' · ') + '.', false);
     };
     try { fr.readAsText(file); } catch (e2) { setSavedMsg('Could not read that file — nothing was imported.', true); }

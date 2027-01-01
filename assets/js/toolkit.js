@@ -43,6 +43,12 @@
  *      picks; a deleted pick falls back (A to the first saved scenario, B to Now). The saved-list Sort and Filter
  *      stay per tool in this browser (Clear filter clears the stored text). "Save comparison" keeps the open A vs B
  *      (names, picks, key deltas, time) in a compact Recent comparisons list — max 8, load or delete, hidden at 0
+ *  18. Wave 12 — an open A vs B comparison is rebuilt on the next visit: abpick carries "open" (true after a
+ *      comparison, false after Clear comparison), and the picks a scenario delete changed follow the same
+ *      fallback as before. Every saved comparison in Recent comparisons takes a one-line note (max 80
+ *      characters, inline add / edit, empty removes it, kept when the same pair is saved again). Export JSON /
+ *      Import JSON carry the Recent comparisons in the same file and merge them (newer entry of a pair wins,
+ *      newest first, max 8); a backup without comparisons imports exactly as before
  *
 
  * It never re-implements the page's maths: every number is read from the
@@ -488,6 +494,13 @@
       ".tk-ab-hist-side{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;flex:0 1 auto;min-width:0;max-width:100%}",
       ".tk-ab-hist-at{font-size:11px;color:var(--muted,#6e6a63);white-space:nowrap}",
       ".tk-ab-hist .tk-act{margin:0 0 0 4px}",
+      ".tk-ab-hist-note{font-size:11.5px;color:var(--ink-soft,#3a3a40);line-height:1.5;margin:2px 0 0;overflow-wrap:anywhere;word-break:break-word}",
+      ".tk-ab-hist-note .tk-act{margin:0 0 0 6px}",
+      ".tk-ab-hist-note--none .tk-act{margin:0;font-size:11px}",
+      ".tk-ab-hist-note--edit{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0;margin-top:4px}",
+      ".tk-ab-hist-note--edit .tk-in{flex:1 1 140px;min-width:0;max-width:100%;padding:4px 7px;font-size:12px}",
+      ".tk-ab-hist-note--edit .tk-act{margin:0}",
+      ".tk-ab-hist-notetxt{color:var(--ink,#1c1b1a)}",
       ".tk-table{width:100%}",
       ".tk-table td,.tk-table th{white-space:normal;vertical-align:top}",
       ".tk-table td.tk-num-c,.tk-table th.tk-num-c{text-align:right;white-space:nowrap}",
@@ -753,6 +766,7 @@
     if ($("tk-ab-bsrc")) $("tk-ab-bsrc").addEventListener("change", onAbBsrcChange);
     if ($("tk-ab-save")) $("tk-ab-save").addEventListener("click", onSaveCompare);
     if ($("tk-ab-hist-list")) $("tk-ab-hist-list").addEventListener("click", onAbHistClick);
+    if ($("tk-ab-hist-list")) $("tk-ab-hist-list").addEventListener("keydown", onAbHistKey);
     if ($("tk-scen-q")) $("tk-scen-q").addEventListener("input", onScenQuery);
     if ($("tk-scen-sort")) $("tk-scen-sort").addEventListener("change", onScenSort);
     if ($("tk-scen-clear")) $("tk-scen-clear").addEventListener("click", onScenClear);
@@ -1176,10 +1190,19 @@
       }
       rows.push(e);
     }
-    return {
+    var payload = {
       app: IO_APP, kind: IO_KIND, v: IO_VER, slug: SLUG, tool: toolName(),
       exported: new Date().toISOString(), count: rows.length, scenarios: rows
     };
+    // Wave 12: the Recent comparisons ride along in the same file (only when there are any, so an old backup shape stays byte-for-byte)
+    var hist = loadAbHist(), cmps = [];
+    for (var hi = 0; hi < hist.length; hi++) {
+      var hc = hist[hi];
+      cmps.push({ at: hc.at, aName: hc.aName, bName: hc.bName, bIsNow: hc.bIsNow, aPick: hc.aPick, bPick: hc.bPick,
+                  deltas: hc.deltas, gate: hc.gate, note: hc.note || "" });
+    }
+    if (cmps.length) payload.comparisons = cmps;
+    return payload;
   }
   function onExport() {
     var list = loadList();
@@ -1187,7 +1210,8 @@
     try {
       var p = exportPayload();
       var ok = download(SLUG + "-scenarios.json", JSON.stringify(p, null, 2), "application/json;charset=utf-8");
-      msg(ok ? "Exported " + p.count + " saved scenario" + (p.count === 1 ? "" : "s") + " — " + SLUG + "-scenarios.json. Import it on another browser to restore them." : "Download blocked by this browser — nothing was exported.", !ok);
+      var cmpTxt = (p.comparisons && p.comparisons.length) ? " and " + p.comparisons.length + " recent comparison" + (p.comparisons.length === 1 ? "" : "s") : "";
+      msg(ok ? "Exported " + p.count + " saved scenario" + (p.count === 1 ? "" : "s") + cmpTxt + " — " + SLUG + "-scenarios.json. Import it on another browser to restore them." : "Download blocked by this browser — nothing was exported.", !ok);
     } catch (e) { msg("Export failed in this browser.", true); }
   }
   function parseImport(text) {
@@ -1196,14 +1220,16 @@
     if (text.length > IO_MAX_BYTES) return { error: "That file is too large to be a saved-scenario backup (limit 256 KB) — nothing was imported." };
     var o;
     try { o = JSON.parse(text); } catch (e) { return { error: "That file is not valid JSON — nothing was imported." }; }
-    var rows = null, fromSlug = "", isArr = Object.prototype.toString.call(o) === "[object Array]";
+    var rows = null, compRows = null, fromSlug = "", isArr = Object.prototype.toString.call(o) === "[object Array]";
     if (isArr) rows = o;
     else if (o && typeof o === "object") {
       if (o.kind && o.kind !== IO_KIND) return { error: "That JSON file is not a saved-scenario backup — nothing was imported." };
       if (Object.prototype.toString.call(o.scenarios) === "[object Array]") rows = o.scenarios;
+      if (Object.prototype.toString.call(o.comparisons) === "[object Array]") compRows = o.comparisons;   // Wave 12
       if (typeof o.slug === "string") fromSlug = o.slug;
     }
-    if (!rows) return { error: "That JSON has no saved scenarios — expected a list under “scenarios”." };
+    if (!rows && !(compRows && compRows.length)) return { error: "That JSON has no saved scenarios — expected a list under “scenarios”." };
+    if (!rows) rows = [];
     if (fromSlug && fromSlug !== SLUG) {
       var shown = fromSlug.replace(/[^a-z0-9\-_]/gi, "").slice(0, 60) || "another page";
       return { error: "That backup was exported from a different calculator (" + shown + "). Open that calculator and import it there." };
@@ -1237,8 +1263,17 @@
       }
       clean.push(entry);
     }
-    if (!clean.length) return { error: "No usable scenario for this calculator was found in that file — nothing was imported." };
-    return { rows: clean, rejected: rejected, ignored: ignored };
+    // Wave 12: comparisons in the same file go through the same cleaner the list itself uses
+    var comps = [], compRejected = 0;
+    if (compRows) {
+      for (i = 0; i < compRows.length && i < IO_MAX_ROWS; i++) {   // clean them all — the merge keeps 8 and reports the rest
+        var ch = abCleanHistItem(compRows[i]);
+        if (ch) comps.push(ch);
+        else compRejected++;
+      }
+    }
+    if (!clean.length && !comps.length) return { error: "No usable scenario for this calculator was found in that file — nothing was imported." };
+    return { rows: clean, rejected: rejected, ignored: ignored, comparisons: comps, compRejected: compRejected };
   }
   // merge: identical name + same numbers = skipped; same name with different numbers = numbered "(2)", "(3)"…
   function importText(text) {
@@ -1277,7 +1312,18 @@
       buildAbSources();
       if (printMode === "scn") { printMode = null; lastSCN = null; renderPrintReport(); }
     }
-    return { added: added, skipped: skipped, renamed: renamed, dropped: dropped, rejected: p.rejected, ignored: p.ignored };
+    // Wave 12: the file's comparisons merge into Recent comparisons (same cleaner, max 8, newer entry of a pair wins)
+    var comp = null;
+    if (p.comparisons && p.comparisons.length) {
+      comp = abMergeHist(loadAbHist(), p.comparisons);
+      comp.rejected = p.compRejected || 0;
+      if (comp.added || comp.replaced) {
+        if (!saveAbHist(comp.items)) return { error: "This browser is blocking local storage — nothing was imported." };
+        abNoteEdit = -1;
+        renderAbHist();
+      }
+    }
+    return { added: added, skipped: skipped, renamed: renamed, dropped: dropped, rejected: p.rejected, ignored: p.ignored, comp: comp };
   }
   function importResultMsg(r) {
     var parts = [];
@@ -1286,6 +1332,14 @@
     if (r.renamed) parts.push(r.renamed + " added under a new number (same name, different numbers)");
     if (r.dropped) parts.push(r.dropped + " left out (the " + MAX_SCEN + "-scenario limit)");
     if (r.rejected) parts.push(r.rejected + " unreadable entr" + (r.rejected === 1 ? "y" : "ies") + " left out");
+    var c = r.comp;
+    if (c) {
+      if (c.added) parts.push(c.added + " recent comparison" + (c.added === 1 ? "" : "s") + " added");
+      if (c.replaced) parts.push(c.replaced + " recent comparison" + (c.replaced === 1 ? "" : "s") + " updated");
+      if (c.skipped) parts.push(c.skipped + " recent comparison" + (c.skipped === 1 ? "" : "s") + " already saved (skipped)");
+      if (c.capped) parts.push(c.capped + " recent comparison" + (c.capped === 1 ? "" : "s") + " left out (the " + AB_HIST_MAX + "-comparison limit)");
+      if (c.rejected) parts.push(c.rejected + " unreadable comparison" + (c.rejected === 1 ? "" : "s") + " left out");
+    }
     return parts.join(" · ") + ".";
   }
   function onImportFile(file) {
@@ -1545,6 +1599,7 @@
   // scenario) and B to Now (the numbers on screen).
   var K_ABPICK = "madae.tk.v1." + SLUG + ".abpick";
   var abAPick = null, abBPick = null;   // {t:"scn",id} | {t:"preset",key}; B also {t:"now"}
+  var abOpen = false;                   // Wave 12: a comparison was left open — rebuild the table on the next visit
   function abCleanPick(o) {
     if (!o || typeof o !== "object") return null;
     if (o.t === "now") return { t: "now" };
@@ -1586,7 +1641,8 @@
   function abReadPick() {
     try {
       var o = JSON.parse(lsGet(K_ABPICK) || "null");
-      if (!o || typeof o !== "object") return;
+      if (!o || typeof o !== "object" || Object.prototype.toString.call(o) === "[object Array]") return;
+      abOpen = (o.open === true);   // Wave 12: only a real boolean true counts — anything else stays folded
       var a = abCleanPick(o.a);
       if (a && a.t !== "now") abAPick = a;
       var b = abCleanPick(o.b);
@@ -1597,7 +1653,8 @@
     var o = {};
     if (abAPick && abAPick.t !== "now") o.a = abAPick;
     if (abBPick && abBPick.t !== "now") o.b = abBPick;
-    if (o.a || o.b) lsSet(K_ABPICK, JSON.stringify({ v: 1, a: o.a || null, b: o.b || { t: "now" } }));
+    // Wave 12: "open" rides with the picks — true while a comparison is on screen, false after Clear comparison
+    if (o.a || o.b || abOpen) lsSet(K_ABPICK, JSON.stringify({ v: 1, a: o.a || null, b: o.b || { t: "now" }, open: !!abOpen }));
     else { try { window.localStorage.removeItem(K_ABPICK); } catch (e) {} }
   }
   function abSyncPicksFromSelects() {
@@ -1765,6 +1822,7 @@
       '<button class="tk-act" style="margin:0" type="button" id="tk-ab-clear">Clear comparison</button>' +
       '</div>' +
       '<p class="tk-note" id="tk-ab-names">A = ' + esc(aName) + (bIsNow ? "" : ". B = " + esc(bName)) + ".</p>";
+    abOpen = true; abSavePick();   // Wave 12: this comparison is open — it is rebuilt on the next visit
     movedNums.sort(function (x, y) { return y.rel - x.rel; });
     var abListNow = loadList();
     lastAB = { name: aName, bName: bName, bIsNow: bIsNow, rows: abRows, changed: changedAll, keyRows: movedNums.slice(0, 3), gate: gPlain,
@@ -1801,6 +1859,7 @@
       lastAB = null; lastA = null;
       if (printMode === "ab") printMode = null;
       host.innerHTML = "";
+      abOpen = false; abSavePick();   // Wave 12: cleared — the next visit starts folded, the picks stay
       var sr = $("tk-ab-saverow"); if (sr) sr.className = "tk-row tk-ab-saverow tk-hide";
       renderPrintReport();
       updatePrintControls();
@@ -1810,6 +1869,18 @@
     renderPrintReport();
     updatePrintControls();
     showNextAsset("ab");
+  }
+
+  // Wave 12: a comparison the visitor left open is rebuilt on the next visit from the remembered picks.
+  // A scenario deleted since then follows the same fallback as above (A → first saved scenario, B → Now);
+  // when there is nothing left to compare it stays folded and says nothing.
+  function abAutoRestore() {
+    if (!abOpen) return;
+    var sel = $("tk-ab-src"), bsel = $("tk-ab-bsrc");
+    if (!sel || !sel.value) { abOpen = false; abSavePick(); return; }
+    var bVal = (bsel && bsel.value) ? bsel.value : "now";
+    if (bVal === sel.value) { abOpen = false; abSavePick(); return; }
+    runCompare();
   }
 
   function abSummary(ab) {
@@ -1876,6 +1947,8 @@
   // ------------------------------------------------------------------ v11: Recent comparisons — save the open A vs B and load it again
   var K_ABHIST = "madae.tk.v1." + SLUG + ".abhist";
   var AB_HIST_MAX = 8;   // per tool; a 9th save drops the oldest
+  var AB_NOTE_MAX = 80;  // Wave 12: a saved comparison takes one short note, at most 80 characters
+  var abNoteEdit = -1;   // index of the saved comparison whose note is being edited (-1 = none)
   function abHistDeltaText(h) {
     var parts = [];
     for (var i = 0; i < h.deltas.length; i++) parts.push(h.deltas[i].label + " " + h.deltas[i].d);
@@ -1883,6 +1956,33 @@
     return parts.length ? parts.join(" · ") : "No result changed — A and B give the same numbers.";
   }
   // every stored item is checked again on the way in: corrupt JSON or a tampered entry is dropped, never trusted
+  function abCleanHistItem(h) {
+    if (!h || typeof h !== "object" || Object.prototype.toString.call(h) === "[object Array]") return null;
+    var aPick = abCleanPick(h.aPick), bPick = abCleanPick(h.bPick) || { t: "now" };
+    if (!aPick || aPick.t === "now") return null;
+    if (abPickKey(aPick) === abPickKey(bPick)) return null;   // A and B were the same — nothing to load
+    var d0 = new Date(typeof h.at === "string" ? h.at : "");
+    if (isNaN(d0.getTime())) return null;
+    var dl = [];
+    if (Object.prototype.toString.call(h.deltas) === "[object Array]") {
+      for (var j = 0; j < h.deltas.length && dl.length < 3; j++) {
+        var d = h.deltas[j];
+        if (!d || typeof d !== "object" || Object.prototype.toString.call(d) === "[object Array]") continue;
+        if (typeof d.label !== "string" || typeof d.d !== "string") continue;
+        var lb = cleanTxt(d.label, 60), dt = cleanTxt(d.d, 48);
+        if (lb && dt) dl.push({ label: lb, d: dt });
+      }
+    }
+    return {
+      at: d0.toISOString(),
+      aName: cleanTxt(typeof h.aName === "string" ? h.aName : "", 64) || "Saved scenario",
+      bName: cleanTxt(typeof h.bName === "string" ? h.bName : "", 64) || "Saved scenario",
+      bIsNow: bPick.t === "now",
+      aPick: aPick, bPick: bPick, deltas: dl,
+      gate: typeof h.gate === "string" ? cleanTxt(h.gate, 12) : "",
+      note: typeof h.note === "string" ? cleanTxt(h.note, AB_NOTE_MAX) : ""   // Wave 12: optional one-line note (80 max)
+    };
+  }
   function loadAbHist() {
     var out = [];
     try {
@@ -1890,33 +1990,38 @@
       var rows = (o && Object.prototype.toString.call(o.items) === "[object Array]") ? o.items : null;
       if (!rows) return [];
       for (var i = 0; i < rows.length && out.length < AB_HIST_MAX; i++) {
-        var h = rows[i];
-        if (!h || typeof h !== "object" || Object.prototype.toString.call(h) === "[object Array]") continue;
-        var aPick = abCleanPick(h.aPick), bPick = abCleanPick(h.bPick) || { t: "now" };
-        if (!aPick || aPick.t === "now") continue;
-        if (abPickKey(aPick) === abPickKey(bPick)) continue;   // A and B were the same — nothing to load
-        var d0 = new Date(typeof h.at === "string" ? h.at : "");
-        if (isNaN(d0.getTime())) continue;
-        var dl = [];
-        if (Object.prototype.toString.call(h.deltas) === "[object Array]") {
-          for (var j = 0; j < h.deltas.length && dl.length < 3; j++) {
-            var d = h.deltas[j];
-            if (!d || typeof d !== "object" || typeof d.label !== "string" || typeof d.d !== "string") continue;
-            var lb = cleanTxt(d.label, 60), dt = cleanTxt(d.d, 48);
-            if (lb && dt) dl.push({ label: lb, d: dt });
-          }
-        }
-        out.push({
-          at: d0.toISOString(),
-          aName: cleanTxt(typeof h.aName === "string" ? h.aName : "", 64) || "Saved scenario",
-          bName: cleanTxt(typeof h.bName === "string" ? h.bName : "", 64) || "Saved scenario",
-          bIsNow: bPick.t === "now",
-          aPick: aPick, bPick: bPick, deltas: dl,
-          gate: typeof h.gate === "string" ? cleanTxt(h.gate, 12) : ""
-        });
+        var h = abCleanHistItem(rows[i]);
+        if (h) out.push(h);
       }
     } catch (e) { return []; }
     return out;
+  }
+  // Wave 12: an Import merges its comparisons into this browser's list — the same A/B pair keeps the newer
+  // entry, the list is newest first and at most AB_HIST_MAX stay (anything past the cap is counted, not stored)
+  function abMergeHist(local, incoming) {
+    var map = {}, order = [], i;
+    function when(h) { var v = Date.parse(h.at); return isNaN(v) ? 0 : v; }
+    for (i = 0; i < local.length; i++) {
+      var lk = abPickKey(local[i].aPick) + "|" + abPickKey(local[i].bPick);
+      if (!map[lk]) { map[lk] = { h: local[i], from: false, had: true }; order.push(lk); }
+    }
+    var skipped = 0;
+    for (i = 0; i < incoming.length; i++) {
+      var inc = incoming[i], k = abPickKey(inc.aPick) + "|" + abPickKey(inc.bPick);
+      if (map[k]) {
+        if (when(inc) > when(map[k].h)) { map[k].h = inc; map[k].from = true; }   // the newer entry of the pair wins
+        else skipped++;   // what is already here is the same or newer
+      } else { map[k] = { h: inc, from: true, had: false }; order.push(k); }
+    }
+    var all = [];
+    for (i = 0; i < order.length; i++) all.push(map[order[i]]);
+    all.sort(function (a, b) { return when(b.h) - when(a.h); });
+    var items = [], added = 0, replaced = 0, capped = Math.max(0, all.length - AB_HIST_MAX);
+    for (i = 0; i < all.length && i < AB_HIST_MAX; i++) {
+      items.push(all[i].h);
+      if (all[i].from) { if (all[i].had) replaced++; else added++; }
+    }
+    return { items: items, added: added, replaced: replaced, skipped: skipped, capped: capped };
   }
   function saveAbHist(items) {
     if (!items || !items.length) {
@@ -1938,7 +2043,8 @@
       bName: ab.bIsNow ? "" : cleanTxt(ab.bName, 64),
       bIsNow: !!ab.bIsNow,
       aPick: ab.aPick, bPick: ab.bPick, deltas: dl,
-      gate: (ab.gate && ab.gate !== "0" && ab.gate !== "—") ? String(ab.gate).slice(0, 12) : ""
+      gate: (ab.gate && ab.gate !== "0" && ab.gate !== "—") ? String(ab.gate).slice(0, 12) : "",
+      note: ""
     };
   }
   function renderAbHist() {
@@ -1946,19 +2052,35 @@
     if (!box || !listEl) return;
     var items = loadAbHist();
     if (!items.length) {
+      abNoteEdit = -1;
       box.className = "tk-ab-hist tk-hide";
       listEl.innerHTML = "";
       if (head) head.textContent = "";
       return;
     }
+    if (abNoteEdit >= items.length) abNoteEdit = -1;
     if (head) head.textContent = "Recent comparisons (" + items.length + ")";
     var html = "";
     for (var i = 0; i < items.length; i++) {
-      var h = items[i];
+      var h = items[i], noteHtml;
+      if (i === abNoteEdit) {
+        // Wave 12: the inline note editor — one line, at most 80 characters (Enter saves, Esc cancels)
+        noteHtml = '<div class="tk-ab-hist-note tk-ab-hist-note--edit">' +
+          '<input class="tk-in tk-ab-note-in" id="tk-ab-note-in" data-ci="' + i + '" type="text" maxlength="' + AB_NOTE_MAX + '" autocomplete="off" spellcheck="false" aria-label="Comparison note" placeholder="Short note — why this comparison matters (80 characters)" value="' + esc(h.note || "") + '">' +
+          '<button class="tk-act" type="button" data-hact="notesave" data-ci="' + i + '">Save note</button>' +
+          '<button class="tk-act tk-act--del" type="button" data-hact="notecancel" data-ci="' + i + '">Cancel</button>' +
+        '</div>';
+      } else if (h.note) {
+        noteHtml = '<div class="tk-ab-hist-note"><span class="tk-ab-hist-notetxt">' + esc(h.note) + '</span>' +
+          '<button class="tk-act" type="button" data-hact="note" data-ci="' + i + '">Edit note</button></div>';
+      } else {
+        noteHtml = '<div class="tk-ab-hist-note tk-ab-hist-note--none"><button class="tk-act" type="button" data-hact="note" data-ci="' + i + '">Add note</button></div>';
+      }
       html += '<div class="tk-ab-hist-row" data-ci="' + i + '">' +
         '<div class="tk-ab-hist-main">' +
           '<div class="tk-ab-hist-names">' + esc(h.aName) + ' <span class="tk-ab-hist-arrow">→</span> ' + esc(h.bIsNow ? "Now" : h.bName) + '</div>' +
           '<div class="tk-ab-hist-delta">' + esc(abHistDeltaText(h)) + '</div>' +
+          noteHtml +
         '</div>' +
         '<div class="tk-ab-hist-side">' +
           '<span class="tk-ab-hist-at">' + esc(fmtWhen(h.at)) + '</span>' +
@@ -1974,10 +2096,12 @@
     if (!lastAB) { msg("Run a comparison first — then Save comparison keeps it in Recent comparisons.", true); return; }
     var entry = abHistEntry(lastAB);
     if (!entry) { msg("This comparison cannot be saved — its A or B is no longer in this browser.", true); return; }
-    var items = loadAbHist(), aKey = abPickKey(entry.aPick), bKey = abPickKey(entry.bPick), replaced = false;
+    var items = loadAbHist(), aKey = abPickKey(entry.aPick), bKey = abPickKey(entry.bPick), replaced = false, keptNote = "";
     for (var i = 0; i < items.length; i++) {
-      if (abPickKey(items[i].aPick) === aKey && abPickKey(items[i].bPick) === bKey) { items.splice(i, 1); replaced = true; break; }
+      if (abPickKey(items[i].aPick) === aKey && abPickKey(items[i].bPick) === bKey) { keptNote = items[i].note || ""; items.splice(i, 1); replaced = true; break; }
     }
+    if (replaced && keptNote) entry.note = keptNote;   // Wave 12: updating the same pair keeps the note written for it
+    abNoteEdit = -1;
     items.unshift(entry);
     if (items.length > AB_HIST_MAX) items = items.slice(0, AB_HIST_MAX);
     if (!saveAbHist(items)) { msg("This browser is blocking local storage — the comparison could not be saved here.", true); return; }
@@ -1990,9 +2114,19 @@
     var act = t.getAttribute("data-hact");
     if (!act) return;
     var i = parseInt(t.getAttribute("data-ci"), 10), items = loadAbHist(), h = items[i];
-    if (!h) { renderAbHist(); return; }
+    if (!h) { abNoteEdit = -1; renderAbHist(); return; }
+    if (act === "note") {   // Wave 12: open the inline note editor for this saved comparison
+      abNoteEdit = i;
+      renderAbHist();
+      var ninp = $("tk-ab-note-in");
+      if (ninp) { try { ninp.focus(); ninp.setSelectionRange(ninp.value.length, ninp.value.length); } catch (e2) {} }
+      return;
+    }
+    if (act === "notesave") { onAbNoteSave(i); return; }
+    if (act === "notecancel") { abNoteEdit = -1; renderAbHist(); return; }
     var bTxt = h.bIsNow ? "Now" : h.bName;
     if (act === "del") {
+      abNoteEdit = -1;
       items.splice(i, 1);
       saveAbHist(items);
       renderAbHist();
@@ -2000,6 +2134,7 @@
       return;
     }
     if (act !== "load") return;
+    abNoteEdit = -1;
     var sel = $("tk-ab-src"), bsel = $("tk-ab-bsrc");
     if (!sel) return;
     var list = loadList(), aVal = abValueOfPick(h.aPick, list, false);
@@ -2015,6 +2150,26 @@
     if (lastAB && lastAB !== before) {
       msg("Loaded the comparison — A: " + lastAB.name + (lastAB.bIsNow ? " · B: Now." : " · B: " + lastAB.bName + ".") + (bFallback ? " B's scenario is no longer saved, so B is Now (the numbers on screen)." : ""));
     }
+  }
+
+  // Wave 12: save or clear the one-line note of a saved comparison — cleaned to 80 characters, empty removes it
+  function onAbNoteSave(i) {
+    var inp = $("tk-ab-note-in"), items = loadAbHist(), h = items[i];
+    if (!inp || !h) { abNoteEdit = -1; renderAbHist(); return; }
+    var note = cleanTxt(inp.value, AB_NOTE_MAX), before = h.note || "";
+    abNoteEdit = -1;
+    if (note === before) { renderAbHist(); return; }
+    h.note = note;
+    if (!saveAbHist(items)) { renderAbHist(); msg("This browser is blocking local storage — the note could not be saved.", true); return; }
+    renderAbHist();
+    msg(note ? "Note saved with this comparison: “" + note + "”." : "Note removed from this comparison.");
+  }
+  function onAbHistKey(e) {
+    var t = e && e.target;
+    if (!t || t.id !== "tk-ab-note-in") return;
+    var i = parseInt(t.getAttribute("data-ci"), 10);
+    if (e.key === "Enter") { e.preventDefault(); onAbNoteSave(i); }
+    else if (e.key === "Escape") { e.preventDefault(); abNoteEdit = -1; renderAbHist(); }
   }
 
   // ------------------------------------------------------------------ goal seek
@@ -2813,7 +2968,7 @@
   var CARRY = {"roas-breakeven-calculator":["ROAS & break-even calculator",{"price":"price","cogs_unit":"cogs","fee_pct":"fee","return_pct":"ret","target_profit":"target","roas":"roas"},["discount-bundle-ltv-calculator","return-rate-refund-calculator","payment-fee-chargeback-calculator"],"profitOS"],"ad-test-budget-calculator":["Ad test budget calculator",{"ad_spend_mo":"spend","aov":"aov","margin":"margin","cvr":"cvr","cpc":"cpc","creative_cost":"prod"},["meta-ads-scaling-pacing-calculator","landing-page-cro-checker","creative-win-rate-hit-rate-planner"],"creativeAuto"],"ad-account-audit":["Ad account audit",{"aov":"aov","margin":"margin","return_pct":"ret"},["ad-spend-allocation-optimizer","roas-breakeven-calculator","cpa-spike-diagnoser"],"auditKit"],"discount-bundle-ltv-calculator":["Discount, bundle & LTV:CAC calculator",{"price":"price","cogs_unit":"cogs","fee_pct":"fee","return_pct":"ret","roas":"roasnow","cac":"cac","target_profit":"target"},["retention-ltv-payback-calculator","roas-breakeven-calculator","referral-program-cac-calculator"],"profitOS"],"creative-fatigue-calculator":["Creative fatigue & frequency calculator",{"aov":"aov","margin":"margin"},["creative-hook-thumbstop-analyzer","ad-test-budget-calculator","creative-win-rate-hit-rate-planner"],"creativeAuto"],"ad-utm-naming-builder":["Ad UTM & creative naming builder",{},["attribution-discrepancy-checker","landing-page-cro-checker","roas-breakeven-calculator"],"reportKit"],"subscription-runway-calculator":["Subscription spend & runway calculator",{},["yearend-tax-2026"],null],"landing-page-cro-checker":["Landing page CRO checker",{"cvr":"cvr","aov":"aov","cpc":"cpc","margin":"margin","target_cpa":"tcpa"},["creative-hook-thumbstop-analyzer","google-ads-search-waste-negative-keyword-calculator","ad-test-budget-calculator"],"lpCro"],"attribution-discrepancy-checker":["Meta vs GA4 attribution checker",{"margin":"margin","target_profit":"target"},["incremental-lift-holdout-calculator","roas-breakeven-calculator","cpa-spike-diagnoser"],"profitOS"],"influencer-seeding-roi-calculator":["UGC & influencer seeding ROI calculator",{"cogs_unit":"cogs","cvr":"cvr","aov":"aov","margin":"gm"},["creative-hook-thumbstop-analyzer","product-sampling-trial-to-paid-cac-payback-calculator","retention-ltv-payback-calculator"],"ugcOS"],"creative-hook-thumbstop-analyzer":["Creative hook & thumbstop analyzer",{"aov":"aov","margin":"gm"},["creative-fatigue-calculator","ad-test-budget-calculator","meta-ads-scaling-pacing-calculator"],"creativeAuto"],"cpa-spike-diagnoser":["CPA spike & funnel diagnoser",{"target_cpa":"thr","aov":"=rev0/ord0","cpc":"=sp1/cl1"},["meta-ads-scaling-pacing-calculator","creative-fatigue-calculator","landing-page-cro-checker"],"creativeAuto"],"meta-ads-scaling-pacing-calculator":["Meta Ads scaling & pacing calculator",{"aov":"aov","margin":"cmr","ad_spend_mo":"mb","target_cpa":"target"},["ad-spend-allocation-optimizer","creative-hook-thumbstop-analyzer","creative-fatigue-calculator"],"profitOS"],"creative-win-rate-hit-rate-planner":["Creative win-rate & hit-rate planner",{"creative_cost":"prod"},["creative-fatigue-calculator","ad-test-budget-calculator","creative-hook-thumbstop-analyzer"],"creativeAuto"],"incremental-lift-holdout-calculator":["Incremental lift & holdout calculator",{"aov":"aov","margin":"margin"},["attribution-discrepancy-checker","meta-ads-scaling-pacing-calculator","landing-page-cro-checker"],"profitOS"],"retention-ltv-payback-calculator":["Retention, LTV & payback calculator",{"aov":"aov","margin":"margin","cac":"cac","churn_mo":"churn","list_size":"list"},["discount-bundle-ltv-calculator","email-sms-send-cadence-fatigue-calculator","referral-program-cac-calculator"],"retentionOS"],"competitor-ad-gap-calculator":["Competitor ad gap calculator",{},["creative-hook-thumbstop-analyzer","ad-account-audit","creative-win-rate-hit-rate-planner"],"teardown"],"agency-client-profit-calculator":["Agency client profit & retainer calculator",{"loaded_cost_hr":"hourlyCost"},["staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator","b2b-sdr-outbound-economics-quota-capacity-calculator","field-service-contract-rate-utilization-truck-roll-calculator"],"reportKit"],"ad-spend-allocation-optimizer":["Ad spend allocation optimizer",{"aov":"aov","margin":"marginPct","ad_spend_mo":"budget"},["meta-ads-scaling-pacing-calculator","creative-hook-thumbstop-analyzer","ad-test-budget-calculator"],"profitOS"],"free-shipping-threshold-calculator":["Free shipping threshold calculator",{"aov":"aov","margin":"marginPct","orders_mo":"orders"},["payment-fee-chargeback-calculator","return-rate-refund-calculator","discount-bundle-ltv-calculator"],"checklist"],"return-rate-refund-calculator":["Return rate & refund cost calculator",{"orders_mo":"orders","aov":"aov","margin":"marginPct","ad_spend_mo":"adSpend","return_pct":"returnRate"},["payment-fee-chargeback-calculator","inventory-cash-cycle-calculator","free-shipping-threshold-calculator"],"profitOS"],"brand-search-cannibalization-calculator":["Brand search cannibalization calculator",{"ad_spend_mo":"budget","aov":"aov","margin":"marginPct"},["google-ads-search-waste-negative-keyword-calculator","landing-page-cro-checker","attribution-discrepancy-checker"],"profitOS"],"payment-fee-chargeback-calculator":["Payment fee & chargeback calculator",{"orders_mo":"orders","aov":"aov","margin":"marginPct","fee_pct":"feePct"},["return-rate-refund-calculator","free-shipping-threshold-calculator","discount-bundle-ltv-calculator"],"profitOS"],"inventory-cash-cycle-calculator":["Inventory & cash cycle calculator",{"orders_mo":"orders","aov":"aov","cogs_pct":"cogsPct","ad_spend_mo":"adSpend"},["return-rate-refund-calculator","wholesale-net-terms-factoring-calculator","payment-fee-chargeback-calculator"],"profitOS"],"affiliate-commission-margin-calculator":["Affiliate commission & CAC calculator",{"aov":"aov","cogs_pct":"cogsPct","return_pct":"returnPct","cac":"paidCac"},["referral-program-cac-calculator","discount-bundle-ltv-calculator","payment-fee-chargeback-calculator"],"ugcOS"],"wholesale-net-terms-factoring-calculator":["Wholesale net-terms & factoring calculator",{"orders_mo":"orders","aov":"aov","cogs_pct":"cogsPct"},["inventory-cash-cycle-calculator","payment-fee-chargeback-calculator","wholesale-linesheet-distributor-margin-msrp-calculator"],"starter"],"failed-payment-recovery-dunning-calculator":["Failed payment recovery calculator",{"margin":"marginPct"},["retention-ltv-payback-calculator","sms-whatsapp-abandoned-cart-recovery-calculator","saas-usage-commit-overage-breakage-margin-calculator"],"retentionOS"],"referral-program-cac-calculator":["Referral program CAC calculator",{"aov":"aov","margin":"marginPct","cac":"paidCac"},["retention-ltv-payback-calculator","affiliate-commission-margin-calculator","discount-bundle-ltv-calculator"],"retentionOS"],"amazon-fba-fee-tacos-margin-calculator":["Amazon FBA fee & TACoS calculator",{"price":"price","cogs_unit":"cogs","orders_mo":"monthlyUnits","return_pct":"returnPct","ad_spend_mo":"ppcSpend"},["payment-fee-chargeback-calculator","packaging-dim-weight-freight-cube-calculator","return-rate-refund-calculator"],"profitOS"],"google-ads-search-waste-negative-keyword-calculator":["Google Ads search waste calculator",{"ad_spend_mo":"monthlySpend","cpc":"cpc","cvr":"cvrPct","aov":"aov","margin":"marginPct"},["landing-page-cro-checker","brand-search-cannibalization-calculator","ad-test-budget-calculator"],"auditKit"],"email-sms-send-cadence-fatigue-calculator":["Email & SMS cadence calculator",{"list_size":"listSize"},["retention-ltv-payback-calculator","sms-whatsapp-abandoned-cart-recovery-calculator","failed-payment-recovery-dunning-calculator"],"retentionOS"],"crowdfunding-preorder-fulfilment-cash-flow-calculator":["Crowdfunding fulfilment cash flow calculator",{"cogs_unit":"cogs","fee_pct":"paymentPct"},["packaging-dim-weight-freight-cube-calculator","payment-fee-chargeback-calculator","inventory-cash-cycle-calculator"],"starter"],"wholesale-linesheet-distributor-margin-msrp-calculator":["Wholesale line-sheet & MSRP calculator",{"cogs_unit":"cogs"},["retail-slotting-fee-shelf-velocity-payback-calculator","wholesale-net-terms-factoring-calculator","channel-partner-rebate-mdf-co-op-fund-roi-calculator"],"starter"],"packaging-dim-weight-freight-cube-calculator":["Packaging DIM weight & freight calculator",{"price":"price","cogs_unit":"unitCost","orders_mo":"orders"},["free-shipping-threshold-calculator","amazon-fba-fee-tacos-margin-calculator","payment-fee-chargeback-calculator"],"checklist"],"webinar-live-shopping-product-drop-funnel-calculator":["Webinar & product-drop funnel calculator",{"price":"listPrice"},["discount-bundle-ltv-calculator","roas-breakeven-calculator","landing-page-cro-checker"],"lpCro"],"podcast-youtube-sponsorship-cpm-brand-deal-calculator":["Podcast & YouTube sponsorship calculator",{"aov":"aov","cogs_unit":"cogs"},["influencer-seeding-roi-calculator","creative-hook-thumbstop-analyzer","billboard-ooh-campaign-roi-calculator"],"actorYT"],"pop-up-shop-trade-show-booth-roi-calculator":["Pop-up shop & trade-show ROI calculator",{"aov":"aov","cogs_pct":"cogsPct"},["direct-mail-catalog-postcard-drop-roi-calculator","billboard-ooh-campaign-roi-calculator","free-shipping-threshold-calculator"],"checklist"],"pod-apparel-size-curve-returns-liquidation-calculator":["Pod apparel size-curve calculator",{"price":"retailPrice","cogs_unit":"unitCost","return_pct":"returnRate"},["return-rate-refund-calculator","packaging-dim-weight-freight-cube-calculator","amazon-fba-fee-tacos-margin-calculator"],"checklist"],"support-cost-per-ticket-ai-deflection-csat-calculator":["Support cost per ticket calculator",{"orders_mo":"orders"},["return-rate-refund-calculator","loyalty-points-liability-breakage-redemption-margin-calculator","retention-ltv-payback-calculator"],"supportguard"],"loyalty-points-liability-breakage-redemption-margin-calculator":["Loyalty points liability calculator",{"orders_mo":"orders","aov":"aov","margin":"marginRate"},["discount-bundle-ltv-calculator","referral-program-cac-calculator","retention-ltv-payback-calculator"],"retentionOS"],"b2b-sdr-outbound-economics-quota-capacity-calculator":["B2B SDR outbound economics calculator",{"margin":"marginRate","days_open":"workdays"},["saas-onboarding-implementation-payback-calculator","saas-usage-commit-overage-breakage-margin-calculator","agency-client-profit-calculator"],"starter"],"sms-whatsapp-abandoned-cart-recovery-calculator":["SMS & WhatsApp cart recovery calculator",{"aov":"aov","margin":"marginRate"},["email-sms-send-cadence-fatigue-calculator","retention-ltv-payback-calculator","return-rate-refund-calculator"],"retentionOS"],"product-sampling-trial-to-paid-cac-payback-calculator":["Product sampling CAC payback calculator",{"aov":"aov","margin":"marginRate"},["influencer-seeding-roi-calculator","retention-ltv-payback-calculator","referral-program-cac-calculator"],"ugcOS"],"extended-warranty-plan-attachment-claim-reserve-calculator":["Extended warranty plan calculator",{"orders_mo":"units"},["return-rate-refund-calculator","loyalty-points-liability-breakage-redemption-margin-calculator","gift-card-breakage-redemption-liability-calculator"],"starter"],"channel-partner-rebate-mdf-co-op-fund-roi-calculator":["Channel partner rebate & MDF calculator",{"margin":"grossMargin"},["wholesale-linesheet-distributor-margin-msrp-calculator","wholesale-net-terms-factoring-calculator","agency-client-profit-calculator"],"starter"],"saas-usage-commit-overage-breakage-margin-calculator":["SaaS usage commit & overage calculator",{"fee_pct":"paymentFeeRate"},["saas-onboarding-implementation-payback-calculator","failed-payment-recovery-dunning-calculator","retention-ltv-payback-calculator"],"starter"],"direct-mail-catalog-postcard-drop-roi-calculator":["Direct-mail catalog ROI calculator",{"aov":"aov","margin":"productMargin","fee_pct":"paymentFeeRate"},["billboard-ooh-campaign-roi-calculator","pop-up-shop-trade-show-booth-roi-calculator","roas-breakeven-calculator"],"checklist"],"third-party-delivery-commission-menu-markup-profit-calculator":["Third-party delivery commission calculator",{"food_cost":"foodCostPct"},["restaurant-prime-cost-seat-turn-break-even-covers-calculator","free-shipping-threshold-calculator","payment-fee-chargeback-calculator"],"starter"],"franchise-royalty-ad-fund-franchisee-payback-calculator":["Franchise royalty & payback calculator",{"aov":"avgTicket","cogs_pct":"cogsPct","fee_pct":"cardFeePct","rent_mo":"rentMonthly","days_open":"openDays"},["restaurant-prime-cost-seat-turn-break-even-covers-calculator","payment-fee-chargeback-calculator","hair-salon-barbershop-cost-margin-calculator"],"starter"],"billboard-ooh-campaign-roi-calculator":["Billboard & OOH campaign ROI calculator",{"aov":"avgOrder","margin":"marginPct"},["direct-mail-catalog-postcard-drop-roi-calculator","pop-up-shop-trade-show-booth-roi-calculator","podcast-youtube-sponsorship-cpm-brand-deal-calculator"],"starter"],"gift-card-breakage-redemption-liability-calculator":["Gift card breakage calculator",{"margin":"marginPct","fee_pct":"payFeePct"},["loyalty-points-liability-breakage-redemption-margin-calculator","payment-fee-chargeback-calculator","discount-bundle-ltv-calculator"],"retentionOS"],"saas-onboarding-implementation-payback-calculator":["SaaS onboarding payback calculator",{"margin":"marginPct","loaded_cost_hr":"hourCost"},["b2b-sdr-outbound-economics-quota-capacity-calculator","retention-ltv-payback-calculator","saas-usage-commit-overage-breakage-margin-calculator"],"retentionOS"],"field-service-contract-rate-utilization-truck-roll-calculator":["Field service contract rate calculator",{"labor_rate":"ratePerHour","loaded_cost_hr":"techCostHour","overhead_mo":"overheadMonth","days_open":"daysMonth"},["auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator","commercial-cleaning-contract-pricing-production-rate-margin-calculator","staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator"],"starter"],"trucking-cost-per-mile-deadhead-break-even-rate-calculator":["Trucking cost per mile calculator",{},["field-service-contract-rate-utilization-truck-roll-calculator","auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator","vending-machine-route-product-cost-commission-margin-calculator"],"starter"],"commercial-cleaning-contract-pricing-production-rate-margin-calculator":["Commercial cleaning contract calculator",{"pay_rate":"wage","payroll_load_pct":"burdenPct","overhead_mo":"overhead"},["field-service-contract-rate-utilization-truck-roll-calculator","staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator","auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator"],"starter"],"hair-salon-barbershop-cost-margin-calculator":["Hair salon & barbershop cost calculator",{"fee_pct":"cardFeePct","rent_mo":"rent","days_open":"daysOpen","avg_ticket":"haircutRate"},["day-spa-massage-studio-cost-margin-calculator","pet-grooming-boarding-salon-cost-margin-calculator","tutoring-learning-center-cost-margin-calculator"],"starter"],"tutoring-learning-center-cost-margin-calculator":["Tutoring center cost calculator",{"fee_pct":"cardFeePct","rent_mo":"rent","days_open":"daysOpen","avg_ticket":"sessionRate"},["day-spa-massage-studio-cost-margin-calculator","hair-salon-barbershop-cost-margin-calculator","pet-grooming-boarding-salon-cost-margin-calculator"],"starter"],"day-spa-massage-studio-cost-margin-calculator":["Day spa & massage studio calculator",{"fee_pct":"cardFeePct","rent_mo":"rent","days_open":"daysOpen","avg_ticket":"massageRate"},["hair-salon-barbershop-cost-margin-calculator","pet-grooming-boarding-salon-cost-margin-calculator","gym-fitness-studio-membership-churn-ltv-break-even-calculator"],"starter"],"pet-grooming-boarding-salon-cost-margin-calculator":["Pet grooming & boarding calculator",{"fee_pct":"cardFeePct","rent_mo":"rent","days_open":"daysOpen","avg_ticket":"groomTicket"},["day-spa-massage-studio-cost-margin-calculator","hair-salon-barbershop-cost-margin-calculator","tutoring-learning-center-cost-margin-calculator"],"starter"],"car-wash-tunnel-unlimited-club-cost-margin-calculator":["Car wash tunnel & club calculator",{"fee_pct":"cardFeePct","rent_mo":"rent","days_open":"daysOpen","avg_ticket":"ticket"},["laundromat-utility-cost-per-cycle-rent-margin-calculator","vending-machine-route-product-cost-commission-margin-calculator","self-storage-facility-occupancy-concessions-noi-calculator"],"starter"],"vending-machine-route-product-cost-commission-margin-calculator":["Vending machine route calculator",{"fee_pct":"cashlessFeePct","rent_mo":"routeRent","days_open":"daysOpen"},["laundromat-utility-cost-per-cycle-rent-margin-calculator","car-wash-tunnel-unlimited-club-cost-margin-calculator","self-storage-facility-occupancy-concessions-noi-calculator"],"starter"],"laundromat-utility-cost-per-cycle-rent-margin-calculator":["Laundromat cost per cycle calculator",{"fee_pct":"cardFeePct","rent_mo":"rent","days_open":"daysOpen"},["car-wash-tunnel-unlimited-club-cost-margin-calculator","vending-machine-route-product-cost-commission-margin-calculator","self-storage-facility-occupancy-concessions-noi-calculator"],"starter"],"independent-pharmacy-reimbursement-dir-fee-front-end-margin-calculator":["Pharmacy reimbursement & margin calculator",{"margin":"frontEndMarginPct","days_open":"daysOpen","overhead_mo":"overhead"},["restaurant-prime-cost-seat-turn-break-even-covers-calculator","retail-slotting-fee-shelf-velocity-payback-calculator","payment-fee-chargeback-calculator"],"starter"],"print-shop-price-per-thousand-spoilage-press-rate-margin-calculator":["Print shop price-per-1,000 calculator",{"commission_pct":"commissionPct","sales_marketing_mo":"salesMarketing","overhead_mo":"overhead"},["packaging-dim-weight-freight-cube-calculator","direct-mail-catalog-postcard-drop-roi-calculator","payment-fee-chargeback-calculator","solar-installer-price-per-watt-cost-per-watt-margin-calculator"],"starter"],"solar-installer-price-per-watt-cost-per-watt-margin-calculator":["Solar installer price-per-watt calculator",{"commission_pct":"commissionPct","sales_marketing_mo":"salesMarketing","overhead_mo":"overhead"},["auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator","field-service-contract-rate-utilization-truck-roll-calculator","print-shop-price-per-thousand-spoilage-press-rate-margin-calculator"],"starter"],"staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator":["Staffing agency bill-rate calculator",{"utilization_pct":"deploymentPct","labor_rate":"billRate","pay_rate":"payRate","payroll_load_pct":"burdenPct","overhead_mo":"overhead"},["law-firm-utilization-realization-profit-per-partner-calculator","field-service-contract-rate-utilization-truck-roll-calculator","agency-client-profit-calculator"],"reportKit"],"law-firm-utilization-realization-profit-per-partner-calculator":["Law firm utilization & profit calculator",{"utilization_pct":"utilizationPct","labor_rate":"standardRate","overhead_mo":"overhead"},["staffing-agency-bill-rate-pay-rate-burden-gross-margin-calculator","dental-chair-utilization-no-show-ppo-write-off-calculator","auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator"],"starter"],"gym-fitness-studio-membership-churn-ltv-break-even-calculator":["Gym & fitness studio membership calculator",{"fee_pct":"cardFeePct","churn_mo":"churnPct","rent_mo":"facilityPerMonth","payroll_load_pct":"payrollLoadPct"},["retention-ltv-payback-calculator","self-storage-facility-occupancy-concessions-noi-calculator","hair-salon-barbershop-cost-margin-calculator"],"starter"],"self-storage-facility-occupancy-concessions-noi-calculator":["Self-storage occupancy & NOI calculator",{"fee_pct":"cardFeePct","occupancy_pct":"occupiedPct","payroll_load_pct":"payrollLoadPct"},["gym-fitness-studio-membership-churn-ltv-break-even-calculator","hotel-ota-channel-mix-revpar-break-even-occupancy-calculator","car-wash-tunnel-unlimited-club-cost-margin-calculator"],"starter"],"auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator":["Auto repair shop labor-rate calculator",{"utilization_pct":"hoursSoldPct","labor_rate":"postedRate","pay_rate":"techPayPerHour","payroll_load_pct":"techLoadPct","rent_mo":"rentPerMonth","days_open":"daysPerMonth"},["dental-chair-utilization-no-show-ppo-write-off-calculator","field-service-contract-rate-utilization-truck-roll-calculator","hair-salon-barbershop-cost-margin-calculator"],"starter"],"dental-chair-utilization-no-show-ppo-write-off-calculator":["Dental chair utilization calculator",{"utilization_pct":"bookedPct","rent_mo":"spacePerMonth","days_open":"daysPerMonth"},["auto-repair-shop-labor-rate-hours-sold-parts-margin-calculator","law-firm-utilization-realization-profit-per-partner-calculator","hair-salon-barbershop-cost-margin-calculator"],"starter"],"restaurant-prime-cost-seat-turn-break-even-covers-calculator":["Restaurant prime-cost & seat-turn calculator",{"fee_pct":"cardFeePct","food_cost":"foodCostPct","rent_mo":"rentMonthly","days_open":"daysMonth","avg_ticket":"avgCheck"},["third-party-delivery-commission-menu-markup-profit-calculator","franchise-royalty-ad-fund-franchisee-payback-calculator","payment-fee-chargeback-calculator"],"starter"],"hotel-ota-channel-mix-revpar-break-even-occupancy-calculator":["Hotel OTA channel-mix & RevPAR calculator",{"occupancy_pct":"occupancyPct"},["self-storage-facility-occupancy-concessions-noi-calculator","restaurant-prime-cost-seat-turn-break-even-covers-calculator","car-wash-tunnel-unlimited-club-cost-margin-calculator"],"starter"],"retail-slotting-fee-shelf-velocity-payback-calculator":["Retail slotting-fee & shelf-velocity calculator",{"cogs_unit":"cogs"},["wholesale-linesheet-distributor-margin-msrp-calculator","wholesale-net-terms-factoring-calculator","pop-up-shop-trade-show-booth-roi-calculator"],"checklist"]};
   // Wave 5: 6 calculators with no value-carry neighbour — slug -> [1-2 relevant next calculators], plain links only
   var NEXT_TOOL = {"trucking-cost-per-mile-deadhead-break-even-rate-calculator":["field-service-contract-rate-utilization-truck-roll-calculator"],"ad-utm-naming-builder":["attribution-discrepancy-checker","landing-page-cro-checker"],"competitor-ad-gap-calculator":["creative-hook-thumbstop-analyzer","creative-win-rate-hit-rate-planner"],"subscription-runway-calculator":["roas-breakeven-calculator","ad-account-audit"],"channel-partner-rebate-mdf-co-op-fund-roi-calculator":["wholesale-linesheet-distributor-margin-msrp-calculator","wholesale-net-terms-factoring-calculator"],"saas-usage-commit-overage-breakage-margin-calculator":["saas-onboarding-implementation-payback-calculator","retention-ltv-payback-calculator"]};
-  var VERSION = "2027-01-01.11";
+  var VERSION = "2027-01-01.12";
 
   // ------------------------------------------------------------------ boot
   function boot() {
@@ -2849,6 +3004,7 @@
     if (ADAPTER && ADAPTER.observe) ADAPTER.observe(function () { if (!busy) refreshGoalOptions(); });
     hydrate();
     renderCarry();
+    abAutoRestore();   // Wave 12: a comparison left open comes back with the numbers it was run on
 
     window.__madaeToolkit = {
       version: VERSION, slug: SLUG, adapter: ADAPTER ? ADAPTER.kind : null,
@@ -2870,6 +3026,7 @@
       abHist: function () { return loadAbHist(); },
       abHistMax: AB_HIST_MAX,
       abPick: function () { return { a: abAPick, b: abBPick }; },
+      abOpen: function () { return abOpen; },
       saveComparison: onSaveCompare
     };
   }
