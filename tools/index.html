@@ -90,6 +90,9 @@
 .hub-mine-pin{display:inline-flex;align-items:stretch;max-width:100%;min-width:0}
 .hub-mine-x{font:inherit;font-size:13px;line-height:1;padding:0 7px;border:1px solid var(--rule);border-left:0;background:#fff;color:var(--muted);cursor:pointer;border-radius:0;-webkit-appearance:none;appearance:none;flex:0 0 auto}
 .hub-mine-x:hover{border-color:var(--accent);color:var(--accent)}
+.hub-mine-clear{font:inherit;font-size:11px;line-height:1.3;padding:0 2px;margin:0 0 0 2px;background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:2px;flex:0 0 auto}
+.hub-mine-clear:hover{color:var(--accent)}
+.hub-mine-note.is-ok{color:#204d33}
 .hub-saved-tools{display:inline-flex;flex-wrap:wrap;gap:6px 8px;margin-left:auto;min-width:0}
 .hub-saved-btn{font:inherit;font-size:11.5px;line-height:1.3;padding:4px 9px;border:1px solid var(--rule);background:#fff;color:var(--accent);cursor:pointer;border-radius:0;-webkit-appearance:none;appearance:none;max-width:100%}
 .hub-saved-btn:hover{border-color:var(--accent)}
@@ -114,6 +117,8 @@
 .hub-kbd{font-size:11px;line-height:1;color:var(--muted);border:1px solid var(--rule);background:#fff;padding:3px 7px;flex:0 0 auto}
 .hub-clear{font:inherit;font-size:12.5px;background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer;flex:0 0 auto}
 .hub-count{font-size:12.5px;color:var(--muted);white-space:nowrap;margin-left:auto;flex:0 0 auto}
+.hub-count.is-on{color:var(--ink);font-weight:600}
+.hub-filter-note{font-size:11.5px;line-height:1.5;color:var(--ink-soft);margin:8px 0 0;overflow-wrap:anywhere}
 .hub-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;min-width:0}
 .hub-chip{font:inherit;font-size:12.5px;line-height:1.3;padding:6px 11px;border:1px solid var(--rule);background:#fff;color:var(--ink-soft);cursor:pointer;border-radius:0;max-width:100%}
 .hub-chip:hover{border-color:var(--accent);color:var(--accent)}
@@ -134,7 +139,7 @@
         <label class="hub-find-lbl" for="hub-q">Find a tool</label>
         <input class="hub-q" id="hub-q" type="search" placeholder="Search 80 tools — ROAS, returns, salon, shipping…" autocomplete="off" spellcheck="false" aria-label="Search tools">
         <span class="hub-kbd" aria-hidden="true">/</span>
-        <button class="hub-clear hub-hide" type="button" id="hub-clear">Clear</button>
+        <button class="hub-clear hub-hide" type="button" id="hub-clear" aria-label="Clear filters and show all 80 tools">Clear filters</button>
         <span class="hub-count" id="hub-count" aria-live="polite">All 80 tools</span>
       </div>
       <div class="hub-chips" id="hub-chips" role="group" aria-label="Filter tools by topic">
@@ -148,6 +153,7 @@
         <button type="button" class="hub-chip" data-cat="pf" data-label="Personal finance" aria-pressed="false">Personal finance <span>1</span></button>
         <button type="button" class="hub-chip" data-cat="actors" data-label="Apify actors" aria-pressed="false">Apify actors <span>5</span></button>
       </div>
+      <p class="hub-filter-note hub-hide" id="hub-filter-note"></p>
       <p class="hub-all hub-hide" id="hub-all"><span>Backup file from another browser?</span> <button class="hub-all-btn" type="button" id="hub-all-import">Import all JSON</button><span class="hub-all-msg" id="hub-all-msg" role="status" aria-live="polite"></span></p>
       <input class="hub-hide" id="hub-saved-import-file" type="file" accept="application/json,.json" tabindex="-1" aria-hidden="true">
       <p class="hub-empty hub-hide" id="hub-empty" role="status" aria-live="polite"></p>
@@ -1523,6 +1529,7 @@
   if (!q || !chips) return;
   var countEl = document.getElementById('hub-count');
   var clearBtn = document.getElementById('hub-clear');
+  var noteEl = document.getElementById('hub-filter-note');
   var emptyEl = document.getElementById('hub-empty');
   var savedEl = document.getElementById('hub-saved');
   var allEl = document.getElementById('hub-all');
@@ -1530,9 +1537,9 @@
   var actSec = document.getElementById('actors');
   function norm(s){ s = String(s == null ? '' : s); if (s.normalize) { try { s = s.normalize('NFKC'); } catch(e){} } return s.replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').toLowerCase(); }
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  var catLabels = {};
+  var catLabels = {}, catRaw = {};
   var chipEls = chips.querySelectorAll('.hub-chip');
-  for (var c0 = 0; c0 < chipEls.length; c0++) catLabels[chipEls[c0].getAttribute('data-cat')] = norm(chipEls[c0].getAttribute('data-label') || '');
+  for (var c0 = 0; c0 < chipEls.length; c0++) { var raw0 = chipEls[c0].getAttribute('data-label') || ''; catLabels[chipEls[c0].getAttribute('data-cat')] = norm(raw0); catRaw[chipEls[c0].getAttribute('data-cat')] = raw0; }
   var tiles = [];
   function addTiles(sec, kind) {
     if (!sec) return;
@@ -1656,11 +1663,23 @@
     if (document.body) document.body.classList.toggle('hub-filtering', filtering);
     if (calcSec) calcSec.classList.toggle('hub-section-empty', calcShown === 0);
     if (actSec) actSec.classList.toggle('hub-section-empty', actShown === 0);
-    if (countEl) countEl.textContent = filtering ? ('Showing ' + shown + ' of ' + total + ' tools') : ('All ' + total + ' tools');
+    if (countEl) {
+      countEl.textContent = filtering ? ('Showing ' + shown + ' of ' + total + ' tools') : ('All ' + total + ' tools');
+      countEl.classList.toggle('is-on', filtering);
+    }
     if (clearBtn) clearBtn.classList.toggle('hub-hide', !filtering);
+    if (noteEl) {
+      if (filtering) {
+        var bits = [];
+        if (raw) bits.push('search \u201C' + raw.slice(0, 60) + '\u201D');
+        if (active !== 'all') bits.push('topic ' + (catRaw[active] || active));
+        noteEl.textContent = 'Filter: ' + bits.join(' \u00B7 ') + ' \u2014 Clear filters shows all ' + total + ' tools again.';
+        noteEl.classList.remove('hub-hide');
+      } else { noteEl.textContent = ''; noteEl.classList.add('hub-hide'); }
+    }
     if (emptyEl) {
       if (shown === 0) {
-        emptyEl.textContent = 'No tool matches' + (raw ? ' \u201C' + raw.slice(0, 60) + '\u201D' : ' this filter') + '. Try fewer words, or press Clear to see all ' + total + ' tools.';
+        emptyEl.textContent = 'No tool matches' + (raw ? ' \u201C' + raw.slice(0, 60) + '\u201D' : ' this filter') + '. Try fewer words, or press Clear filters to see all ' + total + ' tools.';
         emptyEl.classList.remove('hub-hide');
       } else { emptyEl.textContent = ''; emptyEl.classList.add('hub-hide'); }
     }
@@ -1973,23 +1992,25 @@
       b.setAttribute('aria-label', (on ? 'Unpin ' : 'Pin ') + (bySlug[slug] || slug));
     }
   }
-  function renderMine(note) {
+  function renderMine(note, ok) {
     if (!mineEl) return;
     var pinned = readPinned(), recent = readRecent();
     paintStars(pinned);
     if (!pinned.length && !recent.length) { mineEl.innerHTML = ''; mineEl.classList.add('hub-hide'); return; }
     var html = '';
     if (pinned.length) {
-      html += '<div class="hub-mine-g"><span class="hub-mine-k">Pinned</span>';
+      html += '<div class="hub-mine-g" data-group="pinned"><span class="hub-mine-k">Pinned</span>';
       for (var i = 0; i < pinned.length; i++) html += '<span class="hub-mine-pin"><a class="hub-mine-chip" href="' + esc(pinned[i]) + '.html" data-slug="' + esc(pinned[i]) + '">' + esc(bySlug[pinned[i]]) + '</a><button class="hub-mine-x" type="button" data-unpin="' + esc(pinned[i]) + '" aria-label="Unpin ' + esc(bySlug[pinned[i]]) + '" title="Unpin this calculator">\u00d7</button></span>';
+      html += '<button class="hub-mine-clear" type="button" data-clear="pinned" id="hub-pin-clear" aria-label="Clear all pinned calculators" title="Clear all pinned calculators">Clear</button>';
       html += '</div>';
     }
     if (recent.length) {
-      html += '<div class="hub-mine-g"><span class="hub-mine-k">Recent</span>';
+      html += '<div class="hub-mine-g" data-group="recent"><span class="hub-mine-k">Recent</span>';
       for (var j = 0; j < recent.length; j++) html += '<a class="hub-mine-chip" href="' + esc(recent[j]) + '.html" data-slug="' + esc(recent[j]) + '">' + esc(bySlug[recent[j]]) + '</a>';
+      html += '<button class="hub-mine-clear" type="button" data-clear="recent" id="hub-rec-clear" aria-label="Clear recent calculators" title="Clear recent calculators">Clear</button>';
       html += '</div>';
     }
-    if (note) html += '<p class="hub-mine-note" role="status">' + esc(note) + '</p>';
+    if (note) html += '<p class="hub-mine-note' + (ok ? ' is-ok' : '') + '" role="status">' + esc(note) + '</p>';
     mineEl.innerHTML = html;
     mineEl.classList.remove('hub-hide');
   }
@@ -2005,7 +2026,22 @@
     });
   }
   // Wave 8: the × next to a Pinned chip unpins it without scrolling back to the card
+  // Wave 9: the Clear button at the end of Pinned / Recent empties that whole list in one click
   if (mineEl) mineEl.addEventListener('click', function (ev) {
+    var c = ev.target && ev.target.closest ? ev.target.closest('button[data-clear]') : null;
+    if (c) {
+      var what = c.getAttribute('data-clear');
+      if (what === 'pinned') {
+        var had = readPinned().length;
+        writePinned([]);
+        paintStars([]);
+        renderMine('Cleared ' + had + ' pinned calculator' + (had === 1 ? '' : 's') + '.', true);
+      } else if (what === 'recent') {
+        try { window.localStorage.removeItem(K_REC); } catch (e) {}
+        renderMine('Cleared the recent calculators.', true);
+      }
+      return;
+    }
     var b = ev.target && ev.target.closest ? ev.target.closest('button[data-unpin]') : null;
     if (!b) return;
     var slug = b.getAttribute('data-unpin'), pinned = readPinned(), idx = pinned.indexOf(slug);
