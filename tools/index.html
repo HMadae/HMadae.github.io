@@ -82,6 +82,9 @@
 .hub-saved-n{font-size:11.5px;color:var(--muted);white-space:nowrap}
 .hub-saved-more{font-size:12px;color:var(--muted)}
 .hub-saved-cmp{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.hub-saved-comps{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0;max-width:100%}
+.hub-saved-chip{display:inline-block;font-size:11.5px;line-height:1.3;padding:2px 8px;border:1px solid var(--rule);background:var(--cream);color:var(--ink);text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.hub-saved-chip:hover{border-color:var(--accent);color:var(--accent)}
 .hub-mine{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;border:1px solid var(--rule);background:#fff;padding:10px 16px;margin:0 0 12px;min-width:0}
 .hub-mine-g{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0;max-width:100%}
 .hub-mine-k{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600;flex:0 0 auto}
@@ -1709,9 +1712,20 @@
   });
   var bySlug = {};
   for (var bi = 0; bi < tiles.length; bi++) if (tiles[bi].sec === calcSec) bySlug[tiles[bi].slug] = tiles[bi].name;
+  // Wave 20: a short label for the comparison chips — the tool name without the trailing " calculator", cut at a
+  // word boundary to 26 characters with an ellipsis when longer
+  function shortToolName(name) {
+    var s = String(name == null ? '' : name).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').replace(/\s*calculator$/i, '');
+    if (s.length > 26) {
+      var cut = s.slice(0, 26), sp = cut.lastIndexOf(' ');
+      if (sp >= 14) cut = cut.slice(0, sp);
+      s = cut.replace(/[\s,&/+\-]+$/, '') + '\u2026';
+    }
+    return s || String(name == null ? '' : name);
+  }
   function renderSaved() {
     if (!savedEl) return;
-    var rows = [], cmpTotal = 0;
+    var rows = [], cmpRows = [], cmpTotal = 0;
     try {
       var ls = window.localStorage;
       for (var i = 0; i < ls.length; i++) {
@@ -1728,14 +1742,21 @@
         } catch (e) {}
       }
       // Wave 19: every calculator's Recent comparisons (madae.tk.v1.<slug>.abhist) are counted in the same bar
+      // Wave 20: each calculator with comparisons also becomes a chip link to that calculator (latest first)
       for (var j = 0; j < ls.length; j++) {
         var k2 = ls.key(j) || '';
         var m2 = /^madae\.tk\.v1\.([a-z0-9_-]+)\.abhist$/.exec(k2);
         if (!m2 || !bySlug[m2[1]]) continue;
-        cmpTotal += readToolComps(m2[1]).length;
+        var cm = readToolComps(m2[1]);
+        if (!cm.length) continue;
+        cmpTotal += cm.length;
+        var lastAt = '';
+        for (var cq = 0; cq < cm.length; cq++) { var atq = String(cm[cq].at || ''); if (atq > lastAt) lastAt = atq; }
+        cmpRows.push({ slug: m2[1], name: bySlug[m2[1]], n: cm.length, at: lastAt });
       }
     } catch (e) {}
     rows.sort(function (a, b) { return a.updated < b.updated ? 1 : (a.updated > b.updated ? -1 : 0); });
+    cmpRows.sort(function (a, b) { return a.at < b.at ? 1 : (a.at > b.at ? -1 : (b.n - a.n || (a.slug < b.slug ? -1 : (a.slug > b.slug ? 1 : 0)))); });
     if (!rows.length && !cmpTotal) {
       savedEl.innerHTML = ''; savedEl.classList.add('hub-hide');
       if (allEl) {
@@ -1752,6 +1773,14 @@
     }
     if (rows.length > 12) html += '<span class="hub-saved-more">+' + (rows.length - 12) + ' more</span>';
     if (cmpTotal > 0) html += '<span class="hub-saved-cmp" id="hub-saved-cmp">' + (rows.length ? '' : 'No saved scenarios · ') + cmpTotal + ' recent comparison' + (cmpTotal === 1 ? '' : 's') + '</span>';
+    if (cmpRows.length) {
+      html += '<span class="hub-saved-comps" id="hub-saved-comps">';
+      for (var cr = 0; cr < cmpRows.length && cr < 6; cr++) {
+        html += '<a class="hub-saved-chip" href="' + esc(cmpRows[cr].slug) + '.html" data-slug="' + esc(cmpRows[cr].slug) + '" title="' + esc(cmpRows[cr].name) + '">' + esc(shortToolName(cmpRows[cr].name)) + ' (' + cmpRows[cr].n + ')</a>';
+      }
+      if (cmpRows.length > 6) html += '<span class="hub-saved-more" id="hub-saved-chips-more">+' + (cmpRows.length - 6) + ' more</span>';
+      html += '</span>';
+    }
     html += '<span class="hub-saved-tools">'
       + '<button class="hub-saved-btn" type="button" id="hub-saved-export">Export all JSON</button>'
       + '<button class="hub-saved-btn" type="button" id="hub-saved-import">Import all JSON</button>'
