@@ -87,6 +87,19 @@
 .hub-mine-chip{display:inline-block;font-size:12.5px;line-height:1.3;padding:5px 10px;border:1px solid var(--rule);background:var(--cream);color:var(--ink);text-decoration:none;max-width:100%;overflow-wrap:anywhere}
 .hub-mine-chip:hover{border-color:var(--accent);color:var(--accent)}
 .hub-mine-note{font-size:11.5px;color:#8f3823;flex-basis:100%;margin:0}
+.hub-mine-pin{display:inline-flex;align-items:stretch;max-width:100%;min-width:0}
+.hub-mine-x{font:inherit;font-size:13px;line-height:1;padding:0 7px;border:1px solid var(--rule);border-left:0;background:#fff;color:var(--muted);cursor:pointer;border-radius:0;-webkit-appearance:none;appearance:none;flex:0 0 auto}
+.hub-mine-x:hover{border-color:var(--accent);color:var(--accent)}
+.hub-saved-tools{display:inline-flex;flex-wrap:wrap;gap:6px 8px;margin-left:auto;min-width:0}
+.hub-saved-btn{font:inherit;font-size:11.5px;line-height:1.3;padding:4px 9px;border:1px solid var(--rule);background:#fff;color:var(--accent);cursor:pointer;border-radius:0;-webkit-appearance:none;appearance:none;max-width:100%}
+.hub-saved-btn:hover{border-color:var(--accent)}
+.hub-saved-msg{font-size:11.5px;line-height:1.45;color:var(--ink-soft);flex-basis:100%;margin:0;overflow-wrap:anywhere}
+.hub-saved-msg.is-err{color:#8f3823}
+.hub-all{margin:10px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+.hub-all span{margin-right:4px}
+.hub-all-btn{font:inherit;font-size:12.5px;background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.hub-all-msg{display:block;margin-top:4px;font-size:11.5px;line-height:1.45;color:var(--ink-soft);overflow-wrap:anywhere}
+.hub-all-msg.is-err{color:#8f3823}
 .tool-tile-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
 .tool-tile-top .tag{margin-bottom:0}
 .hub-star{font:inherit;font-size:16px;line-height:1;padding:2px 7px 3px;border:1px solid var(--rule);background:#fff;color:#b8b3aa;cursor:pointer;border-radius:0;flex:0 0 auto;-webkit-appearance:none;appearance:none}
@@ -108,7 +121,7 @@
 .hub-chip span{font-size:11px;color:var(--muted);margin-left:3px}
 .hub-chip[aria-pressed="true"] span{color:#b8b3aa}
 .hub-empty{font-size:13.5px;line-height:1.55;color:var(--ink-soft);margin:10px 0 0;overflow-wrap:anywhere}
-@media (max-width:520px){.hub-find-sec{padding:18px 0 0}.hub-finder{padding:14px 14px 13px}.hub-count{margin-left:0;flex-basis:100%}.hub-kbd{display:none}.hub-q{flex-basis:100%}.hub-mine{padding:10px 12px;gap:8px 14px}}
+@media (max-width:520px){.hub-find-sec{padding:18px 0 0}.hub-finder{padding:14px 14px 13px}.hub-count{margin-left:0;flex-basis:100%}.hub-kbd{display:none}.hub-q{flex-basis:100%}.hub-mine{padding:10px 12px;gap:8px 14px}.hub-saved-tools{margin-left:0}}
 @media print{.hub-find-sec{display:none}}
 
 </style>
@@ -135,6 +148,8 @@
         <button type="button" class="hub-chip" data-cat="pf" data-label="Personal finance" aria-pressed="false">Personal finance <span>1</span></button>
         <button type="button" class="hub-chip" data-cat="actors" data-label="Apify actors" aria-pressed="false">Apify actors <span>5</span></button>
       </div>
+      <p class="hub-all hub-hide" id="hub-all"><span>Backup file from another browser?</span> <button class="hub-all-btn" type="button" id="hub-all-import">Import all JSON</button><span class="hub-all-msg" id="hub-all-msg" role="status" aria-live="polite"></span></p>
+      <input class="hub-hide" id="hub-saved-import-file" type="file" accept="application/json,.json" tabindex="-1" aria-hidden="true">
       <p class="hub-empty hub-hide" id="hub-empty" role="status" aria-live="polite"></p>
     </div>
   </div>
@@ -1510,6 +1525,7 @@
   var clearBtn = document.getElementById('hub-clear');
   var emptyEl = document.getElementById('hub-empty');
   var savedEl = document.getElementById('hub-saved');
+  var allEl = document.getElementById('hub-all');
   var calcSec = document.getElementById('calculators');
   var actSec = document.getElementById('actors');
   function norm(s){ s = String(s == null ? '' : s); if (s.normalize) { try { s = s.normalize('NFKC'); } catch(e){} } return s.replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').toLowerCase(); }
@@ -1536,19 +1552,107 @@
   addTiles(actSec, 'actor');
   var total = tiles.length;
   var active = 'all';
+  // ---- Wave 8: practitioner synonyms — typing one member of a pair also finds the others
+  // (roas ~ return on ad spend / mer, cac ~ cpa ~ acquisition cost, ltv ~ clv ~ lifetime value ...)
+  var SYN = [
+    ['roas', 'return on ad spend', 'return on adspend', 'mer'],
+    ['cac', 'cpa', 'acquisition cost', 'customer acquisition cost', 'cost per acquisition'],
+    ['ltv', 'clv', 'lifetime value', 'customer lifetime value'],
+    ['churn', 'churn rate', 'retention', 'retention rate', 'attrition'],
+    ['payback', 'payback period', 'breakeven', 'break-even', 'break even'],
+    ['ctr', 'click-through', 'click through', 'click-through rate'],
+    ['cvr', 'conversion rate', 'conversion'],
+    ['aov', 'order value', 'average order value'],
+    ['margin', 'gross margin', 'profit margin', 'net margin', 'profit'],
+    ['saas', 'subscription', 'mrr', 'arr', 'monthly recurring revenue', 'annual recurring revenue'],
+    ['ecommerce', 'e-commerce', 'shopify', 'dtc', 'd2c', 'direct-to-consumer'],
+    ['agency', 'retainer', 'retainers'],
+    ['seo', 'organic', 'organic search', 'search engine optimization'],
+    ['email', 'sms', 'newsletter', 'email marketing'],
+    ['meta', 'facebook', 'instagram', 'meta ads'],
+    ['google', 'google ads', 'adwords'],
+    ['youtube', 'yt'],
+    ['tiktok', 'tik tok'],
+    ['amazon', 'fba', 'amazon fba', 'seller central']
+  ];
+  var synMap = {}, phraseMap = {};
+  (function () {
+    for (var gi = 0; gi < SYN.length; gi++) {
+      var g = SYN[gi], gg = [];
+      for (var ti = 0; ti < g.length; ti++) { var term = norm(g[ti]); if (term && gg.indexOf(term) < 0) gg.push(term); }
+      for (var tj = 0; tj < gg.length; tj++) {
+        if (!synMap[gg[tj]]) synMap[gg[tj]] = gg;
+        if (gg[tj].indexOf(' ') >= 0) phraseMap[gg[tj]] = gg;
+      }
+    }
+  })();
+  function hasAlt(hay, term) {
+    if (term.indexOf(' ') >= 0 || term.length > 3) return hay.indexOf(term) >= 0;
+    return new RegExp('(^|[^a-z0-9])' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z0-9]|$)').test(hay);
+  }
+  function buildUnits(nq) {
+    var words = nq ? nq.split(' ') : [], out = [], i, len;
+    for (i = 0; i < words.length; ) {
+      var hit = null;
+      for (len = Math.min(6, words.length - i); len >= 2; len--) {
+        var ph = words.slice(i, i + len).join(' ');
+        if (phraseMap[ph]) { hit = { q: ph, len: len, alts: phraseMap[ph] }; break; }
+      }
+      if (hit) { out.push({ q: hit.q, alts: hit.alts }); i += hit.len; }
+      else { var w = words[i]; out.push({ q: w, alts: synMap[w] || null }); i++; }
+    }
+    return out;
+  }
+  function unitMatch(hay, u) {
+    if (hasAlt(hay, u.q)) return true;
+    if (!u.alts) return false;
+    for (var k = 0; k < u.alts.length; k++) if (u.alts[k] !== u.q && hasAlt(hay, u.alts[k])) return true;
+    return false;
+  }
+  // ---- Wave 8: the search box and the topic chip live in the URL (?q=&topic=) so a filtered view can be shared or bookmarked
+  function syncUrl(raw) {
+    try {
+      if (!window.history || !history.replaceState) return;
+      var cur = String(location.search || '').replace(/^\?/, '');
+      var parts = cur ? cur.split('&') : [], keep = [];
+      for (var i = 0; i < parts.length; i++) {
+        var kv = parts[i], k = kv.split('=')[0];
+        if (!kv || k === 'q' || k === 'topic') continue;
+        keep.push(kv);
+      }
+      var qv = String(raw == null ? '' : raw).replace(/^\s+|\s+$/g, '');
+      if (qv) keep.unshift('q=' + encodeURIComponent(qv));
+      if (active && active !== 'all') keep.push('topic=' + encodeURIComponent(active));
+      var next = location.pathname + (keep.length ? '?' + keep.join('&') : '') + (location.hash || '');
+      var now = location.pathname + (location.search || '') + (location.hash || '');
+      if (next !== now) history.replaceState(null, '', next);
+    } catch (e) {}
+  }
+  function readUrl() {
+    var qs = String(location.search || '').replace(/^\?/, ''), out = { q: '', topic: 'all' };
+    if (!qs) return out;
+    var parts = qs.split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split('='), k = kv[0], v = kv.slice(1).join('=');
+      try { v = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) {}
+      if (k === 'q') out.q = v;
+      else if (k === 'topic') out.topic = v;
+    }
+    return out;
+  }
   function apply() {
     var raw = String(q.value || '').replace(/^\s+|\s+$/g, '');
     var nq = norm(raw);
-    var toks = nq ? nq.split(' ') : [];
+    var units = buildUnits(nq);
+    var filtering = units.length > 0 || active !== 'all';
     var shown = 0, calcShown = 0, actShown = 0;
     for (var i = 0; i < tiles.length; i++) {
       var t = tiles[i];
       var ok = (active === 'all' || t.cat === active);
-      if (ok) for (var k = 0; k < toks.length; k++) { if (t.hay.indexOf(toks[k]) < 0) { ok = false; break; } }
+      if (ok) for (var k = 0; k < units.length; k++) { if (!unitMatch(t.hay, units[k])) { ok = false; break; } }
       if (ok) { t.el.classList.remove('hub-hide'); t.el.removeAttribute('aria-hidden'); shown++; if (t.sec === calcSec) calcShown++; else actShown++; }
       else { t.el.classList.add('hub-hide'); t.el.setAttribute('aria-hidden', 'true'); }
     }
-    var filtering = toks.length > 0 || active !== 'all';
     if (document.body) document.body.classList.toggle('hub-filtering', filtering);
     if (calcSec) calcSec.classList.toggle('hub-section-empty', calcShown === 0);
     if (actSec) actSec.classList.toggle('hub-section-empty', actShown === 0);
@@ -1561,6 +1665,7 @@
       } else { emptyEl.textContent = ''; emptyEl.classList.add('hub-hide'); }
     }
     for (var c = 0; c < chipEls.length; c++) chipEls[c].setAttribute('aria-pressed', chipEls[c].getAttribute('data-cat') === active ? 'true' : 'false');
+    syncUrl(raw);
   }
   function reset() { q.value = ''; active = 'all'; apply(); }
   q.addEventListener('input', apply);
@@ -1604,14 +1709,238 @@
       }
     } catch (e) {}
     rows.sort(function (a, b) { return a.updated < b.updated ? 1 : (a.updated > b.updated ? -1 : 0); });
-    if (!rows.length) { savedEl.innerHTML = ''; savedEl.classList.add('hub-hide'); return; }
+    if (!rows.length) {
+      savedEl.innerHTML = ''; savedEl.classList.add('hub-hide');
+      if (savedMsg && !savedMsgErr) { savedMsg = ''; savedMsgErr = false; }
+      if (allEl) {
+        allEl.classList.remove('hub-hide');
+        var am = document.getElementById('hub-all-msg');
+        if (am) { am.textContent = savedMsg || ''; am.className = 'hub-all-msg' + (savedMsgErr ? ' is-err' : ''); }
+      }
+      return;
+    }
     var html = '<span class="hub-saved-k">My saved scenarios</span>';
     for (var r = 0; r < rows.length && r < 12; r++) {
       html += '<a class="hub-saved-item" href="' + esc(rows[r].slug) + '.html" data-slug="' + esc(rows[r].slug) + '">' + esc(rows[r].name) + ' <span class="hub-saved-n">' + rows[r].n + ' saved</span></a>';
     }
     if (rows.length > 12) html += '<span class="hub-saved-more">+' + (rows.length - 12) + ' more</span>';
+    html += '<span class="hub-saved-tools">'
+      + '<button class="hub-saved-btn" type="button" id="hub-saved-export">Export all JSON</button>'
+      + '<button class="hub-saved-btn" type="button" id="hub-saved-import">Import all JSON</button>'
+      + '</span>';
+    if (savedMsg) html += '<p class="hub-saved-msg' + (savedMsgErr ? ' is-err' : '') + '" role="status" aria-live="polite">' + esc(savedMsg) + '</p>';
     savedEl.innerHTML = html;
     savedEl.classList.remove('hub-hide');
+    if (allEl) allEl.classList.add('hub-hide');
+    var am2 = document.getElementById('hub-all-msg'); if (am2) am2.textContent = '';
+  }
+  // ---- Wave 8: Export all JSON / Import all JSON — every calculator's saved scenarios in one file
+  // (madae-all-scenarios-YYYY-MM-DD.json: safe merge, identical skipped, same name numbered,
+  //  12 per calculator, 512 KB limit, NaN / Infinity / control characters / markup never stored as code)
+  var ALL_KIND = 'all-saved-scenarios', ALL_MAX_BYTES = 524288, ALL_MAX_SCN = 12, ALL_MAX_VAL = 300, ALL_MAX_CSV = 120000, ALL_MAX_KEYS = 64, ALL_MAX_TOOLS = 100, ALL_MAX_ROWS = 120;
+  var savedMsg = '', savedMsgErr = false;
+  function setSavedMsg(text, isErr) { savedMsg = text || ''; savedMsgErr = !!isErr; renderSaved(); }
+  function stripCtl(s, keepWs) {
+    s = String(s == null ? '' : s);
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c === 127 || (c < 32 && !(keepWs && (c === 9 || c === 10 || c === 13)))) continue;
+      out += s.charAt(i);
+    }
+    return out;
+  }
+  function cleanTxt(s, max) {
+    s = stripCtl(s, true);
+    var out = [], buf = '', i, c;
+    for (i = 0; i < s.length; i++) { c = s.charCodeAt(i); if (c === 32 || c === 9 || c === 10 || c === 13 || c === 160) { if (buf) { out.push(buf); buf = ''; } } else buf += s.charAt(i); }
+    if (buf) out.push(buf);
+    s = out.join(' ');
+    return s.length > max ? s.slice(0, max) : s;
+  }
+  function isoOrNow(v) {
+    var d = new Date(typeof v === 'string' || typeof v === 'number' ? v : '');
+    return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
+  }
+  function isBadNumText(s) { var t = s.split(' ').join('').toLowerCase(); return t === 'nan' || t === 'infinity' || t === '+infinity' || t === '-infinity'; }
+  function cleanValues(vs) {
+    if (!vs || typeof vs !== 'object' || Object.prototype.toString.call(vs) === '[object Array]') return null;
+    var keys = Object.keys(vs);
+    if (!keys.length || keys.length > ALL_MAX_KEYS) return null;
+    var out = {}, any = false;
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
+      if (!/^[A-Za-z_][A-Za-z0-9_-]{0,59}$/.test(k)) continue;
+      var v = vs[k], t = typeof v;
+      if (t !== 'string' && t !== 'number' && t !== 'boolean') continue;
+      if (t === 'number' && !isFinite(v)) continue;
+      var s = stripCtl(String(v), false);
+      if (isBadNumText(s)) continue;
+      if (s.length > ALL_MAX_VAL) s = s.slice(0, ALL_MAX_VAL);
+      out[k] = s; any = true;
+    }
+    return any ? out : null;
+  }
+  function toolKey(slug) { return 'madae.tk.v1.' + slug + '.scenarios'; }
+  function readToolList(slug) {
+    try {
+      var o = JSON.parse(window.localStorage.getItem(toolKey(slug)) || 'null');
+      var arr = o && o.scenarios;
+      return (arr && arr.length !== undefined) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function newScnId(idx) { return 's' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36) + idx; }
+  function normScn(s, idx) {
+    if (!s || typeof s !== 'object' || Object.prototype.toString.call(s) === '[object Array]') return null;
+    var vals = cleanValues(s.values);
+    if (!vals) return null;
+    var e = { id: (typeof s.id === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(s.id)) ? s.id : newScnId(idx),
+              name: cleanTxt(s.name, 48) || ('Imported scenario ' + (idx + 1)), at: isoOrNow(s.at), values: vals };
+    if (s.extra && typeof s.extra === 'object') {
+      var ex = {};
+      if (typeof s.extra.csv === 'string' && s.extra.csv) { var cv = stripCtl(s.extra.csv, true); if (cv) ex.csv = cv.length <= ALL_MAX_CSV ? cv : ''; }
+      if (s.extra.skipped) ex.skipped = true;
+      if (ex.csv || ex.skipped) e.extra = ex;
+    }
+    return e;
+  }
+  function scanToolKeys() {
+    var out = [];
+    try {
+      var ls = window.localStorage, pre = 'madae.tk.v1.', suf = '.scenarios';
+      for (var i = 0; i < ls.length; i++) {
+        var k = ls.key(i) || '';
+        if (k.indexOf(pre) !== 0 || k.slice(-suf.length) !== suf) continue;
+        var slug = k.slice(pre.length, k.length - suf.length);
+        if (!/^[a-z0-9_-]+$/.test(slug) || !bySlug[slug]) continue;
+        out.push(slug);
+      }
+    } catch (e) {}
+    out.sort();
+    return out;
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function exportAll() {
+    var tools = [], count = 0, slugs = scanToolKeys();
+    for (var i = 0; i < slugs.length; i++) {
+      var list = readToolList(slugs[i]), out = [];
+      for (var j = 0; j < list.length && j < ALL_MAX_SCN; j++) { var e0 = normScn(list[j], j); if (e0) out.push(e0); }
+      if (out.length) { tools.push({ slug: slugs[i], tool: bySlug[slugs[i]], scenarios: out }); count += out.length; }
+    }
+    if (!count) { savedMsg = 'Nothing to export yet — save a scenario in any calculator first.'; savedMsgErr = true; renderSaved(); return; }
+    var d = new Date();
+    var fname = 'madae-all-scenarios-' + d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + '.json';
+    var payload = { app: 'madae-toolkit', kind: ALL_KIND, v: 1, exported: new Date().toISOString(), count: count, tools: tools };
+    try {
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      var url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = fname; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+      setSavedMsg('Exported ' + count + ' saved scenario' + (count === 1 ? '' : 's') + ' from ' + tools.length + ' calculator' + (tools.length === 1 ? '' : 's') + ' — ' + fname + '.', false);
+    } catch (e) { setSavedMsg('Export failed in this browser.', true); }
+  }
+  function sameVals(a, b) {
+    if (!a || !b) return false;
+    var ka = Object.keys(a), kb = Object.keys(b), i;
+    if (ka.length !== kb.length) return false;
+    for (i = 0; i < ka.length; i++) if (String(a[ka[i]]) !== String(b[ka[i]])) return false;
+    return true;
+  }
+  function importAllText(text) {
+    text = String(text == null ? '' : text);
+    if (text.trim() === '') return { error: 'That file is empty — nothing was imported.' };
+    if (text.length > ALL_MAX_BYTES) return { error: 'That file is too large to be a scenario backup (limit 512 KB) — nothing was imported.' };
+    var o;
+    try { o = JSON.parse(text); } catch (e) { return { error: 'That file is not valid JSON — nothing was imported.' }; }
+    if (!o || typeof o !== 'object' || o.kind !== ALL_KIND) return { error: 'That JSON file is not an all-calculators backup — nothing was imported.' };
+    var rows = o.tools;
+    if (!rows || Object.prototype.toString.call(rows) !== '[object Array]') return { error: 'That JSON has no tools list — nothing was imported.' };
+    var added = 0, skipped = 0, renamed = 0, capped = 0, rejected = 0, toolCount = 0, seen = {};
+    for (var i = 0; i < rows.length && i < ALL_MAX_TOOLS; i++) {
+      var tr = rows[i];
+      if (!tr || typeof tr !== 'object') { rejected++; continue; }
+      var slug = String(tr.slug == null ? '' : tr.slug);
+      if (!/^[a-z0-9_-]{1,80}$/.test(slug) || !bySlug[slug] || seen[slug]) { rejected++; continue; }
+      seen[slug] = true;
+      var inc = tr.scenarios;
+      if (!inc || Object.prototype.toString.call(inc) !== '[object Array]') { rejected++; continue; }
+      var list = readToolList(slug).slice(), changed = false;
+      for (var j = 0; j < inc.length && j < ALL_MAX_ROWS; j++) {
+        var s = normScn(inc[j], j);
+        if (!s) { rejected++; continue; }
+        if (list.length >= ALL_MAX_SCN) { capped++; continue; }
+        var dup = false, clash = false;
+        for (var q2 = 0; q2 < list.length; q2++) {
+          var ex2 = list[q2];
+          if (!ex2 || typeof ex2 !== 'object' || String(ex2.name).toLowerCase() !== s.name.toLowerCase()) continue;
+          if (sameVals(ex2.values, s.values)) { dup = true; break; }
+          clash = true;
+        }
+        if (dup) { skipped++; continue; }
+        var nm = s.name;
+        if (clash) {
+          for (var n = 2; n < 100; n++) {
+            var cand = cleanTxt(s.name + ' (' + n + ')', 48), used = false;
+            for (var q3 = 0; q3 < list.length; q3++) if (list[q3] && typeof list[q3] === 'object' && String(list[q3].name).toLowerCase() === cand.toLowerCase()) { used = true; break; }
+            if (!used) { nm = cand; break; }
+          }
+          renamed++;
+        }
+        var entry = { id: s.id, name: nm, at: s.at, values: s.values };
+        if (s.extra) entry.extra = s.extra;
+        list.unshift(entry);
+        added++; changed = true;
+      }
+      if (changed) {
+        try {
+          window.localStorage.setItem(toolKey(slug), JSON.stringify({ v: 1, slug: slug, updated: new Date().toISOString(), scenarios: list.slice(0, ALL_MAX_SCN) }));
+          toolCount++;
+        } catch (e) {}
+      }
+    }
+    return { added: added, skipped: skipped, renamed: renamed, capped: capped, rejected: rejected, toolCount: toolCount };
+  }
+  function importAllFile(file) {
+    if (!file) return;
+    if (typeof file.size === 'number' && file.size > ALL_MAX_BYTES) { setSavedMsg('That file is too large to be a scenario backup (limit 512 KB) — nothing was imported.', true); return; }
+    var fr = new FileReader();
+    fr.onerror = function () { setSavedMsg('Could not read that file — nothing was imported.', true); };
+    fr.onload = function () {
+      var r;
+      try { r = importAllText(String(fr.result || '')); } catch (e) { setSavedMsg('Could not read that file — nothing was imported.', true); return; }
+      if (r.error) { setSavedMsg(r.error, true); return; }
+      var parts = [r.added ? ('Imported ' + r.added + ' scenario' + (r.added === 1 ? '' : 's') + ' into ' + r.toolCount + ' calculator' + (r.toolCount === 1 ? '' : 's')) : 'No new scenarios'];
+      if (r.skipped) parts.push(r.skipped + ' already saved (skipped)');
+      if (r.renamed) parts.push(r.renamed + ' added under a new number (same name, different numbers)');
+      if (r.capped) parts.push(r.capped + ' left out (the 12-scenario-per-calculator limit)');
+      if (r.rejected) parts.push(r.rejected + ' unreadable entr' + (r.rejected === 1 ? 'y' : 'ies') + ' left out');
+      setSavedMsg(parts.join(' · ') + '.', false);
+    };
+    try { fr.readAsText(file); } catch (e2) { setSavedMsg('Could not read that file — nothing was imported.', true); }
+  }
+  if (savedEl) {
+    savedEl.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('button') : null;
+      if (!t) return;
+      if (t.id === 'hub-saved-export') exportAll();
+      else if (t.id === 'hub-saved-import') { var fi = document.getElementById('hub-saved-import-file'); if (fi) { fi.value = ''; fi.click(); } }
+    });
+  }
+  var importFileEl = document.getElementById('hub-saved-import-file');
+  if (importFileEl) importFileEl.addEventListener('change', function () {
+    var f = importFileEl.files && importFileEl.files[0];
+    if (f) importAllFile(f);
+  });
+  var allImportBtn = document.getElementById('hub-all-import');
+  if (allImportBtn) allImportBtn.addEventListener('click', function () {
+    if (importFileEl) { importFileEl.value = ''; importFileEl.click(); }
+  });
+  var initUrl = readUrl();
+  if (initUrl.q) q.value = initUrl.q;
+  if (initUrl.topic && initUrl.topic !== 'all') {
+    for (var uc = 0; uc < chipEls.length; uc++) if (chipEls[uc].getAttribute('data-cat') === initUrl.topic) { active = initUrl.topic; break; }
   }
   renderSaved();
   apply();
@@ -1652,7 +1981,7 @@
     var html = '';
     if (pinned.length) {
       html += '<div class="hub-mine-g"><span class="hub-mine-k">Pinned</span>';
-      for (var i = 0; i < pinned.length; i++) html += '<a class="hub-mine-chip" href="' + esc(pinned[i]) + '.html" data-slug="' + esc(pinned[i]) + '">' + esc(bySlug[pinned[i]]) + '</a>';
+      for (var i = 0; i < pinned.length; i++) html += '<span class="hub-mine-pin"><a class="hub-mine-chip" href="' + esc(pinned[i]) + '.html" data-slug="' + esc(pinned[i]) + '">' + esc(bySlug[pinned[i]]) + '</a><button class="hub-mine-x" type="button" data-unpin="' + esc(pinned[i]) + '" aria-label="Unpin ' + esc(bySlug[pinned[i]]) + '" title="Unpin this calculator">\u00d7</button></span>';
       html += '</div>';
     }
     if (recent.length) {
@@ -1675,11 +2004,21 @@
       renderMine(note);
     });
   }
+  // Wave 8: the × next to a Pinned chip unpins it without scrolling back to the card
+  if (mineEl) mineEl.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('button[data-unpin]') : null;
+    if (!b) return;
+    var slug = b.getAttribute('data-unpin'), pinned = readPinned(), idx = pinned.indexOf(slug);
+    if (idx < 0) return;
+    pinned.splice(idx, 1);
+    writePinned(pinned);
+    renderMine();
+  });
   renderMine();
   window.addEventListener('pageshow', function () { renderMine(); });
   window.addEventListener('storage', function () { renderMine(); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) renderMine(); });
-  window.__hubFinder = { total: total, apply: apply, reset: reset, saved: renderSaved, mine: renderMine, pinned: readPinned, recent: readRecent, active: function () { return active; }, shown: function () { return document.querySelectorAll('.tool-tile:not(.hub-hide)').length; } };
+  window.__hubFinder = { total: total, apply: apply, reset: reset, saved: renderSaved, mine: renderMine, syn: SYN, pinned: readPinned, recent: readRecent, active: function () { return active; }, shown: function () { return document.querySelectorAll('.tool-tile:not(.hub-hide)').length; } };
 })();
 </script>
 </main>
