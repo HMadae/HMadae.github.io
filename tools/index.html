@@ -205,6 +205,12 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
 .hub-tv-sortbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hub-tv-sortbtn[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:600}
 .hub-tv-panel mark{background:#fbf1cf;color:inherit;padding:0 1px}
+.hub-tv-mnav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0;max-width:100%;margin:0 0 6px;padding:0 0 6px;border-bottom:1px dotted var(--rule)}
+.hub-tv-mcount{font-size:11px;line-height:1.3;color:var(--ink);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.hub-tv-mbtn{font:inherit;font-size:11px;line-height:1.2;padding:1px 7px;border:1px solid var(--rule);background:#fff;color:var(--accent);cursor:pointer;border-radius:0;-webkit-appearance:none;appearance:none;flex:0 0 auto;max-width:100%}
+.hub-tv-mbtn:hover{border-color:var(--accent)}
+.hub-tv-mbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hub-tv-panel .hub-tv-mcur{background:#f6e7e1;box-shadow:inset 2px 0 0 var(--accent)}
 .hub-tv-shead{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-width:0;margin:0 0 4px}
 .hub-tv-shead .hub-tv-k{margin:0}
 .hub-tv-ssort{font:inherit;font-size:11px;line-height:1.2;padding:0 5px;border:1px solid var(--rule);background:#fff;color:var(--muted);cursor:pointer;border-radius:0;-webkit-appearance:none;appearance:none;flex:0 0 auto}
@@ -2662,6 +2668,8 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
   var viewRenameErr = '';   // Wave 30: the quiet message under an open scenario rename editor (empty name, duplicate name)
   var viewRenameDraft = null;   // Wave 30: the text kept in the rename input after a rejected name (null = the saved name)
   var viewCmpNoted = '';   // Wave 30: the View panel whose recent comparisons are sorted Noted first ('' = most recent first)
+  var viewCmpNotedPref = false;   // Wave 34: Noted first remembered for the tab (sessionStorage madae_hub_view_v1 cmpNoted)
+  var viewMatchSlug = '', viewMatchIx = 0;   // Wave 34: the open View panel whose matched rows the 1 / N bar steps through, and the current match index
   var viewScenSort = '';   // Wave 32: saved scenario order in the View panels — '' most recent first | 'name' | 'oldest' (remembered for the tab)
   var viewScenQ = '';   // Wave 32: the inline scenario filter text (remembered for the tab; applied to panels with 5+ scenarios)
   var curUnits = [];   // Wave 30: the Saved only search units of the last apply() — <mark>s matching scenario names and notes
@@ -2807,25 +2815,27 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
   function readStoredView() {
     try {
       var raw = window.sessionStorage.getItem(K_VIEWST);
-      if (!raw) return { sort: '', q: '' };
+      if (!raw) return { sort: '', q: '', cmpNoted: false };
       var o = JSON.parse(raw);
       if (o && typeof o === 'object' && Object.prototype.toString.call(o) !== '[object Array]') {
         var sort = (o.sort === 'name' || o.sort === 'oldest') ? o.sort : '';
         var q = typeof o.q === 'string' ? o.q.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 48) : '';
-        if (o.sort === sort && o.q === q) return { sort: sort, q: q };   // clean — use as stored
-        if (sort || q) window.sessionStorage.setItem(K_VIEWST, JSON.stringify({ v: 1, sort: sort, q: q }));
+        var cn = o.cmpNoted === true;   // Wave 34: Noted first remembered for the tab (a non-boolean is cleaned away)
+        if (o.sort === sort && o.q === q && o.cmpNoted === cn) return { sort: sort, q: q, cmpNoted: cn };   // clean — use as stored
+        if (sort || q || cn) window.sessionStorage.setItem(K_VIEWST, JSON.stringify({ v: 1, sort: sort, q: q, cmpNoted: cn }));
         else window.sessionStorage.removeItem(K_VIEWST);
-        return { sort: sort, q: q };
+        return { sort: sort, q: q, cmpNoted: cn };
       }
       window.sessionStorage.removeItem(K_VIEWST);   // corrupt or stale value is cleaned away
     } catch (e) { try { window.sessionStorage.removeItem(K_VIEWST); } catch (e2) {} }
-    return { sort: '', q: '' };
+    return { sort: '', q: '', cmpNoted: false };
   }
   function writeStoredView() {
     try {
       var sm = (viewScenSort === 'name' || viewScenSort === 'oldest') ? viewScenSort : '';
       var qtx = String(viewScenQ == null ? '' : viewScenQ).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 48);
-      if (sm || qtx) window.sessionStorage.setItem(K_VIEWST, JSON.stringify({ v: 1, sort: sm, q: qtx }));
+      var cn = !!viewCmpNotedPref;
+      if (sm || qtx || cn) window.sessionStorage.setItem(K_VIEWST, JSON.stringify({ v: 1, sort: sm, q: qtx, cmpNoted: cn }));
       else window.sessionStorage.removeItem(K_VIEWST);
     } catch (e) {}
   }
@@ -2997,9 +3007,10 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
   function viewNotedCount(slug) { var c = readToolComps(slug), n = 0, i; for (i = 0; i < c.length; i++) if (c[i] && typeof c[i].note === 'string' && c[i].note) n++; return n; }
   function viewNotedEligible(slug) { return readToolComps(slug).length >= 2 && viewNotedCount(slug) >= 1; }
   // Wave 30: the comparison order the View panel draws and its note / delete handlers address — most recent first,
-  // or with Noted first on for this panel, pairs that carry a note float to the top (recent first inside each group).
+  // or with Noted first on for this panel (Wave 34: remembered for the tab as cmpNoted), pairs that carry a note float
+  // to the top (recent first inside each group).
   function viewSortedComps(slug) {
-    var cmps = readToolComps(slug), notedFirst = viewCmpNoted === slug && cmps.length >= 2 && viewNotedCount(slug) >= 1;
+    var cmps = readToolComps(slug), notedFirst = viewCmpNotedPref && cmps.length >= 2 && viewNotedCount(slug) >= 1;
     return cmps.slice().sort(function (a, b) {
       if (notedFirst) {
         var na = (a && typeof a.note === 'string' && a.note) ? 0 : 1, nb = (b && typeof b.note === 'string' && b.note) ? 0 : 1;
@@ -3090,8 +3101,51 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     if (viewNoteEdit.indexOf(slug + ':') === 0) viewNoteEdit = '';
     if (viewCmpDelAsk.indexOf(slug + ':') === 0) viewCmpDelAsk = '';
   }
+  // Wave 34: matched rows of an open View panel — a saved scenario row or comparison row whose text carries a <mark>
+  // (the same rows the panel's 1 / N navigator steps through, in DOM order: scenario rows first, then comparison rows).
+  function viewMatchRows(pan) {
+    if (!pan) return [];
+    var lis = pan.querySelectorAll('.hub-tv-list > li, .hub-tv-cmplist > li'), out = [], i;
+    for (i = 0; i < lis.length; i++) if (lis[i].querySelector && lis[i].querySelector('mark')) out.push(lis[i]);
+    return out;
+  }
+  // Wave 34: how many matched rows the open panel draws right now — the visible saved scenarios (sort, inline filter
+  // and Show all applied) plus the visible comparison notes (Noted first and Show all applied), counted with the same
+  // viewHasHit the <mark> highlight uses. Two or more turn on the compact 1 / N · Prev / Next bar at the panel top.
+  function viewPanelMatchCount(slug) {
+    if (!curUnits || !curUnits.length) return 0;
+    var rows = viewScenarioRows(slug), total = rows.length;
+    var shownN = (viewShowAll === slug) ? Math.min(total, 60) : Math.min(total, TV_MAX), i, n = 0;
+    for (i = 0; i < shownN; i++) if (viewHasHit(rows[i].n, curUnits)) n++;
+    var sorted = viewSortedComps(slug);
+    var cmpShownN = (viewCmpAll === slug) ? sorted.length : Math.min(sorted.length, TV_CMP_MAX);
+    for (i = 0; i < cmpShownN; i++) {
+      var nt = sorted[i] && typeof sorted[i].note === 'string' ? sorted[i].note.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '') : '';
+      if (nt && viewHasHit(nt, curUnits)) n++;
+    }
+    return n;
+  }
+  var viewMatchTimer = 0;
+  // Wave 34: the current matched row is highlighted for a moment after a jump or a Prev / Next step
+  function viewMatchFlash(row) {
+    if (!row || !row.classList) return;
+    var prev = document.querySelectorAll('.hub-tv-mcur'), i;
+    for (i = 0; i < prev.length; i++) prev[i].classList.remove('hub-tv-mcur');
+    row.classList.add('hub-tv-mcur');
+    if (viewMatchTimer) { try { clearTimeout(viewMatchTimer); } catch (e) {} }
+    viewMatchTimer = setTimeout(function () { viewMatchTimer = 0; try { row.classList.remove('hub-tv-mcur'); } catch (e) {} }, 1600);
+  }
   function tileViewHtml(slug) {
     var list = readToolList(slug), cmps = readToolComps(slug), names = [], i, html = '';
+    // Wave 34: 2+ matched rows in the open panel -> the compact 1 / N · Prev / Next bar sits at the top of the panel
+    var mTotal = viewPanelMatchCount(slug);
+    if (mTotal >= 2) {
+      if (viewMatchSlug === slug && (viewMatchIx < 0 || viewMatchIx >= mTotal)) viewMatchIx = 0;
+      var mix = (viewMatchSlug === slug) ? viewMatchIx : 0;
+      html += '<div class="hub-tv-mnav" role="group" aria-label="Matching saved rows"><span class="hub-tv-mcount">' + (mix + 1) + ' / ' + mTotal + '</span>'
+        + '<button class="hub-tv-mbtn" type="button" data-view-act="mprev" aria-label="Previous matching row" title="Previous matching row">Prev</button>'
+        + '<button class="hub-tv-mbtn" type="button" data-view-act="mnext" aria-label="Next matching row" title="Next matching row">Next</button></div>';
+    }
     for (i = 0; i < list.length && i < 60; i++) {
       var nm = list[i] && typeof list[i].name === 'string' ? list[i].name.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '') : '';
       names.push(nm || 'Saved scenario');
@@ -3158,7 +3212,7 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     }
     if (cmps.length) {
       var notedTotal = viewNotedCount(slug);   // Wave 30: comparisons holding a note
-      var notedFirst = viewCmpNoted === slug && cmps.length >= 2 && notedTotal >= 1;
+      var notedFirst = viewCmpNotedPref && cmps.length >= 2 && notedTotal >= 1;
       html += '<p class="hub-tv-cmp"><a class="hub-tv-item hub-tv-cmpitem" href="' + esc(slug) + '.html#tk-ab-hist">' + cmps.length + ' recent comparison' + (cmps.length === 1 ? '' : 's') + '</a>';
       // Wave 30: Noted first toggle — floats the comparisons that carry a note to the top (at two or more pairs and one noted)
       if (cmps.length >= 2 && notedTotal >= 1) {
@@ -3342,9 +3396,12 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
           if (viewCmpAll === t.slug) viewCmpAll = '';   // Wave 29: and its comparison Show all expansion
           if (viewNoteEdit.indexOf(t.slug + ':') === 0) viewNoteEdit = '';   // Wave 29: and its open note editor
           if (viewRename.indexOf(t.slug + ':') === 0) { viewRename = ''; viewRenameErr = ''; viewRenameDraft = null; }   // Wave 30: and its open rename editor
-          if (viewCmpNoted === t.slug) viewCmpNoted = '';   // Wave 30: and its Noted first sort
+          if (viewCmpNoted === t.slug) viewCmpNoted = '';   // Wave 30: and its Noted first sort (Wave 34: the Noted first choice itself stays remembered for the tab)
+          if (viewMatchSlug === t.slug) { viewMatchSlug = ''; viewMatchIx = 0; }   // Wave 34: a closed panel drops its matched-row position
           // Wave 32: the scenario sort and inline filter text stay remembered for the tab when the panel closes
         }
+        // Wave 34: an open panel picks up the tab's remembered Noted first choice when it has 2+ comparisons and a note
+        if (vopen) viewCmpNoted = (viewCmpNotedPref && viewNotedEligible(t.slug)) ? t.slug : '';
         if (vbtn) { vbtn.setAttribute('aria-expanded', vopen ? 'true' : 'false'); vbtn.classList.toggle('is-open', vopen); }
         if (vpan) {
           vpan.classList.toggle('hub-hide', !vopen);
@@ -3385,9 +3442,9 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     syncUrl(raw);
     writeStoredFilt();   // Wave 28: keep Saved only / 2+ saved for this tab (sessionStorage) so a return to the hub keeps them
   }
-  function reset() { savedOnly = false; min2Only = false; viewOpenSlug = ''; viewDelAsk = ''; viewCmpDelAsk = ''; viewShowAll = ''; viewCmpAll = ''; viewNoteEdit = ''; viewRename = ''; viewRenameErr = ''; viewRenameDraft = null; viewCmpNoted = ''; viewScenSort = ''; viewScenQ = ''; writeStoredView(); q.value = ''; active = 'all'; hubSort = 'default'; clearAskSlug = ''; writeStoredSort('default'); apply(); }
-  q.addEventListener('input', apply);
-  q.addEventListener('search', apply);
+  function reset() { savedOnly = false; min2Only = false; viewOpenSlug = ''; viewDelAsk = ''; viewCmpDelAsk = ''; viewShowAll = ''; viewCmpAll = ''; viewNoteEdit = ''; viewRename = ''; viewRenameErr = ''; viewRenameDraft = null; viewCmpNoted = ''; viewCmpNotedPref = false; viewMatchSlug = ''; viewMatchIx = 0; viewScenSort = ''; viewScenQ = ''; writeStoredView(); q.value = ''; active = 'all'; hubSort = 'default'; clearAskSlug = ''; writeStoredSort('default'); apply(); }
+  q.addEventListener('input', function () { viewMatchSlug = viewOpenSlug; viewMatchIx = 0; apply(); });   // Wave 34: a new search starts the 1 / N bar at the first match of the open panel
+  q.addEventListener('search', function () { viewMatchSlug = viewOpenSlug; viewMatchIx = 0; apply(); });
   chips.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('.hub-chip') : null;
     if (!b) return;
@@ -3502,7 +3559,8 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     viewRename = '';   // Wave 30: and any open scenario rename editor
     viewRenameErr = '';   // Wave 30: and its message
     viewRenameDraft = null;   // Wave 30: and its draft
-    viewCmpNoted = '';   // Wave 30: and any Noted first sort
+    viewCmpNoted = '';   // Wave 30: and any Noted first sort (Wave 34: the choice itself stays remembered for the tab)
+    viewMatchSlug = ''; viewMatchIx = 0;   // Wave 34: and any matched-row position
     // Wave 32: the scenario sort and inline filter text are remembered for the tab (sessionStorage) — a repaint
     // keeps them, and the tile's View panel draws them again when it opens
     var rows = [], cmpRows = [], cmpTotal = 0;
@@ -4093,6 +4151,7 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     if (!vslug || !bySlug[vslug]) return;
     e.preventDefault();
     viewOpenSlug = (viewOpenSlug === vslug) ? '' : vslug;
+    viewMatchSlug = (viewOpenSlug === vslug) ? vslug : ''; viewMatchIx = 0;   // Wave 34: a freshly opened panel starts on its first matched row
     apply();
     var vagain = document.querySelector('.hub-tile-view[data-tile-view="' + vslug + '"] [data-view-act="toggle"]');
     if (vagain && vagain.focus) { try { vagain.focus(); } catch (e0) {} }
@@ -4109,6 +4168,7 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     e.preventDefault();
     viewCloseEdits(mslug);
     var mkind = viewJumpPrepare(mslug);
+    viewMatchSlug = mslug; viewMatchIx = 0;   // Wave 34: the 1 / N bar starts on the first matched row
     viewOpenSlug = mslug;
     apply();
     if (!mkind) return;   // nothing saved matches any more (storage changed under the chip)
@@ -4120,6 +4180,35 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     if (mfocus && mfocus.focus) { try { mfocus.focus(); } catch (e0) {} }
     var mscroll = mrow || mmk;
     try { mscroll.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch (e1) { try { mscroll.scrollIntoView(); } catch (e2) {} }
+    viewMatchFlash(mrow);   // Wave 34: the current match is highlighted for a moment
+  });
+  // ---- Wave 34: the 1 / N matched-row navigator at the top of an open View panel (shown while Saved only + a search
+  // draw 2+ matched rows). Next / Prev step through the matched scenario and comparison rows in order (wrapping),
+  // focus each row's link, scroll it to the middle of the view and highlight it for a moment. Any open editor closes.
+  if (calcSec) calcSec.addEventListener('click', function (e) {
+    var mnb = e.target && e.target.closest ? e.target.closest('.hub-tile-view [data-view-act="mprev"], .hub-tile-view [data-view-act="mnext"]') : null;
+    if (!mnb) return;
+    var mnw = mnb.closest('.hub-tile-view'), mnslug = mnw ? mnw.getAttribute('data-tile-view') : '';
+    if (!mnslug || !bySlug[mnslug]) return;
+    e.preventDefault();
+    var mpan = document.getElementById('hub-tv-' + mnslug);
+    if (!mpan) return;
+    var mdir = mnb.getAttribute('data-view-act') === 'mnext' ? 1 : -1;
+    viewCloseEdits(mnslug);
+    var mtot = viewPanelMatchCount(mnslug);
+    if (mtot < 2) return;
+    var mcur = (viewMatchSlug === mnslug) ? viewMatchIx : 0;
+    var mnextIx = ((mcur + mdir) % mtot + mtot) % mtot;
+    viewMatchSlug = mnslug; viewMatchIx = mnextIx;
+    repaintViewPanel(mnslug);
+    var mrows = viewMatchRows(mpan);
+    if (!mrows.length) return;
+    if (mnextIx >= mrows.length) { viewMatchIx = 0; repaintViewPanel(mnslug); mrows = viewMatchRows(mpan); }
+    var mrow = mrows[viewMatchIx] || mrows[0];
+    var mlink = mrow.querySelector('a.hub-tv-item, a.hub-tv-pair') || mrow;
+    if (mlink && mlink.focus) { try { mlink.focus(); } catch (e0) {} }
+    try { mrow.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch (e1) { try { mrow.scrollIntoView(); } catch (e2) {} }
+    viewMatchFlash(mrow);
   });
   // ---- Wave 27: the compact x on a View-panel scenario row. First click opens the inline Confirm? / Cancel; only
   // Confirm? deletes that scenario, then the hub repaints (renderSaved) and reopens the same panel while the tile
@@ -4370,7 +4459,8 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     e.preventDefault();
     viewRename = ''; viewRenameErr = ''; viewRenameDraft = null; viewDelAsk = ''; viewCmpDelAsk = '';
     if (viewNoteEdit.indexOf(sslug + ':') === 0) viewNoteEdit = '';
-    viewCmpNoted = (viewCmpNoted === sslug) ? '' : sslug;
+    viewCmpNotedPref = !viewCmpNotedPref;   // Wave 34: the choice is remembered for the tab (madae_hub_view_v1 cmpNoted)
+    writeStoredView();
     apply();
     var sagain = document.querySelector('.hub-tile-view[data-tile-view="' + sslug + '"] [data-view-act="cmpsortbtn"]');
     if (sagain && sagain.focus) { try { sagain.focus(); } catch (e0) {} }
@@ -4456,9 +4546,10 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
   }
   if (initUrl.hasSort) hubSort = initUrl.sort;   // Wave 25: an explicit ?sort= in the URL wins (most / recent / default)
   else { var storedSort = readStoredSort(); if (storedSort !== 'default') hubSort = storedSort; }   // Wave 25: otherwise restore the remembered sort
-  var storedView = readStoredView();   // Wave 32: the View panel scenario sort + inline filter text remembered for this tab
+  var storedView = readStoredView();   // Wave 32: the View panel scenario sort + inline filter text remembered for this tab (Wave 34: and cmpNoted)
   if (storedView.sort) viewScenSort = storedView.sort;
   if (storedView.q) viewScenQ = storedView.q;
+  if (storedView.cmpNoted) viewCmpNotedPref = true;   // Wave 34: the remembered Noted first choice comes back on the panel
   renderSaved();
   apply();
   window.addEventListener('pageshow', renderSaved);
@@ -4552,7 +4643,7 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
   window.addEventListener('pageshow', function () { renderMine(); });
   window.addEventListener('storage', function () { renderMine(); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) renderMine(); });
-  window.__hubFinder = { total: total, apply: apply, reset: reset, saved: renderSaved, mine: renderMine, syn: SYN, pinned: readPinned, recent: readRecent, active: function () { return active; }, shown: function () { return document.querySelectorAll('.tool-tile:not(.hub-hide)').length; }, savedOnly: function () { return savedOnly; }, savedSet: function () { return savedSlugSet(); }, sort: function () { return hubSort; }, sortStored: readStoredSort, clearAsk: function () { return clearAskSlug; }, min2: function () { return min2Only; }, viewOpen: function () { return viewOpenSlug; }, viewDel: function () { return viewDelAsk; }, viewCmpDel: function () { return viewCmpDelAsk; }, viewAll: function () { return viewShowAll; }, viewCmpAll: function () { return viewCmpAll; }, viewNote: function () { return viewNoteEdit; }, viewRename: function () { return viewRename; }, viewRenameErr: function () { return viewRenameErr; }, viewCmpNoted: function () { return viewCmpNoted; }, viewScenSort: function () { return viewScenSort; }, viewScenQ: function () { return viewScenQ; }, viewStored: readStoredView };
+  window.__hubFinder = { total: total, apply: apply, reset: reset, saved: renderSaved, mine: renderMine, syn: SYN, pinned: readPinned, recent: readRecent, active: function () { return active; }, shown: function () { return document.querySelectorAll('.tool-tile:not(.hub-hide)').length; }, savedOnly: function () { return savedOnly; }, savedSet: function () { return savedSlugSet(); }, sort: function () { return hubSort; }, sortStored: readStoredSort, clearAsk: function () { return clearAskSlug; }, min2: function () { return min2Only; }, viewOpen: function () { return viewOpenSlug; }, viewDel: function () { return viewDelAsk; }, viewCmpDel: function () { return viewCmpDelAsk; }, viewAll: function () { return viewShowAll; }, viewCmpAll: function () { return viewCmpAll; }, viewNote: function () { return viewNoteEdit; }, viewRename: function () { return viewRename; }, viewRenameErr: function () { return viewRenameErr; }, viewCmpNoted: function () { return viewCmpNoted; }, viewCmpNotedPref: function () { return viewCmpNotedPref; }, viewMatch: function () { return { slug: viewMatchSlug, ix: viewMatchIx }; }, viewScenSort: function () { return viewScenSort; }, viewScenQ: function () { return viewScenQ; }, viewStored: readStoredView };
 })();
 </script>
 </main>
