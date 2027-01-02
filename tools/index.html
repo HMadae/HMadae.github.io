@@ -88,6 +88,10 @@
 .hub-saved-morebtn{font:inherit;font-size:12px;line-height:1.3;padding:2px 8px;border:1px solid var(--rule);background:var(--cream);color:var(--muted);cursor:pointer;border-radius:0;-webkit-appearance:none;appearance:none;max-width:100%;text-decoration:none}
 .hub-saved-morebtn:hover{border-color:var(--accent);color:var(--accent)}
 .hub-saved-morebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hub-saved-onlybtn{font-weight:600}
+.hub-saved-onlybtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.hub-saved-onlybtn[aria-pressed="true"]:hover{border-color:var(--ink);color:var(--paper)}
+.hub-saved-onlybtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hub-mine{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;border:1px solid var(--rule);background:#fff;padding:10px 16px;margin:0 0 12px;min-width:0}
 .hub-mine-g{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0;max-width:100%}
 .hub-mine-k{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600;flex:0 0 auto}
@@ -1566,6 +1570,7 @@
   addTiles(actSec, 'actor');
   var total = tiles.length;
   var active = 'all';
+  var savedOnly = false;   // Wave 22: Saved only — show just the calculators that hold a saved scenario or comparison
   // ---- Wave 8: practitioner synonyms — typing one member of a pair also finds the others
   // (roas ~ return on ad spend / mer, cac ~ cpa ~ acquisition cost, ltv ~ clv ~ lifetime value ...)
   var SYN = [
@@ -1654,15 +1659,34 @@
     }
     return out;
   }
+  // Wave 22: the calculators that hold at least one saved scenario or saved comparison right now
+  function savedSlugSet() {
+    var set = {}, i;
+    try {
+      var ls = window.localStorage;
+      for (i = 0; i < ls.length; i++) {
+        var k = ls.key(i) || '';
+        var m = /^madae\.tk\.v1\.([a-z0-9_-]+)\.scenarios$/.exec(k);
+        if (m && bySlug[m[1]]) {
+          try { var o = JSON.parse(ls.getItem(k) || 'null'); if (o && o.scenarios && o.scenarios.length) set[m[1]] = true; } catch (e) {}
+        }
+        var m2 = /^madae\.tk\.v1\.([a-z0-9_-]+)\.abhist$/.exec(k);
+        if (m2 && bySlug[m2[1]] && readToolComps(m2[1]).length) set[m2[1]] = true;
+      }
+    } catch (e2) {}
+    return set;
+  }
   function apply() {
     var raw = String(q.value || '').replace(/^\s+|\s+$/g, '');
     var nq = norm(raw);
     var units = buildUnits(nq);
-    var filtering = units.length > 0 || active !== 'all';
+    var savedSet = savedOnly ? savedSlugSet() : null;   // Wave 22: Saved only
+    var filtering = units.length > 0 || active !== 'all' || savedOnly;
     var shown = 0, calcShown = 0, actShown = 0;
     for (var i = 0; i < tiles.length; i++) {
       var t = tiles[i];
       var ok = (active === 'all' || t.cat === active);
+      if (ok && savedOnly) ok = !!savedSet[t.slug];
       if (ok) for (var k = 0; k < units.length; k++) { if (!unitMatch(t.hay, units[k])) { ok = false; break; } }
       if (ok) { t.el.classList.remove('hub-hide'); t.el.removeAttribute('aria-hidden'); shown++; if (t.sec === calcSec) calcShown++; else actShown++; }
       else { t.el.classList.add('hub-hide'); t.el.setAttribute('aria-hidden', 'true'); }
@@ -1680,6 +1704,7 @@
         var bits = [];
         if (raw) bits.push('search \u201C' + raw.slice(0, 60) + '\u201D');
         if (active !== 'all') bits.push('topic ' + (catRaw[active] || active));
+        if (savedOnly) bits.push('saved only');
         noteEl.textContent = 'Filter: ' + bits.join(' \u00B7 ') + ' \u2014 Clear filters shows all ' + total + ' tools again.';
         noteEl.classList.remove('hub-hide');
       } else { noteEl.textContent = ''; noteEl.classList.add('hub-hide'); }
@@ -1691,9 +1716,11 @@
       } else { emptyEl.textContent = ''; emptyEl.classList.add('hub-hide'); }
     }
     for (var c = 0; c < chipEls.length; c++) chipEls[c].setAttribute('aria-pressed', chipEls[c].getAttribute('data-cat') === active ? 'true' : 'false');
+    var soBtn = document.getElementById('hub-saved-only');
+    if (soBtn) soBtn.setAttribute('aria-pressed', savedOnly ? 'true' : 'false');
     syncUrl(raw);
   }
-  function reset() { q.value = ''; active = 'all'; apply(); }
+  function reset() { savedOnly = false; q.value = ''; active = 'all'; apply(); }
   q.addEventListener('input', apply);
   q.addEventListener('search', apply);
   chips.addEventListener('click', function (e) {
@@ -1764,6 +1791,7 @@
     if (cmpRows.length <= 6) chipsOpen = false;   // Wave 21: nothing left to fold — the next overflow starts closed
     if (!rows.length && !cmpTotal) {
       savedEl.innerHTML = ''; savedEl.classList.add('hub-hide');
+      if (savedOnly) { savedOnly = false; apply(); }   // Wave 22: nothing saved any more — the Saved only view lifts too
       if (allEl) {
         allEl.classList.remove('hub-hide');
         var am = document.getElementById('hub-all-msg');
@@ -1788,6 +1816,7 @@
       html += '</span>';
     }
     html += '<span class="hub-saved-tools">'
+      + '<button class="hub-saved-btn hub-saved-onlybtn" type="button" id="hub-saved-only" aria-pressed="' + (savedOnly ? 'true' : 'false') + '" title="Show only calculators with saved scenarios or comparisons">Saved only</button>'
       + '<button class="hub-saved-btn" type="button" id="hub-saved-export">Export all JSON</button>'
       + '<button class="hub-saved-btn" type="button" id="hub-saved-import">Import all JSON</button>'
       + '</span>';
@@ -1796,6 +1825,7 @@
     savedEl.classList.remove('hub-hide');
     if (allEl) allEl.classList.add('hub-hide');
     var am2 = document.getElementById('hub-all-msg'); if (am2) am2.textContent = '';
+    if (savedOnly) apply();   // Wave 22: saved data changed — keep the Saved only view in step
   }
   // ---- Wave 8: Export all JSON / Import all JSON — every calculator's saved scenarios in one file
   // (madae-all-scenarios-YYYY-MM-DD.json: safe merge, identical skipped, same name numbered,
@@ -2103,6 +2133,13 @@
       if (!t) return;
       if (t.id === 'hub-saved-export') exportAll();
       else if (t.id === 'hub-saved-import') { var fi = document.getElementById('hub-saved-import-file'); if (fi) { fi.value = ''; fi.click(); } }
+      else if (t.id === 'hub-saved-only') {
+        // Wave 22: Saved only narrows the grid to calculators with saved data; a second click (or Clear filters) lifts it
+        savedOnly = !savedOnly;
+        apply();
+        var sob = document.getElementById('hub-saved-only');
+        if (sob && sob.focus) { try { sob.focus(); } catch (e0) {} }
+      }
       else if (t.id === 'hub-saved-chips-more') {
         // Wave 21: +M more expands every remaining comparison chip inline (Show less); a second click folds back to 6
         chipsOpen = !chipsOpen;
@@ -2219,7 +2256,7 @@
   window.addEventListener('pageshow', function () { renderMine(); });
   window.addEventListener('storage', function () { renderMine(); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) renderMine(); });
-  window.__hubFinder = { total: total, apply: apply, reset: reset, saved: renderSaved, mine: renderMine, syn: SYN, pinned: readPinned, recent: readRecent, active: function () { return active; }, shown: function () { return document.querySelectorAll('.tool-tile:not(.hub-hide)').length; } };
+  window.__hubFinder = { total: total, apply: apply, reset: reset, saved: renderSaved, mine: renderMine, syn: SYN, pinned: readPinned, recent: readRecent, active: function () { return active; }, shown: function () { return document.querySelectorAll('.tool-tile:not(.hub-hide)').length; }, savedOnly: function () { return savedOnly; }, savedSet: function () { return savedSlugSet(); } };
 })();
 </script>
 </main>
