@@ -175,6 +175,14 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
 .hub-tv-pair:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .hub-tv-pair:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hub-tv-cmpnote{display:block;font-size:11px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere;min-width:0}
+.hub-tv-crow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;min-width:0}
+.hub-tv-cx{font:inherit;font-size:11px;line-height:1.2;padding:0 5px;border:1px solid var(--rule);background:#fff;color:var(--muted);cursor:pointer;border-radius:0;-webkit-appearance:none;appearance:none;flex:0 0 auto}
+.hub-tv-cx:hover{border-color:var(--accent);color:var(--accent)}
+.hub-tv-cx:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hub-tv-allbtn{font:inherit;font-size:11px;line-height:1.2;padding:1px 6px;border:1px solid var(--rule);background:#fff;color:var(--accent);cursor:pointer;border-radius:0;-webkit-appearance:none;appearance:none;max-width:100%}
+.hub-tv-allbtn:hover{border-color:var(--accent)}
+.hub-tv-allbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hub-tv-allrow{margin:2px 0 0}
 .hub-count{font-size:12.5px;color:var(--muted);white-space:nowrap;margin-left:auto;flex:0 0 auto}
 .hub-count.is-on{color:var(--ink);font-weight:600}
 .hub-filter-note{font-size:11.5px;line-height:1.5;color:var(--ink-soft);margin:8px 0 0;overflow-wrap:anywhere}
@@ -2533,6 +2541,9 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
   var viewOpenSlug = '';   // Wave 26: the Saved only tile whose inline saved-list preview (View) is open
   var min2Only = false;   // Wave 26: 2+ saved — show only calculators that hold two or more saved items
   var viewDelAsk = '';   // Wave 27: the View-panel scenario row waiting on its inline Confirm? / Cancel ("<slug>:<index>")
+  var viewCmpDelAsk = '';   // Wave 28: the View-panel comparison row waiting on its inline Confirm? / Cancel ("<slug>:<index>")
+  var viewShowAll = '';   // Wave 28: the View panel whose saved scenarios are fully expanded (Show all / Show less)
+  var K_FILT = 'madae_hub_filt_v1';   // Wave 28: Saved only / 2+ saved remembered for this tab (sessionStorage)
   // ---- Wave 8: practitioner synonyms — typing one member of a pair also finds the others
   // (roas ~ return on ad spend / mer, cac ~ cpa ~ acquisition cost, ltv ~ clv ~ lifetime value ...)
   var SYN = [
@@ -2613,7 +2624,7 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     } catch (e) {}
   }
   function readUrl() {
-    var qs = String(location.search || '').replace(/^\?/, ''), out = { q: '', topic: 'all', saved: false, min2: false, sort: 'default', hasSort: false };
+    var qs = String(location.search || '').replace(/^\?/, ''), out = { q: '', topic: 'all', saved: false, hasSaved: false, min2: false, hasMin: false, sort: 'default', hasSort: false };
     if (!qs) return out;
     var parts = qs.split('&');
     for (var i = 0; i < parts.length; i++) {
@@ -2621,8 +2632,8 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
       try { v = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) {}
       if (k === 'q') out.q = v;
       else if (k === 'topic') out.topic = v;
-      else if (k === 'saved') out.saved = (v === '1' || v === 'true');   // Wave 23: ?saved=1 restores Saved only
-      else if (k === 'min') out.min2 = (v === '2' || v === 'true');   // Wave 27: ?min=2 restores the 2+ saved toggle
+      else if (k === 'saved') { out.hasSaved = true; out.saved = (v === '1' || v === 'true'); }   // Wave 23: ?saved=1 restores Saved only (Wave 28: an explicit saved= wins over the stored filter)
+      else if (k === 'min') { out.hasMin = true; out.min2 = (v === '2' || v === 'true'); }   // Wave 27: ?min=2 restores the 2+ saved toggle
       else if (k === 'sort') { out.hasSort = true; out.sort = (v === 'most' || v === 'recent') ? v : 'default'; }   // Wave 24/25: ?sort=most / ?sort=recent, explicit URL sort wins
     }
     return out;
@@ -2642,6 +2653,28 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     try {
       if (v === 'most' || v === 'recent') window.localStorage.setItem(K_SORT, v);
       else window.localStorage.removeItem(K_SORT);
+    } catch (e) {}
+  }
+  // ---- Wave 28: remember Saved only / 2+ saved for this tab (sessionStorage madae_hub_filt_v1) so going to a
+  // calculator from a tile badge and coming back to the hub keeps the same saved filter. The URL still wins: when a
+  // ?saved= or ?min= parameter is present the stored value is ignored for that visit; Clear filters and a filter that
+  // lifts itself (nothing saved / nothing with 2+) clear the stored copy.
+  function readStoredFilt() {
+    try {
+      var raw = window.sessionStorage.getItem(K_FILT);
+      if (!raw) return { saved: false, min2: false };
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object' && Object.prototype.toString.call(o) !== '[object Array]') {
+        return { saved: o.saved === true || o.saved === 1, min2: o.min2 === true || o.min2 === 1 };
+      }
+      window.sessionStorage.removeItem(K_FILT);   // corrupt or stale value is cleaned away
+    } catch (e) { try { window.sessionStorage.removeItem(K_FILT); } catch (e2) {} }
+    return { saved: false, min2: false };
+  }
+  function writeStoredFilt() {
+    try {
+      if (savedOnly || min2Only) window.sessionStorage.setItem(K_FILT, JSON.stringify({ v: 1, saved: !!savedOnly, min2: !!min2Only }));
+      else window.sessionStorage.removeItem(K_FILT);
     } catch (e) {}
   }
   // Wave 22: the calculators that hold at least one saved scenario or saved comparison right now
@@ -2719,8 +2752,10 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
       names.push(nm || 'Saved scenario');
     }
     if (names.length) {
+      var allOpen = viewShowAll === slug;   // Wave 28: Show all (M) expands every saved scenario row inside the panel
+      var shownN = allOpen ? Math.min(names.length, 60) : Math.min(names.length, TV_MAX);
       html += '<span class="hub-tv-k">Saved scenarios (' + names.length + ')</span><ul class="hub-tv-list">';
-      for (i = 0; i < names.length && i < TV_MAX; i++) {
+      for (i = 0; i < shownN; i++) {
         var key = slug + ':' + i;
         html += '<li class="hub-tv-row"><a class="hub-tv-item" href="' + esc(slug) + '.html#tk-saved">' + esc(names[i]) + '</a>';
         // Wave 27: a compact x on every scenario row removes just that scenario, behind an inline Confirm? / Cancel
@@ -2732,7 +2767,10 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
         }
         html += '</li>';
       }
-      if (names.length > TV_MAX) html += '<li class="hub-tv-more">+' + (names.length - TV_MAX) + ' more</li>';
+      if (names.length > TV_MAX) {
+        // Wave 28: the old "+N more" line is a real toggle — Show all (M) expands every row, Show less folds back to 5
+        html += '<li class="hub-tv-allrow"><button class="hub-tv-allbtn" type="button" data-view-act="allbtn" aria-expanded="' + (allOpen ? 'true' : 'false') + '" aria-label="' + (allOpen ? 'Show fewer saved scenarios' : 'Show all ' + names.length + ' saved scenarios') + '">' + (allOpen ? 'Show less' : 'Show all (' + names.length + ')') + '</button></li>';
+      }
       html += '</ul>';
     }
     if (cmps.length) {
@@ -2745,7 +2783,16 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
         var an = typeof ch.aName === 'string' && ch.aName ? ch.aName : 'Saved scenario';
         var bn = ch.bIsNow ? 'Now' : (typeof ch.bName === 'string' && ch.bName ? ch.bName : 'Saved scenario');
         var nt = typeof ch.note === 'string' ? ch.note.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '') : '';
-        html += '<li class="hub-tv-cmprow"><a class="hub-tv-pair" href="' + esc(slug) + '.html#tk-ab-hist">' + esc(an) + ' \u2192 ' + esc(bn) + '</a>' + (nt ? '<span class="hub-tv-cmpnote">' + esc(nt) + '</span>' : '') + '</li>';
+        var ckey = slug + ':' + i;
+        html += '<li class="hub-tv-cmprow"><span class="hub-tv-crow"><a class="hub-tv-pair" href="' + esc(slug) + '.html#tk-ab-hist">' + esc(an) + ' \u2192 ' + esc(bn) + '</a>';
+        // Wave 28: a compact x on every comparison pair deletes just that comparison, behind an inline Confirm? / Cancel
+        if (viewCmpDelAsk === ckey) {
+          html += '<span class="hub-tv-cfm"><button class="hub-tv-cfmbtn hub-tv-cfmbtn--yes" type="button" data-view-act="cmpdelyes" data-view-ci="' + i + '" aria-label="Confirm deleting comparison ' + esc(an) + ' \u2192 ' + esc(bn) + '">Confirm?</button>'
+            + '<button class="hub-tv-cfmbtn" type="button" data-view-act="cmpdelno" data-view-ci="' + i + '" aria-label="Cancel deleting comparison ' + esc(an) + ' \u2192 ' + esc(bn) + '">Cancel</button></span>';
+        } else {
+          html += '<button class="hub-tv-cx" type="button" data-view-act="cmpdelask" data-view-ci="' + i + '" aria-label="Delete comparison ' + esc(an) + ' \u2192 ' + esc(bn) + '" title="Delete this recent comparison from this browser">\u00d7</button>';
+        }
+        html += '</span>' + (nt ? '<span class="hub-tv-cmpnote">' + esc(nt) + '</span>' : '') + '</li>';
       }
       if (sorted.length > TV_CMP_MAX) html += '<li class="hub-tv-more">+' + (sorted.length - TV_CMP_MAX) + ' more</li>';
       html += '</ul>';
@@ -2840,7 +2887,11 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
         vw.classList.toggle('hub-hide', !showVw);
         var vbtn = vw.querySelector('[data-view-act="toggle"]'), vpan = vw.querySelector('[data-view-panel]');
         var vopen = showVw && viewOpenSlug === t.slug;
-        if (!vopen && viewDelAsk.indexOf(t.slug + ':') === 0) viewDelAsk = '';   // Wave 27: a closed panel drops its open Confirm?
+        if (!vopen) {
+          if (viewDelAsk.indexOf(t.slug + ':') === 0) viewDelAsk = '';   // Wave 27: a closed panel drops its open Confirm?
+          if (viewCmpDelAsk.indexOf(t.slug + ':') === 0) viewCmpDelAsk = '';   // Wave 28: and its comparison Confirm?
+          if (viewShowAll === t.slug) viewShowAll = '';   // Wave 28: and its Show all expansion
+        }
         if (vbtn) { vbtn.setAttribute('aria-expanded', vopen ? 'true' : 'false'); vbtn.classList.toggle('is-open', vopen); }
         if (vpan) {
           vpan.classList.toggle('hub-hide', !vopen);
@@ -2879,8 +2930,9 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     if (soBtn) soBtn.setAttribute('aria-pressed', savedOnly ? 'true' : 'false');
     syncSortUI();   // Wave 24: the Saved only sort select (shown / value) and the grid order
     syncUrl(raw);
+    writeStoredFilt();   // Wave 28: keep Saved only / 2+ saved for this tab (sessionStorage) so a return to the hub keeps them
   }
-  function reset() { savedOnly = false; min2Only = false; viewOpenSlug = ''; viewDelAsk = ''; q.value = ''; active = 'all'; hubSort = 'default'; clearAskSlug = ''; writeStoredSort('default'); apply(); }
+  function reset() { savedOnly = false; min2Only = false; viewOpenSlug = ''; viewDelAsk = ''; viewCmpDelAsk = ''; viewShowAll = ''; q.value = ''; active = 'all'; hubSort = 'default'; clearAskSlug = ''; writeStoredSort('default'); apply(); }
   q.addEventListener('input', apply);
   q.addEventListener('search', apply);
   chips.addEventListener('click', function (e) {
@@ -2912,6 +2964,14 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
       apply();
       var prevX = document.querySelector('.hub-tile-view[data-tile-view="' + askSlug + '"] [data-view-act="delask"][data-view-i="' + askIx + '"]');
       if (prevX && prevX.focus) { try { prevX.focus(); } catch (e1) {} }
+      return;
+    }
+    if (e.key === 'Escape' && viewCmpDelAsk) {   // Wave 28: Esc cancels an open Confirm? on a View-panel comparison row
+      var cAskSlug = viewCmpDelAsk.split(':')[0], cAskIx = viewCmpDelAsk.split(':')[1] || '';
+      viewCmpDelAsk = '';
+      apply();
+      var prevCX = document.querySelector('.hub-tile-view[data-tile-view="' + cAskSlug + '"] [data-view-act="cmpdelask"][data-view-ci="' + cAskIx + '"]');
+      if (prevCX && prevCX.focus) { try { prevCX.focus(); } catch (e1) {} }
       return;
     }
     if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -2966,6 +3026,8 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     clearAskSlug = '';   // Wave 25: any re-render closes an open tile clear confirmation
     viewOpenSlug = '';   // Wave 26: any re-render closes an open View preview too
     viewDelAsk = '';   // Wave 27: and any open Confirm? on a panel row
+    viewCmpDelAsk = '';   // Wave 28: and any open Confirm? on a comparison row
+    viewShowAll = '';   // Wave 28: and any Show all expansion
     var rows = [], cmpRows = [], cmpTotal = 0;
     try {
       var ls = window.localStorage;
@@ -3420,6 +3482,40 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     savedMsgErr = false;
     return true;
   }
+  // ---- Wave 28: remove one recent comparison straight from the hub's View preview. The clicked pair is matched by
+  // its normalised time and A/B pick key against madae.tk.v1.<slug>.abhist items, so only that comparison leaves the
+  // history — the other comparisons and the saved scenarios stay. An empty list removes the key. renderSaved()
+  // repaints the badges, bar, counts, 2+ saved, sort and URL at once, and the same View panel is reopened while the
+  // calculator still holds saved data.
+  function viewCompDelete(slug, idx) {
+    var cmps = readToolComps(slug);
+    var sorted = cmps.slice().sort(function (a, b) { var ta = Date.parse(a && a.at), tb = Date.parse(b && b.at); return (isNaN(tb) ? 0 : tb) - (isNaN(ta) ? 0 : ta); });
+    if (!sorted.length || idx < 0 || idx >= sorted.length || idx % 1 !== 0) return false;
+    var target = sorted[idx], tk = hubPickKey(target.aPick) + '|' + hubPickKey(target.bPick), tat = String(target.at || '');
+    var key = compKey(slug), removed = false;
+    try {
+      var old = JSON.parse(window.localStorage.getItem(key) || 'null');
+      var arr = (old && Object.prototype.toString.call(old.items) === '[object Array]') ? old.items : null;
+      if (!arr) return false;
+      var rest = [];
+      for (var i = 0; i < arr.length; i++) {
+        if (!removed) {
+          var c = normComp(arr[i]);
+          if (c && String(c.at || '') === tat && (hubPickKey(c.aPick) + '|' + hubPickKey(c.bPick)) === tk) { removed = true; continue; }
+        }
+        rest.push(arr[i]);
+      }
+      if (!removed) return false;
+      if (rest.length) window.localStorage.setItem(key, JSON.stringify({ v: 1, items: rest }));
+      else window.localStorage.removeItem(key);
+    } catch (e) { return false; }
+    viewCmpDelAsk = '';
+    var goneA = typeof target.aName === 'string' && target.aName ? target.aName : 'Saved scenario';
+    var goneB = target.bIsNow ? 'Now' : (typeof target.bName === 'string' && target.bName ? target.bName : 'Saved scenario');
+    savedMsg = 'Deleted comparison ' + goneA + ' \u2192 ' + goneB + ' from ' + bySlug[slug] + '.';
+    savedMsgErr = false;
+    return true;
+  }
   if (calcSec) calcSec.addEventListener('click', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('.hub-tile-clr [data-clr-act]') : null;
     if (!btn) return;
@@ -3478,13 +3574,63 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
       if (dx && dx.focus) { try { dx.focus(); } catch (e0) {} }
     } else if (dact === 'delyes') {
       var prevView = document.querySelector('.hub-tile-view[data-tile-view="' + dslug + '"] [data-view-act="toggle"]');
+      var keepAll = (viewShowAll === dslug) ? dslug : '';   // Wave 28: keep the Show all expansion across the repaint
       if (!viewScenarioDelete(dslug, di)) { setSavedMsg('Could not delete that scenario in this browser.', true); return; }
       renderSaved();   // Wave 27: badges, bar, counts, 2+ saved, sort and URL repaint at once
       if (readToolList(dslug).length || readToolComps(dslug).length) {
         viewOpenSlug = dslug;   // Wave 27: the same panel stays open on the refreshed list
+        viewShowAll = keepAll;   // Wave 28
         apply();
         var dnext = document.querySelector('.hub-tile-view[data-tile-view="' + dslug + '"] [data-view-act="delask"]') || prevView;
         if (dnext && dnext.focus) { try { dnext.focus(); } catch (e0) {} }
+      } else if (q && q.focus) { try { q.focus(); } catch (e0) {} }
+    }
+  });
+  // ---- Wave 28: the Show all (M) / Show less toggle under the saved scenario rows — expands every saved scenario
+  // inside the same View panel (each row keeps its x delete) and folds back to five; focus stays on the toggle.
+  if (calcSec) calcSec.addEventListener('click', function (e) {
+    var ab = e.target && e.target.closest ? e.target.closest('.hub-tile-view [data-view-act="allbtn"]') : null;
+    if (!ab) return;
+    var aw = ab.closest('.hub-tile-view'), aslug = aw ? aw.getAttribute('data-tile-view') : '';
+    if (!aslug || !bySlug[aslug]) return;
+    e.preventDefault();
+    viewShowAll = (viewShowAll === aslug) ? '' : aslug;
+    apply();
+    var again = document.querySelector('.hub-tile-view[data-tile-view="' + aslug + '"] [data-view-act="allbtn"]');
+    if (again && again.focus) { try { again.focus(); } catch (e0) {} }
+  });
+  // ---- Wave 28: the compact x on a View-panel comparison row. First click opens the inline Confirm? / Cancel; only
+  // Confirm? deletes that comparison, then the hub repaints (renderSaved) and reopens the same panel while the tile
+  // still holds saved data (keeping any Show all expansion); Cancel (or Esc) puts the x back.
+  if (calcSec) calcSec.addEventListener('click', function (e) {
+    var cb = e.target && e.target.closest ? e.target.closest('.hub-tile-view [data-view-act="cmpdelask"], .hub-tile-view [data-view-act="cmpdelno"], .hub-tile-view [data-view-act="cmpdelyes"]') : null;
+    if (!cb) return;
+    var cw = cb.closest('.hub-tile-view'), cslug = cw ? cw.getAttribute('data-tile-view') : '';
+    if (!cslug || !bySlug[cslug]) return;
+    e.preventDefault();
+    var cact = cb.getAttribute('data-view-act'), ci = parseInt(cb.getAttribute('data-view-ci'), 10);
+    if (isNaN(ci) || ci < 0) return;
+    if (cact === 'cmpdelask') {
+      viewCmpDelAsk = cslug + ':' + ci;
+      apply();
+      var cy = document.querySelector('.hub-tile-view[data-tile-view="' + cslug + '"] [data-view-act="cmpdelyes"][data-view-ci="' + ci + '"]');
+      if (cy && cy.focus) { try { cy.focus(); } catch (e0) {} }
+    } else if (cact === 'cmpdelno') {
+      viewCmpDelAsk = '';
+      apply();
+      var cx = document.querySelector('.hub-tile-view[data-tile-view="' + cslug + '"] [data-view-act="cmpdelask"][data-view-ci="' + ci + '"]');
+      if (cx && cx.focus) { try { cx.focus(); } catch (e0) {} }
+    } else if (cact === 'cmpdelyes') {
+      var prevCmp = document.querySelector('.hub-tile-view[data-tile-view="' + cslug + '"] [data-view-act="toggle"]');
+      var keepAllC = (viewShowAll === cslug) ? cslug : '';   // Wave 28: keep the Show all expansion across the repaint
+      if (!viewCompDelete(cslug, ci)) { setSavedMsg('Could not delete that comparison in this browser.', true); return; }
+      renderSaved();
+      if (readToolList(cslug).length || readToolComps(cslug).length) {
+        viewOpenSlug = cslug;
+        viewShowAll = keepAllC;
+        apply();
+        var cnext = document.querySelector('.hub-tile-view[data-tile-view="' + cslug + '"] [data-view-act="cmpdelask"]') || prevCmp;
+        if (cnext && cnext.focus) { try { cnext.focus(); } catch (e0) {} }
       } else if (q && q.focus) { try { q.focus(); } catch (e0) {} }
     }
   });
@@ -3502,8 +3648,15 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
   if (initUrl.topic && initUrl.topic !== 'all') {
     for (var uc = 0; uc < chipEls.length; uc++) if (chipEls[uc].getAttribute('data-cat') === initUrl.topic) { active = initUrl.topic; break; }
   }
-  if (initUrl.saved) savedOnly = true;   // Wave 23: ?saved=1 restores the Saved only view (cleaned up when nothing is saved)
-  if (initUrl.min2) min2Only = true;   // Wave 27: ?min=2 restores the 2+ saved toggle (released by apply() unless Saved only is on and some calculator holds 2+)
+  var storedFilt = readStoredFilt();   // Wave 28: Saved only / 2+ saved remembered for this tab (sessionStorage)
+  var urlFilt = initUrl.hasSaved || initUrl.hasMin;   // Wave 28: an explicit saved / min query parameter wins over the stored filter
+  if (urlFilt) {
+    if (initUrl.hasSaved) savedOnly = initUrl.saved;   // Wave 23: ?saved=1 restores the Saved only view (cleaned up when nothing is saved)
+    if (initUrl.hasMin) min2Only = initUrl.min2;   // Wave 27: ?min=2 restores the 2+ saved toggle (released by apply() unless Saved only is on and some calculator holds 2+)
+  } else {
+    if (storedFilt.saved) savedOnly = true;   // Wave 28: returning to the hub in this tab keeps Saved only
+    if (storedFilt.min2) min2Only = true;   // Wave 28: and the 2+ saved toggle
+  }
   if (initUrl.hasSort) hubSort = initUrl.sort;   // Wave 25: an explicit ?sort= in the URL wins (most / recent / default)
   else { var storedSort = readStoredSort(); if (storedSort !== 'default') hubSort = storedSort; }   // Wave 25: otherwise restore the remembered sort
   renderSaved();
@@ -3599,7 +3752,7 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
   window.addEventListener('pageshow', function () { renderMine(); });
   window.addEventListener('storage', function () { renderMine(); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) renderMine(); });
-  window.__hubFinder = { total: total, apply: apply, reset: reset, saved: renderSaved, mine: renderMine, syn: SYN, pinned: readPinned, recent: readRecent, active: function () { return active; }, shown: function () { return document.querySelectorAll('.tool-tile:not(.hub-hide)').length; }, savedOnly: function () { return savedOnly; }, savedSet: function () { return savedSlugSet(); }, sort: function () { return hubSort; }, sortStored: readStoredSort, clearAsk: function () { return clearAskSlug; }, min2: function () { return min2Only; }, viewOpen: function () { return viewOpenSlug; }, viewDel: function () { return viewDelAsk; } };
+  window.__hubFinder = { total: total, apply: apply, reset: reset, saved: renderSaved, mine: renderMine, syn: SYN, pinned: readPinned, recent: readRecent, active: function () { return active; }, shown: function () { return document.querySelectorAll('.tool-tile:not(.hub-hide)').length; }, savedOnly: function () { return savedOnly; }, savedSet: function () { return savedSlugSet(); }, sort: function () { return hubSort; }, sortStored: readStoredSort, clearAsk: function () { return clearAskSlug; }, min2: function () { return min2Only; }, viewOpen: function () { return viewOpenSlug; }, viewDel: function () { return viewDelAsk; }, viewCmpDel: function () { return viewCmpDelAsk; }, viewAll: function () { return viewShowAll; } };
 })();
 </script>
 </main>
