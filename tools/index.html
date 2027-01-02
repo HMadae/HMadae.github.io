@@ -205,6 +205,19 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
 .hub-tv-sortbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hub-tv-sortbtn[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:600}
 .hub-tv-panel mark{background:#fbf1cf;color:inherit;padding:0 1px}
+.hub-tv-shead{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-width:0;margin:0 0 4px}
+.hub-tv-shead .hub-tv-k{margin:0}
+.hub-tv-ssort{font:inherit;font-size:11px;line-height:1.2;padding:0 5px;border:1px solid var(--rule);background:#fff;color:var(--muted);cursor:pointer;border-radius:0;-webkit-appearance:none;appearance:none;flex:0 0 auto}
+.hub-tv-ssort:hover{border-color:var(--accent);color:var(--accent)}
+.hub-tv-ssort:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hub-tv-ssort[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:600}
+.hub-tv-sfilter{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;max-width:100%;margin:0 0 4px}
+.hub-tv-sq{font:inherit;font-size:12px;line-height:1.3;padding:2px 6px;border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:0;flex:1 1 120px;min-width:0;max-width:100%;box-sizing:border-box}
+.hub-tv-sq:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hub-tv-sclr{font:inherit;font-size:11px;line-height:1.2;padding:2px 6px;border:1px solid var(--rule);background:#fff;color:var(--muted);cursor:pointer;border-radius:0;-webkit-appearance:none;appearance:none;flex:0 0 auto}
+.hub-tv-sclr:hover{border-color:var(--accent);color:var(--accent)}
+.hub-tv-sclr:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hub-tv-snone{margin:0;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
 .hub-count{font-size:12.5px;color:var(--muted);white-space:nowrap;margin-left:auto;flex:0 0 auto}
 .hub-count.is-on{color:var(--ink);font-weight:600}
 .hub-filter-note{font-size:11.5px;line-height:1.5;color:var(--ink-soft);margin:8px 0 0;overflow-wrap:anywhere}
@@ -2571,6 +2584,9 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
   var viewRenameErr = '';   // Wave 30: the quiet message under an open scenario rename editor (empty name, duplicate name)
   var viewRenameDraft = null;   // Wave 30: the text kept in the rename input after a rejected name (null = the saved name)
   var viewCmpNoted = '';   // Wave 30: the View panel whose recent comparisons are sorted Noted first ('' = most recent first)
+  var viewScenSort = '';   // Wave 31: the View panel whose saved scenarios are sorted Name A-Z ('' = most recent first)
+  var viewScenQ = '';   // Wave 31: the inline scenario filter text of the open View panel (kept only while it is open)
+  var viewScenQSlug = '';   // Wave 31: the View panel slug the inline scenario filter text belongs to
   var curUnits = [];   // Wave 30: the Saved only search units of the last apply() — <mark>s matching scenario names and notes
   var K_FILT = 'madae_hub_filt_v1';   // Wave 28: Saved only / 2+ saved remembered for this tab (sessionStorage)
   // ---- Wave 8: practitioner synonyms — typing one member of a pair also finds the others
@@ -2848,6 +2864,51 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
       return (isNaN(tb) ? 0 : tb) - (isNaN(ta) ? 0 : ta);
     });
   }
+  // ---- Wave 31: the saved scenarios in the order the View panel draws them, each row carrying its real index in
+  // madae.tk.v1.<slug>.scenarios (r.i) — so Rename, the x delete / Confirm? / Cancel and the inline editor always
+  // address the stored scenario on screen, whatever the sort or the inline filter. Recent is the list's own order
+  // (a new save sits on top); Name A-Z ignores case with the stored order as a stable tie. The filter narrows the
+  // rows by name (case ignored) before the five-row fold, so Show all (M) counts the matching names.
+  var TV_SCEN_SORT_MIN = 3, TV_SCEN_FILTER_MIN = 5;   // Wave 31: sort at 3+ saved scenarios, inline filter at 5+
+  function viewScenQueryLow(slug) {
+    if (viewScenQSlug !== slug) return '';
+    return String(viewScenQ == null ? '' : viewScenQ).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').toLowerCase();
+  }
+  function viewScenarioRows(slug) {
+    var list = readToolList(slug), rows = [], i;
+    for (i = 0; i < list.length && i < 60; i++) {
+      var nm = list[i] && typeof list[i].name === 'string' ? list[i].name.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '') : '';
+      rows.push({ i: i, n: nm || 'Saved scenario' });
+    }
+    if (viewScenSort === slug && rows.length >= TV_SCEN_SORT_MIN) {
+      rows.sort(function (a, b) {
+        var x = a.n.toLowerCase(), y = b.n.toLowerCase();
+        return x < y ? -1 : (x > y ? 1 : a.i - b.i);
+      });
+    }
+    var qLow = viewScenQueryLow(slug);
+    if (qLow) {
+      var hit = [];
+      for (i = 0; i < rows.length; i++) if (rows[i].n.toLowerCase().indexOf(qLow) >= 0) hit.push(rows[i]);
+      rows = hit;
+    }
+    return rows;
+  }
+  // Wave 31: redraw just the open View panel from storage (the caller handles focus), and the small helpers the
+  // inline scenario filter / sort use — an open rename editor, delete Confirm? or note editor closes with the redraw.
+  function repaintViewPanel(slug) {
+    var pan = document.getElementById('hub-tv-' + slug);
+    if (!pan) return null;
+    var phtml = tileViewHtml(slug);
+    if (pan._tv !== phtml) { pan.innerHTML = phtml; pan._tv = phtml; }
+    return pan;
+  }
+  function viewCloseEdits(slug) {
+    if (viewRename.indexOf(slug + ':') === 0) { viewRename = ''; viewRenameErr = ''; viewRenameDraft = null; }
+    if (viewDelAsk.indexOf(slug + ':') === 0) viewDelAsk = '';
+    if (viewNoteEdit.indexOf(slug + ':') === 0) viewNoteEdit = '';
+    if (viewCmpDelAsk.indexOf(slug + ':') === 0) viewCmpDelAsk = '';
+  }
   function tileViewHtml(slug) {
     var list = readToolList(slug), cmps = readToolComps(slug), names = [], i, html = '';
     for (i = 0; i < list.length && i < 60; i++) {
@@ -2856,35 +2917,58 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     }
     if (names.length) {
       var allOpen = viewShowAll === slug;   // Wave 28: Show all (M) expands every saved scenario row inside the panel
-      var shownN = allOpen ? Math.min(names.length, 60) : Math.min(names.length, TV_MAX);
-      html += '<span class="hub-tv-k">Saved scenarios (' + names.length + ')</span><ul class="hub-tv-list">';
+      // Wave 31: the Name A-Z sort and the inline filter only stay while there are enough saved scenarios for them
+      var sortOn = viewScenSort === slug && names.length >= TV_SCEN_SORT_MIN;
+      if (viewScenSort === slug && !sortOn) viewScenSort = '';
+      if (viewScenQSlug === slug && names.length < TV_SCEN_FILTER_MIN) { viewScenQ = ''; viewScenQSlug = ''; }
+      var qLow = viewScenQueryLow(slug), qVal = (viewScenQSlug === slug) ? String(viewScenQ == null ? '' : viewScenQ).slice(0, 48) : '', qDisp = cleanTxt(qVal, 48);
+      var rows = viewScenarioRows(slug), total = rows.length;
+      var shownN = allOpen ? Math.min(total, 60) : Math.min(total, TV_MAX);
+      html += '<div class="hub-tv-shead"><span class="hub-tv-k">Saved scenarios (' + (qLow ? (total + ' of ' + names.length) : names.length) + ')</span>';
+      if (names.length >= TV_SCEN_SORT_MIN) {
+        // Wave 31: compact Name A-Z toggle — switches the scenario rows between most recent and name order
+        html += '<button class="hub-tv-ssort" type="button" data-view-act="ssortbtn" aria-pressed="' + (sortOn ? 'true' : 'false') + '" aria-label="' + (sortOn ? 'Sort saved scenarios by most recent first' : 'Sort saved scenarios by name A to Z') + '" title="' + (sortOn ? 'Back to most recent first' : 'Sort saved scenarios by name A\u2013Z') + '">Name A\u2013Z</button>';
+      }
+      html += '</div>';
+      if (names.length >= TV_SCEN_FILTER_MIN) {
+        // Wave 31: compact inline filter — narrows the saved scenarios by name as you type (Clear + a no-match line)
+        html += '<div class="hub-tv-sfilter"><input class="hub-tv-sq" type="text" maxlength="48" value="' + esc(qVal) + '" placeholder="Filter scenarios\u2026" autocomplete="off" spellcheck="false" aria-label="Filter saved scenarios by name">'
+          + '<button class="hub-tv-sclr" type="button" data-view-act="sfilterclr" aria-label="Clear the scenario filter" title="Clear the scenario filter">Clear</button></div>';
+      }
+      html += '<ul class="hub-tv-list">';
+      if (!total) {
+        // Wave 31: the quiet no-match line when the inline filter leaves no saved scenario
+        html += '<li class="hub-tv-snone" role="status">No saved scenario matches \u201C' + esc(qDisp) + '\u201D.</li>';
+      }
       for (i = 0; i < shownN; i++) {
-        var key = slug + ':' + i;
+        var row = rows[i] || { i: 0, n: 'Saved scenario' };
+        var si = row.i, snm = row.n;   // Wave 31: si is the REAL index in madae.tk.v1.<slug>.scenarios (sort / filter safe)
+        var key = slug + ':' + si;
         var rEdit = viewRename === key;   // Wave 30: this row's inline rename editor is open
-        html += '<li class="hub-tv-row"><a class="hub-tv-item" href="' + esc(slug) + '.html#tk-saved">' + viewHl(names[i], curUnits) + '</a>';
+        html += '<li class="hub-tv-row"><a class="hub-tv-item" href="' + esc(slug) + '.html#tk-saved">' + viewHl(snm, curUnits) + '</a>';
         if (rEdit) {
           // Wave 30: the inline rename editor — one input (48 characters) with Save / Cancel; the saved name stays in view
-          var rVal = (viewRenameDraft === null || viewRenameDraft === undefined) ? names[i] : viewRenameDraft;
-          html += '<span class="hub-tv-renedit"><input class="hub-tv-renin" type="text" maxlength="48" value="' + esc(rVal) + '" placeholder="Up to 48 characters" autocomplete="off" spellcheck="false" aria-label="New name for scenario ' + esc(names[i]) + '">'
-            + '<button class="hub-tv-cfmbtn hub-tv-cfmbtn--yes" type="button" data-view-act="rensave" data-view-i="' + i + '" aria-label="Save new name for scenario ' + esc(names[i]) + '">Save</button>'
-            + '<button class="hub-tv-cfmbtn" type="button" data-view-act="renno" data-view-i="' + i + '" aria-label="Cancel renaming scenario ' + esc(names[i]) + '">Cancel</button></span>';
+          var rVal = (viewRenameDraft === null || viewRenameDraft === undefined) ? snm : viewRenameDraft;
+          html += '<span class="hub-tv-renedit"><input class="hub-tv-renin" type="text" maxlength="48" value="' + esc(rVal) + '" placeholder="Up to 48 characters" autocomplete="off" spellcheck="false" aria-label="New name for scenario ' + esc(snm) + '">'
+            + '<button class="hub-tv-cfmbtn hub-tv-cfmbtn--yes" type="button" data-view-act="rensave" data-view-i="' + si + '" aria-label="Save new name for scenario ' + esc(snm) + '">Save</button>'
+            + '<button class="hub-tv-cfmbtn" type="button" data-view-act="renno" data-view-i="' + si + '" aria-label="Cancel renaming scenario ' + esc(snm) + '">Cancel</button></span>';
           if (viewRenameErr) html += '<span class="hub-tv-renerr" role="alert">' + esc(viewRenameErr) + '</span>';
         } else {
           // Wave 27: a compact x on every scenario row removes just that scenario, behind an inline Confirm? / Cancel
           if (viewDelAsk === key) {
-            html += '<span class="hub-tv-cfm"><button class="hub-tv-cfmbtn hub-tv-cfmbtn--yes" type="button" data-view-act="delyes" data-view-i="' + i + '" aria-label="Confirm deleting scenario ' + esc(names[i]) + '">Confirm?</button>'
-              + '<button class="hub-tv-cfmbtn" type="button" data-view-act="delno" data-view-i="' + i + '" aria-label="Cancel deleting scenario ' + esc(names[i]) + '">Cancel</button></span>';
+            html += '<span class="hub-tv-cfm"><button class="hub-tv-cfmbtn hub-tv-cfmbtn--yes" type="button" data-view-act="delyes" data-view-i="' + si + '" aria-label="Confirm deleting scenario ' + esc(snm) + '">Confirm?</button>'
+              + '<button class="hub-tv-cfmbtn" type="button" data-view-act="delno" data-view-i="' + si + '" aria-label="Cancel deleting scenario ' + esc(snm) + '">Cancel</button></span>';
           } else {
-            html += '<button class="hub-tv-x" type="button" data-view-act="delask" data-view-i="' + i + '" aria-label="Delete scenario ' + esc(names[i]) + '" title="Delete this saved scenario from this browser">\u00d7</button>';
+            html += '<button class="hub-tv-x" type="button" data-view-act="delask" data-view-i="' + si + '" aria-label="Delete scenario ' + esc(snm) + '" title="Delete this saved scenario from this browser">\u00d7</button>';
             // Wave 30: compact Rename button — edits just this scenario's name straight from the hub
-            html += '<button class="hub-tv-rnb" type="button" data-view-act="renask" data-view-i="' + i + '" aria-label="Rename scenario ' + esc(names[i]) + '" title="Rename this saved scenario">Rename</button>';
+            html += '<button class="hub-tv-rnb" type="button" data-view-act="renask" data-view-i="' + si + '" aria-label="Rename scenario ' + esc(snm) + '" title="Rename this saved scenario">Rename</button>';
           }
         }
         html += '</li>';
       }
-      if (names.length > TV_MAX) {
+      if (total > TV_MAX) {
         // Wave 28: the old "+N more" line is a real toggle — Show all (M) expands every row, Show less folds back to 5
-        html += '<li class="hub-tv-allrow"><button class="hub-tv-allbtn" type="button" data-view-act="allbtn" aria-expanded="' + (allOpen ? 'true' : 'false') + '" aria-label="' + (allOpen ? 'Show fewer saved scenarios' : 'Show all ' + names.length + ' saved scenarios') + '">' + (allOpen ? 'Show less' : 'Show all (' + names.length + ')') + '</button></li>';
+        html += '<li class="hub-tv-allrow"><button class="hub-tv-allbtn" type="button" data-view-act="allbtn" aria-expanded="' + (allOpen ? 'true' : 'false') + '" aria-label="' + (allOpen ? 'Show fewer saved scenarios' : 'Show all ' + total + (qLow ? ' matching' : ' saved') + ' scenarios') + '">' + (allOpen ? 'Show less' : 'Show all (' + total + ')') + '</button></li>';
       }
       html += '</ul>';
     }
@@ -3051,6 +3135,8 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
           if (viewNoteEdit.indexOf(t.slug + ':') === 0) viewNoteEdit = '';   // Wave 29: and its open note editor
           if (viewRename.indexOf(t.slug + ':') === 0) { viewRename = ''; viewRenameErr = ''; viewRenameDraft = null; }   // Wave 30: and its open rename editor
           if (viewCmpNoted === t.slug) viewCmpNoted = '';   // Wave 30: and its Noted first sort
+          if (viewScenSort === t.slug) viewScenSort = '';   // Wave 31: and its Name A-Z scenario sort
+          if (viewScenQSlug === t.slug) { viewScenQ = ''; viewScenQSlug = ''; }   // Wave 31: and its inline scenario filter
         }
         if (vbtn) { vbtn.setAttribute('aria-expanded', vopen ? 'true' : 'false'); vbtn.classList.toggle('is-open', vopen); }
         if (vpan) {
@@ -3092,7 +3178,7 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     syncUrl(raw);
     writeStoredFilt();   // Wave 28: keep Saved only / 2+ saved for this tab (sessionStorage) so a return to the hub keeps them
   }
-  function reset() { savedOnly = false; min2Only = false; viewOpenSlug = ''; viewDelAsk = ''; viewCmpDelAsk = ''; viewShowAll = ''; viewCmpAll = ''; viewNoteEdit = ''; viewRename = ''; viewRenameErr = ''; viewRenameDraft = null; viewCmpNoted = ''; q.value = ''; active = 'all'; hubSort = 'default'; clearAskSlug = ''; writeStoredSort('default'); apply(); }
+  function reset() { savedOnly = false; min2Only = false; viewOpenSlug = ''; viewDelAsk = ''; viewCmpDelAsk = ''; viewShowAll = ''; viewCmpAll = ''; viewNoteEdit = ''; viewRename = ''; viewRenameErr = ''; viewRenameDraft = null; viewCmpNoted = ''; viewScenSort = ''; viewScenQ = ''; viewScenQSlug = ''; q.value = ''; active = 'all'; hubSort = 'default'; clearAskSlug = ''; writeStoredSort('default'); apply(); }
   q.addEventListener('input', apply);
   q.addEventListener('search', apply);
   chips.addEventListener('click', function (e) {
@@ -3210,6 +3296,9 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     viewRenameErr = '';   // Wave 30: and its message
     viewRenameDraft = null;   // Wave 30: and its draft
     viewCmpNoted = '';   // Wave 30: and any Noted first sort
+    viewScenSort = '';   // Wave 31: and any Name A-Z scenario sort
+    viewScenQ = '';   // Wave 31: and any inline scenario filter text
+    viewScenQSlug = '';   // Wave 31: and the panel it belonged to
     var rows = [], cmpRows = [], cmpTotal = 0;
     try {
       var ls = window.localStorage;
@@ -3829,6 +3918,8 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
       var keepAll = (viewShowAll === dslug) ? dslug : '';   // Wave 28: keep the Show all expansion across the repaint
       var keepCmpAllD = (viewCmpAll === dslug) ? dslug : '';   // Wave 29: and the comparison Show all expansion
       var keepNotedD = (viewCmpNoted === dslug) ? dslug : '';   // Wave 30: and its Noted first sort
+      var keepScenSortD = (viewScenSort === dslug) ? dslug : '';   // Wave 31: keep the Name A-Z scenario sort across the repaint
+      var keepScenQD = (viewScenQSlug === dslug) ? viewScenQ : '';   // Wave 31: and the inline scenario filter text
       if (!viewScenarioDelete(dslug, di)) { setSavedMsg('Could not delete that scenario in this browser.', true); return; }
       renderSaved();   // Wave 27: badges, bar, counts, 2+ saved, sort and URL repaint at once
       if (readToolList(dslug).length || readToolComps(dslug).length) {
@@ -3836,6 +3927,8 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
         viewShowAll = keepAll;   // Wave 28
         viewCmpAll = (readToolComps(dslug).length > TV_CMP_MAX) ? keepCmpAllD : '';   // Wave 29
         viewCmpNoted = (viewNotedEligible(dslug) && keepNotedD) ? dslug : '';   // Wave 30
+        viewScenSort = keepScenSortD;   // Wave 31
+        viewScenQ = keepScenQD; viewScenQSlug = keepScenQD ? dslug : '';   // Wave 31
         apply();
         var dnext = document.querySelector('.hub-tile-view[data-tile-view="' + dslug + '"] [data-view-act="delask"]') || prevView;
         if (dnext && dnext.focus) { try { dnext.focus(); } catch (e0) {} }
@@ -3885,6 +3978,8 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
       var keepAllC = (viewShowAll === cslug) ? cslug : '';   // Wave 28: keep the Show all expansion across the repaint
       var keepCmpAllC = (viewCmpAll === cslug) ? cslug : '';   // Wave 29: and the comparison Show all expansion
       var keepNotedC = (viewCmpNoted === cslug) ? cslug : '';   // Wave 30: and its Noted first sort
+      var keepScenSortC = (viewScenSort === cslug) ? cslug : '';   // Wave 31: keep the scenario Name A-Z sort across the repaint
+      var keepScenQC = (viewScenQSlug === cslug) ? viewScenQ : '';   // Wave 31: and the inline scenario filter text
       if (!viewCompDelete(cslug, ci)) { setSavedMsg('Could not delete that comparison in this browser.', true); return; }
       renderSaved();
       if (readToolList(cslug).length || readToolComps(cslug).length) {
@@ -3892,6 +3987,8 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
         viewShowAll = keepAllC;
         viewCmpAll = (readToolComps(cslug).length > TV_CMP_MAX) ? keepCmpAllC : '';   // Wave 29: a folded list drops the expansion
         viewCmpNoted = (viewNotedEligible(cslug) && keepNotedC) ? cslug : '';   // Wave 30
+        viewScenSort = keepScenSortC;   // Wave 31
+        viewScenQ = keepScenQC; viewScenQSlug = keepScenQC ? cslug : '';   // Wave 31
         apply();
         var cnext = document.querySelector('.hub-tile-view[data-tile-view="' + cslug + '"] [data-view-act="cmpdelask"]') || prevCmp;
         if (cnext && cnext.focus) { try { cnext.focus(); } catch (e0) {} }
@@ -3942,6 +4039,8 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
       var keepAllN = (viewShowAll === nslug) ? nslug : '';
       var keepCmpAllN = (viewCmpAll === nslug) ? nslug : '';
       var keepNotedN = (viewCmpNoted === nslug) ? nslug : '';
+      var keepScenSortN = (viewScenSort === nslug) ? nslug : '';   // Wave 31: keep the scenario Name A-Z sort across the repaint
+      var keepScenQN = (viewScenQSlug === nslug) ? viewScenQ : '';   // Wave 31: and the inline scenario filter text
       if (!viewNoteSave(nslug, ni, nval)) { setSavedMsg('Could not save that note in this browser.', true); return; }
       renderSaved();
       if (readToolList(nslug).length || readToolComps(nslug).length) {
@@ -3949,6 +4048,8 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
         viewShowAll = keepAllN;
         viewCmpAll = (readToolComps(nslug).length > TV_CMP_MAX) ? keepCmpAllN : '';
         viewCmpNoted = (viewNotedEligible(nslug) && keepNotedN) ? nslug : '';   // Wave 30
+        viewScenSort = keepScenSortN;   // Wave 31
+        viewScenQ = keepScenQN; viewScenQSlug = keepScenQN ? nslug : '';   // Wave 31
         apply();
         var nnext = document.querySelector('.hub-tile-view[data-tile-view="' + nslug + '"] [data-view-act="noteask"][data-view-ci="' + ni + '"]');
         if (nnext && nnext.focus) { try { nnext.focus(); } catch (e0) {} }
@@ -3959,6 +4060,18 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
   // Wave 30: Enter inside the inline scenario rename input saves it through its Save button too
   if (calcSec) calcSec.addEventListener('keydown', function (e) {
     var kt = e.target;
+    // Wave 31: Esc inside the inline scenario filter empties the filter text and keeps focus in the input
+    if (e.key === 'Escape' && kt && kt.classList && kt.classList.contains('hub-tv-sq')) {
+      var ksw = kt.closest ? kt.closest('.hub-tile-view') : null, ksslug = ksw ? ksw.getAttribute('data-tile-view') : '';
+      if (ksslug && bySlug[ksslug]) {
+        e.preventDefault(); e.stopPropagation();
+        viewCloseEdits(ksslug); viewScenQ = ''; viewScenQSlug = '';
+        repaintViewPanel(ksslug);
+        var ksq = document.querySelector('#hub-tv-' + ksslug + ' .hub-tv-sq');
+        if (ksq && ksq.focus) { try { ksq.focus(); } catch (e0) {} }
+        return;
+      }
+    }
     if (e.key !== 'Enter' || !kt || !kt.classList || !(kt.classList.contains('hub-tv-notein') || kt.classList.contains('hub-tv-renin'))) return;
     var kw = kt.closest ? kt.closest('.hub-tile-view') : null, kslug = kw ? kw.getAttribute('data-tile-view') : '';
     if (!kslug || !bySlug[kslug]) return;
@@ -4005,6 +4118,8 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
       var keepAllR = (viewShowAll === rslug) ? rslug : '';
       var keepCmpAllR = (viewCmpAll === rslug) ? rslug : '';
       var keepNotedR = (viewCmpNoted === rslug) ? rslug : '';
+      var keepScenSortR = (viewScenSort === rslug) ? rslug : '';   // Wave 31: keep the scenario Name A-Z sort across the repaint
+      var keepScenQR = (viewScenQSlug === rslug) ? viewScenQ : '';   // Wave 31: and the inline scenario filter text
       var rres = viewScenarioRename(rslug, ri, rval);
       if (!rres.ok) {
         viewRenameErr = rres.err; viewRenameDraft = rval.slice(0, 120);
@@ -4022,6 +4137,8 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
         viewShowAll = keepAllR;
         viewCmpAll = (readToolComps(rslug).length > TV_CMP_MAX) ? keepCmpAllR : '';
         viewCmpNoted = (viewNotedEligible(rslug) && keepNotedR) ? rslug : '';
+        viewScenSort = keepScenSortR;   // Wave 31
+        viewScenQ = keepScenQR; viewScenQSlug = keepScenQR ? rslug : '';   // Wave 31
         apply();
         var rnext = document.querySelector('.hub-tile-view[data-tile-view="' + rslug + '"] [data-view-act="renask"][data-view-i="' + ri + '"]');
         if (rnext && rnext.focus) { try { rnext.focus(); } catch (e0) {} }
@@ -4043,6 +4160,58 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
     apply();
     var sagain = document.querySelector('.hub-tile-view[data-tile-view="' + sslug + '"] [data-view-act="cmpsortbtn"]');
     if (sagain && sagain.focus) { try { sagain.focus(); } catch (e0) {} }
+  });
+  // ---- Wave 31: the Name A-Z toggle in the View panel's saved scenario header switches the rows between most recent
+  // (the list's own order) and name order (A-Z, case ignored). Focus stays on the toggle; the open panel, its Show
+  // all expansions and the comparison Noted first sort stay; an open editor or delete Confirm? closes.
+  if (calcSec) calcSec.addEventListener('click', function (e) {
+    var ssb = e.target && e.target.closest ? e.target.closest('.hub-tile-view [data-view-act="ssortbtn"]') : null;
+    if (!ssb) return;
+    var ssw = ssb.closest('.hub-tile-view'), ssslug = ssw ? ssw.getAttribute('data-tile-view') : '';
+    if (!ssslug || !bySlug[ssslug]) return;
+    e.preventDefault();
+    viewRename = ''; viewRenameErr = ''; viewRenameDraft = null; viewDelAsk = ''; viewCmpDelAsk = '';
+    if (viewNoteEdit.indexOf(ssslug + ':') === 0) viewNoteEdit = '';
+    viewScenSort = (viewScenSort === ssslug) ? '' : ssslug;
+    apply();
+    var ssagain = document.querySelector('.hub-tile-view[data-tile-view="' + ssslug + '"] [data-view-act="ssortbtn"]');
+    if (ssagain && ssagain.focus) { try { ssagain.focus(); } catch (e0) {} }
+  });
+  // ---- Wave 31: the compact Clear on the inline scenario filter empties the filter text and redraws the rows; an
+  // open rename editor / delete Confirm? / note editor closes with the redraw and focus goes back to the filter input.
+  if (calcSec) calcSec.addEventListener('click', function (e) {
+    var scb = e.target && e.target.closest ? e.target.closest('.hub-tile-view [data-view-act="sfilterclr"]') : null;
+    if (!scb) return;
+    var scw = scb.closest('.hub-tile-view'), scslug = scw ? scw.getAttribute('data-tile-view') : '';
+    if (!scslug || !bySlug[scslug]) return;
+    e.preventDefault();
+    viewCloseEdits(scslug); viewScenQ = ''; viewScenQSlug = '';
+    repaintViewPanel(scslug);
+    var scin = document.querySelector('#hub-tv-' + scslug + ' .hub-tv-sq');
+    if (scin && scin.focus) { try { scin.focus(); } catch (e0) {} }
+  });
+  // ---- Wave 31: the inline scenario filter (shown at five or more saved scenarios) narrows the View panel's saved
+  // scenario rows by name as you type. Input inside a View panel is only this filter, so only that panel is redrawn
+  // (not the whole hub) and the caret stays in the filter input.
+  if (calcSec) calcSec.addEventListener('input', function (e) {
+    var sqe = e.target;
+    if (!sqe || !sqe.classList || !sqe.classList.contains('hub-tv-sq')) return;
+    var sqw = sqe.closest ? sqe.closest('.hub-tile-view') : null, sqslug = sqw ? sqw.getAttribute('data-tile-view') : '';
+    if (!sqslug || !bySlug[sqslug]) return;
+    var caret = null; try { caret = sqe.selectionStart; } catch (e1) {}
+    viewCloseEdits(sqslug);
+    var sqv = String(sqe.value == null ? '' : sqe.value).slice(0, 48);
+    // Wave 31: a filter of only spaces is no filter — the text is dropped so the input clears at once
+    viewScenQ = sqv.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '') ? sqv : ''; viewScenQSlug = viewScenQ ? sqslug : '';
+    if (!viewScenQ && sqe.value) sqe.value = '';   // Wave 31: spaces only — the input clears at once (no filter is on)
+    repaintViewPanel(sqslug);
+    var sqagain = document.querySelector('#hub-tv-' + sqslug + ' .hub-tv-sq');
+    if (sqagain && sqagain.focus) {
+      try {
+        sqagain.focus();
+        if (caret != null) { try { sqagain.setSelectionRange(caret, caret); } catch (se) {} }
+      } catch (e0) {}
+    }
   });
   var importFileEl = document.getElementById('hub-saved-import-file');
   if (importFileEl) importFileEl.addEventListener('change', function () {
@@ -4162,7 +4331,7 @@ a.tool-saved-badge:focus-visible{outline:2px solid var(--accent);outline-offset:
   window.addEventListener('pageshow', function () { renderMine(); });
   window.addEventListener('storage', function () { renderMine(); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) renderMine(); });
-  window.__hubFinder = { total: total, apply: apply, reset: reset, saved: renderSaved, mine: renderMine, syn: SYN, pinned: readPinned, recent: readRecent, active: function () { return active; }, shown: function () { return document.querySelectorAll('.tool-tile:not(.hub-hide)').length; }, savedOnly: function () { return savedOnly; }, savedSet: function () { return savedSlugSet(); }, sort: function () { return hubSort; }, sortStored: readStoredSort, clearAsk: function () { return clearAskSlug; }, min2: function () { return min2Only; }, viewOpen: function () { return viewOpenSlug; }, viewDel: function () { return viewDelAsk; }, viewCmpDel: function () { return viewCmpDelAsk; }, viewAll: function () { return viewShowAll; }, viewCmpAll: function () { return viewCmpAll; }, viewNote: function () { return viewNoteEdit; }, viewRename: function () { return viewRename; }, viewRenameErr: function () { return viewRenameErr; }, viewCmpNoted: function () { return viewCmpNoted; } };
+  window.__hubFinder = { total: total, apply: apply, reset: reset, saved: renderSaved, mine: renderMine, syn: SYN, pinned: readPinned, recent: readRecent, active: function () { return active; }, shown: function () { return document.querySelectorAll('.tool-tile:not(.hub-hide)').length; }, savedOnly: function () { return savedOnly; }, savedSet: function () { return savedSlugSet(); }, sort: function () { return hubSort; }, sortStored: readStoredSort, clearAsk: function () { return clearAskSlug; }, min2: function () { return min2Only; }, viewOpen: function () { return viewOpenSlug; }, viewDel: function () { return viewDelAsk; }, viewCmpDel: function () { return viewCmpDelAsk; }, viewAll: function () { return viewShowAll; }, viewCmpAll: function () { return viewCmpAll; }, viewNote: function () { return viewNoteEdit; }, viewRename: function () { return viewRename; }, viewRenameErr: function () { return viewRenameErr; }, viewCmpNoted: function () { return viewCmpNoted; }, viewScenSort: function () { return viewScenSort; }, viewScenQ: function () { return viewScenQ; } };
 })();
 </script>
 </main>
